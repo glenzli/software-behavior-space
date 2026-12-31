@@ -64,4 +64,6 @@
 
 本地已能从 Paint 的受控组件生成动作及证据索引，查询动作、字段、版本和五条暂定承诺。[设计判定器](../experiments/paint/intent/contract.mjs)与[源码采集器](../experiments/paint/discovery/collect.mjs)分开维护。入口改名和合并仍用标签线索加人工认定，功能边界与观察标准仍由人定。尚没有全软件的稳定语义身份库、自动需求批准或跨语言驱动。
 
-[第五期](../experiments/paint/observation/report.md)已加入真实画笔、蒙版、WebGL2 像素、撤销与工程重开。观察越强，能合并的历史越少。下一步的重点是检验局部规则能否跨软件迁移，见[边界与下一步](limits.md)。
+[第五期](../experiments/paint/observation/report.md)已加入真实画笔、蒙版、WebGL2 像素、撤销与工程重开。观察越强，能合并的历史越少。跨软件试验的判断标准见[边界与下一步](limits.md)。
+
+[第六期](../experiments/shadow/report.md)把同一方法接到 Shadow。队列把某项列为可重试，桌面服务仍要检查调用原因和目录占位，渲染前还要核对来源。记录一项能力时，分别定义入口是否可见、请求是否获准、最后产物是否满足承诺。运行 `npm run sbs -- shadow bridge` 查看同一条操作在三层的不同结果。

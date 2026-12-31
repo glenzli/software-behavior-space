@@ -4,7 +4,8 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
-- **[五期后的判断 · 能合并到哪里，什么时候要拆开建模](docs/limits.md)**
+- **[第六期 · 从 Paint 到 Shadow，失败以后能不能重试](experiments/shadow/report.md)**
+- [五期后的判断 · 能合并到哪里，什么时候要拆开建模](docs/limits.md)
 - **[Paint 第五期 · 相同像素、不同后续与局部规则](experiments/paint/observation/report.md)**
 - [围绕一个软件怎样建立行为层级，怎样用于设计与验收](docs/software.md)
 - **[Paint 第四期 · 从源码自动发现图层和蒙版行为](experiments/paint/discovery/report.md)**
@@ -16,7 +17,18 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [Paint 实验协议](experiments/paint/protocol.md)
 - [代码导航](SKELETON.md)
 
-**工作约定**　所有实验、适配器和报告留在本目录。只读加载同机 Paint 源码。所有样本从空白文档生成，禁止连接用户的工作文件、真实草稿目录或在线服务。
+**工作约定**　所有实验、适配器和报告留在本目录。只读加载同机 Paint 源码和 Shadow 的固定 Git 对象。样本使用空白文档、合成图像和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 失败后可以重试吗
+
+在 Shadow 的三份真实提交中，同样显示失败，改变错误的可重试标记会使新版的回答分叉。第一个命令对照只差一个标记的两条路径。第二个命令展示清单可见、服务接受、渲染得到像素之间的区别。两者都只读存档。
+
+```sh
+npm run sbs -- shadow
+npm run sbs -- shadow bridge
+```
+
+[第六期报告](experiments/shadow/report.md)比较相同预算下的有序三元组、四元组、按失败原因分组、反例配对和反馈追问。三组旧版规则分别对应重试、取消和恢复。共 14 个读数，其中 8 个在发生变化的版本上通过了原样复核。
 
 ## 两幅空白画面能否合并
 
@@ -76,10 +88,12 @@ npm run replay -- background start edit ok --fault=ack-current
 |---|---|
 | `npm run model` | 不加载 Paint，输出小模型、规模变化、反例和增量对照 |
 | `npm test` | 独立穷举核对签名、证据失效和组件测试 |
+| `npm run verify:shadow` | 离线复算[第六期](experiments/shadow/report.md)。加 `-- --live` 重跑三版队列，加 `-- --bridge` 编译并核对桌面服务与 CPU 渲染 |
+| `npm run capture:shadow` | 从 `../shadow` 或 `SHADOW_ROOT` 的固定 Git 对象重采三版队列，在新的 `runs/shadow-*` 中保留每次结果 |
 | `npm run contrast:observation` | 查看实测的像素反例、合并边界、编辑上限和补测对照 |
 | `npm run verify:observation` | 离线复算[第五期证据](experiments/paint/observation/evidence/manifest.json)。加 `-- --historical` 重采两份提交，加 `-- --live` 再核对工作树 |
 | `npm run observe` | 用 Paint 已安装的 TypeScript 和本地 Python Playwright 的离线 Chromium 运行 WebGL2 实验，写入新的 `runs/observation-*`。[环境与协议](experiments/paint/observation/protocol.md) |
-| `npm run sbs` | 从五条暂定承诺查看第四期结果、反例和设计推演 |
+| `npm run sbs` | 默认查看 Paint 蒙版的五条暂定承诺。加 `-- --help` 列出 Paint 与 Shadow 的查询方式 |
 | `npm run discover` | 读取五个固定提交和当前工作树，用 Paint 已安装的 TypeScript 编译受控组件，结果另存到新的 `runs/discovery-*` |
 | `npm run verify:discovery` | 离线重算[第四期存档](experiments/paint/discovery/evidence/manifest.json)。加 `-- --historical` 重采五个提交，加 `-- --live` 还核对工作树 |
 | `npm run experiment` | 重跑三套设计、计时和故障对照，每次写到新的 `runs/paint-*` 目录 |

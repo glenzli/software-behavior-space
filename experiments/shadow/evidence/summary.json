@@ -1,0 +1,1674 @@
+{
+  "sources": {
+    "layers.mjs": "7351fcedc1d5cf1a08ad0492cf50c208049d89e107ecbdaf5186d22bfb0176fd",
+    "diagnosis.mjs": "c9715874f4fd68b1fcb8b828c0de9aa20d8bba11314475a73a40b55b2b01476d",
+    "pairs.mjs": "7bb07ed4f316bed399a11bb20f5412751e0e13e55c4646b7490528d709278d1a",
+    "score.mjs": "a7a67177b113cfaff3e78e156512bdd006494eac67910c9085b16e5b8c81cbe4",
+    "study.mjs": "729bed60b925dc22c28770c15bc544ed7dc6c35acecd91bbb81c5b8f09bd2e5a",
+    "bridge.mjs": "a79daffa94da2839001300af8a2cba7e169b740055c54a3f115e6e8ae96350c7",
+    "bridge.rs": "f44719981f3de6cb8c3b0fedf0c974d507d65598e7b4e56fff4ffb7d85f6ddf0",
+    "evidence/manifest.json": "58298b2b9b7210bea4ac4b1ed3d20ca1298d2b70560f5a12c74253751fda5406"
+  },
+  "desktop": "e9fa1251535e402af807ac98c8de8ab1ab59d26464552e4fbf358db61376d585",
+  "results": {
+    "paths": 2592,
+    "calls": 27,
+    "versions": {
+      "78c8bfcf": {
+        "cases": 36,
+        "finalized": 4,
+        "contract": {
+          "violations": {},
+          "claims": 96,
+          "offered": 96,
+          "denied": 768,
+          "stale": 144,
+          "savedReceipts": 864,
+          "cancellation": {
+            "ok": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            },
+            "conflict": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            },
+            "soft": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            },
+            "hard": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            },
+            "interrupt": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            },
+            "stop": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            }
+          }
+        },
+        "separation": {
+          "conflict": {
+            "job": {
+              "groups": 7,
+              "outcomes": 2,
+              "pairs": 105424,
+              "split": 7680,
+              "mixed": 1,
+              "witness": [
+                72,
+                108
+              ]
+            },
+            "target": {
+              "groups": 6,
+              "outcomes": 2,
+              "pairs": 87120,
+              "split": 0,
+              "mixed": 0,
+              "witness": null
+            },
+            "target+retryable": {
+              "groups": 7,
+              "outcomes": 2,
+              "pairs": 66384,
+              "split": 0,
+              "mixed": 0,
+              "witness": null
+            }
+          },
+          "train": 18,
+          "heldOut": 846,
+          "rule": {
+            "unresolved": false,
+            "selected": [
+              "target"
+            ],
+            "alternatives": [
+              [
+                "target"
+              ],
+              [
+                "job"
+              ]
+            ],
+            "entries": 6,
+            "audit": {
+              "queries": 846,
+              "known": 846,
+              "wrong": 0,
+              "unknown": 0
+            }
+          },
+          "jobFirst": {
+            "unresolved": false,
+            "selected": [
+              "job"
+            ],
+            "alternatives": [
+              [
+                "job"
+              ],
+              [
+                "target"
+              ]
+            ],
+            "entries": 6,
+            "audit": {
+              "queries": 846,
+              "known": 822,
+              "wrong": 80,
+              "unknown": 24
+            }
+          },
+          "noFlag": {
+            "unresolved": false,
+            "selected": [
+              "target"
+            ],
+            "alternatives": [
+              [
+                "target"
+              ],
+              [
+                "job"
+              ]
+            ],
+            "entries": 6,
+            "audit": {
+              "queries": 846,
+              "known": 846,
+              "wrong": 0,
+              "unknown": 0
+            }
+          }
+        }
+      },
+      "4e0d9225": {
+        "cases": 36,
+        "finalized": 10,
+        "contract": {
+          "violations": {},
+          "claims": 240,
+          "offered": 240,
+          "denied": 624,
+          "stale": 144,
+          "savedReceipts": 864,
+          "cancellation": {
+            "ok": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            },
+            "conflict": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            },
+            "soft": {
+              "total": 48,
+              "accepted": 48,
+              "offered": 48
+            },
+            "hard": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            },
+            "interrupt": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            },
+            "stop": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            }
+          }
+        },
+        "separation": {
+          "conflict": {
+            "job": {
+              "groups": 7,
+              "outcomes": 2,
+              "pairs": 105424,
+              "split": 39168,
+              "mixed": 3,
+              "witness": [
+                72,
+                108
+              ]
+            },
+            "target": {
+              "groups": 6,
+              "outcomes": 2,
+              "pairs": 87120,
+              "split": 20736,
+              "mixed": 1,
+              "witness": [
+                180,
+                252
+              ]
+            },
+            "target+retryable": {
+              "groups": 7,
+              "outcomes": 2,
+              "pairs": 66384,
+              "split": 0,
+              "mixed": 0,
+              "witness": null
+            }
+          },
+          "train": 18,
+          "heldOut": 846,
+          "rule": {
+            "unresolved": false,
+            "selected": [
+              "retryable",
+              "target"
+            ],
+            "alternatives": [
+              [
+                "retryable",
+                "target"
+              ],
+              [
+                "job",
+                "retryable"
+              ]
+            ],
+            "entries": 7,
+            "audit": {
+              "queries": 846,
+              "known": 846,
+              "wrong": 0,
+              "unknown": 0
+            }
+          },
+          "jobFirst": {
+            "unresolved": false,
+            "selected": [
+              "job",
+              "retryable"
+            ],
+            "alternatives": [
+              [
+                "job",
+                "retryable"
+              ],
+              [
+                "retryable",
+                "target"
+              ]
+            ],
+            "entries": 7,
+            "audit": {
+              "queries": 846,
+              "known": 622,
+              "wrong": 56,
+              "unknown": 224
+            }
+          },
+          "noFlag": {
+            "unresolved": true,
+            "alternatives": []
+          }
+        }
+      },
+      "cbc18af5": {
+        "cases": 36,
+        "finalized": 10,
+        "contract": {
+          "violations": {},
+          "claims": 240,
+          "offered": 240,
+          "denied": 624,
+          "stale": 144,
+          "savedReceipts": 864,
+          "cancellation": {
+            "ok": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            },
+            "conflict": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            },
+            "soft": {
+              "total": 48,
+              "accepted": 48,
+              "offered": 48
+            },
+            "hard": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            },
+            "interrupt": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            },
+            "stop": {
+              "total": 48,
+              "accepted": 0,
+              "offered": 0
+            }
+          }
+        },
+        "separation": {
+          "conflict": {
+            "job": {
+              "groups": 7,
+              "outcomes": 2,
+              "pairs": 105424,
+              "split": 39168,
+              "mixed": 3,
+              "witness": [
+                72,
+                108
+              ]
+            },
+            "target": {
+              "groups": 6,
+              "outcomes": 2,
+              "pairs": 87120,
+              "split": 20736,
+              "mixed": 1,
+              "witness": [
+                180,
+                252
+              ]
+            },
+            "target+retryable": {
+              "groups": 7,
+              "outcomes": 2,
+              "pairs": 66384,
+              "split": 0,
+              "mixed": 0,
+              "witness": null
+            }
+          },
+          "train": 18,
+          "heldOut": 846,
+          "rule": {
+            "unresolved": false,
+            "selected": [
+              "retryable",
+              "target"
+            ],
+            "alternatives": [
+              [
+                "retryable",
+                "target"
+              ],
+              [
+                "job",
+                "retryable"
+              ]
+            ],
+            "entries": 7,
+            "audit": {
+              "queries": 846,
+              "known": 846,
+              "wrong": 0,
+              "unknown": 0
+            }
+          },
+          "jobFirst": {
+            "unresolved": false,
+            "selected": [
+              "job",
+              "retryable"
+            ],
+            "alternatives": [
+              [
+                "job",
+                "retryable"
+              ],
+              [
+                "retryable",
+                "target"
+              ]
+            ],
+            "entries": 7,
+            "audit": {
+              "queries": 846,
+              "known": 622,
+              "wrong": 56,
+              "unknown": 224
+            }
+          },
+          "noFlag": {
+            "unresolved": true,
+            "alternatives": []
+          }
+        }
+      }
+    },
+    "transfer": {
+      "valid": 8,
+      "total": 14,
+      "result": {
+        "retry.target": {
+          "n": 864,
+          "wrong": 144,
+          "unknown": 0,
+          "witness": {
+            "path": 180,
+            "expected": "failed",
+            "actual": "preparing"
+          },
+          "valid": false,
+          "priorCells": 6,
+          "reusedCells": 5,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "retry.other": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 6,
+          "reusedCells": 6,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "retry.job": {
+          "n": 864,
+          "wrong": 120,
+          "unknown": 0,
+          "witness": {
+            "path": 180,
+            "expected": "failed",
+            "actual": "running"
+          },
+          "valid": false,
+          "priorCells": 34,
+          "reusedCells": 30,
+          "changedCells": 4,
+          "absentCells": 0
+        },
+        "retry.listed": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "retry.offer": {
+          "n": 864,
+          "wrong": 144,
+          "unknown": 0,
+          "witness": {
+            "path": 180,
+            "expected": false,
+            "actual": true
+          },
+          "valid": false,
+          "priorCells": 6,
+          "reusedCells": 5,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "retry.admit": {
+          "n": 864,
+          "wrong": 144,
+          "unknown": 0,
+          "witness": {
+            "path": 180,
+            "expected": false,
+            "actual": true
+          },
+          "valid": false,
+          "priorCells": 6,
+          "reusedCells": 5,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "cancel.target": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 6,
+          "reusedCells": 6,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "cancel.other": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 6,
+          "reusedCells": 6,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "cancel.job": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 34,
+          "reusedCells": 34,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "cancel.listed": {
+          "n": 864,
+          "wrong": 144,
+          "unknown": 0,
+          "witness": {
+            "path": 181,
+            "expected": false,
+            "actual": true
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "recover.target": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 6,
+          "reusedCells": 6,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "recover.other": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 6,
+          "reusedCells": 6,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "recover.job": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 34,
+          "reusedCells": 34,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "recover.listed": {
+          "n": 864,
+          "wrong": 144,
+          "unknown": 0,
+          "witness": {
+            "path": 182,
+            "expected": false,
+            "actual": true
+          },
+          "valid": false,
+          "priorCells": 6,
+          "reusedCells": 5,
+          "changedCells": 1,
+          "absentCells": 0
+        }
+      }
+    },
+    "stable": {
+      "valid": 14,
+      "total": 14,
+      "result": {
+        "retry.target": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 7,
+          "reusedCells": 7,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "retry.other": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 6,
+          "reusedCells": 6,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "retry.job": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 40,
+          "reusedCells": 40,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "retry.listed": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "retry.offer": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 7,
+          "reusedCells": 7,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "retry.admit": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 7,
+          "reusedCells": 7,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "cancel.target": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 6,
+          "reusedCells": 6,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "cancel.other": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 6,
+          "reusedCells": 6,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "cancel.job": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 34,
+          "reusedCells": 34,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "cancel.listed": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 7,
+          "reusedCells": 7,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "recover.target": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 6,
+          "reusedCells": 6,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "recover.other": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 6,
+          "reusedCells": 6,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "recover.job": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 34,
+          "reusedCells": 34,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "recover.listed": {
+          "n": 864,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 7,
+          "reusedCells": 7,
+          "changedCells": 0,
+          "absentCells": 0
+        }
+      }
+    },
+    "stableRaw": true,
+    "revised": {
+      "retry.target": [
+        "retryable",
+        "target"
+      ],
+      "retry.other": [
+        "other"
+      ],
+      "retry.job": [
+        "other",
+        "retryable",
+        "target"
+      ],
+      "retry.listed": [],
+      "retry.offer": [
+        "retryable",
+        "target"
+      ],
+      "retry.admit": [
+        "retryable",
+        "target"
+      ],
+      "cancel.target": [
+        "target"
+      ],
+      "cancel.other": [
+        "other"
+      ],
+      "cancel.job": [
+        "other",
+        "target"
+      ],
+      "cancel.listed": [
+        "retryable",
+        "target"
+      ],
+      "recover.target": [
+        "target"
+      ],
+      "recover.other": [
+        "other"
+      ],
+      "recover.job": [
+        "other",
+        "target"
+      ],
+      "recover.listed": [
+        "retryable",
+        "target"
+      ]
+    },
+    "schedule": "7fea170f1bb4f286fe2fe9567429722df3f91d8fe9c098b6c5e1529935b09838",
+    "paired": "1b47dde67c5cc825150b1627ad00cfbd1d817f6ea0e3c234057a368a3937d9e6",
+    "tieBreak": [
+      {
+        "split": 72,
+        "expected": [
+          false,
+          true
+        ],
+        "observed": false,
+        "alternatives": [
+          [
+            "target"
+          ]
+        ],
+        "audit": {
+          "queries": 845,
+          "known": 845,
+          "wrong": 0,
+          "unknown": 0
+        }
+      },
+      {
+        "split": 72,
+        "expected": [
+          false,
+          true
+        ],
+        "observed": false,
+        "alternatives": [
+          [
+            "retryable",
+            "target"
+          ]
+        ],
+        "audit": {
+          "queries": 845,
+          "known": 845,
+          "wrong": 0,
+          "unknown": 0
+        }
+      }
+    ],
+    "followUp": {
+      "input": {
+        "4": 16,
+        "6": 37,
+        "8": 64,
+        "12": 64,
+        "16": 64
+      },
+      "retryTriples": {
+        "4": 20,
+        "6": 33,
+        "8": 46,
+        "12": 60,
+        "16": 64
+      },
+      "retryQuads": {
+        "4": 16,
+        "6": 34,
+        "8": 46,
+        "12": 63,
+        "16": 64
+      }
+    },
+    "manualPairsAtEight": {
+      "triples": 29,
+      "quads": 27,
+      "retryTriples": 52,
+      "retryQuads": 55,
+      "input": 64,
+      "local": 64
+    },
+    "scores": {
+      "totalChanged": 432,
+      "admission": 144,
+      "offerOnRetry": 144,
+      "contexts": [
+        "soft/cancel",
+        "soft/inspect",
+        "soft/recover"
+      ],
+      "controlledPairs": 144,
+      "example": {
+        "soft": 192,
+        "hard": 264
+      },
+      "pairCounts": {
+        "gap": 456,
+        "to": 432,
+        "from": 432,
+        "slot": 96,
+        "other": 760,
+        "retryable": 144
+      },
+      "rounds": 64,
+      "cuts": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        12,
+        16,
+        32
+      ],
+      "stats": {
+        "random": {
+          "1": {
+            "any": 6,
+            "admission": 1,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "2": {
+            "any": 15,
+            "admission": 1,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "4": {
+            "any": 27,
+            "admission": 6,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "6": {
+            "any": 37,
+            "admission": 13,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "8": {
+            "any": 47,
+            "admission": 20,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "12": {
+            "any": 55,
+            "admission": 29,
+            "allContexts": 0,
+            "pair": 1
+          },
+          "16": {
+            "any": 59,
+            "admission": 37,
+            "allContexts": 0,
+            "pair": 1
+          },
+          "32": {
+            "any": 64,
+            "admission": 54,
+            "allContexts": 6,
+            "pair": 3
+          }
+        },
+        "retryRandom": {
+          "1": {
+            "any": 7,
+            "admission": 7,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "2": {
+            "any": 14,
+            "admission": 14,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "4": {
+            "any": 25,
+            "admission": 25,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "6": {
+            "any": 38,
+            "admission": 38,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "8": {
+            "any": 47,
+            "admission": 47,
+            "allContexts": 1,
+            "pair": 1
+          },
+          "12": {
+            "any": 55,
+            "admission": 55,
+            "allContexts": 6,
+            "pair": 3
+          },
+          "16": {
+            "any": 61,
+            "admission": 61,
+            "allContexts": 9,
+            "pair": 5
+          },
+          "32": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 29,
+            "pair": 10
+          }
+        },
+        "triples": {
+          "1": {
+            "any": 7,
+            "admission": 1,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "2": {
+            "any": 17,
+            "admission": 9,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "4": {
+            "any": 34,
+            "admission": 20,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "6": {
+            "any": 47,
+            "admission": 26,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "8": {
+            "any": 53,
+            "admission": 31,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "12": {
+            "any": 64,
+            "admission": 47,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "16": {
+            "any": 64,
+            "admission": 54,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "32": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 10,
+            "pair": 0
+          }
+        },
+        "quads": {
+          "1": {
+            "any": 7,
+            "admission": 1,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "2": {
+            "any": 12,
+            "admission": 5,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "4": {
+            "any": 31,
+            "admission": 15,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "6": {
+            "any": 46,
+            "admission": 25,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "8": {
+            "any": 54,
+            "admission": 33,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "12": {
+            "any": 63,
+            "admission": 47,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "16": {
+            "any": 64,
+            "admission": 53,
+            "allContexts": 1,
+            "pair": 0
+          },
+          "32": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 19,
+            "pair": 0
+          }
+        },
+        "retryTriples": {
+          "1": {
+            "any": 7,
+            "admission": 7,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "2": {
+            "any": 20,
+            "admission": 20,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "4": {
+            "any": 33,
+            "admission": 33,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "6": {
+            "any": 46,
+            "admission": 46,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "8": {
+            "any": 59,
+            "admission": 59,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "12": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 1,
+            "pair": 0
+          },
+          "16": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 12,
+            "pair": 0
+          },
+          "32": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 59,
+            "pair": 0
+          }
+        },
+        "retryQuads": {
+          "1": {
+            "any": 7,
+            "admission": 7,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "2": {
+            "any": 16,
+            "admission": 16,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "4": {
+            "any": 34,
+            "admission": 34,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "6": {
+            "any": 46,
+            "admission": 46,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "8": {
+            "any": 59,
+            "admission": 59,
+            "allContexts": 2,
+            "pair": 0
+          },
+          "12": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 4,
+            "pair": 0
+          },
+          "16": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 19,
+            "pair": 0
+          },
+          "32": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 54,
+            "pair": 0
+          }
+        },
+        "frozen": {
+          "1": {
+            "any": 7,
+            "admission": 7,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "2": {
+            "any": 13,
+            "admission": 13,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "4": {
+            "any": 29,
+            "admission": 29,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "6": {
+            "any": 34,
+            "admission": 34,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "8": {
+            "any": 40,
+            "admission": 40,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "12": {
+            "any": 55,
+            "admission": 55,
+            "allContexts": 3,
+            "pair": 1
+          },
+          "16": {
+            "any": 60,
+            "admission": 60,
+            "allContexts": 9,
+            "pair": 5
+          },
+          "32": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 29,
+            "pair": 9
+          }
+        },
+        "input": {
+          "1": {
+            "any": 7,
+            "admission": 7,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "2": {
+            "any": 16,
+            "admission": 16,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "4": {
+            "any": 37,
+            "admission": 37,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "6": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 0,
+            "pair": 1
+          },
+          "8": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 1,
+            "pair": 1
+          },
+          "12": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 13,
+            "pair": 3
+          },
+          "16": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 37,
+            "pair": 3
+          },
+          "32": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 64,
+            "pair": 11
+          }
+        },
+        "local": {
+          "1": {
+            "any": 7,
+            "admission": 7,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "2": {
+            "any": 15,
+            "admission": 15,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "4": {
+            "any": 38,
+            "admission": 38,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "6": {
+            "any": 60,
+            "admission": 60,
+            "allContexts": 0,
+            "pair": 1
+          },
+          "8": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 0,
+            "pair": 1
+          },
+          "12": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 14,
+            "pair": 3
+          },
+          "16": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 64,
+            "pair": 3
+          },
+          "32": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 64,
+            "pair": 11
+          }
+        },
+        "feedback": {
+          "1": {
+            "any": 7,
+            "admission": 7,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "2": {
+            "any": 15,
+            "admission": 15,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "4": {
+            "any": 38,
+            "admission": 38,
+            "allContexts": 15,
+            "pair": 0
+          },
+          "6": {
+            "any": 60,
+            "admission": 60,
+            "allContexts": 38,
+            "pair": 1
+          },
+          "8": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 60,
+            "pair": 2
+          },
+          "12": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 64,
+            "pair": 3
+          },
+          "16": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 64,
+            "pair": 3
+          },
+          "32": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 64,
+            "pair": 11
+          }
+        },
+        "hybrid": {
+          "1": {
+            "any": 7,
+            "admission": 7,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "2": {
+            "any": 16,
+            "admission": 9,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "4": {
+            "any": 30,
+            "admission": 18,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "6": {
+            "any": 45,
+            "admission": 34,
+            "allContexts": 10,
+            "pair": 0
+          },
+          "8": {
+            "any": 52,
+            "admission": 45,
+            "allContexts": 20,
+            "pair": 1
+          },
+          "12": {
+            "any": 63,
+            "admission": 62,
+            "allContexts": 45,
+            "pair": 2
+          },
+          "16": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 62,
+            "pair": 2
+          },
+          "32": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 64,
+            "pair": 5
+          }
+        },
+        "paired": {
+          "1": {
+            "any": 27,
+            "admission": 27,
+            "allContexts": 0,
+            "pair": 0
+          },
+          "2": {
+            "any": 27,
+            "admission": 27,
+            "allContexts": 0,
+            "pair": 15
+          },
+          "4": {
+            "any": 43,
+            "admission": 43,
+            "allContexts": 0,
+            "pair": 29
+          },
+          "6": {
+            "any": 49,
+            "admission": 49,
+            "allContexts": 2,
+            "pair": 37
+          },
+          "8": {
+            "any": 51,
+            "admission": 51,
+            "allContexts": 5,
+            "pair": 44
+          },
+          "12": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 10,
+            "pair": 64
+          },
+          "16": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 21,
+            "pair": 64
+          },
+          "32": {
+            "any": 64,
+            "admission": 64,
+            "allContexts": 45,
+            "pair": 64
+          }
+        }
+      }
+    },
+    "bridge": {
+      "n": 288,
+      "listed": 160,
+      "occupied": 60,
+      "rejected": 208,
+      "claimed": 20,
+      "rendered": 10,
+      "sourceChanged": 10,
+      "modes": {
+        "absent": {
+          "cases": 36,
+          "listed": 20,
+          "claimed": 20,
+          "rendered": 10
+        },
+        "file": {
+          "cases": 36,
+          "listed": 20,
+          "claimed": 0,
+          "rendered": 0
+        },
+        "directory": {
+          "cases": 36,
+          "listed": 20,
+          "claimed": 0,
+          "rendered": 0
+        },
+        "dangling": {
+          "cases": 36,
+          "listed": 20,
+          "claimed": 0,
+          "rendered": 0
+        }
+      },
+      "listCheck": {
+        "queries": 288,
+        "known": 288,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "claimCheck": {
+        "queries": 288,
+        "known": 288,
+        "wrong": 140,
+        "unknown": 0
+      },
+      "matchingClaim": {
+        "queries": 144,
+        "known": 144,
+        "wrong": 60,
+        "unknown": 0
+      },
+      "training": 48,
+      "claimRule": {
+        "unresolved": false,
+        "selected": [
+          "conflictFlag",
+          "entry",
+          "retryable",
+          "target"
+        ],
+        "alternatives": [
+          [
+            "conflictFlag",
+            "entry",
+            "retryable",
+            "target"
+          ],
+          [
+            "conflictFlag",
+            "exists",
+            "retryable",
+            "target"
+          ]
+        ],
+        "entries": 16,
+        "audit": {
+          "queries": 240,
+          "known": 240,
+          "wrong": 0,
+          "unknown": 0
+        }
+      },
+      "renderRule": {
+        "unresolved": false,
+        "selected": [
+          "conflictFlag",
+          "entry",
+          "matches",
+          "retryable",
+          "target"
+        ],
+        "alternatives": [
+          [
+            "conflictFlag",
+            "entry",
+            "matches",
+            "retryable",
+            "target"
+          ],
+          [
+            "conflictFlag",
+            "exists",
+            "matches",
+            "retryable",
+            "target"
+          ]
+        ],
+        "entries": 32,
+        "audit": {
+          "queries": 240,
+          "known": 240,
+          "wrong": 0,
+          "unknown": 0
+        }
+      },
+      "withoutEntry": {
+        "unresolved": false,
+        "selected": [
+          "conflictFlag",
+          "exists",
+          "retryable",
+          "target"
+        ],
+        "alternatives": [
+          [
+            "conflictFlag",
+            "exists",
+            "retryable",
+            "target"
+          ]
+        ],
+        "entries": 16,
+        "audit": {
+          "queries": 240,
+          "known": 240,
+          "wrong": 20,
+          "unknown": 0
+        }
+      },
+      "noSource": {
+        "unresolved": true,
+        "alternatives": []
+      }
+    }
+  }
+}

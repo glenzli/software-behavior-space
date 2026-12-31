@@ -39,4 +39,11 @@
 - [局部学习](experiments/paint/observation/local.mjs)、[选样对照](experiments/paint/observation/active.mjs)、[历史上限](experiments/paint/observation/capacity.mjs)分别记录学习、留出和公式对照的边界。选样阶段只读候选输入。
 - [采集](experiments/paint/observation/collect.mjs)、[存档](experiments/paint/observation/study.mjs)、[复验](experiments/paint/observation/verify.mjs)、[测试](test/observation.test.mjs)与[报告](experiments/paint/observation/report.md)对应第五期。[边界与下一步](docs/limits.md)记录哪些结论还需要跨应用检验。
 
+## Shadow 跨应用检验
+
+- [SBS 入口](scripts/sbs.mjs)分别路由到 [Paint 查询](scripts/paint.mjs)与 [Shadow 查询](experiments/shadow/show.mjs)。输入路径、调用参数和观测保持应用内解释。
+- [协议](experiments/shadow/protocol.md)、[路径](experiments/shadow/cases.mjs)和[采集](experiments/shadow/capture.mjs)界定主试验。[构建器](experiments/shadow/native.mjs)在临时副本编译[队列探针](experiments/shadow/probe.rs)。[桌面构建器](experiments/shadow/bridge.mjs)和[补测](experiments/shadow/bridge.rs)单独核对真实服务入口。
+- [规则与契约](experiments/shadow/model.mjs)、[选样](experiments/shadow/policies.mjs)、[配对](experiments/shadow/pairs.mjs)、[计分](experiments/shadow/score.mjs)将旧版已知信息与新版结果隔开。[补充对照](experiments/shadow/diagnosis.mjs)和[分层核对](experiments/shadow/layers.mjs)标明主试验后的问题。
+- [复算](experiments/shadow/study.mjs)、[复验](experiments/shadow/verify.mjs)和[负对照](test/shadow.test.mjs)对应[第六期报告](experiments/shadow/report.md)。保留真实版本、来源指纹、等调用预算及未检查的边界。
+
 新增应用时先提供独立设计、动作适配器、观测与可复位夹具，再决定是否修改通用模块。应用的保存或恢复策略不进入通用图算法。
