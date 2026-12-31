@@ -1,0 +1,1466 @@
+{
+  "one": {
+    "table": {
+      "features": [
+        "checked@start",
+        "layer@start",
+        "same-revision@start",
+        "toggle-since-start"
+      ],
+      "entries": {
+        "[false,\"Base\",true,false]": {
+          "layer": "Base",
+          "checked": false,
+          "dirty": false
+        },
+        "[true,\"B\",true,false]": {
+          "layer": "B",
+          "checked": true,
+          "dirty": false
+        },
+        "[false,\"B\",true,false]": {
+          "layer": "B",
+          "checked": false,
+          "dirty": false
+        },
+        "[true,\"Base\",true,false]": {
+          "layer": "Base",
+          "checked": true,
+          "dirty": false
+        },
+        "[false,\"Base\",false,false]": {
+          "layer": "Base",
+          "checked": false,
+          "dirty": true
+        },
+        "[false,\"Base\",true,true]": {
+          "layer": "Base",
+          "checked": false,
+          "dirty": true
+        },
+        "[false,\"B\",false,false]": {
+          "layer": "B",
+          "checked": false,
+          "dirty": true
+        },
+        "[false,\"B\",true,true]": {
+          "layer": "B",
+          "checked": false,
+          "dirty": true
+        },
+        "[true,\"Base\",false,false]": {
+          "layer": "Base",
+          "checked": true,
+          "dirty": true
+        },
+        "[true,\"Base\",true,true]": {
+          "layer": "Base",
+          "checked": true,
+          "dirty": true
+        },
+        "[false,\"Base\",false,true]": {
+          "layer": "Base",
+          "checked": false,
+          "dirty": true
+        },
+        "[true,\"B\",false,false]": {
+          "layer": "B",
+          "checked": true,
+          "dirty": true
+        },
+        "[true,\"B\",true,true]": {
+          "layer": "B",
+          "checked": true,
+          "dirty": true
+        },
+        "[false,\"B\",false,true]": {
+          "layer": "B",
+          "checked": false,
+          "dirty": true
+        },
+        "[true,\"Base\",false,true]": {
+          "layer": "Base",
+          "checked": true,
+          "dirty": true
+        },
+        "[true,\"B\",false,true]": {
+          "layer": "B",
+          "checked": true,
+          "dirty": true
+        }
+      }
+    },
+    "fit": {
+      "selected": [
+        "checked@start",
+        "layer@start",
+        "same-revision@start",
+        "toggle-since-start"
+      ],
+      "steps": [
+        {
+          "pair": [
+            {
+              "path": [
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": false
+              }
+            },
+            {
+              "path": [
+                "edit",
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "B",
+                "checked": false,
+                "dirty": false
+              }
+            }
+          ],
+          "split": [
+            "layer@edit",
+            "checked@edit",
+            "dirty@edit",
+            "undo@edit",
+            "redo@edit",
+            "pending@edit",
+            "start-since-edit",
+            "same-revision@edit",
+            "layer@start",
+            "dirty@start",
+            "undo@start",
+            "count(edit)>=1"
+          ],
+          "selected": [
+            "layer@edit"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "edit",
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "B",
+                "checked": false,
+                "dirty": false
+              }
+            },
+            {
+              "path": [
+                "start",
+                "edit",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": true
+              }
+            }
+          ],
+          "split": [
+            "pending@edit",
+            "start-since-edit",
+            "layer@start",
+            "dirty@start",
+            "undo@start",
+            "edit-since-start",
+            "same-revision@start"
+          ],
+          "selected": [
+            "pending@edit"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": false
+              }
+            },
+            {
+              "path": [
+                "start",
+                "toggle",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": true
+              }
+            }
+          ],
+          "split": [
+            "layer@toggle",
+            "checked@toggle",
+            "dirty@toggle",
+            "undo@toggle",
+            "redo@toggle",
+            "pending@toggle",
+            "same-revision@toggle",
+            "toggle-since-start",
+            "count(toggle)>=1"
+          ],
+          "selected": [
+            "layer@toggle",
+            "pending@edit"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "start",
+                "toggle",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": true
+              }
+            },
+            {
+              "path": [
+                "toggle",
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": true,
+                "dirty": false
+              }
+            }
+          ],
+          "split": [
+            "pending@toggle",
+            "start-since-toggle",
+            "checked@start",
+            "dirty@start",
+            "toggle-since-start"
+          ],
+          "selected": [
+            "pending@edit",
+            "pending@toggle"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "edit",
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "B",
+                "checked": false,
+                "dirty": false
+              }
+            },
+            {
+              "path": [
+                "edit",
+                "edit",
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": false
+              }
+            }
+          ],
+          "split": [
+            "layer@edit",
+            "layer@start",
+            "count(edit)>=2"
+          ],
+          "selected": [
+            "layer@start",
+            "pending@toggle"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": false
+              }
+            },
+            {
+              "path": [
+                "start",
+                "edit",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": true
+              }
+            }
+          ],
+          "split": [
+            "layer@edit",
+            "checked@edit",
+            "dirty@edit",
+            "undo@edit",
+            "redo@edit",
+            "pending@edit",
+            "same-revision@edit",
+            "edit-since-start",
+            "same-revision@start",
+            "count(edit)>=1"
+          ],
+          "selected": [
+            "layer@edit",
+            "pending@edit",
+            "pending@toggle"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "edit",
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "B",
+                "checked": false,
+                "dirty": false
+              }
+            },
+            {
+              "path": [
+                "edit",
+                "start",
+                "undo",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "B",
+                "checked": false,
+                "dirty": true
+              }
+            }
+          ],
+          "split": [
+            "undo-since-edit",
+            "same-revision@edit",
+            "layer@undo",
+            "checked@undo",
+            "dirty@undo",
+            "undo@undo",
+            "redo@undo",
+            "pending@undo",
+            "same-revision@undo",
+            "undo-since-start",
+            "same-revision@start",
+            "count(undo)>=1"
+          ],
+          "selected": [
+            "layer@edit",
+            "pending@toggle",
+            "same-revision@start"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "start",
+                "edit",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": true
+              }
+            },
+            {
+              "path": [
+                "edit",
+                "start",
+                "undo",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "B",
+                "checked": false,
+                "dirty": true
+              }
+            }
+          ],
+          "split": [
+            "pending@edit",
+            "undo-since-edit",
+            "start-since-edit",
+            "same-revision@edit",
+            "layer@undo",
+            "checked@undo",
+            "dirty@undo",
+            "undo@undo",
+            "redo@undo",
+            "pending@undo",
+            "same-revision@undo",
+            "layer@start",
+            "dirty@start",
+            "undo@start",
+            "edit-since-start",
+            "undo-since-start",
+            "count(undo)>=1"
+          ],
+          "selected": [
+            "layer@start",
+            "pending@toggle",
+            "same-revision@edit"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "start",
+                "edit",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": true
+              }
+            },
+            {
+              "path": [
+                "edit",
+                "edit",
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": false
+              }
+            }
+          ],
+          "split": [
+            "layer@edit",
+            "pending@edit",
+            "start-since-edit",
+            "dirty@start",
+            "undo@start",
+            "edit-since-start",
+            "same-revision@start",
+            "count(edit)>=2"
+          ],
+          "selected": [
+            "layer@start",
+            "pending@toggle",
+            "same-revision@start"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "start",
+                "toggle",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": true
+              }
+            },
+            {
+              "path": [
+                "toggle",
+                "start",
+                "toggle",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": true,
+                "dirty": true
+              }
+            }
+          ],
+          "split": [
+            "checked@toggle",
+            "checked@start",
+            "dirty@start",
+            "count(toggle)>=2"
+          ],
+          "selected": [
+            "checked@toggle",
+            "dirty@start",
+            "layer@edit",
+            "undo-since-edit"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "edit",
+                "edit",
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": false
+              }
+            },
+            {
+              "path": [
+                "edit",
+                "start",
+                "edit",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "B",
+                "checked": false,
+                "dirty": true
+              }
+            }
+          ],
+          "split": [
+            "pending@edit",
+            "start-since-edit",
+            "layer@start",
+            "edit-since-start",
+            "same-revision@start"
+          ],
+          "selected": [
+            "checked@toggle",
+            "dirty@start",
+            "layer@edit",
+            "same-revision@start"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "edit",
+                "start",
+                "toggle",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "B",
+                "checked": false,
+                "dirty": true
+              }
+            },
+            {
+              "path": [
+                "edit",
+                "toggle",
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "B",
+                "checked": true,
+                "dirty": false
+              }
+            }
+          ],
+          "split": [
+            "pending@toggle",
+            "start-since-toggle",
+            "checked@start",
+            "toggle-since-start"
+          ],
+          "selected": [
+            "dirty@start",
+            "layer@edit",
+            "pending@toggle",
+            "same-revision@start"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "toggle",
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": true,
+                "dirty": false
+              }
+            },
+            {
+              "path": [
+                "toggle",
+                "toggle",
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": false
+              }
+            }
+          ],
+          "split": [
+            "checked@toggle",
+            "checked@start",
+            "count(toggle)>=2"
+          ],
+          "selected": [
+            "checked@toggle",
+            "layer@start",
+            "pending@toggle",
+            "same-revision@start"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "start",
+                "toggle",
+                "toggle",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": true
+              }
+            },
+            {
+              "path": [
+                "toggle",
+                "start",
+                "toggle",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": true,
+                "dirty": true
+              }
+            }
+          ],
+          "split": [
+            "checked@start",
+            "dirty@start"
+          ],
+          "selected": [
+            "checked@start",
+            "layer@start",
+            "layer@toggle",
+            "same-revision@start"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "toggle",
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": true,
+                "dirty": false
+              }
+            },
+            {
+              "path": [
+                "toggle",
+                "start",
+                "toggle",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": true,
+                "dirty": true
+              }
+            }
+          ],
+          "split": [
+            "checked@toggle",
+            "pending@toggle",
+            "start-since-toggle",
+            "toggle-since-start",
+            "count(toggle)>=2"
+          ],
+          "selected": [
+            "checked@start",
+            "checked@toggle",
+            "layer@start",
+            "same-revision@start"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "start",
+                "toggle",
+                "toggle",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": true
+              }
+            },
+            {
+              "path": [
+                "toggle",
+                "toggle",
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": false
+              }
+            }
+          ],
+          "split": [
+            "pending@toggle",
+            "start-since-toggle",
+            "dirty@start",
+            "toggle-since-start"
+          ],
+          "selected": [
+            "checked@start",
+            "layer@start",
+            "pending@toggle",
+            "same-revision@start"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "toggle",
+                "start",
+                "toggle",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": true,
+                "dirty": true
+              }
+            },
+            {
+              "path": [
+                "start",
+                "toggle",
+                "ok",
+                "start",
+                "ok"
+              ],
+              "state": null,
+              "value": {
+                "layer": "Base",
+                "checked": true,
+                "dirty": false
+              }
+            }
+          ],
+          "split": [
+            "checked@toggle",
+            "start-since-toggle",
+            "ok-since-toggle",
+            "toggle-since-start",
+            "layer@ok",
+            "checked@ok",
+            "dirty@ok",
+            "undo@ok",
+            "redo@ok",
+            "pending@ok",
+            "start-since-ok",
+            "same-revision@ok",
+            "count(toggle)>=2",
+            "count(start)>=2",
+            "count(ok)>=1"
+          ],
+          "selected": [
+            "checked@start",
+            "layer@start",
+            "same-revision@start",
+            "toggle-since-start"
+          ]
+        }
+      ],
+      "unresolved": null,
+      "alternatives": [
+        [
+          "checked@start",
+          "layer@start",
+          "same-revision@start",
+          "toggle-since-start"
+        ]
+      ]
+    },
+    "factors": {
+      "layer": {
+        "alternatives": [
+          [
+            "layer@start"
+          ]
+        ],
+        "table": {
+          "features": [
+            "layer@start"
+          ],
+          "entries": {
+            "[\"Base\"]": "Base",
+            "[\"B\"]": "B"
+          }
+        }
+      },
+      "checked": {
+        "alternatives": [
+          [
+            "checked@start"
+          ]
+        ],
+        "table": {
+          "features": [
+            "checked@start"
+          ],
+          "entries": {
+            "[false]": false,
+            "[true]": true
+          }
+        }
+      },
+      "dirty": {
+        "alternatives": [
+          [
+            "same-revision@start",
+            "toggle-since-start"
+          ]
+        ],
+        "table": {
+          "features": [
+            "same-revision@start",
+            "toggle-since-start"
+          ],
+          "entries": {
+            "[true,false]": false,
+            "[false,false]": true,
+            "[true,true]": true,
+            "[false,true]": true
+          }
+        }
+      }
+    },
+    "individual": {
+      "queries": 5522,
+      "known": 5522,
+      "wrong": 0,
+      "unknown": 0
+    },
+    "train": {
+      "rows": 349,
+      "groups": 16,
+      "mixed": 0,
+      "singletons": 0,
+      "pairs": 5267,
+      "conflicts": 0,
+      "wrong": 0
+    },
+    "test": {
+      "rows": 5522,
+      "groups": 16,
+      "mixed": 0,
+      "singletons": 0,
+      "pairs": 1239447,
+      "conflicts": 0,
+      "wrong": 0
+    },
+    "prediction": {
+      "queries": 5522,
+      "known": 5522,
+      "wrong": 0,
+      "unknown": 0
+    }
+  },
+  "two": {
+    "cost": {
+      "train": 1647,
+      "test": 6640
+    },
+    "before": {
+      "train": {
+        "rows": 245,
+        "groups": 42,
+        "mixed": 6,
+        "singletons": 7,
+        "pairs": 1592,
+        "conflicts": 59,
+        "wrong": 7
+      },
+      "test": {
+        "rows": 830,
+        "groups": 36,
+        "mixed": 4,
+        "singletons": 1,
+        "pairs": 20445,
+        "conflicts": 1408,
+        "wrong": 32
+      },
+      "example": [
+        {
+          "path": [
+            "start",
+            "edit",
+            "ok",
+            "undo"
+          ],
+          "state": {
+            "layer": "B",
+            "checked": false,
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": true
+          },
+          "value": {
+            "layer": "Base",
+            "checked": false,
+            "dirty": true,
+            "afterUndo": false
+          }
+        },
+        {
+          "path": [
+            "start",
+            "edit",
+            "edit",
+            "edit",
+            "ok",
+            "undo"
+          ],
+          "state": {
+            "layer": "B",
+            "checked": false,
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": true
+          },
+          "value": {
+            "layer": "Base",
+            "checked": false,
+            "dirty": true,
+            "afterUndo": true
+          }
+        }
+      ]
+    },
+    "fit": {
+      "selected": [
+        "revision(-1)@start"
+      ],
+      "steps": [
+        {
+          "pair": [
+            {
+              "path": [
+                "start",
+                "edit",
+                "ok",
+                "undo"
+              ],
+              "state": [
+                false,
+                "Base",
+                false,
+                false
+              ],
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": true,
+                "afterUndo": false
+              }
+            },
+            {
+              "path": [
+                "start",
+                "edit",
+                "edit",
+                "ok",
+                "undo"
+              ],
+              "state": [
+                false,
+                "Base",
+                false,
+                false
+              ],
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": true,
+                "afterUndo": true
+              }
+            }
+          ],
+          "split": [
+            "layer@edit",
+            "revision(-1)@start",
+            "count(edit)>=2"
+          ],
+          "selected": [
+            "layer@edit"
+          ]
+        },
+        {
+          "pair": [
+            {
+              "path": [
+                "start",
+                "edit",
+                "ok",
+                "undo"
+              ],
+              "state": [
+                false,
+                "Base",
+                false,
+                false
+              ],
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": true,
+                "afterUndo": false
+              }
+            },
+            {
+              "path": [
+                "start",
+                "edit",
+                "edit",
+                "edit",
+                "ok",
+                "undo"
+              ],
+              "state": [
+                false,
+                "Base",
+                false,
+                false
+              ],
+              "value": {
+                "layer": "Base",
+                "checked": false,
+                "dirty": true,
+                "afterUndo": true
+              }
+            }
+          ],
+          "split": [
+            "revision(-1)@start",
+            "count(edit)>=2",
+            "count(edit)>=3"
+          ],
+          "selected": [
+            "revision(-1)@start"
+          ]
+        }
+      ],
+      "unresolved": null,
+      "alternatives": [
+        [
+          "revision(-1)@start"
+        ]
+      ]
+    },
+    "table": {
+      "features": [
+        "checked@start",
+        "layer@start",
+        "same-revision@start",
+        "toggle-since-start",
+        "revision(-1)@start"
+      ],
+      "entries": {
+        "[false,\"B\",true,false,false]": {
+          "layer": "B",
+          "checked": false,
+          "dirty": false,
+          "afterUndo": true
+        },
+        "[false,\"Base\",false,false,true]": {
+          "layer": "Base",
+          "checked": false,
+          "dirty": true,
+          "afterUndo": false
+        },
+        "[false,\"Base\",true,false,false]": {
+          "layer": "Base",
+          "checked": false,
+          "dirty": false,
+          "afterUndo": true
+        },
+        "[true,\"B\",true,false,false]": {
+          "layer": "B",
+          "checked": true,
+          "dirty": false,
+          "afterUndo": true
+        },
+        "[false,\"B\",false,false,true]": {
+          "layer": "B",
+          "checked": false,
+          "dirty": true,
+          "afterUndo": false
+        },
+        "[false,\"B\",true,true,false]": {
+          "layer": "B",
+          "checked": false,
+          "dirty": true,
+          "afterUndo": true
+        },
+        "[true,\"Base\",false,false,true]": {
+          "layer": "Base",
+          "checked": true,
+          "dirty": true,
+          "afterUndo": false
+        },
+        "[false,\"Base\",false,false,false]": {
+          "layer": "Base",
+          "checked": false,
+          "dirty": true,
+          "afterUndo": true
+        },
+        "[false,\"Base\",false,true,true]": {
+          "layer": "Base",
+          "checked": false,
+          "dirty": true,
+          "afterUndo": true
+        },
+        "[true,\"Base\",true,false,false]": {
+          "layer": "Base",
+          "checked": true,
+          "dirty": false,
+          "afterUndo": true
+        },
+        "[false,\"Base\",true,true,false]": {
+          "layer": "Base",
+          "checked": false,
+          "dirty": true,
+          "afterUndo": true
+        },
+        "[true,\"B\",false,false,true]": {
+          "layer": "B",
+          "checked": true,
+          "dirty": true,
+          "afterUndo": false
+        },
+        "[true,\"B\",true,true,false]": {
+          "layer": "B",
+          "checked": true,
+          "dirty": true,
+          "afterUndo": true
+        },
+        "[false,\"B\",false,false,false]": {
+          "layer": "B",
+          "checked": false,
+          "dirty": true,
+          "afterUndo": true
+        },
+        "[false,\"B\",false,true,true]": {
+          "layer": "B",
+          "checked": false,
+          "dirty": true,
+          "afterUndo": true
+        },
+        "[true,\"Base\",false,false,false]": {
+          "layer": "Base",
+          "checked": true,
+          "dirty": true,
+          "afterUndo": true
+        },
+        "[true,\"Base\",false,true,true]": {
+          "layer": "Base",
+          "checked": true,
+          "dirty": true,
+          "afterUndo": true
+        },
+        "[false,\"Base\",false,true,false]": {
+          "layer": "Base",
+          "checked": false,
+          "dirty": true,
+          "afterUndo": true
+        },
+        "[true,\"Base\",true,true,false]": {
+          "layer": "Base",
+          "checked": true,
+          "dirty": true,
+          "afterUndo": true
+        },
+        "[true,\"B\",false,false,false]": {
+          "layer": "B",
+          "checked": true,
+          "dirty": true,
+          "afterUndo": true
+        },
+        "[true,\"B\",false,true,true]": {
+          "layer": "B",
+          "checked": true,
+          "dirty": true,
+          "afterUndo": true
+        },
+        "[false,\"B\",false,true,false]": {
+          "layer": "B",
+          "checked": false,
+          "dirty": true,
+          "afterUndo": true
+        },
+        "[true,\"Base\",false,true,false]": {
+          "layer": "Base",
+          "checked": true,
+          "dirty": true,
+          "afterUndo": true
+        }
+      }
+    },
+    "factors": {
+      "layer": {
+        "alternatives": [
+          [
+            "layer@start"
+          ]
+        ],
+        "table": {
+          "features": [
+            "layer@start"
+          ],
+          "entries": {
+            "[\"B\"]": "B",
+            "[\"Base\"]": "Base"
+          }
+        }
+      },
+      "checked": {
+        "alternatives": [
+          [
+            "checked@start"
+          ]
+        ],
+        "table": {
+          "features": [
+            "checked@start"
+          ],
+          "entries": {
+            "[false]": false,
+            "[true]": true
+          }
+        }
+      },
+      "dirty": {
+        "alternatives": [
+          [
+            "same-revision@start",
+            "toggle-since-start"
+          ]
+        ],
+        "table": {
+          "features": [
+            "same-revision@start",
+            "toggle-since-start"
+          ],
+          "entries": {
+            "[true,false]": false,
+            "[false,false]": true,
+            "[true,true]": true,
+            "[false,true]": true
+          }
+        }
+      },
+      "afterUndo": {
+        "alternatives": [
+          [
+            "revision(-1)@start",
+            "toggle-since-start"
+          ]
+        ],
+        "table": {
+          "features": [
+            "revision(-1)@start",
+            "toggle-since-start"
+          ],
+          "entries": {
+            "[false,false]": true,
+            "[true,false]": false,
+            "[false,true]": true,
+            "[true,true]": true
+          }
+        }
+      }
+    },
+    "individual": {
+      "queries": 830,
+      "known": 830,
+      "wrong": 0,
+      "unknown": 0
+    },
+    "after": {
+      "train": {
+        "rows": 245,
+        "groups": 23,
+        "mixed": 0,
+        "singletons": 0,
+        "pairs": 2213,
+        "conflicts": 0,
+        "wrong": 0
+      },
+      "test": {
+        "rows": 830,
+        "groups": 20,
+        "mixed": 0,
+        "singletons": 0,
+        "pairs": 29952,
+        "conflicts": 0,
+        "wrong": 0
+      },
+      "prediction": {
+        "queries": 830,
+        "known": 818,
+        "wrong": 0,
+        "unknown": 12
+      }
+    }
+  },
+  "frozen": {
+    "completion": {
+      "actions": 167616,
+      "joint": {
+        "queries": 18624,
+        "known": 18624,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "factored": {
+        "queries": 18624,
+        "known": 18624,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "partition": {
+        "rows": 18624,
+        "groups": 14,
+        "mixed": 0,
+        "singletons": 0,
+        "pairs": 16562076,
+        "conflicts": 0,
+        "wrong": 0
+      }
+    },
+    "undo": {
+      "actions": 32004,
+      "joint": {
+        "queries": 3556,
+        "known": 3508,
+        "wrong": 0,
+        "unknown": 48
+      },
+      "factored": {
+        "queries": 3556,
+        "known": 3556,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "partition": {
+        "rows": 3556,
+        "groups": 20,
+        "mixed": 0,
+        "singletons": 0,
+        "pairs": 510578,
+        "conflicts": 0,
+        "wrong": 0
+      }
+    }
+  }
+}

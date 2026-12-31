@@ -1,0 +1,90 @@
+# 行为晶体 · Behavior Crystal
+
+当软件可以被整块重写，哪些用户承诺还成立，哪些需要重新验收？
+
+本项目把一条承诺落实为可执行的操作、可独立核对的结果和有边界的证据。第一阶段选择 Paint 的保存、撤销和草稿恢复。我们用同一组真实组件切换不同的调度与故障约束，测量按行为合并状态能省多少工作，设计变化会破坏哪些合并，以及旧证据还能用多少。
+
+- **[围绕一个软件怎样建立行为层级，怎样用于设计与验收](docs/software.md)**
+- **[Paint 第四期 · 从源码自动发现图层和蒙版行为](experiments/paint/discovery/report.md)**
+- [Paint 第三期 · 七个真实版本之间，旧规则还能用多少](experiments/paint/versions/report.md)
+- [Paint 第二期 · 从反例找遗漏的状态，与三元组测试比较](experiments/paint/refinement/report.md)
+- [Paint 第一期结果与下一步判断](experiments/paint/report.md)
+- [研究方向与退出条件](docs/research.md)
+- [系统设计与正确性边界](docs/system.md)
+- [Paint 实验协议](experiments/paint/protocol.md)
+- [代码导航](SKELETON.md)
+
+**工作约定**　所有实验、适配器和报告留在本目录。只读加载同机 Paint 源码。所有样本从空白文档生成，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 一个蒙版按钮为什么不能直接禁用
+
+图层行的蒙版按钮承担两件事。普通点击请求编辑，⌘ 点击把蒙版载入选区。切换目标图层和父组的可见性及锁定状态后，16 种组合中有 15 种不能进入编辑，却仍可载入。直接禁用整颗按钮会让两种能力一起消失。
+
+```sh
+npm run crystal -- mask
+npm run crystal -- impact visible
+npm run crystal -- diff --ref=06ae83d
+npm run crystal -- action 蒙版羽化 --ref=a506f02
+```
+
+这些查询读取本地存档。它们分别从验收承诺、状态字段、版本变化和具体动作进入同一份证据。运行 `npm run crystal -- list` 可查看采集时工作树的动作名。下面一条命令会在指纹匹配的真实组件上依次尝试普通点击和 ⌘ 点击。
+
+```sh
+npm run crystal -- replay 图层属性 编辑蒙版/添加蒙版 完成蒙版编辑 解锁/锁定 编辑蒙版 ⌘编辑蒙版
+```
+
+## 同样的操作，下一版还成立吗
+
+运行 `npm run contrast:versions`。例如在草稿开始写入后马上改名，旧版放弃这次写入，后续版本会追写到最新内容。再往后两次改动换了草稿协议，同一问题的答案仍相同。
+
+七个真实提交中，旧规则有 70/84 次能原样沿用。共同输入的 5 项变化，三元组和迁移方法都找到了。另有 9 项只在新增输入上失效。迁移必须主动询问新增输入，单测旧代表会漏掉这 9 项。[第三期报告](experiments/paint/versions/report.md)列出了所有测量口径和成本。
+
+## 三元组一样，保存结果也一样吗
+
+运行 `npm run contrast`。两条九步路径各覆盖完全相同的 26 个有序三元组。保存结束前六项读数都相同，文件里的图层都叫 B。第一条撤销回保存起点，第二条在新分支上又得到了同名的 B。只有第二条仍显示未保存。
+
+第二期让程序从可观察的历史中挑选能区分反例的字段，再用更长的路径检查。当前建议用三元组和四元组安排广泛测试，把反例用于修正模型和保留短回归用例。实验按[正常编辑和注入对照](experiments/paint/refinement/protocol.md)分别计分。
+
+## 五步看清一个反例
+
+两次改名依次得到 L1 和 L2。两条路径在保存结束时都停在 L2。第一条保存的是 L1，撤销后正好回到已保存版本。第二条保存的是初始版本，撤销后仍有未保存的修改。
+
+```sh
+npm run replay -- background edit start edit ok undo
+npm run replay -- background start edit edit ok undo
+```
+
+输出逐步列出契约预期和真实组件观测。下面这条命令让一次性夹具错误地把当前版本标为已保存，演示如何定位首次分叉。
+
+```sh
+npm run replay -- background start edit ok --fault=ack-current
+```
+
+## 复验
+
+本机使用 Node 24。模型及证据检查仅使用 Node 内置模块。组件回放默认加载相邻的 `../paint` 工作树及其现有 `node_modules`，可用 `PAINT_ROOT` 指定另一份可信的 Paint 仓库。历史试验还需要该仓库中的两个 Git 对象。没有在本项目安装 npm 依赖的步骤。
+
+| 命令 | 用途 |
+|---|---|
+| `npm run model` | 不加载 Paint，输出小模型、规模变化、反例和增量对照 |
+| `npm test` | 独立穷举核对签名、证据失效和组件测试 |
+| `npm run crystal` | 从五条暂定承诺查看第四期结果、反例和设计推演 |
+| `npm run discover` | 读取五个固定提交和当前工作树，用 Paint 已安装的 TypeScript 编译受控组件，结果另存到新的 `runs/discovery-*` |
+| `npm run verify:discovery` | 离线重算[第四期存档](experiments/paint/discovery/evidence/manifest.json)。加 `-- --historical` 重采五个提交，加 `-- --live` 还核对工作树 |
+| `npm run experiment` | 重跑三套设计、计时和故障对照，每次写到新的 `runs/paint-*` 目录 |
+| `npm run contrast:versions` | 直接对照七版的保存、草稿、撤销和画风候选 |
+| `npm run evolve` | 读取七个 Git 对象，独立采集、选路并实际重跑八套方法，另存至新的 `runs/versions-*` |
+| `npm run verify:versions` | 从[第三期存档](experiments/paint/versions/evidence/manifest.json)复算。加 `-- --live` 重放七版套件和文件互读 |
+| `npm run forecast` | 用最后一版冻结规则核对当前工作树，要求动作能力一致，输出到新的 `runs/forecast-*` |
+| `npm run verify:forecast` | 离线复算[第三期工作树附录](experiments/paint/versions/forecast/forecast.json) |
+| `npm run contrast` | 在真实组件上复现第二期的两条同三元组路径，显示查表预测和实测结果 |
+| `npm run refine` | 重跑第二期，输出到新的 `runs/refinement-*` 目录。复用一期的首错表，需要原 Paint 指纹 |
+| `npm run verify:refinement -- --current` | 对照当前 Paint，重算[第二期存档](experiments/paint/refinement/evidence/manifest.json)中的分组、反例、套件和分数。仅离线复算可省去 `-- --current` |
+| `npm run history` | 从 Git 对象加载相邻两版源码并重跑，结果输出到标准输出 |
+| `npm run native` | 用本地 Rust 及 Cargo 离线缓存，在临时目录核对原生草稿存储 |
+| `npm run verify` | 校验 [存档](experiments/paint/evidence/manifest.json)，重建图、路径、覆盖计数和故障分数 |
+| `npm run verify -- --current` | 额外比较存档与当前 Paint 文件的指纹。出现漂移应另做新实验 |
+
+每次主实验只在全部检查完成后生成 `manifest.json`。旧证据不会被自动覆盖。Node 的 TypeScript 变换仍会打印实验性功能提示。历史组件与原生存储是独立验证层，均不启动桌面窗口。
+
+第三期采集时，当前 Paint 工作树已有五个文件与前两期存档不同。前两期的离线复验仍可执行。二期的 `contrast`、`refine` 和要求 `--current` 的检查都需要匹配旧指纹。第三期的历史实验直接读取固定提交，不依赖当前 Paint 源码和旧快照相同。

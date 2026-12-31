@@ -1,0 +1,27 @@
+{
+  "name": "behavior-crystal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --experimental-transform-types --test test/*.test.mjs",
+    "discover": "node experiments/paint/discovery/run.mjs",
+    "crystal": "node scripts/crystal.mjs",
+    "verify:discovery": "node scripts/verify-discovery.mjs",
+    "verify": "node scripts/verify.mjs",
+    "refine": "node --experimental-transform-types experiments/paint/refinement/run.mjs",
+    "contrast": "node --experimental-transform-types experiments/paint/refinement/replay.mjs",
+    "verify:refinement": "node scripts/verify-refinement.mjs",
+    "evolve": "node experiments/paint/versions/run.mjs",
+    "verify:versions": "node scripts/verify-versions.mjs",
+    "contrast:versions": "node --experimental-transform-types scripts/version-contrast.mjs",
+    "forecast": "node --experimental-transform-types scripts/version-forecast.mjs",
+    "verify:forecast": "node scripts/version-forecast.mjs --check",
+    "model": "node experiments/paint/model-report.mjs",
+    "history": "node --experimental-transform-types experiments/paint/history.mjs",
+    "experiment": "node --experimental-transform-types experiments/paint/run.mjs",
+    "replay": "node --experimental-transform-types experiments/paint/replay.mjs",
+    "native": "node --experimental-transform-types experiments/paint/native/run.mjs"
+  }
+}

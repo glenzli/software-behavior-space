@@ -1,0 +1,3360 @@
+{
+  "names": [
+    "ack-current",
+    "write-current",
+    "drop-redo",
+    "clear-draft",
+    "fail-mark",
+    "lose-draft",
+    "retry-mark",
+    "third-save",
+    "retry-draft"
+  ],
+  "feasible": 512,
+  "sites": {
+    "0": {
+      "costs": {
+        "executed": 2168,
+        "extra": 3,
+        "extraActions": 17,
+        "extraExecuted": 17,
+        "observed": 437,
+        "divergent": 20
+      },
+      "fits": {
+        "ok": {
+          "first": {
+            "selected": [],
+            "steps": [],
+            "unresolved": null,
+            "alternatives": [
+              []
+            ]
+          },
+          "fit": {
+            "selected": [],
+            "steps": [],
+            "unresolved": null,
+            "alternatives": [
+              []
+            ]
+          },
+          "before": {
+            "rows": 61,
+            "groups": 20,
+            "mixed": 0,
+            "singletons": 7,
+            "pairs": 120,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "after": {
+            "rows": 61,
+            "groups": 20,
+            "mixed": 0,
+            "singletons": 7,
+            "pairs": 120,
+            "conflicts": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "1": {
+      "costs": {
+        "executed": 2168,
+        "extra": 3,
+        "extraActions": 17,
+        "extraExecuted": 17,
+        "observed": 437,
+        "divergent": 20
+      },
+      "fits": {
+        "ok": {
+          "first": {
+            "selected": [],
+            "steps": [],
+            "unresolved": null,
+            "alternatives": [
+              []
+            ]
+          },
+          "fit": {
+            "selected": [],
+            "steps": [],
+            "unresolved": null,
+            "alternatives": [
+              []
+            ]
+          },
+          "before": {
+            "rows": 61,
+            "groups": 20,
+            "mixed": 0,
+            "singletons": 7,
+            "pairs": 120,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "after": {
+            "rows": 61,
+            "groups": 20,
+            "mixed": 0,
+            "singletons": 7,
+            "pairs": 120,
+            "conflicts": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "2": {
+      "costs": {
+        "executed": 2219,
+        "extra": 1,
+        "extraActions": 7,
+        "extraExecuted": 7,
+        "observed": 473,
+        "divergent": 12
+      },
+      "fits": {
+        "redo": {
+          "first": {
+            "selected": [
+              "count(ok)>=1"
+            ],
+            "steps": [
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "edit",
+                      "undo",
+                      "redo"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base",
+                        "L1"
+                      ],
+                      "cursor": 0,
+                      "edits": 1,
+                      "saved": "Base",
+                      "pending": null,
+                      "draft": null
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "edit",
+                      "undo",
+                      "start",
+                      "ok",
+                      "redo"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base",
+                        "L1"
+                      ],
+                      "cursor": 0,
+                      "edits": 1,
+                      "saved": "Base",
+                      "pending": null,
+                      "draft": null
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(start)>=1",
+                  "count(ok)>=1"
+                ],
+                "selected": [
+                  "count(start)>=1"
+                ]
+              },
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "edit",
+                      "undo",
+                      "start",
+                      "fail",
+                      "redo"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base",
+                        "L1"
+                      ],
+                      "cursor": 0,
+                      "edits": 1,
+                      "saved": "Base",
+                      "pending": null,
+                      "draft": null
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "edit",
+                      "undo",
+                      "start",
+                      "ok",
+                      "redo"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base",
+                        "L1"
+                      ],
+                      "cursor": 0,
+                      "edits": 1,
+                      "saved": "Base",
+                      "pending": null,
+                      "draft": null
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(ok)>=1",
+                  "count(fail)>=1"
+                ],
+                "selected": [
+                  "count(ok)>=1"
+                ]
+              }
+            ],
+            "unresolved": null,
+            "alternatives": [
+              [
+                "count(ok)>=1"
+              ]
+            ]
+          },
+          "fit": {
+            "selected": [
+              "count(ok)>=1"
+            ],
+            "steps": [
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "edit",
+                      "undo",
+                      "redo"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base",
+                        "L1"
+                      ],
+                      "cursor": 0,
+                      "edits": 1,
+                      "saved": "Base",
+                      "pending": null,
+                      "draft": null
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "edit",
+                      "undo",
+                      "start",
+                      "ok",
+                      "redo"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base",
+                        "L1"
+                      ],
+                      "cursor": 0,
+                      "edits": 1,
+                      "saved": "Base",
+                      "pending": null,
+                      "draft": null
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(start)>=1",
+                  "count(ok)>=1"
+                ],
+                "selected": [
+                  "count(start)>=1"
+                ]
+              },
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "edit",
+                      "undo",
+                      "start",
+                      "fail",
+                      "redo"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base",
+                        "L1"
+                      ],
+                      "cursor": 0,
+                      "edits": 1,
+                      "saved": "Base",
+                      "pending": null,
+                      "draft": null
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "edit",
+                      "undo",
+                      "start",
+                      "ok",
+                      "redo"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base",
+                        "L1"
+                      ],
+                      "cursor": 0,
+                      "edits": 1,
+                      "saved": "Base",
+                      "pending": null,
+                      "draft": null
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(ok)>=1",
+                  "count(fail)>=1"
+                ],
+                "selected": [
+                  "count(ok)>=1"
+                ]
+              }
+            ],
+            "unresolved": null,
+            "alternatives": [
+              [
+                "count(ok)>=1"
+              ]
+            ]
+          },
+          "before": {
+            "rows": 54,
+            "groups": 18,
+            "mixed": 2,
+            "singletons": 10,
+            "pairs": 155,
+            "conflicts": 53,
+            "wrong": 9
+          },
+          "after": {
+            "rows": 54,
+            "groups": 20,
+            "mixed": 0,
+            "singletons": 11,
+            "pairs": 102,
+            "conflicts": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "3": {
+      "costs": {
+        "executed": 2203,
+        "extra": 3,
+        "extraActions": 17,
+        "extraExecuted": 17,
+        "observed": 458,
+        "divergent": 16
+      },
+      "fits": {
+        "ok": {
+          "first": {
+            "selected": [],
+            "steps": [],
+            "unresolved": null,
+            "alternatives": [
+              []
+            ]
+          },
+          "fit": {
+            "selected": [],
+            "steps": [],
+            "unresolved": null,
+            "alternatives": [
+              []
+            ]
+          },
+          "before": {
+            "rows": 63,
+            "groups": 20,
+            "mixed": 0,
+            "singletons": 7,
+            "pairs": 133,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "after": {
+            "rows": 63,
+            "groups": 20,
+            "mixed": 0,
+            "singletons": 7,
+            "pairs": 133,
+            "conflicts": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "4": {
+      "costs": {
+        "executed": 2117,
+        "extra": 6,
+        "extraActions": 30,
+        "extraExecuted": 30,
+        "observed": 417,
+        "divergent": 42
+      },
+      "fits": {
+        "fail": {
+          "first": {
+            "selected": [],
+            "steps": [],
+            "unresolved": null,
+            "alternatives": [
+              []
+            ]
+          },
+          "fit": {
+            "selected": [],
+            "steps": [],
+            "unresolved": null,
+            "alternatives": [
+              []
+            ]
+          },
+          "before": {
+            "rows": 59,
+            "groups": 21,
+            "mixed": 0,
+            "singletons": 5,
+            "pairs": 92,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "after": {
+            "rows": 59,
+            "groups": 21,
+            "mixed": 0,
+            "singletons": 5,
+            "pairs": 92,
+            "conflicts": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "5": {
+      "costs": {
+        "executed": 2060,
+        "extra": 2,
+        "extraActions": 12,
+        "extraExecuted": 12,
+        "observed": 374,
+        "divergent": 33
+      },
+      "fits": {
+        "interrupt": {
+          "first": {
+            "selected": [],
+            "steps": [],
+            "unresolved": null,
+            "alternatives": [
+              []
+            ]
+          },
+          "fit": {
+            "selected": [],
+            "steps": [],
+            "unresolved": null,
+            "alternatives": [
+              []
+            ]
+          },
+          "before": {
+            "rows": 33,
+            "groups": 13,
+            "mixed": 0,
+            "singletons": 6,
+            "pairs": 58,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "after": {
+            "rows": 33,
+            "groups": 13,
+            "mixed": 0,
+            "singletons": 6,
+            "pairs": 58,
+            "conflicts": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "6": {
+      "costs": {
+        "executed": 2220,
+        "extra": 1,
+        "extraActions": 5,
+        "extraExecuted": 5,
+        "observed": 473,
+        "divergent": 15
+      },
+      "fits": {
+        "ok": {
+          "first": {
+            "selected": [
+              "count(fail)>=1"
+            ],
+            "steps": [
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "start",
+                      "fail",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(start)>=2",
+                  "count(fail)>=1"
+                ],
+                "selected": [
+                  "count(start)>=2"
+                ]
+              },
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "start",
+                      "fail",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": true
+                  },
+                  {
+                    "path": [
+                      "start",
+                      "ok",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": false
+                  }
+                ],
+                "split": [
+                  "count(ok)>=1",
+                  "count(fail)>=1"
+                ],
+                "selected": [
+                  "count(fail)>=1"
+                ]
+              }
+            ],
+            "unresolved": null,
+            "alternatives": [
+              [
+                "count(fail)>=1"
+              ]
+            ]
+          },
+          "fit": {
+            "selected": [
+              "count(fail)>=1"
+            ],
+            "steps": [
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "start",
+                      "fail",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(start)>=2",
+                  "count(fail)>=1"
+                ],
+                "selected": [
+                  "count(start)>=2"
+                ]
+              },
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "start",
+                      "fail",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": true
+                  },
+                  {
+                    "path": [
+                      "start",
+                      "ok",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": false
+                  }
+                ],
+                "split": [
+                  "count(ok)>=1",
+                  "count(fail)>=1"
+                ],
+                "selected": [
+                  "count(fail)>=1"
+                ]
+              }
+            ],
+            "unresolved": null,
+            "alternatives": [
+              [
+                "count(fail)>=1"
+              ]
+            ]
+          },
+          "before": {
+            "rows": 62,
+            "groups": 21,
+            "mixed": 7,
+            "singletons": 9,
+            "pairs": 126,
+            "conflicts": 62,
+            "wrong": 15
+          },
+          "after": {
+            "rows": 62,
+            "groups": 28,
+            "mixed": 0,
+            "singletons": 11,
+            "pairs": 64,
+            "conflicts": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "7": {
+      "costs": {
+        "executed": 2225,
+        "extra": 0,
+        "extraActions": 0,
+        "extraExecuted": 0,
+        "observed": 480,
+        "divergent": 1
+      },
+      "fits": {
+        "ok": {
+          "first": {
+            "selected": [
+              "count(ok)>=2"
+            ],
+            "steps": [
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "start",
+                      "ok",
+                      "start",
+                      "ok",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(start)>=2",
+                  "count(start)>=3",
+                  "count(ok)>=1",
+                  "count(ok)>=2"
+                ],
+                "selected": [
+                  "count(start)>=2"
+                ]
+              },
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "start",
+                      "fail",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "start",
+                      "ok",
+                      "start",
+                      "ok",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(start)>=3",
+                  "count(ok)>=1",
+                  "count(ok)>=2",
+                  "count(fail)>=1"
+                ],
+                "selected": [
+                  "count(start)>=3"
+                ]
+              },
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "start",
+                      "fail",
+                      "start",
+                      "fail",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "start",
+                      "ok",
+                      "start",
+                      "ok",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(ok)>=1",
+                  "count(ok)>=2",
+                  "count(fail)>=1",
+                  "count(fail)>=2"
+                ],
+                "selected": [
+                  "count(ok)>=1"
+                ]
+              },
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "start",
+                      "ok",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "start",
+                      "ok",
+                      "start",
+                      "ok",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(start)>=3",
+                  "count(ok)>=2"
+                ],
+                "selected": [
+                  "count(ok)>=2"
+                ]
+              }
+            ],
+            "unresolved": null,
+            "alternatives": [
+              [
+                "count(ok)>=2"
+              ]
+            ]
+          },
+          "fit": {
+            "selected": [
+              "count(ok)>=2"
+            ],
+            "steps": [
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "start",
+                      "ok",
+                      "start",
+                      "ok",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(start)>=2",
+                  "count(start)>=3",
+                  "count(ok)>=1",
+                  "count(ok)>=2"
+                ],
+                "selected": [
+                  "count(start)>=2"
+                ]
+              },
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "start",
+                      "fail",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "start",
+                      "ok",
+                      "start",
+                      "ok",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(start)>=3",
+                  "count(ok)>=1",
+                  "count(ok)>=2",
+                  "count(fail)>=1"
+                ],
+                "selected": [
+                  "count(start)>=3"
+                ]
+              },
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "start",
+                      "fail",
+                      "start",
+                      "fail",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "start",
+                      "ok",
+                      "start",
+                      "ok",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(ok)>=1",
+                  "count(ok)>=2",
+                  "count(fail)>=1",
+                  "count(fail)>=2"
+                ],
+                "selected": [
+                  "count(ok)>=1"
+                ]
+              },
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "start",
+                      "ok",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "start",
+                      "ok",
+                      "start",
+                      "ok",
+                      "start",
+                      "ok"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base"
+                      ],
+                      "cursor": 0,
+                      "edits": 0,
+                      "saved": "Base",
+                      "pending": "Base",
+                      "draft": null
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(start)>=3",
+                  "count(ok)>=2"
+                ],
+                "selected": [
+                  "count(ok)>=2"
+                ]
+              }
+            ],
+            "unresolved": null,
+            "alternatives": [
+              [
+                "count(ok)>=2"
+              ]
+            ]
+          },
+          "before": {
+            "rows": 62,
+            "groups": 21,
+            "mixed": 1,
+            "singletons": 9,
+            "pairs": 130,
+            "conflicts": 6,
+            "wrong": 1
+          },
+          "after": {
+            "rows": 62,
+            "groups": 22,
+            "mixed": 0,
+            "singletons": 10,
+            "pairs": 124,
+            "conflicts": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "8": {
+      "costs": {
+        "executed": 2226,
+        "extra": 2,
+        "extraActions": 11,
+        "extraExecuted": 11,
+        "observed": 475,
+        "divergent": 13
+      },
+      "fits": {
+        "flush": {
+          "first": {
+            "selected": [
+              "count(interrupt)>=1"
+            ],
+            "steps": [
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "edit",
+                      "flush",
+                      "edit",
+                      "flush"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base",
+                        "L1",
+                        "L2"
+                      ],
+                      "cursor": 2,
+                      "edits": 2,
+                      "saved": "Base",
+                      "pending": null,
+                      "draft": "L1"
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "edit",
+                      "flush",
+                      "edit",
+                      "interrupt",
+                      "flush"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base",
+                        "L1",
+                        "L2"
+                      ],
+                      "cursor": 2,
+                      "edits": 2,
+                      "saved": "Base",
+                      "pending": null,
+                      "draft": "L1"
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(interrupt)>=1"
+                ],
+                "selected": [
+                  "count(interrupt)>=1"
+                ]
+              }
+            ],
+            "unresolved": null,
+            "alternatives": [
+              [
+                "count(interrupt)>=1"
+              ]
+            ]
+          },
+          "fit": {
+            "selected": [
+              "count(interrupt)>=1"
+            ],
+            "steps": [
+              {
+                "pair": [
+                  {
+                    "path": [
+                      "edit",
+                      "flush",
+                      "edit",
+                      "flush"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base",
+                        "L1",
+                        "L2"
+                      ],
+                      "cursor": 2,
+                      "edits": 2,
+                      "saved": "Base",
+                      "pending": null,
+                      "draft": "L1"
+                    },
+                    "value": false
+                  },
+                  {
+                    "path": [
+                      "edit",
+                      "flush",
+                      "edit",
+                      "interrupt",
+                      "flush"
+                    ],
+                    "state": {
+                      "line": [
+                        "Base",
+                        "L1",
+                        "L2"
+                      ],
+                      "cursor": 2,
+                      "edits": 2,
+                      "saved": "Base",
+                      "pending": null,
+                      "draft": "L1"
+                    },
+                    "value": true
+                  }
+                ],
+                "split": [
+                  "count(interrupt)>=1"
+                ],
+                "selected": [
+                  "count(interrupt)>=1"
+                ]
+              }
+            ],
+            "unresolved": null,
+            "alternatives": [
+              [
+                "count(interrupt)>=1"
+              ]
+            ]
+          },
+          "before": {
+            "rows": 64,
+            "groups": 21,
+            "mixed": 7,
+            "singletons": 9,
+            "pairs": 202,
+            "conflicts": 43,
+            "wrong": 13
+          },
+          "after": {
+            "rows": 64,
+            "groups": 28,
+            "mixed": 0,
+            "singletons": 20,
+            "pairs": 159,
+            "conflicts": 0,
+            "wrong": 0
+          }
+        }
+      }
+    }
+  },
+  "guards": {
+    "redo": [
+      {
+        "name": "count(ok)>=1",
+        "action": "ok",
+        "threshold": 1
+      }
+    ],
+    "ok": [
+      {
+        "name": "count(ok)>=2",
+        "action": "ok",
+        "threshold": 2
+      },
+      {
+        "name": "count(fail)>=1",
+        "action": "fail",
+        "threshold": 1
+      }
+    ],
+    "flush": [
+      {
+        "name": "count(interrupt)>=1",
+        "action": "interrupt",
+        "threshold": 1
+      }
+    ]
+  },
+  "product": {
+    "caps": {
+      "ok": 2,
+      "fail": 1,
+      "interrupt": 1
+    },
+    "states": 3381,
+    "edges": 6699,
+    "expanded": 1004,
+    "paths": 3970,
+    "actions": 29761
+  },
+  "contrasts": {
+    "pairs": [
+      [
+        {
+          "path": [
+            "edit",
+            "undo",
+            "redo"
+          ],
+          "state": {
+            "line": [
+              "Base",
+              "L1"
+            ],
+            "cursor": 0,
+            "edits": 1,
+            "saved": "Base",
+            "pending": null,
+            "draft": null
+          },
+          "value": false
+        },
+        {
+          "path": [
+            "edit",
+            "undo",
+            "start",
+            "ok",
+            "redo"
+          ],
+          "state": {
+            "line": [
+              "Base",
+              "L1"
+            ],
+            "cursor": 0,
+            "edits": 1,
+            "saved": "Base",
+            "pending": null,
+            "draft": null
+          },
+          "value": true
+        }
+      ],
+      [
+        {
+          "path": [
+            "start",
+            "ok"
+          ],
+          "state": {
+            "line": [
+              "Base"
+            ],
+            "cursor": 0,
+            "edits": 0,
+            "saved": "Base",
+            "pending": "Base",
+            "draft": null
+          },
+          "value": false
+        },
+        {
+          "path": [
+            "start",
+            "fail",
+            "start",
+            "ok"
+          ],
+          "state": {
+            "line": [
+              "Base"
+            ],
+            "cursor": 0,
+            "edits": 0,
+            "saved": "Base",
+            "pending": "Base",
+            "draft": null
+          },
+          "value": true
+        }
+      ],
+      [
+        {
+          "path": [
+            "start",
+            "ok"
+          ],
+          "state": {
+            "line": [
+              "Base"
+            ],
+            "cursor": 0,
+            "edits": 0,
+            "saved": "Base",
+            "pending": "Base",
+            "draft": null
+          },
+          "value": false
+        },
+        {
+          "path": [
+            "start",
+            "ok",
+            "start",
+            "ok",
+            "start",
+            "ok"
+          ],
+          "state": {
+            "line": [
+              "Base"
+            ],
+            "cursor": 0,
+            "edits": 0,
+            "saved": "Base",
+            "pending": "Base",
+            "draft": null
+          },
+          "value": true
+        }
+      ],
+      [
+        {
+          "path": [
+            "edit",
+            "flush",
+            "edit",
+            "flush"
+          ],
+          "state": {
+            "line": [
+              "Base",
+              "L1",
+              "L2"
+            ],
+            "cursor": 2,
+            "edits": 2,
+            "saved": "Base",
+            "pending": null,
+            "draft": "L1"
+          },
+          "value": false
+        },
+        {
+          "path": [
+            "edit",
+            "flush",
+            "edit",
+            "interrupt",
+            "flush"
+          ],
+          "state": {
+            "line": [
+              "Base",
+              "L1",
+              "L2"
+            ],
+            "cursor": 2,
+            "edits": 2,
+            "saved": "Base",
+            "pending": null,
+            "draft": "L1"
+          },
+          "value": true
+        }
+      ]
+    ],
+    "paths": [
+      [
+        "edit",
+        "undo",
+        "redo"
+      ],
+      [
+        "edit",
+        "undo",
+        "start",
+        "ok",
+        "redo"
+      ],
+      [
+        "start",
+        "ok"
+      ],
+      [
+        "start",
+        "fail",
+        "start",
+        "ok"
+      ],
+      [
+        "start",
+        "ok",
+        "start",
+        "ok",
+        "start",
+        "ok"
+      ],
+      [
+        "edit",
+        "flush",
+        "edit",
+        "flush"
+      ],
+      [
+        "edit",
+        "flush",
+        "edit",
+        "interrupt",
+        "flush"
+      ]
+    ],
+    "supplement": [
+      [
+        "edit",
+        "undo",
+        "start",
+        "ok",
+        "redo"
+      ],
+      [
+        "start",
+        "fail",
+        "start",
+        "ok"
+      ],
+      [
+        "start",
+        "ok",
+        "start",
+        "ok",
+        "start",
+        "ok"
+      ],
+      [
+        "edit",
+        "flush",
+        "edit",
+        "interrupt",
+        "flush"
+      ]
+    ]
+  },
+  "hits": {
+    "triples": {
+      "paths": 384,
+      "actions": 2225,
+      "hits": {
+        "fail-mark": [
+          "edit",
+          "edit",
+          "start",
+          "fail"
+        ],
+        "lose-draft": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt"
+        ],
+        "ack-current": [
+          "start",
+          "edit",
+          "ok"
+        ],
+        "write-current": [
+          "start",
+          "edit",
+          "ok"
+        ],
+        "drop-redo": [
+          "edit",
+          "undo",
+          "start",
+          "ok",
+          "redo"
+        ],
+        "clear-draft": [
+          "edit",
+          "start",
+          "flush",
+          "edit",
+          "ok"
+        ],
+        "retry-mark": [
+          "edit",
+          "start",
+          "fail",
+          "start",
+          "ok"
+        ],
+        "retry-draft": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt",
+          "flush"
+        ],
+        "third-save": [
+          "start",
+          "ok",
+          "start",
+          "ok",
+          "start",
+          "ok"
+        ]
+      },
+      "total": 9
+    },
+    "orig": {
+      "paths": 2686,
+      "actions": 20028,
+      "hits": {
+        "fail-mark": [
+          "edit",
+          "start",
+          "fail"
+        ],
+        "ack-current": [
+          "start",
+          "edit",
+          "ok"
+        ],
+        "write-current": [
+          "start",
+          "edit",
+          "ok"
+        ],
+        "lose-draft": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt"
+        ],
+        "clear-draft": [
+          "start",
+          "edit",
+          "flush",
+          "ok"
+        ],
+        "drop-redo": [
+          "edit",
+          "start",
+          "undo",
+          "ok",
+          "redo"
+        ]
+      },
+      "total": 6
+    },
+    "repaired": {
+      "paths": 3970,
+      "actions": 29761,
+      "hits": {
+        "fail-mark": [
+          "start",
+          "edit",
+          "fail"
+        ],
+        "ack-current": [
+          "start",
+          "edit",
+          "ok"
+        ],
+        "write-current": [
+          "start",
+          "edit",
+          "ok"
+        ],
+        "clear-draft": [
+          "start",
+          "edit",
+          "flush",
+          "ok"
+        ],
+        "retry-mark": [
+          "start",
+          "fail",
+          "start",
+          "ok"
+        ],
+        "drop-redo": [
+          "edit",
+          "undo",
+          "start",
+          "ok",
+          "redo"
+        ],
+        "lose-draft": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt"
+        ],
+        "retry-draft": [
+          "edit",
+          "edit",
+          "flush",
+          "undo",
+          "interrupt",
+          "flush"
+        ],
+        "third-save": [
+          "start",
+          "ok",
+          "start",
+          "ok",
+          "start",
+          "ok"
+        ]
+      },
+      "total": 9
+    },
+    "contrasts": {
+      "paths": 7,
+      "actions": 29,
+      "hits": {
+        "drop-redo": [
+          "edit",
+          "undo",
+          "start",
+          "ok",
+          "redo"
+        ],
+        "retry-mark": [
+          "start",
+          "fail",
+          "start",
+          "ok"
+        ],
+        "third-save": [
+          "start",
+          "ok",
+          "start",
+          "ok",
+          "start",
+          "ok"
+        ],
+        "lose-draft": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt"
+        ],
+        "retry-draft": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt",
+          "flush"
+        ]
+      },
+      "total": 5
+    },
+    "patched": {
+      "paths": 2690,
+      "actions": 20048,
+      "hits": {
+        "fail-mark": [
+          "edit",
+          "start",
+          "fail"
+        ],
+        "ack-current": [
+          "start",
+          "edit",
+          "ok"
+        ],
+        "write-current": [
+          "start",
+          "edit",
+          "ok"
+        ],
+        "lose-draft": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt"
+        ],
+        "clear-draft": [
+          "start",
+          "edit",
+          "flush",
+          "ok"
+        ],
+        "drop-redo": [
+          "edit",
+          "start",
+          "undo",
+          "ok",
+          "redo"
+        ],
+        "retry-mark": [
+          "start",
+          "fail",
+          "start",
+          "ok"
+        ],
+        "third-save": [
+          "start",
+          "ok",
+          "start",
+          "ok",
+          "start",
+          "ok"
+        ],
+        "retry-draft": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt",
+          "flush"
+        ]
+      },
+      "total": 9
+    }
+  },
+  "audit": {
+    "ack-current": {
+      "total": 34686,
+      "heldOut": 34249,
+      "heldOutPositive": 1912,
+      "results": {
+        "ok": {
+          "positive": 1912,
+          "before": {
+            "rows": 3436,
+            "groups": 520,
+            "mixed": 0,
+            "singletons": 200,
+            "pairs": 54377,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "after": {
+            "rows": 3436,
+            "groups": 520,
+            "mixed": 0,
+            "singletons": 200,
+            "pairs": 54377,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "quotientBefore": {
+            "rows": 3436,
+            "groups": 391,
+            "mixed": 0,
+            "singletons": 112,
+            "pairs": 58770,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "quotientAfter": {
+            "rows": 3436,
+            "groups": 560,
+            "mixed": 0,
+            "singletons": 145,
+            "pairs": 28247,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "allBefore": {
+            "rows": 3497,
+            "groups": 520,
+            "mixed": 0,
+            "singletons": 200,
+            "pairs": 57577,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "allAfter": {
+            "rows": 3497,
+            "groups": 520,
+            "mixed": 0,
+            "singletons": 200,
+            "pairs": 57577,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "known": {
+            "rows": 3436,
+            "known": 957,
+            "unknown": 2479,
+            "wrong": 0,
+            "firstError": null
+          }
+        }
+      }
+    },
+    "write-current": {
+      "total": 34686,
+      "heldOut": 34249,
+      "heldOutPositive": 1912,
+      "results": {
+        "ok": {
+          "positive": 1912,
+          "before": {
+            "rows": 3436,
+            "groups": 520,
+            "mixed": 0,
+            "singletons": 200,
+            "pairs": 54377,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "after": {
+            "rows": 3436,
+            "groups": 520,
+            "mixed": 0,
+            "singletons": 200,
+            "pairs": 54377,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "quotientBefore": {
+            "rows": 3436,
+            "groups": 391,
+            "mixed": 0,
+            "singletons": 112,
+            "pairs": 58770,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "quotientAfter": {
+            "rows": 3436,
+            "groups": 560,
+            "mixed": 0,
+            "singletons": 145,
+            "pairs": 28247,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "allBefore": {
+            "rows": 3497,
+            "groups": 520,
+            "mixed": 0,
+            "singletons": 200,
+            "pairs": 57577,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "allAfter": {
+            "rows": 3497,
+            "groups": 520,
+            "mixed": 0,
+            "singletons": 200,
+            "pairs": 57577,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "known": {
+            "rows": 3436,
+            "known": 957,
+            "unknown": 2479,
+            "wrong": 0,
+            "firstError": null
+          }
+        }
+      }
+    },
+    "drop-redo": {
+      "total": 40947,
+      "heldOut": 40474,
+      "heldOutPositive": 1116,
+      "results": {
+        "redo": {
+          "positive": 1116,
+          "before": {
+            "rows": 3126,
+            "groups": 333,
+            "mixed": 42,
+            "singletons": 97,
+            "pairs": 80307,
+            "conflicts": 24429,
+            "wrong": 468
+          },
+          "after": {
+            "rows": 3126,
+            "groups": 375,
+            "mixed": 0,
+            "singletons": 100,
+            "pairs": 55878,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "quotientBefore": {
+            "rows": 3126,
+            "groups": 311,
+            "mixed": 42,
+            "singletons": 73,
+            "pairs": 80577,
+            "conflicts": 24575,
+            "wrong": 473
+          },
+          "quotientAfter": {
+            "rows": 3126,
+            "groups": 412,
+            "mixed": 0,
+            "singletons": 87,
+            "pairs": 46563,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "allBefore": {
+            "rows": 3180,
+            "groups": 333,
+            "mixed": 42,
+            "singletons": 97,
+            "pairs": 85224,
+            "conflicts": 26062,
+            "wrong": 441
+          },
+          "allAfter": {
+            "rows": 3180,
+            "groups": 375,
+            "mixed": 0,
+            "singletons": 100,
+            "pairs": 59162,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "known": {
+            "rows": 3126,
+            "known": 966,
+            "unknown": 2160,
+            "wrong": 0,
+            "firstError": null
+          }
+        }
+      }
+    },
+    "clear-draft": {
+      "total": 39810,
+      "heldOut": 39352,
+      "heldOutPositive": 1235,
+      "results": {
+        "ok": {
+          "positive": 1235,
+          "before": {
+            "rows": 3798,
+            "groups": 520,
+            "mixed": 0,
+            "singletons": 173,
+            "pairs": 68333,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "after": {
+            "rows": 3798,
+            "groups": 520,
+            "mixed": 0,
+            "singletons": 173,
+            "pairs": 68333,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "quotientBefore": {
+            "rows": 3798,
+            "groups": 391,
+            "mixed": 0,
+            "singletons": 98,
+            "pairs": 74456,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "quotientAfter": {
+            "rows": 3798,
+            "groups": 560,
+            "mixed": 0,
+            "singletons": 122,
+            "pairs": 33972,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "allBefore": {
+            "rows": 3861,
+            "groups": 520,
+            "mixed": 0,
+            "singletons": 173,
+            "pairs": 72152,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "allAfter": {
+            "rows": 3861,
+            "groups": 520,
+            "mixed": 0,
+            "singletons": 173,
+            "pairs": 72152,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "known": {
+            "rows": 3798,
+            "known": 1086,
+            "unknown": 2712,
+            "wrong": 0,
+            "firstError": null
+          }
+        }
+      }
+    },
+    "fail-mark": {
+      "total": 30279,
+      "heldOut": 29862,
+      "heldOutPositive": 2651,
+      "results": {
+        "fail": {
+          "positive": 2651,
+          "before": {
+            "rows": 3139,
+            "groups": 533,
+            "mixed": 0,
+            "singletons": 174,
+            "pairs": 33425,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "after": {
+            "rows": 3139,
+            "groups": 533,
+            "mixed": 0,
+            "singletons": 174,
+            "pairs": 33425,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "quotientBefore": {
+            "rows": 3139,
+            "groups": 402,
+            "mixed": 0,
+            "singletons": 99,
+            "pairs": 38007,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "quotientAfter": {
+            "rows": 3139,
+            "groups": 573,
+            "mixed": 0,
+            "singletons": 144,
+            "pairs": 21044,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "allBefore": {
+            "rows": 3198,
+            "groups": 533,
+            "mixed": 0,
+            "singletons": 174,
+            "pairs": 35671,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "allAfter": {
+            "rows": 3198,
+            "groups": 533,
+            "mixed": 0,
+            "singletons": 174,
+            "pairs": 35671,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "known": {
+            "rows": 3139,
+            "known": 735,
+            "unknown": 2404,
+            "wrong": 0,
+            "firstError": null
+          }
+        }
+      }
+    },
+    "lose-draft": {
+      "total": 37363,
+      "heldOut": 36989,
+      "heldOutPositive": 1826,
+      "results": {
+        "interrupt": {
+          "positive": 1826,
+          "before": {
+            "rows": 1826,
+            "groups": 311,
+            "mixed": 0,
+            "singletons": 114,
+            "pairs": 38096,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "after": {
+            "rows": 1826,
+            "groups": 311,
+            "mixed": 0,
+            "singletons": 114,
+            "pairs": 38096,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "quotientBefore": {
+            "rows": 1826,
+            "groups": 225,
+            "mixed": 0,
+            "singletons": 71,
+            "pairs": 47343,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "quotientAfter": {
+            "rows": 1826,
+            "groups": 248,
+            "mixed": 0,
+            "singletons": 76,
+            "pairs": 43246,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "allBefore": {
+            "rows": 1859,
+            "groups": 311,
+            "mixed": 0,
+            "singletons": 113,
+            "pairs": 40690,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "allAfter": {
+            "rows": 1859,
+            "groups": 311,
+            "mixed": 0,
+            "singletons": 113,
+            "pairs": 40690,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "known": {
+            "rows": 1826,
+            "known": 513,
+            "unknown": 1313,
+            "wrong": 0,
+            "firstError": null
+          }
+        }
+      }
+    },
+    "retry-mark": {
+      "total": 41291,
+      "heldOut": 40818,
+      "heldOutPositive": 1034,
+      "results": {
+        "ok": {
+          "positive": 1034,
+          "before": {
+            "rows": 3848,
+            "groups": 533,
+            "mixed": 81,
+            "singletons": 174,
+            "pairs": 69479,
+            "conflicts": 30918,
+            "wrong": 1034
+          },
+          "after": {
+            "rows": 3848,
+            "groups": 614,
+            "mixed": 0,
+            "singletons": 187,
+            "pairs": 38561,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "quotientBefore": {
+            "rows": 3848,
+            "groups": 402,
+            "mixed": 77,
+            "singletons": 99,
+            "pairs": 76104,
+            "conflicts": 33166,
+            "wrong": 1034
+          },
+          "quotientAfter": {
+            "rows": 3848,
+            "groups": 573,
+            "mixed": 0,
+            "singletons": 127,
+            "pairs": 34624,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "allBefore": {
+            "rows": 3910,
+            "groups": 533,
+            "mixed": 81,
+            "singletons": 174,
+            "pairs": 73191,
+            "conflicts": 32707,
+            "wrong": 1049
+          },
+          "allAfter": {
+            "rows": 3910,
+            "groups": 614,
+            "mixed": 0,
+            "singletons": 186,
+            "pairs": 40484,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "known": {
+            "rows": 3848,
+            "known": 807,
+            "unknown": 3041,
+            "wrong": 0,
+            "firstError": null
+          }
+        }
+      }
+    },
+    "third-save": {
+      "total": 42715,
+      "heldOut": 42235,
+      "heldOutPositive": 64,
+      "results": {
+        "ok": {
+          "positive": 64,
+          "before": {
+            "rows": 3915,
+            "groups": 533,
+            "mixed": 16,
+            "singletons": 174,
+            "pairs": 72929,
+            "conflicts": 3156,
+            "wrong": 65
+          },
+          "after": {
+            "rows": 3915,
+            "groups": 549,
+            "mixed": 0,
+            "singletons": 177,
+            "pairs": 69773,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "quotientBefore": {
+            "rows": 3915,
+            "groups": 402,
+            "mixed": 16,
+            "singletons": 99,
+            "pairs": 79554,
+            "conflicts": 3156,
+            "wrong": 65
+          },
+          "quotientAfter": {
+            "rows": 3915,
+            "groups": 572,
+            "mixed": 0,
+            "singletons": 122,
+            "pairs": 35872,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "allBefore": {
+            "rows": 3977,
+            "groups": 533,
+            "mixed": 16,
+            "singletons": 174,
+            "pairs": 76752,
+            "conflicts": 3335,
+            "wrong": 65
+          },
+          "allAfter": {
+            "rows": 3977,
+            "groups": 549,
+            "mixed": 0,
+            "singletons": 177,
+            "pairs": 73417,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "known": {
+            "rows": 3915,
+            "known": 1090,
+            "unknown": 2825,
+            "wrong": 0,
+            "firstError": null
+          }
+        }
+      }
+    },
+    "retry-draft": {
+      "total": 42101,
+      "heldOut": 41626,
+      "heldOutPositive": 739,
+      "results": {
+        "flush": {
+          "positive": 739,
+          "before": {
+            "rows": 5560,
+            "groups": 609,
+            "mixed": 107,
+            "singletons": 218,
+            "pairs": 174933,
+            "conflicts": 27174,
+            "wrong": 739
+          },
+          "after": {
+            "rows": 5560,
+            "groups": 716,
+            "mixed": 0,
+            "singletons": 244,
+            "pairs": 147759,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "quotientBefore": {
+            "rows": 5560,
+            "groups": 417,
+            "mixed": 89,
+            "singletons": 119,
+            "pairs": 224461,
+            "conflicts": 36347,
+            "wrong": 739
+          },
+          "quotientAfter": {
+            "rows": 5560,
+            "groups": 587,
+            "mixed": 0,
+            "singletons": 145,
+            "pairs": 165770,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "allBefore": {
+            "rows": 5624,
+            "groups": 609,
+            "mixed": 107,
+            "singletons": 218,
+            "pairs": 183877,
+            "conflicts": 29278,
+            "wrong": 750
+          },
+          "allAfter": {
+            "rows": 5624,
+            "groups": 716,
+            "mixed": 0,
+            "singletons": 244,
+            "pairs": 154599,
+            "conflicts": 0,
+            "wrong": 0
+          },
+          "known": {
+            "rows": 5560,
+            "known": 1752,
+            "unknown": 3808,
+            "wrong": 0,
+            "firstError": null
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "examples": [
+      {
+        "method": "triples",
+        "mutation": "fail-mark",
+        "path": [
+          "edit",
+          "edit",
+          "start",
+          "fail"
+        ]
+      },
+      {
+        "method": "triples",
+        "mutation": "lose-draft",
+        "path": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt"
+        ]
+      },
+      {
+        "method": "triples",
+        "mutation": "ack-current",
+        "path": [
+          "start",
+          "edit",
+          "ok"
+        ]
+      },
+      {
+        "method": "triples",
+        "mutation": "write-current",
+        "path": [
+          "start",
+          "edit",
+          "ok"
+        ]
+      },
+      {
+        "method": "triples",
+        "mutation": "drop-redo",
+        "path": [
+          "edit",
+          "undo",
+          "start",
+          "ok",
+          "redo"
+        ]
+      },
+      {
+        "method": "triples",
+        "mutation": "clear-draft",
+        "path": [
+          "edit",
+          "start",
+          "flush",
+          "edit",
+          "ok"
+        ]
+      },
+      {
+        "method": "triples",
+        "mutation": "retry-mark",
+        "path": [
+          "edit",
+          "start",
+          "fail",
+          "start",
+          "ok"
+        ]
+      },
+      {
+        "method": "triples",
+        "mutation": "retry-draft",
+        "path": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt",
+          "flush"
+        ]
+      },
+      {
+        "method": "triples",
+        "mutation": "third-save",
+        "path": [
+          "start",
+          "ok",
+          "start",
+          "ok",
+          "start",
+          "ok"
+        ]
+      },
+      {
+        "method": "orig",
+        "mutation": "fail-mark",
+        "path": [
+          "edit",
+          "start",
+          "fail"
+        ]
+      },
+      {
+        "method": "orig",
+        "mutation": "ack-current",
+        "path": [
+          "start",
+          "edit",
+          "ok"
+        ]
+      },
+      {
+        "method": "orig",
+        "mutation": "write-current",
+        "path": [
+          "start",
+          "edit",
+          "ok"
+        ]
+      },
+      {
+        "method": "orig",
+        "mutation": "lose-draft",
+        "path": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt"
+        ]
+      },
+      {
+        "method": "orig",
+        "mutation": "clear-draft",
+        "path": [
+          "start",
+          "edit",
+          "flush",
+          "ok"
+        ]
+      },
+      {
+        "method": "orig",
+        "mutation": "drop-redo",
+        "path": [
+          "edit",
+          "start",
+          "undo",
+          "ok",
+          "redo"
+        ]
+      },
+      {
+        "method": "repaired",
+        "mutation": "fail-mark",
+        "path": [
+          "start",
+          "edit",
+          "fail"
+        ]
+      },
+      {
+        "method": "repaired",
+        "mutation": "ack-current",
+        "path": [
+          "start",
+          "edit",
+          "ok"
+        ]
+      },
+      {
+        "method": "repaired",
+        "mutation": "write-current",
+        "path": [
+          "start",
+          "edit",
+          "ok"
+        ]
+      },
+      {
+        "method": "repaired",
+        "mutation": "clear-draft",
+        "path": [
+          "start",
+          "edit",
+          "flush",
+          "ok"
+        ]
+      },
+      {
+        "method": "repaired",
+        "mutation": "retry-mark",
+        "path": [
+          "start",
+          "fail",
+          "start",
+          "ok"
+        ]
+      },
+      {
+        "method": "repaired",
+        "mutation": "drop-redo",
+        "path": [
+          "edit",
+          "undo",
+          "start",
+          "ok",
+          "redo"
+        ]
+      },
+      {
+        "method": "repaired",
+        "mutation": "lose-draft",
+        "path": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt"
+        ]
+      },
+      {
+        "method": "repaired",
+        "mutation": "retry-draft",
+        "path": [
+          "edit",
+          "edit",
+          "flush",
+          "undo",
+          "interrupt",
+          "flush"
+        ]
+      },
+      {
+        "method": "repaired",
+        "mutation": "third-save",
+        "path": [
+          "start",
+          "ok",
+          "start",
+          "ok",
+          "start",
+          "ok"
+        ]
+      },
+      {
+        "method": "contrasts",
+        "mutation": "drop-redo",
+        "path": [
+          "edit",
+          "undo",
+          "start",
+          "ok",
+          "redo"
+        ]
+      },
+      {
+        "method": "contrasts",
+        "mutation": "retry-mark",
+        "path": [
+          "start",
+          "fail",
+          "start",
+          "ok"
+        ]
+      },
+      {
+        "method": "contrasts",
+        "mutation": "third-save",
+        "path": [
+          "start",
+          "ok",
+          "start",
+          "ok",
+          "start",
+          "ok"
+        ]
+      },
+      {
+        "method": "contrasts",
+        "mutation": "lose-draft",
+        "path": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt"
+        ]
+      },
+      {
+        "method": "contrasts",
+        "mutation": "retry-draft",
+        "path": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt",
+          "flush"
+        ]
+      },
+      {
+        "method": "patched",
+        "mutation": "fail-mark",
+        "path": [
+          "edit",
+          "start",
+          "fail"
+        ]
+      },
+      {
+        "method": "patched",
+        "mutation": "ack-current",
+        "path": [
+          "start",
+          "edit",
+          "ok"
+        ]
+      },
+      {
+        "method": "patched",
+        "mutation": "write-current",
+        "path": [
+          "start",
+          "edit",
+          "ok"
+        ]
+      },
+      {
+        "method": "patched",
+        "mutation": "lose-draft",
+        "path": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt"
+        ]
+      },
+      {
+        "method": "patched",
+        "mutation": "clear-draft",
+        "path": [
+          "start",
+          "edit",
+          "flush",
+          "ok"
+        ]
+      },
+      {
+        "method": "patched",
+        "mutation": "drop-redo",
+        "path": [
+          "edit",
+          "start",
+          "undo",
+          "ok",
+          "redo"
+        ]
+      },
+      {
+        "method": "patched",
+        "mutation": "retry-mark",
+        "path": [
+          "start",
+          "fail",
+          "start",
+          "ok"
+        ]
+      },
+      {
+        "method": "patched",
+        "mutation": "third-save",
+        "path": [
+          "start",
+          "ok",
+          "start",
+          "ok",
+          "start",
+          "ok"
+        ]
+      },
+      {
+        "method": "patched",
+        "mutation": "retry-draft",
+        "path": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt",
+          "flush"
+        ]
+      }
+    ],
+    "pairs": [
+      {
+        "mutation": "drop-redo",
+        "path": [
+          "edit",
+          "undo",
+          "redo"
+        ],
+        "mismatch": null
+      },
+      {
+        "mutation": "drop-redo",
+        "path": [
+          "edit",
+          "undo",
+          "start",
+          "ok",
+          "redo"
+        ],
+        "mismatch": {
+          "path": [
+            "edit",
+            "undo",
+            "start",
+            "ok",
+            "redo"
+          ],
+          "expected": {
+            "state": {
+              "layer": "L1",
+              "dirty": true,
+              "undo": true,
+              "redo": false,
+              "pending": false,
+              "draft": null
+            },
+            "output": null
+          },
+          "actual": {
+            "state": {
+              "layer": "Base",
+              "dirty": false,
+              "undo": false,
+              "redo": true,
+              "pending": false,
+              "draft": null
+            },
+            "output": null
+          }
+        }
+      },
+      {
+        "mutation": "retry-mark",
+        "path": [
+          "start",
+          "ok"
+        ],
+        "mismatch": null
+      },
+      {
+        "mutation": "retry-mark",
+        "path": [
+          "start",
+          "fail",
+          "start",
+          "ok"
+        ],
+        "mismatch": {
+          "path": [
+            "start",
+            "fail",
+            "start",
+            "ok"
+          ],
+          "expected": {
+            "state": {
+              "layer": "Base",
+              "dirty": false,
+              "undo": false,
+              "redo": false,
+              "pending": false,
+              "draft": null
+            },
+            "output": "Base"
+          },
+          "actual": {
+            "state": {
+              "layer": "Base",
+              "dirty": true,
+              "undo": false,
+              "redo": false,
+              "pending": false,
+              "draft": null
+            },
+            "output": "Base"
+          }
+        }
+      },
+      {
+        "mutation": "third-save",
+        "path": [
+          "start",
+          "ok"
+        ],
+        "mismatch": null
+      },
+      {
+        "mutation": "third-save",
+        "path": [
+          "start",
+          "ok",
+          "start",
+          "ok",
+          "start",
+          "ok"
+        ],
+        "mismatch": {
+          "path": [
+            "start",
+            "ok",
+            "start",
+            "ok",
+            "start",
+            "ok"
+          ],
+          "expected": {
+            "state": {
+              "layer": "Base",
+              "dirty": false,
+              "undo": false,
+              "redo": false,
+              "pending": false,
+              "draft": null
+            },
+            "output": "Base"
+          },
+          "actual": {
+            "state": {
+              "layer": "Base",
+              "dirty": true,
+              "undo": false,
+              "redo": false,
+              "pending": false,
+              "draft": null
+            },
+            "output": "Base"
+          }
+        }
+      },
+      {
+        "mutation": "retry-draft",
+        "path": [
+          "edit",
+          "flush",
+          "edit",
+          "flush"
+        ],
+        "mismatch": null
+      },
+      {
+        "mutation": "retry-draft",
+        "path": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt",
+          "flush"
+        ],
+        "mismatch": {
+          "path": [
+            "edit",
+            "flush",
+            "edit",
+            "interrupt",
+            "flush"
+          ],
+          "expected": {
+            "state": {
+              "layer": "L2",
+              "dirty": true,
+              "undo": true,
+              "redo": false,
+              "pending": false,
+              "draft": "L2"
+            },
+            "output": "L2"
+          },
+          "actual": {
+            "state": {
+              "layer": "L2",
+              "dirty": true,
+              "undo": true,
+              "redo": false,
+              "pending": false,
+              "draft": "L1"
+            },
+            "output": "L1"
+          }
+        }
+      }
+    ],
+    "triggers": [
+      {
+        "id": 112,
+        "path": [
+          "edit",
+          "edit",
+          "start",
+          "ok",
+          "start",
+          "undo",
+          "redo"
+        ],
+        "condition": "adjacent/redo/1/1/start/undo",
+        "before": {
+          "layer": "L1",
+          "dirty": true,
+          "undo": true,
+          "redo": true,
+          "pending": true,
+          "draft": null
+        }
+      },
+      {
+        "id": 112,
+        "path": [
+          "edit",
+          "edit",
+          "start",
+          "ok",
+          "start",
+          "undo",
+          "redo"
+        ],
+        "condition": "adjacent/redo/1/1/start/undo",
+        "before": {
+          "layer": "L1",
+          "dirty": true,
+          "undo": true,
+          "redo": true,
+          "pending": true,
+          "draft": null
+        }
+      },
+      {
+        "id": 306,
+        "path": [
+          "edit",
+          "edit",
+          "edit",
+          "start",
+          "flush",
+          "undo",
+          "fail",
+          "flush"
+        ],
+        "condition": "adjacent/flush/1/1/undo/fail",
+        "before": {
+          "layer": "L2",
+          "dirty": true,
+          "undo": true,
+          "redo": true,
+          "pending": false,
+          "draft": "L3"
+        }
+      },
+      {
+        "id": 696,
+        "path": [
+          "edit",
+          "edit",
+          "edit",
+          "flush",
+          "undo",
+          "undo",
+          "redo",
+          "interrupt"
+        ],
+        "condition": "adjacent/interrupt/1/1/undo/redo",
+        "before": {
+          "layer": "L2",
+          "dirty": true,
+          "undo": true,
+          "redo": true,
+          "pending": false,
+          "draft": "L3"
+        }
+      },
+      {
+        "id": 610,
+        "path": [
+          "edit",
+          "edit",
+          "start",
+          "ok",
+          "start",
+          "edit",
+          "undo",
+          "undo"
+        ],
+        "condition": "adjacent/undo/0/1/edit/undo",
+        "before": {
+          "layer": "L2",
+          "dirty": false,
+          "undo": true,
+          "redo": true,
+          "pending": true,
+          "draft": null
+        }
+      },
+      {
+        "id": 531,
+        "path": [
+          "edit",
+          "edit",
+          "start",
+          "ok",
+          "start",
+          "undo",
+          "undo"
+        ],
+        "condition": "count/undo/1/1/start/2",
+        "before": {
+          "layer": "L1",
+          "dirty": true,
+          "undo": true,
+          "redo": true,
+          "pending": true,
+          "draft": null
+        }
+      },
+      {
+        "id": 180,
+        "path": [
+          "edit",
+          "edit",
+          "edit",
+          "flush",
+          "undo",
+          "undo",
+          "redo",
+          "edit"
+        ],
+        "condition": "count/edit/1/1/redo/1",
+        "before": {
+          "layer": "L2",
+          "dirty": true,
+          "undo": true,
+          "redo": true,
+          "pending": false,
+          "draft": "L3"
+        }
+      }
+    ]
+  }
+}

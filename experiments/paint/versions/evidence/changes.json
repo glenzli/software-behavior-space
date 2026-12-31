@@ -1,0 +1,2282 @@
+[
+  {
+    "id": "5e8371e",
+    "meta": {
+      "id": "5e8371efb8578fd25fe5046e98595584be7698a8",
+      "date": "2026-12-30",
+      "title": "Recover unsaved artwork and review Codex sketch generations",
+      "distance": 0,
+      "serial": true,
+      "lock": "3b95414c9cab797969ca0a26566969f8095add169ebd2ceeeefeb9270092b01a",
+      "lockMatches": false
+    },
+    "queries": {
+      "train": 723,
+      "test": 1346
+    },
+    "census": {
+      "paths": 1550,
+      "actions": 12072,
+      "races": 293
+    },
+    "changes": null,
+    "audit": null,
+    "backward": {
+      "shared": {
+        "n": 559,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "withStyle": {
+        "n": 0,
+        "wrong": 0,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "id": "ddbf9b5",
+    "meta": {
+      "id": "ddbf9b51413aa562acc8ea641924c58222533c31",
+      "date": "2026-12-30",
+      "title": "Transform layers nondestructively and resume project conversations",
+      "distance": 1,
+      "serial": true,
+      "lock": "3b95414c9cab797969ca0a26566969f8095add169ebd2ceeeefeb9270092b01a",
+      "lockMatches": false
+    },
+    "queries": {
+      "train": 723,
+      "test": 1346
+    },
+    "census": {
+      "paths": 1550,
+      "actions": 12072,
+      "races": 293
+    },
+    "changes": {
+      "events": {
+        "common/flush.identity": {
+          "group": "common",
+          "category": "product",
+          "name": "flush.identity",
+          "support": 293,
+          "train": 102,
+          "test": 191,
+          "witness": {
+            "path": "edit flush",
+            "old": false,
+            "current": true
+          }
+        },
+        "common/ok.identity": {
+          "group": "common",
+          "category": "product",
+          "name": "ok.identity",
+          "support": 293,
+          "train": 102,
+          "test": 191,
+          "witness": {
+            "path": "start ok",
+            "old": false,
+            "current": true
+          }
+        },
+        "common/ok.format": {
+          "group": "common",
+          "category": "protocol",
+          "name": "ok.format",
+          "support": 293,
+          "train": 102,
+          "test": 191,
+          "witness": {
+            "path": "start ok",
+            "old": 3,
+            "current": 6
+          }
+        }
+      },
+      "domains": {
+        "common": 2069,
+        "extension": 0,
+        "removed": 0
+      },
+      "coverage": {
+        "common": {
+          "product": {
+            "n": 4413,
+            "wrong": 586,
+            "unknown": 0
+          },
+          "protocol": {
+            "n": 1691,
+            "wrong": 293,
+            "unknown": 0
+          }
+        },
+        "extension": {
+          "product": {
+            "n": 0,
+            "wrong": 0,
+            "unknown": 0
+          },
+          "protocol": {
+            "n": 0,
+            "wrong": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "firstAdded": null
+    },
+    "audit": {
+      "checks": {
+        "start.busy": {
+          "n": 812,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "start.transport": {
+          "n": 812,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.layer": {
+          "n": 293,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.checked": {
+          "n": 293,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.style": {
+          "n": 293,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.dirty": {
+          "n": 293,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.identity": {
+          "n": 293,
+          "wrong": 293,
+          "unknown": 0,
+          "witness": {
+            "path": "start ok",
+            "expected": false,
+            "actual": true
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "ok.format": {
+          "n": 293,
+          "wrong": 293,
+          "unknown": 0,
+          "witness": {
+            "path": "start ok",
+            "expected": 3,
+            "actual": 6
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "afterUndo.dirty": {
+          "n": 85,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "fail.dirtyPreserved": {
+          "n": 293,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.layer": {
+          "n": 293,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.checked": {
+          "n": 293,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.style": {
+          "n": 293,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.identity": {
+          "n": 293,
+          "wrong": 293,
+          "unknown": 0,
+          "witness": {
+            "path": "edit flush",
+            "expected": false,
+            "actual": true
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "flush.storage": {
+          "n": 293,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "race.completed": {
+          "n": 293,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "race.recovered": {
+          "n": 293,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "race.writes": {
+          "n": 293,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        }
+      },
+      "totals": {
+        "product": {
+          "rules": 14,
+          "retained": 12,
+          "conditional": 2,
+          "conditionalKept": 2,
+          "cells": 16,
+          "unchanged": 14,
+          "changed": 2,
+          "absent": 0,
+          "n": 4413,
+          "wrong": 586,
+          "unknown": 0
+        },
+        "protocol": {
+          "rules": 4,
+          "retained": 3,
+          "conditional": 0,
+          "conditionalKept": 0,
+          "cells": 4,
+          "unchanged": 3,
+          "changed": 1,
+          "absent": 0,
+          "n": 1691,
+          "wrong": 293,
+          "unknown": 0
+        }
+      }
+    },
+    "backward": {
+      "shared": {
+        "n": 559,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "withStyle": {
+        "n": 0,
+        "wrong": 0,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "id": "06ae83d",
+    "meta": {
+      "id": "06ae83d1283433fae8de13225d15435922063dde",
+      "date": "2026-12-30",
+      "title": "Add layered wide-color editing and stream large PSB files",
+      "distance": 1,
+      "serial": false,
+      "lock": "1cb2a0005de21040dce866f44a0a933586cb0b9f432020013f1f373b557d281b",
+      "lockMatches": true
+    },
+    "queries": {
+      "train": 7626,
+      "test": 26346
+    },
+    "census": {
+      "paths": 27530,
+      "actions": 218672,
+      "races": 2571
+    },
+    "changes": {
+      "events": {
+        "common/start.busy": {
+          "group": "common",
+          "category": "product",
+          "name": "start.busy",
+          "support": 812,
+          "train": 293,
+          "test": 519,
+          "witness": {
+            "path": "start",
+            "old": true,
+            "current": false
+          }
+        },
+        "common/start.transport": {
+          "group": "common",
+          "category": "protocol",
+          "name": "start.transport",
+          "support": 812,
+          "train": 293,
+          "test": 519,
+          "witness": {
+            "path": "start",
+            "old": "single",
+            "current": "stream"
+          }
+        },
+        "common/flush.storage": {
+          "group": "common",
+          "category": "protocol",
+          "name": "flush.storage",
+          "support": 293,
+          "train": 102,
+          "test": 191,
+          "witness": {
+            "path": "edit flush",
+            "old": "single",
+            "current": "stream"
+          }
+        },
+        "common/race.completed": {
+          "group": "common",
+          "category": "product",
+          "name": "race.completed",
+          "support": 293,
+          "train": 102,
+          "test": 191,
+          "witness": {
+            "path": "edit race",
+            "old": false,
+            "current": true
+          }
+        },
+        "common/race.recovered": {
+          "group": "common",
+          "category": "product",
+          "name": "race.recovered",
+          "support": 293,
+          "train": 102,
+          "test": 191,
+          "witness": {
+            "path": "edit race",
+            "old": null,
+            "current": "Base"
+          }
+        },
+        "common/race.writes": {
+          "group": "common",
+          "category": "protocol",
+          "name": "race.writes",
+          "support": 293,
+          "train": 102,
+          "test": 191,
+          "witness": {
+            "path": "edit race",
+            "old": 0,
+            "current": 2
+          }
+        },
+        "extension/start.busy": {
+          "group": "extension",
+          "category": "product",
+          "name": "start.busy",
+          "support": 10609,
+          "train": 2278,
+          "test": 8331,
+          "witness": {
+            "path": "toggle start",
+            "old": true,
+            "current": false
+          }
+        },
+        "extension/start.transport": {
+          "group": "extension",
+          "category": "protocol",
+          "name": "start.transport",
+          "support": 10609,
+          "train": 2278,
+          "test": 8331,
+          "witness": {
+            "path": "toggle start",
+            "old": "single",
+            "current": "stream"
+          }
+        },
+        "extension/flush.checked": {
+          "group": "extension",
+          "category": "product",
+          "name": "flush.checked",
+          "support": 1206,
+          "train": 286,
+          "test": 920,
+          "witness": {
+            "path": "toggle edit flush",
+            "old": false,
+            "current": true
+          }
+        },
+        "extension/flush.storage": {
+          "group": "extension",
+          "category": "protocol",
+          "name": "flush.storage",
+          "support": 2278,
+          "train": 490,
+          "test": 1788,
+          "witness": {
+            "path": "toggle edit flush",
+            "old": "single",
+            "current": "stream"
+          }
+        },
+        "extension/race.completed": {
+          "group": "extension",
+          "category": "product",
+          "name": "race.completed",
+          "support": 2278,
+          "train": 490,
+          "test": 1788,
+          "witness": {
+            "path": "toggle edit race",
+            "old": false,
+            "current": true
+          }
+        },
+        "extension/race.recovered": {
+          "group": "extension",
+          "category": "product",
+          "name": "race.recovered",
+          "support": 2278,
+          "train": 490,
+          "test": 1788,
+          "witness": {
+            "path": "toggle edit race",
+            "old": null,
+            "current": "Base"
+          }
+        },
+        "extension/race.writes": {
+          "group": "extension",
+          "category": "protocol",
+          "name": "race.writes",
+          "support": 2278,
+          "train": 490,
+          "test": 1788,
+          "witness": {
+            "path": "toggle edit race",
+            "old": 0,
+            "current": 2
+          }
+        },
+        "extension/ok.checked": {
+          "group": "extension",
+          "category": "product",
+          "name": "ok.checked",
+          "support": 3251,
+          "train": 689,
+          "test": 2562,
+          "witness": {
+            "path": "toggle start ok",
+            "old": false,
+            "current": true
+          }
+        },
+        "extension/ok.format": {
+          "group": "extension",
+          "category": "protocol",
+          "name": "ok.format",
+          "support": 4750,
+          "train": 942,
+          "test": 3808,
+          "witness": {
+            "path": "toggle start ok",
+            "old": 6,
+            "current": 8
+          }
+        },
+        "extension/ok.layer": {
+          "group": "extension",
+          "category": "product",
+          "name": "ok.layer",
+          "support": 2941,
+          "train": 642,
+          "test": 2299,
+          "witness": {
+            "path": "start edit ok",
+            "old": "B",
+            "current": "Base"
+          }
+        },
+        "extension/ok.dirty": {
+          "group": "extension",
+          "category": "product",
+          "name": "ok.dirty",
+          "support": 5152,
+          "train": 1131,
+          "test": 4021,
+          "witness": {
+            "path": "start edit ok",
+            "old": false,
+            "current": true
+          }
+        },
+        "extension/afterUndo.dirty": {
+          "group": "extension",
+          "category": "product",
+          "name": "afterUndo.dirty",
+          "support": 221,
+          "train": 51,
+          "test": 170,
+          "witness": {
+            "path": "start edit ok undo",
+            "old": true,
+            "current": false
+          }
+        }
+      },
+      "domains": {
+        "common": 2069,
+        "extension": 31903,
+        "removed": 0
+      },
+      "coverage": {
+        "common": {
+          "product": {
+            "n": 4413,
+            "wrong": 1398,
+            "unknown": 0
+          },
+          "protocol": {
+            "n": 1691,
+            "wrong": 1398,
+            "unknown": 0
+          }
+        },
+        "extension": {
+          "product": {
+            "n": 72007,
+            "wrong": 27936,
+            "unknown": 0
+          },
+          "protocol": {
+            "n": 22913,
+            "wrong": 19915,
+            "unknown": 0
+          }
+        }
+      },
+      "firstAdded": "toggle start"
+    },
+    "audit": {
+      "checks": {
+        "start.busy": {
+          "n": 11421,
+          "wrong": 11421,
+          "unknown": 0,
+          "witness": {
+            "path": "start",
+            "expected": true,
+            "actual": false
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "start.transport": {
+          "n": 11421,
+          "wrong": 11421,
+          "unknown": 0,
+          "witness": {
+            "path": "start",
+            "expected": "single",
+            "actual": "stream"
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "ok.layer": {
+          "n": 8041,
+          "wrong": 2941,
+          "unknown": 0,
+          "witness": {
+            "path": "start edit ok",
+            "expected": "B",
+            "actual": "Base"
+          },
+          "valid": false,
+          "priorCells": 2,
+          "reusedCells": 0,
+          "changedCells": 2,
+          "absentCells": 0
+        },
+        "ok.checked": {
+          "n": 8041,
+          "wrong": 3251,
+          "unknown": 0,
+          "witness": {
+            "path": "toggle start ok",
+            "expected": false,
+            "actual": true
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "ok.style": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.dirty": {
+          "n": 8041,
+          "wrong": 5152,
+          "unknown": 0,
+          "witness": {
+            "path": "start edit ok",
+            "expected": false,
+            "actual": true
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "ok.identity": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.format": {
+          "n": 8041,
+          "wrong": 4750,
+          "unknown": 0,
+          "witness": {
+            "path": "toggle start ok",
+            "expected": 6,
+            "actual": 8
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "afterUndo.dirty": {
+          "n": 1327,
+          "wrong": 221,
+          "unknown": 0,
+          "witness": {
+            "path": "start edit ok undo",
+            "expected": true,
+            "actual": false
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "fail.dirtyPreserved": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.layer": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.checked": {
+          "n": 2571,
+          "wrong": 1206,
+          "unknown": 0,
+          "witness": {
+            "path": "toggle edit flush",
+            "expected": false,
+            "actual": true
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "flush.style": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.identity": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.storage": {
+          "n": 2571,
+          "wrong": 2571,
+          "unknown": 0,
+          "witness": {
+            "path": "edit flush",
+            "expected": "single",
+            "actual": "stream"
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "race.completed": {
+          "n": 2571,
+          "wrong": 2571,
+          "unknown": 0,
+          "witness": {
+            "path": "edit race",
+            "expected": false,
+            "actual": true
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "race.recovered": {
+          "n": 2571,
+          "wrong": 2571,
+          "unknown": 0,
+          "witness": {
+            "path": "edit race",
+            "expected": null,
+            "actual": "Base"
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "race.writes": {
+          "n": 2571,
+          "wrong": 2571,
+          "unknown": 0,
+          "witness": {
+            "path": "edit race",
+            "expected": 0,
+            "actual": 2
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        }
+      },
+      "totals": {
+        "product": {
+          "rules": 14,
+          "retained": 6,
+          "conditional": 2,
+          "conditionalKept": 1,
+          "cells": 16,
+          "unchanged": 7,
+          "changed": 9,
+          "absent": 0,
+          "n": 76420,
+          "wrong": 29334,
+          "unknown": 0
+        },
+        "protocol": {
+          "rules": 4,
+          "retained": 0,
+          "conditional": 0,
+          "conditionalKept": 0,
+          "cells": 4,
+          "unchanged": 0,
+          "changed": 4,
+          "absent": 0,
+          "n": 24604,
+          "wrong": 21313,
+          "unknown": 0
+        }
+      }
+    },
+    "backward": {
+      "shared": {
+        "n": 18688,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "withStyle": {
+        "n": 0,
+        "wrong": 0,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "id": "ee29ff0",
+    "meta": {
+      "id": "ee29ff0646afcd4874e84ddf8ef9b3f908efb86e",
+      "date": "2026-12-30",
+      "title": "Slice RGB16 export work and upload feathered masks directly",
+      "distance": 2,
+      "serial": false,
+      "lock": "1cb2a0005de21040dce866f44a0a933586cb0b9f432020013f1f373b557d281b",
+      "lockMatches": true
+    },
+    "queries": {
+      "train": 7626,
+      "test": 26346
+    },
+    "census": {
+      "paths": 27530,
+      "actions": 218672,
+      "races": 2571
+    },
+    "changes": {
+      "events": {},
+      "domains": {
+        "common": 33972,
+        "extension": 0,
+        "removed": 0
+      },
+      "coverage": {
+        "common": {
+          "product": {
+            "n": 76420,
+            "wrong": 0,
+            "unknown": 0
+          },
+          "protocol": {
+            "n": 24604,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "extension": {
+          "product": {
+            "n": 0,
+            "wrong": 0,
+            "unknown": 0
+          },
+          "protocol": {
+            "n": 0,
+            "wrong": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "firstAdded": null
+    },
+    "audit": {
+      "checks": {
+        "start.busy": {
+          "n": 11421,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "start.transport": {
+          "n": 11421,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.layer": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.checked": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.style": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.dirty": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 4,
+          "reusedCells": 4,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.identity": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.format": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "afterUndo.dirty": {
+          "n": 1327,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 4,
+          "reusedCells": 4,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "fail.dirtyPreserved": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.layer": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.checked": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.style": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.identity": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.storage": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "race.completed": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "race.recovered": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "race.writes": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        }
+      },
+      "totals": {
+        "product": {
+          "rules": 14,
+          "retained": 14,
+          "conditional": 7,
+          "conditionalKept": 7,
+          "cells": 25,
+          "unchanged": 25,
+          "changed": 0,
+          "absent": 0,
+          "n": 76420,
+          "wrong": 0,
+          "unknown": 0
+        },
+        "protocol": {
+          "rules": 4,
+          "retained": 4,
+          "conditional": 1,
+          "conditionalKept": 1,
+          "cells": 5,
+          "unchanged": 5,
+          "changed": 0,
+          "absent": 0,
+          "n": 24604,
+          "wrong": 0,
+          "unknown": 0
+        }
+      }
+    },
+    "backward": {
+      "shared": {
+        "n": 18688,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "withStyle": {
+        "n": 0,
+        "wrong": 0,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "id": "f86ac00",
+    "meta": {
+      "id": "f86ac000e416ca26ff2d3c266ad241173ad2a9f0",
+      "date": "2026-12-30",
+      "title": "Persist crash recovery as incremental asset snapshots",
+      "distance": 1,
+      "serial": false,
+      "lock": "1cb2a0005de21040dce866f44a0a933586cb0b9f432020013f1f373b557d281b",
+      "lockMatches": true
+    },
+    "queries": {
+      "train": 7626,
+      "test": 26346
+    },
+    "census": {
+      "paths": 27530,
+      "actions": 218672,
+      "races": 2571
+    },
+    "changes": {
+      "events": {
+        "common/flush.storage": {
+          "group": "common",
+          "category": "protocol",
+          "name": "flush.storage",
+          "support": 2571,
+          "train": 592,
+          "test": 1979,
+          "witness": {
+            "path": "edit flush",
+            "old": "stream",
+            "current": "incremental"
+          }
+        }
+      },
+      "domains": {
+        "common": 33972,
+        "extension": 0,
+        "removed": 0
+      },
+      "coverage": {
+        "common": {
+          "product": {
+            "n": 76420,
+            "wrong": 0,
+            "unknown": 0
+          },
+          "protocol": {
+            "n": 24604,
+            "wrong": 2571,
+            "unknown": 0
+          }
+        },
+        "extension": {
+          "product": {
+            "n": 0,
+            "wrong": 0,
+            "unknown": 0
+          },
+          "protocol": {
+            "n": 0,
+            "wrong": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "firstAdded": null
+    },
+    "audit": {
+      "checks": {
+        "start.busy": {
+          "n": 11421,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "start.transport": {
+          "n": 11421,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.layer": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.checked": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.style": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.dirty": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 4,
+          "reusedCells": 4,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.identity": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.format": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "afterUndo.dirty": {
+          "n": 1327,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 4,
+          "reusedCells": 4,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "fail.dirtyPreserved": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.layer": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.checked": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.style": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.identity": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.storage": {
+          "n": 2571,
+          "wrong": 2571,
+          "unknown": 0,
+          "witness": {
+            "path": "edit flush",
+            "expected": "stream",
+            "actual": "incremental"
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "race.completed": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "race.recovered": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "race.writes": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        }
+      },
+      "totals": {
+        "product": {
+          "rules": 14,
+          "retained": 14,
+          "conditional": 7,
+          "conditionalKept": 7,
+          "cells": 25,
+          "unchanged": 25,
+          "changed": 0,
+          "absent": 0,
+          "n": 76420,
+          "wrong": 0,
+          "unknown": 0
+        },
+        "protocol": {
+          "rules": 4,
+          "retained": 3,
+          "conditional": 1,
+          "conditionalKept": 1,
+          "cells": 5,
+          "unchanged": 4,
+          "changed": 1,
+          "absent": 0,
+          "n": 24604,
+          "wrong": 2571,
+          "unknown": 0
+        }
+      }
+    },
+    "backward": {
+      "shared": {
+        "n": 18688,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "withStyle": {
+        "n": 0,
+        "wrong": 0,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "id": "6a4ffab",
+    "meta": {
+      "id": "6a4ffab63d853b3ba2aaebca32dd211c2b344641",
+      "date": "2026-12-30",
+      "title": "Open large Paint projects through native file snapshots",
+      "distance": 1,
+      "serial": false,
+      "lock": "1cb2a0005de21040dce866f44a0a933586cb0b9f432020013f1f373b557d281b",
+      "lockMatches": true
+    },
+    "queries": {
+      "train": 7626,
+      "test": 26346
+    },
+    "census": {
+      "paths": 27530,
+      "actions": 218672,
+      "races": 2571
+    },
+    "changes": {
+      "events": {
+        "common/flush.storage": {
+          "group": "common",
+          "category": "protocol",
+          "name": "flush.storage",
+          "support": 2571,
+          "train": 592,
+          "test": 1979,
+          "witness": {
+            "path": "edit flush",
+            "old": "incremental",
+            "current": "incremental+ranges"
+          }
+        }
+      },
+      "domains": {
+        "common": 33972,
+        "extension": 0,
+        "removed": 0
+      },
+      "coverage": {
+        "common": {
+          "product": {
+            "n": 76420,
+            "wrong": 0,
+            "unknown": 0
+          },
+          "protocol": {
+            "n": 24604,
+            "wrong": 2571,
+            "unknown": 0
+          }
+        },
+        "extension": {
+          "product": {
+            "n": 0,
+            "wrong": 0,
+            "unknown": 0
+          },
+          "protocol": {
+            "n": 0,
+            "wrong": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "firstAdded": null
+    },
+    "audit": {
+      "checks": {
+        "start.busy": {
+          "n": 11421,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "start.transport": {
+          "n": 11421,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.layer": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.checked": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.style": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.dirty": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 4,
+          "reusedCells": 4,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.identity": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.format": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "afterUndo.dirty": {
+          "n": 1327,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 4,
+          "reusedCells": 4,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "fail.dirtyPreserved": {
+          "n": 8041,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.layer": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.checked": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.style": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.identity": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.storage": {
+          "n": 2571,
+          "wrong": 2571,
+          "unknown": 0,
+          "witness": {
+            "path": "edit flush",
+            "expected": "incremental",
+            "actual": "incremental+ranges"
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "race.completed": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "race.recovered": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "race.writes": {
+          "n": 2571,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        }
+      },
+      "totals": {
+        "product": {
+          "rules": 14,
+          "retained": 14,
+          "conditional": 7,
+          "conditionalKept": 7,
+          "cells": 25,
+          "unchanged": 25,
+          "changed": 0,
+          "absent": 0,
+          "n": 76420,
+          "wrong": 0,
+          "unknown": 0
+        },
+        "protocol": {
+          "rules": 4,
+          "retained": 3,
+          "conditional": 1,
+          "conditionalKept": 1,
+          "cells": 5,
+          "unchanged": 4,
+          "changed": 1,
+          "absent": 0,
+          "n": 24604,
+          "wrong": 2571,
+          "unknown": 0
+        }
+      }
+    },
+    "backward": {
+      "shared": {
+        "n": 18688,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "withStyle": {
+        "n": 0,
+        "wrong": 0,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "id": "a506f02",
+    "meta": {
+      "id": "a506f02e9821d3d6960dc80af7e7ce793c15f715",
+      "date": "2026-12-31",
+      "title": "Add the Codex style studio and guarded style candidates",
+      "distance": 3,
+      "serial": false,
+      "lock": "1cb2a0005de21040dce866f44a0a933586cb0b9f432020013f1f373b557d281b",
+      "lockMatches": true
+    },
+    "queries": {
+      "train": 17240,
+      "test": 66351
+    },
+    "census": {
+      "paths": 68855,
+      "actions": 547628,
+      "races": 5931
+    },
+    "changes": {
+      "events": {
+        "extension/flush.style": {
+          "group": "extension",
+          "category": "product",
+          "name": "flush.style",
+          "support": 3360,
+          "train": 660,
+          "test": 2700,
+          "witness": {
+            "path": "style edit flush",
+            "old": false,
+            "current": true
+          }
+        },
+        "extension/ok.style": {
+          "group": "extension",
+          "category": "product",
+          "name": "ok.style",
+          "support": 7293,
+          "train": 1343,
+          "test": 5950,
+          "witness": {
+            "path": "style start ok",
+            "old": false,
+            "current": true
+          }
+        },
+        "extension/ok.format": {
+          "group": "extension",
+          "category": "protocol",
+          "name": "ok.format",
+          "support": 7293,
+          "train": 1343,
+          "test": 5950,
+          "witness": {
+            "path": "style start ok",
+            "old": 6,
+            "current": 13
+          }
+        },
+        "extension/ok.dirty": {
+          "group": "extension",
+          "category": "product",
+          "name": "ok.dirty",
+          "support": 835,
+          "train": 202,
+          "test": 633,
+          "witness": {
+            "path": "start style ok",
+            "old": false,
+            "current": true
+          }
+        },
+        "extension/afterUndo.dirty": {
+          "group": "extension",
+          "category": "product",
+          "name": "afterUndo.dirty",
+          "support": 122,
+          "train": 34,
+          "test": 88,
+          "witness": {
+            "path": "start edit style ok undo",
+            "old": false,
+            "current": true
+          }
+        }
+      },
+      "domains": {
+        "common": 33972,
+        "extension": 49619,
+        "removed": 0
+      },
+      "coverage": {
+        "common": {
+          "product": {
+            "n": 76420,
+            "wrong": 0,
+            "unknown": 0
+          },
+          "protocol": {
+            "n": 24604,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "extension": {
+          "product": {
+            "n": 111227,
+            "wrong": 11610,
+            "unknown": 0
+          },
+          "protocol": {
+            "n": 35975,
+            "wrong": 7293,
+            "unknown": 0
+          }
+        }
+      },
+      "firstAdded": "style start"
+    },
+    "audit": {
+      "checks": {
+        "start.busy": {
+          "n": 28634,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "start.transport": {
+          "n": 28634,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.layer": {
+          "n": 20083,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.checked": {
+          "n": 20083,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.style": {
+          "n": 20083,
+          "wrong": 7293,
+          "unknown": 0,
+          "witness": {
+            "path": "style start ok",
+            "expected": false,
+            "actual": true
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "ok.dirty": {
+          "n": 20083,
+          "wrong": 835,
+          "unknown": 0,
+          "witness": {
+            "path": "start style ok",
+            "expected": false,
+            "actual": true
+          },
+          "valid": false,
+          "priorCells": 4,
+          "reusedCells": 3,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "ok.identity": {
+          "n": 20083,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "ok.format": {
+          "n": 20083,
+          "wrong": 7293,
+          "unknown": 0,
+          "witness": {
+            "path": "style start ok",
+            "expected": 6,
+            "actual": 13
+          },
+          "valid": false,
+          "priorCells": 2,
+          "reusedCells": 0,
+          "changedCells": 2,
+          "absentCells": 0
+        },
+        "afterUndo.dirty": {
+          "n": 2929,
+          "wrong": 122,
+          "unknown": 0,
+          "witness": {
+            "path": "start edit style ok undo",
+            "expected": false,
+            "actual": true
+          },
+          "valid": false,
+          "priorCells": 4,
+          "reusedCells": 3,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "fail.dirtyPreserved": {
+          "n": 20083,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.layer": {
+          "n": 5931,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.checked": {
+          "n": 5931,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.style": {
+          "n": 5931,
+          "wrong": 3360,
+          "unknown": 0,
+          "witness": {
+            "path": "style edit flush",
+            "expected": false,
+            "actual": true
+          },
+          "valid": false,
+          "priorCells": 1,
+          "reusedCells": 0,
+          "changedCells": 1,
+          "absentCells": 0
+        },
+        "flush.identity": {
+          "n": 5931,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "flush.storage": {
+          "n": 5931,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "race.completed": {
+          "n": 5931,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "race.recovered": {
+          "n": 5931,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 2,
+          "reusedCells": 2,
+          "changedCells": 0,
+          "absentCells": 0
+        },
+        "race.writes": {
+          "n": 5931,
+          "wrong": 0,
+          "unknown": 0,
+          "witness": null,
+          "valid": true,
+          "priorCells": 1,
+          "reusedCells": 1,
+          "changedCells": 0,
+          "absentCells": 0
+        }
+      },
+      "totals": {
+        "product": {
+          "rules": 14,
+          "retained": 10,
+          "conditional": 7,
+          "conditionalKept": 5,
+          "cells": 25,
+          "unchanged": 21,
+          "changed": 4,
+          "absent": 0,
+          "n": 187647,
+          "wrong": 11610,
+          "unknown": 0
+        },
+        "protocol": {
+          "rules": 4,
+          "retained": 3,
+          "conditional": 1,
+          "conditionalKept": 0,
+          "cells": 5,
+          "unchanged": 3,
+          "changed": 2,
+          "absent": 0,
+          "n": 60579,
+          "wrong": 7293,
+          "unknown": 0
+        }
+      }
+    },
+    "backward": {
+      "shared": {
+        "n": 18688,
+        "wrong": 0,
+        "unknown": 0
+      },
+      "withStyle": {
+        "n": 29806,
+        "wrong": 703,
+        "unknown": 0
+      }
+    }
+  }
+]

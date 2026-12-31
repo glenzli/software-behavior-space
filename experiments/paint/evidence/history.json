@@ -1,0 +1,209 @@
+[
+  {
+    "revision": "ddbf9b51413aa562acc8ea641924c58222533c31",
+    "design": "serial",
+    "depth": 8,
+    "paths": 967,
+    "common": 0,
+    "newlyAdmitted": null,
+    "fullPlan": 230,
+    "reused": 0,
+    "observedBusyAtSave": [
+      true
+    ],
+    "dirtyAfterOK": 0,
+    "example": null,
+    "transcriptDigest": "8831f69642d7e912da9e35166d7f25b7646addd9c5bb59c7433ed6dadeba8815",
+    "paint": {
+      "node": "v24.13.0",
+      "typescript": "6.0.3",
+      "head": "ddbf9b51413aa562acc8ea641924c58222533c31",
+      "workingTree": false,
+      "ui": {
+        "run": "7d61f5ec0fdf7f505a3ced5be5b813a2e52b039109fbc5bd4f329b9728341adb",
+        "save": "164796e30f1505de0c8e9959dd2697f65df49b9df931e6fc08a6948362a81895"
+      },
+      "sources": {
+        "node_modules/@tauri-apps/api/core.js": "b2187a1c0c0a25806dc64f8823757ce553c09d3bbe3e409bd05cab32e245f1c9",
+        "node_modules/@tauri-apps/api/external/tslib/tslib.es6.js": "88571c39817ebe327cfb45cf2d5ff9e68c544523d526f09ac2cc99acfc8fcf1b",
+        "package-lock.json": "1cb2a0005de21040dce866f44a0a933586cb0b9f432020013f1f373b557d281b",
+        "src/editor/adjustments.ts": "f35dd9d626b221a3068872e15b34112e97c5453d43caf8bbe00eb06308a4d4e5",
+        "src/editor/blend.ts": "44d0a2b1666c5c6973e9df3eb1761d177014eae74e45a8d9d7fd9860870c9aa8",
+        "src/editor/cube.ts": "7ecc60bd68b85f464867af304973dd7f27cccc92f5ec59cc5eab70d8826cbcc5",
+        "src/editor/curves.ts": "4a194d040a2950ce02b08c0a8b28df56251057ef1c4882ef4663124b622992bb",
+        "src/editor/document.ts": "fe054c9d827a8324788982ee7411b76ae4921f8983a0e08abae68e4c389f112b",
+        "src/editor/files.ts": "3fb448a55544df82a2dab280023f6236b0878b6d3ddc4d2ba0d4a0d8055e2346",
+        "src/editor/geometry.ts": "2353eedb78350fec71c417b476995413e04f0d9a30e41d85c114e9d64ea4b4ae",
+        "src/editor/mask.ts": "92d992d704ac53c00023824e30169f10291a8fafae5b3d244ede9f9702a83b83",
+        "src/editor/project.ts": "3dcf0948ee9560b97f0bf4ec9ace88d24741b299f6c1b30f769a4772a2335140",
+        "src/editor/raster.ts": "6fcc981e1bd809fff72780111e4c554ab26e50478691bc1786a8d61ce3e3c848",
+        "src/editor/recovery.ts": "e6b64df2d8714f0c09a4ff502eb09963fcd78b5684448170c24d6f2476421be3",
+        "src/editor/store.ts": "20224f71a492ea9cbdf86fff0334e19f66897efb7db3fcfbfd61e9f1fc93b583",
+        "src/editor/validation.ts": "602e506cde83970c5f8bb2f70285c516a37f688478edebe8ceabc533ded03ccb",
+        "src/ui/App.tsx": "511228d716ec225e39f99e2363fc82ab3f129efcf5f39adf8aad8a68e8b65481"
+      }
+    }
+  },
+  {
+    "revision": "06ae83d1283433fae8de13225d15435922063dde",
+    "design": "background",
+    "depth": 8,
+    "paths": 4274,
+    "common": 967,
+    "newlyAdmitted": 3307,
+    "fullPlan": 639,
+    "reused": 0,
+    "observedBusyAtSave": [
+      false
+    ],
+    "dirtyAfterOK": 1943,
+    "example": [
+      {
+        "action": "start",
+        "expected": {
+          "state": {
+            "layer": "Base",
+            "dirty": false,
+            "undo": false,
+            "redo": false,
+            "pending": true,
+            "draft": null
+          },
+          "output": null
+        },
+        "actual": {
+          "state": {
+            "layer": "Base",
+            "dirty": false,
+            "undo": false,
+            "redo": false,
+            "pending": true,
+            "draft": null
+          },
+          "output": null
+        }
+      },
+      {
+        "action": "edit",
+        "expected": {
+          "state": {
+            "layer": "L1",
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": true,
+            "draft": null
+          },
+          "output": null
+        },
+        "actual": {
+          "state": {
+            "layer": "L1",
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": true,
+            "draft": null
+          },
+          "output": null
+        }
+      },
+      {
+        "action": "ok",
+        "expected": {
+          "state": {
+            "layer": "L1",
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": false,
+            "draft": null
+          },
+          "output": "Base"
+        },
+        "actual": {
+          "state": {
+            "layer": "L1",
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": false,
+            "draft": null
+          },
+          "output": "Base"
+        }
+      }
+    ],
+    "transcriptDigest": "f76875f14f90a23ff0f814886e60105aaa9e2ce182d316427b6c6eedbd6b4735",
+    "paint": {
+      "node": "v24.13.0",
+      "typescript": "6.0.3",
+      "head": "06ae83d1283433fae8de13225d15435922063dde",
+      "workingTree": false,
+      "ui": {
+        "transferFile": "912dde091cf13be4b6d8b6cff0459fc73ca256f0b9bad69c200fa041ec70ea41",
+        "save": "827cf839aa1308a0552d0aab83d2db84e573205a2267fcd7de8fe67c054dff96"
+      },
+      "sources": {
+        "node_modules/ag-psd/dist/abr.js": "9088832802941a48d084bfef77e3bf238e0e77a9ba4ca1f16760a7d4edbd4431",
+        "node_modules/ag-psd/dist/additionalInfo.js": "9b4912495c10e95845bee7620b53fb966c8f90a0fcb9d1fe8bcb69ce69fc9269",
+        "node_modules/ag-psd/dist/ase.js": "44f4e6f6c286d86cd49ec22d0354bf8a4bd0df214e69ff5943c459f815b682a5",
+        "node_modules/ag-psd/dist/csh.js": "41000525b55f94169a9b5511086c39eb6cb3672323a98b1d045d66c0a71fe034",
+        "node_modules/ag-psd/dist/descriptor.js": "dcf04bcd9d3f2810bdbe189db7d2053696ac31ae8948ecfd955d26ea7bc59e58",
+        "node_modules/ag-psd/dist/effectsHelpers.js": "55af11a0f81e95eeb3d7e44830200a609c964215b5318f087d7016ea46bfd633",
+        "node_modules/ag-psd/dist/engineData.js": "50a5896fbed042765eaa6c5816256e37ba7ec93c59ef748c1f7a03a603f49985",
+        "node_modules/ag-psd/dist/engineData2.js": "9924d2e4bf299251b9c5dd61a4897a846b40920d7f9ad4a54d6b6686957c7986",
+        "node_modules/ag-psd/dist/helpers.js": "28b5cbc47d3d8913ce10243bd57de6411cb10e2b2bc1d6548342c302e8b98985",
+        "node_modules/ag-psd/dist/imageResources.js": "d41889a6188d26c2c65813d75135077ad01f7dd53b6d3237d32e50b6d303d8b0",
+        "node_modules/ag-psd/dist/index.js": "05708cc72795661ce066aaf4a080d32202beda7b5b432cc5a642f2e6df37755e",
+        "node_modules/ag-psd/dist/jpeg.js": "3d3f8b81e50cbb601e5f48c0cada6d4fc4475321eda7dd190cc17d21df621874",
+        "node_modules/ag-psd/dist/psd.js": "49d033af31b4aaaf4b2b36648573d6da82ba314fe9e1fab12db5a08040df463d",
+        "node_modules/ag-psd/dist/psdReader.js": "517a1231c7fa24e2b2512a2e6f09e031fb7ca08ea2dd27f94c975df0826d39ab",
+        "node_modules/ag-psd/dist/psdWriter.js": "bbcbac22fe375d0e50e705ba9929c03726e24c9cb543e7e038bc936f55b6a8f9",
+        "node_modules/ag-psd/dist/smartFilters.js": "fef0c806662402ed9bfb4711597a8892bd3cb3c49802e90ca1c2c4d8ea98b115",
+        "node_modules/ag-psd/dist/text.js": "852078263e9bb3e4e7bddbffc1b9ce48c406becf20c7b2cdae36508586215610",
+        "node_modules/ag-psd/dist/utf8.js": "69c798d431f43898348488ebd3da332010498ee72452b7d7511f287608b35910",
+        "node_modules/base64-js/index.js": "829eadd8a1a441d25be0cb93b00e16a0d0c20fd294db95d8f2ed87e6954b7182",
+        "node_modules/pako/index.js": "518602de70af58543bed79cc472fbbc07fb10a3033fe4f0eee7df25f2b84aa04",
+        "node_modules/pako/lib/deflate.js": "32cb958d43406da29d268f277ec45d5f61d3ac736bd5b2093d6006278cdaae49",
+        "node_modules/pako/lib/inflate.js": "f6d86f7e71ecbbdec39f91d109a92147a215db9e31e3dcc540db19cfa71c0616",
+        "node_modules/pako/lib/utils/common.js": "830c22b5a7bba24d4ed7c0e5a7538d922f30bae7aad05e16b3a20728f187bc47",
+        "node_modules/pako/lib/utils/strings.js": "5d072a04492071250b8ea5bb8f64106adec4301429c32e3670d30e163b3f94a2",
+        "node_modules/pako/lib/zlib/adler32.js": "1f181b4365677dcad5bd8fcc4594707171b7317875c50e88054b75d4fa285930",
+        "node_modules/pako/lib/zlib/constants.js": "37c65f82b9bacde2bbccc9c980a20dee7e2b7f3658304a30abe1023e02ec407b",
+        "node_modules/pako/lib/zlib/crc32.js": "5452655b14329267c4c3fc58c43df53f4e6f5196fde9d2d431b1ad089e5f3742",
+        "node_modules/pako/lib/zlib/deflate.js": "07c147a4daec3857ea7a9722c7d5fc5d11ec6cbadf234aace43e6b237a837c30",
+        "node_modules/pako/lib/zlib/gzheader.js": "8fa0b4995cea477be96b8783a7d6c7cf5fec96765c2108c3bd52e77104bfdbd3",
+        "node_modules/pako/lib/zlib/inffast.js": "694b23b4d2c00c9d274274ecf092dc7c0c0c64125d54bda5286baf2711822d00",
+        "node_modules/pako/lib/zlib/inflate.js": "2375dd0e1a5eebf91fd75301b4cc8c120712978f513db8fedd2a5f3321f0145f",
+        "node_modules/pako/lib/zlib/inftrees.js": "fa1434611e4cd6bb5bca02c99315bdb639a434c02f44fc1cc64d4b258187908f",
+        "node_modules/pako/lib/zlib/messages.js": "eec5f5d6b8120ada9cd48a3ca0a253c64777906e835477b090e053434d38cf6c",
+        "node_modules/pako/lib/zlib/trees.js": "8cebc535d46743de70530f0ac263179154e7297f42d6c8c64b5d25fee22493dd",
+        "node_modules/pako/lib/zlib/zstream.js": "5fa10c7a59ca99113cf92d1260e56cbd6282e15afa85dc8a0eb8e8d6d2321298",
+        "package-lock.json": "1cb2a0005de21040dce866f44a0a933586cb0b9f432020013f1f373b557d281b",
+        "src/editor/adjustments.ts": "f35dd9d626b221a3068872e15b34112e97c5453d43caf8bbe00eb06308a4d4e5",
+        "src/editor/blend.ts": "44d0a2b1666c5c6973e9df3eb1761d177014eae74e45a8d9d7fd9860870c9aa8",
+        "src/editor/color.ts": "e088af8310a601dcd41e4d57d66752da6d5dd35a3484e09d346e0c2b16509baf",
+        "src/editor/cube.ts": "7ecc60bd68b85f464867af304973dd7f27cccc92f5ec59cc5eab70d8826cbcc5",
+        "src/editor/curves.ts": "fbc212778e6c2a7b2c24fee51d176b3125792805b6ddd2c9bd3b20665bf11dfd",
+        "src/editor/document.ts": "9e301525d692be96fa092fa184e4ee1411e422184ec97b4a2e8671bc4a79b9cf",
+        "src/editor/file-stream.ts": "dd764f97900c41cef724ff794dface7b52412a719e7e30b651fdde8d685a64dc",
+        "src/editor/files.ts": "db35e3cd1187b0be3ac2b24bb89bbb9629d46e2d5eff18a6ec8a4670ad163160",
+        "src/editor/geometry.ts": "1d63e48f4a91703e881a0411c6c59f1ee3880c2de91c563632dd019f0bd8f05c",
+        "src/editor/image-size.ts": "047d2206c802184b8ad918d4e2b2343217dbaf6ab75ecc90a07d39eaf4871505",
+        "src/editor/layers.ts": "c493d6bb3009e1e7e870e896fafc465c5b0c770aea4180dbcd96d1f2fcb22fb4",
+        "src/editor/mask.ts": "793e21dbb3c9b32d7e7d6bb755b71368cfd8d154e2495d2a78c39bf38d99a810",
+        "src/editor/photoshop-wide-export.ts": "26d587a145a37809c160f665e0a856b1547b28dc72e530e28300f835c30c0a6e",
+        "src/editor/plans.ts": "839bd3442d993f71b6ecb5e9ab200d31be2d654959129780776dddbcf4d563d5",
+        "src/editor/project.ts": "5e8035f0e2b9c2e79613fe90048fbdb9dadc18978ee2db2373341b794c68b65c",
+        "src/editor/raster.ts": "76629ea591e4e8c64315b075da0dd5f0d0199ff80d6590a5ae9fa3224c606185",
+        "src/editor/recovery.ts": "e126efd895fc8a4c226260b69deea44ed3724bb7865b93f6fa346c37e04b06fd",
+        "src/editor/store.ts": "c3f24175deece7e5a22b3fb5a07b012d28ac8ad80ef54e45e341558f5ab58366",
+        "src/editor/text.ts": "f24fb8ac1520a31ae85fdb4544a50380f24d25f83cc5ae76c76ecb5e6addf656",
+        "src/editor/validation.ts": "602e506cde83970c5f8bb2f70285c516a37f688478edebe8ceabc533ded03ccb",
+        "src/editor/wide-color.ts": "fc9596731d0246f1cf50b284f29625461d96b0986d73ea181276eca6a5c32268",
+        "src/ui/App.tsx": "ab1f289cbb310be58cfaacc201bc9fe97dff6ad08439a84aac1a3f477fd5a369"
+      }
+    }
+  }
+]

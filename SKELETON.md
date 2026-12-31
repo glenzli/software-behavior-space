@@ -1,0 +1,35 @@
+# 代码导航
+
+先读 [README](README.md) 和 [系统设计](docs/system.md)。归属按判断与证据的来源划分。
+
+| 责任 | 入口 | 约束 |
+|---|---|---|
+| 有限系统 | [graph.mjs](src/graph.mjs) | 确定性纯规则，合法动作集总是重算。模型状态与动作输出使用稳定的 JSON 值 |
+| 行为等价 | [quotient.mjs](src/quotient.mjs) | 签名只在图、观测函数和剩余界一致时可比较。反例在状态对上广度优先搜索 |
+| 版本与证据 | [evolution.mjs](src/evolution.mjs) | 旧分组是否分裂、已通过的具体前缀是否可用，彼此独立 |
+| 序列对照 | [sequences.mjs](src/sequences.mjs) | 共用轨迹上限和动作预算。保留重复动作和带间隔的有序子序列 |
+| Paint 契约 | [模型](experiments/paint/model.mjs)、[诊断](experiments/paint/diagnostics.mjs) | 不依赖 Paint 代码。新规则先写独立预期及作用域 |
+| 实现边界 | [加载](experiments/paint/load.mjs)、[驱动](experiments/paint/driver.mjs)、[端口](experiments/paint/port.mjs) | 一次只控制一条轨迹。驱动编排真实入口，端口管理临时字节和故障 |
+| 量化 | [主实验](experiments/paint/run.mjs)、[计时](experiments/paint/benchmark.mjs)、[覆盖](experiments/paint/coverage.mjs)、[故障](experiments/paint/faults.mjs) | 各自输出测量值、分母和反例。历史源码回放和原生验证有独立入口 |
+| 复验 | [语义测试](test/semantics.test.mjs)、[组件测试](test/paint.test.mjs)、[证据检查](scripts/verify.mjs) | 分开检查模型、受控运行、存档结果。变更后旧报告仍属于旧快照 |
+| 反例与修正 | [候选](src/refinement/features.mjs)、[选字段](src/refinement/learn.mjs)、[查表](src/refinement/table.mjs)、[扩展模型](src/refinement/product.mjs) | 候选仅用查询前的历史。最小解依赖给定语法，保留并列解和未能解释的反例 |
+| 正常保存 | [组件](experiments/paint/refinement/selection.mjs)、[训练](experiments/paint/refinement/normal.mjs)、[后续](experiments/paint/refinement/horizon.mjs)、[路径对](experiments/paint/refinement/twins.mjs) | 先约定输出和后续，再谈合并。九步集只做额外检验 |
+| 故障和选路 | [对照](experiments/paint/refinement/controls.mjs)、[套件](experiments/paint/refinement/suites.mjs)、[计分](experiments/paint/refinement/catalog.mjs)、[主动查询](experiments/paint/refinement/probes.mjs)、[打包](experiments/paint/refinement/packing.mjs) | 选路时不载入首错表。区分真实回放、离线计分及人工触发条件 |
+| 第二期复验 | [采集](experiments/paint/refinement/run.mjs)、[分析](experiments/paint/refinement/study.mjs)、[测试](test/refinement.test.mjs)、[存档复算](scripts/verify-refinement.mjs) | 采集新轨迹和复算旧存档共用分析入口，固定一期基线 |
+
+## 历史版本迁移
+
+- [固定提交](experiments/paint/versions/revisions.mjs)、[采集](experiments/paint/versions/collect.mjs)、[适配](experiments/paint/versions/replay.mjs)和[端口](experiments/paint/versions/port.mjs)负责真实组件的可复现观测。源码来自历史对象，依赖来自本机。
+- [调度](experiments/paint/versions/schedule.mjs)和[查询](experiments/paint/versions/queries.mjs)只用动作能力和操作历史。[迁移](src/versions/transfer.mjs)逐项保留或重学旧规则。[选路](experiments/paint/versions/policies.mjs)按付出测试成本的路径读取结果。
+- [分析](experiments/paint/versions/study.mjs)、[计分](experiments/paint/versions/score.mjs)和[汇总](experiments/paint/versions/summary.mjs)把共同输入变化、扩展输入失效、未知和协议变化分开。[实测复验](experiments/paint/versions/live.mjs)重放各套件。
+- [版本测试](test/versions.test.mjs)包含并列解释和漏测负对照。[工作树核验](scripts/version-forecast.mjs)与七版主实验分别存档。
+
+## 围绕承诺的查询与源码发现
+
+- [组织方式](docs/software.md)和[实验协议](experiments/paint/discovery/protocol.md)解释各层的判断边界。[查询入口](scripts/crystal.mjs)把[独立意图](experiments/paint/intent/contract.mjs)、[旧字段对照](experiments/paint/intent/evolution.mjs)与版本存档连接起来。禁止让候选规则改写验收口径。
+- [语法](src/discovery/syntax.mjs)和[状态观测](src/discovery/features.mjs)从组件绑定和对象关系生成候选。[选路](src/discovery/search.mjs)、[规则](src/discovery/rules.mjs)和[差异](src/discovery/difference.mjs)保持通用，训练冲突、未知和预测错误分开。
+- [源码快照](experiments/paint/discovery/source.mjs)、[组件宿主](experiments/paint/discovery/host.mjs)、[控件](experiments/paint/discovery/controls.mjs)、[驱动](experiments/paint/discovery/driver.mjs)负责 Paint 的只读适配。宿主只支持同步回调的受控子集。
+- [基础采集](experiments/paint/discovery/collect.mjs)、[补测及独立矩阵](experiments/paint/discovery/challenge.mjs)和[工程往返](experiments/paint/discovery/persistence.mjs)分别产出样本。[清点](experiments/paint/discovery/inventory.mjs)、[询问](experiments/paint/discovery/queries.mjs)及[分析](experiments/paint/discovery/analysis.mjs)读取样本，人工参考行号不参与选路。
+- [重采](experiments/paint/discovery/run.mjs)、[复算](scripts/verify-discovery.mjs)与[测试](test/discovery.test.mjs)覆盖版本指纹、反例、层级外推、负对照及暂定意图。[报告](experiments/paint/discovery/report.md)的静态分母、动作族和实际点击次数不可混用。
+
+新增应用时先提供独立设计、动作适配器、观测与可复位夹具，再决定是否修改通用模块。应用的保存或恢复策略不进入通用图算法。

@@ -1,0 +1,681 @@
+{
+  "results": {
+    "ack-current": {
+      "attempts": 8194,
+      "distinctFailurePrefixes": 1932,
+      "shortest": {
+        "path": [
+          "start",
+          "edit",
+          "ok"
+        ],
+        "expected": {
+          "state": {
+            "layer": "L1",
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": false,
+            "draft": null
+          },
+          "output": "Base"
+        },
+        "actual": {
+          "state": {
+            "layer": "L1",
+            "dirty": false,
+            "undo": true,
+            "redo": false,
+            "pending": false,
+            "draft": null
+          },
+          "output": "Base"
+        }
+      },
+      "hits": {
+        "tree": true,
+        "exact": true,
+        "full": true,
+        "flag": true,
+        "triples": true,
+        "hybrid": true
+      }
+    },
+    "write-current": {
+      "attempts": 8194,
+      "distinctFailurePrefixes": 1932,
+      "shortest": {
+        "path": [
+          "start",
+          "edit",
+          "ok"
+        ],
+        "expected": {
+          "state": {
+            "layer": "L1",
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": false,
+            "draft": null
+          },
+          "output": "Base"
+        },
+        "actual": {
+          "state": {
+            "layer": "L1",
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": false,
+            "draft": null
+          },
+          "output": "L1"
+        }
+      },
+      "hits": {
+        "tree": true,
+        "exact": true,
+        "full": true,
+        "flag": true,
+        "triples": true,
+        "hybrid": true
+      }
+    },
+    "drop-redo": {
+      "attempts": 1128,
+      "distinctFailurePrefixes": 1128,
+      "shortest": {
+        "path": [
+          "edit",
+          "undo",
+          "start",
+          "ok",
+          "redo"
+        ],
+        "expected": {
+          "state": {
+            "layer": "L1",
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": false,
+            "draft": null
+          },
+          "output": null
+        },
+        "actual": {
+          "state": {
+            "layer": "Base",
+            "dirty": false,
+            "undo": false,
+            "redo": true,
+            "pending": false,
+            "draft": null
+          },
+          "output": null
+        }
+      },
+      "hits": {
+        "tree": true,
+        "exact": true,
+        "full": true,
+        "flag": true,
+        "triples": true,
+        "hybrid": true
+      }
+    },
+    "clear-draft": {
+      "attempts": 3618,
+      "distinctFailurePrefixes": 1251,
+      "shortest": {
+        "path": [
+          "start",
+          "edit",
+          "flush",
+          "ok"
+        ],
+        "expected": {
+          "state": {
+            "layer": "L1",
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": false,
+            "draft": "L1"
+          },
+          "output": "Base"
+        },
+        "actual": {
+          "state": {
+            "layer": "L1",
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": false,
+            "draft": null
+          },
+          "output": "Base"
+        }
+      },
+      "hits": {
+        "tree": true,
+        "exact": true,
+        "full": true,
+        "flag": true,
+        "triples": true,
+        "hybrid": true
+      }
+    },
+    "fail-mark": {
+      "attempts": 5538,
+      "distinctFailurePrefixes": 2693,
+      "shortest": {
+        "path": [
+          "edit",
+          "start",
+          "fail"
+        ],
+        "expected": {
+          "state": {
+            "layer": "L1",
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": false,
+            "draft": null
+          },
+          "output": "write-failed"
+        },
+        "actual": {
+          "state": {
+            "layer": "L1",
+            "dirty": false,
+            "undo": true,
+            "redo": false,
+            "pending": false,
+            "draft": null
+          },
+          "output": "write-failed"
+        }
+      },
+      "hits": {
+        "tree": true,
+        "exact": true,
+        "full": true,
+        "flag": true,
+        "triples": true,
+        "hybrid": true
+      }
+    },
+    "lose-draft": {
+      "attempts": 1859,
+      "distinctFailurePrefixes": 1859,
+      "shortest": {
+        "path": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt"
+        ],
+        "expected": {
+          "state": {
+            "layer": "L2",
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": false,
+            "draft": "L1"
+          },
+          "output": "L1"
+        },
+        "actual": {
+          "state": {
+            "layer": "L2",
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": false,
+            "draft": null
+          },
+          "output": null
+        }
+      },
+      "hits": {
+        "tree": true,
+        "exact": true,
+        "full": true,
+        "flag": true,
+        "triples": true,
+        "hybrid": true
+      }
+    },
+    "retry-mark": {
+      "attempts": 1049,
+      "distinctFailurePrefixes": 1049,
+      "shortest": {
+        "path": [
+          "start",
+          "fail",
+          "start",
+          "ok"
+        ],
+        "expected": {
+          "state": {
+            "layer": "Base",
+            "dirty": false,
+            "undo": false,
+            "redo": false,
+            "pending": false,
+            "draft": null
+          },
+          "output": "Base"
+        },
+        "actual": {
+          "state": {
+            "layer": "Base",
+            "dirty": true,
+            "undo": false,
+            "redo": false,
+            "pending": false,
+            "draft": null
+          },
+          "output": "Base"
+        }
+      },
+      "hits": {
+        "tree": true,
+        "exact": false,
+        "full": false,
+        "flag": false,
+        "triples": true,
+        "hybrid": true
+      }
+    },
+    "third-save": {
+      "attempts": 65,
+      "distinctFailurePrefixes": 65,
+      "shortest": {
+        "path": [
+          "start",
+          "ok",
+          "start",
+          "ok",
+          "start",
+          "ok"
+        ],
+        "expected": {
+          "state": {
+            "layer": "Base",
+            "dirty": false,
+            "undo": false,
+            "redo": false,
+            "pending": false,
+            "draft": null
+          },
+          "output": "Base"
+        },
+        "actual": {
+          "state": {
+            "layer": "Base",
+            "dirty": true,
+            "undo": false,
+            "redo": false,
+            "pending": false,
+            "draft": null
+          },
+          "output": "Base"
+        }
+      },
+      "hits": {
+        "tree": true,
+        "exact": false,
+        "full": false,
+        "flag": false,
+        "triples": true,
+        "hybrid": true
+      }
+    },
+    "retry-draft": {
+      "attempts": 752,
+      "distinctFailurePrefixes": 752,
+      "shortest": {
+        "path": [
+          "edit",
+          "flush",
+          "edit",
+          "interrupt",
+          "flush"
+        ],
+        "expected": {
+          "state": {
+            "layer": "L2",
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": false,
+            "draft": "L2"
+          },
+          "output": "L2"
+        },
+        "actual": {
+          "state": {
+            "layer": "L2",
+            "dirty": true,
+            "undo": true,
+            "redo": false,
+            "pending": false,
+            "draft": "L1"
+          },
+          "output": "L1"
+        }
+      },
+      "hits": {
+        "tree": true,
+        "exact": false,
+        "full": false,
+        "flag": false,
+        "triples": true,
+        "hybrid": true
+      }
+    }
+  },
+  "totals": {
+    "tree": 9,
+    "exact": 6,
+    "full": 6,
+    "flag": 6,
+    "triples": 9,
+    "hybrid": 9
+  },
+  "random": {
+    "triples": {
+      "budget": 2225,
+      "mean": 8.5,
+      "min": 8,
+      "max": 9,
+      "seeds": [
+        9,
+        8,
+        9,
+        8,
+        9,
+        8,
+        8,
+        9,
+        9,
+        9,
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        8,
+        8,
+        8,
+        9,
+        8,
+        9,
+        8,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        8,
+        8,
+        8,
+        8,
+        8,
+        9,
+        9,
+        8,
+        8,
+        8,
+        9,
+        8,
+        9,
+        9,
+        8,
+        9,
+        8,
+        9,
+        9,
+        8,
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        8,
+        9,
+        8
+      ]
+    },
+    "flag": {
+      "budget": 4726,
+      "mean": 8.875,
+      "min": 8,
+      "max": 9,
+      "seeds": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        8,
+        9,
+        9,
+        9,
+        9,
+        8,
+        9,
+        9,
+        9,
+        9,
+        8,
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    "full": {
+      "budget": 20028,
+      "mean": 9,
+      "min": 9,
+      "max": 9,
+      "seeds": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    "hybrid": {
+      "budget": 21544,
+      "mean": 9,
+      "min": 9,
+      "max": 9,
+      "seeds": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ]
+    }
+  }
+}
