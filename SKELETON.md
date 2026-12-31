@@ -59,4 +59,11 @@
 - [第八期协议](experiments/rolling/protocol.md)、[提交与构建](experiments/rolling/shadow.mjs)、[初版记录](experiments/rolling/record.mjs)、[策略](experiments/rolling/run.mjs)与[在线采集](experiments/rolling/capture.mjs)定义冻结试验。[裁判](experiments/rolling/judge.mjs)在全部在线更新完成后才使用相邻完整快照。
 - [加载与校验](experiments/rolling/study.mjs)、[复算](experiments/rolling/replay.mjs)、[版本补丁](experiments/rolling/history.mjs)、[费用](experiments/rolling/score.mjs)及[查询](experiments/rolling/show.mjs)连接证据与模型。补充方法单独[实测](experiments/rolling/confirm.mjs)、[恢复](experiments/rolling/followup.mjs)和[替换代表](experiments/rolling/ablation.mjs)。见[验证器](experiments/rolling/verify.mjs)、[测试](test/rolling.test.mjs)及[报告](experiments/rolling/report.md)。
 
+## 跨组件的证据复查
+
+- [第九期协议](experiments/propagation/protocol.md)固定历史窗口和观察合同。[源码索引](experiments/propagation/source.mjs)、[工作流](experiments/propagation/cases.mjs)、[Qt 夹具](experiments/propagation/Harness.qml)、[探针](experiments/propagation/probe.cpp)和[进程管理](experiments/propagation/native.mjs)负责 Shadow 的状态保存和恢复。
+- [依赖与补测](src/versions/impact.mjs)只接收通用索引、旧边、当前初态及付费回调。[在线记录](experiments/propagation/online.mjs)把每次请求绑定到完整父状态。[采集](experiments/propagation/capture.mjs)完成全部在线版本后才启动[连续全查](experiments/propagation/audit.mjs)，两者分别[存档](experiments/propagation/archive.mjs)。
+- [自动失效清单](experiments/propagation/changes.mjs)和[候选来源](experiments/propagation/lineage.mjs)只需所选策略的记录。[复算](experiments/propagation/replay.mjs)、[评分](experiments/propagation/score.mjs)、[清单核对](experiments/propagation/coverage.mjs)及[汇总](experiments/propagation/study.mjs)另读裁判。[同版合并](experiments/propagation/reuse.mjs)有独立的[复测](experiments/propagation/bench.mjs)和[代表核验](experiments/propagation/verify-reuse.mjs)。
+- [查询](experiments/propagation/show.mjs)、[验证器](experiments/propagation/verify.mjs)、[漏依赖负对照](test/propagation.test.mjs)及[报告](experiments/propagation/report.md)区分推断和实测。
+
 新增应用时先提供独立设计、动作适配器、观测与可复位夹具，再决定是否修改通用模块。应用的保存或恢复策略不进入通用图算法。
