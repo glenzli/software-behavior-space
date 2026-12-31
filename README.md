@@ -4,7 +4,9 @@
 
 本项目把一条承诺落实为可执行的操作、可独立核对的结果和有边界的证据。第一阶段选择 Paint 的保存、撤销和草稿恢复。我们用同一组真实组件切换不同的调度与故障约束，测量按行为合并状态能省多少工作，设计变化会破坏哪些合并，以及旧证据还能用多少。
 
-- **[围绕一个软件怎样建立行为层级，怎样用于设计与验收](docs/software.md)**
+- **[五期后的判断 · 能合并到哪里，什么时候要拆开建模](docs/limits.md)**
+- **[Paint 第五期 · 相同像素、不同后续与局部规则](experiments/paint/observation/report.md)**
+- [围绕一个软件怎样建立行为层级，怎样用于设计与验收](docs/software.md)
 - **[Paint 第四期 · 从源码自动发现图层和蒙版行为](experiments/paint/discovery/report.md)**
 - [Paint 第三期 · 七个真实版本之间，旧规则还能用多少](experiments/paint/versions/report.md)
 - [Paint 第二期 · 从反例找遗漏的状态，与三元组测试比较](experiments/paint/refinement/report.md)
@@ -15,6 +17,12 @@
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机 Paint 源码。所有样本从空白文档生成，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 两幅空白画面能否合并
+
+运行 `npm run contrast:observation`。两张空白画面单独去蒙版、补画或撤销都分不出来，先撤销再补画却出现了区别。
+
+第五期让 Paint 的真实笔刷和 WebGL2 渲染器处理 512 种历史。只看当前画面，8 类就够了。还要处理撤销后再编辑，512 种全部可以区分。把同一个局部规则应用到不同位置，8 个均匀样本又能预测 1,008 组非均匀样本。羽化和编辑上限分别暴露了邻域与历史依赖。详见[第五期结果及限制](experiments/paint/observation/report.md)。
 
 ## 一个蒙版按钮为什么不能直接禁用
 
@@ -68,6 +76,9 @@ npm run replay -- background start edit ok --fault=ack-current
 |---|---|
 | `npm run model` | 不加载 Paint，输出小模型、规模变化、反例和增量对照 |
 | `npm test` | 独立穷举核对签名、证据失效和组件测试 |
+| `npm run contrast:observation` | 查看实测的像素反例、合并边界、编辑上限和补测对照 |
+| `npm run verify:observation` | 离线复算[第五期证据](experiments/paint/observation/evidence/manifest.json)。加 `-- --historical` 重采两份提交，加 `-- --live` 再核对工作树 |
+| `npm run observe` | 用 Paint 已安装的 TypeScript 和本地 Python Playwright 的离线 Chromium 运行 WebGL2 实验，写入新的 `runs/observation-*`。[环境与协议](experiments/paint/observation/protocol.md) |
 | `npm run crystal` | 从五条暂定承诺查看第四期结果、反例和设计推演 |
 | `npm run discover` | 读取五个固定提交和当前工作树，用 Paint 已安装的 TypeScript 编译受控组件，结果另存到新的 `runs/discovery-*` |
 | `npm run verify:discovery` | 离线重算[第四期存档](experiments/paint/discovery/evidence/manifest.json)。加 `-- --historical` 重采五个提交，加 `-- --live` 还核对工作树 |

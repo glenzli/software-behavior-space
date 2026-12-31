@@ -32,4 +32,11 @@
 - [基础采集](experiments/paint/discovery/collect.mjs)、[补测及独立矩阵](experiments/paint/discovery/challenge.mjs)和[工程往返](experiments/paint/discovery/persistence.mjs)分别产出样本。[清点](experiments/paint/discovery/inventory.mjs)、[询问](experiments/paint/discovery/queries.mjs)及[分析](experiments/paint/discovery/analysis.mjs)读取样本，人工参考行号不参与选路。
 - [重采](experiments/paint/discovery/run.mjs)、[复算](scripts/verify-discovery.mjs)与[测试](test/discovery.test.mjs)覆盖版本指纹、反例、层级外推、负对照及暂定意图。[报告](experiments/paint/discovery/report.md)的静态分母、动作族和实际点击次数不可混用。
 
+## 像素、后续行为和局部规则
+
+- [区分后续](src/observation/separate.mjs)、[提取上限](src/observation/thresholds.mjs)和[输入选样](src/observation/selection.mjs)保持通用。未给定的后续不参与相等判定。
+- [打包](experiments/paint/observation/bundle.mjs)、[离线浏览器](experiments/paint/observation/browser.py)与[Paint 夹具](experiments/paint/observation/paint.mjs)执行真实编辑。理论预期在独立的[判定器](experiments/paint/observation/pixels.mjs)内。
+- [局部学习](experiments/paint/observation/local.mjs)、[选样对照](experiments/paint/observation/active.mjs)、[历史上限](experiments/paint/observation/capacity.mjs)分别记录学习、留出和公式对照的边界。选样阶段只读候选输入。
+- [采集](experiments/paint/observation/collect.mjs)、[存档](experiments/paint/observation/study.mjs)、[复验](experiments/paint/observation/verify.mjs)、[测试](test/observation.test.mjs)与[报告](experiments/paint/observation/report.md)对应第五期。[边界与下一步](docs/limits.md)记录哪些结论还需要跨应用检验。
+
 新增应用时先提供独立设计、动作适配器、观测与可复位夹具，再决定是否修改通用模块。应用的保存或恢复策略不进入通用图算法。

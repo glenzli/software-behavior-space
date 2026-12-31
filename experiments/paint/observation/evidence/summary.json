@@ -1,0 +1,2873 @@
+{
+  "06ae83d": {
+    "ref": "06ae83d1283433fae8de13225d15435922063dde",
+    "compiler": "6.0.3",
+    "engine": "151.0.7922.34",
+    "playwright": "1.62.0",
+    "samples": 1024,
+    "pixels": {
+      "comparison": {
+        "infoDisplay": {
+          "groups": 1,
+          "outcomes": 8,
+          "pairs": 130816,
+          "split": 99072,
+          "mixed": 1,
+          "witness": [
+            0,
+            72
+          ],
+          "example": [
+            {
+              "p": 0,
+              "m": 0,
+              "h": 0,
+              "info": [
+                "图层 1",
+                "raster",
+                true,
+                false,
+                1,
+                "normal",
+                false,
+                false,
+                0,
+                0,
+                12,
+                12,
+                0
+              ],
+              "now": 0
+            },
+            {
+              "p": 1,
+              "m": 1,
+              "h": 0,
+              "info": [
+                "图层 1",
+                "raster",
+                true,
+                false,
+                1,
+                "normal",
+                false,
+                false,
+                0,
+                0,
+                12,
+                12,
+                0
+              ],
+              "now": 1
+            }
+          ]
+        },
+        "displaySaved": {
+          "groups": 8,
+          "outcomes": 64,
+          "pairs": 31744,
+          "split": 29952,
+          "mixed": 7,
+          "witness": [
+            0,
+            8
+          ],
+          "example": [
+            {
+              "p": 0,
+              "m": 0,
+              "h": 0,
+              "now": 0,
+              "restored": 0,
+              "restoredClear": 0,
+              "restoredBrush": 0,
+              "canUndo": false
+            },
+            {
+              "p": 0,
+              "m": 1,
+              "h": 0,
+              "now": 0,
+              "restored": 0,
+              "restoredClear": 0,
+              "restoredBrush": 1,
+              "canUndo": false
+            }
+          ]
+        },
+        "displayEditing": {
+          "groups": 8,
+          "outcomes": 64,
+          "pairs": 31744,
+          "split": 29952,
+          "mixed": 7,
+          "witness": [
+            0,
+            8
+          ],
+          "example": [
+            {
+              "p": 0,
+              "m": 0,
+              "h": 0,
+              "now": 0,
+              "clear": 0,
+              "brush": 0
+            },
+            {
+              "p": 0,
+              "m": 1,
+              "h": 0,
+              "now": 0,
+              "clear": 0,
+              "brush": 1
+            }
+          ]
+        },
+        "editingSaved": {
+          "groups": 64,
+          "outcomes": 64,
+          "pairs": 1792,
+          "split": 0,
+          "mixed": 0,
+          "witness": null,
+          "example": null
+        },
+        "editingOne": {
+          "groups": 64,
+          "outcomes": 216,
+          "pairs": 1792,
+          "split": 1184,
+          "mixed": 56,
+          "witness": [
+            64,
+            65
+          ],
+          "example": [
+            {
+              "p": 1,
+              "m": 0,
+              "h": 0,
+              "now": 0,
+              "clear": 1,
+              "brush": 0,
+              "undo": 0
+            },
+            {
+              "p": 1,
+              "m": 0,
+              "h": 1,
+              "now": 0,
+              "clear": 1,
+              "brush": 0,
+              "undo": 1
+            }
+          ]
+        },
+        "oneTwo": {
+          "groups": 216,
+          "outcomes": 512,
+          "pairs": 608,
+          "split": 608,
+          "mixed": 152,
+          "witness": [
+            0,
+            1
+          ],
+          "example": [
+            {
+              "p": 0,
+              "m": 0,
+              "h": 0,
+              "now": 0,
+              "clear": 0,
+              "brush": 0,
+              "undo": 0,
+              "undoThenBrush": 0
+            },
+            {
+              "p": 0,
+              "m": 0,
+              "h": 1,
+              "now": 0,
+              "clear": 0,
+              "brush": 0,
+              "undo": 0,
+              "undoThenBrush": 1
+            }
+          ]
+        },
+        "twoAll": {
+          "groups": 512,
+          "outcomes": 512,
+          "pairs": 0,
+          "split": 0,
+          "mixed": 0,
+          "witness": null,
+          "example": null
+        }
+      },
+      "minimal": {
+        "display": {
+          "unresolved": false,
+          "selected": [],
+          "alternatives": [
+            []
+          ],
+          "entries": 8,
+          "audit": {
+            "queries": 512,
+            "known": 512,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "saved": {
+          "unresolved": false,
+          "selected": [
+            "brush",
+            "clear"
+          ],
+          "alternatives": [
+            [
+              "brush",
+              "clear"
+            ]
+          ],
+          "entries": 64,
+          "audit": {
+            "queries": 512,
+            "known": 512,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "editing": {
+          "unresolved": false,
+          "selected": [
+            "brush",
+            "clear"
+          ],
+          "alternatives": [
+            [
+              "brush",
+              "clear"
+            ]
+          ],
+          "entries": 64,
+          "audit": {
+            "queries": 512,
+            "known": 512,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "one": {
+          "unresolved": false,
+          "selected": [
+            "brush",
+            "clear",
+            "undo"
+          ],
+          "alternatives": [
+            [
+              "brush",
+              "clear",
+              "undo"
+            ]
+          ],
+          "entries": 216,
+          "audit": {
+            "queries": 512,
+            "known": 512,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "two": {
+          "unresolved": false,
+          "selected": [
+            "brush",
+            "clear",
+            "undoThenBrush"
+          ],
+          "alternatives": [
+            [
+              "brush",
+              "clear",
+              "undoThenBrush"
+            ]
+          ],
+          "entries": 512,
+          "audit": {
+            "queries": 512,
+            "known": 512,
+            "wrong": 0,
+            "unknown": 0
+          }
+        }
+      }
+    },
+    "local": {
+      "train": 8,
+      "tests": 1008,
+      "fields": 11,
+      "failed": 0,
+      "wrongFields": 0,
+      "unknown": 0,
+      "tables": {
+        "now": {
+          "features": [
+            "m",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "clear": {
+          "features": [
+            "p"
+          ],
+          "entries": {
+            "[0]": 0,
+            "[1]": 1
+          }
+        },
+        "brush": {
+          "features": [
+            "m"
+          ],
+          "entries": {
+            "[0]": 0,
+            "[1]": 1
+          }
+        },
+        "undo": {
+          "features": [
+            "h",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "redo": {
+          "features": [
+            "m",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "undoClear": {
+          "features": [
+            "m",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "undoBrush": {
+          "features": [
+            "m",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "undoThenBrush": {
+          "features": [
+            "h"
+          ],
+          "entries": {
+            "[0]": 0,
+            "[1]": 1
+          }
+        },
+        "restored": {
+          "features": [
+            "m",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "restoredClear": {
+          "features": [
+            "p"
+          ],
+          "entries": {
+            "[0]": 0,
+            "[1]": 1
+          }
+        },
+        "restoredBrush": {
+          "features": [
+            "m"
+          ],
+          "entries": {
+            "[0]": 0,
+            "[1]": 1
+          }
+        }
+      }
+    },
+    "limits": {
+      "guard": {
+        "owner": "combineMask",
+        "limit": 256,
+        "field": "base.length",
+        "expression": "base.length >= MAX_MASK_EDITS",
+        "line": 58
+      },
+      "firstRefusal": {
+        "strokes": 255,
+        "edits": 256,
+        "view": 7,
+        "ok": false,
+        "error": "选区已达到编辑上限，请先应用或重新选取。"
+      },
+      "prior": {
+        "state": {
+          "view": 7,
+          "box": [
+            0,
+            0,
+            12,
+            12,
+            0
+          ],
+          "edits": 255,
+          "undo": "mask"
+        },
+        "loaded": {
+          "view": 7,
+          "box": [
+            0,
+            0,
+            12,
+            12,
+            0
+          ],
+          "edits": 255,
+          "undo": null
+        },
+        "next": {
+          "ok": true
+        },
+        "after": 0
+      },
+      "full": {
+        "state": {
+          "view": 7,
+          "box": [
+            0,
+            0,
+            12,
+            12,
+            0
+          ],
+          "edits": 256,
+          "undo": "mask"
+        },
+        "loaded": {
+          "view": 7,
+          "box": [
+            0,
+            0,
+            12,
+            12,
+            0
+          ],
+          "edits": 256,
+          "undo": null
+        },
+        "next": {
+          "ok": false,
+          "error": "选区已达到编辑上限，请先应用或重新选取。"
+        },
+        "after": 7
+      },
+      "horizons": {
+        "1": {
+          "groups": 2,
+          "outcomes": 2,
+          "pairs": 32385,
+          "split": 0,
+          "mixed": 0,
+          "witness": null
+        },
+        "2": {
+          "groups": 2,
+          "outcomes": 3,
+          "pairs": 32385,
+          "split": 254,
+          "mixed": 1,
+          "witness": [
+            0,
+            254
+          ]
+        },
+        "4": {
+          "groups": 2,
+          "outcomes": 5,
+          "pairs": 32385,
+          "split": 759,
+          "mixed": 1,
+          "witness": [
+            0,
+            252
+          ]
+        },
+        "8": {
+          "groups": 2,
+          "outcomes": 9,
+          "pairs": 32385,
+          "split": 1757,
+          "mixed": 1,
+          "witness": [
+            0,
+            248
+          ]
+        },
+        "16": {
+          "groups": 2,
+          "outcomes": 17,
+          "pairs": 32385,
+          "split": 3705,
+          "mixed": 1,
+          "witness": [
+            0,
+            240
+          ]
+        },
+        "64": {
+          "groups": 2,
+          "outcomes": 65,
+          "pairs": 32385,
+          "split": 14049,
+          "mixed": 1,
+          "witness": [
+            0,
+            192
+          ]
+        },
+        "255": {
+          "groups": 2,
+          "outcomes": 256,
+          "pairs": 32385,
+          "split": 32385,
+          "mixed": 1,
+          "witness": [
+            0,
+            1
+          ]
+        }
+      },
+      "angle": {
+        "initial": [
+          "boundary",
+          "x",
+          "y"
+        ],
+        "selected": [
+          "boundary"
+        ],
+        "train": 36,
+        "raw": {
+          "total": 96,
+          "wrong": 16,
+          "first": {
+            "angle": 15,
+            "x": 0,
+            "y": 0,
+            "inputs": {
+              "x": true,
+              "y": true,
+              "width": true,
+              "height": true,
+              "feather": false,
+              "edits": true,
+              "boundary": true
+            },
+            "edits": 255,
+            "ok": false,
+            "error": "选区已达到编辑上限，请先应用或重新选取。"
+          }
+        },
+        "auditRaw": {
+          "total": 60,
+          "wrong": 10,
+          "first": {
+            "angle": 135,
+            "x": 0,
+            "y": 0,
+            "inputs": {
+              "x": true,
+              "y": true,
+              "width": true,
+              "height": true,
+              "feather": false,
+              "edits": true,
+              "boundary": true
+            },
+            "edits": 255,
+            "ok": false,
+            "error": "选区已达到编辑上限，请先应用或重新选取。"
+          }
+        },
+        "audit": {
+          "total": 60,
+          "wrong": 0,
+          "first": null
+        },
+        "discarded": {
+          "x": {
+            "total": 36,
+            "wrong": 2,
+            "first": {
+              "angle": 0,
+              "x": 1,
+              "y": 0,
+              "inputs": {
+                "x": true,
+                "y": false,
+                "width": true,
+                "height": true,
+                "feather": false,
+                "edits": true
+              },
+              "edits": 255,
+              "ok": true,
+              "error": null
+            }
+          },
+          "y": {
+            "total": 36,
+            "wrong": 2,
+            "first": {
+              "angle": 0,
+              "x": 0,
+              "y": 1,
+              "inputs": {
+                "x": false,
+                "y": true,
+                "width": true,
+                "height": true,
+                "feather": false,
+                "edits": true
+              },
+              "edits": 255,
+              "ok": true,
+              "error": null
+            }
+          }
+        }
+      }
+    },
+    "feather": [
+      {
+        "setting": 0,
+        "radius": 0,
+        "keys": 2,
+        "total": 73728,
+        "errors": 0,
+        "unknown": 0,
+        "localErrors": 0,
+        "example": null,
+        "formulaErrors": 0,
+        "maxDifference": 0
+      },
+      {
+        "setting": 1,
+        "radius": 1,
+        "keys": 6,
+        "total": 73728,
+        "errors": 0,
+        "unknown": 3584,
+        "localErrors": 20992,
+        "example": {
+          "bits": 1,
+          "index": 0,
+          "unfeathered": 255,
+          "actual": 0,
+          "sum": 4
+        },
+        "formulaErrors": 0,
+        "maxDifference": 0
+      },
+      {
+        "setting": 2,
+        "radius": 2,
+        "keys": 13,
+        "total": 73728,
+        "errors": 0,
+        "unknown": 13312,
+        "localErrors": 34816,
+        "example": {
+          "bits": 1,
+          "index": 0,
+          "unfeathered": 255,
+          "actual": 0,
+          "sum": 9
+        },
+        "formulaErrors": 0,
+        "maxDifference": 0
+      },
+      {
+        "setting": 3,
+        "radius": 3,
+        "keys": 22,
+        "total": 73728,
+        "errors": 0,
+        "unknown": 20572,
+        "localErrors": 36220,
+        "example": {
+          "bits": 1,
+          "index": 0,
+          "unfeathered": 255,
+          "actual": 0,
+          "sum": 16
+        },
+        "formulaErrors": 0,
+        "maxDifference": 0
+      }
+    ],
+    "acquisition": {
+      "rounds": 32,
+      "seed": 732911,
+      "setting": 3,
+      "radius": 3,
+      "perTest": 35856,
+      "first": {
+        "random": [
+          12,
+          255,
+          459,
+          306,
+          149,
+          205,
+          466,
+          340
+        ],
+        "local": [
+          428,
+          95,
+          255,
+          491,
+          475,
+          459,
+          12,
+          306
+        ],
+        "spatial3": [
+          266,
+          245,
+          340,
+          169,
+          110,
+          307,
+          12,
+          255
+        ],
+        "spatial4": [
+          266,
+          245,
+          371,
+          238,
+          413,
+          340,
+          169,
+          273
+        ]
+      },
+      "summary": {
+        "random": [
+          {
+            "k": 0,
+            "unknown": 10245.8125,
+            "maxUnknown": 10684,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 1,
+            "unknown": 4813.875,
+            "maxUnknown": 9632,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 2,
+            "unknown": 2686.78125,
+            "maxUnknown": 8865,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 4,
+            "unknown": 959.71875,
+            "maxUnknown": 5398,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 8,
+            "unknown": 283.5,
+            "maxUnknown": 887,
+            "wrong": 0,
+            "complete": 0
+          }
+        ],
+        "local": [
+          {
+            "k": 0,
+            "unknown": 10245.8125,
+            "maxUnknown": 10684,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 1,
+            "unknown": 1427.1875,
+            "maxUnknown": 1538,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 2,
+            "unknown": 30,
+            "maxUnknown": 84,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 4,
+            "unknown": 18.625,
+            "maxUnknown": 72,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 8,
+            "unknown": 1.5,
+            "maxUnknown": 12,
+            "wrong": 0,
+            "complete": 28
+          }
+        ],
+        "spatial3": [
+          {
+            "k": 0,
+            "unknown": 10245.8125,
+            "maxUnknown": 10684,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 1,
+            "unknown": 4487.71875,
+            "maxUnknown": 6894,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 2,
+            "unknown": 2447.15625,
+            "maxUnknown": 6506,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 4,
+            "unknown": 862.25,
+            "maxUnknown": 4991,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 8,
+            "unknown": 371.59375,
+            "maxUnknown": 1179,
+            "wrong": 0,
+            "complete": 0
+          }
+        ],
+        "spatial4": [
+          {
+            "k": 0,
+            "unknown": 10245.8125,
+            "maxUnknown": 10684,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 1,
+            "unknown": 4487.71875,
+            "maxUnknown": 6894,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 2,
+            "unknown": 2543.875,
+            "maxUnknown": 6769,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 4,
+            "unknown": 1231.75,
+            "maxUnknown": 6384,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 8,
+            "unknown": 432.25,
+            "maxUnknown": 721,
+            "wrong": 0,
+            "complete": 0
+          }
+        ]
+      }
+    }
+  },
+  "a506f02": {
+    "ref": "a506f02e9821d3d6960dc80af7e7ce793c15f715",
+    "compiler": "6.0.3",
+    "engine": "151.0.7922.34",
+    "playwright": "1.62.0",
+    "samples": 1024,
+    "pixels": {
+      "comparison": {
+        "infoDisplay": {
+          "groups": 1,
+          "outcomes": 8,
+          "pairs": 130816,
+          "split": 99072,
+          "mixed": 1,
+          "witness": [
+            0,
+            72
+          ],
+          "example": [
+            {
+              "p": 0,
+              "m": 0,
+              "h": 0,
+              "info": [
+                "图层 1",
+                "raster",
+                true,
+                false,
+                1,
+                "normal",
+                false,
+                false,
+                0,
+                0,
+                12,
+                12,
+                0
+              ],
+              "now": 0
+            },
+            {
+              "p": 1,
+              "m": 1,
+              "h": 0,
+              "info": [
+                "图层 1",
+                "raster",
+                true,
+                false,
+                1,
+                "normal",
+                false,
+                false,
+                0,
+                0,
+                12,
+                12,
+                0
+              ],
+              "now": 1
+            }
+          ]
+        },
+        "displaySaved": {
+          "groups": 8,
+          "outcomes": 64,
+          "pairs": 31744,
+          "split": 29952,
+          "mixed": 7,
+          "witness": [
+            0,
+            8
+          ],
+          "example": [
+            {
+              "p": 0,
+              "m": 0,
+              "h": 0,
+              "now": 0,
+              "restored": 0,
+              "restoredClear": 0,
+              "restoredBrush": 0,
+              "canUndo": false
+            },
+            {
+              "p": 0,
+              "m": 1,
+              "h": 0,
+              "now": 0,
+              "restored": 0,
+              "restoredClear": 0,
+              "restoredBrush": 1,
+              "canUndo": false
+            }
+          ]
+        },
+        "displayEditing": {
+          "groups": 8,
+          "outcomes": 64,
+          "pairs": 31744,
+          "split": 29952,
+          "mixed": 7,
+          "witness": [
+            0,
+            8
+          ],
+          "example": [
+            {
+              "p": 0,
+              "m": 0,
+              "h": 0,
+              "now": 0,
+              "clear": 0,
+              "brush": 0
+            },
+            {
+              "p": 0,
+              "m": 1,
+              "h": 0,
+              "now": 0,
+              "clear": 0,
+              "brush": 1
+            }
+          ]
+        },
+        "editingSaved": {
+          "groups": 64,
+          "outcomes": 64,
+          "pairs": 1792,
+          "split": 0,
+          "mixed": 0,
+          "witness": null,
+          "example": null
+        },
+        "editingOne": {
+          "groups": 64,
+          "outcomes": 216,
+          "pairs": 1792,
+          "split": 1184,
+          "mixed": 56,
+          "witness": [
+            64,
+            65
+          ],
+          "example": [
+            {
+              "p": 1,
+              "m": 0,
+              "h": 0,
+              "now": 0,
+              "clear": 1,
+              "brush": 0,
+              "undo": 0
+            },
+            {
+              "p": 1,
+              "m": 0,
+              "h": 1,
+              "now": 0,
+              "clear": 1,
+              "brush": 0,
+              "undo": 1
+            }
+          ]
+        },
+        "oneTwo": {
+          "groups": 216,
+          "outcomes": 512,
+          "pairs": 608,
+          "split": 608,
+          "mixed": 152,
+          "witness": [
+            0,
+            1
+          ],
+          "example": [
+            {
+              "p": 0,
+              "m": 0,
+              "h": 0,
+              "now": 0,
+              "clear": 0,
+              "brush": 0,
+              "undo": 0,
+              "undoThenBrush": 0
+            },
+            {
+              "p": 0,
+              "m": 0,
+              "h": 1,
+              "now": 0,
+              "clear": 0,
+              "brush": 0,
+              "undo": 0,
+              "undoThenBrush": 1
+            }
+          ]
+        },
+        "twoAll": {
+          "groups": 512,
+          "outcomes": 512,
+          "pairs": 0,
+          "split": 0,
+          "mixed": 0,
+          "witness": null,
+          "example": null
+        }
+      },
+      "minimal": {
+        "display": {
+          "unresolved": false,
+          "selected": [],
+          "alternatives": [
+            []
+          ],
+          "entries": 8,
+          "audit": {
+            "queries": 512,
+            "known": 512,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "saved": {
+          "unresolved": false,
+          "selected": [
+            "brush",
+            "clear"
+          ],
+          "alternatives": [
+            [
+              "brush",
+              "clear"
+            ]
+          ],
+          "entries": 64,
+          "audit": {
+            "queries": 512,
+            "known": 512,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "editing": {
+          "unresolved": false,
+          "selected": [
+            "brush",
+            "clear"
+          ],
+          "alternatives": [
+            [
+              "brush",
+              "clear"
+            ]
+          ],
+          "entries": 64,
+          "audit": {
+            "queries": 512,
+            "known": 512,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "one": {
+          "unresolved": false,
+          "selected": [
+            "brush",
+            "clear",
+            "undo"
+          ],
+          "alternatives": [
+            [
+              "brush",
+              "clear",
+              "undo"
+            ]
+          ],
+          "entries": 216,
+          "audit": {
+            "queries": 512,
+            "known": 512,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "two": {
+          "unresolved": false,
+          "selected": [
+            "brush",
+            "clear",
+            "undoThenBrush"
+          ],
+          "alternatives": [
+            [
+              "brush",
+              "clear",
+              "undoThenBrush"
+            ]
+          ],
+          "entries": 512,
+          "audit": {
+            "queries": 512,
+            "known": 512,
+            "wrong": 0,
+            "unknown": 0
+          }
+        }
+      }
+    },
+    "local": {
+      "train": 8,
+      "tests": 1008,
+      "fields": 11,
+      "failed": 0,
+      "wrongFields": 0,
+      "unknown": 0,
+      "tables": {
+        "now": {
+          "features": [
+            "m",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "clear": {
+          "features": [
+            "p"
+          ],
+          "entries": {
+            "[0]": 0,
+            "[1]": 1
+          }
+        },
+        "brush": {
+          "features": [
+            "m"
+          ],
+          "entries": {
+            "[0]": 0,
+            "[1]": 1
+          }
+        },
+        "undo": {
+          "features": [
+            "h",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "redo": {
+          "features": [
+            "m",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "undoClear": {
+          "features": [
+            "m",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "undoBrush": {
+          "features": [
+            "m",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "undoThenBrush": {
+          "features": [
+            "h"
+          ],
+          "entries": {
+            "[0]": 0,
+            "[1]": 1
+          }
+        },
+        "restored": {
+          "features": [
+            "m",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "restoredClear": {
+          "features": [
+            "p"
+          ],
+          "entries": {
+            "[0]": 0,
+            "[1]": 1
+          }
+        },
+        "restoredBrush": {
+          "features": [
+            "m"
+          ],
+          "entries": {
+            "[0]": 0,
+            "[1]": 1
+          }
+        }
+      }
+    },
+    "limits": {
+      "guard": {
+        "owner": "combineMask",
+        "limit": 256,
+        "field": "base.length",
+        "expression": "base.length >= MAX_MASK_EDITS",
+        "line": 58
+      },
+      "firstRefusal": {
+        "strokes": 255,
+        "edits": 256,
+        "view": 7,
+        "ok": false,
+        "error": "选区已达到编辑上限，请先应用或重新选取。"
+      },
+      "prior": {
+        "state": {
+          "view": 7,
+          "box": [
+            0,
+            0,
+            12,
+            12,
+            0
+          ],
+          "edits": 255,
+          "undo": "mask"
+        },
+        "loaded": {
+          "view": 7,
+          "box": [
+            0,
+            0,
+            12,
+            12,
+            0
+          ],
+          "edits": 255,
+          "undo": null
+        },
+        "next": {
+          "ok": true
+        },
+        "after": 0
+      },
+      "full": {
+        "state": {
+          "view": 7,
+          "box": [
+            0,
+            0,
+            12,
+            12,
+            0
+          ],
+          "edits": 256,
+          "undo": "mask"
+        },
+        "loaded": {
+          "view": 7,
+          "box": [
+            0,
+            0,
+            12,
+            12,
+            0
+          ],
+          "edits": 256,
+          "undo": null
+        },
+        "next": {
+          "ok": false,
+          "error": "选区已达到编辑上限，请先应用或重新选取。"
+        },
+        "after": 7
+      },
+      "horizons": {
+        "1": {
+          "groups": 2,
+          "outcomes": 2,
+          "pairs": 32385,
+          "split": 0,
+          "mixed": 0,
+          "witness": null
+        },
+        "2": {
+          "groups": 2,
+          "outcomes": 3,
+          "pairs": 32385,
+          "split": 254,
+          "mixed": 1,
+          "witness": [
+            0,
+            254
+          ]
+        },
+        "4": {
+          "groups": 2,
+          "outcomes": 5,
+          "pairs": 32385,
+          "split": 759,
+          "mixed": 1,
+          "witness": [
+            0,
+            252
+          ]
+        },
+        "8": {
+          "groups": 2,
+          "outcomes": 9,
+          "pairs": 32385,
+          "split": 1757,
+          "mixed": 1,
+          "witness": [
+            0,
+            248
+          ]
+        },
+        "16": {
+          "groups": 2,
+          "outcomes": 17,
+          "pairs": 32385,
+          "split": 3705,
+          "mixed": 1,
+          "witness": [
+            0,
+            240
+          ]
+        },
+        "64": {
+          "groups": 2,
+          "outcomes": 65,
+          "pairs": 32385,
+          "split": 14049,
+          "mixed": 1,
+          "witness": [
+            0,
+            192
+          ]
+        },
+        "255": {
+          "groups": 2,
+          "outcomes": 256,
+          "pairs": 32385,
+          "split": 32385,
+          "mixed": 1,
+          "witness": [
+            0,
+            1
+          ]
+        }
+      },
+      "angle": {
+        "initial": [
+          "boundary",
+          "x",
+          "y"
+        ],
+        "selected": [
+          "boundary"
+        ],
+        "train": 36,
+        "raw": {
+          "total": 96,
+          "wrong": 16,
+          "first": {
+            "angle": 15,
+            "x": 0,
+            "y": 0,
+            "inputs": {
+              "x": true,
+              "y": true,
+              "width": true,
+              "height": true,
+              "feather": false,
+              "edits": true,
+              "boundary": true
+            },
+            "edits": 255,
+            "ok": false,
+            "error": "选区已达到编辑上限，请先应用或重新选取。"
+          }
+        },
+        "auditRaw": {
+          "total": 60,
+          "wrong": 10,
+          "first": {
+            "angle": 135,
+            "x": 0,
+            "y": 0,
+            "inputs": {
+              "x": true,
+              "y": true,
+              "width": true,
+              "height": true,
+              "feather": false,
+              "edits": true,
+              "boundary": true
+            },
+            "edits": 255,
+            "ok": false,
+            "error": "选区已达到编辑上限，请先应用或重新选取。"
+          }
+        },
+        "audit": {
+          "total": 60,
+          "wrong": 0,
+          "first": null
+        },
+        "discarded": {
+          "x": {
+            "total": 36,
+            "wrong": 2,
+            "first": {
+              "angle": 0,
+              "x": 1,
+              "y": 0,
+              "inputs": {
+                "x": true,
+                "y": false,
+                "width": true,
+                "height": true,
+                "feather": false,
+                "edits": true
+              },
+              "edits": 255,
+              "ok": true,
+              "error": null
+            }
+          },
+          "y": {
+            "total": 36,
+            "wrong": 2,
+            "first": {
+              "angle": 0,
+              "x": 0,
+              "y": 1,
+              "inputs": {
+                "x": false,
+                "y": true,
+                "width": true,
+                "height": true,
+                "feather": false,
+                "edits": true
+              },
+              "edits": 255,
+              "ok": true,
+              "error": null
+            }
+          }
+        }
+      }
+    },
+    "feather": [
+      {
+        "setting": 0,
+        "radius": 0,
+        "keys": 2,
+        "total": 73728,
+        "errors": 0,
+        "unknown": 0,
+        "localErrors": 0,
+        "example": null,
+        "formulaErrors": 0,
+        "maxDifference": 0
+      },
+      {
+        "setting": 1,
+        "radius": 1,
+        "keys": 6,
+        "total": 73728,
+        "errors": 0,
+        "unknown": 3584,
+        "localErrors": 20992,
+        "example": {
+          "bits": 1,
+          "index": 0,
+          "unfeathered": 255,
+          "actual": 0,
+          "sum": 4
+        },
+        "formulaErrors": 0,
+        "maxDifference": 0
+      },
+      {
+        "setting": 2,
+        "radius": 2,
+        "keys": 13,
+        "total": 73728,
+        "errors": 0,
+        "unknown": 13312,
+        "localErrors": 34816,
+        "example": {
+          "bits": 1,
+          "index": 0,
+          "unfeathered": 255,
+          "actual": 0,
+          "sum": 9
+        },
+        "formulaErrors": 0,
+        "maxDifference": 0
+      },
+      {
+        "setting": 3,
+        "radius": 3,
+        "keys": 22,
+        "total": 73728,
+        "errors": 0,
+        "unknown": 20572,
+        "localErrors": 36220,
+        "example": {
+          "bits": 1,
+          "index": 0,
+          "unfeathered": 255,
+          "actual": 0,
+          "sum": 16
+        },
+        "formulaErrors": 0,
+        "maxDifference": 0
+      }
+    ],
+    "acquisition": {
+      "rounds": 32,
+      "seed": 732911,
+      "setting": 3,
+      "radius": 3,
+      "perTest": 35856,
+      "first": {
+        "random": [
+          12,
+          255,
+          459,
+          306,
+          149,
+          205,
+          466,
+          340
+        ],
+        "local": [
+          428,
+          95,
+          255,
+          491,
+          475,
+          459,
+          12,
+          306
+        ],
+        "spatial3": [
+          266,
+          245,
+          340,
+          169,
+          110,
+          307,
+          12,
+          255
+        ],
+        "spatial4": [
+          266,
+          245,
+          371,
+          238,
+          413,
+          340,
+          169,
+          273
+        ]
+      },
+      "summary": {
+        "random": [
+          {
+            "k": 0,
+            "unknown": 10245.8125,
+            "maxUnknown": 10684,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 1,
+            "unknown": 4813.875,
+            "maxUnknown": 9632,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 2,
+            "unknown": 2686.78125,
+            "maxUnknown": 8865,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 4,
+            "unknown": 959.71875,
+            "maxUnknown": 5398,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 8,
+            "unknown": 283.5,
+            "maxUnknown": 887,
+            "wrong": 0,
+            "complete": 0
+          }
+        ],
+        "local": [
+          {
+            "k": 0,
+            "unknown": 10245.8125,
+            "maxUnknown": 10684,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 1,
+            "unknown": 1427.1875,
+            "maxUnknown": 1538,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 2,
+            "unknown": 30,
+            "maxUnknown": 84,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 4,
+            "unknown": 18.625,
+            "maxUnknown": 72,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 8,
+            "unknown": 1.5,
+            "maxUnknown": 12,
+            "wrong": 0,
+            "complete": 28
+          }
+        ],
+        "spatial3": [
+          {
+            "k": 0,
+            "unknown": 10245.8125,
+            "maxUnknown": 10684,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 1,
+            "unknown": 4487.71875,
+            "maxUnknown": 6894,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 2,
+            "unknown": 2447.15625,
+            "maxUnknown": 6506,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 4,
+            "unknown": 862.25,
+            "maxUnknown": 4991,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 8,
+            "unknown": 371.59375,
+            "maxUnknown": 1179,
+            "wrong": 0,
+            "complete": 0
+          }
+        ],
+        "spatial4": [
+          {
+            "k": 0,
+            "unknown": 10245.8125,
+            "maxUnknown": 10684,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 1,
+            "unknown": 4487.71875,
+            "maxUnknown": 6894,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 2,
+            "unknown": 2543.875,
+            "maxUnknown": 6769,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 4,
+            "unknown": 1231.75,
+            "maxUnknown": 6384,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 8,
+            "unknown": 432.25,
+            "maxUnknown": 721,
+            "wrong": 0,
+            "complete": 0
+          }
+        ]
+      }
+    }
+  },
+  "worktree": {
+    "ref": "worktree",
+    "compiler": "6.0.3",
+    "engine": "151.0.7922.34",
+    "playwright": "1.62.0",
+    "samples": 1024,
+    "pixels": {
+      "comparison": {
+        "infoDisplay": {
+          "groups": 1,
+          "outcomes": 8,
+          "pairs": 130816,
+          "split": 99072,
+          "mixed": 1,
+          "witness": [
+            0,
+            72
+          ],
+          "example": [
+            {
+              "p": 0,
+              "m": 0,
+              "h": 0,
+              "info": [
+                "图层 1",
+                "raster",
+                true,
+                false,
+                1,
+                "normal",
+                false,
+                false,
+                0,
+                0,
+                12,
+                12,
+                0
+              ],
+              "now": 0
+            },
+            {
+              "p": 1,
+              "m": 1,
+              "h": 0,
+              "info": [
+                "图层 1",
+                "raster",
+                true,
+                false,
+                1,
+                "normal",
+                false,
+                false,
+                0,
+                0,
+                12,
+                12,
+                0
+              ],
+              "now": 1
+            }
+          ]
+        },
+        "displaySaved": {
+          "groups": 8,
+          "outcomes": 64,
+          "pairs": 31744,
+          "split": 29952,
+          "mixed": 7,
+          "witness": [
+            0,
+            8
+          ],
+          "example": [
+            {
+              "p": 0,
+              "m": 0,
+              "h": 0,
+              "now": 0,
+              "restored": 0,
+              "restoredClear": 0,
+              "restoredBrush": 0,
+              "canUndo": false
+            },
+            {
+              "p": 0,
+              "m": 1,
+              "h": 0,
+              "now": 0,
+              "restored": 0,
+              "restoredClear": 0,
+              "restoredBrush": 1,
+              "canUndo": false
+            }
+          ]
+        },
+        "displayEditing": {
+          "groups": 8,
+          "outcomes": 64,
+          "pairs": 31744,
+          "split": 29952,
+          "mixed": 7,
+          "witness": [
+            0,
+            8
+          ],
+          "example": [
+            {
+              "p": 0,
+              "m": 0,
+              "h": 0,
+              "now": 0,
+              "clear": 0,
+              "brush": 0
+            },
+            {
+              "p": 0,
+              "m": 1,
+              "h": 0,
+              "now": 0,
+              "clear": 0,
+              "brush": 1
+            }
+          ]
+        },
+        "editingSaved": {
+          "groups": 64,
+          "outcomes": 64,
+          "pairs": 1792,
+          "split": 0,
+          "mixed": 0,
+          "witness": null,
+          "example": null
+        },
+        "editingOne": {
+          "groups": 64,
+          "outcomes": 216,
+          "pairs": 1792,
+          "split": 1184,
+          "mixed": 56,
+          "witness": [
+            64,
+            65
+          ],
+          "example": [
+            {
+              "p": 1,
+              "m": 0,
+              "h": 0,
+              "now": 0,
+              "clear": 1,
+              "brush": 0,
+              "undo": 0
+            },
+            {
+              "p": 1,
+              "m": 0,
+              "h": 1,
+              "now": 0,
+              "clear": 1,
+              "brush": 0,
+              "undo": 1
+            }
+          ]
+        },
+        "oneTwo": {
+          "groups": 216,
+          "outcomes": 512,
+          "pairs": 608,
+          "split": 608,
+          "mixed": 152,
+          "witness": [
+            0,
+            1
+          ],
+          "example": [
+            {
+              "p": 0,
+              "m": 0,
+              "h": 0,
+              "now": 0,
+              "clear": 0,
+              "brush": 0,
+              "undo": 0,
+              "undoThenBrush": 0
+            },
+            {
+              "p": 0,
+              "m": 0,
+              "h": 1,
+              "now": 0,
+              "clear": 0,
+              "brush": 0,
+              "undo": 0,
+              "undoThenBrush": 1
+            }
+          ]
+        },
+        "twoAll": {
+          "groups": 512,
+          "outcomes": 512,
+          "pairs": 0,
+          "split": 0,
+          "mixed": 0,
+          "witness": null,
+          "example": null
+        }
+      },
+      "minimal": {
+        "display": {
+          "unresolved": false,
+          "selected": [],
+          "alternatives": [
+            []
+          ],
+          "entries": 8,
+          "audit": {
+            "queries": 512,
+            "known": 512,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "saved": {
+          "unresolved": false,
+          "selected": [
+            "brush",
+            "clear"
+          ],
+          "alternatives": [
+            [
+              "brush",
+              "clear"
+            ]
+          ],
+          "entries": 64,
+          "audit": {
+            "queries": 512,
+            "known": 512,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "editing": {
+          "unresolved": false,
+          "selected": [
+            "brush",
+            "clear"
+          ],
+          "alternatives": [
+            [
+              "brush",
+              "clear"
+            ]
+          ],
+          "entries": 64,
+          "audit": {
+            "queries": 512,
+            "known": 512,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "one": {
+          "unresolved": false,
+          "selected": [
+            "brush",
+            "clear",
+            "undo"
+          ],
+          "alternatives": [
+            [
+              "brush",
+              "clear",
+              "undo"
+            ]
+          ],
+          "entries": 216,
+          "audit": {
+            "queries": 512,
+            "known": 512,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "two": {
+          "unresolved": false,
+          "selected": [
+            "brush",
+            "clear",
+            "undoThenBrush"
+          ],
+          "alternatives": [
+            [
+              "brush",
+              "clear",
+              "undoThenBrush"
+            ]
+          ],
+          "entries": 512,
+          "audit": {
+            "queries": 512,
+            "known": 512,
+            "wrong": 0,
+            "unknown": 0
+          }
+        }
+      }
+    },
+    "local": {
+      "train": 8,
+      "tests": 1008,
+      "fields": 11,
+      "failed": 0,
+      "wrongFields": 0,
+      "unknown": 0,
+      "tables": {
+        "now": {
+          "features": [
+            "m",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "clear": {
+          "features": [
+            "p"
+          ],
+          "entries": {
+            "[0]": 0,
+            "[1]": 1
+          }
+        },
+        "brush": {
+          "features": [
+            "m"
+          ],
+          "entries": {
+            "[0]": 0,
+            "[1]": 1
+          }
+        },
+        "undo": {
+          "features": [
+            "h",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "redo": {
+          "features": [
+            "m",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "undoClear": {
+          "features": [
+            "m",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "undoBrush": {
+          "features": [
+            "m",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "undoThenBrush": {
+          "features": [
+            "h"
+          ],
+          "entries": {
+            "[0]": 0,
+            "[1]": 1
+          }
+        },
+        "restored": {
+          "features": [
+            "m",
+            "p"
+          ],
+          "entries": {
+            "[0,0]": 0,
+            "[1,0]": 0,
+            "[0,1]": 0,
+            "[1,1]": 1
+          }
+        },
+        "restoredClear": {
+          "features": [
+            "p"
+          ],
+          "entries": {
+            "[0]": 0,
+            "[1]": 1
+          }
+        },
+        "restoredBrush": {
+          "features": [
+            "m"
+          ],
+          "entries": {
+            "[0]": 0,
+            "[1]": 1
+          }
+        }
+      }
+    },
+    "limits": {
+      "guard": {
+        "owner": "combineMask",
+        "limit": 256,
+        "field": "base.length",
+        "expression": "base.length >= MAX_MASK_EDITS",
+        "line": 71
+      },
+      "firstRefusal": {
+        "strokes": 255,
+        "edits": 256,
+        "view": 7,
+        "ok": false,
+        "error": "选区已达到编辑上限，请先应用或重新选取。"
+      },
+      "prior": {
+        "state": {
+          "view": 7,
+          "box": [
+            0,
+            0,
+            12,
+            12,
+            0
+          ],
+          "edits": 255,
+          "undo": "mask"
+        },
+        "loaded": {
+          "view": 7,
+          "box": [
+            0,
+            0,
+            12,
+            12,
+            0
+          ],
+          "edits": 255,
+          "undo": null
+        },
+        "next": {
+          "ok": true
+        },
+        "after": 0
+      },
+      "full": {
+        "state": {
+          "view": 7,
+          "box": [
+            0,
+            0,
+            12,
+            12,
+            0
+          ],
+          "edits": 256,
+          "undo": "mask"
+        },
+        "loaded": {
+          "view": 7,
+          "box": [
+            0,
+            0,
+            12,
+            12,
+            0
+          ],
+          "edits": 256,
+          "undo": null
+        },
+        "next": {
+          "ok": false,
+          "error": "选区已达到编辑上限，请先应用或重新选取。"
+        },
+        "after": 7
+      },
+      "horizons": {
+        "1": {
+          "groups": 2,
+          "outcomes": 2,
+          "pairs": 32385,
+          "split": 0,
+          "mixed": 0,
+          "witness": null
+        },
+        "2": {
+          "groups": 2,
+          "outcomes": 3,
+          "pairs": 32385,
+          "split": 254,
+          "mixed": 1,
+          "witness": [
+            0,
+            254
+          ]
+        },
+        "4": {
+          "groups": 2,
+          "outcomes": 5,
+          "pairs": 32385,
+          "split": 759,
+          "mixed": 1,
+          "witness": [
+            0,
+            252
+          ]
+        },
+        "8": {
+          "groups": 2,
+          "outcomes": 9,
+          "pairs": 32385,
+          "split": 1757,
+          "mixed": 1,
+          "witness": [
+            0,
+            248
+          ]
+        },
+        "16": {
+          "groups": 2,
+          "outcomes": 17,
+          "pairs": 32385,
+          "split": 3705,
+          "mixed": 1,
+          "witness": [
+            0,
+            240
+          ]
+        },
+        "64": {
+          "groups": 2,
+          "outcomes": 65,
+          "pairs": 32385,
+          "split": 14049,
+          "mixed": 1,
+          "witness": [
+            0,
+            192
+          ]
+        },
+        "255": {
+          "groups": 2,
+          "outcomes": 256,
+          "pairs": 32385,
+          "split": 32385,
+          "mixed": 1,
+          "witness": [
+            0,
+            1
+          ]
+        }
+      },
+      "angle": {
+        "initial": [
+          "boundary",
+          "x",
+          "y"
+        ],
+        "selected": [
+          "boundary"
+        ],
+        "train": 36,
+        "raw": {
+          "total": 96,
+          "wrong": 16,
+          "first": {
+            "angle": 15,
+            "x": 0,
+            "y": 0,
+            "inputs": {
+              "x": true,
+              "y": true,
+              "width": true,
+              "height": true,
+              "feather": false,
+              "edits": true,
+              "boundary": true
+            },
+            "edits": 255,
+            "ok": false,
+            "error": "选区已达到编辑上限，请先应用或重新选取。"
+          }
+        },
+        "auditRaw": {
+          "total": 60,
+          "wrong": 10,
+          "first": {
+            "angle": 135,
+            "x": 0,
+            "y": 0,
+            "inputs": {
+              "x": true,
+              "y": true,
+              "width": true,
+              "height": true,
+              "feather": false,
+              "edits": true,
+              "boundary": true
+            },
+            "edits": 255,
+            "ok": false,
+            "error": "选区已达到编辑上限，请先应用或重新选取。"
+          }
+        },
+        "audit": {
+          "total": 60,
+          "wrong": 0,
+          "first": null
+        },
+        "discarded": {
+          "x": {
+            "total": 36,
+            "wrong": 2,
+            "first": {
+              "angle": 0,
+              "x": 1,
+              "y": 0,
+              "inputs": {
+                "x": true,
+                "y": false,
+                "width": true,
+                "height": true,
+                "feather": false,
+                "edits": true
+              },
+              "edits": 255,
+              "ok": true,
+              "error": null
+            }
+          },
+          "y": {
+            "total": 36,
+            "wrong": 2,
+            "first": {
+              "angle": 0,
+              "x": 0,
+              "y": 1,
+              "inputs": {
+                "x": false,
+                "y": true,
+                "width": true,
+                "height": true,
+                "feather": false,
+                "edits": true
+              },
+              "edits": 255,
+              "ok": true,
+              "error": null
+            }
+          }
+        }
+      }
+    },
+    "feather": [
+      {
+        "setting": 0,
+        "radius": 0,
+        "keys": 2,
+        "total": 73728,
+        "errors": 0,
+        "unknown": 0,
+        "localErrors": 0,
+        "example": null,
+        "formulaErrors": 0,
+        "maxDifference": 0
+      },
+      {
+        "setting": 1,
+        "radius": 1,
+        "keys": 6,
+        "total": 73728,
+        "errors": 0,
+        "unknown": 3584,
+        "localErrors": 20992,
+        "example": {
+          "bits": 1,
+          "index": 0,
+          "unfeathered": 255,
+          "actual": 0,
+          "sum": 4
+        },
+        "formulaErrors": 0,
+        "maxDifference": 0
+      },
+      {
+        "setting": 2,
+        "radius": 2,
+        "keys": 13,
+        "total": 73728,
+        "errors": 0,
+        "unknown": 13312,
+        "localErrors": 34816,
+        "example": {
+          "bits": 1,
+          "index": 0,
+          "unfeathered": 255,
+          "actual": 0,
+          "sum": 9
+        },
+        "formulaErrors": 0,
+        "maxDifference": 0
+      },
+      {
+        "setting": 3,
+        "radius": 3,
+        "keys": 22,
+        "total": 73728,
+        "errors": 0,
+        "unknown": 20572,
+        "localErrors": 36220,
+        "example": {
+          "bits": 1,
+          "index": 0,
+          "unfeathered": 255,
+          "actual": 0,
+          "sum": 16
+        },
+        "formulaErrors": 0,
+        "maxDifference": 0
+      }
+    ],
+    "acquisition": {
+      "rounds": 32,
+      "seed": 732911,
+      "setting": 3,
+      "radius": 3,
+      "perTest": 35856,
+      "first": {
+        "random": [
+          12,
+          255,
+          459,
+          306,
+          149,
+          205,
+          466,
+          340
+        ],
+        "local": [
+          428,
+          95,
+          255,
+          491,
+          475,
+          459,
+          12,
+          306
+        ],
+        "spatial3": [
+          266,
+          245,
+          340,
+          169,
+          110,
+          307,
+          12,
+          255
+        ],
+        "spatial4": [
+          266,
+          245,
+          371,
+          238,
+          413,
+          340,
+          169,
+          273
+        ]
+      },
+      "summary": {
+        "random": [
+          {
+            "k": 0,
+            "unknown": 10245.8125,
+            "maxUnknown": 10684,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 1,
+            "unknown": 4813.875,
+            "maxUnknown": 9632,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 2,
+            "unknown": 2686.78125,
+            "maxUnknown": 8865,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 4,
+            "unknown": 959.71875,
+            "maxUnknown": 5398,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 8,
+            "unknown": 283.5,
+            "maxUnknown": 887,
+            "wrong": 0,
+            "complete": 0
+          }
+        ],
+        "local": [
+          {
+            "k": 0,
+            "unknown": 10245.8125,
+            "maxUnknown": 10684,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 1,
+            "unknown": 1427.1875,
+            "maxUnknown": 1538,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 2,
+            "unknown": 30,
+            "maxUnknown": 84,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 4,
+            "unknown": 18.625,
+            "maxUnknown": 72,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 8,
+            "unknown": 1.5,
+            "maxUnknown": 12,
+            "wrong": 0,
+            "complete": 28
+          }
+        ],
+        "spatial3": [
+          {
+            "k": 0,
+            "unknown": 10245.8125,
+            "maxUnknown": 10684,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 1,
+            "unknown": 4487.71875,
+            "maxUnknown": 6894,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 2,
+            "unknown": 2447.15625,
+            "maxUnknown": 6506,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 4,
+            "unknown": 862.25,
+            "maxUnknown": 4991,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 8,
+            "unknown": 371.59375,
+            "maxUnknown": 1179,
+            "wrong": 0,
+            "complete": 0
+          }
+        ],
+        "spatial4": [
+          {
+            "k": 0,
+            "unknown": 10245.8125,
+            "maxUnknown": 10684,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 1,
+            "unknown": 4487.71875,
+            "maxUnknown": 6894,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 2,
+            "unknown": 2543.875,
+            "maxUnknown": 6769,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 4,
+            "unknown": 1231.75,
+            "maxUnknown": 6384,
+            "wrong": 0,
+            "complete": 0
+          },
+          {
+            "k": 8,
+            "unknown": 432.25,
+            "maxUnknown": 721,
+            "wrong": 0,
+            "complete": 0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -6,6 +6,9 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "test": "node --experimental-transform-types --test test/*.test.mjs",
+    "observe": "node experiments/paint/observation/collect.mjs",
+    "contrast:observation": "node experiments/paint/observation/show.mjs",
+    "verify:observation": "node experiments/paint/observation/verify.mjs",
     "discover": "node experiments/paint/discovery/run.mjs",
     "crystal": "node scripts/crystal.mjs",
     "verify:discovery": "node scripts/verify-discovery.mjs",
