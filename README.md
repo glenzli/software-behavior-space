@@ -1,8 +1,8 @@
-# 行为晶体 · Behavior Crystal
+# 软件行为空间 · Software Behavior Space（SBS）
 
 当软件可以被整块重写，哪些用户承诺还成立，哪些需要重新验收？
 
-本项目把一条承诺落实为可执行的操作、可独立核对的结果和有边界的证据。第一阶段选择 Paint 的保存、撤销和草稿恢复。我们用同一组真实组件切换不同的调度与故障约束，测量按行为合并状态能省多少工作，设计变化会破坏哪些合并，以及旧证据还能用多少。
+SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
 - **[五期后的判断 · 能合并到哪里，什么时候要拆开建模](docs/limits.md)**
 - **[Paint 第五期 · 相同像素、不同后续与局部规则](experiments/paint/observation/report.md)**
@@ -29,16 +29,16 @@
 图层行的蒙版按钮承担两件事。普通点击请求编辑，⌘ 点击把蒙版载入选区。切换目标图层和父组的可见性及锁定状态后，16 种组合中有 15 种不能进入编辑，却仍可载入。直接禁用整颗按钮会让两种能力一起消失。
 
 ```sh
-npm run crystal -- mask
-npm run crystal -- impact visible
-npm run crystal -- diff --ref=06ae83d
-npm run crystal -- action 蒙版羽化 --ref=a506f02
+npm run sbs -- mask
+npm run sbs -- impact visible
+npm run sbs -- diff --ref=06ae83d
+npm run sbs -- action 蒙版羽化 --ref=a506f02
 ```
 
-这些查询读取本地存档。它们分别从验收承诺、状态字段、版本变化和具体动作进入同一份证据。运行 `npm run crystal -- list` 可查看采集时工作树的动作名。下面一条命令会在指纹匹配的真实组件上依次尝试普通点击和 ⌘ 点击。
+这些查询读取本地存档。它们分别从验收承诺、状态字段、版本变化和具体动作进入同一份证据。运行 `npm run sbs -- list` 可查看采集时工作树的动作名。下面一条命令会在指纹匹配的真实组件上依次尝试普通点击和 ⌘ 点击。
 
 ```sh
-npm run crystal -- replay 图层属性 编辑蒙版/添加蒙版 完成蒙版编辑 解锁/锁定 编辑蒙版 ⌘编辑蒙版
+npm run sbs -- replay 图层属性 编辑蒙版/添加蒙版 完成蒙版编辑 解锁/锁定 编辑蒙版 ⌘编辑蒙版
 ```
 
 ## 同样的操作，下一版还成立吗
@@ -79,7 +79,7 @@ npm run replay -- background start edit ok --fault=ack-current
 | `npm run contrast:observation` | 查看实测的像素反例、合并边界、编辑上限和补测对照 |
 | `npm run verify:observation` | 离线复算[第五期证据](experiments/paint/observation/evidence/manifest.json)。加 `-- --historical` 重采两份提交，加 `-- --live` 再核对工作树 |
 | `npm run observe` | 用 Paint 已安装的 TypeScript 和本地 Python Playwright 的离线 Chromium 运行 WebGL2 实验，写入新的 `runs/observation-*`。[环境与协议](experiments/paint/observation/protocol.md) |
-| `npm run crystal` | 从五条暂定承诺查看第四期结果、反例和设计推演 |
+| `npm run sbs` | 从五条暂定承诺查看第四期结果、反例和设计推演 |
 | `npm run discover` | 读取五个固定提交和当前工作树，用 Paint 已安装的 TypeScript 编译受控组件，结果另存到新的 `runs/discovery-*` |
 | `npm run verify:discovery` | 离线重算[第四期存档](experiments/paint/discovery/evidence/manifest.json)。加 `-- --historical` 重采五个提交，加 `-- --live` 还核对工作树 |
 | `npm run experiment` | 重跑三套设计、计时和故障对照，每次写到新的 `runs/paint-*` 目录 |

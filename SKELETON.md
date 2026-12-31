@@ -1,4 +1,4 @@
-# 代码导航
+# SBS 代码导航
 
 先读 [README](README.md) 和 [系统设计](docs/system.md)。归属按判断与证据的来源划分。
 
@@ -26,7 +26,7 @@
 
 ## 围绕承诺的查询与源码发现
 
-- [组织方式](docs/software.md)和[实验协议](experiments/paint/discovery/protocol.md)解释各层的判断边界。[查询入口](scripts/crystal.mjs)把[独立意图](experiments/paint/intent/contract.mjs)、[旧字段对照](experiments/paint/intent/evolution.mjs)与版本存档连接起来。禁止让候选规则改写验收口径。
+- [组织方式](docs/software.md)和[实验协议](experiments/paint/discovery/protocol.md)解释各层的判断边界。[查询入口](scripts/sbs.mjs)把[独立意图](experiments/paint/intent/contract.mjs)、[旧字段对照](experiments/paint/intent/evolution.mjs)与版本存档连接起来。禁止让候选规则改写验收口径。
 - [语法](src/discovery/syntax.mjs)和[状态观测](src/discovery/features.mjs)从组件绑定和对象关系生成候选。[选路](src/discovery/search.mjs)、[规则](src/discovery/rules.mjs)和[差异](src/discovery/difference.mjs)保持通用，训练冲突、未知和预测错误分开。
 - [源码快照](experiments/paint/discovery/source.mjs)、[组件宿主](experiments/paint/discovery/host.mjs)、[控件](experiments/paint/discovery/controls.mjs)、[驱动](experiments/paint/discovery/driver.mjs)负责 Paint 的只读适配。宿主只支持同步回调的受控子集。
 - [基础采集](experiments/paint/discovery/collect.mjs)、[补测及独立矩阵](experiments/paint/discovery/challenge.mjs)和[工程往返](experiments/paint/discovery/persistence.mjs)分别产出样本。[清点](experiments/paint/discovery/inventory.mjs)、[询问](experiments/paint/discovery/queries.mjs)及[分析](experiments/paint/discovery/analysis.mjs)读取样本，人工参考行号不参与选路。

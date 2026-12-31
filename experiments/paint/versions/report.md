@@ -1,6 +1,6 @@
 # Paint 第三期实验报告
 
-2026-12-31 · 行为晶体 · [第二期](../refinement/report.md) · [实验协议](protocol.md) · [汇总数据](evidence/summary.json) · [证据清单](evidence/manifest.json)
+2026-12-31 · [软件行为空间（SBS）](../../../README.md) · [第二期](../refinement/report.md) · [实验协议](protocol.md) · [汇总数据](evidence/summary.json) · [证据清单](evidence/manifest.json)
 
 **最值得保留的是旧规则对新版的预测，以及推翻预测的最短操作。** 这次从七个真实 Git 提交顺序往前走。在六次迁移中，84 个产品规则复用机会有 70 个成功，约 **83.3%**。第一次遇到后台保存时，能保留的只有 6/14。接下来三次迁移都能保留 14/14。
 

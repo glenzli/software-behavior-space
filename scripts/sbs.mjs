@@ -19,7 +19,7 @@ const log = console.log;
 const show = (path) => path?.join(' → ') ?? '尚无路径';
 const list = (values) => (values?.length ? values.join('、') : '无');
 const actions = v.inventory.actions;
-log('Paint', v.ref, '· 组件实验 · 验收口径待产品确认');
+log('SBS · Paint', v.ref, '· 组件实验 · 验收口径待产品确认');
 function promise(o) {
   const { trials, failures, example } = results[o.id];
   log(o.id, o.title, '·', trials ? trials + ' 项中 ' + failures + ' 项不符' : '未检查');
