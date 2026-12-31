@@ -4,7 +4,8 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
-- **[第七期 · Shadow 选片盲测，旧规则失效与测试成本](experiments/blind/report.md)**
+- **[第八期 · Shadow 连续 100 次更新，模型什么时候会过期](experiments/rolling/report.md)**
+- [第七期 · Shadow 选片盲测，旧规则失效与测试成本](experiments/blind/report.md)
 - [第六期 · 从 Paint 到 Shadow，失败以后能不能重试](experiments/shadow/report.md)
 - [五期后的判断 · 能合并到哪里，什么时候要拆开建模](docs/limits.md)
 - **[Paint 第五期 · 相同像素、不同后续与局部规则](experiments/paint/observation/report.md)**
@@ -19,6 +20,17 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机 Paint 源码和 Shadow 的固定 Git 对象。样本使用空白文档、合成图像和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 一条预测多久没有在真实软件上核验
+
+第 651 版的一条照片移动路径，模型沿用了第 557 版的观察。第 612 版改变了重置通知，这条路径直到第 651 版仍然预测错误。下面两条命令对照原方案与补充方案，可以逐步查看上次实测、上次写入和当前全查结果。
+
+```sh
+npm run sbs -- rolling 651 layout path 3731
+npm run sbs -- rolling 651 layout path 3731 --finish
+```
+
+[连续版本实验](experiments/rolling/report.md)记录从首版到 100 次更新的总成本。补齐新状态后，旧状态的答案仍可能过期。当版查完变化动作下的可达转移，反而比限额复查少跑 2,023 条。这个结果来自揭盲后的实测补充，限于两套组件及固定六步路径。
 
 ## 哪条旧规则被推翻了
 
@@ -101,6 +113,7 @@ npm run replay -- background start edit ok --fault=ack-current
 |---|---|
 | `npm run model` | 不加载 Paint，输出小模型、规模变化、反例和增量对照 |
 | `npm test` | 独立穷举核对签名、证据失效和组件测试 |
+| `npm run verify:rolling` | 离线还原[第八期](experiments/rolling/report.md)的 100 轮增量、模型与成本。加 `-- --source` 核对来源，加 `-- --live` 编译并重放主组和补充组 |
 | `npm run verify:blind` | 离线核对[第七期](experiments/blind/report.md)的冻结记录、规则、套件和裁判。加 `-- --source` 核对 Git 来源及补链，加 `-- --live` 重跑 52 个目标 |
 | `npm run verify:shadow` | 离线复算[第六期](experiments/shadow/report.md)。加 `-- --live` 重跑三版队列，加 `-- --bridge` 编译并核对桌面服务与 CPU 渲染 |
 | `npm run capture:shadow` | 从 `../shadow` 或 `SHADOW_ROOT` 的固定 Git 对象重采三版队列，在新的 `runs/shadow-*` 中保留每次结果 |

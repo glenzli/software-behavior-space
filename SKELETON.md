@@ -53,4 +53,10 @@
 - [采集](experiments/blind/capture.mjs)先用[逐步比对](experiments/blind/detect.mjs)封存报警，再用[单独实现的裁判](experiments/blind/oracle.mjs)全查。[存档读取](experiments/blind/study.mjs)、[复算](experiments/blind/replay.mjs)和[分析](experiments/blind/analysis.mjs)用于[复验](experiments/blind/verify.mjs)与[查询](experiments/blind/show.mjs)。
 - [首次分歧](experiments/blind/divergence.mjs)、[补链](experiments/blind/supplement.mjs)、[计时](experiments/blind/bench.mjs)与[补充分析](experiments/blind/after.mjs)只解释揭盲后问题。参见[测试](test/blind.test.mjs)和[第七期报告](experiments/blind/report.md)。
 
+## 连续版本的增量模型
+
+- [状态转移与局部规则](src/versions/space.mjs)维护可达图和条件表。[增量更新](src/versions/advance.mjs)只从按路径付费的回调读观测，按可达性补缺边、复查旧边、退役并重学。
+- [第八期协议](experiments/rolling/protocol.md)、[提交与构建](experiments/rolling/shadow.mjs)、[初版记录](experiments/rolling/record.mjs)、[策略](experiments/rolling/run.mjs)与[在线采集](experiments/rolling/capture.mjs)定义冻结试验。[裁判](experiments/rolling/judge.mjs)在全部在线更新完成后才使用相邻完整快照。
+- [加载与校验](experiments/rolling/study.mjs)、[复算](experiments/rolling/replay.mjs)、[版本补丁](experiments/rolling/history.mjs)、[费用](experiments/rolling/score.mjs)及[查询](experiments/rolling/show.mjs)连接证据与模型。补充方法单独[实测](experiments/rolling/confirm.mjs)、[恢复](experiments/rolling/followup.mjs)和[替换代表](experiments/rolling/ablation.mjs)。见[验证器](experiments/rolling/verify.mjs)、[测试](test/rolling.test.mjs)及[报告](experiments/rolling/report.md)。
+
 新增应用时先提供独立设计、动作适配器、观测与可复位夹具，再决定是否修改通用模块。应用的保存或恢复策略不进入通用图算法。
