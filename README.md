@@ -4,7 +4,8 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
-- **[第六期 · 从 Paint 到 Shadow，失败以后能不能重试](experiments/shadow/report.md)**
+- **[第七期 · Shadow 选片盲测，旧规则失效与测试成本](experiments/blind/report.md)**
+- [第六期 · 从 Paint 到 Shadow，失败以后能不能重试](experiments/shadow/report.md)
 - [五期后的判断 · 能合并到哪里，什么时候要拆开建模](docs/limits.md)
 - **[Paint 第五期 · 相同像素、不同后续与局部规则](experiments/paint/observation/report.md)**
 - [围绕一个软件怎样建立行为层级，怎样用于设计与验收](docs/software.md)
@@ -18,6 +19,18 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机 Paint 源码和 Shadow 的固定 Git 对象。样本使用空白文档、合成图像和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 哪条旧规则被推翻了
+
+在 Shadow 选片网格中把第一张照片移到最后，旧版显示顺序不变，新版立即重排。第一个命令找到这条规则的反例。第二个命令显示，移动以后再次设宽，行数和首行张数也会推翻旧规则，但另一些字段只能标成未知。
+
+```sh
+npm run sbs -- blind 35 move.ids
+npm run sbs -- blind 35 path 3995
+npm run sbs -- blind
+```
+
+[历史留出盲测](experiments/blind/report.md)先冻结规则与套件，再封存所有方法的报警，最后全查。复用旧表时，SBS 用 741 条路径命中 62/68 项，三元用 2,254 条命中 50 项，四元用 36,317 条命中 62 项。按首次出现分歧的规则计，三者都找到 50 项。首次建表的代价和未命中的具体状态，限制了能替代的测试范围。
 
 ## 失败后可以重试吗
 
@@ -88,6 +101,7 @@ npm run replay -- background start edit ok --fault=ack-current
 |---|---|
 | `npm run model` | 不加载 Paint，输出小模型、规模变化、反例和增量对照 |
 | `npm test` | 独立穷举核对签名、证据失效和组件测试 |
+| `npm run verify:blind` | 离线核对[第七期](experiments/blind/report.md)的冻结记录、规则、套件和裁判。加 `-- --source` 核对 Git 来源及补链，加 `-- --live` 重跑 52 个目标 |
 | `npm run verify:shadow` | 离线复算[第六期](experiments/shadow/report.md)。加 `-- --live` 重跑三版队列，加 `-- --bridge` 编译并核对桌面服务与 CPU 渲染 |
 | `npm run capture:shadow` | 从 `../shadow` 或 `SHADOW_ROOT` 的固定 Git 对象重采三版队列，在新的 `runs/shadow-*` 中保留每次结果 |
 | `npm run contrast:observation` | 查看实测的像素反例、合并边界、编辑上限和补测对照 |

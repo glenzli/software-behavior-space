@@ -46,4 +46,11 @@
 - [规则与契约](experiments/shadow/model.mjs)、[选样](experiments/shadow/policies.mjs)、[配对](experiments/shadow/pairs.mjs)、[计分](experiments/shadow/score.mjs)将旧版已知信息与新版结果隔开。[补充对照](experiments/shadow/diagnosis.mjs)和[分层核对](experiments/shadow/layers.mjs)标明主试验后的问题。
 - [复算](experiments/shadow/study.mjs)、[复验](experiments/shadow/verify.mjs)和[负对照](test/shadow.test.mjs)对应[第六期报告](experiments/shadow/report.md)。保留真实版本、来源指纹、等调用预算及未检查的边界。
 
+## 历史留出盲测
+
+- [协议](experiments/blind/protocol.md)、[冻结入口](experiments/blind/freeze.mjs)和[存档格式](experiments/blind/ledger.mjs)固定实验。不要为改进新方法改写已封存的代码，另开协议保留可验证的原结果。
+- [输入与读数](experiments/blind/cases.mjs)、[模型驱动](experiments/blind/probe.cpp)、[构建](experiments/blind/native.mjs)和[抽样](experiments/blind/targets.mjs)定义目标范围。[选路](experiments/blind/policies.mjs)复用通用的学习和覆盖算法，只读旧记录。
+- [采集](experiments/blind/capture.mjs)先用[逐步比对](experiments/blind/detect.mjs)封存报警，再用[单独实现的裁判](experiments/blind/oracle.mjs)全查。[存档读取](experiments/blind/study.mjs)、[复算](experiments/blind/replay.mjs)和[分析](experiments/blind/analysis.mjs)用于[复验](experiments/blind/verify.mjs)与[查询](experiments/blind/show.mjs)。
+- [首次分歧](experiments/blind/divergence.mjs)、[补链](experiments/blind/supplement.mjs)、[计时](experiments/blind/bench.mjs)与[补充分析](experiments/blind/after.mjs)只解释揭盲后问题。参见[测试](test/blind.test.mjs)和[第七期报告](experiments/blind/report.md)。
+
 新增应用时先提供独立设计、动作适配器、观测与可复位夹具，再决定是否修改通用模块。应用的保存或恢复策略不进入通用图算法。

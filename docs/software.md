@@ -67,3 +67,5 @@
 [第五期](../experiments/paint/observation/report.md)已加入真实画笔、蒙版、WebGL2 像素、撤销与工程重开。观察越强，能合并的历史越少。跨软件试验的判断标准见[边界与下一步](limits.md)。
 
 [第六期](../experiments/shadow/report.md)把同一方法接到 Shadow。队列把某项列为可重试，桌面服务仍要检查调用原因和目录占位，渲染前还要核对来源。记录一项能力时，分别定义入口是否可见、请求是否获准、最后产物是否满足承诺。运行 `npm run sbs -- shadow bridge` 查看同一条操作在三层的不同结果。
+
+[第七期](../experiments/blind/report.md)给版本复核加了一条时间线。运行 `npm run sbs -- blind 35 path 1875`，先看第 3 步照片顺序为何与旧表冲突，再看第 4 步为什么只能记未知。把首个可见分歧、受影响的后续规则和需要补证据的状态分开，方便设计者决定接受新行为还是要求修复。
