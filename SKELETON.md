@@ -311,3 +311,9 @@
 
 - [CLI](scripts/weak_cut.mjs)由[归档准入](src/weak_cut/admission.mjs)复用 Stage42 Rust 已资格化切片、旧条件 interleaving 证据和切片 BIL；[局部模型](src/weak_cut/model.mjs)保存同资源/代次/调用实例的单次前置退出 token，区分真实源行、局部结果和未获证尾部。
 - [逐纤维核验](src/weak_cut/lift.mjs)检查给定可见词接口的完整可达映射、隐藏中性、可见边和每个具体态的有限提升及残余变换，不寻找最小商或综合策略。[反例](src/weak_cut/controls.mjs)区分更强 C 读取观察、方法时钟、当前控制权及身份；[证书](src/weak_cut/certificate.mjs)绑定来源、作用域和见证，实际运行 UNKNOWN。见[数学条件](docs/weak-cut.md)、[报告](experiments/weak-cut/REPORT.md)、[专项测试](test/weak-cut.test.mjs)。
+
+
+## 按时付费观测的下界、策略与采样成本
+
+- [CLI](scripts/adaptive_sampling.mjs)通过[归档准入与 monitor 提升](src/adaptive_sampling/admission.mjs)复用 Stage47 源关系，分开当前状态、刚消耗末边及累计历史，固定 primitive 命令时钟、可靠计步和仅付费 q 的分析合同。
+- [支持代数](src/adaptive_sampling/model.mjs)产生全部相容响应，[Bellman 与具体策略核验](src/adaptive_sampling/bellman.mjs)分别校验供给的局部最小最坏值及可达产品的最大前缀价格；[固定计划参照](src/adaptive_sampling/fixed.mjs)只枚举小 H 子集，允许逻辑早停。[模式代价对照](src/adaptive_sampling/mode_tradeoff.mjs)验证声明合成结构的紧记忆界。[证书](src/adaptive_sampling/certificate.mjs)绑定证据与范围，不运行应用或安装传感器。见[数学条件](docs/adaptive-sampling.md)、[报告](experiments/adaptive-sampling/REPORT.md)、[专项测试](test/adaptive-sampling.test.mjs)。

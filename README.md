@@ -6,6 +6,7 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 
 **[SBS 核心数学规范](docs/sbs-core-spec.md)**：四类核心对象、五种证书操作与严格的观察、约束、保障边界。
 
+- **[第四十九期 · 并非每一步都要看，但省下的读数会花掉多少记忆](experiments/adaptive-sampling/REPORT.md)** · [付费观测与截止条件](docs/adaptive-sampling.md) · [采样代价核验入口](scripts/adaptive_sampling.mjs) · [归档证书](experiments/adaptive-sampling/receipts/proof.json)
 - **[第四十八期 · 什么样的微步可以从局部结果时钟消去](experiments/weak-cut/REPORT.md)** · [观察与逐纤维弱提升](docs/weak-cut.md) · [有限提升核验入口](scripts/weak_cut.mjs) · [归档证书](experiments/weak-cut/receipts/proof.json)
 - **[第四十七期 · 忘不掉的那一点记忆究竟需要多少位](experiments/persistent-observer/REPORT.md)** · [持久观测与采样精度](docs/persistent-observer.md) · [覆盖核验入口](scripts/persistent_observer.mjs) · [归档证书](experiments/persistent-observer/receipts/proof.json)
 - **[第四十六期 · 同一个安全保证，究竟可以少检查多少](experiments/safety-benchmark/REPORT.md)** · [前缀安全、局部不变量与成本](docs/safety-benchmark.md) · [同目标复验入口](scripts/safety_benchmark.py) · [归档证书](experiments/safety-benchmark/receipts/proof.json)
@@ -64,6 +65,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 并非每一步都要看，但省下的读数会花掉多少记忆
+
+固定旧 Storybook 保留关系与八条命令，当前 birth 的终点、检查点及逐步精确分别需最坏 2/4/8 次读数。对已资格化累计路径的 create≥2/3 查询，自适应最坏次数为 7/6，强固定计划即使允许逻辑早停仍需 8。Wave 已知 fuel0 区域的 682 条边给出任意未来端点至多一次非空位读取的条件保障。合成独占窗口结构揭示固定 n 次降至自适应两次时最小辅助记忆需 n+1 个值。
+
+```sh
+node --max-old-space-size=192 scripts/adaptive_sampling.mjs --check experiments/adaptive-sampling/receipts/proof.json
+```
+
+[第四十九期报告](experiments/adaptive-sampling/REPORT.md)对全部合法后继独立核验提供的 Bellman 下界和实际可达策略产品上界，不赋予检查者环境动作控制或免费状态读权；真实运行 UNKNOWN。
 
 ## 什么样的微步可以从局部结果时钟消去
 
