@@ -220,3 +220,9 @@
 - [CLI](scripts/enforcement.py)通过[证书](src/enforcement/certificate.py)复核原调度与[来源](src/enforcement/admission.py)。[TypeScript 调用点](src/enforcement/callers.mjs)提供代码位置和顺序，[入口适配](src/enforcement/storybook.py)把受限调用契约映射到旧积图。
 - [控制权检查](src/enforcement/control.py)复用原求解器，[观察判据](src/enforcement/observe.py)比较当前观测与通知历史。[逐期证据](src/enforcement/ledger.py)和[词域分账](src/enforcement/domain.py)分别检查缺口与限制代价。
 - [原件切片](experiments/enforcement/native.mjs)执行两种调用次序，[轨迹核对](src/enforcement/witness.py)匹配义务和实际前缀。见[数学条件](docs/enforcement.md)、[专项测试](test/enforcement/)和[第 31 期报告](experiments/enforcement/REPORT.md)。
+
+## 需求反推能力与成本
+
+- [CLI](scripts/capabilities.py)接收[词数门槛和价格](experiments/capabilities/requirements.json)，由[证书编排](src/capabilities/certificate.py)先重发行为空间和入口权限的归档证书，再为同一作用域的能力选择发证。
+- [Storybook 接口](src/capabilities/storybook.py)不给不同计步口径共用权限。[观察和容量](src/capabilities/sensors.py)复用粗观察求解与核验，区分精确分离和单个安全规则的保留量。[通知](src/capabilities/history.py)与[有限记忆](src/capabilities/memory.py)只读取声明可交付的历史。
+- [方向判定](src/capabilities/decision.py)、[补证账本](src/capabilities/evidence.py)、[假设权限成本](src/capabilities/authority.py)和[跨调用对照](src/capabilities/boundary.py)在已有关系与证书上操作，不新增求解内核。见[数学条件](docs/capabilities.md)、[专项测试](test/capabilities/)和[第三十二期报告](experiments/capabilities/REPORT.md)。

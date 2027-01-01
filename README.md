@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第三十二期 · 要保留多少操作，就要知道多少](experiments/capabilities/REPORT.md)** · [观察、补证与权限](docs/capabilities.md) · [需求反推入口](scripts/capabilities.py) · [基本证书](experiments/capabilities/receipts/requirements-proof.json)
 - **[第三十一期 · 算出来的规则，调用者真能做到吗](experiments/enforcement/REPORT.md)** · [控制权和观察判据](docs/enforcement.md) · [入口守卫](scripts/enforcement.py) · [原件回放](experiments/enforcement/receipts/guarded.json)
 - **[第三十期 · 同一条期限，看得少要放弃多少动作](experiments/environment/REPORT.md)** · [最弱环境约束](docs/environment.md) · [调度求解入口](scripts/environment.py) · [区分路径](experiments/environment/receipts/words.json)
 - **[第二十九期 · 退出前清得干净，为什么仍然可能等不到](experiments/obligation/REPORT.md)** · [义务、同构与期限](docs/obligation.md) · [跨语言判定入口](scripts/obligation.py) · [连续重放](experiments/obligation/receipts/storybook-replay.json)
@@ -45,6 +46,17 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 需求至少要保留多少操作
+
+在同一 Storybook 驱动和计步口径下，比较达到四步动作词门槛所需的最小观察成本。改价不改变行为关系；手动采用入口和 Vox 分支另有自己的作用域。
+
+```sh
+python3 -I -S -B scripts/capabilities.py --request experiments/capabilities/requirements.json --check experiments/capabilities/receipts/requirements-proof.json
+python3 -I -S -B scripts/capabilities.py --request experiments/capabilities/priced.json --check experiments/capabilities/receipts/priced-proof.json
+```
+
+[第三十二期报告](experiments/capabilities/REPORT.md)区分「有安全策略」「保留至少一些操作」和「精确复现最大策略」，并列出通知可靠性、补证与控制权限的边界。
 
 ## 调用者能做到哪些限制
 
