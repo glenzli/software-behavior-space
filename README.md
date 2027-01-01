@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第四十六期 · 同一个安全保证，究竟可以少检查多少](experiments/safety-benchmark/REPORT.md)** · [前缀安全、局部不变量与成本](docs/safety-benchmark.md) · [同目标复验入口](scripts/safety_benchmark.py) · [归档证书](experiments/safety-benchmark/receipts/proof.json)
 - **[第四十五期 · 忘掉的状态还能从历史找回来吗](experiments/incoming-window/REPORT.md)** · [可见窗口与持久记忆](docs/incoming-window.md) · [历史恢复入口](scripts/incoming_window.mjs) · [归档证书](experiments/incoming-window/receipts/proof.json)
 - **[第四十四期 · 证明数值没变，旧见证还能用吗](experiments/certificate-dag/REPORT.md)** · [类型化依赖与局部运输](docs/certificate-dag.md) · [证据修复入口](scripts/certificate_dag.py) · [归档证书](experiments/certificate-dag/receipts/proof.json)
 - **[第四十三期 · 长度一万亿的动作词数阈值，可以不生成那个巨大整数吗](experiments/threshold-transfer/REPORT.md)** · [截断半环与重数资格](docs/threshold-transfer.md) · [阈值核验入口](scripts/threshold_transfer.py) · [归档证书](experiments/threshold-transfer/receipts/proof.json)
@@ -59,6 +60,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 同一个安全保证，究竟可以少检查多少
+
+固定已资格化的 Storybook 关系、策略和四命令步安全目标，直接共享前缀检查1,186条边，既有状态秩检查30条允许边；首次计入相同归档准备的本地小样本仅差约0.181ms。声明64位相邻排斥链通过632个局部动作案例证明同一前缀安全命题，完整可达图的约27.8万亿个状态只由公式计数，未生成。
+
+```sh
+python3 -I -S -B scripts/safety_benchmark.py --check experiments/safety-benchmark/receipts/proof.json
+```
+
+[第四十六期报告](experiments/safety-benchmark/REPORT.md)对照任意外延表资格化必须查全部相关行，以及早找到反例与证明最短反例的区别。归档准入、图构造、证书签发、温复验及直接前缀分别计量，不声称真实应用的端到端提速或全场景安全。
 
 ## 忘掉的状态还能从历史找回来吗
 

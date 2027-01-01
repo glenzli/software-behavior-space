@@ -295,3 +295,8 @@
 
 - [CLI](scripts/incoming_window.mjs)由[归档准入](src/incoming_window/admission.mjs)复用 Wave 已资格化关系及观察 DSL，经[Storybook 固定保留域](src/incoming_window/storybook.py)核对产品行和实际起始前缀；不把保留命令或数学读数升级为真实运行权限。
 - [同步对图](src/incoming_window/pairs.mjs)区分当前端点、刚消费的末边、前后读数与证据缺口；[最长秩和环核验](src/incoming_window/rank.mjs)检查实际祖先闭包或合格反例路径，不枚举所有历史词。[初始化记忆](src/incoming_window/memory.mjs)独立检查给定有限更新表的可达产品，非一般记忆最小化；[证书](src/incoming_window/certificate.mjs)绑定源和观察作用域。见[数学条件](docs/incoming-window.md)、[报告](experiments/incoming-window/REPORT.md)、[专项测试](test/incoming-window.test.mjs)。
+
+## 同一安全命题的比较与局部不变量
+
+- [CLI](scripts/safety_benchmark.py)通过[固定案例](src/safety_benchmark/cases.py)重绑已资格化 Storybook 保守策略，并用[共享前缀参照](src/safety_benchmark/prefix.py)与原有状态秩核验相同命令时域、必需/非空、最短终止相位、见证与安全步数，不混入词数或活性目标。
+- [声明相邻排斥 DSL](src/safety_benchmark/chain.py)检查完整描述符、读写足迹、局部前态及受影响谓词，按归纳证明全局不变量；巨大图只计公式。[证明](src/safety_benchmark/certificate.py)固定源资格与控制对照，[分项计时](src/safety_benchmark/timing.py)是单独可选小样本，不是判定依据或发布复验所需。见[数学条件](docs/safety-benchmark.md)、[报告](experiments/safety-benchmark/REPORT.md)、[专项测试](test/safety_benchmark/)。
