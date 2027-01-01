@@ -359,3 +359,8 @@
 
 - [CLI](scripts/cpp_qualification.mjs)经[固定源码及 AST 准入](src/cpp_qualification/admission.mjs)复用 Stage38/42 Wave 旧独立 checker、scalar cut 及历史记录，[窄 AST 资格](src/cpp_qualification/frontend.mjs)独立确定直接 this 字段、SeqCst、清理和完整分支/返回跨度；不生成新 AST、不执行代码。
 - [调用资格](src/cpp_qualification/compile.mjs)重接独立 caller 前态和有状态投影关系，保留旧身份/位置谱系、顺序 journal 及域外、publish 的 OPEN；[证书](src/cpp_qualification/certificate.mjs)绑定旧源、AST 与实际边界采样，不宣称任意 C++、并发、析构或真实运行获证。见[条件与边界](docs/cpp-qualification.md)、[报告](experiments/cpp-qualification/REPORT.md)、[专项测试](test/cpp-qualification.test.mjs)。
+
+## 已登记评估证据的精确字节影响和复验计划
+
+- [CLI](scripts/assessment_impact.py)和[固定登记名册及依赖影响](src/assessment/impact.py)固定阶段 53/55 九份原证及独立请求，实际扫描已登记字节或明确假设变化，区分提供者、需求、候选档案与未注册新增。
+- 复用阶段 44 DAG 元数据 STATUS/GAPS 计划；已登记不变字节仅表示旧归档身份及可回放条件，不是当前原核或语义对应已验收。受影响结果待重新资格化或复验，实际运行 UNKNOWN。见[数学条件](docs/assessment-impact.md)、[报告](experiments/assessment-impact/REPORT.md)、[专项测试](test/assessment/test_impact.py)。
