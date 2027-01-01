@@ -1,0 +1,61 @@
+{
+  "source_sha256": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+  "spans": [
+    {
+      "start": 21,
+      "end": 23,
+      "role": "exact lifecycle constants",
+      "sha256": "7e63c849b706a5b847fb481756170aa68a08aa1cd116880be15ae1b72f05110a",
+      "exact_text": "const ACTIVE: u8 = 0;\nconst CANCELLED: u8 = 1;\nconst TERMINAL_CLAIMED: u8 = 2;\n"
+    },
+    {
+      "start": 31,
+      "end": 43,
+      "role": "exact terminal outcome / errors",
+      "sha256": "8bcbc4b4ad3d4e5f3bd4728bd203e9b0eaedcc147b4fd5c458b1ae1d6ceff802",
+      "exact_text": "#[derive(Debug, Clone, Copy, Eq, PartialEq)]\npub(crate) enum PreviewTerminalClaim {\n    Completed,\n    Cancelled,\n}\n\n#[derive(Debug, Clone, Eq, PartialEq)]\npub(crate) enum PreviewRenderRegistryError {\n    UnknownToken,\n    TerminalAlreadyClaimed,\n    Poisoned,\n    NativeCancellation(String),\n}\n"
+    },
+    {
+      "start": 45,
+      "end": 50,
+      "role": "storage owner and Arc type",
+      "sha256": "43e5566dddf47be047ee200f13861c8967b58271d6037ff0426d969163260e52",
+      "exact_text": "struct PreviewRenderEntry {\n    token: u64,\n    state: Arc<AtomicU8>,\n    native_cancellation: EditPreviewCancellation,\n    foundation_cancellation: CancellationToken,\n}\n"
+    },
+    {
+      "start": 74,
+      "end": 102,
+      "role": "begin/lineage creation and wrap UNKNOWN",
+      "sha256": "71b4bffe4d9717229f6805727cfd09dda69abe0d4b3a4f6f7df2425bd39939f2",
+      "exact_text": "impl PreviewRenderRegistry {\n    pub(crate) fn begin(&self) -> Result<u64, PreviewRenderRegistryError> {\n        let native_cancellation = EditPreviewCancellation::new()\n            .map_err(|error| PreviewRenderRegistryError::NativeCancellation(error.to_string()))?;\n        let token = loop {\n            let candidate = self\n                .next_token\n                .fetch_add(1, Ordering::SeqCst)\n                .wrapping_add(1);\n            if candidate != 0 {\n                break candidate;\n            }\n        };\n        let mut entries = self\n            .entries\n            .lock()\n            .map_err(|_| PreviewRenderRegistryError::Poisoned)?;\n        // Completed entries are no longer observable. Cancelled entries remain\n        // until their queued worker acknowledges cancellation, so a task that\n        // has not started yet cannot accidentally become an unknown failure.\n        entries.retain(|entry| entry.state.load(Ordering::Acquire) != TERMINAL_CLAIMED);\n        entries.push_back(PreviewRenderEntry {\n            token,\n            state: Arc::new(AtomicU8::new(ACTIVE)),\n            native_cancellation,\n            foundation_cancellation: CancellationToken::default(),\n        });\n        Ok(token)\n    }\n"
+    },
+    {
+      "start": 121,
+      "end": 139,
+      "role": "actual cancel CAS prefix; external signals UNKNOWN",
+      "sha256": "505e8d28a8e013105d3611a509043d7173438ff91207544afdd7bbd3920f1fd5",
+      "exact_text": "    pub(crate) fn cancel(&self, token: u64) -> bool {\n        let Ok((state, native_cancellation, foundation_cancellation)) = self.entry_handles(token)\n        else {\n            return false;\n        };\n        if state\n            .compare_exchange(ACTIVE, CANCELLED, Ordering::AcqRel, Ordering::Acquire)\n            .is_err()\n        {\n            return false;\n        }\n        let native_stop_won = native_cancellation.cancel();\n        foundation_cancellation.cancel();\n        debug_assert!(\n            native_stop_won,\n            \"only the registry may signal a preview's native cancellation handle\"\n        );\n        true\n    }\n"
+    },
+    {
+      "start": 126,
+      "end": 131,
+      "role": "exact native cancel gate",
+      "sha256": "49e061966704695d4c85f3c941621c36fea7b4b4d028d085f6111f92fa5de6df",
+      "exact_text": "        if state\n            .compare_exchange(ACTIVE, CANCELLED, Ordering::AcqRel, Ordering::Acquire)\n            .is_err()\n        {\n            return false;\n        }\n"
+    },
+    {
+      "start": 169,
+      "end": 198,
+      "role": "exact terminal claim",
+      "sha256": "72cfa5f10147957d4fcc183cf1494bbaa55dc57dd820ebcd8caf31b4004a3a07",
+      "exact_text": "    pub(crate) fn claim_terminal(\n        &self,\n        token: u64,\n    ) -> Result<PreviewTerminalClaim, PreviewRenderRegistryError> {\n        let state = self.state(token)?;\n        match state.compare_exchange(\n            ACTIVE,\n            TERMINAL_CLAIMED,\n            Ordering::AcqRel,\n            Ordering::Acquire,\n        ) {\n            Ok(ACTIVE) => Ok(PreviewTerminalClaim::Completed),\n            Err(CANCELLED) => match state.compare_exchange(\n                CANCELLED,\n                TERMINAL_CLAIMED,\n                Ordering::AcqRel,\n                Ordering::Acquire,\n            ) {\n                Ok(CANCELLED) => Ok(PreviewTerminalClaim::Cancelled),\n                Err(TERMINAL_CLAIMED) => Err(PreviewRenderRegistryError::TerminalAlreadyClaimed),\n                Ok(_) | Err(_) => {\n                    unreachable!(\"preview registry lifecycle states advance monotonically\")\n                }\n            },\n            Err(TERMINAL_CLAIMED) => Err(PreviewRenderRegistryError::TerminalAlreadyClaimed),\n            Ok(_) | Err(_) => {\n                unreachable!(\"preview registry stores only declared lifecycle states\")\n            }\n        }\n    }\n"
+    },
+    {
+      "start": 200,
+      "end": 229,
+      "role": "lookup/generation UNKNOWN",
+      "sha256": "580fb280e262c5e980b1aaa67e68baf3ec3ea55b9f1405f405f73b0cddd7b92b",
+      "exact_text": "    fn state(&self, token: u64) -> Result<Arc<AtomicU8>, PreviewRenderRegistryError> {\n        self.entry_handles(token).map(|(state, _, _)| state)\n    }\n\n    fn entry_handles(\n        &self,\n        token: u64,\n    ) -> Result<\n        (Arc<AtomicU8>, EditPreviewCancellation, CancellationToken),\n        PreviewRenderRegistryError,\n    > {\n        if token == 0 {\n            return Err(PreviewRenderRegistryError::UnknownToken);\n        }\n        let entries = self\n            .entries\n            .lock()\n            .map_err(|_| PreviewRenderRegistryError::Poisoned)?;\n        entries\n            .iter()\n            .find(|entry| entry.token == token)\n            .map(|entry| {\n                (\n                    Arc::clone(&entry.state),\n                    entry.native_cancellation.clone(),\n                    entry.foundation_cancellation.clone(),\n                )\n            })\n            .ok_or(PreviewRenderRegistryError::UnknownToken)\n    }\n"
+    }
+  ]
+}

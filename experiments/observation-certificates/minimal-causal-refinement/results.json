@@ -1,0 +1,592 @@
+{
+  "fixtures": {
+    "background_probe_breaks_residual_matching": {
+      "adaptive": {
+        "node_states": 13,
+        "worst_case_decision_cost": 4
+      },
+      "certificates": {
+        "full": {
+          "clauses": [
+            [
+              "background:key",
+              "t1:epoch"
+            ],
+            [
+              "t2:epoch"
+            ]
+          ],
+          "cost": 4,
+          "remaining_rows": {
+            "background": [
+              "a"
+            ],
+            "t1": [
+              "a",
+              "c"
+            ],
+            "t2": [
+              "b"
+            ]
+          },
+          "search_nodes": 8,
+          "status": "CERTIFIED_MODEL",
+          "support": [
+            "background:key",
+            "t2:epoch"
+          ],
+          "trace": [
+            {
+              "candidate": [],
+              "countermodel": {
+                "background": "c",
+                "t1": "a",
+                "t2": "b"
+              },
+              "exclusion_clause": [
+                "background:key",
+                "t1:epoch"
+              ]
+            },
+            {
+              "candidate": [
+                "background:key"
+              ],
+              "countermodel": {
+                "background": "a",
+                "t1": "c",
+                "t2": "d"
+              },
+              "exclusion_clause": [
+                "t2:epoch"
+              ]
+            }
+          ]
+        },
+        "safe": {
+          "clauses": [
+            [
+              "background:key",
+              "t1:epoch"
+            ]
+          ],
+          "cost": 1,
+          "remaining_rows": {
+            "background": [
+              "a"
+            ],
+            "t1": [
+              "a",
+              "c"
+            ],
+            "t2": [
+              "b",
+              "d"
+            ]
+          },
+          "search_nodes": 4,
+          "status": "CERTIFIED_MODEL",
+          "support": [
+            "background:key"
+          ],
+          "trace": [
+            {
+              "candidate": [],
+              "countermodel": {
+                "background": "c",
+                "t1": "a",
+                "t2": "b"
+              },
+              "exclusion_clause": [
+                "background:key",
+                "t1:epoch"
+              ]
+            }
+          ]
+        }
+      },
+      "worlds": 4
+    },
+    "coarse_key_enough": {
+      "adaptive": {
+        "node_states": 19,
+        "worst_case_decision_cost": 1
+      },
+      "certificates": {
+        "full": {
+          "clauses": [
+            [
+              "t1:epoch",
+              "t2:epoch",
+              "t2:key"
+            ],
+            [
+              "t1:epoch"
+            ],
+            [
+              "t2:epoch",
+              "t2:key"
+            ],
+            [
+              "t2:epoch"
+            ]
+          ],
+          "cost": 4,
+          "remaining_rows": {
+            "t1": [
+              "A1"
+            ],
+            "t2": [
+              "B1"
+            ]
+          },
+          "search_nodes": 14,
+          "status": "CERTIFIED_MODEL",
+          "support": [
+            "t1:epoch",
+            "t2:epoch"
+          ],
+          "trace": [
+            {
+              "candidate": [],
+              "countermodel": {
+                "t1": "A2",
+                "t2": "A1"
+              },
+              "exclusion_clause": [
+                "t1:epoch",
+                "t2:epoch",
+                "t2:key"
+              ]
+            },
+            {
+              "candidate": [
+                "t2:key"
+              ],
+              "countermodel": {
+                "t1": "A2",
+                "t2": "B1"
+              },
+              "exclusion_clause": [
+                "t1:epoch"
+              ]
+            },
+            {
+              "candidate": [
+                "t1:epoch"
+              ],
+              "countermodel": {
+                "t1": "A1",
+                "t2": "A2"
+              },
+              "exclusion_clause": [
+                "t2:epoch",
+                "t2:key"
+              ]
+            },
+            {
+              "candidate": [
+                "t1:epoch",
+                "t2:key"
+              ],
+              "countermodel": {
+                "t1": "A1",
+                "t2": "B2"
+              },
+              "exclusion_clause": [
+                "t2:epoch"
+              ]
+            }
+          ]
+        },
+        "safe": {
+          "clauses": [
+            [
+              "t2:epoch",
+              "t2:key"
+            ]
+          ],
+          "cost": 1,
+          "remaining_rows": {
+            "t1": [
+              "A1",
+              "A2"
+            ],
+            "t2": [
+              "B1",
+              "B2"
+            ]
+          },
+          "search_nodes": 4,
+          "status": "CERTIFIED_MODEL",
+          "support": [
+            "t2:key"
+          ],
+          "trace": [
+            {
+              "candidate": [],
+              "countermodel": {
+                "t1": "A1",
+                "t2": "A2"
+              },
+              "exclusion_clause": [
+                "t2:epoch",
+                "t2:key"
+              ]
+            }
+          ]
+        }
+      },
+      "worlds": 6
+    },
+    "distinct_epochs_same_logical_key": {
+      "adaptive": {
+        "node_states": 1,
+        "worst_case_decision_cost": 0
+      },
+      "certificates": {
+        "full": {
+          "clauses": [],
+          "cost": 0,
+          "remaining_rows": {
+            "t1": [
+              "A1"
+            ],
+            "t2": [
+              "A2"
+            ]
+          },
+          "search_nodes": 1,
+          "status": "CERTIFIED_MODEL",
+          "support": [],
+          "trace": []
+        },
+        "safe": {
+          "status": "CAPTURED_MODEL_ALREADY_BAD"
+        }
+      },
+      "worlds": 1
+    },
+    "fixed_arc_alleged_double_success": {
+      "adaptive": null,
+      "certificates": {
+        "full": {
+          "status": "INCONSISTENT_CAPTURE"
+        },
+        "safe": {
+          "status": "INCONSISTENT_CAPTURE"
+        }
+      },
+      "worlds": 0
+    },
+    "fixed_arc_consumed_once": {
+      "adaptive": {
+        "node_states": 1,
+        "worst_case_decision_cost": 0
+      },
+      "certificates": {
+        "full": {
+          "clauses": [],
+          "cost": 0,
+          "remaining_rows": {
+            "t1": [
+              "A1"
+            ]
+          },
+          "search_nodes": 1,
+          "status": "CERTIFIED_MODEL",
+          "support": [],
+          "trace": []
+        },
+        "safe": {
+          "clauses": [],
+          "cost": 0,
+          "remaining_rows": {
+            "t1": [
+              "A1"
+            ]
+          },
+          "search_nodes": 1,
+          "status": "CERTIFIED_MODEL",
+          "support": [],
+          "trace": []
+        }
+      },
+      "worlds": 1
+    },
+    "independent_pair_elimination": {
+      "adaptive": {
+        "node_states": 8,
+        "worst_case_decision_cost": 3
+      },
+      "certificates": {
+        "full": {
+          "clauses": [
+            [
+              "p:epoch",
+              "q:epoch"
+            ],
+            [
+              "q:epoch"
+            ],
+            [
+              "p:epoch"
+            ]
+          ],
+          "cost": 3,
+          "remaining_rows": {
+            "p": [
+              "b"
+            ],
+            "q": [
+              "c"
+            ]
+          },
+          "search_nodes": 9,
+          "status": "CERTIFIED_MODEL",
+          "support": [
+            "p:epoch",
+            "q:epoch"
+          ],
+          "trace": [
+            {
+              "candidate": [],
+              "countermodel": {
+                "p": "a",
+                "q": "a"
+              },
+              "exclusion_clause": [
+                "p:epoch",
+                "q:epoch"
+              ]
+            },
+            {
+              "candidate": [
+                "p:epoch"
+              ],
+              "countermodel": {
+                "p": "b",
+                "q": "a"
+              },
+              "exclusion_clause": [
+                "q:epoch"
+              ]
+            },
+            {
+              "candidate": [
+                "q:epoch"
+              ],
+              "countermodel": {
+                "p": "a",
+                "q": "c"
+              },
+              "exclusion_clause": [
+                "p:epoch"
+              ]
+            }
+          ]
+        },
+        "safe": {
+          "clauses": [
+            [
+              "p:epoch",
+              "q:epoch"
+            ]
+          ],
+          "cost": 1,
+          "remaining_rows": {
+            "p": [
+              "b"
+            ],
+            "q": [
+              "a",
+              "c"
+            ]
+          },
+          "search_nodes": 4,
+          "status": "CERTIFIED_MODEL",
+          "support": [
+            "p:epoch"
+          ],
+          "trace": [
+            {
+              "candidate": [],
+              "countermodel": {
+                "p": "a",
+                "q": "a"
+              },
+              "exclusion_clause": [
+                "p:epoch",
+                "q:epoch"
+              ]
+            }
+          ]
+        }
+      },
+      "worlds": 4
+    },
+    "indistinguishable_global_duplicate": {
+      "adaptive": {
+        "node_states": 1,
+        "worst_case_decision_cost": null
+      },
+      "certificates": {
+        "full": {
+          "countermodel": {
+            "t1": "A2",
+            "t2": "A1"
+          },
+          "search_nodes": 1,
+          "status": "INDISTINGUISHABLE_COUNTERMODEL",
+          "trace": [
+            {
+              "candidate": [],
+              "countermodel": {
+                "t1": "A2",
+                "t2": "A1"
+              },
+              "exclusion_clause": []
+            }
+          ]
+        },
+        "safe": {
+          "countermodel": {
+            "t1": "A1",
+            "t2": "A2"
+          },
+          "search_nodes": 1,
+          "status": "INDISTINGUISHABLE_COUNTERMODEL",
+          "trace": [
+            {
+              "candidate": [],
+              "countermodel": {
+                "t1": "A1",
+                "t2": "A2"
+              },
+              "exclusion_clause": []
+            }
+          ]
+        }
+      },
+      "worlds": 6
+    },
+    "individual_edges_not_jointly_feasible": {
+      "adaptive": {
+        "node_states": 1,
+        "worst_case_decision_cost": 0
+      },
+      "certificates": {
+        "full": {
+          "countermodel": {
+            "background": "b",
+            "t1": "a",
+            "t2": "d"
+          },
+          "search_nodes": 1,
+          "status": "INDISTINGUISHABLE_COUNTERMODEL",
+          "trace": [
+            {
+              "candidate": [],
+              "countermodel": {
+                "background": "b",
+                "t1": "a",
+                "t2": "d"
+              },
+              "exclusion_clause": []
+            }
+          ]
+        },
+        "safe": {
+          "clauses": [],
+          "cost": 0,
+          "remaining_rows": {
+            "background": [
+              "a",
+              "b"
+            ],
+            "t1": [
+              "a",
+              "c"
+            ],
+            "t2": [
+              "b",
+              "d"
+            ]
+          },
+          "search_nodes": 1,
+          "status": "CERTIFIED_MODEL",
+          "support": [],
+          "trace": []
+        }
+      },
+      "worlds": 4
+    },
+    "row_product_loses_capacity_correlation": {
+      "adaptive": {
+        "node_states": 1,
+        "worst_case_decision_cost": null
+      },
+      "certificates": {
+        "full": {
+          "countermodel": {
+            "background": "a",
+            "t1": "a",
+            "t2": "b"
+          },
+          "search_nodes": 1,
+          "status": "INDISTINGUISHABLE_COUNTERMODEL",
+          "trace": [
+            {
+              "candidate": [],
+              "countermodel": {
+                "background": "a",
+                "t1": "a",
+                "t2": "b"
+              },
+              "exclusion_clause": []
+            }
+          ]
+        },
+        "safe": {
+          "countermodel": {
+            "background": "a",
+            "t1": "a",
+            "t2": "b"
+          },
+          "search_nodes": 1,
+          "status": "INDISTINGUISHABLE_COUNTERMODEL",
+          "trace": [
+            {
+              "candidate": [],
+              "countermodel": {
+                "background": "a",
+                "t1": "a",
+                "t2": "b"
+              },
+              "exclusion_clause": []
+            }
+          ]
+        }
+      },
+      "worlds": 8
+    }
+  },
+  "missing_bridge": [
+    {
+      "grant": "arc1",
+      "published": 1,
+      "terminal": "Completed"
+    },
+    {
+      "grant": "arc1",
+      "published": 2,
+      "terminal": "Completed"
+    }
+  ],
+  "oracle": {
+    "countermodel_clauses": 976,
+    "enumerated_worlds": 2937,
+    "hitting_set_nodes": 5758,
+    "objectives": 462
+  }
+}

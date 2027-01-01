@@ -1,0 +1,257 @@
+{
+  "format": "sbs.monotone-cas-credit/1",
+  "sourceEvidenceSha256": "b430a18dd3003f64d06c6852a5b2ce453ca34a68a0c1fda6fa4bfd2f7f01414c",
+  "subject": {
+    "resource": {
+      "kind": "actual AtomicU8 allocation identity",
+      "symbol": "α",
+      "not": "token"
+    },
+    "epoch": {
+      "kind": "fixed entry lineage",
+      "symbol": "ε",
+      "not": "numeric token equality"
+    }
+  },
+  "states": {
+    "ACTIVE": 0,
+    "CANCELLED": 1,
+    "TERMINAL_CLAIMED": 2
+  },
+  "grant": {
+    "id": "(α,ε,initial-credit)",
+    "capacityByInitialState": {
+      "ACTIVE": 1,
+      "CANCELLED": 1,
+      "TERMINAL_CLAIMED": 0
+    },
+    "freshGrantWithinHorizon": false
+  },
+  "consumption": {
+    "eventKind": "successful terminal CAS",
+    "receipt": "Completed or Cancelled depending on CAS observed state",
+    "count": 1,
+    "anchor": "same α/ε initial terminal credit",
+    "notEvent": "cancel CAS, failed CAS observation, native stop, UI publication"
+  },
+  "cancel": {
+    "eventKind": "successful ACTIVE→CANCELLED CAS",
+    "creditEffect": 0,
+    "sourceScope": "prefix only; actual downstream signals UNKNOWN"
+  },
+  "retry": {
+    "firstFailure": "CAS1 observed CANCELLED, zero claims and zero new grants",
+    "phase2Condition": "same α remains monotone C or T"
+  },
+  "ordering": {
+    "primitive": "std::sync::atomic::AtomicU8::compare_exchange (strong)",
+    "success": "AcqRel",
+    "failure": "Acquire",
+    "requiredProperty": "successful atomic RMW in per-object modification order, failed load does not write and has no spurious failure",
+    "linearization": "each successful CAS, not function return or callback completion",
+    "externalOrderingClaim": null
+  },
+  "claim": {
+    "countUpper": 1,
+    "horizon": "all finite admitted microstep histories on same α/ε, no reset or outside state writer",
+    "consequence": "if cancellation CAS wins before terminal claim CAS on same α, subsequent successful terminal claim is Cancelled",
+    "progressClaim": null,
+    "downstreamSignalBridge": null,
+    "downstreamPublishBridge": null
+  },
+  "sourcePins": {
+    "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+    "path": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+    "sourceSha256": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+    "constants": {
+      "ACTIVE": 0,
+      "CANCELLED": 1,
+      "TERMINAL_CLAIMED": 2
+    },
+    "cas1": {
+      "from": "ACTIVE",
+      "to": "TERMINAL_CLAIMED",
+      "successOrder": "AcqRel",
+      "failureOrder": "Acquire",
+      "strong": true,
+      "anchor": {
+        "start": 6293,
+        "end": 6437,
+        "startLine": 174,
+        "endLine": 179,
+        "sha256": "d70b2870a14d1ab640e77a466170e944bd97e7ca0b374ab094f8ef9a5cc3ae72",
+        "text": "state.compare_exchange(\n            ACTIVE,\n            TERMINAL_CLAIMED,\n            Ordering::AcqRel,\n            Ordering::Acquire,\n        )"
+      }
+    },
+    "cas2": {
+      "from": "CANCELLED",
+      "to": "TERMINAL_CLAIMED",
+      "successOrder": "AcqRel",
+      "failureOrder": "Acquire",
+      "strong": true,
+      "anchor": {
+        "start": 6539,
+        "end": 6706,
+        "startLine": 181,
+        "endLine": 186,
+        "sha256": "4c1c152f3a4bebabce6275a921b0c8057036053ef3ed7de30b8cb156c18780c2",
+        "text": "state.compare_exchange(\n                CANCELLED,\n                TERMINAL_CLAIMED,\n                Ordering::AcqRel,\n                Ordering::Acquire,\n            )"
+      }
+    },
+    "cancel": {
+      "from": "ACTIVE",
+      "to": "CANCELLED",
+      "successOrder": "AcqRel",
+      "failureOrder": "Acquire",
+      "strong": true,
+      "anchor": {
+        "start": 4464,
+        "end": 4626,
+        "startLine": 126,
+        "endLine": 131,
+        "sha256": "2682f8a569aa5b8c16b48089a0c790829c01c1614cf6086b13a303acc4d22ea7",
+        "text": "if state\n            .compare_exchange(ACTIVE, CANCELLED, Ordering::AcqRel, Ordering::Acquire)\n            .is_err()\n        {\n            return false;\n        }"
+      }
+    },
+    "lookup": {
+      "slice": {
+        "start": 6247,
+        "end": 6278,
+        "startLine": 173,
+        "endLine": 173,
+        "sha256": "ee12a1cbf3317fbb04ef594a5f39a80be0b7a1434b79a5581a6675df8585c766",
+        "text": "let state = self.state(token)?;"
+      },
+      "admission": "state(token) must resolve the same α or return error; success identity is an explicit scope premise",
+      "unknown": "entry_handles iteration, token reuse/wrap and global registry schedule not qualified"
+    },
+    "unqualifiedTail": [
+      {
+        "start": 4635,
+        "end": 4686,
+        "startLine": 132,
+        "endLine": 132,
+        "sha256": "6c29ca4f5ee4215fbfd4e3a348f015d11952c6d8632a26e4d80985db6e997b49",
+        "text": "let native_stop_won = native_cancellation.cancel();"
+      },
+      {
+        "start": 4695,
+        "end": 4728,
+        "startLine": 133,
+        "endLine": 133,
+        "sha256": "bd55106b2ce7eb9104f2272a27494b1cf7c328bdbae0ee1db9c0421fef059728",
+        "text": "foundation_cancellation.cancel();"
+      },
+      {
+        "start": 4737,
+        "end": 4873,
+        "startLine": 134,
+        "endLine": 137,
+        "sha256": "54052b0c0ebbe17e14992434951c623ee7793fb9d2d3ab76684b1d891933b98a",
+        "text": "debug_assert!(\n            native_stop_won,\n            \"only the registry may signal a preview's native cancellation handle\"\n        );"
+      },
+      {
+        "start": 4882,
+        "end": 4886,
+        "startLine": 138,
+        "endLine": 138,
+        "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "text": "true"
+      }
+    ]
+  },
+  "unknownEdges": [
+    "token→Arc lookup generation, wrap/ABA, registry replacement, arbitrary external writers, full app macro expansion",
+    "native stop delivery and actual native/AI cancellation outcomes, arbitrary callback/FFI behavior, UI/cache/publication",
+    "global token-count or cross-lineage ownership, progress/ordering/timing claims beyond fixed atomic object"
+  ],
+  "evidenceLevel": {
+    "syntax": "exact AST from pinned source for CAS method and gate prefix",
+    "mathematical": "local rows + monotone state and conserved credit induction, arbitrary finite history under scope",
+    "finiteExploration": "two claims/two cancellations explicit interleavings corroborate but not proof of all concurrent schedules",
+    "native": "isolated verbatim method + actual CAS gate, fixed Arc lookup wrapper and sample schedules; not whole application"
+  },
+  "independentVerification": {
+    "legalMicrocells": 8,
+    "conditionalImpossibleCell": "claim2/ACTIVE",
+    "allMonotone": true,
+    "allCreditConserve": true,
+    "arbitraryFinitePrefixUpper": 1,
+    "priorCancelImpliesNoCompleted": true,
+    "creditIssuer": "initial resource lineage only"
+  },
+  "finiteInterleavingReplay": {
+    "original": {
+      "states": 31,
+      "edges": 66,
+      "violations": 0,
+      "phase2Race": true
+    },
+    "mutant": {
+      "states": 49,
+      "edges": 90,
+      "violations": 7,
+      "phase2Race": true
+    },
+    "mutantTerminalReceiptCounterexample": [
+      {
+        "actor": "claim0",
+        "phase": "claim1",
+        "before": "ACTIVE",
+        "availability": "LEGAL",
+        "after": "ACTIVE",
+        "result": "Completed",
+        "next": "done",
+        "terminalIncrement": 1
+      },
+      {
+        "actor": "claim1",
+        "phase": "claim1",
+        "before": "ACTIVE",
+        "availability": "LEGAL",
+        "after": "ACTIVE",
+        "result": "Completed",
+        "next": "done",
+        "terminalIncrement": 1
+      }
+    ]
+  },
+  "negativeTests": [
+    {
+      "name": "mutated-native-first-CAS",
+      "rejected": true
+    },
+    {
+      "name": "double-grant",
+      "rejected": true
+    },
+    {
+      "name": "token-as-owner",
+      "rejected": true
+    },
+    {
+      "name": "failed-CAS-as-consumption",
+      "rejected": true
+    },
+    {
+      "name": "unqualified-phase2-active",
+      "rejected": true
+    },
+    {
+      "name": "cancel-consumes-credit",
+      "rejected": true
+    },
+    {
+      "name": "external-ordering-claim",
+      "rejected": true
+    },
+    {
+      "name": "publication-bridge",
+      "rejected": true
+    },
+    {
+      "name": "missing-row",
+      "rejected": true
+    }
+  ]
+}

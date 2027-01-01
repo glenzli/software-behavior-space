@@ -1,0 +1,56 @@
+{
+  "original": "QUALIFIED_FIXED_ARC_LINEAGE",
+  "cancel": "QUALIFIED_CAS_PREFIX_ONLY",
+  "mutant": "PREMISE_FAIL",
+  "unsupported": "UNKNOWN",
+  "graph": {
+    "reachableStates": 31,
+    "edges": 66,
+    "sawPhase2": true,
+    "phase2Interleaving": true,
+    "violations": 0,
+    "firstViolation": null
+  },
+  "mutantGraph": {
+    "reachableStates": 49,
+    "edges": 90,
+    "sawPhase2": true,
+    "phase2Interleaving": true,
+    "violations": 7,
+    "firstViolation": [
+      {
+        "actor": "claim0",
+        "phase": "claim1",
+        "before": "ACTIVE",
+        "availability": "LEGAL",
+        "after": "ACTIVE",
+        "result": "Completed",
+        "next": "done",
+        "terminalIncrement": 1
+      },
+      {
+        "actor": "claim1",
+        "phase": "claim1",
+        "before": "ACTIVE",
+        "availability": "LEGAL",
+        "after": "ACTIVE",
+        "result": "Completed",
+        "next": "done",
+        "terminalIncrement": 1
+      }
+    ]
+  },
+  "nativeProbe": {
+    "sequences": 189,
+    "calls": 774,
+    "raceRounds": 4,
+    "raceClaimantCalls": 32,
+    "raceCancelCalls": 4,
+    "raceSuccessfulClaims": 4,
+    "raceCancellationWinsObserved": 4,
+    "cancelBeforeClaim": true,
+    "mutantDuplicateCompleted": true,
+    "controlledUnknownToken": true
+  },
+  "evidenceSha256": "b430a18dd3003f64d06c6852a5b2ce453ca34a68a0c1fda6fa4bfd2f7f01414c"
+}

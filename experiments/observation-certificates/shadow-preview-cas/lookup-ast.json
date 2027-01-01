@@ -1,0 +1,935 @@
+{
+  "functions": [
+    {
+      "name": "entry_handles",
+      "attrs": [],
+      "plain": true,
+      "params": [
+        {
+          "name": "self",
+          "type": "& self",
+          "attrs": []
+        },
+        {
+          "name": "token",
+          "type": "u64",
+          "attrs": []
+        }
+      ],
+      "result": "Result < (Arc < AtomicU8 > , EditPreviewCancellation , CancellationToken) , PreviewRenderRegistryError , >",
+      "body": [
+        [
+          "statement",
+          [
+            "if",
+            [
+              "eq",
+              [
+                "path",
+                [
+                  "token"
+                ]
+              ],
+              [
+                "integer",
+                "0",
+                ""
+              ]
+            ],
+            [
+              [
+                "statement",
+                [
+                  "return",
+                  [
+                    "opaque",
+                    "function-call"
+                  ]
+                ],
+                true
+              ]
+            ],
+            null
+          ],
+          false
+        ],
+        [
+          "let",
+          "entries",
+          null,
+          [
+            "opaque",
+            "expression"
+          ]
+        ],
+        [
+          "statement",
+          [
+            "method",
+            "ok_or",
+            [
+              "method",
+              "map",
+              [
+                "method",
+                "find",
+                [
+                  "method",
+                  "iter",
+                  [
+                    "path",
+                    [
+                      "entries"
+                    ]
+                  ],
+                  []
+                ],
+                [
+                  [
+                    "opaque",
+                    "closure"
+                  ]
+                ]
+              ],
+              [
+                [
+                  "opaque",
+                  "closure"
+                ]
+              ]
+            ],
+            [
+              [
+                "path",
+                [
+                  "PreviewRenderRegistryError",
+                  "UnknownToken"
+                ]
+              ]
+            ]
+          ],
+          false
+        ]
+      ],
+      "signature": "fn entry_handles (& self , token : u64 ,) -> Result < (Arc < AtomicU8 > , EditPreviewCancellation , CancellationToken) , PreviewRenderRegistryError , >",
+      "effectBody": [
+        {
+          "span": [
+            7632,
+            7723,
+            211,
+            213
+          ],
+          "form": [
+            "stmt",
+            {
+              "span": [
+                7632,
+                7723,
+                211,
+                213
+              ],
+              "form": [
+                "if",
+                {
+                  "span": [
+                    7635,
+                    7645,
+                    211,
+                    211
+                  ],
+                  "form": [
+                    "eq",
+                    {
+                      "span": [
+                        7635,
+                        7640,
+                        211,
+                        211
+                      ],
+                      "form": [
+                        "path",
+                        [
+                          "token"
+                        ]
+                      ]
+                    },
+                    {
+                      "span": [
+                        7644,
+                        7645,
+                        211,
+                        211
+                      ],
+                      "form": [
+                        "int",
+                        "0",
+                        ""
+                      ]
+                    }
+                  ]
+                },
+                [
+                  {
+                    "span": [
+                      7660,
+                      7713,
+                      212,
+                      212
+                    ],
+                    "form": [
+                      "stmt",
+                      {
+                        "span": [
+                          7660,
+                          7712,
+                          212,
+                          212
+                        ],
+                        "form": [
+                          "return",
+                          {
+                            "span": [
+                              7667,
+                              7712,
+                              212,
+                              212
+                            ],
+                            "form": [
+                              "call",
+                              {
+                                "span": [
+                                  7667,
+                                  7670,
+                                  212,
+                                  212
+                                ],
+                                "form": [
+                                  "path",
+                                  [
+                                    "Err"
+                                  ]
+                                ]
+                              },
+                              [
+                                {
+                                  "span": [
+                                    7671,
+                                    7711,
+                                    212,
+                                    212
+                                  ],
+                                  "form": [
+                                    "path",
+                                    [
+                                      "PreviewRenderRegistryError",
+                                      "UnknownToken"
+                                    ]
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      },
+                      true
+                    ]
+                  }
+                ],
+                null
+              ]
+            },
+            false
+          ]
+        },
+        {
+          "span": [
+            7732,
+            7856,
+            214,
+            217
+          ],
+          "form": [
+            "let",
+            {
+              "span": [
+                7736,
+                7743,
+                214,
+                214
+              ],
+              "form": [
+                "id",
+                "entries",
+                false,
+                false
+              ]
+            },
+            {
+              "span": [
+                7746,
+                7855,
+                214,
+                217
+              ],
+              "form": [
+                "try",
+                {
+                  "span": [
+                    7746,
+                    7854,
+                    214,
+                    217
+                  ],
+                  "form": [
+                    "method",
+                    "map_err",
+                    {
+                      "span": [
+                        7746,
+                        7791,
+                        214,
+                        216
+                      ],
+                      "form": [
+                        "method",
+                        "lock",
+                        {
+                          "span": [
+                            7746,
+                            7771,
+                            214,
+                            215
+                          ],
+                          "form": [
+                            "field",
+                            {
+                              "span": [
+                                7746,
+                                7750,
+                                214,
+                                214
+                              ],
+                              "form": [
+                                "path",
+                                [
+                                  "self"
+                                ]
+                              ]
+                            },
+                            "entries"
+                          ]
+                        },
+                        []
+                      ]
+                    },
+                    [
+                      {
+                        "span": [
+                          7813,
+                          7853,
+                          217,
+                          217
+                        ],
+                        "form": [
+                          "closure",
+                          [
+                            {
+                              "span": [
+                                7814,
+                                7815,
+                                217,
+                                217
+                              ],
+                              "form": [
+                                "wild"
+                              ]
+                            }
+                          ],
+                          {
+                            "span": [
+                              7817,
+                              7853,
+                              217,
+                              217
+                            ],
+                            "form": [
+                              "path",
+                              [
+                                "PreviewRenderRegistryError",
+                                "Poisoned"
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "span": [
+            7865,
+            8239,
+            218,
+            228
+          ],
+          "form": [
+            "stmt",
+            {
+              "span": [
+                7865,
+                8239,
+                218,
+                228
+              ],
+              "form": [
+                "method",
+                "ok_or",
+                {
+                  "span": [
+                    7865,
+                    8178,
+                    218,
+                    227
+                  ],
+                  "form": [
+                    "method",
+                    "map",
+                    {
+                      "span": [
+                        7865,
+                        7940,
+                        218,
+                        220
+                      ],
+                      "form": [
+                        "method",
+                        "find",
+                        {
+                          "span": [
+                            7865,
+                            7892,
+                            218,
+                            219
+                          ],
+                          "form": [
+                            "method",
+                            "iter",
+                            {
+                              "span": [
+                                7865,
+                                7872,
+                                218,
+                                218
+                              ],
+                              "form": [
+                                "path",
+                                [
+                                  "entries"
+                                ]
+                              ]
+                            },
+                            []
+                          ]
+                        },
+                        [
+                          {
+                            "span": [
+                              7911,
+                              7939,
+                              220,
+                              220
+                            ],
+                            "form": [
+                              "closure",
+                              [
+                                {
+                                  "span": [
+                                    7912,
+                                    7917,
+                                    220,
+                                    220
+                                  ],
+                                  "form": [
+                                    "id",
+                                    "entry",
+                                    false,
+                                    false
+                                  ]
+                                }
+                              ],
+                              {
+                                "span": [
+                                  7919,
+                                  7939,
+                                  220,
+                                  220
+                                ],
+                                "form": [
+                                  "eq",
+                                  {
+                                    "span": [
+                                      7919,
+                                      7930,
+                                      220,
+                                      220
+                                    ],
+                                    "form": [
+                                      "field",
+                                      {
+                                        "span": [
+                                          7919,
+                                          7924,
+                                          220,
+                                          220
+                                        ],
+                                        "form": [
+                                          "path",
+                                          [
+                                            "entry"
+                                          ]
+                                        ]
+                                      },
+                                      "token"
+                                    ]
+                                  },
+                                  {
+                                    "span": [
+                                      7934,
+                                      7939,
+                                      220,
+                                      220
+                                    ],
+                                    "form": [
+                                      "path",
+                                      [
+                                        "token"
+                                      ]
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      ]
+                    },
+                    [
+                      {
+                        "span": [
+                          7958,
+                          8177,
+                          221,
+                          227
+                        ],
+                        "form": [
+                          "closure",
+                          [
+                            {
+                              "span": [
+                                7959,
+                                7964,
+                                221,
+                                221
+                              ],
+                              "form": [
+                                "id",
+                                "entry",
+                                false,
+                                false
+                              ]
+                            }
+                          ],
+                          {
+                            "span": [
+                              7966,
+                              8177,
+                              221,
+                              227
+                            ],
+                            "form": [
+                              "block",
+                              [
+                                {
+                                  "span": [
+                                    7984,
+                                    8163,
+                                    222,
+                                    226
+                                  ],
+                                  "form": [
+                                    "stmt",
+                                    {
+                                      "span": [
+                                        7984,
+                                        8163,
+                                        222,
+                                        226
+                                      ],
+                                      "form": [
+                                        "opaque",
+                                        "(Arc :: clone (& entry . state) , entry . native_cancellation . clone () , entry . foundation_cancellation . clone () ,)"
+                                      ]
+                                    },
+                                    false
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                },
+                [
+                  {
+                    "span": [
+                      8198,
+                      8238,
+                      228,
+                      228
+                    ],
+                    "form": [
+                      "path",
+                      [
+                        "PreviewRenderRegistryError",
+                        "UnknownToken"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            },
+            false
+          ]
+        }
+      ],
+      "implType": "PreviewRenderRegistry",
+      "implPlain": true,
+      "implAttrs": [],
+      "span": [
+        7441,
+        8245,
+        204
+      ]
+    }
+  ],
+  "constants": [
+    {
+      "name": "ACTIVE",
+      "attrs": [],
+      "type": "u8",
+      "value": [
+        "integer",
+        "0",
+        ""
+      ],
+      "span": [
+        655,
+        676,
+        21
+      ]
+    },
+    {
+      "name": "CANCELLED",
+      "attrs": [],
+      "type": "u8",
+      "value": [
+        "integer",
+        "1",
+        ""
+      ],
+      "span": [
+        677,
+        701,
+        22
+      ]
+    },
+    {
+      "name": "TERMINAL_CLAIMED",
+      "attrs": [],
+      "type": "u8",
+      "value": [
+        "integer",
+        "2",
+        ""
+      ],
+      "span": [
+        702,
+        733,
+        23
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "aliases": [
+        {
+          "alias": "VecDeque",
+          "path": [
+            "std",
+            "collections",
+            "VecDeque"
+          ]
+        },
+        {
+          "alias": "fmt",
+          "path": [
+            "std",
+            "fmt"
+          ]
+        },
+        {
+          "alias": "Arc",
+          "path": [
+            "std",
+            "sync",
+            "Arc"
+          ]
+        },
+        {
+          "alias": "Mutex",
+          "path": [
+            "std",
+            "sync",
+            "Mutex"
+          ]
+        },
+        {
+          "alias": "AtomicU8",
+          "path": [
+            "std",
+            "sync",
+            "atomic",
+            "AtomicU8"
+          ]
+        },
+        {
+          "alias": "AtomicU64",
+          "path": [
+            "std",
+            "sync",
+            "atomic",
+            "AtomicU64"
+          ]
+        },
+        {
+          "alias": "Ordering",
+          "path": [
+            "std",
+            "sync",
+            "atomic",
+            "Ordering"
+          ]
+        }
+      ],
+      "attrs": [],
+      "span": [
+        437,
+        574,
+        9
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "alias": "CancellationToken",
+          "path": [
+            "shadow_ai",
+            "CancellationToken"
+          ]
+        }
+      ],
+      "attrs": [],
+      "span": [
+        576,
+        609,
+        18
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "alias": "EditPreviewCancellation",
+          "path": [
+            "shadow_bridge",
+            "EditPreviewCancellation"
+          ]
+        }
+      ],
+      "attrs": [],
+      "span": [
+        610,
+        653,
+        19
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "name": "tests",
+      "attrs": [
+        "cfg"
+      ],
+      "external": true,
+      "line": 232
+    }
+  ],
+  "storage": [
+    {
+      "kind": "enum",
+      "name": "PreviewAdmission",
+      "line": 25,
+      "variants": [
+        {
+          "name": "Active",
+          "fields": [],
+          "line": 27
+        },
+        {
+          "name": "Cancelled",
+          "fields": [],
+          "line": 28
+        }
+      ]
+    },
+    {
+      "kind": "enum",
+      "name": "PreviewTerminalClaim",
+      "line": 31,
+      "variants": [
+        {
+          "name": "Completed",
+          "fields": [],
+          "line": 33
+        },
+        {
+          "name": "Cancelled",
+          "fields": [],
+          "line": 34
+        }
+      ]
+    },
+    {
+      "kind": "enum",
+      "name": "PreviewRenderRegistryError",
+      "line": 37,
+      "variants": [
+        {
+          "name": "UnknownToken",
+          "fields": [],
+          "line": 39
+        },
+        {
+          "name": "TerminalAlreadyClaimed",
+          "fields": [],
+          "line": 40
+        },
+        {
+          "name": "Poisoned",
+          "fields": [],
+          "line": 41
+        },
+        {
+          "name": "NativeCancellation",
+          "fields": [
+            {
+              "name": "0",
+              "type": "String",
+              "line": 42,
+              "attrs": []
+            }
+          ],
+          "line": 42
+        }
+      ]
+    },
+    {
+      "kind": "struct",
+      "name": "PreviewRenderEntry",
+      "line": 45,
+      "fields": [
+        {
+          "name": "token",
+          "type": "u64",
+          "line": 46,
+          "attrs": []
+        },
+        {
+          "name": "state",
+          "type": "Arc < AtomicU8 >",
+          "line": 47,
+          "attrs": []
+        },
+        {
+          "name": "native_cancellation",
+          "type": "EditPreviewCancellation",
+          "line": 48,
+          "attrs": []
+        },
+        {
+          "name": "foundation_cancellation",
+          "type": "CancellationToken",
+          "line": 49,
+          "attrs": []
+        }
+      ]
+    },
+    {
+      "kind": "struct",
+      "name": "PreviewRenderRegistry",
+      "line": 64,
+      "fields": [
+        {
+          "name": "next_token",
+          "type": "AtomicU64",
+          "line": 70,
+          "attrs": []
+        },
+        {
+          "name": "entries",
+          "type": "Mutex < VecDeque < PreviewRenderEntry > >",
+          "line": 71,
+          "attrs": []
+        }
+      ]
+    }
+  ],
+  "attributes": [
+    "doc",
+    "doc",
+    "doc",
+    "doc",
+    "doc",
+    "doc",
+    "doc"
+  ],
+  "typeBindings": [
+    "PreviewAdmission",
+    "PreviewTerminalClaim",
+    "PreviewRenderRegistryError",
+    "PreviewRenderEntry",
+    "PreviewRenderRegistry",
+    "tests"
+  ],
+  "valueBindings": [
+    "ACTIVE",
+    "CANCELLED",
+    "TERMINAL_CLAIMED"
+  ],
+  "fileAttributeTokens": [
+    "# ! [doc = \" Linearizable lifecycle and native stop signal for edit-preview requests.\"]",
+    "# ! [doc = \"\"]",
+    "# ! [doc = \" Cancellation and publication race exactly once at this desktop boundary.\"]",
+    "# ! [doc = \" When cancellation wins, the same registry entry signals both AI foundation\"]",
+    "# ! [doc = \" resolution and the native renderer so source preparation and cooperative\"]",
+    "# ! [doc = \" CPU/Metal checkpoints can stop early. When completion wins, a later host\"]",
+    "# ! [doc = \" cancellation cannot reach either handle.\"]"
+  ],
+  "itemMacros": []
+}

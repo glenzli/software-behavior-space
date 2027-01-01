@@ -1,0 +1,62 @@
+{
+  "result": {
+    "legalMicrocells": 8,
+    "conditionalImpossibleCell": "claim2/ACTIVE",
+    "allMonotone": true,
+    "allCreditConserve": true,
+    "arbitraryFinitePrefixUpper": 1,
+    "priorCancelImpliesNoCompleted": true,
+    "creditIssuer": "initial resource lineage only"
+  },
+  "original": {
+    "states": 31,
+    "edges": 66,
+    "violations": 0,
+    "phase2Race": true
+  },
+  "mutant": {
+    "states": 49,
+    "edges": 90,
+    "violations": 7,
+    "phase2Race": true
+  },
+  "negativeTests": [
+    {
+      "name": "mutated-native-first-CAS",
+      "rejected": true
+    },
+    {
+      "name": "double-grant",
+      "rejected": true
+    },
+    {
+      "name": "token-as-owner",
+      "rejected": true
+    },
+    {
+      "name": "failed-CAS-as-consumption",
+      "rejected": true
+    },
+    {
+      "name": "unqualified-phase2-active",
+      "rejected": true
+    },
+    {
+      "name": "cancel-consumes-credit",
+      "rejected": true
+    },
+    {
+      "name": "external-ordering-claim",
+      "rejected": true
+    },
+    {
+      "name": "publication-bridge",
+      "rejected": true
+    },
+    {
+      "name": "missing-row",
+      "rejected": true
+    }
+  ],
+  "sha256": "bcc476975c33fbaa90d21bbc8d1b4ed0ab3b203210b560ff033c4b5f6f8ea1ae"
+}

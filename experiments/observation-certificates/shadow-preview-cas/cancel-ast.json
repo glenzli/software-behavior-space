@@ -1,0 +1,923 @@
+{
+  "functions": [
+    {
+      "name": "cancel",
+      "attrs": [
+        "doc",
+        "doc",
+        "doc",
+        "doc"
+      ],
+      "plain": true,
+      "params": [
+        {
+          "name": "self",
+          "type": "& self",
+          "attrs": []
+        },
+        {
+          "name": "token",
+          "type": "u64",
+          "attrs": []
+        }
+      ],
+      "result": "bool",
+      "body": [
+        [
+          "opaque",
+          "local-binding"
+        ],
+        [
+          "statement",
+          [
+            "if",
+            [
+              "method",
+              "is_err",
+              [
+                "method",
+                "compare_exchange",
+                [
+                  "path",
+                  [
+                    "state"
+                  ]
+                ],
+                [
+                  [
+                    "path",
+                    [
+                      "ACTIVE"
+                    ]
+                  ],
+                  [
+                    "path",
+                    [
+                      "CANCELLED"
+                    ]
+                  ],
+                  [
+                    "path",
+                    [
+                      "Ordering",
+                      "AcqRel"
+                    ]
+                  ],
+                  [
+                    "path",
+                    [
+                      "Ordering",
+                      "Acquire"
+                    ]
+                  ]
+                ]
+              ],
+              []
+            ],
+            [
+              [
+                "statement",
+                [
+                  "return",
+                  [
+                    "boolean",
+                    false
+                  ]
+                ],
+                true
+              ]
+            ],
+            null
+          ],
+          false
+        ],
+        [
+          "let",
+          "native_stop_won",
+          null,
+          [
+            "method",
+            "cancel",
+            [
+              "path",
+              [
+                "native_cancellation"
+              ]
+            ],
+            []
+          ]
+        ],
+        [
+          "statement",
+          [
+            "method",
+            "cancel",
+            [
+              "path",
+              [
+                "foundation_cancellation"
+              ]
+            ],
+            []
+          ],
+          true
+        ],
+        [
+          "opaque",
+          "item-or-macro-statement"
+        ],
+        [
+          "statement",
+          [
+            "boolean",
+            true
+          ],
+          false
+        ]
+      ],
+      "signature": "fn cancel (& self , token : u64) -> bool",
+      "effectBody": [
+        {
+          "span": [
+            4314,
+            4455,
+            122,
+            125
+          ],
+          "form": [
+            "letElse",
+            {
+              "span": [
+                4318,
+                4375,
+                122,
+                122
+              ],
+              "form": [
+                "tupleStruct",
+                [
+                  "Ok"
+                ],
+                [
+                  {
+                    "span": [
+                      4321,
+                      4374,
+                      122,
+                      122
+                    ],
+                    "form": [
+                      "tuple",
+                      [
+                        {
+                          "span": [
+                            4322,
+                            4327,
+                            122,
+                            122
+                          ],
+                          "form": [
+                            "id",
+                            "state",
+                            false,
+                            false
+                          ]
+                        },
+                        {
+                          "span": [
+                            4329,
+                            4348,
+                            122,
+                            122
+                          ],
+                          "form": [
+                            "id",
+                            "native_cancellation",
+                            false,
+                            false
+                          ]
+                        },
+                        {
+                          "span": [
+                            4350,
+                            4373,
+                            122,
+                            122
+                          ],
+                          "form": [
+                            "id",
+                            "foundation_cancellation",
+                            false,
+                            false
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "span": [
+                4378,
+                4403,
+                122,
+                122
+              ],
+              "form": [
+                "method",
+                "entry_handles",
+                {
+                  "span": [
+                    4378,
+                    4382,
+                    122,
+                    122
+                  ],
+                  "form": [
+                    "path",
+                    [
+                      "self"
+                    ]
+                  ]
+                },
+                [
+                  {
+                    "span": [
+                      4397,
+                      4402,
+                      122,
+                      122
+                    ],
+                    "form": [
+                      "path",
+                      [
+                        "token"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "span": [
+                4417,
+                4454,
+                123,
+                125
+              ],
+              "form": [
+                "block",
+                [
+                  {
+                    "span": [
+                      4431,
+                      4444,
+                      124,
+                      124
+                    ],
+                    "form": [
+                      "stmt",
+                      {
+                        "span": [
+                          4431,
+                          4443,
+                          124,
+                          124
+                        ],
+                        "form": [
+                          "return",
+                          {
+                            "span": [
+                              4438,
+                              4443,
+                              124,
+                              124
+                            ],
+                            "form": [
+                              "bool",
+                              false
+                            ]
+                          }
+                        ]
+                      },
+                      true
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "span": [
+            4464,
+            4626,
+            126,
+            131
+          ],
+          "form": [
+            "stmt",
+            {
+              "span": [
+                4464,
+                4626,
+                126,
+                131
+              ],
+              "form": [
+                "if",
+                {
+                  "span": [
+                    4467,
+                    4580,
+                    126,
+                    128
+                  ],
+                  "form": [
+                    "method",
+                    "is_err",
+                    {
+                      "span": [
+                        4467,
+                        4558,
+                        126,
+                        127
+                      ],
+                      "form": [
+                        "method",
+                        "compare_exchange",
+                        {
+                          "span": [
+                            4467,
+                            4472,
+                            126,
+                            126
+                          ],
+                          "form": [
+                            "path",
+                            [
+                              "state"
+                            ]
+                          ]
+                        },
+                        [
+                          {
+                            "span": [
+                              4503,
+                              4509,
+                              127,
+                              127
+                            ],
+                            "form": [
+                              "path",
+                              [
+                                "ACTIVE"
+                              ]
+                            ]
+                          },
+                          {
+                            "span": [
+                              4511,
+                              4520,
+                              127,
+                              127
+                            ],
+                            "form": [
+                              "path",
+                              [
+                                "CANCELLED"
+                              ]
+                            ]
+                          },
+                          {
+                            "span": [
+                              4522,
+                              4538,
+                              127,
+                              127
+                            ],
+                            "form": [
+                              "path",
+                              [
+                                "Ordering",
+                                "AcqRel"
+                              ]
+                            ]
+                          },
+                          {
+                            "span": [
+                              4540,
+                              4557,
+                              127,
+                              127
+                            ],
+                            "form": [
+                              "path",
+                              [
+                                "Ordering",
+                                "Acquire"
+                              ]
+                            ]
+                          }
+                        ]
+                      ]
+                    },
+                    []
+                  ]
+                },
+                [
+                  {
+                    "span": [
+                      4603,
+                      4616,
+                      130,
+                      130
+                    ],
+                    "form": [
+                      "stmt",
+                      {
+                        "span": [
+                          4603,
+                          4615,
+                          130,
+                          130
+                        ],
+                        "form": [
+                          "return",
+                          {
+                            "span": [
+                              4610,
+                              4615,
+                              130,
+                              130
+                            ],
+                            "form": [
+                              "bool",
+                              false
+                            ]
+                          }
+                        ]
+                      },
+                      true
+                    ]
+                  }
+                ],
+                null
+              ]
+            },
+            false
+          ]
+        },
+        {
+          "span": [
+            4635,
+            4686,
+            132,
+            132
+          ],
+          "form": [
+            "let",
+            {
+              "span": [
+                4639,
+                4654,
+                132,
+                132
+              ],
+              "form": [
+                "id",
+                "native_stop_won",
+                false,
+                false
+              ]
+            },
+            {
+              "span": [
+                4657,
+                4685,
+                132,
+                132
+              ],
+              "form": [
+                "method",
+                "cancel",
+                {
+                  "span": [
+                    4657,
+                    4676,
+                    132,
+                    132
+                  ],
+                  "form": [
+                    "path",
+                    [
+                      "native_cancellation"
+                    ]
+                  ]
+                },
+                []
+              ]
+            }
+          ]
+        },
+        {
+          "span": [
+            4695,
+            4728,
+            133,
+            133
+          ],
+          "form": [
+            "stmt",
+            {
+              "span": [
+                4695,
+                4727,
+                133,
+                133
+              ],
+              "form": [
+                "method",
+                "cancel",
+                {
+                  "span": [
+                    4695,
+                    4718,
+                    133,
+                    133
+                  ],
+                  "form": [
+                    "path",
+                    [
+                      "foundation_cancellation"
+                    ]
+                  ]
+                },
+                []
+              ]
+            },
+            true
+          ]
+        },
+        {
+          "span": [
+            4737,
+            4873,
+            134,
+            137
+          ],
+          "form": [
+            "opaque",
+            "debug_assert ! (native_stop_won , \"only the registry may signal a preview's native cancellation handle\") ;"
+          ]
+        },
+        {
+          "span": [
+            4882,
+            4886,
+            138,
+            138
+          ],
+          "form": [
+            "stmt",
+            {
+              "span": [
+                4882,
+                4886,
+                138,
+                138
+              ],
+              "form": [
+                "bool",
+                true
+              ]
+            },
+            false
+          ]
+        }
+      ],
+      "implType": "PreviewRenderRegistry",
+      "implPlain": true,
+      "implAttrs": [],
+      "span": [
+        3947,
+        4892,
+        117
+      ]
+    }
+  ],
+  "constants": [
+    {
+      "name": "ACTIVE",
+      "attrs": [],
+      "type": "u8",
+      "value": [
+        "integer",
+        "0",
+        ""
+      ],
+      "span": [
+        655,
+        676,
+        21
+      ]
+    },
+    {
+      "name": "CANCELLED",
+      "attrs": [],
+      "type": "u8",
+      "value": [
+        "integer",
+        "1",
+        ""
+      ],
+      "span": [
+        677,
+        701,
+        22
+      ]
+    },
+    {
+      "name": "TERMINAL_CLAIMED",
+      "attrs": [],
+      "type": "u8",
+      "value": [
+        "integer",
+        "2",
+        ""
+      ],
+      "span": [
+        702,
+        733,
+        23
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "aliases": [
+        {
+          "alias": "VecDeque",
+          "path": [
+            "std",
+            "collections",
+            "VecDeque"
+          ]
+        },
+        {
+          "alias": "fmt",
+          "path": [
+            "std",
+            "fmt"
+          ]
+        },
+        {
+          "alias": "Arc",
+          "path": [
+            "std",
+            "sync",
+            "Arc"
+          ]
+        },
+        {
+          "alias": "Mutex",
+          "path": [
+            "std",
+            "sync",
+            "Mutex"
+          ]
+        },
+        {
+          "alias": "AtomicU8",
+          "path": [
+            "std",
+            "sync",
+            "atomic",
+            "AtomicU8"
+          ]
+        },
+        {
+          "alias": "AtomicU64",
+          "path": [
+            "std",
+            "sync",
+            "atomic",
+            "AtomicU64"
+          ]
+        },
+        {
+          "alias": "Ordering",
+          "path": [
+            "std",
+            "sync",
+            "atomic",
+            "Ordering"
+          ]
+        }
+      ],
+      "attrs": [],
+      "span": [
+        437,
+        574,
+        9
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "alias": "CancellationToken",
+          "path": [
+            "shadow_ai",
+            "CancellationToken"
+          ]
+        }
+      ],
+      "attrs": [],
+      "span": [
+        576,
+        609,
+        18
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "alias": "EditPreviewCancellation",
+          "path": [
+            "shadow_bridge",
+            "EditPreviewCancellation"
+          ]
+        }
+      ],
+      "attrs": [],
+      "span": [
+        610,
+        653,
+        19
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "name": "tests",
+      "attrs": [
+        "cfg"
+      ],
+      "external": true,
+      "line": 232
+    }
+  ],
+  "storage": [
+    {
+      "kind": "enum",
+      "name": "PreviewAdmission",
+      "line": 25,
+      "variants": [
+        {
+          "name": "Active",
+          "fields": [],
+          "line": 27
+        },
+        {
+          "name": "Cancelled",
+          "fields": [],
+          "line": 28
+        }
+      ]
+    },
+    {
+      "kind": "enum",
+      "name": "PreviewTerminalClaim",
+      "line": 31,
+      "variants": [
+        {
+          "name": "Completed",
+          "fields": [],
+          "line": 33
+        },
+        {
+          "name": "Cancelled",
+          "fields": [],
+          "line": 34
+        }
+      ]
+    },
+    {
+      "kind": "enum",
+      "name": "PreviewRenderRegistryError",
+      "line": 37,
+      "variants": [
+        {
+          "name": "UnknownToken",
+          "fields": [],
+          "line": 39
+        },
+        {
+          "name": "TerminalAlreadyClaimed",
+          "fields": [],
+          "line": 40
+        },
+        {
+          "name": "Poisoned",
+          "fields": [],
+          "line": 41
+        },
+        {
+          "name": "NativeCancellation",
+          "fields": [
+            {
+              "name": "0",
+              "type": "String",
+              "line": 42,
+              "attrs": []
+            }
+          ],
+          "line": 42
+        }
+      ]
+    },
+    {
+      "kind": "struct",
+      "name": "PreviewRenderEntry",
+      "line": 45,
+      "fields": [
+        {
+          "name": "token",
+          "type": "u64",
+          "line": 46,
+          "attrs": []
+        },
+        {
+          "name": "state",
+          "type": "Arc < AtomicU8 >",
+          "line": 47,
+          "attrs": []
+        },
+        {
+          "name": "native_cancellation",
+          "type": "EditPreviewCancellation",
+          "line": 48,
+          "attrs": []
+        },
+        {
+          "name": "foundation_cancellation",
+          "type": "CancellationToken",
+          "line": 49,
+          "attrs": []
+        }
+      ]
+    },
+    {
+      "kind": "struct",
+      "name": "PreviewRenderRegistry",
+      "line": 64,
+      "fields": [
+        {
+          "name": "next_token",
+          "type": "AtomicU64",
+          "line": 70,
+          "attrs": []
+        },
+        {
+          "name": "entries",
+          "type": "Mutex < VecDeque < PreviewRenderEntry > >",
+          "line": 71,
+          "attrs": []
+        }
+      ]
+    }
+  ],
+  "attributes": [
+    "doc",
+    "doc",
+    "doc",
+    "doc",
+    "doc",
+    "doc",
+    "doc"
+  ],
+  "typeBindings": [
+    "PreviewAdmission",
+    "PreviewTerminalClaim",
+    "PreviewRenderRegistryError",
+    "PreviewRenderEntry",
+    "PreviewRenderRegistry",
+    "tests"
+  ],
+  "valueBindings": [
+    "ACTIVE",
+    "CANCELLED",
+    "TERMINAL_CLAIMED"
+  ],
+  "fileAttributeTokens": [
+    "# ! [doc = \" Linearizable lifecycle and native stop signal for edit-preview requests.\"]",
+    "# ! [doc = \"\"]",
+    "# ! [doc = \" Cancellation and publication race exactly once at this desktop boundary.\"]",
+    "# ! [doc = \" When cancellation wins, the same registry entry signals both AI foundation\"]",
+    "# ! [doc = \" resolution and the native renderer so source preparation and cooperative\"]",
+    "# ! [doc = \" CPU/Metal checkpoints can stop early. When completion wins, a later host\"]",
+    "# ! [doc = \" cancellation cannot reach either handle.\"]"
+  ],
+  "itemMacros": []
+}

@@ -1,0 +1,72 @@
+{
+  "status": "ACTUAL_ARCHIVED_SOURCE_METADATA_REBOUND",
+  "source_authority_scope": "ARCHIVE_BYTES_ONLY; NO GIT/NATIVE/RAW C++ RERUN; PRIOR ROOT SOURCE QUALIFICATION REMAINS PRECONDITION",
+  "artifact_sha256": "f7b39a6680d179a7c8e90a6c5df2e239d55d6dc5571c59afa3b8da5707aed4de",
+  "cases": [
+    {
+      "name": "original",
+      "canonical_contract_hash": "201d2ce4bb799d33260cf5efa4e454b00c723765f5eede295d0ce006e51af1fd",
+      "horizon": 1,
+      "source_scope": "single-complete-contract-trace",
+      "typed_id_and_native_input_pairs": 512,
+      "source_proof_requirements_checked": true,
+      "normalized": {
+        "pass": 512,
+        "bad": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "blocked",
+      "canonical_contract_hash": "4d897de5150bbdb472ad4e8c8a8f496aa67adcdd649d3388df352103b7fbbd28",
+      "horizon": 1,
+      "source_scope": "single-complete-contract-trace",
+      "typed_id_and_native_input_pairs": 512,
+      "source_proof_requirements_checked": true,
+      "normalized": {
+        "pass": 511,
+        "bad": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "allowed",
+      "canonical_contract_hash": "6677752e91a05894e1d96bc8f3e577d62a218fbd60334a6f06b7a3becd3dc0d9",
+      "horizon": 1,
+      "source_scope": "single-complete-contract-trace",
+      "typed_id_and_native_input_pairs": 512,
+      "source_proof_requirements_checked": true,
+      "normalized": {
+        "pass": 1,
+        "bad": 511,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "missing-bad-and-pass",
+      "canonical_contract_hash": "4d897de5150bbdb472ad4e8c8a8f496aa67adcdd649d3388df352103b7fbbd28",
+      "horizon": 1,
+      "source_scope": "single-complete-contract-trace",
+      "typed_id_and_native_input_pairs": 512,
+      "source_proof_requirements_checked": false,
+      "normalized": {
+        "pass": 510,
+        "bad": 0,
+        "unknown": 2
+      }
+    },
+    {
+      "name": "ambiguous-and-missing",
+      "canonical_contract_hash": "4d897de5150bbdb472ad4e8c8a8f496aa67adcdd649d3388df352103b7fbbd28",
+      "horizon": 1,
+      "source_scope": "single-complete-contract-trace",
+      "typed_id_and_native_input_pairs": 512,
+      "source_proof_requirements_checked": false,
+      "normalized": {
+        "pass": 509,
+        "bad": 1,
+        "unknown": 2
+      }
+    }
+  ]
+}

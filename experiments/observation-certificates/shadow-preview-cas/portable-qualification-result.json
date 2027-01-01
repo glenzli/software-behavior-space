@@ -1,0 +1,44 @@
+{
+  "qualification": "PASS",
+  "abstractProofReplay": "PASS",
+  "original": {
+    "reachableStates": 31,
+    "edges": 66,
+    "sawPhase2": true,
+    "phase2Interleaving": true,
+    "violations": 0,
+    "firstViolation": null
+  },
+  "mutant": {
+    "reachableStates": 49,
+    "edges": 90,
+    "sawPhase2": true,
+    "phase2Interleaving": true,
+    "violations": 7,
+    "firstViolation": [
+      {
+        "actor": "claim0",
+        "phase": "claim1",
+        "before": "ACTIVE",
+        "availability": "LEGAL",
+        "after": "ACTIVE",
+        "result": "Completed",
+        "next": "done",
+        "terminalIncrement": 1
+      },
+      {
+        "actor": "claim1",
+        "phase": "claim1",
+        "before": "ACTIVE",
+        "availability": "LEGAL",
+        "after": "ACTIVE",
+        "result": "Completed",
+        "next": "done",
+        "terminalIncrement": 1
+      }
+    ]
+  },
+  "nativeReceipt": "Pinned prior exact isolated compile/run. No fresh native execution or independent attestation by offline replay.",
+  "fullApplication": "UNKNOWN",
+  "evidenceSha256": "b430a18dd3003f64d06c6852a5b2ce453ca34a68a0c1fda6fa4bfd2f7f01414c"
+}

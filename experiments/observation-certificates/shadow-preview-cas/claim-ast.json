@@ -1,0 +1,1266 @@
+{
+  "functions": [
+    {
+      "name": "claim_terminal",
+      "attrs": [
+        "doc",
+        "doc",
+        "doc"
+      ],
+      "plain": true,
+      "params": [
+        {
+          "name": "self",
+          "type": "& self",
+          "attrs": []
+        },
+        {
+          "name": "token",
+          "type": "u64",
+          "attrs": []
+        }
+      ],
+      "result": "Result < PreviewTerminalClaim , PreviewRenderRegistryError >",
+      "body": [
+        [
+          "let",
+          "state",
+          null,
+          [
+            "opaque",
+            "expression"
+          ]
+        ],
+        [
+          "statement",
+          [
+            "opaque",
+            "match"
+          ],
+          false
+        ]
+      ],
+      "signature": "fn claim_terminal (& self , token : u64 ,) -> Result < PreviewTerminalClaim , PreviewRenderRegistryError >",
+      "effectBody": [
+        {
+          "span": [
+            6247,
+            6278,
+            173,
+            173
+          ],
+          "form": [
+            "let",
+            {
+              "span": [
+                6251,
+                6256,
+                173,
+                173
+              ],
+              "form": [
+                "id",
+                "state",
+                false,
+                false
+              ]
+            },
+            {
+              "span": [
+                6259,
+                6277,
+                173,
+                173
+              ],
+              "form": [
+                "try",
+                {
+                  "span": [
+                    6259,
+                    6276,
+                    173,
+                    173
+                  ],
+                  "form": [
+                    "method",
+                    "state",
+                    {
+                      "span": [
+                        6259,
+                        6263,
+                        173,
+                        173
+                      ],
+                      "form": [
+                        "path",
+                        [
+                          "self"
+                        ]
+                      ]
+                    },
+                    [
+                      {
+                        "span": [
+                          6270,
+                          6275,
+                          173,
+                          173
+                        ],
+                        "form": [
+                          "path",
+                          [
+                            "token"
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "span": [
+            6287,
+            7274,
+            174,
+            197
+          ],
+          "form": [
+            "stmt",
+            {
+              "span": [
+                6287,
+                7274,
+                174,
+                197
+              ],
+              "form": [
+                "match",
+                {
+                  "span": [
+                    6293,
+                    6437,
+                    174,
+                    179
+                  ],
+                  "form": [
+                    "method",
+                    "compare_exchange",
+                    {
+                      "span": [
+                        6293,
+                        6298,
+                        174,
+                        174
+                      ],
+                      "form": [
+                        "path",
+                        [
+                          "state"
+                        ]
+                      ]
+                    },
+                    [
+                      {
+                        "span": [
+                          6329,
+                          6335,
+                          175,
+                          175
+                        ],
+                        "form": [
+                          "path",
+                          [
+                            "ACTIVE"
+                          ]
+                        ]
+                      },
+                      {
+                        "span": [
+                          6349,
+                          6365,
+                          176,
+                          176
+                        ],
+                        "form": [
+                          "path",
+                          [
+                            "TERMINAL_CLAIMED"
+                          ]
+                        ]
+                      },
+                      {
+                        "span": [
+                          6379,
+                          6395,
+                          177,
+                          177
+                        ],
+                        "form": [
+                          "path",
+                          [
+                            "Ordering",
+                            "AcqRel"
+                          ]
+                        ]
+                      },
+                      {
+                        "span": [
+                          6409,
+                          6426,
+                          178,
+                          178
+                        ],
+                        "form": [
+                          "path",
+                          [
+                            "Ordering",
+                            "Acquire"
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                },
+                [
+                  {
+                    "span": [
+                      6452,
+                      6502,
+                      180,
+                      180
+                    ],
+                    "form": [
+                      "arm",
+                      {
+                        "span": [
+                          6452,
+                          6462,
+                          180,
+                          180
+                        ],
+                        "form": [
+                          "tupleStruct",
+                          [
+                            "Ok"
+                          ],
+                          [
+                            {
+                              "span": [
+                                6455,
+                                6461,
+                                180,
+                                180
+                              ],
+                              "form": [
+                                "id",
+                                "ACTIVE",
+                                false,
+                                false
+                              ]
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "span": [
+                          6466,
+                          6501,
+                          180,
+                          180
+                        ],
+                        "form": [
+                          "call",
+                          {
+                            "span": [
+                              6466,
+                              6468,
+                              180,
+                              180
+                            ],
+                            "form": [
+                              "path",
+                              [
+                                "Ok"
+                              ]
+                            ]
+                          },
+                          [
+                            {
+                              "span": [
+                                6469,
+                                6500,
+                                180,
+                                180
+                              ],
+                              "form": [
+                                "path",
+                                [
+                                  "PreviewTerminalClaim",
+                                  "Completed"
+                                ]
+                              ]
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "span": [
+                      6515,
+                      7037,
+                      181,
+                      192
+                    ],
+                    "form": [
+                      "arm",
+                      {
+                        "span": [
+                          6515,
+                          6529,
+                          181,
+                          181
+                        ],
+                        "form": [
+                          "tupleStruct",
+                          [
+                            "Err"
+                          ],
+                          [
+                            {
+                              "span": [
+                                6519,
+                                6528,
+                                181,
+                                181
+                              ],
+                              "form": [
+                                "id",
+                                "CANCELLED",
+                                false,
+                                false
+                              ]
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "span": [
+                          6533,
+                          7036,
+                          181,
+                          192
+                        ],
+                        "form": [
+                          "match",
+                          {
+                            "span": [
+                              6539,
+                              6706,
+                              181,
+                              186
+                            ],
+                            "form": [
+                              "method",
+                              "compare_exchange",
+                              {
+                                "span": [
+                                  6539,
+                                  6544,
+                                  181,
+                                  181
+                                ],
+                                "form": [
+                                  "path",
+                                  [
+                                    "state"
+                                  ]
+                                ]
+                              },
+                              [
+                                {
+                                  "span": [
+                                    6579,
+                                    6588,
+                                    182,
+                                    182
+                                  ],
+                                  "form": [
+                                    "path",
+                                    [
+                                      "CANCELLED"
+                                    ]
+                                  ]
+                                },
+                                {
+                                  "span": [
+                                    6606,
+                                    6622,
+                                    183,
+                                    183
+                                  ],
+                                  "form": [
+                                    "path",
+                                    [
+                                      "TERMINAL_CLAIMED"
+                                    ]
+                                  ]
+                                },
+                                {
+                                  "span": [
+                                    6640,
+                                    6656,
+                                    184,
+                                    184
+                                  ],
+                                  "form": [
+                                    "path",
+                                    [
+                                      "Ordering",
+                                      "AcqRel"
+                                    ]
+                                  ]
+                                },
+                                {
+                                  "span": [
+                                    6674,
+                                    6691,
+                                    185,
+                                    185
+                                  ],
+                                  "form": [
+                                    "path",
+                                    [
+                                      "Ordering",
+                                      "Acquire"
+                                    ]
+                                  ]
+                                }
+                              ]
+                            ]
+                          },
+                          [
+                            {
+                              "span": [
+                                6725,
+                                6778,
+                                187,
+                                187
+                              ],
+                              "form": [
+                                "arm",
+                                {
+                                  "span": [
+                                    6725,
+                                    6738,
+                                    187,
+                                    187
+                                  ],
+                                  "form": [
+                                    "tupleStruct",
+                                    [
+                                      "Ok"
+                                    ],
+                                    [
+                                      {
+                                        "span": [
+                                          6728,
+                                          6737,
+                                          187,
+                                          187
+                                        ],
+                                        "form": [
+                                          "id",
+                                          "CANCELLED",
+                                          false,
+                                          false
+                                        ]
+                                      }
+                                    ]
+                                  ]
+                                },
+                                {
+                                  "span": [
+                                    6742,
+                                    6777,
+                                    187,
+                                    187
+                                  ],
+                                  "form": [
+                                    "call",
+                                    {
+                                      "span": [
+                                        6742,
+                                        6744,
+                                        187,
+                                        187
+                                      ],
+                                      "form": [
+                                        "path",
+                                        [
+                                          "Ok"
+                                        ]
+                                      ]
+                                    },
+                                    [
+                                      {
+                                        "span": [
+                                          6745,
+                                          6776,
+                                          187,
+                                          187
+                                        ],
+                                        "form": [
+                                          "path",
+                                          [
+                                            "PreviewTerminalClaim",
+                                            "Cancelled"
+                                          ]
+                                        ]
+                                      }
+                                    ]
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "span": [
+                                6795,
+                                6876,
+                                188,
+                                188
+                              ],
+                              "form": [
+                                "arm",
+                                {
+                                  "span": [
+                                    6795,
+                                    6816,
+                                    188,
+                                    188
+                                  ],
+                                  "form": [
+                                    "tupleStruct",
+                                    [
+                                      "Err"
+                                    ],
+                                    [
+                                      {
+                                        "span": [
+                                          6799,
+                                          6815,
+                                          188,
+                                          188
+                                        ],
+                                        "form": [
+                                          "id",
+                                          "TERMINAL_CLAIMED",
+                                          false,
+                                          false
+                                        ]
+                                      }
+                                    ]
+                                  ]
+                                },
+                                {
+                                  "span": [
+                                    6820,
+                                    6875,
+                                    188,
+                                    188
+                                  ],
+                                  "form": [
+                                    "call",
+                                    {
+                                      "span": [
+                                        6820,
+                                        6823,
+                                        188,
+                                        188
+                                      ],
+                                      "form": [
+                                        "path",
+                                        [
+                                          "Err"
+                                        ]
+                                      ]
+                                    },
+                                    [
+                                      {
+                                        "span": [
+                                          6824,
+                                          6874,
+                                          188,
+                                          188
+                                        ],
+                                        "form": [
+                                          "path",
+                                          [
+                                            "PreviewRenderRegistryError",
+                                            "TerminalAlreadyClaimed"
+                                          ]
+                                        ]
+                                      }
+                                    ]
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "span": [
+                                6893,
+                                7022,
+                                189,
+                                191
+                              ],
+                              "form": [
+                                "arm",
+                                {
+                                  "span": [
+                                    6893,
+                                    6907,
+                                    189,
+                                    189
+                                  ],
+                                  "form": [
+                                    "orPat",
+                                    [
+                                      {
+                                        "span": [
+                                          6893,
+                                          6898,
+                                          189,
+                                          189
+                                        ],
+                                        "form": [
+                                          "tupleStruct",
+                                          [
+                                            "Ok"
+                                          ],
+                                          [
+                                            {
+                                              "span": [
+                                                6896,
+                                                6897,
+                                                189,
+                                                189
+                                              ],
+                                              "form": [
+                                                "wild"
+                                              ]
+                                            }
+                                          ]
+                                        ]
+                                      },
+                                      {
+                                        "span": [
+                                          6901,
+                                          6907,
+                                          189,
+                                          189
+                                        ],
+                                        "form": [
+                                          "tupleStruct",
+                                          [
+                                            "Err"
+                                          ],
+                                          [
+                                            {
+                                              "span": [
+                                                6905,
+                                                6906,
+                                                189,
+                                                189
+                                              ],
+                                              "form": [
+                                                "wild"
+                                              ]
+                                            }
+                                          ]
+                                        ]
+                                      }
+                                    ]
+                                  ]
+                                },
+                                {
+                                  "span": [
+                                    6911,
+                                    7022,
+                                    189,
+                                    191
+                                  ],
+                                  "form": [
+                                    "block",
+                                    [
+                                      {
+                                        "span": [
+                                          6933,
+                                          7004,
+                                          190,
+                                          190
+                                        ],
+                                        "form": [
+                                          "stmt",
+                                          {
+                                            "span": [
+                                              6933,
+                                              7004,
+                                              190,
+                                              190
+                                            ],
+                                            "form": [
+                                              "literalMacro",
+                                              [
+                                                "unreachable"
+                                              ],
+                                              "preview registry lifecycle states advance monotonically"
+                                            ]
+                                          },
+                                          false
+                                        ]
+                                      }
+                                    ]
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "span": [
+                      7050,
+                      7131,
+                      193,
+                      193
+                    ],
+                    "form": [
+                      "arm",
+                      {
+                        "span": [
+                          7050,
+                          7071,
+                          193,
+                          193
+                        ],
+                        "form": [
+                          "tupleStruct",
+                          [
+                            "Err"
+                          ],
+                          [
+                            {
+                              "span": [
+                                7054,
+                                7070,
+                                193,
+                                193
+                              ],
+                              "form": [
+                                "id",
+                                "TERMINAL_CLAIMED",
+                                false,
+                                false
+                              ]
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "span": [
+                          7075,
+                          7130,
+                          193,
+                          193
+                        ],
+                        "form": [
+                          "call",
+                          {
+                            "span": [
+                              7075,
+                              7078,
+                              193,
+                              193
+                            ],
+                            "form": [
+                              "path",
+                              [
+                                "Err"
+                              ]
+                            ]
+                          },
+                          [
+                            {
+                              "span": [
+                                7079,
+                                7129,
+                                193,
+                                193
+                              ],
+                              "form": [
+                                "path",
+                                [
+                                  "PreviewRenderRegistryError",
+                                  "TerminalAlreadyClaimed"
+                                ]
+                              ]
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "span": [
+                      7144,
+                      7264,
+                      194,
+                      196
+                    ],
+                    "form": [
+                      "arm",
+                      {
+                        "span": [
+                          7144,
+                          7158,
+                          194,
+                          194
+                        ],
+                        "form": [
+                          "orPat",
+                          [
+                            {
+                              "span": [
+                                7144,
+                                7149,
+                                194,
+                                194
+                              ],
+                              "form": [
+                                "tupleStruct",
+                                [
+                                  "Ok"
+                                ],
+                                [
+                                  {
+                                    "span": [
+                                      7147,
+                                      7148,
+                                      194,
+                                      194
+                                    ],
+                                    "form": [
+                                      "wild"
+                                    ]
+                                  }
+                                ]
+                              ]
+                            },
+                            {
+                              "span": [
+                                7152,
+                                7158,
+                                194,
+                                194
+                              ],
+                              "form": [
+                                "tupleStruct",
+                                [
+                                  "Err"
+                                ],
+                                [
+                                  {
+                                    "span": [
+                                      7156,
+                                      7157,
+                                      194,
+                                      194
+                                    ],
+                                    "form": [
+                                      "wild"
+                                    ]
+                                  }
+                                ]
+                              ]
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "span": [
+                          7162,
+                          7264,
+                          194,
+                          196
+                        ],
+                        "form": [
+                          "block",
+                          [
+                            {
+                              "span": [
+                                7180,
+                                7250,
+                                195,
+                                195
+                              ],
+                              "form": [
+                                "stmt",
+                                {
+                                  "span": [
+                                    7180,
+                                    7250,
+                                    195,
+                                    195
+                                  ],
+                                  "form": [
+                                    "literalMacro",
+                                    [
+                                      "unreachable"
+                                    ],
+                                    "preview registry stores only declared lifecycle states"
+                                  ]
+                                },
+                                false
+                              ]
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              ]
+            },
+            false
+          ]
+        }
+      ],
+      "implType": "PreviewRenderRegistry",
+      "implPlain": true,
+      "implAttrs": [],
+      "span": [
+        5883,
+        7280,
+        166
+      ]
+    }
+  ],
+  "constants": [
+    {
+      "name": "ACTIVE",
+      "attrs": [],
+      "type": "u8",
+      "value": [
+        "integer",
+        "0",
+        ""
+      ],
+      "span": [
+        655,
+        676,
+        21
+      ]
+    },
+    {
+      "name": "CANCELLED",
+      "attrs": [],
+      "type": "u8",
+      "value": [
+        "integer",
+        "1",
+        ""
+      ],
+      "span": [
+        677,
+        701,
+        22
+      ]
+    },
+    {
+      "name": "TERMINAL_CLAIMED",
+      "attrs": [],
+      "type": "u8",
+      "value": [
+        "integer",
+        "2",
+        ""
+      ],
+      "span": [
+        702,
+        733,
+        23
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "aliases": [
+        {
+          "alias": "VecDeque",
+          "path": [
+            "std",
+            "collections",
+            "VecDeque"
+          ]
+        },
+        {
+          "alias": "fmt",
+          "path": [
+            "std",
+            "fmt"
+          ]
+        },
+        {
+          "alias": "Arc",
+          "path": [
+            "std",
+            "sync",
+            "Arc"
+          ]
+        },
+        {
+          "alias": "Mutex",
+          "path": [
+            "std",
+            "sync",
+            "Mutex"
+          ]
+        },
+        {
+          "alias": "AtomicU8",
+          "path": [
+            "std",
+            "sync",
+            "atomic",
+            "AtomicU8"
+          ]
+        },
+        {
+          "alias": "AtomicU64",
+          "path": [
+            "std",
+            "sync",
+            "atomic",
+            "AtomicU64"
+          ]
+        },
+        {
+          "alias": "Ordering",
+          "path": [
+            "std",
+            "sync",
+            "atomic",
+            "Ordering"
+          ]
+        }
+      ],
+      "attrs": [],
+      "span": [
+        437,
+        574,
+        9
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "alias": "CancellationToken",
+          "path": [
+            "shadow_ai",
+            "CancellationToken"
+          ]
+        }
+      ],
+      "attrs": [],
+      "span": [
+        576,
+        609,
+        18
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "alias": "EditPreviewCancellation",
+          "path": [
+            "shadow_bridge",
+            "EditPreviewCancellation"
+          ]
+        }
+      ],
+      "attrs": [],
+      "span": [
+        610,
+        653,
+        19
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "name": "tests",
+      "attrs": [
+        "cfg"
+      ],
+      "external": true,
+      "line": 232
+    }
+  ],
+  "storage": [
+    {
+      "kind": "enum",
+      "name": "PreviewAdmission",
+      "line": 25,
+      "variants": [
+        {
+          "name": "Active",
+          "fields": [],
+          "line": 27
+        },
+        {
+          "name": "Cancelled",
+          "fields": [],
+          "line": 28
+        }
+      ]
+    },
+    {
+      "kind": "enum",
+      "name": "PreviewTerminalClaim",
+      "line": 31,
+      "variants": [
+        {
+          "name": "Completed",
+          "fields": [],
+          "line": 33
+        },
+        {
+          "name": "Cancelled",
+          "fields": [],
+          "line": 34
+        }
+      ]
+    },
+    {
+      "kind": "enum",
+      "name": "PreviewRenderRegistryError",
+      "line": 37,
+      "variants": [
+        {
+          "name": "UnknownToken",
+          "fields": [],
+          "line": 39
+        },
+        {
+          "name": "TerminalAlreadyClaimed",
+          "fields": [],
+          "line": 40
+        },
+        {
+          "name": "Poisoned",
+          "fields": [],
+          "line": 41
+        },
+        {
+          "name": "NativeCancellation",
+          "fields": [
+            {
+              "name": "0",
+              "type": "String",
+              "line": 42,
+              "attrs": []
+            }
+          ],
+          "line": 42
+        }
+      ]
+    },
+    {
+      "kind": "struct",
+      "name": "PreviewRenderEntry",
+      "line": 45,
+      "fields": [
+        {
+          "name": "token",
+          "type": "u64",
+          "line": 46,
+          "attrs": []
+        },
+        {
+          "name": "state",
+          "type": "Arc < AtomicU8 >",
+          "line": 47,
+          "attrs": []
+        },
+        {
+          "name": "native_cancellation",
+          "type": "EditPreviewCancellation",
+          "line": 48,
+          "attrs": []
+        },
+        {
+          "name": "foundation_cancellation",
+          "type": "CancellationToken",
+          "line": 49,
+          "attrs": []
+        }
+      ]
+    },
+    {
+      "kind": "struct",
+      "name": "PreviewRenderRegistry",
+      "line": 64,
+      "fields": [
+        {
+          "name": "next_token",
+          "type": "AtomicU64",
+          "line": 70,
+          "attrs": []
+        },
+        {
+          "name": "entries",
+          "type": "Mutex < VecDeque < PreviewRenderEntry > >",
+          "line": 71,
+          "attrs": []
+        }
+      ]
+    }
+  ],
+  "attributes": [
+    "doc",
+    "doc",
+    "doc",
+    "doc",
+    "doc",
+    "doc",
+    "doc"
+  ],
+  "typeBindings": [
+    "PreviewAdmission",
+    "PreviewTerminalClaim",
+    "PreviewRenderRegistryError",
+    "PreviewRenderEntry",
+    "PreviewRenderRegistry",
+    "tests"
+  ],
+  "valueBindings": [
+    "ACTIVE",
+    "CANCELLED",
+    "TERMINAL_CLAIMED"
+  ],
+  "fileAttributeTokens": [
+    "# ! [doc = \" Linearizable lifecycle and native stop signal for edit-preview requests.\"]",
+    "# ! [doc = \"\"]",
+    "# ! [doc = \" Cancellation and publication race exactly once at this desktop boundary.\"]",
+    "# ! [doc = \" When cancellation wins, the same registry entry signals both AI foundation\"]",
+    "# ! [doc = \" resolution and the native renderer so source preparation and cooperative\"]",
+    "# ! [doc = \" CPU/Metal checkpoints can stop early. When completion wins, a later host\"]",
+    "# ! [doc = \" cancellation cannot reach either handle.\"]"
+  ],
+  "itemMacros": []
+}

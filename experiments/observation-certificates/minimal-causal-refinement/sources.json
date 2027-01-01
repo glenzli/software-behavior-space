@@ -1,0 +1,72 @@
+{
+  "paint/src-tauri/src/recovery.rs": {
+    "sha256": "eac2405df23cf1240ed5f7d0c7e4250ebf577c9db61b5a4e70816b5e736b356d",
+    "snippets": {
+      "commit": {
+        "line": 241,
+        "sha256": "4cc2d6adc1483a78a6e18a927400df2c1f84e3f0a7ebdb9a4017d816d310896d",
+        "text": "pub async fn commit_recovery_update(app: AppHandle, ticket: u32) -> Result<WriteReceipt, String> {\n    let path = draft_path(&app)?;\n    tauri::async_runtime::spawn_blocking(move || {\n        let update = take_session(&app.state::<Sessions>().writer, ticket)?;\n        update.commit(&path).map_err(|error| error.to_string())\n    })\n    .await\n    .map_err(|error| error.to_string())?\n}\n\n"
+      },
+      "slots": {
+        "line": 29,
+        "sha256": "fab5459e74bae2c648e5b7a3bc631cb30a275e0c7feeb9f1293450e1014f79c5",
+        "text": "#[derive(Default)]\npub(super) struct Sessions {\n    next: AtomicU32,\n    reader: Mutex<Option<(u32, Reader)>>,\n    writer: Mutex<Option<(u32, Update)>>,\n}\n\n"
+      },
+      "take": {
+        "line": 136,
+        "sha256": "5d9a6e7e55ae5259273cfabcc8ed30b624587787f69cdafcc40af2771cb0e139",
+        "text": "fn take_session<T>(slot: &Mutex<Option<(u32, T)>>, ticket: u32) -> Result<T, String> {\n    let mut slot = slot.lock().map_err(|error| error.to_string())?;\n    if slot.as_ref().is_none_or(|(id, _)| *id != ticket) {\n        return Err(\"\u81ea\u52a8\u4fdd\u5b58\u4f1a\u8bdd\u5df2\u7ed3\u675f\u3002\".into());\n    }\n    Ok(slot.take().unwrap().1)\n}\n\n"
+      }
+    }
+  },
+  "shadow/crates/shadow-desktop-bridge/src/preview_render_registry.rs": {
+    "sha256": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+    "snippets": {
+      "begin": {
+        "line": 75,
+        "sha256": "29e2b529b20c6398c83bb0040bafd7e871ccbe04e4e9516ee96806f0d883a1eb",
+        "text": "    pub(crate) fn begin(&self) -> Result<u64, PreviewRenderRegistryError> {\n        let native_cancellation = EditPreviewCancellation::new()\n            .map_err(|error| PreviewRenderRegistryError::NativeCancellation(error.to_string()))?;\n        let token = loop {\n            let candidate = self\n                .next_token\n                .fetch_add(1, Ordering::SeqCst)\n                .wrapping_add(1);\n            if candidate != 0 {\n                break candidate;\n            }\n        };\n        let mut entries = self\n            .entries\n            .lock()\n            .map_err(|_| PreviewRenderRegistryError::Poisoned)?;\n        // Completed entries are no longer observable. Cancelled entries remain\n        // until their queued worker acknowledges cancellation, so a task that\n        // has not started yet cannot accidentally become an unknown failure.\n        entries.retain(|entry| entry.state.load(Ordering::Acquire) != TERMINAL_CLAIMED);\n        entries.push_back(PreviewRenderEntry {\n            token,\n            state: Arc::new(AtomicU8::new(ACTIVE)),\n            native_cancellation,\n            foundation_cancellation: CancellationToken::default(),\n        });\n        Ok(token)\n    }\n\n"
+      },
+      "cancel": {
+        "line": 121,
+        "sha256": "2fa81f19ca52ff57376c435570e8508a2896e4b6d18cb8094ff2f5e474373c8d",
+        "text": "    pub(crate) fn cancel(&self, token: u64) -> bool {\n        let Ok((state, native_cancellation, foundation_cancellation)) = self.entry_handles(token)\n        else {\n            return false;\n        };\n        if state\n            .compare_exchange(ACTIVE, CANCELLED, Ordering::AcqRel, Ordering::Acquire)\n            .is_err()\n        {\n            return false;\n        }\n        let native_stop_won = native_cancellation.cancel();\n        foundation_cancellation.cancel();\n        debug_assert!(\n            native_stop_won,\n            \"only the registry may signal a preview's native cancellation handle\"\n        );\n        true\n    }\n\n"
+      },
+      "claim": {
+        "line": 169,
+        "sha256": "d2c833fbfd9fc75cb1d59c1448c9d6c1324c80c21175ee3bdb1b6406da94c618",
+        "text": "    pub(crate) fn claim_terminal(\n        &self,\n        token: u64,\n    ) -> Result<PreviewTerminalClaim, PreviewRenderRegistryError> {\n        let state = self.state(token)?;\n        match state.compare_exchange(\n            ACTIVE,\n            TERMINAL_CLAIMED,\n            Ordering::AcqRel,\n            Ordering::Acquire,\n        ) {\n            Ok(ACTIVE) => Ok(PreviewTerminalClaim::Completed),\n            Err(CANCELLED) => match state.compare_exchange(\n                CANCELLED,\n                TERMINAL_CLAIMED,\n                Ordering::AcqRel,\n                Ordering::Acquire,\n            ) {\n                Ok(CANCELLED) => Ok(PreviewTerminalClaim::Cancelled),\n                Err(TERMINAL_CLAIMED) => Err(PreviewRenderRegistryError::TerminalAlreadyClaimed),\n                Ok(_) | Err(_) => {\n                    unreachable!(\"preview registry lifecycle states advance monotonically\")\n                }\n            },\n            Err(TERMINAL_CLAIMED) => Err(PreviewRenderRegistryError::TerminalAlreadyClaimed),\n            Ok(_) | Err(_) => {\n                unreachable!(\"preview registry stores only declared lifecycle states\")\n            }\n        }\n    }\n\n"
+      },
+      "handles": {
+        "line": 200,
+        "sha256": "71b96a41deba7c27b17b3d73de9b09c07f04017c958ecc37c65fbcee198895f5",
+        "text": "    fn state(&self, token: u64) -> Result<Arc<AtomicU8>, PreviewRenderRegistryError> {\n        self.entry_handles(token).map(|(state, _, _)| state)\n    }\n\n    fn entry_handles(\n        &self,\n        token: u64,\n    ) -> Result<\n        (Arc<AtomicU8>, EditPreviewCancellation, CancellationToken),\n        PreviewRenderRegistryError,\n    > {\n        if token == 0 {\n            return Err(PreviewRenderRegistryError::UnknownToken);\n        }\n        let entries = self\n            .entries\n            .lock()\n            .map_err(|_| PreviewRenderRegistryError::Poisoned)?;\n        entries\n            .iter()\n            .find(|entry| entry.token == token)\n            .map(|entry| {\n                (\n                    Arc::clone(&entry.state),\n                    entry.native_cancellation.clone(),\n                    entry.foundation_cancellation.clone(),\n                )\n            })\n            .ok_or(PreviewRenderRegistryError::UnknownToken)\n    }\n}\n\n"
+      },
+      "types": {
+        "line": 21,
+        "sha256": "e1d8192e5f55978eb8c28d91d18d446eef4e0c97e2d987c179c885c46e86ec17",
+        "text": "const ACTIVE: u8 = 0;\nconst CANCELLED: u8 = 1;\nconst TERMINAL_CLAIMED: u8 = 2;\n\n#[derive(Debug, Clone, Copy, Eq, PartialEq)]\npub(crate) enum PreviewAdmission {\n    Active,\n    Cancelled,\n}\n\n#[derive(Debug, Clone, Copy, Eq, PartialEq)]\npub(crate) enum PreviewTerminalClaim {\n    Completed,\n    Cancelled,\n}\n\n#[derive(Debug, Clone, Eq, PartialEq)]\npub(crate) enum PreviewRenderRegistryError {\n    UnknownToken,\n    TerminalAlreadyClaimed,\n    Poisoned,\n    NativeCancellation(String),\n}\n\nstruct PreviewRenderEntry {\n    token: u64,\n    state: Arc<AtomicU8>,\n    native_cancellation: EditPreviewCancellation,\n    foundation_cancellation: CancellationToken,\n}\n\n"
+      }
+    }
+  },
+  "storybook-co-editor/app/src/project/nativeSync.ts": {
+    "sha256": "55ab7fa3a56e5190cad78df96620df8f09bf8e8acbe0f89cb59967fc54ab4b5d",
+    "snippets": {
+      "sync": {
+        "line": 59,
+        "sha256": "19f14b47850dd25e8c99e293699db3e4a74e39120f6df22eac83d720f58181a0",
+        "text": "export async function synchronizeProject(\n    project: ActiveProject, isActive: () => boolean,\n    receiveNativeUpdate: (update: ExternalProjectUpdate) => void,\n): Promise<ProjectState> {\n    const verifyWorkspace = () => {\n        if (!isActive()) throw new Error('PROJECT_WORKSPACE_CHANGED');\n    };\n    const readNative = async () => {\n        const previous = project.nativeState;\n        const info = await invoke<ProjectInfo>('get_active_project_state', { workspaceId: project.workspaceId });\n        verifyWorkspace();\n        if (info.workspace_id !== project.workspaceId) throw new Error('PROJECT_WORKSPACE_CHANGED');\n        // An external event can deliver a newer snapshot while the native read is in flight.\n        if (project.nativeState !== previous\n            || isEarlierRevision(info.state.last_modified, previous.last_modified)) return false;\n        // Native content mutations advance the revision. Reading the same published revision\n        // can yield harmless differences in omitted optional JSON fields.\n        if (info.state.last_modified !== previous.last_modified) {\n            receiveNativeUpdate({ ...info, source: 'native-sync' });\n        }\n        return true;\n    };\n    const published = () => !project.needsMigration && sameProjectValue(project.state, project.nativeState);\n\n    for (let attempt = 0; attempt < 3; attempt += 1) {\n        verifyWorkspace();\n        if (published()) {\n            // A clean frontend cache can still be stale if an external native update event was lost.\n            if (await readNative() && published()) return project.nativeState;\n            continue;\n        }\n        const state = project.state;\n        const expected = project.nativeState;\n        const versionKind = project.versionKind;\n        project.publishing = state;\n        let written = false;\n        try {\n            await invoke('update_project_state', {\n                state, workspaceId: project.workspaceId, expectedLastModified: expected.last_modified,\n                ...(versionKind && { versionKind }),\n            });\n            verifyWorkspace();\n            written = true;\n            if (project.nativeState === expected) {\n                project.nativeState = state;\n                project.needsMigration = false;\n                if (project.state === state) project.versionKind = undefined;\n            }\n        } catch (error) {\n            const code = error instanceof Error ? error.message : String(error);\n            if (!/^(STALE_PROJECT_STATE|PROJECT_CONFLICT)(?:$|[:|])/.test(code)) throw error;\n        } finally {\n            project.publishing = undefined;\n            const deferred = project.deferredNativeUpdate;\n            project.deferredNativeUpdate = undefined;\n            if (deferred && isActive()) receiveNativeUpdate(deferred);\n        }\n        if (written) {\n            if (project.nativeState === state) return state;\n            continue;\n        }\n        verifyWorkspace();\n        if (await readNative() && published()) return project.nativeState;\n    }\n    throw new Error('STALE_PROJECT_STATE');\n}\n\n"
+      }
+    }
+  },
+  "wave/crates/echo-catalog/src/adjustment_graph.rs": {
+    "sha256": "29e318b9fb0c90013c856125584e235b2c101a459c0b43c64c8fdeb164665e50",
+    "snippets": {
+      "record": {
+        "line": 261,
+        "sha256": "2eef83767aaf8fb07a11d6b74e9d7d63daa3c40a4890c0895105699bf8c96dc6",
+        "text": "pub fn record_adjustment_graph(\n    transaction: &Transaction<'_>,\n    asset_id: AssetId,\n    graph: AdjustmentGraph,\n    now_millis: i64,\n) -> Result<AssetAdjustmentRevision, CatalogError> {\n    let duration: Option<i64> = transaction\n        .query_row(\n            \"SELECT duration_millis FROM assets WHERE id = ?1\",\n            [asset_id.to_string()],\n            |row| row.get(0),\n        )\n        .optional()?\n        .flatten();\n    let Some(duration) = duration else {\n        return Err(CatalogError::new(\n            CatalogErrorKind::Other,\n            \"asset must have a known duration before it can be adjusted\",\n        ));\n    };\n    let duration = stored_millis(duration)?;\n    let validated = validated_adjustment_graph(duration, graph)?;\n    if let Some(selection) = validated.space().impulse_response {\n        crate::impulse_response::validate_impulse_response_selection(transaction, selection)?;\n    }\n    if let Some(current) = latest_adjustment_graph(transaction, asset_id)?\n        && current.graph == validated\n    {\n        return Ok(current);\n    }\n"
+      }
+    }
+  }
+}

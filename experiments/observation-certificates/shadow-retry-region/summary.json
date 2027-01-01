@@ -1,0 +1,707 @@
+{
+  "format": "sbs.shadow-isolated-retry-distance-experiment/1",
+  "digest": "53f0ec752a2c5e3bbc642e265f951e58f346112e11f2b5d4e81c733cdbf69bba",
+  "planSeal": "ad5d7e3a28c3409a22c7f66a76e192a1ef7908e34c839ee3bafe9875b6d2ebd6",
+  "evidenceSeal": "7d6459f66d4184e404574b631bba443e60f626aceff471fd58da58bd265cd74a",
+  "controllerIR": "b3e618aad103df24b9a472d6bb037b39c9166f2ab2fd8c521be66bfe0c94edb0",
+  "nativeControllerRows": 142,
+  "seedCount": 133,
+  "closureStates": 276,
+  "closureEdges": 1380,
+  "caseSummary": [
+    {
+      "name": "closed-error-stub",
+      "graphDigest": "a0eabe2ba16d2e35dd54b3776d813bfdf70f164fe7d48b09af265d29f316756f",
+      "original": {
+        "states": 276,
+        "actions": 5,
+        "explicit": 1380,
+        "missing": 0
+      },
+      "distances": {
+        "bad": {
+          "1": 242,
+          "2": 6,
+          "null": 28
+        },
+        "unknown": {
+          "null": 276
+        }
+      },
+      "witnesses": {
+        "error_newer_debounced": {
+          "bad": {
+            "distance": 2,
+            "word": [
+              "retry",
+              "finish-current-error"
+            ]
+          },
+          "unknown": {
+            "distance": null,
+            "word": []
+          }
+        },
+        "error_newer_deferred": {
+          "bad": {
+            "distance": 2,
+            "word": [
+              "retry",
+              "finish-current-error"
+            ]
+          },
+          "unknown": {
+            "distance": null,
+            "word": []
+          }
+        },
+        "error_newer_deferred_reserved": {
+          "bad": {
+            "distance": null,
+            "word": []
+          },
+          "unknown": {
+            "distance": null,
+            "word": []
+          }
+        },
+        "error_same_snapshot": {
+          "bad": {
+            "distance": 1,
+            "word": [
+              "finish-current-error"
+            ]
+          },
+          "unknown": {
+            "distance": null,
+            "word": []
+          }
+        }
+      },
+      "controls": [],
+      "partitions": [
+        {
+          "seedFields": [],
+          "levels": [
+            1,
+            2,
+            3
+          ],
+          "minimumClasses": 3,
+          "checks": {
+            "0": {
+              "certificate": "01eeb641d41cd701f7b4eaf185272032f1fb325b5cb6473deb2a15e598ff4532",
+              "verdicts": {
+                "safe": 276
+              },
+              "initialBounds": {
+                "safe": 276
+              }
+            },
+            "1": {
+              "certificate": "bb426ebf53399fc963970b6b323a498a1525c1023321e442cae1ac1a60abe6e5",
+              "verdicts": {
+                "bad": 242,
+                "safe": 34
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 276
+              }
+            },
+            "2": {
+              "certificate": "83909c9ebeb1b3b0b447719356ca10afd53e706bc518ec9b519852f949dcbb8c",
+              "verdicts": {
+                "bad": 248,
+                "safe": 28
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 276
+              }
+            },
+            "4": {
+              "certificate": "868e20546ba0ec59d1b45a84532d89ed92f3203e5ff2563f1392e066059f9632",
+              "verdicts": {
+                "bad": 248,
+                "safe": 28
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 276
+              }
+            },
+            "100": {
+              "certificate": "db107f4a52797f0aca879d2d07d764eeaccdc328166ed22a61714f4297312712",
+              "verdicts": {
+                "bad": 248,
+                "safe": 28
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 276
+              }
+            }
+          },
+          "labeledExact": false,
+          "unlabeledExact": true
+        },
+        {
+          "seedFields": [
+            "deferred",
+            "snapshotEqual",
+            "reserved"
+          ],
+          "levels": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "minimumClasses": 9,
+          "checks": {
+            "0": {
+              "certificate": "01eeb641d41cd701f7b4eaf185272032f1fb325b5cb6473deb2a15e598ff4532",
+              "verdicts": {
+                "safe": 276
+              },
+              "initialBounds": {
+                "safe": 276
+              }
+            },
+            "1": {
+              "certificate": "bb426ebf53399fc963970b6b323a498a1525c1023321e442cae1ac1a60abe6e5",
+              "verdicts": {
+                "bad": 242,
+                "safe": 34
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 253,
+                "bad": 18,
+                "safe": 5
+              }
+            },
+            "2": {
+              "certificate": "83909c9ebeb1b3b0b447719356ca10afd53e706bc518ec9b519852f949dcbb8c",
+              "verdicts": {
+                "bad": 248,
+                "safe": 28
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 253,
+                "bad": 21,
+                "safe": 2
+              }
+            },
+            "4": {
+              "certificate": "868e20546ba0ec59d1b45a84532d89ed92f3203e5ff2563f1392e066059f9632",
+              "verdicts": {
+                "bad": 248,
+                "safe": 28
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 253,
+                "bad": 21,
+                "safe": 2
+              }
+            },
+            "100": {
+              "certificate": "db107f4a52797f0aca879d2d07d764eeaccdc328166ed22a61714f4297312712",
+              "verdicts": {
+                "bad": 248,
+                "safe": 28
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 253,
+                "bad": 21,
+                "safe": 2
+              }
+            }
+          },
+          "labeledExact": true,
+          "unlabeledExact": true
+        }
+      ]
+    },
+    {
+      "name": "missing-qualified-path",
+      "graphDigest": "90dd86d01e14c0eb9b7e43726f356c824341e2770a5e7b508bb80e9bec063ab6",
+      "original": {
+        "states": 276,
+        "actions": 5,
+        "explicit": 1378,
+        "missing": 2
+      },
+      "distances": {
+        "bad": {
+          "1": 241,
+          "2": 6,
+          "3": 1,
+          "null": 28
+        },
+        "unknown": {
+          "1": 3,
+          "2": 1,
+          "null": 272
+        }
+      },
+      "witnesses": {
+        "error_newer_debounced": {
+          "bad": {
+            "distance": 3,
+            "word": [
+              "retry",
+              "schedule",
+              "finish-current-error"
+            ]
+          },
+          "unknown": {
+            "distance": 1,
+            "word": [
+              "start"
+            ]
+          }
+        },
+        "error_newer_deferred": {
+          "bad": {
+            "distance": 2,
+            "word": [
+              "retry",
+              "finish-current-error"
+            ]
+          },
+          "unknown": {
+            "distance": null,
+            "word": []
+          }
+        },
+        "error_newer_deferred_reserved": {
+          "bad": {
+            "distance": null,
+            "word": []
+          },
+          "unknown": {
+            "distance": 1,
+            "word": [
+              "schedule"
+            ]
+          }
+        },
+        "error_same_snapshot": {
+          "bad": {
+            "distance": 1,
+            "word": [
+              "finish-current-error"
+            ]
+          },
+          "unknown": {
+            "distance": null,
+            "word": []
+          }
+        }
+      },
+      "controls": [
+        {
+          "id": "stub_7",
+          "action": "start",
+          "original": {
+            "action": "start",
+            "kind": "pass",
+            "to": "stub_140"
+          },
+          "kind": "missing"
+        },
+        {
+          "id": "stub_140",
+          "action": "finish-current-error",
+          "original": {
+            "action": "finish-current-error",
+            "kind": "bad",
+            "reason": "monitor event reached"
+          },
+          "kind": "missing"
+        },
+        {
+          "id": "stub_129",
+          "action": "schedule",
+          "original": {
+            "action": "schedule",
+            "kind": "pass",
+            "to": "stub_129"
+          },
+          "kind": "ambiguous",
+          "competing": [
+            "pass",
+            "bad"
+          ]
+        }
+      ],
+      "partitions": [
+        {
+          "seedFields": [],
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "minimumClasses": 7,
+          "checks": {
+            "0": {
+              "certificate": "806b8e66572bfa48c869e8356ccde573cac7a655a084fd5ec84043406eb53c5f",
+              "verdicts": {
+                "safe": 276
+              },
+              "initialBounds": {
+                "safe": 276
+              }
+            },
+            "1": {
+              "certificate": "a25de9be6081c9022933ef0f7734a47321f1e8c37bd16f0a23538651c1ce9785",
+              "verdicts": {
+                "bad": 241,
+                "safe": 32,
+                "unknown": 3
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 276
+              }
+            },
+            "2": {
+              "certificate": "7c9c2108f5d8aba8423d4379b7535427518ebd2aad8e60845a80ccc200156171",
+              "verdicts": {
+                "bad": 247,
+                "safe": 27,
+                "unknown": 2
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 276
+              }
+            },
+            "4": {
+              "certificate": "7d0ffb647552b4373c61ce7fca313a4a2b82ee32d37a07e5c9dee200c629c2c2",
+              "verdicts": {
+                "bad": 248,
+                "safe": 27,
+                "unknown": 1
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 276
+              }
+            },
+            "100": {
+              "certificate": "ba1f2e1d575d527981d929b8b1aa3d7cb8c6493dae8eb0aa6f05639e2d1999f8",
+              "verdicts": {
+                "bad": 248,
+                "safe": 27,
+                "unknown": 1
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 276
+              }
+            }
+          },
+          "labeledExact": false,
+          "unlabeledExact": true
+        },
+        {
+          "seedFields": [
+            "deferred",
+            "snapshotEqual",
+            "reserved"
+          ],
+          "levels": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "minimumClasses": 13,
+          "checks": {
+            "0": {
+              "certificate": "806b8e66572bfa48c869e8356ccde573cac7a655a084fd5ec84043406eb53c5f",
+              "verdicts": {
+                "safe": 276
+              },
+              "initialBounds": {
+                "safe": 276
+              }
+            },
+            "1": {
+              "certificate": "a25de9be6081c9022933ef0f7734a47321f1e8c37bd16f0a23538651c1ce9785",
+              "verdicts": {
+                "bad": 241,
+                "safe": 32,
+                "unknown": 3
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 263,
+                "bad": 10,
+                "safe": 3
+              }
+            },
+            "2": {
+              "certificate": "7c9c2108f5d8aba8423d4379b7535427518ebd2aad8e60845a80ccc200156171",
+              "verdicts": {
+                "bad": 247,
+                "safe": 27,
+                "unknown": 2
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 263,
+                "bad": 13
+              }
+            },
+            "4": {
+              "certificate": "7d0ffb647552b4373c61ce7fca313a4a2b82ee32d37a07e5c9dee200c629c2c2",
+              "verdicts": {
+                "bad": 248,
+                "safe": 27,
+                "unknown": 1
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 263,
+                "bad": 13
+              }
+            },
+            "100": {
+              "certificate": "ba1f2e1d575d527981d929b8b1aa3d7cb8c6493dae8eb0aa6f05639e2d1999f8",
+              "verdicts": {
+                "bad": 248,
+                "safe": 27,
+                "unknown": 1
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 263,
+                "bad": 13
+              }
+            }
+          },
+          "labeledExact": true,
+          "unlabeledExact": true
+        }
+      ]
+    },
+    {
+      "name": "open-success-prefix",
+      "graphDigest": "662fa4dc6885e2016048f75667d3f099863e463f4315edae45ecd2ec96ff25ee",
+      "original": {
+        "states": 276,
+        "actions": 6,
+        "explicit": 1656,
+        "missing": 0
+      },
+      "distances": {
+        "bad": {
+          "1": 242,
+          "2": 6,
+          "null": 28
+        },
+        "unknown": {
+          "1": 276
+        }
+      },
+      "witnesses": {
+        "error_newer_debounced": {
+          "bad": {
+            "distance": 2,
+            "word": [
+              "retry",
+              "finish-current-error"
+            ]
+          },
+          "unknown": {
+            "distance": 1,
+            "word": [
+              "finish-current-success"
+            ]
+          }
+        },
+        "error_newer_deferred": {
+          "bad": {
+            "distance": 2,
+            "word": [
+              "retry",
+              "finish-current-error"
+            ]
+          },
+          "unknown": {
+            "distance": 1,
+            "word": [
+              "finish-current-success"
+            ]
+          }
+        },
+        "error_newer_deferred_reserved": {
+          "bad": {
+            "distance": null,
+            "word": []
+          },
+          "unknown": {
+            "distance": 1,
+            "word": [
+              "finish-current-success"
+            ]
+          }
+        },
+        "error_same_snapshot": {
+          "bad": {
+            "distance": 1,
+            "word": [
+              "finish-current-error"
+            ]
+          },
+          "unknown": {
+            "distance": 1,
+            "word": [
+              "finish-current-success"
+            ]
+          }
+        }
+      },
+      "controls": [],
+      "partitions": [
+        {
+          "seedFields": [],
+          "levels": [
+            1,
+            2,
+            3
+          ],
+          "minimumClasses": 3,
+          "checks": {
+            "0": {
+              "certificate": "babda1a34a533dac7dae483ef287c41892e5f90944bbeb38c2279917d5fdeb28",
+              "verdicts": {
+                "safe": 276
+              },
+              "initialBounds": {
+                "safe": 276
+              }
+            },
+            "1": {
+              "certificate": "af8977ac65966688568f513e969fb65d1244b7cb7a060061a8588290839acb06",
+              "verdicts": {
+                "bad": 242,
+                "unknown": 34
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 276
+              }
+            },
+            "2": {
+              "certificate": "3e88ed41be001e80ed35536f28e21e50934797467abb86555f9fbc57c1957a36",
+              "verdicts": {
+                "bad": 248,
+                "unknown": 28
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 276
+              }
+            },
+            "4": {
+              "certificate": "2ff6e6a62903880f2848ea45774894981ab96fa2bc8ee228417be8caa2746ddc",
+              "verdicts": {
+                "bad": 248,
+                "unknown": 28
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 276
+              }
+            },
+            "100": {
+              "certificate": "a4671717876de84094199ec21edabbfcf306755f394d48419148c452036be089",
+              "verdicts": {
+                "bad": 248,
+                "unknown": 28
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 276
+              }
+            }
+          },
+          "labeledExact": false,
+          "unlabeledExact": true
+        },
+        {
+          "seedFields": [
+            "deferred",
+            "snapshotEqual",
+            "reserved"
+          ],
+          "levels": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "minimumClasses": 9,
+          "checks": {
+            "0": {
+              "certificate": "babda1a34a533dac7dae483ef287c41892e5f90944bbeb38c2279917d5fdeb28",
+              "verdicts": {
+                "safe": 276
+              },
+              "initialBounds": {
+                "safe": 276
+              }
+            },
+            "1": {
+              "certificate": "af8977ac65966688568f513e969fb65d1244b7cb7a060061a8588290839acb06",
+              "verdicts": {
+                "bad": 242,
+                "unknown": 34
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 253,
+                "bad": 18,
+                "unknown": 5
+              }
+            },
+            "2": {
+              "certificate": "3e88ed41be001e80ed35536f28e21e50934797467abb86555f9fbc57c1957a36",
+              "verdicts": {
+                "bad": 248,
+                "unknown": 28
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 253,
+                "bad": 21,
+                "unknown": 2
+              }
+            },
+            "4": {
+              "certificate": "2ff6e6a62903880f2848ea45774894981ab96fa2bc8ee228417be8caa2746ddc",
+              "verdicts": {
+                "bad": 248,
+                "unknown": 28
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 253,
+                "bad": 21,
+                "unknown": 2
+              }
+            },
+            "100": {
+              "certificate": "a4671717876de84094199ec21edabbfcf306755f394d48419148c452036be089",
+              "verdicts": {
+                "bad": 248,
+                "unknown": 28
+              },
+              "initialBounds": {
+                "UNRESOLVED_ABSTRACTION": 253,
+                "bad": 21,
+                "unknown": 2
+              }
+            }
+          },
+          "labeledExact": true,
+          "unlabeledExact": true
+        }
+      ]
+    }
+  ]
+}
