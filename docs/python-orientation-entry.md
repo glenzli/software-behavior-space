@@ -20,3 +20,30 @@ S 是逐点已证 good，V 是同一合格条件范围的 lower bad，J 是未�
 对每个独立需求，在声明的六点域和给定确定性入口观测函数 O 上，从 S 得到最大已证明的 O-饱和子域：仅纳入全属于 S 的完整纤维。含 V 的纤维为 hard block，只有 J 的阻塞为证明未知。入口观测只允许常量、输入成员关系 `x∈{0,5,6}`、再增加 `x=0`、精确输入四种菜单；没有把调用后的结果、异常信息或 journal 当作入口传感器。对修改版精确 map，四菜单纳入点数为 0、3、5、5；成员纤维 {0,5,6} 的整体阻塞来自当前修改版 x=0 的合格 lower BAD，不是根据旧结果或事后输出推测。新增 `x=0` 才能保留 5、6。空子域不能证明非空服务，子域也不是原全输入需求的证明，更不是实际最大安全区域。
 
 [冻结方案及 oracle](../experiments/python-orientation-entry/PLAN.md)。固定的 `python3 -B experiments/python-orientation-entry/check.py` 调用资格器进行静态 AST 分析，不执行模块或应用。仅在独立授权的验证窗口执行；已执行一次授权静态验证，退出码0；四次资格调用、48 个原 monitor 结果、91 次 READ（含12次缺字段）、96 个纤维、19 项拒绝控制均与冻结 oracle 一致。见[实验收据](../experiments/python-orientation-entry/receipt.json)。该收据不是公开 current_batch proof、跨事务缓存或真实根的持续授权，临时根在记录后销毁。实际 caller、runtime、连续调用、物理时间、域外行为、真实入口控制权限均未证，`runtimeGateAuthorized=false`。
+
+## 方向映射的日常复验入口
+
+本例只检查 `_orientation(libraw_orientation)` 在六个声明的精确整数 `[-2,0,4,5,6,9]` 上的单次调用。已验收实验的 [receipt.json](../experiments/python-orientation-entry/receipt.json) 是固定两版源的历史静态核验记录；其中 `results.original/edited.assessments` 按 `goalId` 选择需求，`maximumCertifiedEntryDomains` 给出四种前置观察菜单的已证入口域。精确方向映射需求的覆盖点数如下：
+
+|观察菜单|原版|唯一字面量修改版|
+|---|---:|---:|
+|常量|6|0|
+|输入属于 {0,5,6}|6|3|
+|再区分输入是否为 0|6|5|
+|精确输入|6|5|
+
+修改版全六点需求仍为 UNSAT；五点子域不是全域保证，也不是实际入口门控。
+
+若要以现有公共 CLI 复验同一固定单调用需求，可在另行获准的静态验证窗口采用以下已有入口（本次文档整理未执行这些命令）：
+
+1. 依据 [FIXTURES.json](../experiments/python-orientation-entry/FIXTURES.json)，在新的、明确许可的临时源码根 W 中，按固定相对路径 `tools/raw-highlight-oracle/research_dng.py` 放置完整归档源字节或已登记的唯一字面量修改版，核对其相应 SHA-256；不要修改真实应用源码。
+2. 从 [REQUESTS.json](../experiments/python-orientation-entry/REQUESTS.json) 选取 `original` 或 `edited` 的完整对象，保留全部字段保存为 R.json（已有 `sbs.assessment-current-batch/1`）；将其 `qualificationRequest` 对象保存为 Q.json。保持六个输入、调用合同、四个独立需求及顺序、单次完成时钟和观察合同不变。
+3. 使用现有[当前源入口](assessment-current.md)与[批评估入口](assessment-batch.md)，分别签发、评估并独立复验，保存本次源字节及 Q/R/QUAL/PROOF 文件：
+
+   ```sh
+   python3 -B scripts/sbs_current.py qualify --provider PYTHON_CURRENT_RAW_CALL --workspace W --source-request Q.json > QUAL.json
+   python3 -B scripts/sbs_current.py assess --workspace W --request R.json --qualification QUAL.json --proof > PROOF.json
+   python3 -B scripts/sbs_current.py verify --workspace W --request R.json --qualification QUAL.json --proof PROOF.json
+   ```
+
+公共批评估报告提供各项原需求的状态、逐点分类和证据引用；它不包含本实验的入口纤维报告。若需重现固定的四菜单/纤维结果，仍用上文已有 `check.py` 实验入口。旧实验的临时根已销毁，其收据（`publicBatchProofIssued=false`）不得当作公共批证明或新根的已验证资格。每份新评估以本次确切源码、请求、资格回执、原 owner 和工具为边界；相同数值结果不代表旧收据身份相同。不运行原函数或应用，不扩大到域外输入，不据此取得真实运行或门控授权。
