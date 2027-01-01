@@ -208,3 +208,9 @@
 - [入口](scripts/obligation.py)读取[声明协议](src/obligation/protocol.py)，也能从[版本固定的原件](src/obligation/pins.py)或归档接入[已有源关系](src/obligation/bridge.py)。[Storybook](src/obligation/storybook.py)与 [OCR](src/obligation/ocr.py)分别解释本地作用和来源。
 - [义务监视器](src/obligation/machine.py)生成[积关系](src/obligation/product.py)，复用原有双距离求解，并接入[守恒复核](src/obligation/balance.py)、[严格商](src/obligation/quotient.py)、[动作置换](src/obligation/symmetry.py)与[期限证书](src/obligation/residence.py)。[证书入口](src/obligation/certificate.py)绑定来源、需求与工具版本。
 - [原件连续重放](experiments/obligation/replay.py)和[分项计时](experiments/obligation/cost.py)独立于求解。见[数学条件](docs/obligation.md)、[测试](test/obligation/)与[第二十九期报告](experiments/obligation/REPORT.md)。
+
+## 调度权限和最弱环境条件
+
+- [CLI](scripts/environment.py)通过[来源选择](src/environment/source.py)复用第 29 期受控回执，或只读核对 [Paint 的 C 切片](experiments/environment/paint/cut.py)与 [Vox 的 Rust 切片](experiments/environment/vox/cut.py)。[请求检查](src/environment/contract.py)限制静态来源的步数和动作权限。
+- [全信息求解](src/environment/game.py)由[局部证书检查](src/environment/check.py)核验。[服务窗口和状态约简](src/environment/policy.py)与[粗观察求解](src/environment/coarse.py)共享同一关系。[证书](src/environment/certificate.py)串起证据绑定、双距离、调度约束与重算。
+- [原件区分路径](experiments/environment/replay.py)、[归档对照](experiments/environment/lineage.py)、[计时](experiments/environment/measure.py)和[独立穷举对照](test/environment/test_oracle.py)分离。参见[数学条件](docs/environment.md)与[第三十期报告](experiments/environment/REPORT.md)。

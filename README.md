@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第三十期 · 同一条期限，看得少要放弃多少动作](experiments/environment/REPORT.md)** · [最弱环境约束](docs/environment.md) · [调度求解入口](scripts/environment.py) · [区分路径](experiments/environment/receipts/words.json)
 - **[第二十九期 · 退出前清得干净，为什么仍然可能等不到](experiments/obligation/REPORT.md)** · [义务、同构与期限](docs/obligation.md) · [跨语言判定入口](scripts/obligation.py) · [连续重放](experiments/obligation/receipts/storybook-replay.json)
 - **[第二十八期 · 登记已经释放，还能再试一次吗](experiments/commitment/REPORT.md)** · [效果与恢复条件](docs/commitment.md) · [重试判定入口](scripts/commitment.mjs) · [新版证书](experiments/commitment/receipts/book2-proof.json)
 - **[第二十七期 · 源码还可能怎样结束](experiments/closure/REPORT.md)** · [响应覆盖与最弱入口条件](docs/closure.md) · [源码入口](scripts/closure.mjs) · [两版对照](experiments/closure/evidence.json)
@@ -43,6 +44,17 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 要按期完成，哪些动作必须受限
+
+同一份 Storybook 关系，用两条命令比较调度器有权限制重复启动和必须始终允许启动的情况。
+
+```sh
+python3 -I -S -B scripts/environment.py --case storybook --request experiments/environment/service.json
+python3 -I -S -B scripts/environment.py --case storybook --request experiments/environment/mandatory.json
+```
+
+前者有一套最宽的全信息规则，后者到第 3 步就可能违约。只观察当前持有者时，前者有两套互不包含的极大规则。见[命令行、证明、Paint 与 Vox 静态资格](experiments/environment/REPORT.md)。
 
 ## 同一笔义务还能挂多久
 

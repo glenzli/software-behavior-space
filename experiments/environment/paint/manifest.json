@@ -1,0 +1,425 @@
+{
+  "format": "sbs.environment.paint-provider/1",
+  "authority": "CONDITIONAL_STATIC_SOURCE_CUT_NOT_STAGE29_ACCEPTED_ADAPTER",
+  "liveRuntime": "UNKNOWN",
+  "scope": {
+    "environment": "paint-provider-local/1",
+    "horizon": 1,
+    "unit": "action",
+    "function": "separate_image",
+    "resource": "ink",
+    "boundary": "local ownership at function return",
+    "globalQuiescence": "UNKNOWN"
+  },
+  "source": {
+    "repo": "paint",
+    "revision": "6f740969ae0c6188e6845a9d62995f7890981669",
+    "file": "src-tauri/src/color/macos.c",
+    "blob": "f980beee3d69fe585c35d1e74a8b0bd1e1518809",
+    "sha256": "bacc12f803f004b85ad9b58deaf7484bc39aa160a1c870f5a46b2d2e7ffb6d15"
+  },
+  "ast": {
+    "compiler": {
+      "family": "Apple Clang",
+      "reportedMajor": 21,
+      "identityOrigin": "archived parse-only report",
+      "binaryVerifiedHere": false
+    },
+    "flags": [
+      "-fsyntax-only",
+      "-Xclang",
+      "-ast-dump=json",
+      "-Xclang",
+      "-ast-dump-filter"
+    ],
+    "archives": {
+      "separate_image": {
+        "file": "separate-image-ast.json",
+        "sha256": "c5ac20851906918c680f169f27fdfde84fdab0be48e015362601d0489b608454"
+      },
+      "release_pixels": {
+        "file": "release_pixels-ast.json",
+        "sha256": "518126cb8a2662fa14eda3dce45dad806ff897dc10962ec25737fdd2fba60461"
+      },
+      "paint_color_tiff": {
+        "file": "paint_color_tiff-ast.json",
+        "sha256": "9f65bbe08492c6a4ff40d7b18112c832b4869ec95394a1f7aeab403b9fa78881"
+      },
+      "release": {
+        "file": "release-filter-ast.json",
+        "sha256": "8d19b72c578f012aed063f5793b91d7c4d617ededf30a5fd340c410c5da05439"
+      }
+    },
+    "anchors": {
+      "conversion_guard": {
+        "lineStart": 201,
+        "lineEnd": 201,
+        "byteStart": 9650,
+        "byteEnd": 9660,
+        "sha256": "0b236a746870a6b8646123c53e8ba14c1db50d9a961c5160188d7e4621038318",
+        "function": "separate_image",
+        "kind": "ImplicitCastExpr"
+      },
+      "malloc": {
+        "lineStart": 203,
+        "lineEnd": 203,
+        "byteStart": 9722,
+        "byteEnd": 9745,
+        "sha256": "adc1c9aef4b9788316278b6b1d77d4ca5ead5c250f8d4aace70fb3d00949623c",
+        "function": "separate_image",
+        "kind": "CallExpr"
+      },
+      "convert_guard": {
+        "lineStart": 204,
+        "lineEnd": 206,
+        "byteStart": 9759,
+        "byteEnd": 10034,
+        "sha256": "e7e94443a28821130785aeada8072200741edb3f5637d50d96d2b4d9f1908fa5",
+        "function": "separate_image",
+        "kind": "BinaryOperator"
+      },
+      "convert": {
+        "lineStart": 204,
+        "lineEnd": 206,
+        "byteStart": 9766,
+        "byteEnd": 10034,
+        "sha256": "fb4f7f177cafa8eaaef49b2cab32f55f7507ba9da97e40994ea094debd1f4028",
+        "function": "separate_image",
+        "kind": "CallExpr"
+      },
+      "icc": {
+        "lineStart": 207,
+        "lineEnd": 207,
+        "byteStart": 10050,
+        "byteEnd": 10105,
+        "sha256": "74521393a5de2f726b35f22f83aa29ccfe474cd58455524a1d18b8364fb7c148",
+        "function": "separate_image",
+        "kind": "VarDecl"
+      },
+      "space": {
+        "lineStart": 208,
+        "lineEnd": 208,
+        "byteStart": 10119,
+        "byteEnd": 10190,
+        "sha256": "73b34272ecd8f86940965d2f23c84c27ccfb48ba57af1123f8a472a2127564f7",
+        "function": "separate_image",
+        "kind": "VarDecl"
+      },
+      "provider": {
+        "lineStart": 209,
+        "lineEnd": 209,
+        "byteStart": 10237,
+        "byteEnd": 10309,
+        "sha256": "221ab1a3bbbc2c27a97676ba35f55a3959bcf0c58b325c669b7774e672ae8df7",
+        "function": "separate_image",
+        "kind": "CallExpr"
+      },
+      "provider_guard": {
+        "lineStart": 210,
+        "lineEnd": 210,
+        "byteStart": 10334,
+        "byteEnd": 10338,
+        "sha256": "3a6eb0790f39ac87c94f3856b2dd2c5d110e6811602261a9a923d3bb23adc8b7",
+        "function": "separate_image",
+        "kind": "ImplicitCastExpr"
+      },
+      "image": {
+        "lineStart": 211,
+        "lineEnd": 212,
+        "byteStart": 10367,
+        "byteEnd": 10521,
+        "sha256": "83788a9fbfef9d2bef6a58dd8aa819199978c7e073437c35929e4539c3a1dda7",
+        "function": "separate_image",
+        "kind": "CallExpr"
+      },
+      "clear_local_pointer": {
+        "lineStart": 213,
+        "lineEnd": 213,
+        "byteStart": 10539,
+        "byteEnd": 10549,
+        "sha256": "9a0a0a54074c65c64d31fc762688d5ab206980885e45ef7d13a707f4024fa398",
+        "function": "separate_image",
+        "kind": "BinaryOperator"
+      },
+      "release_provider_ref": {
+        "lineStart": 215,
+        "lineEnd": 215,
+        "byteStart": 10577,
+        "byteEnd": 10590,
+        "sha256": "f17bc5c8fcb9b6f3a85127d7bd1ba561696683cf5dc710e535b875e0d3ce83a0",
+        "function": "separate_image",
+        "kind": "CallExpr"
+      },
+      "local_free": {
+        "lineStart": 219,
+        "lineEnd": 219,
+        "byteStart": 10664,
+        "byteEnd": 10673,
+        "sha256": "0db98573162b866b9ee959497efe45667367d0615c0bd1966a086097498f83a6",
+        "function": "separate_image",
+        "kind": "CallExpr"
+      },
+      "return": {
+        "lineStart": 223,
+        "lineEnd": 223,
+        "byteStart": 10729,
+        "byteEnd": 10742,
+        "sha256": "bffa478fd43608c06d50aa5022c6b4a8407fc234526250dfaa512d5200d252ac",
+        "function": "separate_image",
+        "kind": "ReturnStmt"
+      },
+      "callback_free": {
+        "lineStart": 115,
+        "lineEnd": 115,
+        "byteStart": 5256,
+        "byteEnd": 5274,
+        "sha256": "06b8a6941d1818ce167201de039779ada9b29d8f39a3a04fbb58b5f51d025743",
+        "function": "release_pixels",
+        "kind": "CallExpr"
+      },
+      "caller_receive": {
+        "lineStart": 423,
+        "lineEnd": 423,
+        "byteStart": 20085,
+        "byteEnd": 20140,
+        "sha256": "7df4911211dc14f0abb9b4c9c0ef9382e15a246bf7aa1a94c4a50e8302cea8ce",
+        "function": "paint_color_tiff",
+        "kind": "CallExpr"
+      },
+      "caller_release_image": {
+        "lineStart": 429,
+        "lineEnd": 429,
+        "byteStart": 20389,
+        "byteEnd": 20404,
+        "sha256": "4bfeb0360911cbd01e6e0ce609a984543045a5a5355201dcd667b16c04dd65d9",
+        "function": "paint_color_tiff",
+        "kind": "CallExpr"
+      },
+      "release_nonnull_guard": {
+        "lineStart": 9,
+        "lineEnd": 9,
+        "byteStart": 210,
+        "byteEnd": 216,
+        "sha256": "2958d416d08aa5a472d7b509036cb7eafd542add84527e66a145ea64cb4cdc75",
+        "function": "release",
+        "kind": "ImplicitCastExpr"
+      },
+      "release_cfref": {
+        "lineStart": 9,
+        "lineEnd": 9,
+        "byteStart": 218,
+        "byteEnd": 235,
+        "sha256": "5848d5e92c55a4ace3accaaaf5aa7df8e0097a05d821968216d6838ee99aa246",
+        "function": "release",
+        "kind": "CallExpr"
+      }
+    },
+    "scope": "Selected ordered statements, calls, arguments, guards and lexical declarations from four stored ASTs"
+  },
+  "sdk": {
+    "rootName": "MacOSX27.0.sdk",
+    "header": "System/Library/Frameworks/CoreGraphics.framework/Headers/CGDataProvider.h",
+    "sha256": "a38f2c335ade4e6f9c530269310cd5f6e0e08d428058830f44f175803bf6484c",
+    "lines": [
+      137,
+      149
+    ],
+    "spanSHA256": "52604f03774da549282be0ab71a990fbd4800a38a8d108f714ad2932c6a43b85",
+    "qualifiedClause": "The release-data callback is called when the provider is freed.",
+    "nonnullTransfer": "Conditional authority to hand off this allocation; callback completion is unobserved.",
+    "nullReturnCallback": "UNKNOWN",
+    "lastProviderReference": "UNKNOWN"
+  },
+  "paths": [
+    {
+      "id": "no_conversion",
+      "conditions": [
+        "conversion=null"
+      ],
+      "prefix": [
+        "conversion_guard",
+        "return"
+      ],
+      "ownership": "no-debt",
+      "imageNonNull": false
+    },
+    {
+      "id": "no_allocation",
+      "conditions": [
+        "conversion=nonnull",
+        "allocation=null"
+      ],
+      "prefix": [
+        "conversion_guard",
+        "malloc",
+        "convert_guard",
+        "local_free",
+        "return"
+      ],
+      "ownership": "no-debt",
+      "imageNonNull": false
+    },
+    {
+      "id": "conversion_failed",
+      "conditions": [
+        "conversion=nonnull",
+        "allocation=nonnull",
+        "convert=false"
+      ],
+      "prefix": [
+        "conversion_guard",
+        "malloc",
+        "convert_guard",
+        "convert",
+        "local_free",
+        "return"
+      ],
+      "ownership": "local-free",
+      "imageNonNull": false
+    },
+    {
+      "id": "icc_null",
+      "conditions": [
+        "conversion=nonnull",
+        "allocation=nonnull",
+        "convert=true",
+        "icc=null"
+      ],
+      "prefix": [
+        "conversion_guard",
+        "malloc",
+        "convert_guard",
+        "convert",
+        "icc",
+        "space",
+        "provider_guard",
+        "release_provider_ref",
+        "local_free",
+        "return"
+      ],
+      "ownership": "local-free",
+      "imageNonNull": false
+    },
+    {
+      "id": "space_null",
+      "conditions": [
+        "conversion=nonnull",
+        "allocation=nonnull",
+        "convert=true",
+        "icc=nonnull",
+        "space=null"
+      ],
+      "prefix": [
+        "conversion_guard",
+        "malloc",
+        "convert_guard",
+        "convert",
+        "icc",
+        "space",
+        "provider_guard",
+        "release_provider_ref",
+        "local_free",
+        "return"
+      ],
+      "ownership": "local-free",
+      "imageNonNull": false
+    },
+    {
+      "id": "provider_null",
+      "conditions": [
+        "conversion=nonnull",
+        "allocation=nonnull",
+        "convert=true",
+        "icc=nonnull",
+        "space=nonnull",
+        "provider=null"
+      ],
+      "prefix": [
+        "conversion_guard",
+        "malloc",
+        "convert_guard",
+        "convert",
+        "icc",
+        "space",
+        "provider"
+      ],
+      "ownership": "unknown",
+      "imageNonNull": null
+    },
+    {
+      "id": "provider_success_image_null",
+      "conditions": [
+        "conversion=nonnull",
+        "allocation=nonnull",
+        "convert=true",
+        "icc=nonnull",
+        "space=nonnull",
+        "provider=nonnull",
+        "image=null"
+      ],
+      "prefix": [
+        "conversion_guard",
+        "malloc",
+        "convert_guard",
+        "convert",
+        "icc",
+        "space",
+        "provider",
+        "provider_guard",
+        "image",
+        "clear_local_pointer",
+        "release_provider_ref",
+        "local_free",
+        "return"
+      ],
+      "ownership": "transfer",
+      "imageNonNull": false
+    },
+    {
+      "id": "provider_success_image_nonnull",
+      "conditions": [
+        "conversion=nonnull",
+        "allocation=nonnull",
+        "convert=true",
+        "icc=nonnull",
+        "space=nonnull",
+        "provider=nonnull",
+        "image=nonnull"
+      ],
+      "prefix": [
+        "conversion_guard",
+        "malloc",
+        "convert_guard",
+        "convert",
+        "icc",
+        "space",
+        "provider",
+        "provider_guard",
+        "image",
+        "clear_local_pointer",
+        "release_provider_ref",
+        "local_free",
+        "return"
+      ],
+      "ownership": "transfer",
+      "imageNonNull": true
+    }
+  ],
+  "assumptions": [
+    "One fresh allocation identity for this call. Standard malloc and free semantics, including free(NULL) as a no-op.",
+    "Valid sizes and arguments, no undefined behavior, nonlocal exits, hidden ownership changes, or outside writers in this cut.",
+    "On nonnull provider creation, the header clause applies to the given release_pixels callback and this same allocation.",
+    "Only local ownership is checked. A pending provider obligation records absent discharge evidence, even if a callback could already have occurred.",
+    "After this one command, the relation contains explicit out-of-scope rows only."
+  ],
+  "unknown": {
+    "providerNull": "MISSING_NULL_RETURN_CALLBACK_CONTRACT",
+    "beyondCut": "OUTSIDE_ONE_COMMAND_CUT",
+    "global": [
+      "Whether the provider has been destroyed after either local release call.",
+      "Whether or when release_pixels ran for this allocation, and how often.",
+      "Whether provider failure already invoked, will invoke, or will not invoke the callback.",
+      "Other resources, aliasing and concurrency outside the declared cut."
+    ]
+  }
+}
