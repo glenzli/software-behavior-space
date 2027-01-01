@@ -514,3 +514,19 @@ node static.mjs > /tmp/ts-static.json && cmp static-results.json /tmp/ts-static.
 node run.mjs > /tmp/ts-impact.json && cmp results.json /tmp/ts-impact.json
 python3 -B bridge.py /tmp/ts-impact.json | cmp - bridge-results.json
 ```
+
+[未知行为语言上的定向探针选择](probe-language/REPORT.md)：固定尝试词宇宙按候选 lower/upper 坏语言 mask 分区，zeta 精确汇总未知量；有限预算适应极小极大优于只按候选数或覆盖贪心。Paint源资格域与受控10 policy：预算2最优剩4.122e12未知词，语言贪心7.655e12；4次自适应 vs 固定最小5（声明域）。原正确Paint三观测边际非次模，预算2按单位gain贪心解216根、精确232根；无通用覆盖近似保证。实际qualified bad prefix 可覆盖相同前缀尝试词下界，但一次安全执行不升级upper。未知partial候选可能使最坏探针增益为零；不以模型字数解释成生产概率。44源阈值、7,218子集、120随机博弈等独立重放通过。
+
+```sh
+cd experiments/observation-certificates/probe-language
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+```
+
+[Python 实际 PageStore 生命周期及别名](python-lifecycle/REPORT.md)：自动AST识别经map别名写对象 indexed/parent_id、追加 index list 与读过滤/返回引用，650声明结构输入，两个观察投影9/18。drop parent 仅重验650动作、复用观察9/18；filter parent-none→not-indexed 则只重验18观察、复用650动作及另9观察。后者一般结构域256变化，而已满足一致性约束234输入无变化。旧列表、成员引用和 clear rebind 的原件探针区分owner与alias；重复ID、跨await/IO/重入保持明确范围/UNKNOWN。独立全量和增量表逐字一致；实测局部约178→132ms及181→93/144ms，非App性能承诺。
+
+```sh
+cd experiments/observation-certificates/python-lifecycle
+shasum -a 256 -c MANIFEST.sha256
+python3 -B run.py | cmp - results.json
+```
