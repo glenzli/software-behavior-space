@@ -629,3 +629,11 @@ shasum -a 256 -c MANIFEST.sha256
 node native.mjs | cmp - native-results.json
 PYTHONHASHSEED=433 python3 -B run.py | cmp - results.json
 ```
+
+[版本增量重认证与有限步保障退化](local-recertification/REPORT.md)：以局部语义签名变化为种子，取新旧 upper 关系的最小反向 dirty 闭包；外部前向闭合，保留最大允许域和 lower coaccess 证书，局部重算与冷全量不动点等价。事件驱动 min–max rank 表示首次不能保障的步数；永久安全域不变也可能存在有限时限退化，Storybook 受控提前外部 writer 使 H20→H12。804状态受控副本中39 dirty、765外部证书可复用，结构工作计数273 vs9600，不代表真实 runtime。Paint 删除 cancel 的 lower 资格即使 upper 不变也使初始完成保障消失；Rust纯安全保护不自动保留必须可选功能。跨版同事件模拟、坏反射、控制和可选资格满足前提才迁移定量保障。13版本对+64随机编辑、4751策略域穷举、30 rank 配对、7负例，Root 完整重放通过。
+
+```sh
+cd experiments/observation-certificates/local-recertification
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+```
