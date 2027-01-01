@@ -1,0 +1,3729 @@
+{
+  "format": "sbs.python-orientation-entry-independent-oracle/1",
+  "authority": "DECLARED_ISOLATED_CONDITIONAL_CALL_MODEL_ONLY",
+  "inputCarrier": [
+    -2,
+    0,
+    4,
+    5,
+    6,
+    9
+  ],
+  "rows": [
+    {
+      "input": -2,
+      "params": {
+        "libraw_orientation": -2
+      },
+      "member": false,
+      "original": {
+        "outcome": {
+          "kind": "RAISE",
+          "exception": {
+            "type": "builtins.ValueError",
+            "message": "unsupported LibRaw orientation: -2"
+          }
+        },
+        "branch": "not-member",
+        "completedClock": 1,
+        "exit": {
+          "kind": "RAISE_TO_CALLER",
+          "completedBoundary": true
+        },
+        "sourceStatus": "QUALIFIED_CONDITIONAL_EXACT",
+        "sourceLocalUpperClosed": true,
+        "sourceLocalCoherentLower": true,
+        "qualifiedObservationFields": [
+          [
+            "outcome",
+            "kind"
+          ],
+          [
+            "outcome",
+            "exception",
+            "type"
+          ],
+          [
+            "outcome",
+            "exception",
+            "message"
+          ]
+        ],
+        "sourceTableEntries": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "results": {
+          "exactTypedMap": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "exception",
+                "type"
+              ],
+              [
+                "params",
+                "libraw_orientation"
+              ],
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": []
+          },
+          "noRaise": {
+            "label": "BAD",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedReturnNot99": {
+            "label": "UNKNOWN_OBSERVATION",
+            "reason": "missing or unqualified monitor read",
+            "reads": [
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": [
+              [
+                "outcome",
+                "value"
+              ]
+            ]
+          },
+          "unguardedExceptionNotSentinel": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": []
+          }
+        },
+        "priorIdentity": {
+          "sourceRef": "d5811fb44f20a9a5d09b0740810b831932584e21cad8801946b03a978d04123d",
+          "scopeRef": "fc6e0ab3197052b53344294b6124ba292e844da149a3e68ab85526dd4401a52a",
+          "qualificationRef": "18f9d89e1befe732fc36fc0d222857c27a2b26067d4c43c77ffbdebfe7711e23",
+          "actorRef": "fd2f9a9149af4f88a7692b784691e06e45cc6741aaa832c53d5b2bd501d222d1",
+          "actionRef": "72663bab63ad8b4afb1117286b6f9994ebf2badbd32ee02e5e77f26e79afd702",
+          "pointRef": "db3439639389c337ac80aa74604137f14bce0967eae08ffb7c9fd7a476effcbd",
+          "relationRef": "f8cc6e4b81998edcf43fef28d1676fd76afdb0928d6c8e7ed9f01eb78da6a57f",
+          "journalRef": "8b40bfd6770d8ebf1bf004d735342a635a61d31c311d90393d918bd31fc807ca"
+        }
+      },
+      "edited": {
+        "outcome": {
+          "kind": "RAISE",
+          "exception": {
+            "type": "builtins.ValueError",
+            "message": "unsupported LibRaw orientation: -2"
+          }
+        },
+        "branch": "not-member",
+        "completedClock": 1,
+        "exit": {
+          "kind": "RAISE_TO_CALLER",
+          "completedBoundary": true
+        },
+        "sourceStatus": "QUALIFIED_CONDITIONAL_EXACT",
+        "sourceLocalUpperClosed": true,
+        "sourceLocalCoherentLower": true,
+        "qualifiedObservationFields": [
+          [
+            "outcome",
+            "kind"
+          ],
+          [
+            "outcome",
+            "exception",
+            "type"
+          ],
+          [
+            "outcome",
+            "exception",
+            "message"
+          ]
+        ],
+        "sourceTableEntries": [
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "results": {
+          "exactTypedMap": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "exception",
+                "type"
+              ],
+              [
+                "params",
+                "libraw_orientation"
+              ],
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": []
+          },
+          "noRaise": {
+            "label": "BAD",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedReturnNot99": {
+            "label": "UNKNOWN_OBSERVATION",
+            "reason": "missing or unqualified monitor read",
+            "reads": [
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": [
+              [
+                "outcome",
+                "value"
+              ]
+            ]
+          },
+          "unguardedExceptionNotSentinel": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": []
+          }
+        },
+        "priorIdentity": {
+          "sourceRef": "c4671bb3a9ac508e776c34525f9db36d5d68c39b397006055aa8e7956b081b65",
+          "scopeRef": "fc6e0ab3197052b53344294b6124ba292e844da149a3e68ab85526dd4401a52a",
+          "qualificationRef": "84aa053e13879fb06bdba3e105346cc61c498006fe8fc54ab215e97c7df19781",
+          "actorRef": "fd2f9a9149af4f88a7692b784691e06e45cc6741aaa832c53d5b2bd501d222d1",
+          "actionRef": "2f9941765867bf1fdb793a9462c27248e1cef3a5f8c22bc1eef2fa9662919af3",
+          "pointRef": "53ba2810d3df8787f850e64baf31a041e4cd6e68897df07e6bf7bfe2e8d957a7",
+          "relationRef": "4bb272207936272dfdb8bf5b6bdd910876f009f98485407cc608edb07ed4df65",
+          "journalRef": "abfae6fb86b346c1e009e2ff674a170d09d762c41b699011d248af92e197a4a0"
+        }
+      },
+      "sameTypedOutcome": true,
+      "sameFullOrderedJournalPayload": false,
+      "transportExpected": {
+        "exactTypedMap": "UPPER_GOOD_TRANSPORT",
+        "noRaise": "COHERENT_NEW_CONDITIONAL_BAD_LIFT",
+        "unguardedReturnNot99": "BOTH_MONITOR_UNKNOWN_NO_GOOD_TRANSFER",
+        "unguardedExceptionNotSentinel": "LOCAL_GOOD_TRANSPORT"
+      }
+    },
+    {
+      "input": 0,
+      "params": {
+        "libraw_orientation": 0
+      },
+      "member": true,
+      "original": {
+        "outcome": {
+          "kind": "RETURN",
+          "type": "int",
+          "value": 1
+        },
+        "branch": "member",
+        "completedClock": 1,
+        "exit": {
+          "kind": "RETURN_TO_CALLER",
+          "completedBoundary": true
+        },
+        "sourceStatus": "QUALIFIED_CONDITIONAL_EXACT",
+        "sourceLocalUpperClosed": true,
+        "sourceLocalCoherentLower": true,
+        "qualifiedObservationFields": [
+          [
+            "outcome",
+            "kind"
+          ],
+          [
+            "outcome",
+            "type"
+          ],
+          [
+            "outcome",
+            "value"
+          ]
+        ],
+        "sourceTableEntries": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "results": {
+          "exactTypedMap": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "type"
+              ],
+              [
+                "params",
+                "libraw_orientation"
+              ],
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": []
+          },
+          "noRaise": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedReturnNot99": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedExceptionNotSentinel": {
+            "label": "UNKNOWN_OBSERVATION",
+            "reason": "missing or unqualified monitor read",
+            "reads": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ]
+          }
+        },
+        "priorIdentity": {
+          "sourceRef": "d5811fb44f20a9a5d09b0740810b831932584e21cad8801946b03a978d04123d",
+          "scopeRef": "fc6e0ab3197052b53344294b6124ba292e844da149a3e68ab85526dd4401a52a",
+          "qualificationRef": "18f9d89e1befe732fc36fc0d222857c27a2b26067d4c43c77ffbdebfe7711e23",
+          "actorRef": "fd2f9a9149af4f88a7692b784691e06e45cc6741aaa832c53d5b2bd501d222d1",
+          "actionRef": "72663bab63ad8b4afb1117286b6f9994ebf2badbd32ee02e5e77f26e79afd702",
+          "pointRef": "b4ecc9c6a5e3d552a569cfcfaea55cd991d6ed09c75ff7bcb3e04a9e1f760aa0",
+          "relationRef": "b5d5aa2014eec2da43c3699f99d84d3bebf43bd01ff434ffb8a3783a896015a0",
+          "journalRef": "b67200309ba73aa9ce4919de61fa31e318cda962fa29face6513dca0b2f71187"
+        }
+      },
+      "edited": {
+        "outcome": {
+          "kind": "RETURN",
+          "type": "int",
+          "value": 2
+        },
+        "branch": "member",
+        "completedClock": 1,
+        "exit": {
+          "kind": "RETURN_TO_CALLER",
+          "completedBoundary": true
+        },
+        "sourceStatus": "QUALIFIED_CONDITIONAL_EXACT",
+        "sourceLocalUpperClosed": true,
+        "sourceLocalCoherentLower": true,
+        "qualifiedObservationFields": [
+          [
+            "outcome",
+            "kind"
+          ],
+          [
+            "outcome",
+            "type"
+          ],
+          [
+            "outcome",
+            "value"
+          ]
+        ],
+        "sourceTableEntries": [
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "results": {
+          "exactTypedMap": {
+            "label": "BAD",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "type"
+              ],
+              [
+                "params",
+                "libraw_orientation"
+              ],
+              [
+                "outcome",
+                "value"
+              ],
+              [
+                "outcome",
+                "kind"
+              ]
+            ],
+            "missing": []
+          },
+          "noRaise": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedReturnNot99": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedExceptionNotSentinel": {
+            "label": "UNKNOWN_OBSERVATION",
+            "reason": "missing or unqualified monitor read",
+            "reads": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ]
+          }
+        },
+        "priorIdentity": {
+          "sourceRef": "c4671bb3a9ac508e776c34525f9db36d5d68c39b397006055aa8e7956b081b65",
+          "scopeRef": "fc6e0ab3197052b53344294b6124ba292e844da149a3e68ab85526dd4401a52a",
+          "qualificationRef": "84aa053e13879fb06bdba3e105346cc61c498006fe8fc54ab215e97c7df19781",
+          "actorRef": "fd2f9a9149af4f88a7692b784691e06e45cc6741aaa832c53d5b2bd501d222d1",
+          "actionRef": "2f9941765867bf1fdb793a9462c27248e1cef3a5f8c22bc1eef2fa9662919af3",
+          "pointRef": "2a48c071f11ad635e95aae6583502e1f4628f573ee858890e85fec4aeae114e1",
+          "relationRef": "95eb5bba3b1f9818f7668a8e54a184f7fc70b64e76483ef3ab858bc4c11afbe5",
+          "journalRef": "9588403587821f4e23fb8d471eb5df2c80c6a11b3f29d20471a12067e98098ce"
+        }
+      },
+      "sameTypedOutcome": false,
+      "sameFullOrderedJournalPayload": false,
+      "transportExpected": {
+        "exactTypedMap": "NEW_UPPER_RESIDUAL",
+        "noRaise": "LOCAL_GOOD_TRANSPORT",
+        "unguardedReturnNot99": "NEW_LOCAL_GOOD_REQUIRED_ROLE_CHANGED",
+        "unguardedExceptionNotSentinel": "BOTH_MONITOR_UNKNOWN_NO_GOOD_TRANSFER"
+      }
+    },
+    {
+      "input": 4,
+      "params": {
+        "libraw_orientation": 4
+      },
+      "member": false,
+      "original": {
+        "outcome": {
+          "kind": "RAISE",
+          "exception": {
+            "type": "builtins.ValueError",
+            "message": "unsupported LibRaw orientation: 4"
+          }
+        },
+        "branch": "not-member",
+        "completedClock": 1,
+        "exit": {
+          "kind": "RAISE_TO_CALLER",
+          "completedBoundary": true
+        },
+        "sourceStatus": "QUALIFIED_CONDITIONAL_EXACT",
+        "sourceLocalUpperClosed": true,
+        "sourceLocalCoherentLower": true,
+        "qualifiedObservationFields": [
+          [
+            "outcome",
+            "kind"
+          ],
+          [
+            "outcome",
+            "exception",
+            "type"
+          ],
+          [
+            "outcome",
+            "exception",
+            "message"
+          ]
+        ],
+        "sourceTableEntries": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "results": {
+          "exactTypedMap": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "exception",
+                "type"
+              ],
+              [
+                "params",
+                "libraw_orientation"
+              ],
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": []
+          },
+          "noRaise": {
+            "label": "BAD",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedReturnNot99": {
+            "label": "UNKNOWN_OBSERVATION",
+            "reason": "missing or unqualified monitor read",
+            "reads": [
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": [
+              [
+                "outcome",
+                "value"
+              ]
+            ]
+          },
+          "unguardedExceptionNotSentinel": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": []
+          }
+        },
+        "priorIdentity": {
+          "sourceRef": "d5811fb44f20a9a5d09b0740810b831932584e21cad8801946b03a978d04123d",
+          "scopeRef": "fc6e0ab3197052b53344294b6124ba292e844da149a3e68ab85526dd4401a52a",
+          "qualificationRef": "18f9d89e1befe732fc36fc0d222857c27a2b26067d4c43c77ffbdebfe7711e23",
+          "actorRef": "fd2f9a9149af4f88a7692b784691e06e45cc6741aaa832c53d5b2bd501d222d1",
+          "actionRef": "72663bab63ad8b4afb1117286b6f9994ebf2badbd32ee02e5e77f26e79afd702",
+          "pointRef": "1a76735de18e095af7b3a2fc3ad3db8b7e42e74b7521a5d82ebef290e2453350",
+          "relationRef": "1ea339f53a3343a189a30364a4b5f8e402c4b62aa87700b4b36642755a10910b",
+          "journalRef": "eedcb8edf3b5d2c3d1d35b08c0104687a96a8d17cf586efd056aeff67d2e2ce9"
+        }
+      },
+      "edited": {
+        "outcome": {
+          "kind": "RAISE",
+          "exception": {
+            "type": "builtins.ValueError",
+            "message": "unsupported LibRaw orientation: 4"
+          }
+        },
+        "branch": "not-member",
+        "completedClock": 1,
+        "exit": {
+          "kind": "RAISE_TO_CALLER",
+          "completedBoundary": true
+        },
+        "sourceStatus": "QUALIFIED_CONDITIONAL_EXACT",
+        "sourceLocalUpperClosed": true,
+        "sourceLocalCoherentLower": true,
+        "qualifiedObservationFields": [
+          [
+            "outcome",
+            "kind"
+          ],
+          [
+            "outcome",
+            "exception",
+            "type"
+          ],
+          [
+            "outcome",
+            "exception",
+            "message"
+          ]
+        ],
+        "sourceTableEntries": [
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "results": {
+          "exactTypedMap": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "exception",
+                "type"
+              ],
+              [
+                "params",
+                "libraw_orientation"
+              ],
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": []
+          },
+          "noRaise": {
+            "label": "BAD",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedReturnNot99": {
+            "label": "UNKNOWN_OBSERVATION",
+            "reason": "missing or unqualified monitor read",
+            "reads": [
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": [
+              [
+                "outcome",
+                "value"
+              ]
+            ]
+          },
+          "unguardedExceptionNotSentinel": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": []
+          }
+        },
+        "priorIdentity": {
+          "sourceRef": "c4671bb3a9ac508e776c34525f9db36d5d68c39b397006055aa8e7956b081b65",
+          "scopeRef": "fc6e0ab3197052b53344294b6124ba292e844da149a3e68ab85526dd4401a52a",
+          "qualificationRef": "84aa053e13879fb06bdba3e105346cc61c498006fe8fc54ab215e97c7df19781",
+          "actorRef": "fd2f9a9149af4f88a7692b784691e06e45cc6741aaa832c53d5b2bd501d222d1",
+          "actionRef": "2f9941765867bf1fdb793a9462c27248e1cef3a5f8c22bc1eef2fa9662919af3",
+          "pointRef": "e889e84480434d55495b5b5d5ad75a7094f3cb290e2e51056df3c517a261680f",
+          "relationRef": "cdbf45148106165485a38b7b9ac924d1c86c2a70b03c08368c6bd74258d84b08",
+          "journalRef": "0e9fa39415f746b70cf8859e598da314b40a69d781544f78c6a65f5eed87a6a3"
+        }
+      },
+      "sameTypedOutcome": true,
+      "sameFullOrderedJournalPayload": false,
+      "transportExpected": {
+        "exactTypedMap": "UPPER_GOOD_TRANSPORT",
+        "noRaise": "COHERENT_NEW_CONDITIONAL_BAD_LIFT",
+        "unguardedReturnNot99": "BOTH_MONITOR_UNKNOWN_NO_GOOD_TRANSFER",
+        "unguardedExceptionNotSentinel": "LOCAL_GOOD_TRANSPORT"
+      }
+    },
+    {
+      "input": 5,
+      "params": {
+        "libraw_orientation": 5
+      },
+      "member": true,
+      "original": {
+        "outcome": {
+          "kind": "RETURN",
+          "type": "int",
+          "value": 8
+        },
+        "branch": "member",
+        "completedClock": 1,
+        "exit": {
+          "kind": "RETURN_TO_CALLER",
+          "completedBoundary": true
+        },
+        "sourceStatus": "QUALIFIED_CONDITIONAL_EXACT",
+        "sourceLocalUpperClosed": true,
+        "sourceLocalCoherentLower": true,
+        "qualifiedObservationFields": [
+          [
+            "outcome",
+            "kind"
+          ],
+          [
+            "outcome",
+            "type"
+          ],
+          [
+            "outcome",
+            "value"
+          ]
+        ],
+        "sourceTableEntries": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "results": {
+          "exactTypedMap": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "type"
+              ],
+              [
+                "params",
+                "libraw_orientation"
+              ],
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": []
+          },
+          "noRaise": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedReturnNot99": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedExceptionNotSentinel": {
+            "label": "UNKNOWN_OBSERVATION",
+            "reason": "missing or unqualified monitor read",
+            "reads": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ]
+          }
+        },
+        "priorIdentity": {
+          "sourceRef": "d5811fb44f20a9a5d09b0740810b831932584e21cad8801946b03a978d04123d",
+          "scopeRef": "fc6e0ab3197052b53344294b6124ba292e844da149a3e68ab85526dd4401a52a",
+          "qualificationRef": "18f9d89e1befe732fc36fc0d222857c27a2b26067d4c43c77ffbdebfe7711e23",
+          "actorRef": "fd2f9a9149af4f88a7692b784691e06e45cc6741aaa832c53d5b2bd501d222d1",
+          "actionRef": "72663bab63ad8b4afb1117286b6f9994ebf2badbd32ee02e5e77f26e79afd702",
+          "pointRef": "2fdfbb3376fb90aa14d8cbf294f5e639c889052c8d5bc03bab55efc986a76c32",
+          "relationRef": "bd67f77fa6afc30bd476d68538b8f16d280441aff9a9e17c0ce8f40cfaa9f609",
+          "journalRef": "13e474ac2be5eda396737841c9f31c0dfc709a0f73b386e5aeed432c3ecd5d9f"
+        }
+      },
+      "edited": {
+        "outcome": {
+          "kind": "RETURN",
+          "type": "int",
+          "value": 8
+        },
+        "branch": "member",
+        "completedClock": 1,
+        "exit": {
+          "kind": "RETURN_TO_CALLER",
+          "completedBoundary": true
+        },
+        "sourceStatus": "QUALIFIED_CONDITIONAL_EXACT",
+        "sourceLocalUpperClosed": true,
+        "sourceLocalCoherentLower": true,
+        "qualifiedObservationFields": [
+          [
+            "outcome",
+            "kind"
+          ],
+          [
+            "outcome",
+            "type"
+          ],
+          [
+            "outcome",
+            "value"
+          ]
+        ],
+        "sourceTableEntries": [
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "results": {
+          "exactTypedMap": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "type"
+              ],
+              [
+                "params",
+                "libraw_orientation"
+              ],
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": []
+          },
+          "noRaise": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedReturnNot99": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedExceptionNotSentinel": {
+            "label": "UNKNOWN_OBSERVATION",
+            "reason": "missing or unqualified monitor read",
+            "reads": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ]
+          }
+        },
+        "priorIdentity": {
+          "sourceRef": "c4671bb3a9ac508e776c34525f9db36d5d68c39b397006055aa8e7956b081b65",
+          "scopeRef": "fc6e0ab3197052b53344294b6124ba292e844da149a3e68ab85526dd4401a52a",
+          "qualificationRef": "84aa053e13879fb06bdba3e105346cc61c498006fe8fc54ab215e97c7df19781",
+          "actorRef": "fd2f9a9149af4f88a7692b784691e06e45cc6741aaa832c53d5b2bd501d222d1",
+          "actionRef": "2f9941765867bf1fdb793a9462c27248e1cef3a5f8c22bc1eef2fa9662919af3",
+          "pointRef": "b9b2674b24a66d14cc5c20680d3a07c09898d4fba37ec86f3749c12fb6d6432d",
+          "relationRef": "61d492ed0ca40a2dc464a06988703b7f34f9db26fe3b269ea8b89aa35e029e43",
+          "journalRef": "ef042d9c23a786244c244e697834f5b28f7954d86222848caabe214cb4fd4b38"
+        }
+      },
+      "sameTypedOutcome": true,
+      "sameFullOrderedJournalPayload": false,
+      "transportExpected": {
+        "exactTypedMap": "UPPER_GOOD_TRANSPORT",
+        "noRaise": "LOCAL_GOOD_TRANSPORT",
+        "unguardedReturnNot99": "LOCAL_GOOD_TRANSPORT",
+        "unguardedExceptionNotSentinel": "BOTH_MONITOR_UNKNOWN_NO_GOOD_TRANSFER"
+      }
+    },
+    {
+      "input": 6,
+      "params": {
+        "libraw_orientation": 6
+      },
+      "member": true,
+      "original": {
+        "outcome": {
+          "kind": "RETURN",
+          "type": "int",
+          "value": 6
+        },
+        "branch": "member",
+        "completedClock": 1,
+        "exit": {
+          "kind": "RETURN_TO_CALLER",
+          "completedBoundary": true
+        },
+        "sourceStatus": "QUALIFIED_CONDITIONAL_EXACT",
+        "sourceLocalUpperClosed": true,
+        "sourceLocalCoherentLower": true,
+        "qualifiedObservationFields": [
+          [
+            "outcome",
+            "kind"
+          ],
+          [
+            "outcome",
+            "type"
+          ],
+          [
+            "outcome",
+            "value"
+          ]
+        ],
+        "sourceTableEntries": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "results": {
+          "exactTypedMap": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "type"
+              ],
+              [
+                "params",
+                "libraw_orientation"
+              ],
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": []
+          },
+          "noRaise": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedReturnNot99": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedExceptionNotSentinel": {
+            "label": "UNKNOWN_OBSERVATION",
+            "reason": "missing or unqualified monitor read",
+            "reads": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ]
+          }
+        },
+        "priorIdentity": {
+          "sourceRef": "d5811fb44f20a9a5d09b0740810b831932584e21cad8801946b03a978d04123d",
+          "scopeRef": "fc6e0ab3197052b53344294b6124ba292e844da149a3e68ab85526dd4401a52a",
+          "qualificationRef": "18f9d89e1befe732fc36fc0d222857c27a2b26067d4c43c77ffbdebfe7711e23",
+          "actorRef": "fd2f9a9149af4f88a7692b784691e06e45cc6741aaa832c53d5b2bd501d222d1",
+          "actionRef": "72663bab63ad8b4afb1117286b6f9994ebf2badbd32ee02e5e77f26e79afd702",
+          "pointRef": "fb2b3b19895a75fb251656c8ecc3a80f61c58cf45090f1c0c519fbea90bfcc47",
+          "relationRef": "3cb1a7d57df890f7682ece4a04382a2c5fb9a08b6d6cda6ccf121443d27128bb",
+          "journalRef": "e111d6fc55e91ef4980899744f877cca82c4e3b427f9214be595e8f3f1027f2e"
+        }
+      },
+      "edited": {
+        "outcome": {
+          "kind": "RETURN",
+          "type": "int",
+          "value": 6
+        },
+        "branch": "member",
+        "completedClock": 1,
+        "exit": {
+          "kind": "RETURN_TO_CALLER",
+          "completedBoundary": true
+        },
+        "sourceStatus": "QUALIFIED_CONDITIONAL_EXACT",
+        "sourceLocalUpperClosed": true,
+        "sourceLocalCoherentLower": true,
+        "qualifiedObservationFields": [
+          [
+            "outcome",
+            "kind"
+          ],
+          [
+            "outcome",
+            "type"
+          ],
+          [
+            "outcome",
+            "value"
+          ]
+        ],
+        "sourceTableEntries": [
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "results": {
+          "exactTypedMap": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "type"
+              ],
+              [
+                "params",
+                "libraw_orientation"
+              ],
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": []
+          },
+          "noRaise": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedReturnNot99": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedExceptionNotSentinel": {
+            "label": "UNKNOWN_OBSERVATION",
+            "reason": "missing or unqualified monitor read",
+            "reads": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ]
+          }
+        },
+        "priorIdentity": {
+          "sourceRef": "c4671bb3a9ac508e776c34525f9db36d5d68c39b397006055aa8e7956b081b65",
+          "scopeRef": "fc6e0ab3197052b53344294b6124ba292e844da149a3e68ab85526dd4401a52a",
+          "qualificationRef": "84aa053e13879fb06bdba3e105346cc61c498006fe8fc54ab215e97c7df19781",
+          "actorRef": "fd2f9a9149af4f88a7692b784691e06e45cc6741aaa832c53d5b2bd501d222d1",
+          "actionRef": "2f9941765867bf1fdb793a9462c27248e1cef3a5f8c22bc1eef2fa9662919af3",
+          "pointRef": "28f7c7c92a1031f7652fcfeaa0822af0983b8a1cdba8260df62ed2d6a072e8b7",
+          "relationRef": "74b2e11fb2a98632eadd10c90646402b60fd7a329a9282b3f9202d3945406cfc",
+          "journalRef": "3fca01434343fe0ae4c75aea826c8da00ffe09ebe94f85e96a5cc093d3802338"
+        }
+      },
+      "sameTypedOutcome": true,
+      "sameFullOrderedJournalPayload": false,
+      "transportExpected": {
+        "exactTypedMap": "UPPER_GOOD_TRANSPORT",
+        "noRaise": "LOCAL_GOOD_TRANSPORT",
+        "unguardedReturnNot99": "LOCAL_GOOD_TRANSPORT",
+        "unguardedExceptionNotSentinel": "BOTH_MONITOR_UNKNOWN_NO_GOOD_TRANSFER"
+      }
+    },
+    {
+      "input": 9,
+      "params": {
+        "libraw_orientation": 9
+      },
+      "member": false,
+      "original": {
+        "outcome": {
+          "kind": "RAISE",
+          "exception": {
+            "type": "builtins.ValueError",
+            "message": "unsupported LibRaw orientation: 9"
+          }
+        },
+        "branch": "not-member",
+        "completedClock": 1,
+        "exit": {
+          "kind": "RAISE_TO_CALLER",
+          "completedBoundary": true
+        },
+        "sourceStatus": "QUALIFIED_CONDITIONAL_EXACT",
+        "sourceLocalUpperClosed": true,
+        "sourceLocalCoherentLower": true,
+        "qualifiedObservationFields": [
+          [
+            "outcome",
+            "kind"
+          ],
+          [
+            "outcome",
+            "exception",
+            "type"
+          ],
+          [
+            "outcome",
+            "exception",
+            "message"
+          ]
+        ],
+        "sourceTableEntries": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "results": {
+          "exactTypedMap": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "exception",
+                "type"
+              ],
+              [
+                "params",
+                "libraw_orientation"
+              ],
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": []
+          },
+          "noRaise": {
+            "label": "BAD",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedReturnNot99": {
+            "label": "UNKNOWN_OBSERVATION",
+            "reason": "missing or unqualified monitor read",
+            "reads": [
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": [
+              [
+                "outcome",
+                "value"
+              ]
+            ]
+          },
+          "unguardedExceptionNotSentinel": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": []
+          }
+        },
+        "priorIdentity": {
+          "sourceRef": "d5811fb44f20a9a5d09b0740810b831932584e21cad8801946b03a978d04123d",
+          "scopeRef": "fc6e0ab3197052b53344294b6124ba292e844da149a3e68ab85526dd4401a52a",
+          "qualificationRef": "18f9d89e1befe732fc36fc0d222857c27a2b26067d4c43c77ffbdebfe7711e23",
+          "actorRef": "fd2f9a9149af4f88a7692b784691e06e45cc6741aaa832c53d5b2bd501d222d1",
+          "actionRef": "72663bab63ad8b4afb1117286b6f9994ebf2badbd32ee02e5e77f26e79afd702",
+          "pointRef": "2d93ed1dd9931fa2f8123286d57c7ac5574a88b7bfa7c4aa43ddaf54f5d3c355",
+          "relationRef": "f46c6176cf06d7c70fdd748fe29a87f0b91fff49bb6e7313ed40684f000f2fb3",
+          "journalRef": "ac8a1b77e3e29b189abf194f9ac4d40b10642b96d382b35affd17f7ce0aa2686"
+        }
+      },
+      "edited": {
+        "outcome": {
+          "kind": "RAISE",
+          "exception": {
+            "type": "builtins.ValueError",
+            "message": "unsupported LibRaw orientation: 9"
+          }
+        },
+        "branch": "not-member",
+        "completedClock": 1,
+        "exit": {
+          "kind": "RAISE_TO_CALLER",
+          "completedBoundary": true
+        },
+        "sourceStatus": "QUALIFIED_CONDITIONAL_EXACT",
+        "sourceLocalUpperClosed": true,
+        "sourceLocalCoherentLower": true,
+        "qualifiedObservationFields": [
+          [
+            "outcome",
+            "kind"
+          ],
+          [
+            "outcome",
+            "exception",
+            "type"
+          ],
+          [
+            "outcome",
+            "exception",
+            "message"
+          ]
+        ],
+        "sourceTableEntries": [
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "results": {
+          "exactTypedMap": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "kind"
+              ],
+              [
+                "outcome",
+                "exception",
+                "type"
+              ],
+              [
+                "params",
+                "libraw_orientation"
+              ],
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": []
+          },
+          "noRaise": {
+            "label": "BAD",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "kind"
+              ]
+            ],
+            "missing": []
+          },
+          "unguardedReturnNot99": {
+            "label": "UNKNOWN_OBSERVATION",
+            "reason": "missing or unqualified monitor read",
+            "reads": [
+              [
+                "outcome",
+                "value"
+              ]
+            ],
+            "missing": [
+              [
+                "outcome",
+                "value"
+              ]
+            ]
+          },
+          "unguardedExceptionNotSentinel": {
+            "label": "PASS",
+            "reason": null,
+            "reads": [
+              [
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ],
+            "missing": []
+          }
+        },
+        "priorIdentity": {
+          "sourceRef": "c4671bb3a9ac508e776c34525f9db36d5d68c39b397006055aa8e7956b081b65",
+          "scopeRef": "fc6e0ab3197052b53344294b6124ba292e844da149a3e68ab85526dd4401a52a",
+          "qualificationRef": "84aa053e13879fb06bdba3e105346cc61c498006fe8fc54ab215e97c7df19781",
+          "actorRef": "fd2f9a9149af4f88a7692b784691e06e45cc6741aaa832c53d5b2bd501d222d1",
+          "actionRef": "2f9941765867bf1fdb793a9462c27248e1cef3a5f8c22bc1eef2fa9662919af3",
+          "pointRef": "24608317945fdf41717dda4152e2496d0422bb1f5b99270a2121746a6dd5a488",
+          "relationRef": "781a03476ca7a6f3c15291e4c63120592d11973a97291fcc4ed8c4ca6a2a52fd",
+          "journalRef": "75dc137d937304175f603a2ac211609f9e392427afee9c240bd160e2f0a2941f"
+        }
+      },
+      "sameTypedOutcome": true,
+      "sameFullOrderedJournalPayload": false,
+      "transportExpected": {
+        "exactTypedMap": "UPPER_GOOD_TRANSPORT",
+        "noRaise": "COHERENT_NEW_CONDITIONAL_BAD_LIFT",
+        "unguardedReturnNot99": "BOTH_MONITOR_UNKNOWN_NO_GOOD_TRANSFER",
+        "unguardedExceptionNotSentinel": "LOCAL_GOOD_TRANSPORT"
+      }
+    }
+  ],
+  "sourceCoverage": {
+    "declaredPoints": 6,
+    "qualifiedComplete": 6,
+    "returned": 3,
+    "raised": 3,
+    "sourceOpen": 0,
+    "globalBranchRosterClosed": true,
+    "localSingletonCover": 6,
+    "localNonemptyConditionalLower": 6
+  },
+  "expectedTransport": {
+    "sameTypedOutcome": 5,
+    "changedTypedOutcome": 1,
+    "orderedJournalTablePayloadChanged": 6,
+    "exactTypedMap": {
+      "coveredOldGood": 5,
+      "newResidual": 1,
+      "transportOnly": "UNKNOWN",
+      "newDirectBad": 1,
+      "newStatus": "UNSAT"
+    },
+    "noRaise": {
+      "oldBadLiftEligible": 3,
+      "localGoodTransport": 3,
+      "newStatus": "UNSAT"
+    },
+    "unguardedReturnNot99": {
+      "localGoodTransport": 2,
+      "newLocalGoodResidual": 1,
+      "knownCompleteButObservationUnknown": 3,
+      "newStatus": "UNKNOWN"
+    },
+    "unguardedExceptionNotSentinel": {
+      "localGoodTransport": 3,
+      "knownCompleteButObservationUnknown": 3,
+      "newStatus": "UNKNOWN"
+    }
+  },
+  "gates": [
+    {
+      "version": "original",
+      "goal": "exactTypedMap",
+      "S": [
+        -2,
+        0,
+        4,
+        5,
+        6,
+        9
+      ],
+      "V": [],
+      "J": [],
+      "globalStatus": "SAT",
+      "observations": [
+        {
+          "id": "constant",
+          "fibers": [
+            {
+              "label": [
+                "all"
+              ],
+              "inputs": [
+                -2,
+                0,
+                4,
+                5,
+                6,
+                9
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                -2,
+                0,
+                4,
+                5,
+                6,
+                9
+              ],
+              "bad": [],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            -2,
+            0,
+            4,
+            5,
+            6,
+            9
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMember",
+          "fibers": [
+            {
+              "label": [
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                -2,
+                4,
+                9
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                true
+              ],
+              "inputs": [
+                0,
+                5,
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                0,
+                5,
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            -2,
+            0,
+            4,
+            5,
+            6,
+            9
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMemberAndZero",
+          "fibers": [
+            {
+              "label": [
+                false,
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                -2,
+                4,
+                9
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                true,
+                false
+              ],
+              "inputs": [
+                5,
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                5,
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                true,
+                true
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                0
+              ],
+              "bad": [],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            -2,
+            0,
+            4,
+            5,
+            6,
+            9
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "exactInput",
+          "fibers": [
+            {
+              "label": [
+                -2
+              ],
+              "inputs": [
+                -2
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                -2
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                0
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                0
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                4
+              ],
+              "inputs": [
+                4
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                4
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                5
+              ],
+              "inputs": [
+                5
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                5
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                6
+              ],
+              "inputs": [
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                9
+              ],
+              "inputs": [
+                9
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                9
+              ],
+              "bad": [],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            -2,
+            0,
+            4,
+            5,
+            6,
+            9
+          ],
+          "runtimeGateAuthorized": false
+        }
+      ]
+    },
+    {
+      "version": "original",
+      "goal": "noRaise",
+      "S": [
+        0,
+        5,
+        6
+      ],
+      "V": [
+        -2,
+        4,
+        9
+      ],
+      "J": [],
+      "globalStatus": "UNSAT",
+      "observations": [
+        {
+          "id": "constant",
+          "fibers": [
+            {
+              "label": [
+                "all"
+              ],
+              "inputs": [
+                -2,
+                0,
+                4,
+                5,
+                6,
+                9
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [
+                0,
+                5,
+                6
+              ],
+              "bad": [
+                -2,
+                4,
+                9
+              ],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMember",
+          "fibers": [
+            {
+              "label": [
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [],
+              "bad": [
+                -2,
+                4,
+                9
+              ],
+              "unknown": []
+            },
+            {
+              "label": [
+                true
+              ],
+              "inputs": [
+                0,
+                5,
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                0,
+                5,
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            0,
+            5,
+            6
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMemberAndZero",
+          "fibers": [
+            {
+              "label": [
+                false,
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [],
+              "bad": [
+                -2,
+                4,
+                9
+              ],
+              "unknown": []
+            },
+            {
+              "label": [
+                true,
+                false
+              ],
+              "inputs": [
+                5,
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                5,
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                true,
+                true
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                0
+              ],
+              "bad": [],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            0,
+            5,
+            6
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "exactInput",
+          "fibers": [
+            {
+              "label": [
+                -2
+              ],
+              "inputs": [
+                -2
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [],
+              "bad": [
+                -2
+              ],
+              "unknown": []
+            },
+            {
+              "label": [
+                0
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                0
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                4
+              ],
+              "inputs": [
+                4
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [],
+              "bad": [
+                4
+              ],
+              "unknown": []
+            },
+            {
+              "label": [
+                5
+              ],
+              "inputs": [
+                5
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                5
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                6
+              ],
+              "inputs": [
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                9
+              ],
+              "inputs": [
+                9
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [],
+              "bad": [
+                9
+              ],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            0,
+            5,
+            6
+          ],
+          "runtimeGateAuthorized": false
+        }
+      ]
+    },
+    {
+      "version": "original",
+      "goal": "unguardedReturnNot99",
+      "S": [
+        0,
+        5,
+        6
+      ],
+      "V": [],
+      "J": [
+        -2,
+        4,
+        9
+      ],
+      "globalStatus": "UNKNOWN",
+      "observations": [
+        {
+          "id": "constant",
+          "fibers": [
+            {
+              "label": [
+                "all"
+              ],
+              "inputs": [
+                -2,
+                0,
+                4,
+                5,
+                6,
+                9
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [
+                0,
+                5,
+                6
+              ],
+              "bad": [],
+              "unknown": [
+                -2,
+                4,
+                9
+              ]
+            }
+          ],
+          "admittedInputs": [],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMember",
+          "fibers": [
+            {
+              "label": [
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                -2,
+                4,
+                9
+              ]
+            },
+            {
+              "label": [
+                true
+              ],
+              "inputs": [
+                0,
+                5,
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                0,
+                5,
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            0,
+            5,
+            6
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMemberAndZero",
+          "fibers": [
+            {
+              "label": [
+                false,
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                -2,
+                4,
+                9
+              ]
+            },
+            {
+              "label": [
+                true,
+                false
+              ],
+              "inputs": [
+                5,
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                5,
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                true,
+                true
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                0
+              ],
+              "bad": [],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            0,
+            5,
+            6
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "exactInput",
+          "fibers": [
+            {
+              "label": [
+                -2
+              ],
+              "inputs": [
+                -2
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                -2
+              ]
+            },
+            {
+              "label": [
+                0
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                0
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                4
+              ],
+              "inputs": [
+                4
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                4
+              ]
+            },
+            {
+              "label": [
+                5
+              ],
+              "inputs": [
+                5
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                5
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                6
+              ],
+              "inputs": [
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                9
+              ],
+              "inputs": [
+                9
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                9
+              ]
+            }
+          ],
+          "admittedInputs": [
+            0,
+            5,
+            6
+          ],
+          "runtimeGateAuthorized": false
+        }
+      ]
+    },
+    {
+      "version": "original",
+      "goal": "unguardedExceptionNotSentinel",
+      "S": [
+        -2,
+        4,
+        9
+      ],
+      "V": [],
+      "J": [
+        0,
+        5,
+        6
+      ],
+      "globalStatus": "UNKNOWN",
+      "observations": [
+        {
+          "id": "constant",
+          "fibers": [
+            {
+              "label": [
+                "all"
+              ],
+              "inputs": [
+                -2,
+                0,
+                4,
+                5,
+                6,
+                9
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [
+                -2,
+                4,
+                9
+              ],
+              "bad": [],
+              "unknown": [
+                0,
+                5,
+                6
+              ]
+            }
+          ],
+          "admittedInputs": [],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMember",
+          "fibers": [
+            {
+              "label": [
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                -2,
+                4,
+                9
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                true
+              ],
+              "inputs": [
+                0,
+                5,
+                6
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                0,
+                5,
+                6
+              ]
+            }
+          ],
+          "admittedInputs": [
+            -2,
+            4,
+            9
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMemberAndZero",
+          "fibers": [
+            {
+              "label": [
+                false,
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                -2,
+                4,
+                9
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                true,
+                false
+              ],
+              "inputs": [
+                5,
+                6
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                5,
+                6
+              ]
+            },
+            {
+              "label": [
+                true,
+                true
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                0
+              ]
+            }
+          ],
+          "admittedInputs": [
+            -2,
+            4,
+            9
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "exactInput",
+          "fibers": [
+            {
+              "label": [
+                -2
+              ],
+              "inputs": [
+                -2
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                -2
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                0
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                0
+              ]
+            },
+            {
+              "label": [
+                4
+              ],
+              "inputs": [
+                4
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                4
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                5
+              ],
+              "inputs": [
+                5
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                5
+              ]
+            },
+            {
+              "label": [
+                6
+              ],
+              "inputs": [
+                6
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                6
+              ]
+            },
+            {
+              "label": [
+                9
+              ],
+              "inputs": [
+                9
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                9
+              ],
+              "bad": [],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            -2,
+            4,
+            9
+          ],
+          "runtimeGateAuthorized": false
+        }
+      ]
+    },
+    {
+      "version": "edited",
+      "goal": "exactTypedMap",
+      "S": [
+        -2,
+        4,
+        5,
+        6,
+        9
+      ],
+      "V": [
+        0
+      ],
+      "J": [],
+      "globalStatus": "UNSAT",
+      "observations": [
+        {
+          "id": "constant",
+          "fibers": [
+            {
+              "label": [
+                "all"
+              ],
+              "inputs": [
+                -2,
+                0,
+                4,
+                5,
+                6,
+                9
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [
+                -2,
+                4,
+                5,
+                6,
+                9
+              ],
+              "bad": [
+                0
+              ],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMember",
+          "fibers": [
+            {
+              "label": [
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                -2,
+                4,
+                9
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                true
+              ],
+              "inputs": [
+                0,
+                5,
+                6
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [
+                5,
+                6
+              ],
+              "bad": [
+                0
+              ],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            -2,
+            4,
+            9
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMemberAndZero",
+          "fibers": [
+            {
+              "label": [
+                false,
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                -2,
+                4,
+                9
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                true,
+                false
+              ],
+              "inputs": [
+                5,
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                5,
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                true,
+                true
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [],
+              "bad": [
+                0
+              ],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            -2,
+            4,
+            5,
+            6,
+            9
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "exactInput",
+          "fibers": [
+            {
+              "label": [
+                -2
+              ],
+              "inputs": [
+                -2
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                -2
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                0
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [],
+              "bad": [
+                0
+              ],
+              "unknown": []
+            },
+            {
+              "label": [
+                4
+              ],
+              "inputs": [
+                4
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                4
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                5
+              ],
+              "inputs": [
+                5
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                5
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                6
+              ],
+              "inputs": [
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                9
+              ],
+              "inputs": [
+                9
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                9
+              ],
+              "bad": [],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            -2,
+            4,
+            5,
+            6,
+            9
+          ],
+          "runtimeGateAuthorized": false
+        }
+      ]
+    },
+    {
+      "version": "edited",
+      "goal": "noRaise",
+      "S": [
+        0,
+        5,
+        6
+      ],
+      "V": [
+        -2,
+        4,
+        9
+      ],
+      "J": [],
+      "globalStatus": "UNSAT",
+      "observations": [
+        {
+          "id": "constant",
+          "fibers": [
+            {
+              "label": [
+                "all"
+              ],
+              "inputs": [
+                -2,
+                0,
+                4,
+                5,
+                6,
+                9
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [
+                0,
+                5,
+                6
+              ],
+              "bad": [
+                -2,
+                4,
+                9
+              ],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMember",
+          "fibers": [
+            {
+              "label": [
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [],
+              "bad": [
+                -2,
+                4,
+                9
+              ],
+              "unknown": []
+            },
+            {
+              "label": [
+                true
+              ],
+              "inputs": [
+                0,
+                5,
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                0,
+                5,
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            0,
+            5,
+            6
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMemberAndZero",
+          "fibers": [
+            {
+              "label": [
+                false,
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [],
+              "bad": [
+                -2,
+                4,
+                9
+              ],
+              "unknown": []
+            },
+            {
+              "label": [
+                true,
+                false
+              ],
+              "inputs": [
+                5,
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                5,
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                true,
+                true
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                0
+              ],
+              "bad": [],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            0,
+            5,
+            6
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "exactInput",
+          "fibers": [
+            {
+              "label": [
+                -2
+              ],
+              "inputs": [
+                -2
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [],
+              "bad": [
+                -2
+              ],
+              "unknown": []
+            },
+            {
+              "label": [
+                0
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                0
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                4
+              ],
+              "inputs": [
+                4
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [],
+              "bad": [
+                4
+              ],
+              "unknown": []
+            },
+            {
+              "label": [
+                5
+              ],
+              "inputs": [
+                5
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                5
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                6
+              ],
+              "inputs": [
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                9
+              ],
+              "inputs": [
+                9
+              ],
+              "state": "HARD_BLOCK_CURRENT_QUALIFIED_BAD",
+              "good": [],
+              "bad": [
+                9
+              ],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            0,
+            5,
+            6
+          ],
+          "runtimeGateAuthorized": false
+        }
+      ]
+    },
+    {
+      "version": "edited",
+      "goal": "unguardedReturnNot99",
+      "S": [
+        0,
+        5,
+        6
+      ],
+      "V": [],
+      "J": [
+        -2,
+        4,
+        9
+      ],
+      "globalStatus": "UNKNOWN",
+      "observations": [
+        {
+          "id": "constant",
+          "fibers": [
+            {
+              "label": [
+                "all"
+              ],
+              "inputs": [
+                -2,
+                0,
+                4,
+                5,
+                6,
+                9
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [
+                0,
+                5,
+                6
+              ],
+              "bad": [],
+              "unknown": [
+                -2,
+                4,
+                9
+              ]
+            }
+          ],
+          "admittedInputs": [],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMember",
+          "fibers": [
+            {
+              "label": [
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                -2,
+                4,
+                9
+              ]
+            },
+            {
+              "label": [
+                true
+              ],
+              "inputs": [
+                0,
+                5,
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                0,
+                5,
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            0,
+            5,
+            6
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMemberAndZero",
+          "fibers": [
+            {
+              "label": [
+                false,
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                -2,
+                4,
+                9
+              ]
+            },
+            {
+              "label": [
+                true,
+                false
+              ],
+              "inputs": [
+                5,
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                5,
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                true,
+                true
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                0
+              ],
+              "bad": [],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            0,
+            5,
+            6
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "exactInput",
+          "fibers": [
+            {
+              "label": [
+                -2
+              ],
+              "inputs": [
+                -2
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                -2
+              ]
+            },
+            {
+              "label": [
+                0
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                0
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                4
+              ],
+              "inputs": [
+                4
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                4
+              ]
+            },
+            {
+              "label": [
+                5
+              ],
+              "inputs": [
+                5
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                5
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                6
+              ],
+              "inputs": [
+                6
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                6
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                9
+              ],
+              "inputs": [
+                9
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                9
+              ]
+            }
+          ],
+          "admittedInputs": [
+            0,
+            5,
+            6
+          ],
+          "runtimeGateAuthorized": false
+        }
+      ]
+    },
+    {
+      "version": "edited",
+      "goal": "unguardedExceptionNotSentinel",
+      "S": [
+        -2,
+        4,
+        9
+      ],
+      "V": [],
+      "J": [
+        0,
+        5,
+        6
+      ],
+      "globalStatus": "UNKNOWN",
+      "observations": [
+        {
+          "id": "constant",
+          "fibers": [
+            {
+              "label": [
+                "all"
+              ],
+              "inputs": [
+                -2,
+                0,
+                4,
+                5,
+                6,
+                9
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [
+                -2,
+                4,
+                9
+              ],
+              "bad": [],
+              "unknown": [
+                0,
+                5,
+                6
+              ]
+            }
+          ],
+          "admittedInputs": [],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMember",
+          "fibers": [
+            {
+              "label": [
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                -2,
+                4,
+                9
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                true
+              ],
+              "inputs": [
+                0,
+                5,
+                6
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                0,
+                5,
+                6
+              ]
+            }
+          ],
+          "admittedInputs": [
+            -2,
+            4,
+            9
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "inputMemberAndZero",
+          "fibers": [
+            {
+              "label": [
+                false,
+                false
+              ],
+              "inputs": [
+                -2,
+                4,
+                9
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                -2,
+                4,
+                9
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                true,
+                false
+              ],
+              "inputs": [
+                5,
+                6
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                5,
+                6
+              ]
+            },
+            {
+              "label": [
+                true,
+                true
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                0
+              ]
+            }
+          ],
+          "admittedInputs": [
+            -2,
+            4,
+            9
+          ],
+          "runtimeGateAuthorized": false
+        },
+        {
+          "id": "exactInput",
+          "fibers": [
+            {
+              "label": [
+                -2
+              ],
+              "inputs": [
+                -2
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                -2
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                0
+              ],
+              "inputs": [
+                0
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                0
+              ]
+            },
+            {
+              "label": [
+                4
+              ],
+              "inputs": [
+                4
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                4
+              ],
+              "bad": [],
+              "unknown": []
+            },
+            {
+              "label": [
+                5
+              ],
+              "inputs": [
+                5
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                5
+              ]
+            },
+            {
+              "label": [
+                6
+              ],
+              "inputs": [
+                6
+              ],
+              "state": "BLOCKED_PROOF_UNKNOWN",
+              "good": [],
+              "bad": [],
+              "unknown": [
+                6
+              ]
+            },
+            {
+              "label": [
+                9
+              ],
+              "inputs": [
+                9
+              ],
+              "state": "CERTIFIED_SAFE",
+              "good": [
+                9
+              ],
+              "bad": [],
+              "unknown": []
+            }
+          ],
+          "admittedInputs": [
+            -2,
+            4,
+            9
+          ],
+          "runtimeGateAuthorized": false
+        }
+      ]
+    }
+  ]
+}

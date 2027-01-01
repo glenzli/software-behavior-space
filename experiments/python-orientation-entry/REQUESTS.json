@@ -1,0 +1,538 @@
+{
+  "format": "sbs.python-orientation-entry-acceptance-requests/1",
+  "requirementsUnchangedAcrossSources": true,
+  "requirementIds": [
+    "exactTypedMap",
+    "noRaise",
+    "unguardedReturnNot99",
+    "unguardedExceptionNotSentinel"
+  ],
+  "original": {
+    "format": "sbs.assessment-current-batch/1",
+    "provider": "PYTHON_CURRENT_RAW_CALL",
+    "qualificationRequest": {
+      "caller": {
+        "contract": "ISOLATED_STANDARD_PYTHON_3_14_EXACT_INT_CALL_V1",
+        "id": "current-orientation-six",
+        "parameter": "libraw_orientation",
+        "values": [
+          -2,
+          0,
+          4,
+          5,
+          6,
+          9
+        ]
+      },
+      "entry": "_orientation",
+      "format": "sbs.python-raw-qualification-request/1",
+      "source": {
+        "file": "tools/raw-highlight-oracle/research_dng.py",
+        "language": "Python",
+        "sha256": "19cfee436df2a68f8acf497e06f0a4ef5c43dc02ed84ab346c9505a0386d3ed4"
+      }
+    },
+    "requirements": [
+      {
+        "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+        "forbidden": [
+          "and",
+          [
+            "not",
+            [
+              "and",
+              [
+                "eq",
+                [
+                  "read",
+                  "outcome",
+                  "kind"
+                ],
+                [
+                  "lit",
+                  "RETURN"
+                ]
+              ],
+              [
+                "eq",
+                [
+                  "read",
+                  "outcome",
+                  "type"
+                ],
+                [
+                  "lit",
+                  "int"
+                ]
+              ],
+              [
+                "contains",
+                [
+                  "lit",
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      5,
+                      8
+                    ],
+                    [
+                      6,
+                      6
+                    ]
+                  ]
+                ],
+                [
+                  "array",
+                  [
+                    "read",
+                    "params",
+                    "libraw_orientation"
+                  ],
+                  [
+                    "read",
+                    "outcome",
+                    "value"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "not",
+            [
+              "and",
+              [
+                "eq",
+                [
+                  "read",
+                  "outcome",
+                  "kind"
+                ],
+                [
+                  "lit",
+                  "RAISE"
+                ]
+              ],
+              [
+                "eq",
+                [
+                  "read",
+                  "outcome",
+                  "exception",
+                  "type"
+                ],
+                [
+                  "lit",
+                  "builtins.ValueError"
+                ]
+              ],
+              [
+                "contains",
+                [
+                  "lit",
+                  [
+                    [
+                      -2,
+                      "unsupported LibRaw orientation: -2"
+                    ],
+                    [
+                      4,
+                      "unsupported LibRaw orientation: 4"
+                    ],
+                    [
+                      9,
+                      "unsupported LibRaw orientation: 9"
+                    ]
+                  ]
+                ],
+                [
+                  "array",
+                  [
+                    "read",
+                    "params",
+                    "libraw_orientation"
+                  ],
+                  [
+                    "read",
+                    "outcome",
+                    "exception",
+                    "message"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "format": "sbs.assessment-completion-requirement/1",
+        "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+        "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+        "role": "independent exact orientation mapping and typed exceptional messages for six declared inputs"
+      },
+      {
+        "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+        "forbidden": [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "kind"
+          ],
+          [
+            "lit",
+            "RAISE"
+          ]
+        ],
+        "format": "sbs.assessment-completion-requirement/1",
+        "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+        "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+        "role": "independently require normal completion; exceptional outcomes are counterexamples"
+      },
+      {
+        "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+        "forbidden": [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "value"
+          ],
+          [
+            "lit",
+            99
+          ]
+        ],
+        "format": "sbs.assessment-completion-requirement/1",
+        "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+        "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+        "role": "independently require observed normal return value not equal to 99; exceptional missing observation remains unknown"
+      },
+      {
+        "format": "sbs.assessment-completion-requirement/1",
+        "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+        "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+        "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+        "role": "independent unguarded exception-message observation not equal to an unlisted sentinel; normal return lacks this observation",
+        "forbidden": [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "exception",
+            "message"
+          ],
+          [
+            "lit",
+            "__sbs_unlisted_message__"
+          ]
+        ]
+      }
+    ]
+  },
+  "edited": {
+    "format": "sbs.assessment-current-batch/1",
+    "provider": "PYTHON_CURRENT_RAW_CALL",
+    "qualificationRequest": {
+      "caller": {
+        "contract": "ISOLATED_STANDARD_PYTHON_3_14_EXACT_INT_CALL_V1",
+        "id": "current-orientation-six",
+        "parameter": "libraw_orientation",
+        "values": [
+          -2,
+          0,
+          4,
+          5,
+          6,
+          9
+        ]
+      },
+      "entry": "_orientation",
+      "format": "sbs.python-raw-qualification-request/1",
+      "source": {
+        "file": "tools/raw-highlight-oracle/research_dng.py",
+        "language": "Python",
+        "sha256": "8c04deb16977f15dbe6f2b4d1a0f3df4240fc7848dc55e7d51d460632e8f57ea"
+      }
+    },
+    "requirements": [
+      {
+        "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+        "forbidden": [
+          "and",
+          [
+            "not",
+            [
+              "and",
+              [
+                "eq",
+                [
+                  "read",
+                  "outcome",
+                  "kind"
+                ],
+                [
+                  "lit",
+                  "RETURN"
+                ]
+              ],
+              [
+                "eq",
+                [
+                  "read",
+                  "outcome",
+                  "type"
+                ],
+                [
+                  "lit",
+                  "int"
+                ]
+              ],
+              [
+                "contains",
+                [
+                  "lit",
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      5,
+                      8
+                    ],
+                    [
+                      6,
+                      6
+                    ]
+                  ]
+                ],
+                [
+                  "array",
+                  [
+                    "read",
+                    "params",
+                    "libraw_orientation"
+                  ],
+                  [
+                    "read",
+                    "outcome",
+                    "value"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "not",
+            [
+              "and",
+              [
+                "eq",
+                [
+                  "read",
+                  "outcome",
+                  "kind"
+                ],
+                [
+                  "lit",
+                  "RAISE"
+                ]
+              ],
+              [
+                "eq",
+                [
+                  "read",
+                  "outcome",
+                  "exception",
+                  "type"
+                ],
+                [
+                  "lit",
+                  "builtins.ValueError"
+                ]
+              ],
+              [
+                "contains",
+                [
+                  "lit",
+                  [
+                    [
+                      -2,
+                      "unsupported LibRaw orientation: -2"
+                    ],
+                    [
+                      4,
+                      "unsupported LibRaw orientation: 4"
+                    ],
+                    [
+                      9,
+                      "unsupported LibRaw orientation: 9"
+                    ]
+                  ]
+                ],
+                [
+                  "array",
+                  [
+                    "read",
+                    "params",
+                    "libraw_orientation"
+                  ],
+                  [
+                    "read",
+                    "outcome",
+                    "exception",
+                    "message"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "format": "sbs.assessment-completion-requirement/1",
+        "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+        "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+        "role": "independent exact orientation mapping and typed exceptional messages for six declared inputs"
+      },
+      {
+        "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+        "forbidden": [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "kind"
+          ],
+          [
+            "lit",
+            "RAISE"
+          ]
+        ],
+        "format": "sbs.assessment-completion-requirement/1",
+        "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+        "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+        "role": "independently require normal completion; exceptional outcomes are counterexamples"
+      },
+      {
+        "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+        "forbidden": [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "value"
+          ],
+          [
+            "lit",
+            99
+          ]
+        ],
+        "format": "sbs.assessment-completion-requirement/1",
+        "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+        "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+        "role": "independently require observed normal return value not equal to 99; exceptional missing observation remains unknown"
+      },
+      {
+        "format": "sbs.assessment-completion-requirement/1",
+        "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+        "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+        "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+        "role": "independent unguarded exception-message observation not equal to an unlisted sentinel; normal return lacks this observation",
+        "forbidden": [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "exception",
+            "message"
+          ],
+          [
+            "lit",
+            "__sbs_unlisted_message__"
+          ]
+        ]
+      }
+    ]
+  },
+  "preEntryObservationMenu": [
+    {
+      "id": "constant",
+      "source": "mathematical constant on declared input",
+      "labels": [
+        "all"
+      ]
+    },
+    {
+      "id": "inputMember",
+      "source": "declared input equality/membership only",
+      "expression": [
+        "contains",
+        [
+          "lit",
+          [
+            0,
+            5,
+            6
+          ]
+        ],
+        [
+          "read",
+          "params",
+          "libraw_orientation"
+        ]
+      ]
+    },
+    {
+      "id": "inputMemberAndZero",
+      "source": "product of declared input membership and equality only",
+      "expressions": [
+        [
+          "contains",
+          [
+            "lit",
+            [
+              0,
+              5,
+              6
+            ]
+          ],
+          [
+            "read",
+            "params",
+            "libraw_orientation"
+          ]
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "params",
+            "libraw_orientation"
+          ],
+          [
+            "lit",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "exactInput",
+      "source": "declared builtin int parameter only",
+      "expression": [
+        "read",
+        "params",
+        "libraw_orientation"
+      ]
+    }
+  ],
+  "forbiddenPreEntryLabels": [
+    "outcome.kind",
+    "outcome.value",
+    "outcome.exception.message",
+    "post-call source journal",
+    "physical owner identity"
+  ],
+  "runtimeGateAuthorized": false
+}
