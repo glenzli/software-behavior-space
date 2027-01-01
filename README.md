@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第三十八期 · 哪些状态不必进入行为空间](experiments/state-erasure/REPORT.md)** · [有限域消去资格](docs/state-erasure.md) · [投影核验入口](scripts/state_erasure.mjs) · [归档证书](experiments/state-erasure/receipts/proof.json)
 - **[第三十七期 · 只修一条证据分支，最坏费用可以不涨吗](experiments/strategy-rebind/REPORT.md)** · [策略修复与分支余量](docs/strategy-rebind.md) · [局部复验入口](scripts/strategy_rebind.py) · [归档证书](experiments/strategy-rebind/receipts/proof.json)
 - **[第三十六期 · 同一策略何时首次失去保障](experiments/horizon-rank/REPORT.md)** · [双时钟与最短秩](docs/horizon-rank.md) · [时域前沿入口](scripts/horizon_rank.py) · [归档证书](experiments/horizon-rank/receipts/proof.json)
 - **[第三十五期 · 新增答案，旧的下界还能用吗](experiments/readout-reuse/REPORT.md)** · [读数下界与紧边](docs/readout-reuse.md) · [旧证书复用入口](scripts/readout_reuse.py) · [归档证书](experiments/readout-reuse/receipts/proof.json)
@@ -51,6 +52,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 哪些状态不必进入行为空间
+
+固定 Wave 真实 C++ 头文件的单 owner、两读者槽、稳定对象身份与串行完成边界，逐一核对实际 1,402 条允许转移的前态、后态和返回值。完整 252 状态可以取商为 164 状态、1,002 条转移；三个过粗投影均有原件一动作反例。这里消去的是数学模型中的状态，不是生产代码里的退休对象所有权。
+
+```sh
+node --max-old-space-size=192 scripts/state_erasure.mjs --check experiments/state-erasure/receipts/proof.json
+```
+
+[第三十八期报告](experiments/state-erasure/REPORT.md)区分完整有限域、夹具不可用动作、AST 受限核验和真实原件回放。常规复验不用启动 Clang 或 Wave；生产并发、实际对象生命周期和内存收益仍是 UNKNOWN。
 
 ## 只修一条证据分支，最坏费用可以不涨吗
 

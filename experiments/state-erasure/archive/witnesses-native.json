@@ -1,0 +1,223 @@
+{
+  "forgetRetired": {
+    "prefixes": [
+      [
+        "acquire:0",
+        "publish:A",
+        "publish:A"
+      ],
+      [
+        "acquire:0",
+        "publish:B",
+        "publish:A"
+      ]
+    ],
+    "suffix": [
+      "publish:A"
+    ],
+    "nativeOutputs": [
+      true,
+      false
+    ],
+    "nativeRows": [
+      {
+        "before": {
+          "fuel": 1,
+          "current": "A",
+          "callback": "A",
+          "retired": [],
+          "readers": 1,
+          "slots": [
+            "N",
+            "X"
+          ]
+        },
+        "after": {
+          "fuel": 0,
+          "current": "A",
+          "callback": "A",
+          "retired": [],
+          "readers": 1,
+          "slots": [
+            "N",
+            "X"
+          ]
+        },
+        "out": true
+      },
+      {
+        "before": {
+          "fuel": 1,
+          "current": "A",
+          "callback": "A",
+          "retired": [
+            "B"
+          ],
+          "readers": 1,
+          "slots": [
+            "N",
+            "X"
+          ]
+        },
+        "after": {
+          "fuel": 0,
+          "current": "A",
+          "callback": "A",
+          "retired": [
+            "B"
+          ],
+          "readers": 1,
+          "slots": [
+            "N",
+            "X"
+          ]
+        },
+        "out": false
+      }
+    ]
+  },
+  "forgetBorrowedIdentity": {
+    "prefixes": [
+      [
+        "acquire:0",
+        "publish:A"
+      ],
+      [
+        "publish:A",
+        "acquire:0"
+      ]
+    ],
+    "suffix": [
+      "peek:0"
+    ],
+    "nativeOutputs": [
+      "N",
+      "A"
+    ],
+    "nativeRows": [
+      {
+        "before": {
+          "fuel": 2,
+          "current": "A",
+          "callback": "A",
+          "retired": [],
+          "readers": 1,
+          "slots": [
+            "N",
+            "X"
+          ]
+        },
+        "after": {
+          "fuel": 2,
+          "current": "A",
+          "callback": "A",
+          "retired": [],
+          "readers": 1,
+          "slots": [
+            "N",
+            "X"
+          ]
+        },
+        "out": "N"
+      },
+      {
+        "before": {
+          "fuel": 2,
+          "current": "A",
+          "callback": "A",
+          "retired": [],
+          "readers": 1,
+          "slots": [
+            "A",
+            "X"
+          ]
+        },
+        "after": {
+          "fuel": 2,
+          "current": "A",
+          "callback": "A",
+          "retired": [],
+          "readers": 1,
+          "slots": [
+            "A",
+            "X"
+          ]
+        },
+        "out": "A"
+      }
+    ]
+  },
+  "forgetCurrent": {
+    "prefixes": [
+      [
+        "acquire:0",
+        "publish:A"
+      ],
+      [
+        "acquire:0",
+        "publish:B"
+      ]
+    ],
+    "suffix": [
+      "publish:B"
+    ],
+    "nativeOutputs": [
+      false,
+      true
+    ],
+    "nativeRows": [
+      {
+        "before": {
+          "fuel": 2,
+          "current": "A",
+          "callback": "A",
+          "retired": [],
+          "readers": 1,
+          "slots": [
+            "N",
+            "X"
+          ]
+        },
+        "after": {
+          "fuel": 1,
+          "current": "B",
+          "callback": "B",
+          "retired": [
+            "A"
+          ],
+          "readers": 1,
+          "slots": [
+            "N",
+            "X"
+          ]
+        },
+        "out": false
+      },
+      {
+        "before": {
+          "fuel": 2,
+          "current": "B",
+          "callback": "B",
+          "retired": [],
+          "readers": 1,
+          "slots": [
+            "N",
+            "X"
+          ]
+        },
+        "after": {
+          "fuel": 1,
+          "current": "B",
+          "callback": "B",
+          "retired": [],
+          "readers": 1,
+          "slots": [
+            "N",
+            "X"
+          ]
+        },
+        "out": true
+      }
+    ]
+  }
+}

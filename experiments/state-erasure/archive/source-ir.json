@@ -1,0 +1,253 @@
+{
+  "format": "sbs.experimental-sc-boundary-ops/1",
+  "authority": "REVIEWED_TYPED_FRAGMENT",
+  "sourceSHA": "639210ea0fb3bff98c36f75cf378796ca79344388be4780fa89bae55968c83ec",
+  "path": "apps/desktop/src/playback_session_handoff.hpp",
+  "scope": "single owner, two reader slots, no overlap between whole methods, external shared owners A/B retained, stable distinct pointer identity, 3 publish calls maximum",
+  "liveRuntime": "UNKNOWN",
+  "producer": {
+    "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+    "stubSHA": "eda5c16e2b139ff51c73a51c463b7e19d8c6cd64fbb1e40f6fb65f4a5bfc8d9c",
+    "dependencies": {
+      "src/behavior/clang.mjs": "26e1435561826182f87e775df3a12d7f891b2bf4ec9d0ab2707ec5763bdd1f86",
+      "src/contracts/quotient.mjs": "55da0d196962042230d6ff6a8f7e14103334f4cd10c36c7786f95e9611c2d4da",
+      "src/behavior/difference.mjs": "2f216bb83665cb1c221b86f724fdcacb232a2c015561adad7862b4f474f1796c"
+    }
+  },
+  "fields": [
+    {
+      "name": "readers_",
+      "type": "std::atomic<std::uint32_t>",
+      "source": {
+        "start": 2310,
+        "end": 2348,
+        "line": 65,
+        "sha256": "b2bc120ef8d61c229cf9feba1686d9e717cd595a179b9ab03fb249c8834ceead"
+      }
+    },
+    {
+      "name": "callback_",
+      "type": "std::atomic<echo::audio::PlaybackStream *>",
+      "source": {
+        "start": 2354,
+        "end": 2414,
+        "line": 66,
+        "sha256": "ac06dab42b48b440a265def0a34cc7818194b6900e1dd4c4966c95c58c3bb3b9"
+      }
+    },
+    {
+      "name": "current_",
+      "type": "std::shared_ptr<echo::audio::PlaybackStream>",
+      "source": {
+        "start": 2420,
+        "end": 2473,
+        "line": 67,
+        "sha256": "391783de6e9f1b433132e67234e1fa2be57f31f783c310f52cef927eaa0cdfa0"
+      }
+    },
+    {
+      "name": "retired_",
+      "type": "std::vector<std::shared_ptr<echo::audio::PlaybackStream>>",
+      "source": {
+        "start": 2479,
+        "end": 2545,
+        "line": 68,
+        "sha256": "903673bcc649325b9abfcef107b21c1f7489a960314d671ca1248cbbf2640b37"
+      }
+    }
+  ],
+  "aliases": {
+    "owner": "reference to same owner; CXXCtorInitializer resolves owner parameter",
+    "pointerIdentity": "get returns current_.get; one stable object per symbol A/B"
+  },
+  "ops": {
+    "acquire": [
+      {
+        "op": "incReadersSC",
+        "source": {
+          "start": 608,
+          "end": 663,
+          "line": 20,
+          "sha256": "273cefabd96df6abe60abe60419caa8db6393b84488757ec414c610a031c22df"
+        },
+        "readsAndWrites": [
+          "owner_",
+          "readers_"
+        ]
+      },
+      {
+        "op": "borrowCallbackSC",
+        "source": {
+          "start": 677,
+          "end": 736,
+          "line": 21,
+          "sha256": "d5bb4a6ec18f7ce95dff174a1d9d386aed1391d83fb91d191ed4cb9861392823"
+        },
+        "readsAndWrites": [
+          "session_",
+          "owner_",
+          "callback_"
+        ]
+      }
+    ],
+    "release": [
+      {
+        "op": "decReadersSC",
+        "source": {
+          "start": 778,
+          "end": 833,
+          "line": 24,
+          "sha256": "9b41790a0460fe8e5d57403ed75c3d4af12ebd3b8549dcaf67bc941e5b199f90"
+        },
+        "readsAndWrites": [
+          "owner_",
+          "readers_"
+        ]
+      }
+    ],
+    "peek": [
+      {
+        "op": "returnBorrowedPointer",
+        "source": {
+          "start": 1009,
+          "end": 1024,
+          "line": 29,
+          "sha256": "c796ca97b02058e5a85996349c0cc7fa3f1bcd1d372a8a600700c87db1eb5d44"
+        },
+        "readsAndWrites": [
+          "session_"
+        ]
+      }
+    ],
+    "collect": [
+      {
+        "op": "ifReaderCountZero",
+        "source": {
+          "start": 2027,
+          "end": 2072,
+          "line": 57,
+          "sha256": "1b4377cf90a3c07fd13f395fac6b29eee45999d409a06e704cadc1dde4c57da7"
+        },
+        "readsAndWrites": [
+          "readers_"
+        ],
+        "then": [
+          {
+            "op": "clearRetired",
+            "source": {
+              "start": 2086,
+              "end": 2102,
+              "line": 58,
+              "sha256": "9b8e92652bf39a08d86a7dcba42ba61180091370711aa0950be5041788b27a88"
+            },
+            "readsAndWrites": [
+              "retired_"
+            ]
+          }
+        ]
+      },
+      {
+        "op": "returnRetiredEmpty",
+        "source": {
+          "start": 2112,
+          "end": 2135,
+          "line": 59,
+          "sha256": "293a5b337e6252292af61fe87bf7378c25c1a784afcf54643920763305b1e1a7"
+        },
+        "readsAndWrites": [
+          "retired_"
+        ]
+      }
+    ],
+    "publish": [
+      {
+        "op": "ifDifferentPointer",
+        "source": {
+          "start": 1470,
+          "end": 1489,
+          "line": 44,
+          "sha256": "7f4bec9a820c69f73b147c63cc23d48ffe952f860a8486adfe74e81b06a66575"
+        },
+        "readsAndWrites": [
+          "current_"
+        ],
+        "then": [
+          {
+            "op": "ifCurrentNonNull",
+            "source": {
+              "start": 1509,
+              "end": 1517,
+              "line": 45,
+              "sha256": "0af0517d7d5bc41bd8a35dd765b184ccd045cb8e239ce707f4c7bf8d090153a8"
+            },
+            "readsAndWrites": [
+              "current_"
+            ],
+            "then": [
+              {
+                "op": "retireCurrentMove",
+                "source": {
+                  "start": 1535,
+                  "end": 1574,
+                  "line": 46,
+                  "sha256": "4b73107dc05ad634fa896adfc958b5e1675c896088efc740d3316edd8ab757db"
+                },
+                "readsAndWrites": [
+                  "retired_",
+                  "current_"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "assignCurrentMove",
+            "source": {
+              "start": 1588,
+              "end": 1617,
+              "line": 47,
+              "sha256": "fc4be1739fa959957ac94f7217e9e26bf77874232046a2c4ac001ab4ec267e28"
+            },
+            "readsAndWrites": [
+              "current_"
+            ]
+          },
+          {
+            "op": "storeCurrentSC",
+            "source": {
+              "start": 1631,
+              "end": 1689,
+              "line": 48,
+              "sha256": "a566811642ff4491d25cbe7bc4a50f087b65b668cafc66c5ae4db537f3cd04e1"
+            },
+            "readsAndWrites": [
+              "callback_",
+              "current_"
+            ]
+          }
+        ]
+      },
+      {
+        "op": "callCollect",
+        "source": {
+          "start": 1709,
+          "end": 1732,
+          "line": 50,
+          "sha256": "f590a6088964570b9ae6c19dd4222efd99cabd0c5763cd48c018acef0c3b12a6"
+        },
+        "readsAndWrites": []
+      }
+    ]
+  },
+  "excluded": [
+    "interleaving between method statements",
+    "other writer/callback",
+    "shared_ptr ownership aliases or distinct control blocks for one pointee",
+    "allocation failures or destructor side effects",
+    "real audio execution",
+    "unsupported full C++ lowering"
+  ],
+  "genericLower": {
+    "status": "UNKNOWN",
+    "reason": "unsupported literal at byte 2345"
+  }
+}

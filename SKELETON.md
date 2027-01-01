@@ -252,3 +252,8 @@
 
 - [CLI](scripts/strategy_rebind.py)使用[明示合成的五世界](src/strategy_rebind/fixture.py)，固定来源、同一快照与只读查询，不以第三十四期的能力备选名字暗示真实运行主体。
 - [局部策略修复](src/strategy_rebind/local.py)复用已由原生 checker 验过的旧下界及上界索引，对照精确输入支持后仅重验变更子树；[证书](src/strategy_rebind/certificate.py)分开最坏费用、总费用参考及未知/反驳对照。见[数学条件](docs/strategy-rebind.md)、[报告](experiments/strategy-rebind/REPORT.md)、[专项测试](test/strategy_rebind/)。
+
+## 固定源码作用域内的状态消去
+
+- [CLI](scripts/state_erasure.mjs)由[归档准入](src/state_erasure/admission.mjs)固定实际头文件字节、AST、串行夹具与捕获收据。[源资格](src/state_erasure/source.mjs)复用现有 AST 前端，只核对受限类型、引用与操作链；通用语言语义未获证。
+- [逐边核验](src/state_erasure/finite.mjs)独立对照原始 before/after/return 和完整声明关系；[投影及见证](src/state_erasure/projections.mjs)复用已有最小商与区分器。[证书](src/state_erasure/certificate.mjs)绑定作用域、身份、时钟、工具与实际原件记录。见[数学条件](docs/state-erasure.md)、[报告](experiments/state-erasure/REPORT.md)和[专项测试](test/state-erasure.test.mjs)。生产并发、析构和真实内存效果不在本期证明的范围内。
