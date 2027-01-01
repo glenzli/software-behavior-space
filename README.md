@@ -6,6 +6,7 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 
 **[SBS 核心数学规范](docs/sbs-core-spec.md)**：四类核心对象、五种证书操作与严格的观察、约束、保障边界。
 
+- **[第四十八期 · 什么样的微步可以从局部结果时钟消去](experiments/weak-cut/REPORT.md)** · [观察与逐纤维弱提升](docs/weak-cut.md) · [有限提升核验入口](scripts/weak_cut.mjs) · [归档证书](experiments/weak-cut/receipts/proof.json)
 - **[第四十七期 · 忘不掉的那一点记忆究竟需要多少位](experiments/persistent-observer/REPORT.md)** · [持久观测与采样精度](docs/persistent-observer.md) · [覆盖核验入口](scripts/persistent_observer.mjs) · [归档证书](experiments/persistent-observer/receipts/proof.json)
 - **[第四十六期 · 同一个安全保证，究竟可以少检查多少](experiments/safety-benchmark/REPORT.md)** · [前缀安全、局部不变量与成本](docs/safety-benchmark.md) · [同目标复验入口](scripts/safety_benchmark.py) · [归档证书](experiments/safety-benchmark/receipts/proof.json)
 - **[第四十五期 · 忘掉的状态还能从历史找回来吗](experiments/incoming-window/REPORT.md)** · [可见窗口与持久记忆](docs/incoming-window.md) · [历史恢复入口](scripts/incoming_window.mjs) · [归档证书](experiments/incoming-window/receipts/proof.json)
@@ -63,6 +64,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 什么样的微步可以从局部结果时钟消去
+
+在固定 Rust 原子局部关系中，31状态66边归并为16状态32边，逐一核验12条隐藏中性边、54条直接可见边，以及每一个具体纤维成员的66条有限提升路径。同一可见局部结果词可能有不同的内部 C 读取历史和微步数，更强监视器不能沿用相同消去。
+
+```sh
+node --max-old-space-size=96 scripts/weak_cut.mjs --check experiments/weak-cut/receipts/proof.json
+```
+
+[第四十八期报告](experiments/weak-cut/REPORT.md)区分同资源、同代次及同一调用的前置控制证据，保留取消获胜的 OPEN 前缀与局部 RETURN 区别。这里只证明声明关系的有限可见词等同，没有建立真实策略、方法完成或物理计时保证。
 
 ## 忘不掉的那一点记忆究竟需要多少位
 

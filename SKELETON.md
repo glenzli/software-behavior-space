@@ -306,3 +306,8 @@
 
 - [CLI](scripts/persistent_observer.mjs)以[归档准入](src/persistent_observer/admission.mjs)复用 Wave、Storybook 固定已资格化关系、旧窗口证书及读数 DSL；[观测模型](src/persistent_observer/model.mjs)显式区分外部前后 q、初始化、输出时点、动作和返回是否隐藏。
 - [覆盖及共同输出下界](src/persistent_observer/cover.mjs)逐一核验供给覆盖的所有原边与两两可达见证；[同步历史](src/persistent_observer/determinacy.mjs)仅判定已知初始全历史的共同读数，不综合最小信念机器。[端点间隔](src/persistent_observer/gaps.mjs)独立建立有限长度的端点像，不宣称恢复中间事件；[证书](src/persistent_observer/certificate.mjs)区分来源、供给覆盖、下界与采样精度。见[数学条件](docs/persistent-observer.md)、[报告](experiments/persistent-observer/REPORT.md)、[专项测试](test/persistent-observer.test.mjs)。
+
+## 已资格化微步的可见局部结果与有限提升
+
+- [CLI](scripts/weak_cut.mjs)由[归档准入](src/weak_cut/admission.mjs)复用 Stage42 Rust 已资格化切片、旧条件 interleaving 证据和切片 BIL；[局部模型](src/weak_cut/model.mjs)保存同资源/代次/调用实例的单次前置退出 token，区分真实源行、局部结果和未获证尾部。
+- [逐纤维核验](src/weak_cut/lift.mjs)检查给定可见词接口的完整可达映射、隐藏中性、可见边和每个具体态的有限提升及残余变换，不寻找最小商或综合策略。[反例](src/weak_cut/controls.mjs)区分更强 C 读取观察、方法时钟、当前控制权及身份；[证书](src/weak_cut/certificate.mjs)绑定来源、作用域和见证，实际运行 UNKNOWN。见[数学条件](docs/weak-cut.md)、[报告](experiments/weak-cut/REPORT.md)、[专项测试](test/weak-cut.test.mjs)。
