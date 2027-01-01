@@ -1,0 +1,1479 @@
+{
+  "basis_pins": {
+    "aggregate-proof.json": "bf2182877ce9cce7eaeb75da37fde9cec4f0789af59e469854770b890b4e6fe9",
+    "aggregate-source.json": "b661ba7d31ca1d8c693640df7c9849c6b8497da2970041b7925ccf8bf8a8dcc9",
+    "aggregate-tail.mjs": "193745c9ba0a5a4214ccd37035329a65d11f3ca93b7e01cb760727de3645b32b",
+    "inventory-proof.json": "6fcbfc43216e521d9cd3a650725f9fdc016f25363eafbfe9d27f94fba9d781db",
+    "inventory.json": "01f910de99080253c3f546672411426dd3f0f20c95136b791b3a22ae6510bc41",
+    "inventory.mjs": "67b609b8e510ea1a5a0329682a9bdb5f12e043e9e29bbbca87b3282a3359cbd7"
+  },
+  "compiler": "6.0.3",
+  "generated_probe_sha256": "407f9bf82793c086820acfb890c96e391295daf0af957a7e4ea6f5390ba448f8",
+  "original_source_sha256": "a280da21fc3235dec3f6589a0c7b445074b78eac3b17f63c160c6866a5f20448",
+  "schema": "SBS.EvaluabilityVariantNative.1",
+  "scope": "isolated actual source and two private counterfactual source variants; not production tests/semantics or proof for arbitrary variants",
+  "source_pin": [
+    "src/music/midiCapture.ts",
+    "a280da21fc3235dec3f6589a0c7b445074b78eac3b17f63c160c6866a5f20448"
+  ],
+  "tail_sha256": "32b18f6946d923f0901dad43b129fa25066de71afcef5ce0d85dc6728b32e163",
+  "unchanged_method_span": {
+    "bytes": [
+      2192,
+      2386
+    ],
+    "kind": "MethodDeclaration",
+    "lines": [
+      52,
+      56
+    ],
+    "sha256": "8ca7f2bcfe7c0a369f05b357fbbb5dec4eef43693b6e7ea499324d626d1cd3d2"
+  },
+  "variants": {
+    "actual": {
+      "aggregate_ir": {
+        "args": {
+          "down": "bool",
+          "timeMs": "exact-int"
+        },
+        "assumptions": [
+          "ordinary fresh class receiver and same actual method dispatch; not mutated class/prototype/getters",
+          "array field same standard dense JS Array handle while action runs, standard push unchanged; no custom methods or reentry/throwing accessors",
+          "all numeric values exact finite safe integers and declared subtraction/range safe; limit>=0 and last\u2208[0,limit]",
+          "preexisting ordinary typed record elements may share identity; this action does not edit them; external alias observations require separate relation/closure, not hidden",
+          "bounded finite aggregate, allocation succeeds; exceptions/OOM/external callback and durable state not covered"
+        ],
+        "calls": [
+          {
+            "ir_sha256": "142e7dc34376f67c5c148fb68bf4f40eec56511b3f25abc844c18f0e5a4a5584",
+            "method": "position",
+            "source": {
+              "bytes": [
+                3429,
+                3450
+              ],
+              "kind": "CallExpression",
+              "lines": [
+                85,
+                85
+              ],
+              "sha256": "e0f1d8f2b715c716fdaa72515baf1428de0e3432be30613fc16eb97097ecc8eb"
+            }
+          }
+        ],
+        "dependencies": {
+          "position": "142e7dc34376f67c5c148fb68bf4f40eec56511b3f25abc844c18f0e5a4a5584"
+        },
+        "format": "SBS.OwnerAggregate.BIL.1",
+        "method": "sustain",
+        "program": [
+          {
+            "cond": {
+              "args": [
+                {
+                  "field": "down",
+                  "op": "arg",
+                  "source": {
+                    "bytes": [
+                      3307,
+                      3311
+                    ],
+                    "kind": "Identifier",
+                    "lines": [
+                      83,
+                      83
+                    ],
+                    "sha256": "908aec4512d80ff4fefb1970899091e9de8e734b36b8fdb7678e77dc092f6959"
+                  },
+                  "type": "bool"
+                },
+                {
+                  "field": "pedalDown",
+                  "op": "state",
+                  "source": {
+                    "bytes": [
+                      3316,
+                      3330
+                    ],
+                    "kind": "PropertyAccessExpression",
+                    "lines": [
+                      83,
+                      83
+                    ],
+                    "sha256": "4e77c3c010e317989acc66c738cb48dba984b787d2d8e9adbfbec731d6157073"
+                  },
+                  "type": "bool"
+                }
+              ],
+              "op": "eq",
+              "source": {
+                "bytes": [
+                  3307,
+                  3330
+                ],
+                "kind": "BinaryExpression",
+                "lines": [
+                  83,
+                  83
+                ],
+                "sha256": "75eaa81ccb94ca83cc72e0404db73584ea31b2e0c3bbf135a61227ebffed6706"
+              },
+              "type": "bool"
+            },
+            "op": "if",
+            "source": {
+              "bytes": [
+                3303,
+                3339
+              ],
+              "kind": "IfStatement",
+              "lines": [
+                83,
+                83
+              ],
+              "sha256": "a4a28f260e681e7972adb9c36bc32f2855bce35e997548e1ea4dc3b456de83d3"
+            },
+            "then": [
+              {
+                "op": "return_undefined",
+                "source": {
+                  "bytes": [
+                    3332,
+                    3339
+                  ],
+                  "kind": "ReturnStatement",
+                  "lines": [
+                    83,
+                    83
+                  ],
+                  "sha256": "8beaabe25ab7e0a80d1e25bada55a2f5a227101c2210eadf0b368d3c2be4a83f"
+                }
+              }
+            ]
+          },
+          {
+            "effect_region": "owner-local-slot",
+            "field": "pedalDown",
+            "op": "write_owner_slot",
+            "source": {
+              "bytes": [
+                3344,
+                3366
+              ],
+              "kind": "ExpressionStatement",
+              "lines": [
+                84,
+                84
+              ],
+              "sha256": "e33eb1dd56563c3128401a2a8f7458a1d06aac252aaf822f1eaa4583416cefc1"
+            },
+            "value": {
+              "field": "down",
+              "op": "arg",
+              "source": {
+                "bytes": [
+                  3361,
+                  3365
+                ],
+                "kind": "Identifier",
+                "lines": [
+                  84,
+                  84
+                ],
+                "sha256": "908aec4512d80ff4fefb1970899091e9de8e734b36b8fdb7678e77dc092f6959"
+              },
+              "type": "bool"
+            }
+          },
+          {
+            "cond": {
+              "args": [
+                {
+                  "field": "startedAt",
+                  "op": "state",
+                  "source": {
+                    "bytes": [
+                      3375,
+                      3389
+                    ],
+                    "kind": "PropertyAccessExpression",
+                    "lines": [
+                      85,
+                      85
+                    ],
+                    "sha256": "239f03bd50eea5688bd1ea9bcced3944f6498c61fef96c7056ca2e91a043264e"
+                  },
+                  "type": "option-int"
+                },
+                {
+                  "op": "undefined",
+                  "source": {
+                    "bytes": [
+                      3394,
+                      3403
+                    ],
+                    "kind": "Identifier",
+                    "lines": [
+                      85,
+                      85
+                    ],
+                    "sha256": "eb045d78d273107348b0300c01d29b7552d622abbc6faf81b3ec55359aa9950c"
+                  },
+                  "type": "undefined"
+                }
+              ],
+              "op": "neq",
+              "source": {
+                "bytes": [
+                  3375,
+                  3403
+                ],
+                "kind": "BinaryExpression",
+                "lines": [
+                  85,
+                  85
+                ],
+                "sha256": "f7af6fd2da1b5bd22b90476f7e7604be8c9ee00fd920b69c88fcd200f3f39924"
+              },
+              "type": "bool"
+            },
+            "op": "if",
+            "source": {
+              "bytes": [
+                3371,
+                3460
+              ],
+              "kind": "IfStatement",
+              "lines": [
+                85,
+                85
+              ],
+              "sha256": "67d32b6d9d63858dea45b29258cdc5a6323aa47327fcf0147b61a0b49cfc18e7"
+            },
+            "then": [
+              {
+                "alias_obligation": "standard dense ordinary array; provided ownership/alias contract; no overridden push/proxy/accessors/reentrancy",
+                "effect_region": "owner-local-referent",
+                "evaluation_order": [
+                  "receiver-handle+standard-method lookup (admitted effect-free)",
+                  "evaluate arguments/field expressions left-to-right",
+                  "append after successful argument evaluation"
+                ],
+                "field": "pedal",
+                "op": "append_owner_array",
+                "source": {
+                  "bytes": [
+                    3405,
+                    3460
+                  ],
+                  "kind": "ExpressionStatement",
+                  "lines": [
+                    85,
+                    85
+                  ],
+                  "sha256": "ff3a6499b90dc42d9d9e8fc43671382a319a58002daa22754b82cf8143df24b9"
+                },
+                "value": {
+                  "allocation_region": "owner element candidate after publication into local aggregate",
+                  "fields": [
+                    {
+                      "field": "time",
+                      "source": {
+                        "bytes": [
+                          3423,
+                          3450
+                        ],
+                        "kind": "PropertyAssignment",
+                        "lines": [
+                          85,
+                          85
+                        ],
+                        "sha256": "a445209df5d9c6d9ad2ff1133b614d21c702e269ea5c25356bd18863ba6cafea"
+                      },
+                      "value": {
+                        "args": [
+                          {
+                            "field": "timeMs",
+                            "op": "arg",
+                            "source": {
+                              "bytes": [
+                                3443,
+                                3449
+                              ],
+                              "kind": "Identifier",
+                              "lines": [
+                                85,
+                                85
+                              ],
+                              "sha256": "84905041ca03a705cea998781d3b1c734e3500fe73132f0c3b7353543c59537c"
+                            },
+                            "type": "exact-int"
+                          }
+                        ],
+                        "cut": "value+owner-local writes; opaque external/durable effects not admitted",
+                        "dependency_ir_sha256": "142e7dc34376f67c5c148fb68bf4f40eec56511b3f25abc844c18f0e5a4a5584",
+                        "op": "call_qualified_owner",
+                        "source": {
+                          "bytes": [
+                            3429,
+                            3450
+                          ],
+                          "kind": "CallExpression",
+                          "lines": [
+                            85,
+                            85
+                          ],
+                          "sha256": "e0f1d8f2b715c716fdaa72515baf1428de0e3432be30613fc16eb97097ecc8eb"
+                        },
+                        "target": "position",
+                        "type": "exact-int"
+                      }
+                    },
+                    {
+                      "field": "down",
+                      "source": {
+                        "bytes": [
+                          3452,
+                          3456
+                        ],
+                        "kind": "ShorthandPropertyAssignment",
+                        "lines": [
+                          85,
+                          85
+                        ],
+                        "sha256": "908aec4512d80ff4fefb1970899091e9de8e734b36b8fdb7678e77dc092f6959"
+                      },
+                      "value": {
+                        "field": "down",
+                        "op": "arg",
+                        "source": {
+                          "bytes": [
+                            3452,
+                            3456
+                          ],
+                          "kind": "Identifier",
+                          "lines": [
+                            85,
+                            85
+                          ],
+                          "sha256": "908aec4512d80ff4fefb1970899091e9de8e734b36b8fdb7678e77dc092f6959"
+                        },
+                        "type": "bool"
+                      }
+                    }
+                  ],
+                  "op": "allocate_record",
+                  "source": {
+                    "bytes": [
+                      3421,
+                      3458
+                    ],
+                    "kind": "ObjectLiteralExpression",
+                    "lines": [
+                      85,
+                      85
+                    ],
+                    "sha256": "e449308706e5a5204f736af59b4180ddce0c4dfc2fb45544f6ad99ea1a676e44"
+                  },
+                  "type": "fresh-plain-record"
+                }
+              }
+            ]
+          },
+          {
+            "implicit": true,
+            "op": "return_undefined",
+            "source": {
+              "bytes": [
+                3297,
+                3464
+              ],
+              "kind": "Block",
+              "lines": [
+                82,
+                86
+              ],
+              "sha256": "0e83cb1c0b8f34106dc9e1fadfdb28dbd37e7f640544a5f24a9d240c8a17ac22"
+            }
+          }
+        ],
+        "schemas": {
+          "pedal": {
+            "allocation": "fresh array at constructor under admitted standard JS class initialization",
+            "declared_interface": "MidiTake",
+            "declared_member": "pedal",
+            "element_schema": [
+              {
+                "field": "time",
+                "source": {
+                  "bytes": [
+                    1612,
+                    1625
+                  ],
+                  "kind": "PropertySignature",
+                  "lines": [
+                    35,
+                    35
+                  ],
+                  "sha256": "03dec3cc81eef55e706343ee414f3d626d4c7942c941e4e301ce5f322784de35"
+                },
+                "type": "exact-int"
+              },
+              {
+                "field": "down",
+                "source": {
+                  "bytes": [
+                    1626,
+                    1639
+                  ],
+                  "kind": "PropertySignature",
+                  "lines": [
+                    35,
+                    35
+                  ],
+                  "sha256": "374ad9e234268fd234e3a04fae53d5f8f650a884b4c0d47aa73f074a62557290"
+                },
+                "type": "bool"
+              }
+            ],
+            "field": "pedal",
+            "member_source": {
+              "bytes": [
+                1603,
+                1644
+              ],
+              "kind": "PropertySignature",
+              "lines": [
+                35,
+                35
+              ],
+              "sha256": "9e87872e9deb7e70430f43b9bc3ed89f71a46195ad736d97fe008477d9c941db"
+            },
+            "source": {
+              "bytes": [
+                1895,
+                1942
+              ],
+              "kind": "PropertyDeclaration",
+              "lines": [
+                45,
+                45
+              ],
+              "sha256": "f5bd645ad910c7f2e3a2459963162bab5b1c28a43f8466ece415d46ab7b0b70c"
+            }
+          }
+        },
+        "source": {
+          "bytes": [
+            3258,
+            3464
+          ],
+          "kind": "MethodDeclaration",
+          "lines": [
+            82,
+            86
+          ],
+          "sha256": "5075cbb76ac86f17a5c1c9b702a9253782970ca9166dc9e3ccda057f408497a9"
+        },
+        "storage_fields": {
+          "last": "exact-int",
+          "limitMs": "exact-int",
+          "pedalDown": "bool",
+          "startedAt": "option-int"
+        }
+      },
+      "aggregate_lowering": "ADMITTED_FRAGMENT_CANDIDATE",
+      "facet": "actual",
+      "isolated_js_sha256": "a18eaa30c3988113ed9f335d67c0edcf7aa3f4642334da1af357134d96797dce",
+      "native_source_sha256": "9510c2329f199cc129b383a956b0556ddbff3f2615055934b458e4e25ad9cc21",
+      "probes": [
+        {
+          "after": {
+            "capacity": 2,
+            "last": 0,
+            "pedal": [],
+            "pedalDown": false
+          },
+          "id": "duplicate_clock_advance",
+          "input": {
+            "down": false,
+            "id": "duplicate_clock_advance",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": 0,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        },
+        {
+          "after": {
+            "capacity": 2,
+            "last": 1,
+            "pedal": [
+              [
+                1,
+                true
+              ]
+            ],
+            "pedalDown": true
+          },
+          "id": "normal_changed_control",
+          "input": {
+            "down": true,
+            "id": "normal_changed_control",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": 0,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        },
+        {
+          "after": {
+            "capacity": 2,
+            "last": 0,
+            "pedal": [],
+            "pedalDown": false
+          },
+          "id": "duplicate_unstarted_control",
+          "input": {
+            "down": false,
+            "id": "duplicate_unstarted_control",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": null,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        }
+      ],
+      "qualification_scope": "actual pinned source isolated class",
+      "scalar_ir": {
+        "args": [
+          "timeMs"
+        ],
+        "assumptions": [
+          "ordinary exact supplied JS integers; option undefined independent",
+          "actual receiver and standard globals Math.min/max unmodified; no accessor override, proxy or arbitrary external mutation during method",
+          "no claim JS numbers beyond admitted finite integer box"
+        ],
+        "format": "SBS.OwnedScalar.BIL.1",
+        "method": "position",
+        "program": [
+          {
+            "cond": [
+              "eq",
+              [
+                "state",
+                "startedAt"
+              ],
+              [
+                "undefined"
+              ]
+            ],
+            "op": "if",
+            "source": {
+              "bytes": [
+                2231,
+                2274
+              ],
+              "kind": "IfStatement",
+              "lines": [
+                53,
+                53
+              ],
+              "sha256": "77709cb19461866ea6907eac0a7cff26786ce236cc8e9564f49490b8314821ff"
+            },
+            "then": [
+              {
+                "op": "return",
+                "source": {
+                  "bytes": [
+                    2265,
+                    2274
+                  ],
+                  "kind": "ReturnStatement",
+                  "lines": [
+                    53,
+                    53
+                  ],
+                  "sha256": "6be2e46a3d0765fd4d08def164c35b75afcc481db6fd11cc5118c4e2c20b634d"
+                },
+                "value": [
+                  "int",
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "field": "last",
+            "op": "assign",
+            "source": {
+              "bytes": [
+                2279,
+                2360
+              ],
+              "kind": "ExpressionStatement",
+              "lines": [
+                54,
+                54
+              ],
+              "sha256": "0720f4712e416a58e786d2127b90c41ef29ecab0aa5b0ff6bef3aea668bec3d2"
+            },
+            "value": [
+              "min",
+              [
+                "state",
+                "limitMs"
+              ],
+              [
+                "max",
+                [
+                  "state",
+                  "last"
+                ],
+                [
+                  "sub",
+                  [
+                    "arg",
+                    "timeMs"
+                  ],
+                  [
+                    "state",
+                    "startedAt"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "op": "return",
+            "source": {
+              "bytes": [
+                2365,
+                2382
+              ],
+              "kind": "ReturnStatement",
+              "lines": [
+                55,
+                55
+              ],
+              "sha256": "d5f0006eca50507ebf60b7530dbe230d01f0b883ea6a80da3c31ae483f3c9d99"
+            },
+            "value": [
+              "state",
+              "last"
+            ]
+          }
+        ],
+        "source": {
+          "bytes": [
+            2192,
+            2386
+          ],
+          "kind": "MethodDeclaration",
+          "lines": [
+            52,
+            56
+          ],
+          "sha256": "8ca7f2bcfe7c0a369f05b357fbbb5dec4eef43693b6e7ea499324d626d1cd3d2"
+        }
+      },
+      "source_sha256": "a280da21fc3235dec3f6589a0c7b445074b78eac3b17f63c160c6866a5f20448"
+    },
+    "clock_only_duplicate": {
+      "aggregate_lowering": "UNKNOWN",
+      "facet": "clock_only_duplicate",
+      "isolated_js_sha256": "9b9396ac6d08fe660dcf3d429946b7f195831369036a0684e9fc6308dca49b9e",
+      "native_source_sha256": "68fcd98f647314edbd135b2c65d0664544eb4e320af669598dae90281750d0ae",
+      "probes": [
+        {
+          "after": {
+            "capacity": 2,
+            "last": 1,
+            "pedal": [],
+            "pedalDown": false
+          },
+          "id": "duplicate_clock_advance",
+          "input": {
+            "down": false,
+            "id": "duplicate_clock_advance",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": 0,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        },
+        {
+          "after": {
+            "capacity": 2,
+            "last": 1,
+            "pedal": [
+              [
+                1,
+                true
+              ]
+            ],
+            "pedalDown": true
+          },
+          "id": "normal_changed_control",
+          "input": {
+            "down": true,
+            "id": "normal_changed_control",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": 0,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        },
+        {
+          "after": {
+            "capacity": 2,
+            "last": 0,
+            "pedal": [],
+            "pedalDown": false
+          },
+          "id": "duplicate_unstarted_control",
+          "input": {
+            "down": false,
+            "id": "duplicate_unstarted_control",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": null,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        }
+      ],
+      "qualification_scope": "private counterfactual actual source plus stated exact single-site edit; no application changes",
+      "scalar_ir": {
+        "args": [
+          "timeMs"
+        ],
+        "assumptions": [
+          "ordinary exact supplied JS integers; option undefined independent",
+          "actual receiver and standard globals Math.min/max unmodified; no accessor override, proxy or arbitrary external mutation during method",
+          "no claim JS numbers beyond admitted finite integer box"
+        ],
+        "format": "SBS.OwnedScalar.BIL.1",
+        "method": "position",
+        "program": [
+          {
+            "cond": [
+              "eq",
+              [
+                "state",
+                "startedAt"
+              ],
+              [
+                "undefined"
+              ]
+            ],
+            "op": "if",
+            "source": {
+              "bytes": [
+                2231,
+                2274
+              ],
+              "kind": "IfStatement",
+              "lines": [
+                53,
+                53
+              ],
+              "sha256": "77709cb19461866ea6907eac0a7cff26786ce236cc8e9564f49490b8314821ff"
+            },
+            "then": [
+              {
+                "op": "return",
+                "source": {
+                  "bytes": [
+                    2265,
+                    2274
+                  ],
+                  "kind": "ReturnStatement",
+                  "lines": [
+                    53,
+                    53
+                  ],
+                  "sha256": "6be2e46a3d0765fd4d08def164c35b75afcc481db6fd11cc5118c4e2c20b634d"
+                },
+                "value": [
+                  "int",
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "field": "last",
+            "op": "assign",
+            "source": {
+              "bytes": [
+                2279,
+                2360
+              ],
+              "kind": "ExpressionStatement",
+              "lines": [
+                54,
+                54
+              ],
+              "sha256": "0720f4712e416a58e786d2127b90c41ef29ecab0aa5b0ff6bef3aea668bec3d2"
+            },
+            "value": [
+              "min",
+              [
+                "state",
+                "limitMs"
+              ],
+              [
+                "max",
+                [
+                  "state",
+                  "last"
+                ],
+                [
+                  "sub",
+                  [
+                    "arg",
+                    "timeMs"
+                  ],
+                  [
+                    "state",
+                    "startedAt"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "op": "return",
+            "source": {
+              "bytes": [
+                2365,
+                2382
+              ],
+              "kind": "ReturnStatement",
+              "lines": [
+                55,
+                55
+              ],
+              "sha256": "d5f0006eca50507ebf60b7530dbe230d01f0b883ea6a80da3c31ae483f3c9d99"
+            },
+            "value": [
+              "state",
+              "last"
+            ]
+          }
+        ],
+        "source": {
+          "bytes": [
+            2192,
+            2386
+          ],
+          "kind": "MethodDeclaration",
+          "lines": [
+            52,
+            56
+          ],
+          "sha256": "8ca7f2bcfe7c0a369f05b357fbbb5dec4eef43693b6e7ea499324d626d1cd3d2"
+        }
+      },
+      "source_sha256": "4e9b36f9e153e50b40adde353d846cd62d25c1576dc808be7944e809be738957",
+      "unknown_reason": "unknown aggregation target"
+    },
+    "delete_duplicate_guard": {
+      "aggregate_ir": {
+        "args": {
+          "down": "bool",
+          "timeMs": "exact-int"
+        },
+        "assumptions": [
+          "ordinary fresh class receiver and same actual method dispatch; not mutated class/prototype/getters",
+          "array field same standard dense JS Array handle while action runs, standard push unchanged; no custom methods or reentry/throwing accessors",
+          "all numeric values exact finite safe integers and declared subtraction/range safe; limit>=0 and last\u2208[0,limit]",
+          "preexisting ordinary typed record elements may share identity; this action does not edit them; external alias observations require separate relation/closure, not hidden",
+          "bounded finite aggregate, allocation succeeds; exceptions/OOM/external callback and durable state not covered"
+        ],
+        "calls": [
+          {
+            "ir_sha256": "142e7dc34376f67c5c148fb68bf4f40eec56511b3f25abc844c18f0e5a4a5584",
+            "method": "position",
+            "source": {
+              "bytes": [
+                3441,
+                3462
+              ],
+              "kind": "CallExpression",
+              "lines": [
+                85,
+                85
+              ],
+              "sha256": "e0f1d8f2b715c716fdaa72515baf1428de0e3432be30613fc16eb97097ecc8eb"
+            }
+          }
+        ],
+        "dependencies": {
+          "position": "142e7dc34376f67c5c148fb68bf4f40eec56511b3f25abc844c18f0e5a4a5584"
+        },
+        "format": "SBS.OwnerAggregate.BIL.1",
+        "method": "sustain",
+        "program": [
+          {
+            "effect_region": "owner-local-slot",
+            "field": "pedalDown",
+            "op": "write_owner_slot",
+            "source": {
+              "bytes": [
+                3356,
+                3378
+              ],
+              "kind": "ExpressionStatement",
+              "lines": [
+                84,
+                84
+              ],
+              "sha256": "e33eb1dd56563c3128401a2a8f7458a1d06aac252aaf822f1eaa4583416cefc1"
+            },
+            "value": {
+              "field": "down",
+              "op": "arg",
+              "source": {
+                "bytes": [
+                  3373,
+                  3377
+                ],
+                "kind": "Identifier",
+                "lines": [
+                  84,
+                  84
+                ],
+                "sha256": "908aec4512d80ff4fefb1970899091e9de8e734b36b8fdb7678e77dc092f6959"
+              },
+              "type": "bool"
+            }
+          },
+          {
+            "cond": {
+              "args": [
+                {
+                  "field": "startedAt",
+                  "op": "state",
+                  "source": {
+                    "bytes": [
+                      3387,
+                      3401
+                    ],
+                    "kind": "PropertyAccessExpression",
+                    "lines": [
+                      85,
+                      85
+                    ],
+                    "sha256": "239f03bd50eea5688bd1ea9bcced3944f6498c61fef96c7056ca2e91a043264e"
+                  },
+                  "type": "option-int"
+                },
+                {
+                  "op": "undefined",
+                  "source": {
+                    "bytes": [
+                      3406,
+                      3415
+                    ],
+                    "kind": "Identifier",
+                    "lines": [
+                      85,
+                      85
+                    ],
+                    "sha256": "eb045d78d273107348b0300c01d29b7552d622abbc6faf81b3ec55359aa9950c"
+                  },
+                  "type": "undefined"
+                }
+              ],
+              "op": "neq",
+              "source": {
+                "bytes": [
+                  3387,
+                  3415
+                ],
+                "kind": "BinaryExpression",
+                "lines": [
+                  85,
+                  85
+                ],
+                "sha256": "f7af6fd2da1b5bd22b90476f7e7604be8c9ee00fd920b69c88fcd200f3f39924"
+              },
+              "type": "bool"
+            },
+            "op": "if",
+            "source": {
+              "bytes": [
+                3383,
+                3472
+              ],
+              "kind": "IfStatement",
+              "lines": [
+                85,
+                85
+              ],
+              "sha256": "67d32b6d9d63858dea45b29258cdc5a6323aa47327fcf0147b61a0b49cfc18e7"
+            },
+            "then": [
+              {
+                "alias_obligation": "standard dense ordinary array; provided ownership/alias contract; no overridden push/proxy/accessors/reentrancy",
+                "effect_region": "owner-local-referent",
+                "evaluation_order": [
+                  "receiver-handle+standard-method lookup (admitted effect-free)",
+                  "evaluate arguments/field expressions left-to-right",
+                  "append after successful argument evaluation"
+                ],
+                "field": "pedal",
+                "op": "append_owner_array",
+                "source": {
+                  "bytes": [
+                    3417,
+                    3472
+                  ],
+                  "kind": "ExpressionStatement",
+                  "lines": [
+                    85,
+                    85
+                  ],
+                  "sha256": "ff3a6499b90dc42d9d9e8fc43671382a319a58002daa22754b82cf8143df24b9"
+                },
+                "value": {
+                  "allocation_region": "owner element candidate after publication into local aggregate",
+                  "fields": [
+                    {
+                      "field": "time",
+                      "source": {
+                        "bytes": [
+                          3435,
+                          3462
+                        ],
+                        "kind": "PropertyAssignment",
+                        "lines": [
+                          85,
+                          85
+                        ],
+                        "sha256": "a445209df5d9c6d9ad2ff1133b614d21c702e269ea5c25356bd18863ba6cafea"
+                      },
+                      "value": {
+                        "args": [
+                          {
+                            "field": "timeMs",
+                            "op": "arg",
+                            "source": {
+                              "bytes": [
+                                3455,
+                                3461
+                              ],
+                              "kind": "Identifier",
+                              "lines": [
+                                85,
+                                85
+                              ],
+                              "sha256": "84905041ca03a705cea998781d3b1c734e3500fe73132f0c3b7353543c59537c"
+                            },
+                            "type": "exact-int"
+                          }
+                        ],
+                        "cut": "value+owner-local writes; opaque external/durable effects not admitted",
+                        "dependency_ir_sha256": "142e7dc34376f67c5c148fb68bf4f40eec56511b3f25abc844c18f0e5a4a5584",
+                        "op": "call_qualified_owner",
+                        "source": {
+                          "bytes": [
+                            3441,
+                            3462
+                          ],
+                          "kind": "CallExpression",
+                          "lines": [
+                            85,
+                            85
+                          ],
+                          "sha256": "e0f1d8f2b715c716fdaa72515baf1428de0e3432be30613fc16eb97097ecc8eb"
+                        },
+                        "target": "position",
+                        "type": "exact-int"
+                      }
+                    },
+                    {
+                      "field": "down",
+                      "source": {
+                        "bytes": [
+                          3464,
+                          3468
+                        ],
+                        "kind": "ShorthandPropertyAssignment",
+                        "lines": [
+                          85,
+                          85
+                        ],
+                        "sha256": "908aec4512d80ff4fefb1970899091e9de8e734b36b8fdb7678e77dc092f6959"
+                      },
+                      "value": {
+                        "field": "down",
+                        "op": "arg",
+                        "source": {
+                          "bytes": [
+                            3464,
+                            3468
+                          ],
+                          "kind": "Identifier",
+                          "lines": [
+                            85,
+                            85
+                          ],
+                          "sha256": "908aec4512d80ff4fefb1970899091e9de8e734b36b8fdb7678e77dc092f6959"
+                        },
+                        "type": "bool"
+                      }
+                    }
+                  ],
+                  "op": "allocate_record",
+                  "source": {
+                    "bytes": [
+                      3433,
+                      3470
+                    ],
+                    "kind": "ObjectLiteralExpression",
+                    "lines": [
+                      85,
+                      85
+                    ],
+                    "sha256": "e449308706e5a5204f736af59b4180ddce0c4dfc2fb45544f6ad99ea1a676e44"
+                  },
+                  "type": "fresh-plain-record"
+                }
+              }
+            ]
+          },
+          {
+            "implicit": true,
+            "op": "return_undefined",
+            "source": {
+              "bytes": [
+                3297,
+                3476
+              ],
+              "kind": "Block",
+              "lines": [
+                82,
+                86
+              ],
+              "sha256": "f2dc935491b00237f3df7cee782541b43290dbc73267f7f1c977b5958d4a1dee"
+            }
+          }
+        ],
+        "schemas": {
+          "pedal": {
+            "allocation": "fresh array at constructor under admitted standard JS class initialization",
+            "declared_interface": "MidiTake",
+            "declared_member": "pedal",
+            "element_schema": [
+              {
+                "field": "time",
+                "source": {
+                  "bytes": [
+                    1612,
+                    1625
+                  ],
+                  "kind": "PropertySignature",
+                  "lines": [
+                    35,
+                    35
+                  ],
+                  "sha256": "03dec3cc81eef55e706343ee414f3d626d4c7942c941e4e301ce5f322784de35"
+                },
+                "type": "exact-int"
+              },
+              {
+                "field": "down",
+                "source": {
+                  "bytes": [
+                    1626,
+                    1639
+                  ],
+                  "kind": "PropertySignature",
+                  "lines": [
+                    35,
+                    35
+                  ],
+                  "sha256": "374ad9e234268fd234e3a04fae53d5f8f650a884b4c0d47aa73f074a62557290"
+                },
+                "type": "bool"
+              }
+            ],
+            "field": "pedal",
+            "member_source": {
+              "bytes": [
+                1603,
+                1644
+              ],
+              "kind": "PropertySignature",
+              "lines": [
+                35,
+                35
+              ],
+              "sha256": "9e87872e9deb7e70430f43b9bc3ed89f71a46195ad736d97fe008477d9c941db"
+            },
+            "source": {
+              "bytes": [
+                1895,
+                1942
+              ],
+              "kind": "PropertyDeclaration",
+              "lines": [
+                45,
+                45
+              ],
+              "sha256": "f5bd645ad910c7f2e3a2459963162bab5b1c28a43f8466ece415d46ab7b0b70c"
+            }
+          }
+        },
+        "source": {
+          "bytes": [
+            3258,
+            3476
+          ],
+          "kind": "MethodDeclaration",
+          "lines": [
+            82,
+            86
+          ],
+          "sha256": "3708c897ab9b057f53364ddf17e2bbe2dea00dd0e9eda4c8711a2a71152ebbf1"
+        },
+        "storage_fields": {
+          "last": "exact-int",
+          "limitMs": "exact-int",
+          "pedalDown": "bool",
+          "startedAt": "option-int"
+        }
+      },
+      "aggregate_lowering": "ADMITTED_FRAGMENT_CANDIDATE",
+      "facet": "delete_duplicate_guard",
+      "isolated_js_sha256": "8cc84b8e3365b421811788a149f3d00464421a3a79fb39ca75ef09ad1d5a6f59",
+      "native_source_sha256": "3bcefe89e910f79429a8354cb681c16ee19de3320038f333d7c072ac2dbd307c",
+      "probes": [
+        {
+          "after": {
+            "capacity": 2,
+            "last": 1,
+            "pedal": [
+              [
+                1,
+                false
+              ]
+            ],
+            "pedalDown": false
+          },
+          "id": "duplicate_clock_advance",
+          "input": {
+            "down": false,
+            "id": "duplicate_clock_advance",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": 0,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        },
+        {
+          "after": {
+            "capacity": 2,
+            "last": 1,
+            "pedal": [
+              [
+                1,
+                true
+              ]
+            ],
+            "pedalDown": true
+          },
+          "id": "normal_changed_control",
+          "input": {
+            "down": true,
+            "id": "normal_changed_control",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": 0,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        },
+        {
+          "after": {
+            "capacity": 2,
+            "last": 0,
+            "pedal": [],
+            "pedalDown": false
+          },
+          "id": "duplicate_unstarted_control",
+          "input": {
+            "down": false,
+            "id": "duplicate_unstarted_control",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": null,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        }
+      ],
+      "qualification_scope": "private counterfactual actual source plus stated exact single-site edit; no application changes",
+      "scalar_ir": {
+        "args": [
+          "timeMs"
+        ],
+        "assumptions": [
+          "ordinary exact supplied JS integers; option undefined independent",
+          "actual receiver and standard globals Math.min/max unmodified; no accessor override, proxy or arbitrary external mutation during method",
+          "no claim JS numbers beyond admitted finite integer box"
+        ],
+        "format": "SBS.OwnedScalar.BIL.1",
+        "method": "position",
+        "program": [
+          {
+            "cond": [
+              "eq",
+              [
+                "state",
+                "startedAt"
+              ],
+              [
+                "undefined"
+              ]
+            ],
+            "op": "if",
+            "source": {
+              "bytes": [
+                2231,
+                2274
+              ],
+              "kind": "IfStatement",
+              "lines": [
+                53,
+                53
+              ],
+              "sha256": "77709cb19461866ea6907eac0a7cff26786ce236cc8e9564f49490b8314821ff"
+            },
+            "then": [
+              {
+                "op": "return",
+                "source": {
+                  "bytes": [
+                    2265,
+                    2274
+                  ],
+                  "kind": "ReturnStatement",
+                  "lines": [
+                    53,
+                    53
+                  ],
+                  "sha256": "6be2e46a3d0765fd4d08def164c35b75afcc481db6fd11cc5118c4e2c20b634d"
+                },
+                "value": [
+                  "int",
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "field": "last",
+            "op": "assign",
+            "source": {
+              "bytes": [
+                2279,
+                2360
+              ],
+              "kind": "ExpressionStatement",
+              "lines": [
+                54,
+                54
+              ],
+              "sha256": "0720f4712e416a58e786d2127b90c41ef29ecab0aa5b0ff6bef3aea668bec3d2"
+            },
+            "value": [
+              "min",
+              [
+                "state",
+                "limitMs"
+              ],
+              [
+                "max",
+                [
+                  "state",
+                  "last"
+                ],
+                [
+                  "sub",
+                  [
+                    "arg",
+                    "timeMs"
+                  ],
+                  [
+                    "state",
+                    "startedAt"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "op": "return",
+            "source": {
+              "bytes": [
+                2365,
+                2382
+              ],
+              "kind": "ReturnStatement",
+              "lines": [
+                55,
+                55
+              ],
+              "sha256": "d5f0006eca50507ebf60b7530dbe230d01f0b883ea6a80da3c31ae483f3c9d99"
+            },
+            "value": [
+              "state",
+              "last"
+            ]
+          }
+        ],
+        "source": {
+          "bytes": [
+            2192,
+            2386
+          ],
+          "kind": "MethodDeclaration",
+          "lines": [
+            52,
+            56
+          ],
+          "sha256": "8ca7f2bcfe7c0a369f05b357fbbb5dec4eef43693b6e7ea499324d626d1cd3d2"
+        }
+      },
+      "source_sha256": "73c35af8489e945c809386bcf1ef7683e27b1fe7078ccfe8a804b0cca3fdf3e9"
+    }
+  }
+}

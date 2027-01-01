@@ -1,0 +1,224 @@
+{
+  "aggregate_ir_sha256": "f8d9a665571a125aa360bcedae5ec0edb4be37c2f40faa19f96462e84c6c231a",
+  "alias_probe": {
+    "first_item_shared": true,
+    "first_item_stable": [
+      1,
+      true
+    ],
+    "first_snapshot_length": 1,
+    "retained_outer_alias_observes_append": true,
+    "second_snapshot_length": 2,
+    "snapshot_distinct_list": true
+  },
+  "controlled_trace_diagnostic": {
+    "admitted": false,
+    "events": [
+      {
+        "after": true,
+        "before": false,
+        "field": "pedalDown",
+        "kind": "slot-write"
+      },
+      {
+        "after": 1,
+        "before": 0,
+        "field": "last",
+        "kind": "slot-write"
+      },
+      {
+        "kind": "local-array-append",
+        "record": [
+          1,
+          true
+        ]
+      }
+    ],
+    "reason": "instrumented accessors and delegating push override; corroboration under wrapper only, not ordinary source proof",
+    "result": {
+      "held": 0,
+      "last": 1,
+      "limitMs": 5,
+      "notes": 0,
+      "pedal": [
+        [
+          1,
+          true
+        ]
+      ],
+      "pedalDown": true,
+      "startedAt": 0
+    }
+  },
+  "handoff": {
+    "alias_scope": "existing item identities may appear in shallow snapshots; external aliases of mutable outer array or overridden push require separate observer relation or UNKNOWN",
+    "basis": "actual source AST spans, prior exact position IR plus ordinary owner aggregate type fields",
+    "compatibility": "one shared relation Value/Terminal + effect envelope with typed owned-slot and referent append; do not treat owner field assignment vs aggregate reference mutation as identical effect",
+    "cut": "sustain method success returns undefined+post owner+ordered local journal",
+    "durable_effect": "NOT_ADMITTED in primitive relation; no durable claim from local writes or returned snapshot",
+    "identity_scope": "same owner array, prefix item identities retained and fresh appended record; isolated standard JS fixture",
+    "port": "owned class-state exact typed scalar+pedal record array, Boolean down, exact integer timeMs",
+    "status": "SCOPED_OWNER_AGGREGATE_BIL_RELATION_WITH_NATIVE_CORROBORATION",
+    "terminal_scope": "normal synchronous admitted execution only; allocation failure, thrown/overridden methods and unconstrained aliases remain UNKNOWN"
+  },
+  "journal_examples": {
+    "changed_before_start_one_write": {
+      "input": {
+        "before": {
+          "held": 0,
+          "last": 0,
+          "limitMs": 0,
+          "notes": 0,
+          "pedal": [],
+          "pedalDown": false,
+          "startedAt": null
+        },
+        "down": true,
+        "pre_item_alias_partition": [],
+        "timeMs": 0
+      },
+      "ordered_derived_local_journal": [
+        [
+          "owner-local-slot-write",
+          "pedalDown",
+          false,
+          true
+        ]
+      ],
+      "post": {
+        "held": 0,
+        "last": 0,
+        "limitMs": 0,
+        "notes": 0,
+        "pedal": [],
+        "pedalDown": true,
+        "startedAt": null
+      }
+    },
+    "changed_started_two_slot_writes_record_append": {
+      "input": {
+        "before": {
+          "held": 0,
+          "last": 0,
+          "limitMs": 0,
+          "notes": 0,
+          "pedal": [],
+          "pedalDown": false,
+          "startedAt": 0
+        },
+        "down": true,
+        "pre_item_alias_partition": [],
+        "timeMs": 0
+      },
+      "ordered_derived_local_journal": [
+        [
+          "owner-local-slot-write",
+          "pedalDown",
+          false,
+          true
+        ],
+        [
+          "owner-local-slot-write",
+          "last",
+          0,
+          0
+        ],
+        [
+          "transient-record-value-ready",
+          [
+            0,
+            true
+          ]
+        ],
+        [
+          "owner-local-referent-append",
+          "pedal",
+          0,
+          [
+            0,
+            true
+          ]
+        ]
+      ],
+      "post": {
+        "held": 0,
+        "last": 0,
+        "limitMs": 0,
+        "notes": 0,
+        "pedal": [
+          [
+            0,
+            true
+          ]
+        ],
+        "pedalDown": true,
+        "startedAt": 0
+      }
+    },
+    "same_down_zero_effects": {
+      "input": {
+        "before": {
+          "held": 0,
+          "last": 0,
+          "limitMs": 0,
+          "notes": 0,
+          "pedal": [],
+          "pedalDown": false,
+          "startedAt": null
+        },
+        "down": false,
+        "pre_item_alias_partition": [],
+        "timeMs": 0
+      },
+      "ordered_derived_local_journal": [],
+      "post": {
+        "held": 0,
+        "last": 0,
+        "limitMs": 0,
+        "notes": 0,
+        "pedal": [],
+        "pedalDown": false,
+        "startedAt": null
+      }
+    }
+  },
+  "limitations": "native ordinary finite fixture exact compare, derived ordered local journal checked independently, instrumented accessors/push outside scope only diagnostic; no production React/device/async/audio, arbitrary Map lowering, exceptions or whole-app/native proof",
+  "native_points": {
+    "actual_native_array_and_item_identity_agree": 1440,
+    "changed_before_start_one_write": 240,
+    "changed_started_two_slot_writes_record_append": 480,
+    "same_down_zero_effects": 720,
+    "total": 1440
+  },
+  "negative_checker_controls": {
+    "drop_position_side_effect": "refused",
+    "durable_effect_fabrication": "refused",
+    "forged_scalar_dependency": "refused",
+    "missing_native_row": "refused",
+    "reorder_append_before_pedalDown_with_same_final_value": "refused"
+  },
+  "outside_scope_probe": {
+    "last": 1,
+    "opaque_event": [
+      {
+        "down": true,
+        "time": 1
+      }
+    ],
+    "pedalDown": true,
+    "pedal_length": 0
+  },
+  "refused_AST": {
+    "arbitrary_callback": "UNKNOWN: computed/indirect callee",
+    "computed_push": "UNKNOWN: unknown aggregation target",
+    "duplicate_member": "UNKNOWN: duplicate/missing object fields",
+    "finish": "UNKNOWN: unadmitted statement FirstStatement",
+    "keys": "UNKNOWN: unsupported parameter type",
+    "map_wrong_receiver": "UNKNOWN: known source array candidate only",
+    "spread_record": "UNKNOWN: spread/accessor/dynamic record key unsupported"
+  },
+  "scalar_dependency_sha256": "142e7dc34376f67c5c148fb68bf4f40eec56511b3f25abc844c18f0e5a4a5584",
+  "schema": "SBS.AggregateBIL.Audit.1",
+  "source_evidence_sha256": "dafb2641877b54107b211703a587f12433eda8f6e81d6c49e8770d0ebf50990c",
+  "source_sha256": "a280da21fc3235dec3f6589a0c7b445074b78eac3b17f63c160c6866a5f20448"
+}

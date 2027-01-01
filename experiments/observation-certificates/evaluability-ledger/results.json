@@ -1,0 +1,4617 @@
+{
+  "action_inventory": [
+    {
+      "action": "<constructor>",
+      "blocker": "TS initialization order/implicit field/defaults, runtime ownership and allocation not fully qualified",
+      "known_occurrence_candidates": {
+        "authority": "conditional source occurrence/call closure, not complete effect proof",
+        "reads": [],
+        "writes": [
+          "held",
+          "last",
+          "limitMs",
+          "notes",
+          "pedal",
+          "pedalDown",
+          "startedAt"
+        ]
+      },
+      "relation_status": "UNKNOWN_FULL_RELATION",
+      "source": {
+        "bytes": [
+          2025,
+          2122
+        ],
+        "kind": "Constructor",
+        "lines": [
+          48,
+          48
+        ],
+        "sha256": "683023feac571a42a5fac3daeba9e0f982df42cc8bb66194b1f0402613fab1d3"
+      },
+      "specification_status": "product requirement unset"
+    },
+    {
+      "action": "noteCount",
+      "blocker": "known array/map access names, no admitted getter/alias/prototype relation",
+      "known_occurrence_candidates": {
+        "authority": "conditional source occurrence/call closure, not complete effect proof",
+        "reads": [
+          "held",
+          "notes"
+        ],
+        "writes": []
+      },
+      "relation_status": "UNKNOWN_FULL_RELATION",
+      "source": {
+        "bytes": [
+          2126,
+          2188
+        ],
+        "kind": "GetAccessor",
+        "lines": [
+          50,
+          50
+        ],
+        "sha256": "aabfb77d0c86df3090c6daea7221e5add2c78cb26fa3b20de2c345a9001a470a"
+      },
+      "specification_status": "product requirement unset"
+    },
+    {
+      "action": "position",
+      "known_occurrence_candidates": {
+        "authority": "conditional source occurrence/call closure, not complete effect proof",
+        "reads": [
+          "last",
+          "limitMs",
+          "startedAt"
+        ],
+        "writes": [
+          "last"
+        ]
+      },
+      "mechanical_region_ids": [
+        "U",
+        "R",
+        "A",
+        "SN",
+        "SS"
+      ],
+      "observation_status": "local typed state and ordered local effects within stated premises; no real app runtime proof",
+      "relation_status": "SCOPED_BIL_EVALUABLE",
+      "source": {
+        "bytes": [
+          2192,
+          2386
+        ],
+        "kind": "MethodDeclaration",
+        "lines": [
+          52,
+          56
+        ],
+        "sha256": "8ca7f2bcfe7c0a369f05b357fbbb5dec4eef43693b6e7ea499324d626d1cd3d2"
+      },
+      "specification_status": "independent proposed requirements only; product acceptance unset"
+    },
+    {
+      "action": "keys",
+      "blocker": "Map iteration/delete while traversing, key domain/closure/call ordering and alias/exits need qualification",
+      "known_occurrence_candidates": {
+        "authority": "conditional source occurrence/call closure, not complete effect proof",
+        "reads": [
+          "held",
+          "last",
+          "limitMs",
+          "notes",
+          "pedal",
+          "pedalDown",
+          "startedAt"
+        ],
+        "writes": [
+          "held",
+          "last",
+          "notes",
+          "pedal",
+          "startedAt"
+        ]
+      },
+      "relation_status": "UNKNOWN_FULL_RELATION",
+      "source": {
+        "bytes": [
+          2390,
+          3254
+        ],
+        "kind": "MethodDeclaration",
+        "lines": [
+          58,
+          80
+        ],
+        "sha256": "81e87d35357242df9a84416f8757f8a32f44e2afd29f038e760e9be01107bb1b"
+      },
+      "specification_status": "product requirement unset"
+    },
+    {
+      "action": "sustain",
+      "known_occurrence_candidates": {
+        "authority": "conditional source occurrence/call closure, not complete effect proof",
+        "reads": [
+          "last",
+          "limitMs",
+          "pedal",
+          "pedalDown",
+          "startedAt"
+        ],
+        "writes": [
+          "last",
+          "pedal",
+          "pedalDown"
+        ]
+      },
+      "mechanical_region_ids": [
+        "same:U",
+        "same:R",
+        "same:A",
+        "same:SN",
+        "same:SS",
+        "different:U",
+        "different:R",
+        "different:A",
+        "different:SN",
+        "different:SS"
+      ],
+      "observation_status": "local typed state and ordered local effects within stated premises; no real app runtime proof",
+      "relation_status": "SCOPED_BIL_EVALUABLE",
+      "source": {
+        "bytes": [
+          3258,
+          3464
+        ],
+        "kind": "MethodDeclaration",
+        "lines": [
+          82,
+          86
+        ],
+        "sha256": "5075cbb76ac86f17a5c1c9b702a9253782970ca9166dc9e3ccda057f408497a9"
+      },
+      "specification_status": "independent proposed requirements only; product acceptance unset"
+    },
+    {
+      "action": "finish",
+      "blocker": "partial native witnesses of local owner time write and shallow returned alias; full return/Map/effect semantics not qualified",
+      "known_occurrence_candidates": {
+        "authority": "conditional source occurrence/call closure, not complete effect proof",
+        "reads": [
+          "held",
+          "last",
+          "limitMs",
+          "notes",
+          "pedal",
+          "startedAt"
+        ],
+        "writes": [
+          "last"
+        ]
+      },
+      "relation_status": "UNKNOWN_FULL_RELATION",
+      "source": {
+        "bytes": [
+          3468,
+          3682
+        ],
+        "kind": "MethodDeclaration",
+        "lines": [
+          88,
+          92
+        ],
+        "sha256": "4258b20fef33a6c26b1b7c1d5bec45eab5abd7512b3c04ee51cab856c1bb46b2"
+      },
+      "specification_status": "product requirement unset"
+    },
+    {
+      "action": "keys/finish@2705",
+      "blocker": "nested callable needs lexical ownership+iterator/callback semantics; known occurrence only",
+      "known_occurrence_candidates": {
+        "authority": "conditional source occurrence/call closure, not complete effect proof",
+        "reads": [
+          "held",
+          "notes"
+        ],
+        "writes": [
+          "held",
+          "notes"
+        ]
+      },
+      "relation_status": "UNKNOWN_FULL_RELATION",
+      "source": {
+        "bytes": [
+          2705,
+          2869
+        ],
+        "kind": "ArrowFunction",
+        "lines": [
+          65,
+          70
+        ],
+        "sha256": "4518f981ac5ea0dd4ef5a5a0224f2ebfd9f39a63bc965d7865756452cfdc18b8"
+      },
+      "specification_status": "product requirement unset"
+    },
+    {
+      "action": "finish/<callback>@3647",
+      "blocker": "nested callable needs lexical ownership+iterator/callback semantics; known occurrence only",
+      "known_occurrence_candidates": {
+        "authority": "conditional source occurrence/call closure, not complete effect proof",
+        "reads": [],
+        "writes": []
+      },
+      "relation_status": "UNKNOWN_FULL_RELATION",
+      "source": {
+        "bytes": [
+          3647,
+          3673
+        ],
+        "kind": "ArrowFunction",
+        "lines": [
+          91,
+          91
+        ],
+        "sha256": "aa808a3060834aafbe3fe5bace262ae15a02e648002cc562a28e9edb18e89b78"
+      },
+      "specification_status": "product requirement unset"
+    },
+    {
+      "action": "MidiRecordingDialog.finish/receive/arm/stop",
+      "blocker": "identity generation, callback cancellation, React scheduling, external/durable effect and actual reachability not established",
+      "known_occurrence_candidates": "source occurrence shows capture.current cleared after optional finish, other async/timer/callback/phase paths",
+      "relation_status": "UNKNOWN_PRODUCT_RUNTIME",
+      "specification_status": "need product post-finish action and ownership semantics"
+    },
+    {
+      "action": "whole-app durability/persistence",
+      "blocker": "isolated owner-only relation cannot establish external publication/receipt/history scope",
+      "relation_status": "UNKNOWN_PRODUCT_RUNTIME",
+      "specification_status": "actual user-facing durability definition needed"
+    }
+  ],
+  "basis": {
+    "aggregate-proof.json": "bf2182877ce9cce7eaeb75da37fde9cec4f0789af59e469854770b890b4e6fe9",
+    "aggregate-source.json": "b661ba7d31ca1d8c693640df7c9849c6b8497da2970041b7925ccf8bf8a8dcc9",
+    "aggregate-tail.mjs": "193745c9ba0a5a4214ccd37035329a65d11f3ca93b7e01cb760727de3645b32b",
+    "inventory-proof.json": "6fcbfc43216e521d9cd3a650725f9fdc016f25363eafbfe9d27f94fba9d781db",
+    "inventory.json": "01f910de99080253c3f546672411426dd3f0f20c95136b791b3a22ae6510bc41",
+    "inventory.mjs": "67b609b8e510ea1a5a0329682a9bdb5f12e043e9e29bbbca87b3282a3359cbd7"
+  },
+  "candidate_bundle_guarantee_regions": {
+    "candidate_sets": {
+      "core": [
+        "P.same-time-state-idempotence",
+        "P.time-bound",
+        "P.unstarted-frame",
+        "S.boolean-intent",
+        "S.identity-frame",
+        "S.local-not-durable",
+        "S.normal-undefined",
+        "S.time-bound",
+        "S.transition-append"
+      ],
+      "core_plus_duplicate_clock_B": [
+        "P.same-time-state-idempotence",
+        "P.time-bound",
+        "P.unstarted-frame",
+        "S.boolean-intent",
+        "S.duplicate-clock",
+        "S.identity-frame",
+        "S.local-not-durable",
+        "S.normal-undefined",
+        "S.time-bound",
+        "S.transition-append"
+      ],
+      "core_plus_duplicate_inert_A": [
+        "P.same-time-state-idempotence",
+        "P.time-bound",
+        "P.unstarted-frame",
+        "S.boolean-intent",
+        "S.duplicate-inert",
+        "S.identity-frame",
+        "S.local-not-durable",
+        "S.normal-undefined",
+        "S.time-bound",
+        "S.transition-append"
+      ]
+    },
+    "classification": {
+      "core": {
+        "position_actual": {
+          "A": {
+            "applied_requirements": {
+              "P.same-time-state-idempotence": "PROVED_CONDITIONAL",
+              "P.time-bound": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "R": {
+            "applied_requirements": {
+              "P.same-time-state-idempotence": "PROVED_CONDITIONAL",
+              "P.time-bound": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "SN": {
+            "applied_requirements": {
+              "P.same-time-state-idempotence": "PROVED_CONDITIONAL",
+              "P.time-bound": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "SS": {
+            "applied_requirements": {
+              "P.same-time-state-idempotence": "PROVED_CONDITIONAL",
+              "P.time-bound": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "U": {
+            "applied_requirements": {
+              "P.same-time-state-idempotence": "PROVED_CONDITIONAL",
+              "P.time-bound": "PROVED_CONDITIONAL",
+              "P.unstarted-frame": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          }
+        },
+        "sustain_actual": {
+          "different:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          }
+        },
+        "sustain_clock_only": {
+          "different:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "different:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "different:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "different:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "different:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "same:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "same:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "same:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "same:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "same:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          }
+        },
+        "sustain_delete_guard": {
+          "different:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "REFUTED_IN_DECLARED_REGION"
+            },
+            "status": "UNIFORM_CONTRACT_VIOLATION_IN_REGION"
+          },
+          "same:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "REFUTED_IN_DECLARED_REGION"
+            },
+            "status": "UNIFORM_CONTRACT_VIOLATION_IN_REGION"
+          },
+          "same:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "REFUTED_IN_DECLARED_REGION"
+            },
+            "status": "UNIFORM_CONTRACT_VIOLATION_IN_REGION"
+          },
+          "same:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "REFUTED_IN_DECLARED_REGION"
+            },
+            "status": "UNIFORM_CONTRACT_VIOLATION_IN_REGION"
+          },
+          "same:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          }
+        }
+      },
+      "core_plus_duplicate_clock_B": {
+        "position_actual": {
+          "A": {
+            "applied_requirements": {
+              "P.same-time-state-idempotence": "PROVED_CONDITIONAL",
+              "P.time-bound": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "R": {
+            "applied_requirements": {
+              "P.same-time-state-idempotence": "PROVED_CONDITIONAL",
+              "P.time-bound": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "SN": {
+            "applied_requirements": {
+              "P.same-time-state-idempotence": "PROVED_CONDITIONAL",
+              "P.time-bound": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "SS": {
+            "applied_requirements": {
+              "P.same-time-state-idempotence": "PROVED_CONDITIONAL",
+              "P.time-bound": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "U": {
+            "applied_requirements": {
+              "P.same-time-state-idempotence": "PROVED_CONDITIONAL",
+              "P.time-bound": "PROVED_CONDITIONAL",
+              "P.unstarted-frame": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          }
+        },
+        "sustain_actual": {
+          "different:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-clock": "REFUTED_IN_DECLARED_REGION",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONTRACT_VIOLATION_IN_REGION"
+          },
+          "same:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-clock": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-clock": "REFUTED_IN_DECLARED_REGION",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONTRACT_VIOLATION_IN_REGION"
+          },
+          "same:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-clock": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          }
+        },
+        "sustain_clock_only": {
+          "different:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "different:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "different:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "different:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "different:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "same:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.duplicate-clock": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "same:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.duplicate-clock": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "same:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.duplicate-clock": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "same:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.duplicate-clock": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "same:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          }
+        },
+        "sustain_delete_guard": {
+          "different:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-clock": "REFUTED_IN_DECLARED_REGION",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "REFUTED_IN_DECLARED_REGION"
+            },
+            "status": "UNIFORM_CONTRACT_VIOLATION_IN_REGION"
+          },
+          "same:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-clock": "REFUTED_IN_DECLARED_REGION",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "REFUTED_IN_DECLARED_REGION"
+            },
+            "status": "UNIFORM_CONTRACT_VIOLATION_IN_REGION"
+          },
+          "same:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-clock": "REFUTED_IN_DECLARED_REGION",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "REFUTED_IN_DECLARED_REGION"
+            },
+            "status": "UNIFORM_CONTRACT_VIOLATION_IN_REGION"
+          },
+          "same:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-clock": "REFUTED_IN_DECLARED_REGION",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "REFUTED_IN_DECLARED_REGION"
+            },
+            "status": "UNIFORM_CONTRACT_VIOLATION_IN_REGION"
+          },
+          "same:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          }
+        }
+      },
+      "core_plus_duplicate_inert_A": {
+        "position_actual": {
+          "A": {
+            "applied_requirements": {
+              "P.same-time-state-idempotence": "PROVED_CONDITIONAL",
+              "P.time-bound": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "R": {
+            "applied_requirements": {
+              "P.same-time-state-idempotence": "PROVED_CONDITIONAL",
+              "P.time-bound": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "SN": {
+            "applied_requirements": {
+              "P.same-time-state-idempotence": "PROVED_CONDITIONAL",
+              "P.time-bound": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "SS": {
+            "applied_requirements": {
+              "P.same-time-state-idempotence": "PROVED_CONDITIONAL",
+              "P.time-bound": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "U": {
+            "applied_requirements": {
+              "P.same-time-state-idempotence": "PROVED_CONDITIONAL",
+              "P.time-bound": "PROVED_CONDITIONAL",
+              "P.unstarted-frame": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          }
+        },
+        "sustain_actual": {
+          "different:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-inert": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-inert": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-inert": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-inert": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-inert": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          }
+        },
+        "sustain_clock_only": {
+          "different:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "different:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "different:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "different:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "different:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "same:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.duplicate-inert": "REFUTED_AT_SCOPED_NATIVE_POINT",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "COUNTEREXAMPLE_POINT_ONLY"
+          },
+          "same:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.duplicate-inert": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "same:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.duplicate-inert": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "same:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.duplicate-inert": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          },
+          "same:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.duplicate-inert": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.identity-frame": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.local-not-durable": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.normal-undefined": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.time-bound": "UNKNOWN_UNQUALIFIED_RELATION",
+              "S.transition-append": "UNKNOWN_UNQUALIFIED_RELATION"
+            },
+            "status": "UNKNOWN_REGION"
+          }
+        },
+        "sustain_delete_guard": {
+          "different:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "different:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONDITIONAL_GUARANTEE"
+          },
+          "same:A": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-inert": "REFUTED_IN_DECLARED_REGION",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "REFUTED_IN_DECLARED_REGION"
+            },
+            "status": "UNIFORM_CONTRACT_VIOLATION_IN_REGION"
+          },
+          "same:R": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-inert": "REFUTED_IN_DECLARED_REGION",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "REFUTED_IN_DECLARED_REGION"
+            },
+            "status": "UNIFORM_CONTRACT_VIOLATION_IN_REGION"
+          },
+          "same:SN": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-inert": "REFUTED_IN_DECLARED_REGION",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "REFUTED_IN_DECLARED_REGION"
+            },
+            "status": "UNIFORM_CONTRACT_VIOLATION_IN_REGION"
+          },
+          "same:SS": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-inert": "REFUTED_IN_DECLARED_REGION",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "REFUTED_IN_DECLARED_REGION"
+            },
+            "status": "UNIFORM_CONTRACT_VIOLATION_IN_REGION"
+          },
+          "same:U": {
+            "applied_requirements": {
+              "S.boolean-intent": "PROVED_CONDITIONAL",
+              "S.duplicate-inert": "REFUTED_IN_DECLARED_REGION",
+              "S.identity-frame": "PROVED_CONDITIONAL",
+              "S.local-not-durable": "PROVED_CONDITIONAL",
+              "S.normal-undefined": "PROVED_CONDITIONAL",
+              "S.time-bound": "PROVED_CONDITIONAL",
+              "S.transition-append": "PROVED_CONDITIONAL"
+            },
+            "status": "UNIFORM_CONTRACT_VIOLATION_IN_REGION"
+          }
+        }
+      }
+    },
+    "status_meaning": "uniform conditional guarantee vs uniformly false region vs verified point counterexample vs unknown; not percentage or user-approved acceptance"
+  },
+  "finite_validation": {
+    "aggregate_nonempty_guard_witnesses": {
+      "different:A": {
+        "after": {
+          "held": 0,
+          "last": 1,
+          "limitMs": 2,
+          "notes": 0,
+          "pedal": [
+            [
+              1,
+              true
+            ]
+          ],
+          "pedalDown": true,
+          "startedAt": 0
+        },
+        "identity": {
+          "added_count": 1,
+          "after_alias_partition": [
+            0
+          ],
+          "before_alias_partition": [],
+          "new_item_fresh": true,
+          "prefix_item_refs": true,
+          "same_held_handle": true,
+          "same_notes_handle": true,
+          "same_outer_array": true
+        },
+        "input": {
+          "before": {
+            "held": 0,
+            "last": 0,
+            "limitMs": 2,
+            "notes": 0,
+            "pedal": [],
+            "pedalDown": false,
+            "startedAt": 0
+          },
+          "down": true,
+          "pre_item_alias_partition": [],
+          "timeMs": 1
+        },
+        "returned_undefined": true
+      },
+      "different:R": {
+        "after": {
+          "held": 0,
+          "last": 0,
+          "limitMs": 0,
+          "notes": 0,
+          "pedal": [
+            [
+              0,
+              true
+            ]
+          ],
+          "pedalDown": true,
+          "startedAt": 0
+        },
+        "identity": {
+          "added_count": 1,
+          "after_alias_partition": [
+            0
+          ],
+          "before_alias_partition": [],
+          "new_item_fresh": true,
+          "prefix_item_refs": true,
+          "same_held_handle": true,
+          "same_notes_handle": true,
+          "same_outer_array": true
+        },
+        "input": {
+          "before": {
+            "held": 0,
+            "last": 0,
+            "limitMs": 0,
+            "notes": 0,
+            "pedal": [],
+            "pedalDown": false,
+            "startedAt": 0
+          },
+          "down": true,
+          "pre_item_alias_partition": [],
+          "timeMs": 0
+        },
+        "returned_undefined": true
+      },
+      "different:SN": {
+        "after": {
+          "held": 0,
+          "last": 1,
+          "limitMs": 1,
+          "notes": 0,
+          "pedal": [
+            [
+              1,
+              true
+            ]
+          ],
+          "pedalDown": true,
+          "startedAt": 0
+        },
+        "identity": {
+          "added_count": 1,
+          "after_alias_partition": [
+            0
+          ],
+          "before_alias_partition": [],
+          "new_item_fresh": true,
+          "prefix_item_refs": true,
+          "same_held_handle": true,
+          "same_notes_handle": true,
+          "same_outer_array": true
+        },
+        "input": {
+          "before": {
+            "held": 0,
+            "last": 0,
+            "limitMs": 1,
+            "notes": 0,
+            "pedal": [],
+            "pedalDown": false,
+            "startedAt": 0
+          },
+          "down": true,
+          "pre_item_alias_partition": [],
+          "timeMs": 1
+        },
+        "returned_undefined": true
+      },
+      "different:SS": {
+        "after": {
+          "held": 0,
+          "last": 0,
+          "limitMs": 0,
+          "notes": 0,
+          "pedal": [
+            [
+              0,
+              true
+            ]
+          ],
+          "pedalDown": true,
+          "startedAt": 0
+        },
+        "identity": {
+          "added_count": 1,
+          "after_alias_partition": [
+            0
+          ],
+          "before_alias_partition": [],
+          "new_item_fresh": true,
+          "prefix_item_refs": true,
+          "same_held_handle": true,
+          "same_notes_handle": true,
+          "same_outer_array": true
+        },
+        "input": {
+          "before": {
+            "held": 0,
+            "last": 0,
+            "limitMs": 0,
+            "notes": 0,
+            "pedal": [],
+            "pedalDown": false,
+            "startedAt": 0
+          },
+          "down": true,
+          "pre_item_alias_partition": [],
+          "timeMs": 1
+        },
+        "returned_undefined": true
+      },
+      "different:U": {
+        "after": {
+          "held": 0,
+          "last": 0,
+          "limitMs": 0,
+          "notes": 0,
+          "pedal": [],
+          "pedalDown": true,
+          "startedAt": null
+        },
+        "identity": {
+          "added_count": 0,
+          "after_alias_partition": [],
+          "before_alias_partition": [],
+          "new_item_fresh": null,
+          "prefix_item_refs": true,
+          "same_held_handle": true,
+          "same_notes_handle": true,
+          "same_outer_array": true
+        },
+        "input": {
+          "before": {
+            "held": 0,
+            "last": 0,
+            "limitMs": 0,
+            "notes": 0,
+            "pedal": [],
+            "pedalDown": false,
+            "startedAt": null
+          },
+          "down": true,
+          "pre_item_alias_partition": [],
+          "timeMs": 0
+        },
+        "returned_undefined": true
+      },
+      "same:A": {
+        "after": {
+          "held": 0,
+          "last": 0,
+          "limitMs": 2,
+          "notes": 0,
+          "pedal": [],
+          "pedalDown": false,
+          "startedAt": 0
+        },
+        "identity": {
+          "added_count": 0,
+          "after_alias_partition": [],
+          "before_alias_partition": [],
+          "new_item_fresh": null,
+          "prefix_item_refs": true,
+          "same_held_handle": true,
+          "same_notes_handle": true,
+          "same_outer_array": true
+        },
+        "input": {
+          "before": {
+            "held": 0,
+            "last": 0,
+            "limitMs": 2,
+            "notes": 0,
+            "pedal": [],
+            "pedalDown": false,
+            "startedAt": 0
+          },
+          "down": false,
+          "pre_item_alias_partition": [],
+          "timeMs": 1
+        },
+        "returned_undefined": true
+      },
+      "same:R": {
+        "after": {
+          "held": 0,
+          "last": 0,
+          "limitMs": 0,
+          "notes": 0,
+          "pedal": [],
+          "pedalDown": false,
+          "startedAt": 0
+        },
+        "identity": {
+          "added_count": 0,
+          "after_alias_partition": [],
+          "before_alias_partition": [],
+          "new_item_fresh": null,
+          "prefix_item_refs": true,
+          "same_held_handle": true,
+          "same_notes_handle": true,
+          "same_outer_array": true
+        },
+        "input": {
+          "before": {
+            "held": 0,
+            "last": 0,
+            "limitMs": 0,
+            "notes": 0,
+            "pedal": [],
+            "pedalDown": false,
+            "startedAt": 0
+          },
+          "down": false,
+          "pre_item_alias_partition": [],
+          "timeMs": 0
+        },
+        "returned_undefined": true
+      },
+      "same:SN": {
+        "after": {
+          "held": 0,
+          "last": 0,
+          "limitMs": 1,
+          "notes": 0,
+          "pedal": [],
+          "pedalDown": false,
+          "startedAt": 0
+        },
+        "identity": {
+          "added_count": 0,
+          "after_alias_partition": [],
+          "before_alias_partition": [],
+          "new_item_fresh": null,
+          "prefix_item_refs": true,
+          "same_held_handle": true,
+          "same_notes_handle": true,
+          "same_outer_array": true
+        },
+        "input": {
+          "before": {
+            "held": 0,
+            "last": 0,
+            "limitMs": 1,
+            "notes": 0,
+            "pedal": [],
+            "pedalDown": false,
+            "startedAt": 0
+          },
+          "down": false,
+          "pre_item_alias_partition": [],
+          "timeMs": 1
+        },
+        "returned_undefined": true
+      },
+      "same:SS": {
+        "after": {
+          "held": 0,
+          "last": 0,
+          "limitMs": 0,
+          "notes": 0,
+          "pedal": [],
+          "pedalDown": false,
+          "startedAt": 0
+        },
+        "identity": {
+          "added_count": 0,
+          "after_alias_partition": [],
+          "before_alias_partition": [],
+          "new_item_fresh": null,
+          "prefix_item_refs": true,
+          "same_held_handle": true,
+          "same_notes_handle": true,
+          "same_outer_array": true
+        },
+        "input": {
+          "before": {
+            "held": 0,
+            "last": 0,
+            "limitMs": 0,
+            "notes": 0,
+            "pedal": [],
+            "pedalDown": false,
+            "startedAt": 0
+          },
+          "down": false,
+          "pre_item_alias_partition": [],
+          "timeMs": 1
+        },
+        "returned_undefined": true
+      },
+      "same:U": {
+        "after": {
+          "held": 0,
+          "last": 0,
+          "limitMs": 0,
+          "notes": 0,
+          "pedal": [],
+          "pedalDown": false,
+          "startedAt": null
+        },
+        "identity": {
+          "added_count": 0,
+          "after_alias_partition": [],
+          "before_alias_partition": [],
+          "new_item_fresh": null,
+          "prefix_item_refs": true,
+          "same_held_handle": true,
+          "same_notes_handle": true,
+          "same_outer_array": true
+        },
+        "input": {
+          "before": {
+            "held": 0,
+            "last": 0,
+            "limitMs": 0,
+            "notes": 0,
+            "pedal": [],
+            "pedalDown": false,
+            "startedAt": null
+          },
+          "down": false,
+          "pre_item_alias_partition": [],
+          "timeMs": 0
+        },
+        "returned_undefined": true
+      }
+    },
+    "caution": "test populations do not measure overall software guarantee; symbolic coverage limited to stated guard partitions",
+    "prior_native_points_checked": 1680,
+    "scalar_nonempty_guard_witnesses": {
+      "A": {
+        "input": {
+          "last": 0,
+          "limitMs": 2,
+          "startedAt": 0,
+          "timeMs": 1
+        },
+        "post": {
+          "held": 0,
+          "last": 1,
+          "limitMs": 2,
+          "notes": 0,
+          "pedal": 0,
+          "pedalDown": false,
+          "startedAt": 0
+        },
+        "return": 1
+      },
+      "R": {
+        "input": {
+          "last": 0,
+          "limitMs": 0,
+          "startedAt": 0,
+          "timeMs": 0
+        },
+        "post": {
+          "held": 0,
+          "last": 0,
+          "limitMs": 0,
+          "notes": 0,
+          "pedal": 0,
+          "pedalDown": false,
+          "startedAt": 0
+        },
+        "return": 0
+      },
+      "SN": {
+        "input": {
+          "last": 0,
+          "limitMs": 1,
+          "startedAt": 0,
+          "timeMs": 1
+        },
+        "post": {
+          "held": 0,
+          "last": 1,
+          "limitMs": 1,
+          "notes": 0,
+          "pedal": 0,
+          "pedalDown": false,
+          "startedAt": 0
+        },
+        "return": 1
+      },
+      "SS": {
+        "input": {
+          "last": 0,
+          "limitMs": 0,
+          "startedAt": 0,
+          "timeMs": 1
+        },
+        "post": {
+          "held": 0,
+          "last": 0,
+          "limitMs": 0,
+          "notes": 0,
+          "pedal": 0,
+          "pedalDown": false,
+          "startedAt": 0
+        },
+        "return": 0
+      },
+      "U": {
+        "input": {
+          "last": 0,
+          "limitMs": 0,
+          "startedAt": null,
+          "timeMs": 0
+        },
+        "post": {
+          "held": 0,
+          "last": 0,
+          "limitMs": 0,
+          "notes": 0,
+          "pedal": 0,
+          "pedalDown": false,
+          "startedAt": null
+        },
+        "return": 0
+      }
+    }
+  },
+  "guard_partition": {
+    "clock_regions": {
+      "A": {
+        "clock_mode": "advance",
+        "delta_increases": true,
+        "started": true,
+        "when": "defined start s and last<t-s<limit"
+      },
+      "R": {
+        "clock_mode": "retain",
+        "delta_increases": false,
+        "started": true,
+        "when": "defined start s and t-s<=last"
+      },
+      "SN": {
+        "clock_mode": "new-saturation",
+        "delta_increases": true,
+        "started": true,
+        "when": "defined start s and t-s>last and t-s>=limit and last<limit"
+      },
+      "SS": {
+        "clock_mode": "already-at-cap",
+        "delta_increases": false,
+        "started": true,
+        "when": "defined start s and t-s>last and t-s>=limit and last=limit"
+      },
+      "U": {
+        "clock_mode": "absent",
+        "delta_increases": false,
+        "started": false,
+        "when": "startedAt=undefined"
+      }
+    },
+    "condition": "exact representable integer \u0394=t\u2212s; L\u22650, 0\u2264last\u2264L; start option; bool old/request; ordinary owner/array/builtin/source-cut premises",
+    "proof_rule": "undefined vs defined disjoint. Defined \u0394\u2264last else \u0394>last; second split by \u0394<L vs \u0394\u2265L; saturation split L>last vs L=last. Bool equality independent. Every region witnessed nonempty in native finite box, not production coverage.",
+    "status": "CONDITIONAL_DISJOINT_COMPLETE_BY_ORDER_ARGUMENT"
+  },
+  "limitations": "conditional math/source-qualified regions, research requirement not approved product spec, no broad coverage ratio or production proof; no whole-source translation or app execution",
+  "negative_controls": {
+    "both_sources_same_identity": "refused",
+    "forged_remove_more_than_duplicate_guard": "refused",
+    "forged_variant_anchor": "refused",
+    "unsupported_clock_variant_called_qualified": "refused"
+  },
+  "original_source": "a280da21fc3235dec3f6589a0c7b445074b78eac3b17f63c160c6866a5f20448",
+  "probe_information": {
+    "actual_gain": "duplicate event with time advance distinguishes three variants when both local last and append count observed; ordinary changed-event, return-only test, or repeated same-down before start may miss. No finite probe decides which human policy is intended. Full BIL unknown variant remains unknown for universal non-refuted requirements.",
+    "native_observations": {
+      "actual": {
+        "duplicate_clock_advance": {
+          "after": {
+            "capacity": 2,
+            "last": 0,
+            "pedal": [],
+            "pedalDown": false
+          },
+          "id": "duplicate_clock_advance",
+          "input": {
+            "down": false,
+            "id": "duplicate_clock_advance",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": 0,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        },
+        "duplicate_unstarted_control": {
+          "after": {
+            "capacity": 2,
+            "last": 0,
+            "pedal": [],
+            "pedalDown": false
+          },
+          "id": "duplicate_unstarted_control",
+          "input": {
+            "down": false,
+            "id": "duplicate_unstarted_control",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": null,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        },
+        "normal_changed_control": {
+          "after": {
+            "capacity": 2,
+            "last": 1,
+            "pedal": [
+              [
+                1,
+                true
+              ]
+            ],
+            "pedalDown": true
+          },
+          "id": "normal_changed_control",
+          "input": {
+            "down": true,
+            "id": "normal_changed_control",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": 0,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        }
+      },
+      "clock_only_duplicate": {
+        "duplicate_clock_advance": {
+          "after": {
+            "capacity": 2,
+            "last": 1,
+            "pedal": [],
+            "pedalDown": false
+          },
+          "id": "duplicate_clock_advance",
+          "input": {
+            "down": false,
+            "id": "duplicate_clock_advance",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": 0,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        },
+        "duplicate_unstarted_control": {
+          "after": {
+            "capacity": 2,
+            "last": 0,
+            "pedal": [],
+            "pedalDown": false
+          },
+          "id": "duplicate_unstarted_control",
+          "input": {
+            "down": false,
+            "id": "duplicate_unstarted_control",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": null,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        },
+        "normal_changed_control": {
+          "after": {
+            "capacity": 2,
+            "last": 1,
+            "pedal": [
+              [
+                1,
+                true
+              ]
+            ],
+            "pedalDown": true
+          },
+          "id": "normal_changed_control",
+          "input": {
+            "down": true,
+            "id": "normal_changed_control",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": 0,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        }
+      },
+      "delete_duplicate_guard": {
+        "duplicate_clock_advance": {
+          "after": {
+            "capacity": 2,
+            "last": 1,
+            "pedal": [
+              [
+                1,
+                false
+              ]
+            ],
+            "pedalDown": false
+          },
+          "id": "duplicate_clock_advance",
+          "input": {
+            "down": false,
+            "id": "duplicate_clock_advance",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": 0,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        },
+        "duplicate_unstarted_control": {
+          "after": {
+            "capacity": 2,
+            "last": 0,
+            "pedal": [],
+            "pedalDown": false
+          },
+          "id": "duplicate_unstarted_control",
+          "input": {
+            "down": false,
+            "id": "duplicate_unstarted_control",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": null,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        },
+        "normal_changed_control": {
+          "after": {
+            "capacity": 2,
+            "last": 1,
+            "pedal": [
+              [
+                1,
+                true
+              ]
+            ],
+            "pedalDown": true
+          },
+          "id": "normal_changed_control",
+          "input": {
+            "down": true,
+            "id": "normal_changed_control",
+            "last": 0,
+            "limit": 2,
+            "old": false,
+            "start": 0,
+            "t": 1
+          },
+          "returned_undefined": true,
+          "same_owner_array_native": true
+        }
+      }
+    },
+    "partition_of_three_fixed_hypotheses": {
+      "append_count": [
+        [
+          "actual",
+          "clock_only_duplicate"
+        ],
+        [
+          "delete_duplicate_guard"
+        ]
+      ],
+      "last": [
+        [
+          "actual"
+        ],
+        [
+          "clock_only_duplicate",
+          "delete_duplicate_guard"
+        ]
+      ],
+      "last+append_count": [
+        [
+          "actual"
+        ],
+        [
+          "clock_only_duplicate"
+        ],
+        [
+          "delete_duplicate_guard"
+        ]
+      ],
+      "returned_undefined_only": [
+        [
+          "actual",
+          "clock_only_duplicate",
+          "delete_duplicate_guard"
+        ]
+      ]
+    }
+  },
+  "product_spec_unset": [
+    "whether duplicate same-down advances clock or must be fully inert",
+    "which observations constitute a user-visible successful finish and its legal continuations",
+    "what immutable snapshot ownership guarantees to downstream code",
+    "actual durability and scheduler obligations"
+  ],
+  "proposed_requirements": [
+    {
+      "action": "position",
+      "description": "local time state monotone and bounded",
+      "id": "P.time-bound",
+      "predicate": [
+        "and",
+        [
+          "fact",
+          "last_monotone"
+        ],
+        [
+          "fact",
+          "within_limit"
+        ]
+      ],
+      "specification_origin": "independent proposed local research contract",
+      "when": [
+        "lit",
+        true
+      ]
+    },
+    {
+      "action": "position",
+      "description": "repeated same time leaves state same after first call",
+      "id": "P.same-time-state-idempotence",
+      "predicate": [
+        "not",
+        [
+          "fact",
+          "same_time_second_state_change"
+        ]
+      ],
+      "specification_origin": "independent proposed local research contract",
+      "when": [
+        "lit",
+        true
+      ]
+    },
+    {
+      "action": "position",
+      "description": "alternative intent: second same time must cause no local write; state equality not sufficient",
+      "id": "P.no-same-time-write",
+      "predicate": [
+        "not",
+        [
+          "fact",
+          "same_time_second_slot_write"
+        ]
+      ],
+      "specification_origin": "unratified alternative requirement",
+      "when": [
+        "lit",
+        true
+      ]
+    },
+    {
+      "action": "position",
+      "description": "unstarted path does not change owner slots",
+      "id": "P.unstarted-frame",
+      "predicate": [
+        "eq",
+        [
+          "fact",
+          "slot_writes"
+        ],
+        [
+          "lit",
+          0
+        ]
+      ],
+      "specification_origin": "independent proposed local research contract",
+      "when": [
+        "not",
+        [
+          "fact",
+          "started"
+        ]
+      ]
+    },
+    {
+      "action": "sustain",
+      "description": "post pedalDown matches request",
+      "id": "S.boolean-intent",
+      "predicate": [
+        "fact",
+        "pd_matches_input"
+      ],
+      "specification_origin": "independent proposed local research contract",
+      "when": [
+        "lit",
+        true
+      ]
+    },
+    {
+      "action": "sustain",
+      "description": "local time state remains bounded and monotone",
+      "id": "S.time-bound",
+      "predicate": [
+        "and",
+        [
+          "fact",
+          "last_monotone"
+        ],
+        [
+          "fact",
+          "within_limit"
+        ]
+      ],
+      "specification_origin": "independent proposed local research contract",
+      "when": [
+        "lit",
+        true
+      ]
+    },
+    {
+      "action": "sustain",
+      "description": "append exactly once iff pedal state changed and capture started",
+      "id": "S.transition-append",
+      "predicate": [
+        "eq",
+        [
+          "fact",
+          "local_append_count"
+        ],
+        [
+          "fact",
+          "policy_append_expected"
+        ]
+      ],
+      "specification_origin": "independent proposed local research contract",
+      "when": [
+        "lit",
+        true
+      ]
+    },
+    {
+      "action": "sustain",
+      "description": "ordinary owner array and pre-existing items maintain identity and alias classes",
+      "id": "S.identity-frame",
+      "predicate": [
+        "and",
+        [
+          "fact",
+          "owner_array_same_identity"
+        ],
+        [
+          "fact",
+          "old_elements_and_alias_partition_preserved"
+        ]
+      ],
+      "specification_origin": "independent proposed local research contract",
+      "when": [
+        "lit",
+        true
+      ]
+    },
+    {
+      "action": "sustain",
+      "description": "alternative A: same-down message is state+effect no-op",
+      "id": "S.duplicate-inert",
+      "predicate": [
+        "and",
+        [
+          "fact",
+          "same_state_after"
+        ],
+        [
+          "eq",
+          [
+            "fact",
+            "slot_writes"
+          ],
+          [
+            "lit",
+            0
+          ]
+        ],
+        [
+          "eq",
+          [
+            "fact",
+            "local_append_count"
+          ],
+          [
+            "lit",
+            0
+          ]
+        ]
+      ],
+      "specification_origin": "unratified alternative requirement",
+      "when": [
+        "fact",
+        "same"
+      ]
+    },
+    {
+      "action": "sustain",
+      "description": "alternative B: same-down message advances/clamps time but never appends; not requiring no slot write",
+      "id": "S.duplicate-clock",
+      "predicate": [
+        "and",
+        [
+          "fact",
+          "clock_matches_clamp"
+        ],
+        [
+          "eq",
+          [
+            "fact",
+            "local_append_count"
+          ],
+          [
+            "lit",
+            0
+          ]
+        ]
+      ],
+      "specification_origin": "unratified alternative requirement",
+      "when": [
+        "and",
+        [
+          "fact",
+          "same"
+        ],
+        [
+          "fact",
+          "started"
+        ]
+      ]
+    },
+    {
+      "action": "sustain",
+      "description": "normal admitted synchronous value return is undefined",
+      "id": "S.normal-undefined",
+      "predicate": [
+        "fact",
+        "normal_undefined_return"
+      ],
+      "specification_origin": "independent proposed local research contract",
+      "when": [
+        "lit",
+        true
+      ]
+    },
+    {
+      "action": "sustain",
+      "description": "no durable effect instruction in this ADMITTED isolated local cut only",
+      "id": "S.local-not-durable",
+      "predicate": [
+        "eq",
+        [
+          "fact",
+          "local_durable_events"
+        ],
+        [
+          "lit",
+          0
+        ]
+      ],
+      "specification_origin": "independent proposed local research contract",
+      "when": [
+        "lit",
+        true
+      ]
+    }
+  ],
+  "region_ledgers": {
+    "position_actual": {
+      "A": {
+        "guard": {
+          "clock_mode": "advance",
+          "delta_increases": true,
+          "started": true,
+          "when": "defined start s and last<t-s<limit"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": true,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 0,
+          "local_durable_events": 0,
+          "normal_undefined_return": false,
+          "pd_write_count": 0,
+          "same_time_second_slot_write": true,
+          "same_time_second_state_change": false,
+          "slot_writes": 1,
+          "started": true,
+          "within_limit": true
+        },
+        "requirements": {
+          "P.no-same-time-write": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          },
+          "P.same-time-state-idempotence": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "P.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "P.unstarted-frame": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          }
+        }
+      },
+      "R": {
+        "guard": {
+          "clock_mode": "retain",
+          "delta_increases": false,
+          "started": true,
+          "when": "defined start s and t-s<=last"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 0,
+          "local_durable_events": 0,
+          "normal_undefined_return": false,
+          "pd_write_count": 0,
+          "same_time_second_slot_write": true,
+          "same_time_second_state_change": false,
+          "slot_writes": 1,
+          "started": true,
+          "within_limit": true
+        },
+        "requirements": {
+          "P.no-same-time-write": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          },
+          "P.same-time-state-idempotence": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "P.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "P.unstarted-frame": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          }
+        }
+      },
+      "SN": {
+        "guard": {
+          "clock_mode": "new-saturation",
+          "delta_increases": true,
+          "started": true,
+          "when": "defined start s and t-s>last and t-s>=limit and last<limit"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": true,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 0,
+          "local_durable_events": 0,
+          "normal_undefined_return": false,
+          "pd_write_count": 0,
+          "same_time_second_slot_write": true,
+          "same_time_second_state_change": false,
+          "slot_writes": 1,
+          "started": true,
+          "within_limit": true
+        },
+        "requirements": {
+          "P.no-same-time-write": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          },
+          "P.same-time-state-idempotence": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "P.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "P.unstarted-frame": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          }
+        }
+      },
+      "SS": {
+        "guard": {
+          "clock_mode": "already-at-cap",
+          "delta_increases": false,
+          "started": true,
+          "when": "defined start s and t-s>last and t-s>=limit and last=limit"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 0,
+          "local_durable_events": 0,
+          "normal_undefined_return": false,
+          "pd_write_count": 0,
+          "same_time_second_slot_write": true,
+          "same_time_second_state_change": false,
+          "slot_writes": 1,
+          "started": true,
+          "within_limit": true
+        },
+        "requirements": {
+          "P.no-same-time-write": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          },
+          "P.same-time-state-idempotence": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "P.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "P.unstarted-frame": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          }
+        }
+      },
+      "U": {
+        "guard": {
+          "clock_mode": "absent",
+          "delta_increases": false,
+          "started": false,
+          "when": "startedAt=undefined"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 0,
+          "local_append_count": 0,
+          "local_durable_events": 0,
+          "normal_undefined_return": false,
+          "pd_write_count": 0,
+          "same_time_second_slot_write": false,
+          "same_time_second_state_change": false,
+          "slot_writes": 0,
+          "started": false,
+          "within_limit": true
+        },
+        "requirements": {
+          "P.no-same-time-write": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "P.same-time-state-idempotence": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "P.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "P.unstarted-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      }
+    },
+    "sustain_actual": {
+      "different:A": {
+        "guard": {
+          "clock_mode": "advance",
+          "delta_increases": true,
+          "down_relation": "different",
+          "started": true,
+          "when": "defined start s and last<t-s<limit"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": true,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 1,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": true,
+          "pd_matches_input": true,
+          "pd_write_count": 1,
+          "policy_append_expected": 1,
+          "same": false,
+          "same_state_after": false,
+          "selected_active_branch": true,
+          "slot_writes": 2,
+          "started": true,
+          "transient_record_ready_count": 1,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      },
+      "different:R": {
+        "guard": {
+          "clock_mode": "retain",
+          "delta_increases": false,
+          "down_relation": "different",
+          "started": true,
+          "when": "defined start s and t-s<=last"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 1,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": true,
+          "pd_matches_input": true,
+          "pd_write_count": 1,
+          "policy_append_expected": 1,
+          "same": false,
+          "same_state_after": false,
+          "selected_active_branch": true,
+          "slot_writes": 2,
+          "started": true,
+          "transient_record_ready_count": 1,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      },
+      "different:SN": {
+        "guard": {
+          "clock_mode": "new-saturation",
+          "delta_increases": true,
+          "down_relation": "different",
+          "started": true,
+          "when": "defined start s and t-s>last and t-s>=limit and last<limit"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": true,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 1,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": true,
+          "pd_matches_input": true,
+          "pd_write_count": 1,
+          "policy_append_expected": 1,
+          "same": false,
+          "same_state_after": false,
+          "selected_active_branch": true,
+          "slot_writes": 2,
+          "started": true,
+          "transient_record_ready_count": 1,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      },
+      "different:SS": {
+        "guard": {
+          "clock_mode": "already-at-cap",
+          "delta_increases": false,
+          "down_relation": "different",
+          "started": true,
+          "when": "defined start s and t-s>last and t-s>=limit and last=limit"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 1,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": true,
+          "pd_matches_input": true,
+          "pd_write_count": 1,
+          "policy_append_expected": 1,
+          "same": false,
+          "same_state_after": false,
+          "selected_active_branch": true,
+          "slot_writes": 2,
+          "started": true,
+          "transient_record_ready_count": 1,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      },
+      "different:U": {
+        "guard": {
+          "clock_mode": "absent",
+          "delta_increases": false,
+          "down_relation": "different",
+          "started": false,
+          "when": "startedAt=undefined"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 0,
+          "local_append_count": 0,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": true,
+          "pd_matches_input": true,
+          "pd_write_count": 1,
+          "policy_append_expected": 0,
+          "same": false,
+          "same_state_after": false,
+          "selected_active_branch": true,
+          "slot_writes": 1,
+          "started": false,
+          "transient_record_ready_count": 0,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      },
+      "same:A": {
+        "guard": {
+          "clock_mode": "advance",
+          "delta_increases": true,
+          "down_relation": "same",
+          "started": true,
+          "when": "defined start s and last<t-s<limit"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": false,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 0,
+          "local_append_count": 0,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": false,
+          "pd_matches_input": true,
+          "pd_write_count": 0,
+          "policy_append_expected": 0,
+          "same": true,
+          "same_state_after": true,
+          "selected_active_branch": false,
+          "slot_writes": 0,
+          "started": true,
+          "transient_record_ready_count": 0,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          },
+          "S.duplicate-inert": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      },
+      "same:R": {
+        "guard": {
+          "clock_mode": "retain",
+          "delta_increases": false,
+          "down_relation": "same",
+          "started": true,
+          "when": "defined start s and t-s<=last"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 0,
+          "local_append_count": 0,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": false,
+          "pd_matches_input": true,
+          "pd_write_count": 0,
+          "policy_append_expected": 0,
+          "same": true,
+          "same_state_after": true,
+          "selected_active_branch": false,
+          "slot_writes": 0,
+          "started": true,
+          "transient_record_ready_count": 0,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-inert": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      },
+      "same:SN": {
+        "guard": {
+          "clock_mode": "new-saturation",
+          "delta_increases": true,
+          "down_relation": "same",
+          "started": true,
+          "when": "defined start s and t-s>last and t-s>=limit and last<limit"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": false,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 0,
+          "local_append_count": 0,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": false,
+          "pd_matches_input": true,
+          "pd_write_count": 0,
+          "policy_append_expected": 0,
+          "same": true,
+          "same_state_after": true,
+          "selected_active_branch": false,
+          "slot_writes": 0,
+          "started": true,
+          "transient_record_ready_count": 0,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          },
+          "S.duplicate-inert": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      },
+      "same:SS": {
+        "guard": {
+          "clock_mode": "already-at-cap",
+          "delta_increases": false,
+          "down_relation": "same",
+          "started": true,
+          "when": "defined start s and t-s>last and t-s>=limit and last=limit"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 0,
+          "local_append_count": 0,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": false,
+          "pd_matches_input": true,
+          "pd_write_count": 0,
+          "policy_append_expected": 0,
+          "same": true,
+          "same_state_after": true,
+          "selected_active_branch": false,
+          "slot_writes": 0,
+          "started": true,
+          "transient_record_ready_count": 0,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-inert": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      },
+      "same:U": {
+        "guard": {
+          "clock_mode": "absent",
+          "delta_increases": false,
+          "down_relation": "same",
+          "started": false,
+          "when": "startedAt=undefined"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 0,
+          "local_append_count": 0,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": false,
+          "pd_matches_input": true,
+          "pd_write_count": 0,
+          "policy_append_expected": 0,
+          "same": true,
+          "same_state_after": true,
+          "selected_active_branch": false,
+          "slot_writes": 0,
+          "started": false,
+          "transient_record_ready_count": 0,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      }
+    },
+    "sustain_private_clock_duplicate": {
+      "different:A": {
+        "guard": {
+          "clock_mode": "advance",
+          "delta_increases": true,
+          "down_relation": "different",
+          "started": true,
+          "when": "defined start s and last<t-s<limit"
+        },
+        "mechanical_facts": null,
+        "requirements": {
+          "S.boolean-intent": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.identity-frame": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.local-not-durable": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.normal-undefined": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.time-bound": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.transition-append": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          }
+        }
+      },
+      "different:R": {
+        "guard": {
+          "clock_mode": "retain",
+          "delta_increases": false,
+          "down_relation": "different",
+          "started": true,
+          "when": "defined start s and t-s<=last"
+        },
+        "mechanical_facts": null,
+        "requirements": {
+          "S.boolean-intent": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.identity-frame": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.local-not-durable": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.normal-undefined": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.time-bound": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.transition-append": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          }
+        }
+      },
+      "different:SN": {
+        "guard": {
+          "clock_mode": "new-saturation",
+          "delta_increases": true,
+          "down_relation": "different",
+          "started": true,
+          "when": "defined start s and t-s>last and t-s>=limit and last<limit"
+        },
+        "mechanical_facts": null,
+        "requirements": {
+          "S.boolean-intent": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.identity-frame": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.local-not-durable": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.normal-undefined": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.time-bound": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.transition-append": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          }
+        }
+      },
+      "different:SS": {
+        "guard": {
+          "clock_mode": "already-at-cap",
+          "delta_increases": false,
+          "down_relation": "different",
+          "started": true,
+          "when": "defined start s and t-s>last and t-s>=limit and last=limit"
+        },
+        "mechanical_facts": null,
+        "requirements": {
+          "S.boolean-intent": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.identity-frame": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.local-not-durable": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.normal-undefined": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.time-bound": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.transition-append": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          }
+        }
+      },
+      "different:U": {
+        "guard": {
+          "clock_mode": "absent",
+          "delta_increases": false,
+          "down_relation": "different",
+          "started": false,
+          "when": "startedAt=undefined"
+        },
+        "mechanical_facts": null,
+        "requirements": {
+          "S.boolean-intent": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.identity-frame": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.local-not-durable": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.normal-undefined": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.time-bound": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.transition-append": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          }
+        }
+      },
+      "same:A": {
+        "guard": {
+          "clock_mode": "advance",
+          "delta_increases": true,
+          "down_relation": "same",
+          "started": true,
+          "when": "defined start s and last<t-s<limit"
+        },
+        "mechanical_facts": null,
+        "requirements": {
+          "S.boolean-intent": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.duplicate-clock": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.duplicate-inert": {
+            "basis": "actual isolated counterfactual class witness, not complete new region or product reachability proof",
+            "status": "REFUTED_AT_SCOPED_NATIVE_POINT",
+            "witness": {
+              "after": {
+                "capacity": 2,
+                "last": 1,
+                "pedal": [],
+                "pedalDown": false
+              },
+              "id": "duplicate_clock_advance",
+              "input": {
+                "down": false,
+                "id": "duplicate_clock_advance",
+                "last": 0,
+                "limit": 2,
+                "old": false,
+                "start": 0,
+                "t": 1
+              },
+              "returned_undefined": true,
+              "same_owner_array_native": true
+            }
+          },
+          "S.identity-frame": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.local-not-durable": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.normal-undefined": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.time-bound": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.transition-append": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          }
+        }
+      },
+      "same:R": {
+        "guard": {
+          "clock_mode": "retain",
+          "delta_increases": false,
+          "down_relation": "same",
+          "started": true,
+          "when": "defined start s and t-s<=last"
+        },
+        "mechanical_facts": null,
+        "requirements": {
+          "S.boolean-intent": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.duplicate-clock": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.duplicate-inert": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.identity-frame": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.local-not-durable": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.normal-undefined": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.time-bound": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.transition-append": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          }
+        }
+      },
+      "same:SN": {
+        "guard": {
+          "clock_mode": "new-saturation",
+          "delta_increases": true,
+          "down_relation": "same",
+          "started": true,
+          "when": "defined start s and t-s>last and t-s>=limit and last<limit"
+        },
+        "mechanical_facts": null,
+        "requirements": {
+          "S.boolean-intent": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.duplicate-clock": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.duplicate-inert": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.identity-frame": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.local-not-durable": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.normal-undefined": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.time-bound": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.transition-append": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          }
+        }
+      },
+      "same:SS": {
+        "guard": {
+          "clock_mode": "already-at-cap",
+          "delta_increases": false,
+          "down_relation": "same",
+          "started": true,
+          "when": "defined start s and t-s>last and t-s>=limit and last=limit"
+        },
+        "mechanical_facts": null,
+        "requirements": {
+          "S.boolean-intent": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.duplicate-clock": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.duplicate-inert": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.identity-frame": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.local-not-durable": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.normal-undefined": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.time-bound": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.transition-append": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          }
+        }
+      },
+      "same:U": {
+        "guard": {
+          "clock_mode": "absent",
+          "delta_increases": false,
+          "down_relation": "same",
+          "started": false,
+          "when": "startedAt=undefined"
+        },
+        "mechanical_facts": null,
+        "requirements": {
+          "S.boolean-intent": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.identity-frame": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.local-not-durable": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.normal-undefined": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.time-bound": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          },
+          "S.transition-append": {
+            "reason": "standalone qualified call expression statement not yet admitted by source adapter",
+            "status": "UNKNOWN_UNQUALIFIED_RELATION"
+          }
+        }
+      }
+    },
+    "sustain_private_delete_guard": {
+      "different:A": {
+        "guard": {
+          "clock_mode": "advance",
+          "delta_increases": true,
+          "down_relation": "different",
+          "started": true,
+          "when": "defined start s and last<t-s<limit"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": true,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 1,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": true,
+          "pd_matches_input": true,
+          "pd_write_count": 1,
+          "policy_append_expected": 1,
+          "same": false,
+          "same_state_after": false,
+          "selected_active_branch": true,
+          "slot_writes": 2,
+          "started": true,
+          "transient_record_ready_count": 1,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      },
+      "different:R": {
+        "guard": {
+          "clock_mode": "retain",
+          "delta_increases": false,
+          "down_relation": "different",
+          "started": true,
+          "when": "defined start s and t-s<=last"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 1,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": true,
+          "pd_matches_input": true,
+          "pd_write_count": 1,
+          "policy_append_expected": 1,
+          "same": false,
+          "same_state_after": false,
+          "selected_active_branch": true,
+          "slot_writes": 2,
+          "started": true,
+          "transient_record_ready_count": 1,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      },
+      "different:SN": {
+        "guard": {
+          "clock_mode": "new-saturation",
+          "delta_increases": true,
+          "down_relation": "different",
+          "started": true,
+          "when": "defined start s and t-s>last and t-s>=limit and last<limit"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": true,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 1,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": true,
+          "pd_matches_input": true,
+          "pd_write_count": 1,
+          "policy_append_expected": 1,
+          "same": false,
+          "same_state_after": false,
+          "selected_active_branch": true,
+          "slot_writes": 2,
+          "started": true,
+          "transient_record_ready_count": 1,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      },
+      "different:SS": {
+        "guard": {
+          "clock_mode": "already-at-cap",
+          "delta_increases": false,
+          "down_relation": "different",
+          "started": true,
+          "when": "defined start s and t-s>last and t-s>=limit and last=limit"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 1,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": true,
+          "pd_matches_input": true,
+          "pd_write_count": 1,
+          "policy_append_expected": 1,
+          "same": false,
+          "same_state_after": false,
+          "selected_active_branch": true,
+          "slot_writes": 2,
+          "started": true,
+          "transient_record_ready_count": 1,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      },
+      "different:U": {
+        "guard": {
+          "clock_mode": "absent",
+          "delta_increases": false,
+          "down_relation": "different",
+          "started": false,
+          "when": "startedAt=undefined"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 0,
+          "local_append_count": 0,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": true,
+          "pd_matches_input": true,
+          "pd_write_count": 1,
+          "policy_append_expected": 0,
+          "same": false,
+          "same_state_after": false,
+          "selected_active_branch": true,
+          "slot_writes": 1,
+          "started": false,
+          "transient_record_ready_count": 0,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      },
+      "same:A": {
+        "guard": {
+          "clock_mode": "advance",
+          "delta_increases": true,
+          "down_relation": "same",
+          "started": true,
+          "when": "defined start s and last<t-s<limit"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": true,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 1,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": false,
+          "pd_matches_input": true,
+          "pd_write_count": 1,
+          "policy_append_expected": 0,
+          "same": true,
+          "same_state_after": false,
+          "selected_active_branch": true,
+          "slot_writes": 2,
+          "started": true,
+          "transient_record_ready_count": 1,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          },
+          "S.duplicate-inert": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          }
+        }
+      },
+      "same:R": {
+        "guard": {
+          "clock_mode": "retain",
+          "delta_increases": false,
+          "down_relation": "same",
+          "started": true,
+          "when": "defined start s and t-s<=last"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 1,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": false,
+          "pd_matches_input": true,
+          "pd_write_count": 1,
+          "policy_append_expected": 0,
+          "same": true,
+          "same_state_after": false,
+          "selected_active_branch": true,
+          "slot_writes": 2,
+          "started": true,
+          "transient_record_ready_count": 1,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          },
+          "S.duplicate-inert": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          }
+        }
+      },
+      "same:SN": {
+        "guard": {
+          "clock_mode": "new-saturation",
+          "delta_increases": true,
+          "down_relation": "same",
+          "started": true,
+          "when": "defined start s and t-s>last and t-s>=limit and last<limit"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": true,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 1,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": false,
+          "pd_matches_input": true,
+          "pd_write_count": 1,
+          "policy_append_expected": 0,
+          "same": true,
+          "same_state_after": false,
+          "selected_active_branch": true,
+          "slot_writes": 2,
+          "started": true,
+          "transient_record_ready_count": 1,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          },
+          "S.duplicate-inert": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          }
+        }
+      },
+      "same:SS": {
+        "guard": {
+          "clock_mode": "already-at-cap",
+          "delta_increases": false,
+          "down_relation": "same",
+          "started": true,
+          "when": "defined start s and t-s>last and t-s>=limit and last=limit"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 1,
+          "local_append_count": 1,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": false,
+          "pd_matches_input": true,
+          "pd_write_count": 1,
+          "policy_append_expected": 0,
+          "same": true,
+          "same_state_after": false,
+          "selected_active_branch": true,
+          "slot_writes": 2,
+          "started": true,
+          "transient_record_ready_count": 1,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          },
+          "S.duplicate-inert": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          }
+        }
+      },
+      "same:U": {
+        "guard": {
+          "clock_mode": "absent",
+          "delta_increases": false,
+          "down_relation": "same",
+          "started": false,
+          "when": "startedAt=undefined"
+        },
+        "mechanical_facts": {
+          "clock_matches_clamp": true,
+          "last_increased": false,
+          "last_monotone": true,
+          "last_write_count": 0,
+          "local_append_count": 0,
+          "local_durable_events": 0,
+          "normal_undefined_return": true,
+          "old_elements_and_alias_partition_preserved": true,
+          "owner_array_same_identity": true,
+          "pd_changed": false,
+          "pd_matches_input": true,
+          "pd_write_count": 1,
+          "policy_append_expected": 0,
+          "same": true,
+          "same_state_after": true,
+          "selected_active_branch": true,
+          "slot_writes": 1,
+          "started": false,
+          "transient_record_ready_count": 0,
+          "within_limit": true
+        },
+        "requirements": {
+          "S.boolean-intent": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.duplicate-clock": {
+            "reason": "independent precondition excludes region",
+            "status": "NOT_APPLICABLE"
+          },
+          "S.duplicate-inert": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "REFUTED_IN_DECLARED_REGION"
+          },
+          "S.identity-frame": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.local-not-durable": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.normal-undefined": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.time-bound": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          },
+          "S.transition-append": {
+            "basis": "guard partition arithmetic and exact admitted scalar/aggregate IR rule, not frequency of tests",
+            "status": "PROVED_CONDITIONAL"
+          }
+        }
+      }
+    }
+  },
+  "schema": "SBS.EvaluabilityLedger.1",
+  "variant_sensitivity": {
+    "clock_only_native_refutation": {
+      "cell": [
+        "same:A",
+        "S.duplicate-inert"
+      ],
+      "while_full_BIL_status": "UNKNOWN",
+      "witness": {
+        "after": {
+          "capacity": 2,
+          "last": 1,
+          "pedal": [],
+          "pedalDown": false
+        },
+        "id": "duplicate_clock_advance",
+        "input": {
+          "down": false,
+          "id": "duplicate_clock_advance",
+          "last": 0,
+          "limit": 2,
+          "old": false,
+          "start": 0,
+          "t": 1
+        },
+        "returned_undefined": true,
+        "same_owner_array_native": true
+      }
+    },
+    "delete_guard_changed_verdict_cells": [
+      [
+        "same:U",
+        "S.duplicate-inert",
+        "PROVED_CONDITIONAL",
+        "REFUTED_IN_DECLARED_REGION"
+      ],
+      [
+        "same:R",
+        "S.transition-append",
+        "PROVED_CONDITIONAL",
+        "REFUTED_IN_DECLARED_REGION"
+      ],
+      [
+        "same:R",
+        "S.duplicate-inert",
+        "PROVED_CONDITIONAL",
+        "REFUTED_IN_DECLARED_REGION"
+      ],
+      [
+        "same:R",
+        "S.duplicate-clock",
+        "PROVED_CONDITIONAL",
+        "REFUTED_IN_DECLARED_REGION"
+      ],
+      [
+        "same:A",
+        "S.transition-append",
+        "PROVED_CONDITIONAL",
+        "REFUTED_IN_DECLARED_REGION"
+      ],
+      [
+        "same:A",
+        "S.duplicate-inert",
+        "PROVED_CONDITIONAL",
+        "REFUTED_IN_DECLARED_REGION"
+      ],
+      [
+        "same:SN",
+        "S.transition-append",
+        "PROVED_CONDITIONAL",
+        "REFUTED_IN_DECLARED_REGION"
+      ],
+      [
+        "same:SN",
+        "S.duplicate-inert",
+        "PROVED_CONDITIONAL",
+        "REFUTED_IN_DECLARED_REGION"
+      ],
+      [
+        "same:SS",
+        "S.transition-append",
+        "PROVED_CONDITIONAL",
+        "REFUTED_IN_DECLARED_REGION"
+      ],
+      [
+        "same:SS",
+        "S.duplicate-inert",
+        "PROVED_CONDITIONAL",
+        "REFUTED_IN_DECLARED_REGION"
+      ],
+      [
+        "same:SS",
+        "S.duplicate-clock",
+        "PROVED_CONDITIONAL",
+        "REFUTED_IN_DECLARED_REGION"
+      ]
+    ],
+    "source_pin_reuse": {
+      "clock_only_duplicate": {
+        "old_qualification_source_reusable": false,
+        "reason": "exact source pin differs; old production scope stale; private requalification only"
+      },
+      "delete_duplicate_guard": {
+        "old_qualification_source_reusable": false,
+        "reason": "exact source pin differs; old production scope stale; private requalification only"
+      }
+    }
+  }
+}

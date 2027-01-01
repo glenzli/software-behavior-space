@@ -382,3 +382,40 @@ shasum -a 256 -c MANIFEST.sha256
 node inventory.mjs | cmp - inventory-results.json
 python3 -B check.py | cmp - results.json
 ```
+
+## 聚合效应 BIL 与别名边界
+
+[Rhythm 真实 sustain AST 局部聚合转换](aggregate-bil/REPORT.md)：自动转换并绑定 position 精确 IR，区分 owner 字段写入、临时记录构造、数组 referent append 与返回；1440有限结构点原生/独立解释/公式与对象身份分区一致。保留原数组/元素引用及浅拷贝观察，动态覆盖方法则退出资格，外部调用和真实运行时约束未证。数学判定使用有资格的局部关系，而不把普通数组语义外推给任意对象。
+
+```sh
+cd experiments/observation-certificates/aggregate-bil
+shasum -a 256 -c MANIFEST.sha256
+python3 -B run_extract.py | cmp - source-results.json
+python3 -B check.py | cmp - results.json
+```
+
+## 局部约束组合与可评估性账本
+
+[假设-保证的自闭合义务](local-contracts/REPORT.md)：声明24个独立 owned Rust记录的结构域2^264，仅48项非frame局部义务。识别别名/未知共享写和被破坏的依赖前提；K⋆ 最大已证自闭合因素集保留不受影响保障，非原子共享门失效不必撤销其他独立性质。11范围模型、13完整积独立对照、100随机对照、14负控、7维护实验。此为声明域结构计数，不是生产保障率或速度。
+
+[真实行为区域×独立需求的可评估账本](evaluability-ledger/REPORT.md)：Rhythm 两个已资格化动作形成互斥守卫区域，需求 A/B 是示例而非用户产品确认：相同代码面对不同独立需求得不同保障空间。记录条件保证、整区域违反、真实点反例及未知原因；私有变体源漂移使旧证据不能自动转移，定向探针区分相同返回但不同状态/append的解释。保留未lower方法、React及持久化等不可评估范围，不用用例数量替代保障。
+
+```sh
+cd experiments/observation-certificates/local-contracts
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+cd ../evaluability-ledger
+shasum -a 256 -c MANIFEST.sha256
+python3 -B extract.py | cmp - variant-results.json
+python3 -B ledger.py | cmp - results.json
+```
+
+## 共同可评估契约与设计先行
+
+[跨 TS/Rust 的最小账本验证接口](common-evaluability/REPORT.md)：业务数学公式留在各来源适配器；共同核检查有资格的区域、独立粗设计与细化映射、完整义务矩阵、证据绑定及显式 UNKNOWN。Rhythm 10细区域→4粗设计行，Shadow 16布尔纤维→8粗设计行；要求新增 amount 零/非零观测时原区域映射未决，按需求只增一位即可得到32个结构区域。8完整manifest、22故障请求及重复回放，期限只达单步已资格化条件保证，拒绝虚假100步/不变量申请。真实可达域不等同声明域。
+
+```sh
+cd experiments/observation-certificates/common-evaluability
+shasum -a 256 -c MANIFEST.sha256
+python3 -B run.py | cmp - results.json
+```
