@@ -1,0 +1,554 @@
+{
+  "cases": [
+    {
+      "checked_groups": 500,
+      "contract_scope": "finite source-projected equality/difference; no complete-product reachability or universal proof from replay",
+      "expected_answer": [
+        true,
+        false
+      ],
+      "guard": "model=0; 1<=amount<=100; isolate positive-strength branch",
+      "id": "shadow-raw-vs-return",
+      "minimal_pair": [
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "minimality_scope": "exhaustive 800 positive valid wires; one bool edit already meets absolute minimum; amount tie-break picks1",
+      "observation": "encoded full record after actual FFI D/E",
+      "open_obligation": "source reachable raw input before canonicalization UNKNOWN",
+      "port": "Shadow.Wire5.B3.U8.U8",
+      "prior_proof_status": "PROVED_LOCAL_MIXED_FIBER",
+      "rank": [
+        5,
+        1,
+        1
+      ],
+      "require_distinguished": "raw C++ warmup predicate",
+      "search_rows": 800,
+      "source_and_ir_dependencies": [
+        "shadow/accepted-proof",
+        "shadow/native-adapter"
+      ],
+      "why_this_probe": "keep original presence bit or verify input is canonical; source witness isolates loss"
+    },
+    {
+      "checked_groups": 1,
+      "contract_scope": "finite source-projected equality/difference; no complete-product reachability or universal proof from replay",
+      "expected_answer": [
+        true,
+        false
+      ],
+      "guard": "present=true; enabled=true; bypassed=false; active=true; unlocked; old amount=100; new amount 0..100",
+      "id": "shadow-zero-controller",
+      "minimal_pair": [
+        [
+          6,
+          100,
+          1,
+          1,
+          0
+        ],
+        [
+          6,
+          100,
+          0,
+          1,
+          0
+        ]
+      ],
+      "minimality_scope": "exhaustive 101 legal slider integers; delta>=1 by different q; select0/1; old=100 ensures setter actually called for both",
+      "observation": "warmup gate on immediate post state and unchanged p/e/b flags",
+      "open_obligation": "actual setter admission and hook-entry initially UNKNOWN",
+      "port": "Shadow.ControllerAmount.PreHook",
+      "prior_proof_status": "PROVED_RUST_API_LOCAL_DISTINCTION",
+      "rank": [
+        5,
+        1,
+        1
+      ],
+      "require_distinguished": "Rust is_effective on projected immediate state",
+      "search_rows": 101,
+      "source_and_ir_dependencies": [
+        "shadow/accepted-proof",
+        "shadow/native-adapter",
+        "shadow/source-setter",
+        "shadow/ui-slider",
+        "shadow/property",
+        "shadow/edited-hook"
+      ],
+      "why_this_probe": "replay exact actual setter and callback boundary on adjacent slider values; downstream behavior remains UNKNOWN"
+    },
+    {
+      "checked_groups": 1,
+      "contract_scope": "finite source-projected equality/difference; no complete-product reachability or universal proof from replay",
+      "expected_answer": [
+        true,
+        false
+      ],
+      "guard": "all flags false, amount=101 fixed (invalid) and model any u8",
+      "id": "shadow-reject-priority",
+      "minimal_pair": [
+        [
+          0,
+          0,
+          0,
+          1,
+          101
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          101
+        ]
+      ],
+      "minimality_scope": "exhaustive all 256 model bytes at just-invalid amount; min one byte delta1",
+      "observation": "coarse reject Boolean",
+      "open_obligation": "policy concern only, product impact UNKNOWN",
+      "port": "Shadow.Wire5.B3.U8.U8",
+      "prior_proof_status": "PROVED_LOCAL_TERMINAL_DIFFERENCE",
+      "rank": [
+        5,
+        1,
+        1
+      ],
+      "require_distinguished": "model-error first",
+      "search_rows": 256,
+      "source_and_ir_dependencies": [
+        "shadow/accepted-proof",
+        "shadow/native-adapter"
+      ],
+      "why_this_probe": "native model/amount simultaneous-invalid control; preserve provenance in terminal"
+    },
+    {
+      "checked_groups": 1,
+      "contract_scope": "finite source-projected equality/difference; no complete-product reachability or universal proof from replay",
+      "expected_answer": [
+        true,
+        false
+      ],
+      "guard": "count=1; active=[Master]; fixed canonical baseline, change only omitted stable enum tail",
+      "id": "wave-original-validity",
+      "minimal_pair": [
+        [
+          1,
+          4,
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        [
+          1,
+          4,
+          0,
+          0,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      ],
+      "minimality_scope": "all single-coordinate tail edits from canonical baseline plus transpositions; Pareto exact Hamming lower bound1 and integer delta1",
+      "observation": "engine canonical output",
+      "open_obligation": "production malformed-tail reachability UNKNOWN",
+      "port": "Wave.Array22.Enum.Count",
+      "prior_proof_status": "PROVED_LOCAL_MIXED_FIBER",
+      "rank": [
+        23,
+        1,
+        1
+      ],
+      "require_distinguished": "original Rust full storage validity",
+      "search_rows": 652,
+      "source_and_ir_dependencies": [
+        "wave/accepted-proof",
+        "wave/native-adapter"
+      ],
+      "why_this_probe": "single-coordinate omitted-tail violation isolates original validation question"
+    },
+    {
+      "checked_groups": 1,
+      "contract_scope": "finite source-projected equality/difference; no complete-product reachability or universal proof from replay",
+      "expected_answer": [
+        true,
+        false
+      ],
+      "guard": "same active count and Master; both valid Rust complete permutations; canonical baseline",
+      "id": "wave-whole-tail-canonicality",
+      "minimal_pair": [
+        [
+          1,
+          4,
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        [
+          1,
+          4,
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          20
+        ]
+      ],
+      "minimality_scope": "all transpositions of 21 omitted stable values plus baseline; permutations cannot differ at exactly one index; delta>=2 attained by adjacent swap",
+      "observation": "projected active wire and reconstructed record",
+      "open_obligation": "full storage observer availability UNKNOWN",
+      "port": "Wave.Array22.Enum.Count",
+      "prior_proof_status": "PROVED_LOCAL_MIXED_FIBER",
+      "rank": [
+        23,
+        2,
+        2
+      ],
+      "require_distinguished": "original physical tail equals canonical tail",
+      "search_rows": 211,
+      "source_and_ir_dependencies": [
+        "wave/accepted-proof",
+        "wave/native-adapter"
+      ],
+      "why_this_probe": "two-coordinate permutation distinguishes full record from active wire"
+    },
+    {
+      "checked_groups": 23,
+      "contract_scope": "finite source-projected equality/difference; no complete-product reachability or universal proof from replay",
+      "expected_answer": [
+        true,
+        false
+      ],
+      "guard": "all entries known enums; last Master; duplicate rejection; same length; first entry equal; compare nonempty prefix lengths",
+      "id": "wave-reject-local-prefix",
+      "minimal_pair": [
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          3,
+          3,
+          4
+        ]
+      ],
+      "minimality_scope": "all last-Master enum words length<=3, length1 none reject and length2 only [4,4] rejects; thus length3 minimal. Single-coordinate delta1 attained",
+      "observation": "coarse reject + length and first token",
+      "open_obligation": "caller prefix escape/continuation effect initially UNKNOWN",
+      "port": "Wave.QmlIntegralList.FreshDestination",
+      "prior_proof_status": "PROVED_LOCAL_EFFECT_DIFFERENCE",
+      "rank": [
+        3,
+        1,
+        1
+      ],
+      "require_distinguished": "append wrote at least two tokens before rejection",
+      "search_rows": 65,
+      "source_and_ir_dependencies": [
+        "wave/accepted-proof",
+        "wave/native-adapter",
+        "wave/caller"
+      ],
+      "why_this_probe": "replay exact caller early guard with modeled suffix sentinel; caller warning same while local write differs, other effects remain UNKNOWN"
+    }
+  ],
+  "controller_controls": [
+    [
+      6,
+      100,
+      -1,
+      1,
+      0
+    ],
+    [
+      6,
+      100,
+      101,
+      1,
+      0
+    ],
+    [
+      6,
+      100,
+      100,
+      1,
+      0
+    ],
+    [
+      6,
+      100,
+      0,
+      0,
+      0
+    ],
+    [
+      6,
+      100,
+      0,
+      1,
+      1
+    ],
+    [
+      2,
+      100,
+      0,
+      1,
+      0
+    ]
+  ],
+  "manifest_status": "candidate scoped probe; native replay required before accepting; do not equate empirical witness with universal proof of production safety",
+  "new_source_spans": {
+    "shadow.hook": {
+      "lines": [
+        239,
+        246
+      ],
+      "sha256": "dc2884336296d4e73b0894761d67349fb54003b16584637cfb435d1323d26e4a"
+    },
+    "shadow.setter": {
+      "lines": [
+        266,
+        276
+      ],
+      "sha256": "cf2e42967256f98663c61c7704a730ae69ef5e4e110aa8e536f4ba7906ca164c"
+    },
+    "shadow.slider": {
+      "lines": [
+        34,
+        56
+      ],
+      "sha256": "a5817f4b37ffa25b7eb8fa1355a20e2e30f63f0c56cd2c9b2a317d92d38de408"
+    },
+    "wave.caller.early": {
+      "lines": [
+        2276,
+        2279
+      ],
+      "sha256": "41b1ddf3494df5f3d8d5906512433dffc7eeb4bbee622c99c695f63862fc95d6"
+    }
+  },
+  "not_proof_obligations": [
+    "real runtime reachability when active/locked state unknown",
+    "execution after actual Qt callback including signals/preview scheduler",
+    "whether amount0 policy is intended",
+    "whole FFI ABI and serde",
+    "all caller branches / prior local or durable effects",
+    "arbitrary source lowering, external concurrency or invariant closure"
+  ],
+  "planning_code_sha256": "ca60ceb275d4d348ed3f4a938551cccc4b0b5011d80a416056f80cf5c8db148e",
+  "prior_seals": {
+    "shadow": "c07a8a1f0f482ddfa812f82c4db5d1b78a61fc446cab6b25d456317283f670b5",
+    "wave": "f99c9afd4ed21cccd588a03978f7ce6450184ab3af5f97d9e481675286d58060"
+  },
+  "schema": "SBS.ProbeManifest.1",
+  "source_pins": {
+    "shadow/accepted-proof": [
+      "@ffi-retraction/results.json",
+      "c07a8a1f0f482ddfa812f82c4db5d1b78a61fc446cab6b25d456317283f670b5"
+    ],
+    "shadow/edited-hook": [
+      "shadow/apps/desktop/src/edit_foundation_controller.cpp",
+      "c5d5515d4fd2ea9de001b5bf5b30a7e019dede7c52dafe1c3b12b374e73eb50b"
+    ],
+    "shadow/native-adapter": [
+      "@ffi-retraction/evidence.py",
+      "dc46da5251cc69834e29b3adad9b69862d6503c5b1555a2ed03c7c9593a17926"
+    ],
+    "shadow/property": [
+      "shadow/apps/desktop/src/edit_controller.hpp",
+      "393c8ad0ebc75d9a756dd16b4ddc37ad3eb42e889a5ec4cc8b68965f5bc015aa"
+    ],
+    "shadow/source-setter": [
+      "shadow/apps/desktop/src/edit_raw_foundation_controller.cpp",
+      "fb05e3b7070a910972e365438b552d17d23762c0ed9e4773c825bb7593c795b7"
+    ],
+    "shadow/test-ffi": [
+      "shadow/crates/shadow-desktop-bridge/src/recipe_v1/ffi_adapter/tests.rs",
+      "dd3e63b30efe4ed0792ffe1553a37aa70cc8488025215076aaeef0d9cbc93955"
+    ],
+    "shadow/test-gate": [
+      "shadow/apps/desktop/tests/edit_preview_contract_test.cpp",
+      "d5d54f889ef3ef27a88aa71b9ac74eabfbfddf0180990e7ce958c863d8b9a954"
+    ],
+    "shadow/test-rust": [
+      "shadow/crates/shadow-domain/src/recipe/raw_foundation_denoise/tests.rs",
+      "408fdd0b32bb90773698aa9c744970e5ab7cbfde05abe5d5084f0254e8ef977b"
+    ],
+    "shadow/test-slider": [
+      "shadow/apps/desktop/tests/precision_raw_foundation_adjustments_contract_test.cpp",
+      "3d1a6449443c3be1571ce95f3706122b4c8b690454f3da664c43f5c4bb025140"
+    ],
+    "shadow/test-smoke": [
+      "shadow/apps/desktop/src/ai_runtime_smoke/raw_foundation.cpp",
+      "ce9df267115250f9150759d30306c1f8960f516145541d4b98daea65ad0e6496"
+    ],
+    "shadow/ui-slider": [
+      "shadow/apps/desktop/qml/PrecisionRawDenoiseAdjustments.qml",
+      "658a4476ee7ead8937408013db83152fc52a903b58736b2bd7cf585a97be519a"
+    ],
+    "wave/accepted-proof": [
+      "@boundary-compose/results.json",
+      "f99c9afd4ed21cccd588a03978f7ce6450184ab3af5f97d9e481675286d58060"
+    ],
+    "wave/caller": [
+      "wave/apps/desktop/src/desktop_backend.cpp",
+      "66cde16ada8f44550d5ae2dfdeba250fcd4203354df21ecf8a4c77cace6ec860"
+    ],
+    "wave/native-adapter": [
+      "@boundary-compose/native.py",
+      "55004b92e94053bef099ddd009cdb2b54d9586459b48a408816759c0938d0aa0"
+    ],
+    "wave/test-engine": [
+      "wave/cpp/echo-audio/tests/adjustment_engine_test.cpp",
+      "0f582509a9a0462e9c1ceebf6b185f07f39cecd3269889c68061014110c78f10"
+    ],
+    "wave/test-rust": [
+      "wave/crates/echo-domain/src/adjustment/tests.rs",
+      "131967f699e60c071eefac6c3272ded3d7b4a5be2204e4872d9fc433816381bf"
+    ]
+  },
+  "typed_ports": {
+    "Shadow.ControllerAmount.PreHook": {
+      "fields": [
+        [
+          "state_bits_p_e_b",
+          "u3"
+        ],
+        [
+          "old_amount",
+          "u8"
+        ],
+        [
+          "requested",
+          "i32"
+        ],
+        [
+          "active",
+          "bool01"
+        ],
+        [
+          "locked",
+          "bool01"
+        ]
+      ],
+      "layout": "tuple"
+    },
+    "Shadow.Wire5.B3.U8.U8": {
+      "fields": [
+        [
+          "present",
+          "bool01"
+        ],
+        [
+          "enabled",
+          "bool01"
+        ],
+        [
+          "bypassed",
+          "bool01"
+        ],
+        [
+          "model",
+          "u8"
+        ],
+        [
+          "amount",
+          "u8"
+        ]
+      ],
+      "layout": "tuple"
+    },
+    "Wave.Array22.Enum.Count": {
+      "count": "u8",
+      "element": "stable_enum_0_21",
+      "layout": "count_then_array",
+      "length": 22
+    },
+    "Wave.QmlIntegralList.FreshDestination": {
+      "destination": "fresh_empty_owned_local",
+      "element": "stable_enum_0_21",
+      "layout": "list",
+      "max_len": 22
+    }
+  }
+}

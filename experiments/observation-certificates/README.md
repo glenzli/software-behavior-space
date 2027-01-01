@@ -330,3 +330,34 @@ cd experiments/observation-certificates/interval-policy
 shasum -a 256 -c SHA256SUMS
 python3 -B run.py --verify .
 ```
+
+## 由数学区分条件生成最小原件探针
+
+[最小区分对与原件复演](probe-manifest/REPORT.md)：6个相同观测而目标相反的最小输入对（12个主输入、6个setter控制），根据独立约束和来源封存先选择再运行。局部原件复演确认 Shadow 活动/解锁且已存在的节点在0/1滑杆输入的回调入口可构造有效性差异；Wave 不同拒绝前缀局部写入不同，但早返回及警告相同。该结论不覆盖后续实际回调、持久化、全程序状态可达性或完整产品保证。来源/守卫变化拒绝旧证书。
+
+```sh
+cd experiments/observation-certificates/probe-manifest
+shasum -a 256 -c MANIFEST.sha256
+python3 -B plan.py | cmp - manifest.json
+python3 -B replay.py | cmp - results.json
+```
+
+## 自适应取证预算与局部重验
+
+[有资格的探针计划与维护策略](evidence-planner/REPORT.md)：9家族、80小型独立集合对照、12探针控制和9维护控制。Wave三个整数轴原声明域2^48，端点移动±1的明确13个候选形成294个代表格、34种回复结构，独立组合下界与策略树均为最坏8次；不代表任意错误覆盖或实测速度。证据撤回、观察变价、局部块更新分别更新安全上保证、必要下界和待证义务，保留未受影响的路径结构。
+
+```sh
+cd experiments/observation-certificates/evidence-planner
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+```
+
+## 来源探针适配与证据生命周期
+
+[窄原件探针回执](native-lifecycle/REPORT.md)：四个来源资格适配器含 Shadow、Wave、Paint TS 与真实 generic-query Rust 反例。原件回执依赖限定 source cut；单方来源漂移使对应证据退役而不误废另一方，恢复字节不复活旧回执，变更合同重新资格化，执行后发现漂移则不签发新回执。数学答案与实际原件观察分离；全产品运行仍 UNKNOWN。两次独立复演一致。
+
+```sh
+cd experiments/observation-certificates/native-lifecycle
+shasum -a 256 -c MANIFEST.sha256
+python3 -B run.py | cmp - results.json
+```
