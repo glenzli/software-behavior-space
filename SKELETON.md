@@ -300,3 +300,9 @@
 
 - [CLI](scripts/safety_benchmark.py)通过[固定案例](src/safety_benchmark/cases.py)重绑已资格化 Storybook 保守策略，并用[共享前缀参照](src/safety_benchmark/prefix.py)与原有状态秩核验相同命令时域、必需/非空、最短终止相位、见证与安全步数，不混入词数或活性目标。
 - [声明相邻排斥 DSL](src/safety_benchmark/chain.py)检查完整描述符、读写足迹、局部前态及受影响谓词，按归纳证明全局不变量；巨大图只计公式。[证明](src/safety_benchmark/certificate.py)固定源资格与控制对照，[分项计时](src/safety_benchmark/timing.py)是单独可选小样本，不是判定依据或发布复验所需。见[数学条件](docs/safety-benchmark.md)、[报告](experiments/safety-benchmark/REPORT.md)、[专项测试](test/safety_benchmark/)。
+
+
+## 持久观测器的闭合覆盖及采样间隔
+
+- [CLI](scripts/persistent_observer.mjs)以[归档准入](src/persistent_observer/admission.mjs)复用 Wave、Storybook 固定已资格化关系、旧窗口证书及读数 DSL；[观测模型](src/persistent_observer/model.mjs)显式区分外部前后 q、初始化、输出时点、动作和返回是否隐藏。
+- [覆盖及共同输出下界](src/persistent_observer/cover.mjs)逐一核验供给覆盖的所有原边与两两可达见证；[同步历史](src/persistent_observer/determinacy.mjs)仅判定已知初始全历史的共同读数，不综合最小信念机器。[端点间隔](src/persistent_observer/gaps.mjs)独立建立有限长度的端点像，不宣称恢复中间事件；[证书](src/persistent_observer/certificate.mjs)区分来源、供给覆盖、下界与采样精度。见[数学条件](docs/persistent-observer.md)、[报告](experiments/persistent-observer/REPORT.md)、[专项测试](test/persistent-observer.test.mjs)。

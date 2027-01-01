@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第四十七期 · 忘不掉的那一点记忆究竟需要多少位](experiments/persistent-observer/REPORT.md)** · [持久观测与采样精度](docs/persistent-observer.md) · [覆盖核验入口](scripts/persistent_observer.mjs) · [归档证书](experiments/persistent-observer/receipts/proof.json)
 - **[第四十六期 · 同一个安全保证，究竟可以少检查多少](experiments/safety-benchmark/REPORT.md)** · [前缀安全、局部不变量与成本](docs/safety-benchmark.md) · [同目标复验入口](scripts/safety_benchmark.py) · [归档证书](experiments/safety-benchmark/receipts/proof.json)
 - **[第四十五期 · 忘掉的状态还能从历史找回来吗](experiments/incoming-window/REPORT.md)** · [可见窗口与持久记忆](docs/incoming-window.md) · [历史恢复入口](scripts/incoming_window.mjs) · [归档证书](experiments/incoming-window/receipts/proof.json)
 - **[第四十四期 · 证明数值没变，旧见证还能用吗](experiments/certificate-dag/REPORT.md)** · [类型化依赖与局部运输](docs/certificate-dag.md) · [证据修复入口](scripts/certificate_dag.py) · [归档证书](experiments/certificate-dag/receipts/proof.json)
@@ -60,6 +61,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 忘不掉的那一点记忆究竟需要多少位
+
+在正确已知初态和完整前后 q 侧读数的合同下，Wave 252 状态精确退休向量只需四个辅助记忆值（两位），尽管任意有限尾段不足；缺一个中间 q 边界已有反例。Storybook 当前 birth 和已执行末边事件共同只需两个值（一位）；仅采样端点的 1/2 步间隔连续恢复仍成立，3 步有反例。严格最小值由已核验闭合覆盖和共同输出区别下界相合，而非只比较优化器生成的商。
+
+```sh
+node --max-old-space-size=192 scripts/persistent_observer.mjs --check experiments/persistent-observer/receipts/proof.json
+```
+
+[第四十七期报告](experiments/persistent-observer/REPORT.md)分开辅助记忆、外部 q、初始化、末边事件和采样精度；未赋予真实观察权限，实际运行 UNKNOWN。
 
 ## 同一个安全保证，究竟可以少检查多少
 
