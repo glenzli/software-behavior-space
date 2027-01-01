@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第三十七期 · 只修一条证据分支，最坏费用可以不涨吗](experiments/strategy-rebind/REPORT.md)** · [策略修复与分支余量](docs/strategy-rebind.md) · [局部复验入口](scripts/strategy_rebind.py) · [归档证书](experiments/strategy-rebind/receipts/proof.json)
 - **[第三十六期 · 同一策略何时首次失去保障](experiments/horizon-rank/REPORT.md)** · [双时钟与最短秩](docs/horizon-rank.md) · [时域前沿入口](scripts/horizon_rank.py) · [归档证书](experiments/horizon-rank/receipts/proof.json)
 - **[第三十五期 · 新增答案，旧的下界还能用吗](experiments/readout-reuse/REPORT.md)** · [读数下界与紧边](docs/readout-reuse.md) · [旧证书复用入口](scripts/readout_reuse.py) · [归档证书](experiments/readout-reuse/receipts/proof.json)
 - **[第三十四期 · 六个端点可以核验多少能力包](experiments/capability-frontier/REPORT.md)** · [偏序和边界覆盖](docs/capability-frontier.md) · [反链验证入口](scripts/capability_frontier.py) · [归档证书](experiments/capability-frontier/receipts/proof.json)
@@ -50,6 +51,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 只修一条证据分支，最坏费用可以不涨吗
+
+在五个明示合成世界里，新要求使旧 B 分支的共同策略失效；保留旧最坏费用下界，并在 B 内重新读一次即可得相同的最坏费用 3。新质量总费用的局部证明只给区间，完整参考另证；未知资格与确凿不可行也分开。
+
+```sh
+python3 -I -S -B scripts/strategy_rebind.py --check experiments/strategy-rebind/receipts/proof.json
+```
+
+[第三十七期报告](experiments/strategy-rebind/REPORT.md)比较受影响子树、分支预算余量、未来要求下过粗合并的反例。这个小实例没有测出耗时提速，也不代表实际应用的世界、权限或运行，实时状态 UNKNOWN。
 
 ## 同一策略何时首次失去保障
 
