@@ -1,0 +1,1853 @@
+{
+  "assembly_conditional_model_probes": {
+    "all_good": {
+      "input": {
+        "parts": [
+          [
+            "bytes",
+            "H"
+          ],
+          [
+            "range",
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            "range",
+            [
+              0,
+              2
+            ]
+          ]
+        ],
+        "spool": "abcdefTAIL",
+        "spool_logical": 6
+      },
+      "output": {
+        "assembling": false,
+        "logical": 6,
+        "pending": false,
+        "persist_called": true,
+        "physical": "Hcdeab",
+        "status": "OK",
+        "target": "NEW"
+      }
+    },
+    "busy": {
+      "input": {
+        "busy": true,
+        "spool": "abcdefTAIL",
+        "spool_logical": 6
+      },
+      "output": {
+        "assembling": true,
+        "logical": 0,
+        "pending": true,
+        "persist_called": false,
+        "physical": "",
+        "status": "BUSY",
+        "target": "OLD"
+      }
+    },
+    "capacity_after_prefix": {
+      "input": {
+        "limit": 3,
+        "parts": [
+          [
+            "bytes",
+            "H"
+          ],
+          [
+            "range",
+            [
+              0,
+              6
+            ]
+          ]
+        ],
+        "spool": "abcdefTAIL",
+        "spool_logical": 6
+      },
+      "output": {
+        "assembling": false,
+        "logical": 1,
+        "pending": false,
+        "persist_called": false,
+        "physical": "H",
+        "status": "CAPACITY",
+        "target": "OLD"
+      }
+    },
+    "empty_all": {
+      "input": {
+        "parts": [
+          [
+            "range",
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "spool": "abcdefTAIL",
+        "spool_logical": 6
+      },
+      "output": {
+        "assembling": false,
+        "logical": 0,
+        "pending": false,
+        "persist_called": false,
+        "physical": "",
+        "status": "EMPTY",
+        "target": "OLD"
+      }
+    },
+    "guard_drop_lock_unknown": {
+      "input": {
+        "drop_lock_ok": false,
+        "parts": [
+          [
+            "range",
+            [
+              5,
+              2
+            ]
+          ]
+        ],
+        "spool": "abcdefTAIL",
+        "spool_logical": 6
+      },
+      "output": {
+        "assembling": true,
+        "logical": 0,
+        "pending": false,
+        "persist_called": false,
+        "physical": "",
+        "status": "RANGE_ERR",
+        "target": "OLD"
+      }
+    },
+    "missing": {
+      "input": {
+        "pending": false,
+        "spool": "abcdefTAIL",
+        "spool_logical": 6
+      },
+      "output": {
+        "assembling": false,
+        "logical": 0,
+        "pending": false,
+        "persist_called": false,
+        "physical": "",
+        "status": "MISSING",
+        "target": "OLD"
+      }
+    },
+    "no_spool": {
+      "input": {
+        "spool": null
+      },
+      "output": {
+        "assembling": false,
+        "logical": 0,
+        "pending": false,
+        "persist_called": false,
+        "physical": "",
+        "status": "NO_SPOOL",
+        "target": "OLD"
+      }
+    },
+    "opaque_persist": {
+      "input": {
+        "parts": [
+          [
+            "bytes",
+            "H"
+          ]
+        ],
+        "persist_err": true,
+        "spool": "abcdefTAIL",
+        "spool_logical": 6
+      },
+      "output": {
+        "assembling": false,
+        "logical": 1,
+        "pending": false,
+        "persist_called": true,
+        "physical": "H",
+        "status": "PERSIST_ERR_UNKNOWN",
+        "target": "UNKNOWN"
+      }
+    },
+    "part_write_failure": {
+      "input": {
+        "fail_at": 1,
+        "parts": [
+          [
+            "bytes",
+            "H"
+          ],
+          [
+            "range",
+            [
+              0,
+              6
+            ]
+          ]
+        ],
+        "prefix": 3,
+        "spool": "abcdefTAIL",
+        "spool_logical": 6
+      },
+      "output": {
+        "assembling": false,
+        "logical": 1,
+        "pending": false,
+        "persist_called": false,
+        "physical": "Habc",
+        "status": "IO_ERR",
+        "target": "OLD"
+      }
+    },
+    "prewritten": {
+      "input": {
+        "prewritten": 1,
+        "spool": "abcdefTAIL",
+        "spool_logical": 6
+      },
+      "output": {
+        "assembling": false,
+        "logical": 1,
+        "pending": false,
+        "persist_called": false,
+        "physical": "i",
+        "status": "PREWRITTEN",
+        "target": "OLD"
+      }
+    },
+    "range_after_inline": {
+      "input": {
+        "parts": [
+          [
+            "bytes",
+            "H"
+          ],
+          [
+            "range",
+            [
+              5,
+              2
+            ]
+          ]
+        ],
+        "spool": "abcdefTAIL",
+        "spool_logical": 6
+      },
+      "output": {
+        "assembling": false,
+        "logical": 1,
+        "pending": false,
+        "persist_called": false,
+        "physical": "H",
+        "status": "RANGE_ERR",
+        "target": "OLD"
+      }
+    },
+    "range_hides_physical_tail": {
+      "input": {
+        "parts": [
+          [
+            "bytes",
+            "H"
+          ],
+          [
+            "range",
+            [
+              6,
+              1
+            ]
+          ]
+        ],
+        "spool": "abcdefTAIL",
+        "spool_logical": 6
+      },
+      "output": {
+        "assembling": false,
+        "logical": 1,
+        "pending": false,
+        "persist_called": false,
+        "physical": "H",
+        "status": "RANGE_ERR",
+        "target": "OLD"
+      }
+    },
+    "sync_fail": {
+      "input": {
+        "parts": [
+          [
+            "bytes",
+            "H"
+          ]
+        ],
+        "spool": "abcdefTAIL",
+        "spool_logical": 6,
+        "sync_err": true
+      },
+      "output": {
+        "assembling": false,
+        "logical": 1,
+        "pending": false,
+        "persist_called": false,
+        "physical": "H",
+        "status": "SYNC_ERR",
+        "target": "OLD"
+      }
+    }
+  },
+  "boundary": {
+    "boundary_sha256": "4cbbc425fd5e6cf2cee52ff43d45cdf24a0f78433c0b3b5993c8f9b866ef72ca",
+    "extractor": "TS AST, strict whole-body Rust token shape; declared IO/transport contract",
+    "name": "file-stream-failure-cuts",
+    "observations": [
+      "typed terminal",
+      "logical length",
+      "physical temporary prefix",
+      "pending registry ownership",
+      "target publication",
+      "cleanup result"
+    ],
+    "source_dependency_pins": {
+      "rust": "a146272439c19caa844e058af6a9390cf036070bb16017391993dc116c57b16d",
+      "ts": "d348b1e607fc64b05e9705ccc56707434556c47a669c08dbf98305c98f0eccd8"
+    },
+    "typed_scope": {
+      "logical_length_within_limit": true,
+      "no_external_actor": true,
+      "ordinary_blob_size_safe_integer": true,
+      "ordinary_writer_prefix_effect": true,
+      "settled_promises": true,
+      "stage_successful_seek_exact": true,
+      "temporary_isolated_target": true
+    },
+    "unknowns": [
+      "real Rust runtime execution not performed",
+      "persist contract opaque",
+      "external IO error effects",
+      "transport loss",
+      "lock poisoning/panic/cancellation/resource failures",
+      "crash durability"
+    ]
+  },
+  "external_contract_notes": [
+    "Rust source order is static token-qualified, no Rust or full app run",
+    "TS actual source is executed under a synthetic dependency-injected mock only",
+    "write_all partial prefix and seek semantics are explicit assumptions, not native disk observations",
+    "publication error outcome is UNKNOWN absent persist contract; transport failure after actual publish is a declared possible counterexample, not observed production behavior"
+  ],
+  "frontend_counts": {
+    "actual": {
+      "failed": 135,
+      "failedDirty": 6,
+      "failedPending": 28,
+      "failedTargetNew": 18,
+      "originalError": 135,
+      "rows": 144
+    },
+    "no_cancel": {
+      "failed": 135,
+      "failedDirty": 18,
+      "failedPending": 84,
+      "failedTargetNew": 18,
+      "originalError": 135,
+      "rows": 144
+    }
+  },
+  "frontend_manifest": {
+    "actual": {
+      "anchors": [
+        {
+          "end": 94,
+          "kind": "FirstStatement",
+          "line": 3,
+          "sha256": "50b36e6b82af23ce5d163470a9b862a2c9c775dd10a97ac0a6ab8b37dd61dd3a",
+          "start": 48
+        },
+        {
+          "end": 3749,
+          "kind": "FirstStatement",
+          "line": 98,
+          "sha256": "d5089ce719b12eb7382f5380da02d90a6a437614b176e768c8c19d3c8ff56da6",
+          "start": 3715
+        },
+        {
+          "end": 3910,
+          "kind": "ForStatement",
+          "line": 99,
+          "sha256": "d3e2ca5800bf95becfcb398a340f1e06380d288f542b38340ffdab871682e05c",
+          "start": 3752
+        },
+        {
+          "end": 3906,
+          "kind": "ExpressionStatement",
+          "line": 100,
+          "sha256": "a6646c34819c84ace627e3ebebbdec9daa1c3a7887b22186869525e2c4d22641",
+          "start": 3825
+        },
+        {
+          "end": 4634,
+          "kind": "ExpressionStatement",
+          "line": 121,
+          "sha256": "8473391d814233c9ea99433642d0aa24e14c838bab0693eaf4f0f36a364328c6",
+          "start": 4575
+        },
+        {
+          "end": 4693,
+          "kind": "ExpressionStatement",
+          "line": 122,
+          "sha256": "726c158bad471edbda27ed57be9cf319cb5d2bd7a59929e8dfb1e9887f0be41a",
+          "start": 4639
+        },
+        {
+          "end": 4772,
+          "kind": "ExpressionStatement",
+          "line": 124,
+          "sha256": "1348cc43a81a1cfc76bc08694fd23808972bea5bf612349dcb33acb0a9ef834f",
+          "start": 4718
+        },
+        {
+          "end": 4789,
+          "kind": "ThrowStatement",
+          "line": 125,
+          "sha256": "8c468a57ba68bc74d4da2e446572891a3884d987edae85e551db81ebbee3f4d4",
+          "start": 4777
+        },
+        {
+          "end": 3343,
+          "kind": "FunctionDeclaration",
+          "line": 87,
+          "sha256": "80cb18d401c9900d875d8dc685e334f400cd162e2a637884ea83546353334577",
+          "start": 3229
+        },
+        {
+          "end": 3569,
+          "kind": "FunctionDeclaration",
+          "line": 91,
+          "sha256": "e1475a42568733447e306c592a1330786b8e80c997069d1f5118416e773096d6",
+          "start": 3345
+        }
+      ],
+      "appendKey": "e808123c24f474a45fe2ffd9aaa1a7cf1093f19cade401798ec099ecb321ccbc",
+      "calls": [
+        "filePacket",
+        "Blob.slice",
+        "packet",
+        "invoke(append)",
+        "invoke(finish)",
+        "invoke(cancel if catch)"
+      ],
+      "cancelKey": "132486558accfb18a9316e43b64bd3b93580ca41824afb81aec96f90731a079a",
+      "chunkBytes": 4194304,
+      "driverKey": "8060b7f1d828c287a47ab81831c93e9ef4e1b578f1a072fd35ff29fc8338f618",
+      "exit": [
+        "normal only after finish resolves",
+        "on rejection throw same error after settled cleanup attempt"
+      ],
+      "facet": "actual",
+      "packetKey": "6064579b3895db461daea390aa23f5260bda15864a5032e6e2d5d7098c9bee8b",
+      "reads": [
+        "ticket.id",
+        "blob.size",
+        "offset",
+        "blob.slice",
+        "fileChunkBytes"
+      ],
+      "source": "d348b1e607fc64b05e9705ccc56707434556c47a669c08dbf98305c98f0eccd8",
+      "unknown": [
+        "real task scheduling",
+        "native transport resolution/loss",
+        "Blob allocation failure",
+        "sync throw by external cancel",
+        "never-settled Promise",
+        "actual filesystem effects"
+      ],
+      "writes": [
+        "local packet closure",
+        "local offset"
+      ]
+    },
+    "no_cancel": {
+      "anchors": [
+        {
+          "end": 94,
+          "kind": "FirstStatement",
+          "line": 3,
+          "sha256": "50b36e6b82af23ce5d163470a9b862a2c9c775dd10a97ac0a6ab8b37dd61dd3a",
+          "start": 48
+        },
+        {
+          "end": 3749,
+          "kind": "FirstStatement",
+          "line": 98,
+          "sha256": "d5089ce719b12eb7382f5380da02d90a6a437614b176e768c8c19d3c8ff56da6",
+          "start": 3715
+        },
+        {
+          "end": 3910,
+          "kind": "ForStatement",
+          "line": 99,
+          "sha256": "d3e2ca5800bf95becfcb398a340f1e06380d288f542b38340ffdab871682e05c",
+          "start": 3752
+        },
+        {
+          "end": 3906,
+          "kind": "ExpressionStatement",
+          "line": 100,
+          "sha256": "a6646c34819c84ace627e3ebebbdec9daa1c3a7887b22186869525e2c4d22641",
+          "start": 3825
+        },
+        {
+          "end": 4634,
+          "kind": "ExpressionStatement",
+          "line": 121,
+          "sha256": "8473391d814233c9ea99433642d0aa24e14c838bab0693eaf4f0f36a364328c6",
+          "start": 4575
+        },
+        {
+          "end": 4693,
+          "kind": "ExpressionStatement",
+          "line": 122,
+          "sha256": "726c158bad471edbda27ed57be9cf319cb5d2bd7a59929e8dfb1e9887f0be41a",
+          "start": 4639
+        },
+        {
+          "end": 4730,
+          "kind": "ThrowStatement",
+          "line": 124,
+          "sha256": "8c468a57ba68bc74d4da2e446572891a3884d987edae85e551db81ebbee3f4d4",
+          "start": 4718
+        },
+        {
+          "end": 3343,
+          "kind": "FunctionDeclaration",
+          "line": 87,
+          "sha256": "80cb18d401c9900d875d8dc685e334f400cd162e2a637884ea83546353334577",
+          "start": 3229
+        },
+        {
+          "end": 3569,
+          "kind": "FunctionDeclaration",
+          "line": 91,
+          "sha256": "e1475a42568733447e306c592a1330786b8e80c997069d1f5118416e773096d6",
+          "start": 3345
+        }
+      ],
+      "appendKey": "e808123c24f474a45fe2ffd9aaa1a7cf1093f19cade401798ec099ecb321ccbc",
+      "calls": [
+        "filePacket",
+        "Blob.slice",
+        "packet",
+        "invoke(append)",
+        "invoke(finish)",
+        "invoke(cancel if catch)"
+      ],
+      "cancelKey": "132486558accfb18a9316e43b64bd3b93580ca41824afb81aec96f90731a079a",
+      "chunkBytes": 4194304,
+      "driverKey": "46d0e83e509fe551a89527e6c802e6739643a3da781ee85382e3e28d26ad07d4",
+      "exit": [
+        "normal only after finish resolves",
+        "on rejection throw same error after settled cleanup attempt (no cleanup)"
+      ],
+      "facet": "no_cancel",
+      "packetKey": "6064579b3895db461daea390aa23f5260bda15864a5032e6e2d5d7098c9bee8b",
+      "reads": [
+        "ticket.id",
+        "blob.size",
+        "offset",
+        "blob.slice",
+        "fileChunkBytes"
+      ],
+      "source": "b6757f3aebd61efb09e8d23c51cb907abc46b1519404c21b69a3ff9f22e8ddd7",
+      "unknown": [
+        "real task scheduling",
+        "native transport resolution/loss",
+        "Blob allocation failure",
+        "sync throw by external cancel",
+        "never-settled Promise",
+        "actual filesystem effects"
+      ],
+      "writes": [
+        "local packet closure",
+        "local offset"
+      ]
+    }
+  },
+  "frontend_word_table": "4ef443a233f9d8b67d44f69799857f723c36d9a0fe91fedbcb9d18f7083d6abf",
+  "incremental": {
+    "frontend_cleanup_variant": {
+      "changed": {
+        "attempts": 135,
+        "error": 0,
+        "logical": 0,
+        "pending": 56,
+        "physical": 0,
+        "target": 0
+      },
+      "full_equals_incremental": "61bb70411e42e0529d03812fe7d3f60b5b1f4958b8af413e1b218d6f4f253d63",
+      "recomputed": 288,
+      "reused": 576,
+      "row_stage": "ab65416d62684e47084655aa633120891e98973b5350b1ade336e407dedd3b9b",
+      "rows": 144
+    },
+    "stage_seek_variant": {
+      "changed": {
+        "cursor": 774,
+        "drift": 732,
+        "failed_prefix_bytes": 0,
+        "logical": 0,
+        "logical_prefix_ok": 345,
+        "pending_spool": 0,
+        "physical": 732,
+        "statuses": 0,
+        "success_word": 0
+      },
+      "full_equals_incremental": "df2e34bc9def38ecc8e53a2397f46166e98009fe12d32d71d34d3de7a6b3dc62",
+      "recomputed": 4680,
+      "reused": 5850,
+      "row_stage": "48332690c54c0f9a8e23528a86b2f844da3a22e85978a60c03ba3aedee16e5d3",
+      "rows": 1170
+    }
+  },
+  "io_models": {
+    "append": {
+      "digest": "0274f43ba8eea4e94a8fb052dc3541b361ff174f9522031c84f393b1a786d586",
+      "physical_logical_length_diff": 908,
+      "prefix_violations": 345,
+      "rows": 1170
+    },
+    "stage": {
+      "digest": "029c043249c0ff5e15af9a976e0741f5ac4e787e30f4e3b77c84149eb6370edb",
+      "physical_logical_length_diff": 623,
+      "prefix_violations": 0,
+      "rows": 1170
+    },
+    "stage_no_seek": {
+      "digest": "9e5dbc6f77796462e8cdc2235292e2791d6d19612c5918a921c056b292a66738",
+      "physical_logical_length_diff": 908,
+      "prefix_violations": 345,
+      "rows": 1170
+    }
+  },
+  "io_probes": {
+    "retry_after_partial": {
+      "append": {
+        "cursor": 2,
+        "drift": 1,
+        "failed_prefix_bytes": 1,
+        "logical": 1,
+        "logical_prefix_ok": false,
+        "pending_spool": null,
+        "physical": "ad",
+        "statuses": [
+          "WRITE_ERR",
+          "OK"
+        ],
+        "success_word": "d"
+      },
+      "stage": {
+        "cursor": 1,
+        "drift": 0,
+        "failed_prefix_bytes": 1,
+        "logical": 1,
+        "logical_prefix_ok": true,
+        "pending_spool": true,
+        "physical": "d",
+        "statuses": [
+          "WRITE_ERR",
+          "OK"
+        ],
+        "success_word": "d"
+      },
+      "stage_no_seek": {
+        "cursor": 2,
+        "drift": 1,
+        "failed_prefix_bytes": 1,
+        "logical": 1,
+        "logical_prefix_ok": false,
+        "pending_spool": true,
+        "physical": "ad",
+        "statuses": [
+          "WRITE_ERR",
+          "OK"
+        ],
+        "success_word": "d"
+      }
+    },
+    "shorter_retry_leaves_tail": {
+      "append": {
+        "cursor": 3,
+        "drift": 2,
+        "failed_prefix_bytes": 2,
+        "logical": 1,
+        "logical_prefix_ok": false,
+        "pending_spool": null,
+        "physical": "xyd",
+        "statuses": [
+          "WRITE_ERR",
+          "OK"
+        ],
+        "success_word": "d"
+      },
+      "stage": {
+        "cursor": 1,
+        "drift": 1,
+        "failed_prefix_bytes": 2,
+        "logical": 1,
+        "logical_prefix_ok": true,
+        "pending_spool": true,
+        "physical": "dy",
+        "statuses": [
+          "WRITE_ERR",
+          "OK"
+        ],
+        "success_word": "d"
+      },
+      "stage_no_seek": {
+        "cursor": 3,
+        "drift": 2,
+        "failed_prefix_bytes": 2,
+        "logical": 1,
+        "logical_prefix_ok": false,
+        "pending_spool": true,
+        "physical": "xyd",
+        "statuses": [
+          "WRITE_ERR",
+          "OK"
+        ],
+        "success_word": "d"
+      }
+    }
+  },
+  "pins": {
+    "evidence": "905149221e47faada9a11eda81bd7f228f7f27b8a7dae5f31cd9607605962873",
+    "rust": "a146272439c19caa844e058af6a9390cf036070bb16017391993dc116c57b16d",
+    "ts": "d348b1e607fc64b05e9705ccc56707434556c47a669c08dbf98305c98f0eccd8",
+    "typescript": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+  },
+  "rust_qualification": {
+    "append_file_stream": {
+      "body_sha256": "818a563237cf27b3eaa7073917085aa8e867bc79dec9c65224c283f5be013755",
+      "effects": [
+        {
+          "effect": "borrow existing owner; missing exits",
+          "line": 131,
+          "source_sha256": "77ef9fb940d1bab7e1da2d421c2d2be4d0d856829ca67e7bdaf7d6ddcd4ffab6",
+          "tokens": [
+            "files",
+            ".",
+            "pending",
+            ".",
+            "get_mut",
+            "(",
+            "&",
+            "id",
+            ")"
+          ]
+        },
+        {
+          "effect": "capacity reject precedes effect",
+          "line": 132,
+          "source_sha256": "2a63f3d4504258469e53d6fa22594eff611dd0354bf76649b158e6a376629956",
+          "tokens": [
+            "file",
+            ".",
+            "reserve",
+            "(",
+            "file",
+            ".",
+            "length",
+            ",",
+            "bytes",
+            ".",
+            "len",
+            "(",
+            ")",
+            ")",
+            "?"
+          ]
+        },
+        {
+          "effect": "external write; may mutate prefix before Err",
+          "line": 133,
+          "source_sha256": "8d19f0927a809644549d94a79b692d6dff4ef2840b1233d2306d843119784e04",
+          "tokens": [
+            "file",
+            ".",
+            "temporary",
+            ".",
+            "write_all",
+            "(",
+            "&",
+            "bytes",
+            ")",
+            ".",
+            "map_err",
+            "(",
+            "|",
+            "error",
+            "|",
+            "error",
+            ".",
+            "to_string",
+            "(",
+            ")",
+            ")",
+            "?"
+          ]
+        },
+        {
+          "effect": "logical length increment only on successful write",
+          "line": 136,
+          "source_sha256": "92a0dbb83bf61a651192ce53f8fd3c8d1f7774cbd5df8ceed4ffca02b401041d",
+          "tokens": [
+            "file",
+            ".",
+            "length",
+            "+=",
+            "bytes",
+            ".",
+            "len",
+            "(",
+            ")"
+          ]
+        }
+      ],
+      "semantic_key": "5c6514f66af7d794c19a4e9f36cdf748c5e97be0a870f7607df515ce46605993"
+    },
+    "assemble_file_stream": {
+      "body_sha256": "01951ce5770726375dcaccdd1af51abf634ccefe021a3cc5563c30c6ecce47af",
+      "effects": [
+        {
+          "effect": "busy reject before take",
+          "line": 221,
+          "source_sha256": "b2a427e3765ea5a7e805e719d0dafa5c279d09a4e63fd1a7765219dbd2e83115",
+          "tokens": [
+            "if",
+            "registry",
+            ".",
+            "assembling"
+          ]
+        },
+        {
+          "effect": "consume ticket",
+          "line": 224,
+          "source_sha256": "ad5932f9a0e0331c7b6b7bbaabe5f5924bfe9fd1667842cf7490559f9750f930",
+          "tokens": [
+            "registry",
+            ".",
+            "pending",
+            ".",
+            "remove",
+            "(",
+            "&",
+            "id",
+            ")"
+          ]
+        },
+        {
+          "effect": "length reject after take",
+          "line": 225,
+          "source_sha256": "48a8b26458f574325a6439bb3cf4310194b0f43eb89d5ffa926cd98074626094",
+          "tokens": [
+            "file",
+            ".",
+            "length",
+            "!=",
+            "0"
+          ]
+        },
+        {
+          "effect": "spool reject after take",
+          "line": 228,
+          "source_sha256": "957d95691f8f5ad9df371589f9032a5fee56190565b396254e4bbc80a4e87b8c",
+          "tokens": [
+            "file",
+            ".",
+            "spool",
+            ".",
+            "take",
+            "(",
+            ")",
+            ".",
+            "ok_or",
+            "(",
+            "\"保存没有可读取的暂存数据。\"",
+            ")",
+            "?"
+          ]
+        },
+        {
+          "effect": "set slot",
+          "line": 229,
+          "source_sha256": "57d051cc3be380eb82ad26f3f6e8c17d3a68d6d6f5e801d3aa5608437b9d67e3",
+          "tokens": [
+            "registry",
+            ".",
+            "assembling",
+            "=",
+            "true"
+          ]
+        },
+        {
+          "effect": "RAII guard constructed",
+          "line": 231,
+          "source_sha256": "87e3839d605c890bdaa421283f6f495851ae1dd101b62ec50c9af2d084ef185b",
+          "tokens": [
+            "let",
+            "_slot",
+            "=",
+            "AssemblySlot",
+            "(",
+            "&",
+            "streams",
+            ".",
+            "files",
+            ")",
+            ";"
+          ]
+        },
+        {
+          "effect": "ordered part loop",
+          "line": 234,
+          "source_sha256": "916ea59e7401ce78586bba00e206f139377d4d48423f6a84ff72c292dd38e6a4",
+          "tokens": [
+            "for",
+            "part",
+            "in",
+            "parts"
+          ]
+        },
+        {
+          "effect": "inline budget guard",
+          "line": 237,
+          "source_sha256": "e306dabd3190c5d21b5e62147d4f394fa005f5321e1786aa8a8098a37a13f555",
+          "tokens": [
+            "bytes",
+            ".",
+            "len",
+            "(",
+            ")",
+            ">",
+            "MAX_CHUNK",
+            "-",
+            "inline"
+          ]
+        },
+        {
+          "effect": "logical capacity guard",
+          "line": 241,
+          "source_sha256": "2a63f3d4504258469e53d6fa22594eff611dd0354bf76649b158e6a376629956",
+          "tokens": [
+            "file",
+            ".",
+            "reserve",
+            "(",
+            "file",
+            ".",
+            "length",
+            ",",
+            "bytes",
+            ".",
+            "len",
+            "(",
+            ")",
+            ")",
+            "?"
+          ]
+        },
+        {
+          "effect": "inline write",
+          "line": 242,
+          "source_sha256": "eb94e8d09540474ed0bbf8ff58642323566618f78d1c16c1a3d5d271bdbdadaf",
+          "tokens": [
+            "file",
+            ".",
+            "temporary",
+            ".",
+            "write_all",
+            "(",
+            "&",
+            "bytes",
+            ")",
+            ".",
+            "map_err",
+            "(",
+            "|",
+            "error",
+            "|",
+            "error",
+            ".",
+            "to_string",
+            "(",
+            ")",
+            ")",
+            "?"
+          ]
+        },
+        {
+          "effect": "inline length after successful write",
+          "line": 245,
+          "source_sha256": "92a0dbb83bf61a651192ce53f8fd3c8d1f7774cbd5df8ceed4ffca02b401041d",
+          "tokens": [
+            "file",
+            ".",
+            "length",
+            "+=",
+            "bytes",
+            ".",
+            "len",
+            "(",
+            ")"
+          ]
+        },
+        {
+          "effect": "logical range guard",
+          "line": 248,
+          "source_sha256": "67d2d578254c889afaa1146c7cdaf201c81edc98c4312ba99a8247e478329042",
+          "tokens": [
+            "offset",
+            ">",
+            "spool",
+            ".",
+            "length",
+            "||",
+            "size",
+            ">",
+            "spool",
+            ".",
+            "length",
+            "-",
+            "offset"
+          ]
+        },
+        {
+          "effect": "range capacity guard",
+          "line": 251,
+          "source_sha256": "742093b8cb4152f8b5f55de246795bdc710e3e70566db6a8fb9f4b4f0c0d3f8b",
+          "tokens": [
+            "file",
+            ".",
+            "reserve",
+            "(",
+            "file",
+            ".",
+            "length",
+            ",",
+            "size",
+            ")",
+            "?"
+          ]
+        },
+        {
+          "effect": "spool seek",
+          "line": 252,
+          "source_sha256": "25f242d14c947b16945ae3b5c9add0fd12bc66a67a29bc715d72c8595949c769",
+          "tokens": [
+            "spool",
+            ".",
+            "file",
+            ".",
+            "seek",
+            "(",
+            "SeekFrom",
+            "::",
+            "Start",
+            "(",
+            "offset",
+            "as",
+            "u64",
+            ")",
+            ")",
+            ".",
+            "map_err",
+            "(",
+            "|",
+            "error",
+            "|",
+            "error",
+            ".",
+            "to_string",
+            "(",
+            ")",
+            ")",
+            "?"
+          ]
+        },
+        {
+          "effect": "bounded copy loop",
+          "line": 257,
+          "source_sha256": "11b76563ef80333d06298095fda98b97215ca5b5a1be830aea527cef38a2013d",
+          "tokens": [
+            "while",
+            "remaining",
+            ">",
+            "0"
+          ]
+        },
+        {
+          "effect": "exact read then external write; possible prefix failure",
+          "line": 259,
+          "source_sha256": "3f79e6854b60fb0b48ba8ac45a64ffaa2dc1f6edcaa424d4b3fafd0f56a2c02d",
+          "tokens": [
+            "spool",
+            ".",
+            "file",
+            ".",
+            "read_exact",
+            "(",
+            "&",
+            "mut",
+            "buffer",
+            "[",
+            ".",
+            ".",
+            "length",
+            "]",
+            ")",
+            ".",
+            "and_then",
+            "(",
+            "|",
+            "(",
+            ")",
+            "|",
+            "file",
+            ".",
+            "temporary",
+            ".",
+            "write_all",
+            "(",
+            "&",
+            "buffer",
+            "[",
+            ".",
+            ".",
+            "length",
+            "]",
+            ")",
+            ")",
+            ".",
+            "map_err",
+            "(",
+            "|",
+            "error",
+            "|",
+            "error",
+            ".",
+            "to_string",
+            "(",
+            ")",
+            ")",
+            "?"
+          ]
+        },
+        {
+          "effect": "progress after successful substep",
+          "line": 264,
+          "source_sha256": "ee966dac801d086c5fb6901f62f3a77b3149afd23fbe84ee6181d0822d0a428d",
+          "tokens": [
+            "remaining",
+            "-=",
+            "length"
+          ]
+        },
+        {
+          "effect": "range length after whole copy",
+          "line": 266,
+          "source_sha256": "48f51b4b2019605f77aecbbb49e7c1cf9c36162cc5567bf3699dc9c629fed056",
+          "tokens": [
+            "file",
+            ".",
+            "length",
+            "+=",
+            "size"
+          ]
+        },
+        {
+          "effect": "publish only after entire part loop",
+          "line": 270,
+          "source_sha256": "1183696a57dbc17780eb7c43f606f779d82f530d80bf1bfa42a251d0a3a1209b",
+          "tokens": [
+            "drop",
+            "(",
+            "spool",
+            ")",
+            ";",
+            "publish",
+            "(",
+            "file",
+            ")"
+          ]
+        }
+      ],
+      "semantic_key": "df4afa00bd33888e0f37191c095d96026cbeca36c332c38064ecb86fcbef3ff7"
+    },
+    "cancel_file_stream": {
+      "body_sha256": "9d18121348689cff99e50a47f0a624662ae13321a6da74bb8a1c2d825b073429",
+      "effects": [
+        {
+          "effect": "remove only pending ownership; no target operation",
+          "line": 290,
+          "source_sha256": "7bfe4c8541c30f0b7c68598681a228129f0a2a7d511ce304b4dc8cbc6459a98a",
+          "tokens": [
+            ".",
+            "pending",
+            ".",
+            "remove",
+            "(",
+            "&",
+            "id",
+            ")"
+          ]
+        }
+      ],
+      "semantic_key": "f34af70ea41dd43a4899ae327f6971c74351242fc9ba5e051a96a5269d46e8a3"
+    },
+    "drop": {
+      "body_sha256": "24304d2f990bd945ddad8bc0c4c82581a2345f336cc5d1a491b7955723a95e9b",
+      "effects": [
+        {
+          "effect": "conditional lock succeeds",
+          "line": 36,
+          "source_sha256": "db31a0427f1d93e12d8bf44c37f5df59a53461e4c48185ff65c854dc0557e86c",
+          "tokens": [
+            "self",
+            ".",
+            "0",
+            ".",
+            "lock",
+            "(",
+            ")"
+          ]
+        },
+        {
+          "effect": "release slot only if lock succeeds",
+          "line": 37,
+          "source_sha256": "20716aabd14a02c37b582234bc5e77035f5f18b93582a7d00f0e528e7f0319f5",
+          "tokens": [
+            "registry",
+            ".",
+            "assembling",
+            "=",
+            "false"
+          ]
+        }
+      ],
+      "semantic_key": "5ea51469e9a323a0de690d9e92c864bc59f2996bff003f277a655aed86fe2448"
+    },
+    "file_packet": {
+      "body_sha256": "cd9d07d2b41f802bc325a14f1fe008f2e678977c62d0d8ff2c90fe6f6140a57e",
+      "effects": [
+        {
+          "effect": "packet length guard",
+          "line": 147,
+          "source_sha256": "7f18d5357d5beba28e0e0201584966d46d163466bded66375c9b8db4aef661aa",
+          "tokens": [
+            "packet",
+            ".",
+            "len",
+            "(",
+            ")",
+            "<=",
+            "4",
+            "||",
+            "packet",
+            ".",
+            "len",
+            "(",
+            ")",
+            ">",
+            "4",
+            "+",
+            "MAX_CHUNK"
+          ]
+        },
+        {
+          "effect": "little-endian ticket decode",
+          "line": 150,
+          "source_sha256": "8afae2e562dc0d293c23786cd2ee3ae6136a3e40d956afed8d59afc1d0940fb0",
+          "tokens": [
+            "u32",
+            "::",
+            "from_le_bytes",
+            "(",
+            "packet",
+            "[",
+            ".",
+            ".",
+            "4",
+            "]",
+            ".",
+            "try_into",
+            "(",
+            ")",
+            ".",
+            "unwrap",
+            "(",
+            ")",
+            ")"
+          ]
+        }
+      ],
+      "semantic_key": "1c46c27beeeba00479380ede2a68cf3409cfc231d416534690e3ccee5d7b0603"
+    },
+    "finish_file_stream": {
+      "body_sha256": "29f36af9f43823a39152406ea28a5255a7e03e5a1a056d62064b872fec9266f9",
+      "effects": [
+        {
+          "effect": "take before publish even if later failure",
+          "line": 279,
+          "source_sha256": "10227616589b8d367c5132a24f5a04e605b65be25169d7486a0efeb28221eb4d",
+          "tokens": [
+            "publish",
+            "(",
+            "take_file",
+            "(",
+            "&",
+            "app",
+            ",",
+            "id",
+            ")",
+            "?",
+            ")"
+          ]
+        }
+      ],
+      "semantic_key": "ec65a29f5e0f77edbc03eda709e428f542a6407b575459c8507f3a40cb9c9b34"
+    },
+    "publish": {
+      "body_sha256": "46bc9a30e08dfd98ac236b02532030833d84c31a30948557ebcafb6265f6e598",
+      "effects": [
+        {
+          "effect": "reject empty",
+          "line": 198,
+          "source_sha256": "48aea43c70a6eccaa175ef8951765a3d3885f608c51ffc824a0c9836a669c3cd",
+          "tokens": [
+            "file",
+            ".",
+            "length",
+            "==",
+            "0"
+          ]
+        },
+        {
+          "effect": "sync failure exits before persist",
+          "line": 201,
+          "source_sha256": "10f3f70a5f73d2c12ae43c19a148e42cd77b9e7bd2fe3fc5f487fbfa2a3daf46",
+          "tokens": [
+            "file",
+            ".",
+            "temporary",
+            ".",
+            "as_file",
+            "(",
+            ")",
+            ".",
+            "sync_all",
+            "(",
+            ")",
+            ".",
+            "map_err",
+            "(",
+            "|",
+            "error",
+            "|",
+            "error",
+            ".",
+            "to_string",
+            "(",
+            ")",
+            ")",
+            "?"
+          ]
+        },
+        {
+          "effect": "opaque publication contract",
+          "line": 205,
+          "source_sha256": "66934b4f0da256c3ec3bd11a55cd2d60eec6423e66814f05ca5b41025be808d6",
+          "tokens": [
+            "file",
+            ".",
+            "temporary",
+            ".",
+            "persist",
+            "(",
+            "&",
+            "file",
+            ".",
+            "target",
+            ")",
+            ".",
+            "map_err",
+            "(",
+            "|",
+            "error",
+            "|",
+            "error",
+            ".",
+            "error",
+            ".",
+            "to_string",
+            "(",
+            ")",
+            ")",
+            "?"
+          ]
+        }
+      ],
+      "semantic_key": "7fec054d487fc500d9c7b4da2592990a47915dfaadb3d59cbcace23048eec7a3"
+    },
+    "reserve": {
+      "body_sha256": "6362213f37253312817f4e8d245ce0f2bf2c06b410f216dc3388ab4e15d35f3b",
+      "effects": [
+        {
+          "effect": "logical limit guard; rejects before write",
+          "line": 57,
+          "source_sha256": "a19d14043a072ce288e93efbefd8396d0727f11a1ae5329f1e99e8ceb00d2052",
+          "tokens": [
+            "more",
+            ">",
+            "self",
+            ".",
+            "limit",
+            "-",
+            "length"
+          ]
+        }
+      ],
+      "semantic_key": "22130a9dd6c06c7605df25687e51aa8bfc8dbfaf61419099642ce27329c68bd1"
+    },
+    "stage_file_stream_chunk": {
+      "body_sha256": "d891b958c9492a89ac1856075f2ecb8b8ddc9bda23642c9488370c54f098e769",
+      "effects": [
+        {
+          "effect": "logical offset read",
+          "line": 164,
+          "source_sha256": "02b6a5572bb486447160f824efe9d46439fef65d211db3a00480f47b9c193913",
+          "tokens": [
+            "let",
+            "offset",
+            "=",
+            "file",
+            ".",
+            "spool",
+            ".",
+            "as_ref",
+            "(",
+            ")",
+            ".",
+            "map_or",
+            "(",
+            "0",
+            ",",
+            "|",
+            "spool",
+            "|",
+            "spool",
+            ".",
+            "length",
+            ")",
+            ";"
+          ]
+        },
+        {
+          "effect": "capacity guard",
+          "line": 165,
+          "source_sha256": "a70ef04710880b48e8e58b695de1150269a00b8a85cdf0f1c6ed566069282c8e",
+          "tokens": [
+            "file",
+            ".",
+            "reserve",
+            "(",
+            "offset",
+            ",",
+            "bytes",
+            ".",
+            "len",
+            "(",
+            ")",
+            ")",
+            "?"
+          ]
+        },
+        {
+          "effect": "owner spool acquire before write",
+          "line": 169,
+          "source_sha256": "298ef2400dc4266a1b4140d1044853d50b398cc5b5c4103c3165d600567cceac",
+          "tokens": [
+            "file",
+            ".",
+            "spool",
+            "=",
+            "Some",
+            "(",
+            "Spool",
+            "{",
+            "file",
+            ":",
+            "spool",
+            ",",
+            "length",
+            ":",
+            "0",
+            ",",
+            "}",
+            ")",
+            ";"
+          ]
+        },
+        {
+          "effect": "seek to logical offset then external write; Err may follow prefix mutation",
+          "line": 175,
+          "source_sha256": "593b3d0fee857ae8331a0119ba6b6926a31d2e7076c64ef05f47a25a60be09b1",
+          "tokens": [
+            "spool",
+            ".",
+            "file",
+            ".",
+            "seek",
+            "(",
+            "SeekFrom",
+            "::",
+            "Start",
+            "(",
+            "offset",
+            "as",
+            "u64",
+            ")",
+            ")",
+            ".",
+            "and_then",
+            "(",
+            "|",
+            "_",
+            "|",
+            "spool",
+            ".",
+            "file",
+            ".",
+            "write_all",
+            "(",
+            "&",
+            "bytes",
+            ")",
+            ")"
+          ]
+        },
+        {
+          "effect": "logical spool length increment after success",
+          "line": 180,
+          "source_sha256": "48b532d6675b57afd8adfa2116805e505a09ea316eb2c6173327dd30a5c25b68",
+          "tokens": [
+            "spool",
+            ".",
+            "length",
+            "+=",
+            "bytes",
+            ".",
+            "len",
+            "(",
+            ")"
+          ]
+        }
+      ],
+      "semantic_key": "34b6d03f089c91d26e931fe6cb44179b56c00bcbb09eb1b1430e6648ce8bafb2"
+    },
+    "start": {
+      "body_sha256": "68252adda83ec546e51273ddeb6daecc46a6b10075a21219071f9db3fad8e8b0",
+      "effects": [
+        {
+          "effect": "reject busy before allocation",
+          "line": 86,
+          "source_sha256": "c016aef8073b43645aa1d31da2e6788f84aa05a6b00175afa2524b013189b036",
+          "tokens": [
+            "registry",
+            ".",
+            "assembling",
+            "||",
+            "!",
+            "registry",
+            ".",
+            "pending",
+            ".",
+            "is_empty",
+            "(",
+            ")"
+          ]
+        },
+        {
+          "effect": "external temporary acquire",
+          "line": 89,
+          "source_sha256": "abe81cfe9a8502805b33e9f7d1910771bd205d5d8f028043628a88950b60bf8c",
+          "tokens": [
+            "Builder",
+            "::",
+            "new",
+            "(",
+            ")",
+            ".",
+            "prefix",
+            "(",
+            "\".paint-save-\"",
+            ")",
+            ".",
+            "tempfile_in",
+            "(",
+            "parent",
+            ")"
+          ]
+        },
+        {
+          "effect": "increment id",
+          "line": 93,
+          "source_sha256": "2f61c3c512ddf681d1877067953db09c6cdb6de27fcba832c38b899b0caf5419",
+          "tokens": [
+            "streams",
+            ".",
+            "next_id",
+            ".",
+            "fetch_add",
+            "(",
+            "1",
+            ",",
+            "Ordering",
+            "::",
+            "Relaxed",
+            ")"
+          ]
+        },
+        {
+          "effect": "owner insert",
+          "line": 94,
+          "source_sha256": "059e56de07239a70c379194fa5b725c73dad243d34c63f8b7d80d9c6b4bcb6c4",
+          "tokens": [
+            "registry",
+            ".",
+            "pending",
+            ".",
+            "insert"
+          ]
+        }
+      ],
+      "semantic_key": "9493196808cdf15609392ffbf4cb3b278aa1cdc7d48a4478719b811e7b1de439"
+    },
+    "take_file": {
+      "body_sha256": "fc25ab9484f18575ac459b39ec2c0fb720372afae8f2b8850b5d4fb2ec910550",
+      "effects": [
+        {
+          "effect": "remove pending owner before publish",
+          "line": 192,
+          "source_sha256": "7bfe4c8541c30f0b7c68598681a228129f0a2a7d511ce304b4dc8cbc6459a98a",
+          "tokens": [
+            ".",
+            "pending",
+            ".",
+            "remove",
+            "(",
+            "&",
+            "id",
+            ")"
+          ]
+        }
+      ],
+      "semantic_key": "c19125d14d5d2cd6afaec7039cdb6bedb437e8ef065f1df4318f24a64d5cbe8e"
+    }
+  },
+  "rust_variant": {
+    "changed": [
+      "stage_file_stream_chunk"
+    ],
+    "impact": {
+      "append_file_stream": {
+        "new": "5c6514f66af7d794c19a4e9f36cdf748c5e97be0a870f7607df515ce46605993",
+        "old": "5c6514f66af7d794c19a4e9f36cdf748c5e97be0a870f7607df515ce46605993",
+        "reuse_semantic_boundary": true
+      },
+      "assemble_file_stream": {
+        "new": "df4afa00bd33888e0f37191c095d96026cbeca36c332c38064ecb86fcbef3ff7",
+        "old": "df4afa00bd33888e0f37191c095d96026cbeca36c332c38064ecb86fcbef3ff7",
+        "reuse_semantic_boundary": true
+      },
+      "cancel_file_stream": {
+        "new": "f34af70ea41dd43a4899ae327f6971c74351242fc9ba5e051a96a5269d46e8a3",
+        "old": "f34af70ea41dd43a4899ae327f6971c74351242fc9ba5e051a96a5269d46e8a3",
+        "reuse_semantic_boundary": true
+      },
+      "drop": {
+        "new": "5ea51469e9a323a0de690d9e92c864bc59f2996bff003f277a655aed86fe2448",
+        "old": "5ea51469e9a323a0de690d9e92c864bc59f2996bff003f277a655aed86fe2448",
+        "reuse_semantic_boundary": true
+      },
+      "file_packet": {
+        "new": "1c46c27beeeba00479380ede2a68cf3409cfc231d416534690e3ccee5d7b0603",
+        "old": "1c46c27beeeba00479380ede2a68cf3409cfc231d416534690e3ccee5d7b0603",
+        "reuse_semantic_boundary": true
+      },
+      "finish_file_stream": {
+        "new": "ec65a29f5e0f77edbc03eda709e428f542a6407b575459c8507f3a40cb9c9b34",
+        "old": "ec65a29f5e0f77edbc03eda709e428f542a6407b575459c8507f3a40cb9c9b34",
+        "reuse_semantic_boundary": true
+      },
+      "publish": {
+        "new": "7fec054d487fc500d9c7b4da2592990a47915dfaadb3d59cbcace23048eec7a3",
+        "old": "7fec054d487fc500d9c7b4da2592990a47915dfaadb3d59cbcace23048eec7a3",
+        "reuse_semantic_boundary": true
+      },
+      "reserve": {
+        "new": "22130a9dd6c06c7605df25687e51aa8bfc8dbfaf61419099642ce27329c68bd1",
+        "old": "22130a9dd6c06c7605df25687e51aa8bfc8dbfaf61419099642ce27329c68bd1",
+        "reuse_semantic_boundary": true
+      },
+      "stage_file_stream_chunk": {
+        "new": "ad184fb6838530c8699c4a79d5d40bd714995efc516f42bab8af31c406784fb4",
+        "old": "34b6d03f089c91d26e931fe6cb44179b56c00bcbb09eb1b1430e6648ce8bafb2",
+        "reuse_semantic_boundary": false
+      },
+      "start": {
+        "new": "9493196808cdf15609392ffbf4cb3b278aa1cdc7d48a4478719b811e7b1de439",
+        "old": "9493196808cdf15609392ffbf4cb3b278aa1cdc7d48a4478719b811e7b1de439",
+        "reuse_semantic_boundary": true
+      },
+      "take_file": {
+        "new": "c19125d14d5d2cd6afaec7039cdb6bedb437e8ef065f1df4318f24a64d5cbe8e",
+        "old": "c19125d14d5d2cd6afaec7039cdb6bedb437e8ef065f1df4318f24a64d5cbe8e",
+        "reuse_semantic_boundary": true
+      }
+    },
+    "qualification": {
+      "body_sha256": "f856f7ed88da0471379e2569a5a6da018eea1723866e157acda696fb50d5473c",
+      "effects": [
+        {
+          "effect": "logical offset read",
+          "line": 164,
+          "source_sha256": "02b6a5572bb486447160f824efe9d46439fef65d211db3a00480f47b9c193913",
+          "tokens": [
+            "let",
+            "offset",
+            "=",
+            "file",
+            ".",
+            "spool",
+            ".",
+            "as_ref",
+            "(",
+            ")",
+            ".",
+            "map_or",
+            "(",
+            "0",
+            ",",
+            "|",
+            "spool",
+            "|",
+            "spool",
+            ".",
+            "length",
+            ")",
+            ";"
+          ]
+        },
+        {
+          "effect": "capacity guard",
+          "line": 165,
+          "source_sha256": "a70ef04710880b48e8e58b695de1150269a00b8a85cdf0f1c6ed566069282c8e",
+          "tokens": [
+            "file",
+            ".",
+            "reserve",
+            "(",
+            "offset",
+            ",",
+            "bytes",
+            ".",
+            "len",
+            "(",
+            ")",
+            ")",
+            "?"
+          ]
+        },
+        {
+          "effect": "owner spool acquire before write",
+          "line": 169,
+          "source_sha256": "298ef2400dc4266a1b4140d1044853d50b398cc5b5c4103c3165d600567cceac",
+          "tokens": [
+            "file",
+            ".",
+            "spool",
+            "=",
+            "Some",
+            "(",
+            "Spool",
+            "{",
+            "file",
+            ":",
+            "spool",
+            ",",
+            "length",
+            ":",
+            "0",
+            ",",
+            "}",
+            ")",
+            ";"
+          ]
+        },
+        {
+          "effect": "external write at existing cursor; no reset",
+          "line": 175,
+          "source_sha256": "8855dd147765e58c8750754b54a5f7636d0839f752816e2f5386691ae33763be",
+          "tokens": [
+            "spool",
+            ".",
+            "file",
+            ".",
+            "write_all",
+            "(",
+            "&",
+            "bytes",
+            ")"
+          ]
+        },
+        {
+          "effect": "logical spool length increment after success",
+          "line": 177,
+          "source_sha256": "48b532d6675b57afd8adfa2116805e505a09ea316eb2c6173327dd30a5c25b68",
+          "tokens": [
+            "spool",
+            ".",
+            "length",
+            "+=",
+            "bytes",
+            ".",
+            "len",
+            "(",
+            ")"
+          ]
+        }
+      ],
+      "semantic_key": "ad184fb6838530c8699c4a79d5d40bd714995efc516f42bab8af31c406784fb4"
+    },
+    "source_sha256": "80280acc3e8c292eab1c913d99c46d9028ea950d97b71f30635418841b7980f0"
+  },
+  "small_packet": [
+    4,
+    3,
+    2,
+    1,
+    9,
+    17
+  ],
+  "unqualified_extra_mutation_refused": true
+}

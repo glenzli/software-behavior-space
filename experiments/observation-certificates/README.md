@@ -578,3 +578,12 @@ cd experiments/observation-certificates/uncertain-observation
 shasum -a 256 -c SHA256SUMS
 python3 -B run.py --verify .
 ```
+
+[文件流部分写入与发布边界](file-atomicity/REPORT.md)：Paint 实际 TS 源在注入传输契约下 288 行独立原件对照，Rust 11 个函数为完整 token/效应顺序静态资格。任意有限合法写入尝试下，不 seek 的 append 出错前缀累计为物理长度与逻辑长度之差，普通重试不能消除；stage 每次 seek 到逻辑长度，在明示 IO 契约下逻辑前缀恒为成功写入拼接，残留物理尾被 range guard 排除。去 seek 变体失去此保证；1170 有限词每模式，append/变体前缀违例各345、stage 0。发布先消耗 owner，再检查、sync/persist；确认丢失与清理失败须保留独立状态，cancel 不保证撤销已发布目标。真实 Rust IO、文件系统持久性与外部故障可达性仍未知。Root 独立复验源切面和 Python 结果逐字节一致。
+
+```sh
+cd experiments/observation-certificates/file-atomicity
+shasum -a 256 -c MANIFEST.sha256
+node ts-cut.mjs | cmp - ts-results.json
+PYTHONHASHSEED=433 python3 -B run.py | cmp - results.json
+```

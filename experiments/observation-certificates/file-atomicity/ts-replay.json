@@ -1,0 +1,6017 @@
+{
+  "manifests": {
+    "actual": {
+      "facet": "actual",
+      "source": "d348b1e607fc64b05e9705ccc56707434556c47a669c08dbf98305c98f0eccd8",
+      "chunkBytes": 4194304,
+      "appendKey": "e808123c24f474a45fe2ffd9aaa1a7cf1093f19cade401798ec099ecb321ccbc",
+      "driverKey": "8060b7f1d828c287a47ab81831c93e9ef4e1b578f1a072fd35ff29fc8338f618",
+      "cancelKey": "132486558accfb18a9316e43b64bd3b93580ca41824afb81aec96f90731a079a",
+      "packetKey": "6064579b3895db461daea390aa23f5260bda15864a5032e6e2d5d7098c9bee8b",
+      "reads": [
+        "ticket.id",
+        "blob.size",
+        "offset",
+        "blob.slice",
+        "fileChunkBytes"
+      ],
+      "writes": [
+        "local packet closure",
+        "local offset"
+      ],
+      "calls": [
+        "filePacket",
+        "Blob.slice",
+        "packet",
+        "invoke(append)",
+        "invoke(finish)",
+        "invoke(cancel if catch)"
+      ],
+      "exit": [
+        "normal only after finish resolves",
+        "on rejection throw same error after settled cleanup attempt"
+      ],
+      "anchors": [
+        {
+          "kind": "FirstStatement",
+          "line": 3,
+          "sha256": "50b36e6b82af23ce5d163470a9b862a2c9c775dd10a97ac0a6ab8b37dd61dd3a",
+          "start": 48,
+          "end": 94
+        },
+        {
+          "kind": "FirstStatement",
+          "line": 98,
+          "sha256": "d5089ce719b12eb7382f5380da02d90a6a437614b176e768c8c19d3c8ff56da6",
+          "start": 3715,
+          "end": 3749
+        },
+        {
+          "kind": "ForStatement",
+          "line": 99,
+          "sha256": "d3e2ca5800bf95becfcb398a340f1e06380d288f542b38340ffdab871682e05c",
+          "start": 3752,
+          "end": 3910
+        },
+        {
+          "kind": "ExpressionStatement",
+          "line": 100,
+          "sha256": "a6646c34819c84ace627e3ebebbdec9daa1c3a7887b22186869525e2c4d22641",
+          "start": 3825,
+          "end": 3906
+        },
+        {
+          "kind": "ExpressionStatement",
+          "line": 121,
+          "sha256": "8473391d814233c9ea99433642d0aa24e14c838bab0693eaf4f0f36a364328c6",
+          "start": 4575,
+          "end": 4634
+        },
+        {
+          "kind": "ExpressionStatement",
+          "line": 122,
+          "sha256": "726c158bad471edbda27ed57be9cf319cb5d2bd7a59929e8dfb1e9887f0be41a",
+          "start": 4639,
+          "end": 4693
+        },
+        {
+          "kind": "ExpressionStatement",
+          "line": 124,
+          "sha256": "1348cc43a81a1cfc76bc08694fd23808972bea5bf612349dcb33acb0a9ef834f",
+          "start": 4718,
+          "end": 4772
+        },
+        {
+          "kind": "ThrowStatement",
+          "line": 125,
+          "sha256": "8c468a57ba68bc74d4da2e446572891a3884d987edae85e551db81ebbee3f4d4",
+          "start": 4777,
+          "end": 4789
+        },
+        {
+          "kind": "FunctionDeclaration",
+          "line": 87,
+          "sha256": "80cb18d401c9900d875d8dc685e334f400cd162e2a637884ea83546353334577",
+          "start": 3229,
+          "end": 3343
+        },
+        {
+          "kind": "FunctionDeclaration",
+          "line": 91,
+          "sha256": "e1475a42568733447e306c592a1330786b8e80c997069d1f5118416e773096d6",
+          "start": 3345,
+          "end": 3569
+        }
+      ],
+      "unknown": [
+        "real task scheduling",
+        "native transport resolution/loss",
+        "Blob allocation failure",
+        "sync throw by external cancel",
+        "never-settled Promise",
+        "actual filesystem effects"
+      ]
+    },
+    "no_cancel": {
+      "facet": "no_cancel",
+      "source": "b6757f3aebd61efb09e8d23c51cb907abc46b1519404c21b69a3ff9f22e8ddd7",
+      "chunkBytes": 4194304,
+      "appendKey": "e808123c24f474a45fe2ffd9aaa1a7cf1093f19cade401798ec099ecb321ccbc",
+      "driverKey": "46d0e83e509fe551a89527e6c802e6739643a3da781ee85382e3e28d26ad07d4",
+      "cancelKey": "132486558accfb18a9316e43b64bd3b93580ca41824afb81aec96f90731a079a",
+      "packetKey": "6064579b3895db461daea390aa23f5260bda15864a5032e6e2d5d7098c9bee8b",
+      "reads": [
+        "ticket.id",
+        "blob.size",
+        "offset",
+        "blob.slice",
+        "fileChunkBytes"
+      ],
+      "writes": [
+        "local packet closure",
+        "local offset"
+      ],
+      "calls": [
+        "filePacket",
+        "Blob.slice",
+        "packet",
+        "invoke(append)",
+        "invoke(finish)",
+        "invoke(cancel if catch)"
+      ],
+      "exit": [
+        "normal only after finish resolves",
+        "on rejection throw same error after settled cleanup attempt (no cleanup)"
+      ],
+      "anchors": [
+        {
+          "kind": "FirstStatement",
+          "line": 3,
+          "sha256": "50b36e6b82af23ce5d163470a9b862a2c9c775dd10a97ac0a6ab8b37dd61dd3a",
+          "start": 48,
+          "end": 94
+        },
+        {
+          "kind": "FirstStatement",
+          "line": 98,
+          "sha256": "d5089ce719b12eb7382f5380da02d90a6a437614b176e768c8c19d3c8ff56da6",
+          "start": 3715,
+          "end": 3749
+        },
+        {
+          "kind": "ForStatement",
+          "line": 99,
+          "sha256": "d3e2ca5800bf95becfcb398a340f1e06380d288f542b38340ffdab871682e05c",
+          "start": 3752,
+          "end": 3910
+        },
+        {
+          "kind": "ExpressionStatement",
+          "line": 100,
+          "sha256": "a6646c34819c84ace627e3ebebbdec9daa1c3a7887b22186869525e2c4d22641",
+          "start": 3825,
+          "end": 3906
+        },
+        {
+          "kind": "ExpressionStatement",
+          "line": 121,
+          "sha256": "8473391d814233c9ea99433642d0aa24e14c838bab0693eaf4f0f36a364328c6",
+          "start": 4575,
+          "end": 4634
+        },
+        {
+          "kind": "ExpressionStatement",
+          "line": 122,
+          "sha256": "726c158bad471edbda27ed57be9cf319cb5d2bd7a59929e8dfb1e9887f0be41a",
+          "start": 4639,
+          "end": 4693
+        },
+        {
+          "kind": "ThrowStatement",
+          "line": 124,
+          "sha256": "8c468a57ba68bc74d4da2e446572891a3884d987edae85e551db81ebbee3f4d4",
+          "start": 4718,
+          "end": 4730
+        },
+        {
+          "kind": "FunctionDeclaration",
+          "line": 87,
+          "sha256": "80cb18d401c9900d875d8dc685e334f400cd162e2a637884ea83546353334577",
+          "start": 3229,
+          "end": 3343
+        },
+        {
+          "kind": "FunctionDeclaration",
+          "line": 91,
+          "sha256": "e1475a42568733447e306c592a1330786b8e80c997069d1f5118416e773096d6",
+          "start": 3345,
+          "end": 3569
+        }
+      ],
+      "unknown": [
+        "real task scheduling",
+        "native transport resolution/loss",
+        "Blob allocation failure",
+        "sync throw by external cancel",
+        "never-settled Promise",
+        "actual filesystem effects"
+      ]
+    }
+  },
+  "smallActualPacket": [
+    4,
+    3,
+    2,
+    1,
+    9,
+    17
+  ],
+  "unsupportedLoopChangeRejected": true,
+  "counts": {
+    "actual": {
+      "rows": 144,
+      "failed": 135,
+      "failedPending": 28,
+      "failedTargetNew": 18,
+      "failedDirty": 6,
+      "originalError": 135
+    },
+    "no_cancel": {
+      "rows": 144,
+      "failed": 135,
+      "failedPending": 84,
+      "failedTargetNew": 18,
+      "failedDirty": 18,
+      "originalError": 135
+    }
+  },
+  "rows": {
+    "actual": [
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet_err:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet_err:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet_err:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194305,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194305,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194305,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet_err:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet_err:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet_err:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194305,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194305,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194305,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet_err:2",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet_err:2",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet_err:2",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388609,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388609,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388609,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "cancel"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "cancel"
+        ]
+      }
+    ],
+    "no_cancel": [
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 0,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 1,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 7,
+        "physical": 7,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet_err:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet_err:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet_err:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194305,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194305,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194305,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 2,
+          "appendAt": 1,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194311,
+        "physical": 4194311,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": null,
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "before",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "sync_err",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_old",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "publish_unknown_new",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "ok"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "before"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": -1,
+          "appendKind": "none",
+          "finish": "after_publish",
+          "cancel": "after"
+        },
+        "pending": false,
+        "target": "NEW",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2",
+          "finish"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet_err:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 0,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 0,
+        "physical": 1,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 0,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet_err:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet_err:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet_err:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194304,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194305,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194305,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 4194304,
+        "physical": 4194305,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 1,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet_err:2"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet_err:2"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "packet",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet_err:2"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "before",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388608,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388609,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388609,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "partial",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388608,
+        "physical": 8388609,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "ok"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "before"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2"
+        ]
+      },
+      {
+        "plan": {
+          "n": 3,
+          "appendAt": 2,
+          "appendKind": "after",
+          "finish": "ok",
+          "cancel": "after"
+        },
+        "pending": true,
+        "target": "OLD",
+        "logical": 8388615,
+        "physical": 8388615,
+        "error": "original",
+        "attempts": [
+          "packet:0",
+          "append:0",
+          "packet:1",
+          "append:1",
+          "packet:2",
+          "append:2"
+        ]
+      }
+    ]
+  }
+}
