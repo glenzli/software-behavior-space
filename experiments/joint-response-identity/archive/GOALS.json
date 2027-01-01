@@ -1,0 +1,11 @@
+{
+  "format":"sbs.synthetic-joint-response-goals/1",
+  "goal":"ALL_DECLARED_NONEMPTY_COMPLETING_RESPONSE_HISTORIES",
+  "clock":"DECLARED_SYNTHETIC_CALL_COMPLETION",
+  "goals":[
+    {"id":"mismatch","forbidden":["ne",["read","outcome","p"],["read","outcome","q"]]},
+    {"id":"bothTrue","forbidden":["and",["read","outcome","p"],["read","outcome","q"]]},
+    {"id":"noForbidden","forbidden":["lit",false]},
+    {"id":"noRaise","forbidden":["eq",["read","outcome","kind"],["lit","RAISE"]]}
+  ]
+}

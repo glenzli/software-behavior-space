@@ -1,0 +1,85 @@
+{
+  "format": "sbs.synthetic-joint-response-oracle/1",
+  "authority": "EXPLICIT_FINITE_SYNTHETIC_MODEL_ONLY",
+  "inputPointOrder": ["D","X","U","O","B","V","A","E"],
+  "commandWord": ["submit","observe"],
+  "clock": "DECLARED_SYNTHETIC_CALL_COMPLETION",
+  "modelMemberLegend": {
+    "L": "coherent qualified lower member also covered by upper",
+    "U": "upper-only possible complete member, not a lower witness",
+    "O": "explicit open upper response/tail slot, not a complete member or lower witness"
+  },
+  "modelIdentityConvention": "The first and second operation bind the same declared point, member, world, owner, epoch and intermediate occurrence; invocation IDs differ by ordinal. All intermediate public projected values are identical. U0 and U1 are different worlds/epochs despite the same complete observed value. Member names are fixed oracle labels, not source hashes.",
+  "members": [
+    {"point":"D","id":"D0","kind":"L","p":true,"q":true,"exit":"RETURN","modelClock":2,"knownPrefixClock":2},
+    {"point":"D","id":"D1","kind":"L","p":false,"q":false,"exit":"RETURN","modelClock":2,"knownPrefixClock":2},
+    {"point":"X","id":"X0","kind":"L","p":true,"q":false,"exit":"RETURN","modelClock":2,"knownPrefixClock":2},
+    {"point":"X","id":"X1","kind":"L","p":false,"q":true,"exit":"RETURN","modelClock":2,"knownPrefixClock":2},
+    {"point":"U","id":"U0","kind":"L","p":true,"q":true,"exit":"RETURN","modelClock":2,"knownPrefixClock":2},
+    {"point":"U","id":"U1","kind":"L","p":true,"q":true,"exit":"RETURN","modelClock":2,"knownPrefixClock":2},
+    {"point":"U","id":"U2","kind":"L","p":false,"q":false,"exit":"RETURN","modelClock":2,"knownPrefixClock":2},
+    {"point":"O","id":"O0","kind":"L","p":false,"q":false,"exit":"RETURN","modelClock":2,"knownPrefixClock":2},
+    {"point":"O","id":"O1","kind":"O","p":true,"firstOpenOrdinal":2,"modelClock":null,"knownPrefixClock":1},
+    {"point":"B","id":"B0","kind":"L","p":true,"q":false,"exit":"RETURN","modelClock":2,"knownPrefixClock":2},
+    {"point":"B","id":"B1","kind":"O","firstOpenOrdinal":1,"modelClock":null,"knownPrefixClock":0},
+    {"point":"V","id":"V0","kind":"U","p":true,"q":false,"exit":"RETURN","modelClock":2,"knownPrefixClock":null},
+    {"point":"A","id":"A0","kind":"L","p":false,"q":false,"exit":"RETURN","modelClock":2,"knownPrefixClock":2},
+    {"point":"A","id":"A1","kind":"U","p":true,"q":true,"exit":"RETURN","modelClock":2,"knownPrefixClock":null},
+    {"point":"E","id":"E0","kind":"L","p":true,"exit":"RAISE","exceptionKind":"FixtureError","modelClock":2,"knownPrefixClock":2},
+    {"point":"E","id":"E1","kind":"L","p":false,"exit":"RAISE","exceptionKind":"FixtureError","modelClock":2,"knownPrefixClock":2}
+  ],
+  "independentRoster": [
+    {"point":"D","responseSlots":["D0","D1"],"carrierClosed":true,"nonemptyLowerWitness":"D0"},
+    {"point":"X","responseSlots":["X0","X1"],"carrierClosed":true,"nonemptyLowerWitness":"X0"},
+    {"point":"U","responseSlots":["U0","U1","U2"],"carrierClosed":true,"nonemptyLowerWitness":"U0"},
+    {"point":"O","responseSlots":["O0","O1"],"carrierClosed":false,"nonemptyLowerWitness":"O0"},
+    {"point":"B","responseSlots":["B0","B1"],"carrierClosed":false,"nonemptyLowerWitness":"B0"},
+    {"point":"V","responseSlots":["V0"],"carrierClosed":true,"nonemptyLowerWitness":null},
+    {"point":"A","responseSlots":["A0","A1"],"carrierClosed":true,"nonemptyLowerWitness":"A0"},
+    {"point":"E","responseSlots":["E0","E1"],"carrierClosed":true,"nonemptyLowerWitness":"E0"}
+  ],
+  "memberOrder": ["D0","D1","X0","X1","U0","U1","U2","O0","O1","B0","B1","V0","A0","A1","E0","E1"],
+  "labelLegend": {
+    "LP":"lower PASS", "LB":"lower BAD", "LG":"lower UNKNOWN_OBSERVATION",
+    "UP":"upper-only PASS", "UB":"upper-only potentially BAD, not witness",
+    "UG":"upper-only UNKNOWN_OBSERVATION", "O":"OPEN_SOURCE; no final predicate evaluation"
+  },
+  "expectedGoals": [
+    {
+      "id":"mismatch",
+      "forbidden":["ne",["read","outcome","p"],["read","outcome","q"]],
+      "memberLabels":["LP","LP","LB","LB","LP","LP","LP","LP","O","LB","O","UB","LP","UP","LG","LG"],
+      "pointStatus":["SAT","UNSAT","SAT","UNKNOWN","UNSAT","UNKNOWN","SAT","UNKNOWN"],
+      "counts":{"LP":7,"LB":3,"LG":2,"UP":1,"UB":1,"UG":0,"O":2},
+      "knownBadMemberIds":["X0","X1","B0"],
+      "primaryStatus":"UNSAT"
+    },
+    {
+      "id":"bothTrue",
+      "forbidden":["and",["read","outcome","p"],["read","outcome","q"]],
+      "memberLabels":["LB","LP","LP","LP","LB","LB","LP","LP","O","LP","O","UP","LP","UB","LG","LP"],
+      "pointStatus":["UNSAT","SAT","UNSAT","UNKNOWN","UNKNOWN","UNKNOWN","UNKNOWN","UNKNOWN"],
+      "counts":{"LP":8,"LB":3,"LG":1,"UP":1,"UB":1,"UG":0,"O":2},
+      "knownBadMemberIds":["D0","U0","U1"],
+      "primaryStatus":"UNSAT"
+    },
+    {
+      "id":"noForbidden",
+      "forbidden":["lit",false],
+      "memberLabels":["LP","LP","LP","LP","LP","LP","LP","LP","O","LP","O","UP","LP","UP","LP","LP"],
+      "pointStatus":["SAT","SAT","SAT","UNKNOWN","UNKNOWN","UNKNOWN","SAT","SAT"],
+      "counts":{"LP":12,"LB":0,"LG":0,"UP":2,"UB":0,"UG":0,"O":2},
+      "knownBadMemberIds":[],
+      "primaryStatus":"UNKNOWN"
+    },
+    {
+      "id":"noRaise",
+      "forbidden":["eq",["read","outcome","kind"],["lit","RAISE"]],
+      "memberLabels":["LP","LP","LP","LP","LP","LP","LP","LP","O","LP","O","UP","LP","UP","LB","LB"],
+      "pointStatus":["SAT","SAT","SAT","UNKNOWN","UNKNOWN","UNKNOWN","SAT","UNSAT"],
+      "counts":{"LP":10,"LB":2,"LG":0,"UP":2,"UB":0,"UG":0,"O":2},
+      "knownBadMemberIds":["E0","E1"],
+      "primaryStatus":"UNSAT"
+    }
+  ]
+}
