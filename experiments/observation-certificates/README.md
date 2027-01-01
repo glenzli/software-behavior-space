@@ -308,3 +308,25 @@ python3 -B run.py --generic ../generic-query --verify .
 ## SBS overall direction
 
 [Six-stage mathematical continuous verification design](DESIGN-DIRECTION.md). Experiments are evaluated against this direction; not claims of full implementation.
+
+
+## 部分规范化边界组合与效果
+
+[Wave Rust ↔ C++ 边界复合](boundary-compose/REPORT.md)：两个转换各自幂等且共享规范终态，不保证复合域、失败原因、执行顺序和效果一致。15024个列表、1688个物件原文双编译器复验；501个顺序变化成功/失败，514失败来源变化；121个模型观测类内原始合法性不可精确恢复。终止标签/局部效果与成功值分离；声明域数学计数不冒充原生全域或UI可达性，非产品错误结论。
+
+```sh
+cd experiments/observation-certificates/boundary-compose
+shasum -a 256 -c MANIFEST.sha256
+python3 -B check.py | cmp - results.json
+```
+
+
+## 部分证据、双极性预算和数学引导探针
+
+[符号覆盖块与具体见证的两侧证书](interval-policy/REPORT.md)：约束的安全动作下界与排除动作上界独立推进；上下预算夹紧才可证最优。真实 Rust 64 步 admitted MIR 的声明域 2^75，归纳 last/and 与 frame，6块上覆盖+4具体历史夹证最坏成本3。改变 enabled 保留约束后精确安全域 2^74+1024，余域 2^74−1024，结构模型非生产可达。Paint/Storybook 的定向7/3个模型点建立下界，完整安全上覆盖另行核验；probe 不等于证明。8个范围实验、118独立oracle、512极性配置、19负控。
+
+```sh
+cd experiments/observation-certificates/interval-policy
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+```
