@@ -20,9 +20,11 @@ def main():
     q=s.add_parser('qualify',allow_abbrev=False);q.add_argument('--provider',required=True)
     q.add_argument('--workspace',required=True);q.add_argument('--source-request',required=True)
     a=s.add_parser('assess',allow_abbrev=False);a.add_argument('--request',required=True)
-    a.add_argument('--workspace');a.add_argument('--qualification');a.add_argument('--proof',action='store_true')
+    a.add_argument('--workspace');a.add_argument('--qualification');out=a.add_mutually_exclusive_group()
+    out.add_argument('--proof',action='store_true');out.add_argument('--actionable',action='store_true')
     v=s.add_parser('verify',allow_abbrev=False);v.add_argument('--request',required=True);v.add_argument('--proof',required=True)
     v.add_argument('--workspace');v.add_argument('--qualification')
+    v.add_argument('--actionable',action='store_true')
     i=s.add_parser('impact',allow_abbrev=False);g=i.add_mutually_exclusive_group(required=True)
     g.add_argument('--scan',action='store_true');g.add_argument('--scenario');m=i.add_mutually_exclusive_group()
     m.add_argument('--proof',action='store_true');m.add_argument('--check')
@@ -38,6 +40,9 @@ def main():
         return result if x.proof else impact_catalog.summary(result)
     need(x.request!='-' or x.command!='verify' or x.proof!='-','CURRENT_AMBIGUOUS_INPUT')
     req=documents(x.request)
+    if x.actionable:
+        from src.assessment import actionable
+        need(actionable.supported(req),'CURRENT_ACTIONABLE_SCOPE')
     if type(req) is dict and req.get('format')=='sbs.assessment-current-batch/1':
         need(bool(x.workspace) and bool(x.qualification) and x.qualification!='-','CURRENT_BATCH_INPUT_REQUIRED')
         from src.assessment import current_batch
@@ -52,9 +57,14 @@ def main():
         return result if x.proof else owner.summary(result)
     need(x.workspace is None and x.qualification is None,'CURRENT_LEGACY_INPUT_MISMATCH')
     from src.assessment import entry_catalog
-    if x.command=='verify':return entry_catalog.check(req,documents(x.proof,4_194_304))
+    if x.command=='verify':
+        proof=documents(x.proof,4_194_304)
+        report=entry_catalog.check(req,proof)
+        return actionable.present(req,proof,report) if x.actionable else report
     result=entry_catalog.issue(req)
-    return result if x.proof else entry_catalog.summary(result)
+    if x.proof:return result
+    report=entry_catalog.summary(result)
+    return actionable.present(req,result,report) if x.actionable else report
 
 
 if __name__=='__main__':

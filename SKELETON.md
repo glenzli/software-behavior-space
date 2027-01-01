@@ -420,3 +420,9 @@
 
 - [共同代数](src/symbolic_preimages/core.py)以有资格的数学 carrier、有限支持和有序 T/F/U 作独立符号细化，[固定归档 adapter](src/symbolic_preimages/archive.py)分别核对 TS code-unit 和 Python canonical decimal 的值、前像、完整退出观察与旧点投影；不统一语言 wire。
 - [归档证书 owner](src/symbolic_preimages/certificate.py)用独立谓词基复算，旧源码资格按精确 pin 复用，原监视仅在原8/19有限点作对照，不新增 CLI、native bridge 或历史实际行。完整逐次读缺口 ledger 尚未实现。见[数学规则](docs/symbolic-preimages.md)、[报告](experiments/symbolic-preimages/REPORT.md)、[专项测试](test/symbolic_preimages/test_certificate.py)。实际运行 UNKNOWN。
+
+
+## 已核验需求的定向补证视图
+
+- [持久 CLI](scripts/sbs_current.py)仅在阶段50已获原 owner 单次 issue/check 的当前事务提供可选 `--actionable`；[纯展示消费者](src/assessment/actionable.py)不改原报告、原证和既有 batch 路由，区分主需求决定、精确补证点、合法匹配和已验后果。
+- 有限条件终端支持只消费当前已声明产品，不借未来结果、不推早期 OPEN 尾、不授予实际探针。已证主需求停止补证，语义支持与允许采证代价分开。见[规则](docs/assessment-actionable.md)、[报告](experiments/assessment-actionable/REPORT.md)、[派生视图](experiments/assessment-actionable/receipts/views.json)、[专项测试](test/assessment/test_actionable.py)。实际运行 UNKNOWN。
