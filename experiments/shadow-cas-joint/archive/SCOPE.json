@@ -1,0 +1,20 @@
+{
+  "format":"sbs.archived-shadow-cas-joint-scope/1",
+  "authority":"FIXED_ARCHIVED_SOURCE_FRAGMENT_CONDITIONAL_SCHEDULER_ONLY",
+  "oldEvidenceSHA":"b430a18dd3003f64d06c6852a5b2ce453ca34a68a0c1fda6fa4bfd2f7f01414c",
+  "sourceSHA":"415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+  "sourceRevision":"cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+  "publicPoint":{"initialAtomic":"CANCELLED","requestedInvocations":["A","B"],"operation":"claim_terminal","entry":"AFTER_REQUIRED_SAME_RETAINED_ARC_LOOKUP"},
+  "binding":{"owner":"alpha","epoch":"epsilon","condition":"same retained Arc allocation and entry lineage throughout both invocations; no reset, other writer, dropped lifetime or altered primitive response"},
+  "actors":["A","B"],
+  "clock":"SELECTED_CAS_MICROSTEP",
+  "clockOrigin":0,
+  "sourceCellDomain":[["claim1","CANCELLED"],["claim1","TERMINAL_CLAIMED"],["claim2","CANCELLED"],["claim2","TERMINAL_CLAIMED"]],
+  "scheduler":"Choose next CAS of an unfinished actor, no idle/interruption or other writer; stop when both modeled terminal CAS outcomes determined",
+  "target":"BOTH_MODELED_TERMINAL_CAS_OUTCOMES",
+  "maxMicrosteps":4,
+  "historicalAggregateOnly":true,
+  "actualRuntime":"UNKNOWN",
+  "actualMethodCompletionClock":null,
+  "excluded":["actual lookup","real scheduler","elapsed time","enclosing method completion","actual cancellation stop signal","cache or UI publication","last-owner cleanup","unqualified other writer"]
+}

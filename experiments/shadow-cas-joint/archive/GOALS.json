@@ -1,0 +1,15 @@
+{
+  "format":"sbs.archived-shadow-cas-joint-goals/1",
+  "clock":"SELECTED_CAS_MICROSTEP",
+  "target":"BOTH_MODELED_TERMINAL_CAS_OUTCOMES",
+  "quantifier":"ALL_DECLARED_COHERENT_COMPLETE_SCHEDULE_HISTORIES",
+  "goals":[
+    {"id":"oneWinner","forbidden":["ne",["read","outcome","terminalSuccessCount"],["lit",1]]},
+    {"id":"noDouble","forbidden":["and",["eq",["read","outcome","A"],["lit","Cancelled"]],["eq",["read","outcome","B"],["lit","Cancelled"]]]},
+    {"id":"noZero","forbidden":["and",["eq",["read","outcome","A"],["lit","TerminalAlreadyClaimed"]],["eq",["read","outcome","B"],["lit","TerminalAlreadyClaimed"]]]},
+    {"id":"aMustWin","forbidden":["ne",["read","outcome","A"],["lit","Cancelled"]]},
+    {"id":"bMustWin","forbidden":["ne",["read","outcome","B"],["lit","Cancelled"]]},
+    {"id":"noCompleted","forbidden":["not",["and",["ne",["read","outcome","A"],["lit","Completed"]],["ne",["read","outcome","B"],["lit","Completed"]]]]},
+    {"id":"twoEach","forbidden":["not",["and",["eq",["read","outcome","ownMicrosteps","A"],["lit",2]],["eq",["read","outcome","ownMicrosteps","B"],["lit",2]]]]}
+  ]
+}
