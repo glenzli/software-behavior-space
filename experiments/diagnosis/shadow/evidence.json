@@ -1,0 +1,3821 @@
+{
+  "format": "sbs.diagnosis-shadow/1",
+  "sources": {
+    "archives": {
+      "mixed-runs.json": "8a3424a9b70c9479f35a1d062c42e28ba74f4a635c8fb98fc8ff6697579bd6f1",
+      "protocol.json": "2f3169e7fc5cf5ff2cb97e290e1f744054d24b96c2a5f1fd11b49ae9b3fd16cb",
+      "online.json": "c8dfd145f4997998be250e6e9c69c7f2eb93c9b96f674c4a234ad045d9ad392f",
+      "manifest.json": "790efc40cec5545baaf3d3868abf59399cd6d4b0ecfaee7c23a99a4ed06d733f",
+      "mixed.json": "22ce8047d05a6fa8c07e70d8837640d139b086d136a55fe9f596d1ccd474f930"
+    },
+    "decoders": {
+      "collect-mixed.mjs": "e6802864afe03fbbc08abaae6d712b6793e95fc3d2becd8a376980b4b5062d8b",
+      "mixed.mjs": "efd82d9d9d6a9ff95405696d9e25be645a87a2d8e9612fef257472665660fffa",
+      "tape.mjs": "e7a9030477c37ae6b14e008e6b425bbec2963f7d27e091c4abb0916488a9937d",
+      "external.mjs": "69656aabfbf6eaf3de6e3cc0a4405ead33393fdb0e0ae49a10b13d954020599e"
+    },
+    "protocolCode": {
+      "protocol.md": "8509d1c96588f221fb7d6640febab6a5fd4b54eac95ffb6ee05ba0981fa4ac79",
+      "native.mjs": "7da86cec0a2214cb6d53ddff1878d3c4be432f6b287af466ae61d75118646a7c",
+      "probe.cpp": "1e9b2364ddf29f3545675368c003da9a45b33007bdb070a21f3b8b84b9dcb93d",
+      "source.mjs": "c6b29e613f5852439c9f5e7097d48816f4169501d29ede4542d5851a0a536049",
+      "cases.mjs": "e5de7e3e343ee80bdc3a901085034d3579e6a04ce142c1ddc4ae4871bb29a666",
+      "external.mjs": "69656aabfbf6eaf3de6e3cc0a4405ead33393fdb0e0ae49a10b13d954020599e",
+      "challenge.mjs": "60399e859a33c729a6fdb8b0e8ae58aac0a21b9e2df9d83a461a75161628edea",
+      "update.mjs": "091615b09c1dd9395a9f0ea1d5ab68a3aab3b543b59db680dc2428cafda16b85",
+      "tape.mjs": "e7a9030477c37ae6b14e008e6b425bbec2963f7d27e091c4abb0916488a9937d",
+      "online.mjs": "ad44fb5bef038f52fe9d50ae5d1e0134c71370e22c62db51f8b656381ae10d86",
+      "capture.mjs": "cba26656c53499cef97b6c3cbc03b4322a6ebe77443dbb648707c206e3897f44",
+      "archive.mjs": "1b4a822d5919fa4ed069d01b83ea09678040e58f3494dd46132fdd10ecfc73f2",
+      "../propagation/cases.mjs": "984a91caa1a171fc89acfd6671b42b597b4b9498ba2f31a2b80eaece4837f203",
+      "../blind/native.mjs": "2677c23aca01bb437d8d3bfe65ed41c1b5d027026f4f7d3c7480dfd24ec8a217",
+      "../blind/ledger.mjs": "3a46f6259de01ffe9f9ba4ba3a58cd8b1dcb7ca1290840d3a21f4d0eb1e4edf4",
+      "../../src/refinement/learn.mjs": "ec4362a0fd842503a13b7a08eba90552af4fb660bff2d552a4c33057b18bf4e2"
+    },
+    "revisions": {
+      "353": {
+        "sha": "999fdcba69916493d353bfec39b098dc8702f786",
+        "files": {
+          "mixed-353-3.json.gz": "46657c076f0a0bb4c1ce0e0ba787cef2c2b3f1ecb22848120ae352ff6d0150c0",
+          "run-353.json.gz": "501f28d4fdef799cd1f4a159bf9928d0e9f9ff3f809958fcb7aa2ab68739c73a",
+          "audit-353.json.gz": "9e4408037fd48b38b0f5a2ca6b7dea36a3327ea3d49624964dfdd9c3fa08e041"
+        },
+        "mixedWorkload": "a0749b0373dcace0ea3aae9544bb5406a5c4bd9a44f360dd4f853c0b5ded5efe",
+        "mixedBatchWorkers": 416,
+        "controllerFiles": {
+          "semantic_search_controller.cpp": "9d39afb61c80f7461eae378dbf45b3179612b3f90653f6185fc7f5e277976bf7",
+          "semantic_search_controller.hpp": "e71566423f1e950f18188d791a0c863b4f091839c3c729c4b36d27a6133be6a2",
+          "backend/semantic_search_types.hpp": "a4276456b2d42b29ed796cf83d8bef78216c8cb06f6a6e607f4efe636293c5b4"
+        },
+        "checkpointSchema": {
+          "fields": {
+            "report_": "BackendSemanticSearchReport",
+            "active_query_": "QString",
+            "state_": "State",
+            "has_results_": "bool"
+          },
+          "names": [
+            "Idle",
+            "Running",
+            "Ready",
+            "Failed"
+          ],
+          "excluded": [
+            "runner_",
+            "watcher_"
+          ]
+        },
+        "controllerMethods": {
+          "search": "81dc00791b5653221caac410ce7d32f8d143427d397fc4bb98287833b752ccfa",
+          "clearSessionResults": "2c2b3eb3d14f1bbd734da8a7e81fa1dd5024fe7a15b3c8e9e746aafa1e596eb6",
+          "retranslateUi": "769d099b0b11fda11e4ba1d9a9400302fcc07a5d649cb2d2a2516f5f92c9b469",
+          "finishSearch": "b7f9531147ca231c87bfe019236a98e707b7ef998c59eb13ccf34247218b1f8c"
+        }
+      },
+      "493": {
+        "sha": "149cb254099706b12b07f97f4e0ace04b217dd11",
+        "files": {
+          "mixed-493-3.json.gz": "e24a73b5e92815c8669a9921f5114863d89d2b229ed0538df5516ba2034d64f1",
+          "run-493.json.gz": "a8a56a95e1bc0f9f36cc3eb0b6ed1aa6ee4189e8371d49dd514cdb87fd627344",
+          "audit-493.json.gz": "cbdf65d7f35dff1a3c8ca4b831aec9f3d7323051f02e9c7e458bbcc6629bb8ca"
+        },
+        "mixedWorkload": "a0749b0373dcace0ea3aae9544bb5406a5c4bd9a44f360dd4f853c0b5ded5efe",
+        "mixedBatchWorkers": 432,
+        "controllerFiles": {
+          "semantic_search_controller.cpp": "b5281244b5ade6c06227a9950a231514f70d27ac4d9e9b64fbff953b2126abd8",
+          "semantic_search_controller.hpp": "41c51cac9e96a4b6adf53675019ddd7df869ddeb33f7f68ba702a87eb3840fab",
+          "backend/semantic_search_types.hpp": "a4276456b2d42b29ed796cf83d8bef78216c8cb06f6a6e607f4efe636293c5b4"
+        },
+        "checkpointSchema": {
+          "fields": {
+            "active_token_": "std::uint64_t",
+            "discard_result_": "bool",
+            "request_in_flight_": "bool",
+            "pending_query_": "QString",
+            "report_": "BackendSemanticSearchReport",
+            "active_query_": "QString",
+            "state_": "State",
+            "has_results_": "bool"
+          },
+          "names": [
+            "Idle",
+            "Running",
+            "Ready",
+            "Failed"
+          ],
+          "excluded": [
+            "runner_",
+            "begin_",
+            "cancel_",
+            "watcher_"
+          ]
+        },
+        "controllerMethods": {
+          "search": "8ddda94a6de5c4a477de8b0cd11e421c531a47aaea0f289153c1b937d8807222",
+          "clearSessionResults": "cabc8e2f91c1e0485d066260c65a9cf1f7b642fa3120bb5c0600c13d1b666014",
+          "retranslateUi": "769d099b0b11fda11e4ba1d9a9400302fcc07a5d649cb2d2a2516f5f92c9b469",
+          "finishSearch": "f974efca41a427da1d940ceaf2b8b31568df28d5b9c367c1d8aa47c567568534"
+        }
+      }
+    },
+    "publicEnvironment": {
+      "node": "v24.13.0",
+      "qt": "6.11.2",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)"
+    },
+    "instrumentedEnvironment": {
+      "node": "v24.13.0",
+      "qt": "6.11.2",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)"
+    }
+  },
+  "boundaries": {
+    "mixed": "每条是一个独立受控控制器运行的五个公共样本。分数和结果由合成排序服务提供。大小写和操作序列记录调度指令。内部帧未存档。",
+    "instrumented": "每条是一个独立受控控制器运行的私有字段插桩。只读公开字段的对照与混合采集来自其他运行。",
+    "checkpoint": "检查点只保存偏离构造默认的字段。null 保留为无记录，schema 列出声明范围。",
+    "delivery": "P 表示请求处理 Qt FutureCallOut。W 表示屏障观察到 runner 进入工作。returned 是夹具的返回标记。",
+    "duration": "末尾 drain 是固定 PFPFP 窗口。采样之外的回调轨迹与时间未断言。"
+  },
+  "rows": [
+    {
+      "revision": "353",
+      "word": "ABA!",
+      "operations": "ABAPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 14
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 1,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 2,
+          "stage": "request",
+          "action": "B",
+          "operations": "B",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 3,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 8,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": true,
+      "workers": null,
+      "dispatchStarted": null
+    },
+    {
+      "revision": "353",
+      "word": "ABa!",
+      "operations": "ABAFPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 15
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 1,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 2,
+          "stage": "request",
+          "action": "B",
+          "operations": "B",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 4,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 9,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": true,
+      "workers": null,
+      "dispatchStarted": null
+    },
+    {
+      "revision": "353",
+      "word": "AbA!",
+      "operations": "ABFAPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 21
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 1,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 3,
+          "stage": "request",
+          "action": "b",
+          "operations": "BF",
+          "releaseRequested": true,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 4,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 9,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": true,
+      "workers": null,
+      "dispatchStarted": null
+    },
+    {
+      "revision": "353",
+      "word": "Aba!",
+      "operations": "ABFAFPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 22
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 1,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 3,
+          "stage": "request",
+          "action": "b",
+          "operations": "BF",
+          "releaseRequested": true,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 5,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 10,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": true,
+      "workers": null,
+      "dispatchStarted": null
+    },
+    {
+      "revision": "353",
+      "word": "aBA!",
+      "operations": "AFBAPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 62
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 2,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 3,
+          "stage": "request",
+          "action": "B",
+          "operations": "B",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 4,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 9,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "B",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": false,
+      "workers": null,
+      "dispatchStarted": null
+    },
+    {
+      "revision": "353",
+      "word": "aBa!",
+      "operations": "AFBAFPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 63
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 2,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 3,
+          "stage": "request",
+          "action": "B",
+          "operations": "B",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 5,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 10,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "B",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": false,
+      "workers": null,
+      "dispatchStarted": null
+    },
+    {
+      "revision": "353",
+      "word": "abA!",
+      "operations": "AFBFAPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 69
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 2,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 4,
+          "stage": "request",
+          "action": "b",
+          "operations": "BF",
+          "releaseRequested": true,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 5,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 10,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": true,
+      "workers": null,
+      "dispatchStarted": null
+    },
+    {
+      "revision": "353",
+      "word": "aba!",
+      "operations": "AFBFAFPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 70
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 2,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 4,
+          "stage": "request",
+          "action": "b",
+          "operations": "BF",
+          "releaseRequested": true,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 6,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 11,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": true,
+      "workers": null,
+      "dispatchStarted": null
+    },
+    {
+      "revision": "493",
+      "word": "ABA!",
+      "operations": "ABAPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 14
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 1,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 2,
+          "stage": "request",
+          "action": "B",
+          "operations": "B",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 3,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 8,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": true,
+      "workers": null,
+      "dispatchStarted": null
+    },
+    {
+      "revision": "493",
+      "word": "ABa!",
+      "operations": "ABAFPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 15
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 1,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 2,
+          "stage": "request",
+          "action": "B",
+          "operations": "B",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 4,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 9,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": true,
+      "workers": null,
+      "dispatchStarted": null
+    },
+    {
+      "revision": "493",
+      "word": "AbA!",
+      "operations": "ABFAPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 21
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 1,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 3,
+          "stage": "request",
+          "action": "b",
+          "operations": "BF",
+          "releaseRequested": true,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 4,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 9,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": true,
+      "workers": null,
+      "dispatchStarted": null
+    },
+    {
+      "revision": "493",
+      "word": "Aba!",
+      "operations": "ABFAFPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 22
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 1,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 3,
+          "stage": "request",
+          "action": "b",
+          "operations": "BF",
+          "releaseRequested": true,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 5,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 10,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": true,
+      "workers": null,
+      "dispatchStarted": null
+    },
+    {
+      "revision": "493",
+      "word": "aBA!",
+      "operations": "AFBAPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 62
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 2,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 3,
+          "stage": "request",
+          "action": "B",
+          "operations": "B",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 4,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 9,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": true,
+      "workers": null,
+      "dispatchStarted": null
+    },
+    {
+      "revision": "493",
+      "word": "aBa!",
+      "operations": "AFBAFPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 63
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 2,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 3,
+          "stage": "request",
+          "action": "B",
+          "operations": "B",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 5,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 10,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": true,
+      "workers": null,
+      "dispatchStarted": null
+    },
+    {
+      "revision": "493",
+      "word": "abA!",
+      "operations": "AFBFAPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 69
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 2,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 4,
+          "stage": "request",
+          "action": "b",
+          "operations": "BF",
+          "releaseRequested": true,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 5,
+          "stage": "request",
+          "action": "A",
+          "operations": "A",
+          "releaseRequested": false,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 10,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": true,
+      "workers": null,
+      "dispatchStarted": null
+    },
+    {
+      "revision": "493",
+      "word": "aba!",
+      "operations": "AFBFAFPFPFP",
+      "source": {
+        "depth": 3,
+        "row": 70
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "operations": "",
+          "releaseRequested": null,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 2,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 4,
+          "stage": "request",
+          "action": "b",
+          "operations": "BF",
+          "releaseRequested": true,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 6,
+          "stage": "request",
+          "action": "a",
+          "operations": "AF",
+          "releaseRequested": true,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 11,
+          "stage": "drain",
+          "action": "!",
+          "operations": "PFPFP",
+          "releaseRequested": null,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": null,
+          "running": null,
+          "returned": null,
+          "checkpoint": null,
+          "pending": null,
+          "discard": null,
+          "events": null,
+          "dispatch": null
+        }
+      ],
+      "latest": true,
+      "workers": null,
+      "dispatchStarted": null
+    }
+  ],
+  "instrumentedRows": [
+    {
+      "revision": "353",
+      "word": "ABA!",
+      "schedule": "held",
+      "operations": "ABAPFPFP",
+      "source": {
+        "row": 12
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "submissions": 0,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {},
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 1,
+          "stage": "request",
+          "action": "A",
+          "submissions": 1,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": true,
+          "returned": false,
+          "checkpoint": {
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "RSW",
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 2,
+          "stage": "request",
+          "action": "B",
+          "submissions": 2,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": true,
+          "returned": false,
+          "checkpoint": {
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 3,
+          "stage": "request",
+          "action": "A",
+          "submissions": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": true,
+          "returned": false,
+          "checkpoint": {
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 4,
+          "stage": "dispatch",
+          "action": "P",
+          "submissions": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": true,
+          "returned": false,
+          "checkpoint": {
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": {
+            "returnedBefore": false,
+            "startedWorker": false,
+            "published": false
+          }
+        },
+        {
+          "point": 5,
+          "offset": 5,
+          "stage": "finish",
+          "action": "F",
+          "submissions": 3,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": false,
+          "returned": true,
+          "checkpoint": {
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 6,
+          "offset": 6,
+          "stage": "dispatch",
+          "action": "P",
+          "submissions": 3,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {
+            "active_query_": "A",
+            "has_results_": true,
+            "report_": {
+              "considered": 9,
+              "embedded": 8,
+              "items": [
+                [
+                  "A0",
+                  "0",
+                  0.9300000071525574
+                ],
+                [
+                  "A1",
+                  "1",
+                  0.9120000004768372
+                ],
+                [
+                  "A2",
+                  "2",
+                  0.8939999938011169
+                ],
+                [
+                  "A3",
+                  "3",
+                  0.8759999871253967
+                ],
+                [
+                  "A4",
+                  "4",
+                  0.8580000400543213
+                ],
+                [
+                  "A5",
+                  "5",
+                  0.8400000333786011
+                ],
+                [
+                  "A6",
+                  "6",
+                  0.8220000267028809
+                ],
+                [
+                  "A7",
+                  "7",
+                  0.8040000200271606
+                ]
+              ],
+              "skipped": 1,
+              "truncated": false
+            },
+            "state_": "Ready"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "RS",
+          "dispatch": {
+            "returnedBefore": true,
+            "startedWorker": false,
+            "published": true
+          }
+        },
+        {
+          "point": 7,
+          "offset": 7,
+          "stage": "finish",
+          "action": "F",
+          "submissions": 3,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {
+            "active_query_": "A",
+            "has_results_": true,
+            "report_": {
+              "considered": 9,
+              "embedded": 8,
+              "items": [
+                [
+                  "A0",
+                  "0",
+                  0.9300000071525574
+                ],
+                [
+                  "A1",
+                  "1",
+                  0.9120000004768372
+                ],
+                [
+                  "A2",
+                  "2",
+                  0.8939999938011169
+                ],
+                [
+                  "A3",
+                  "3",
+                  0.8759999871253967
+                ],
+                [
+                  "A4",
+                  "4",
+                  0.8580000400543213
+                ],
+                [
+                  "A5",
+                  "5",
+                  0.8400000333786011
+                ],
+                [
+                  "A6",
+                  "6",
+                  0.8220000267028809
+                ],
+                [
+                  "A7",
+                  "7",
+                  0.8040000200271606
+                ]
+              ],
+              "skipped": 1,
+              "truncated": false
+            },
+            "state_": "Ready"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 8,
+          "offset": 8,
+          "stage": "drain",
+          "action": "P",
+          "submissions": 3,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {
+            "active_query_": "A",
+            "has_results_": true,
+            "report_": {
+              "considered": 9,
+              "embedded": 8,
+              "items": [
+                [
+                  "A0",
+                  "0",
+                  0.9300000071525574
+                ],
+                [
+                  "A1",
+                  "1",
+                  0.9120000004768372
+                ],
+                [
+                  "A2",
+                  "2",
+                  0.8939999938011169
+                ],
+                [
+                  "A3",
+                  "3",
+                  0.8759999871253967
+                ],
+                [
+                  "A4",
+                  "4",
+                  0.8580000400543213
+                ],
+                [
+                  "A5",
+                  "5",
+                  0.8400000333786011
+                ],
+                [
+                  "A6",
+                  "6",
+                  0.8220000267028809
+                ],
+                [
+                  "A7",
+                  "7",
+                  0.8040000200271606
+                ]
+              ],
+              "skipped": 1,
+              "truncated": false
+            },
+            "state_": "Ready"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": {
+            "returnedBefore": false,
+            "startedWorker": false,
+            "published": false
+          }
+        }
+      ],
+      "workers": 1,
+      "dispatchStarted": false,
+      "latest": true
+    },
+    {
+      "revision": "353",
+      "word": "aba!",
+      "schedule": "returned",
+      "operations": "AFBFAFPFPFP",
+      "source": {
+        "row": 13
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "submissions": 0,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {},
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 1,
+          "stage": "request",
+          "action": "A",
+          "submissions": 1,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": true,
+          "returned": false,
+          "checkpoint": {
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "RSW",
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 2,
+          "stage": "finish",
+          "action": "F",
+          "submissions": 1,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": false,
+          "returned": true,
+          "checkpoint": {
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 3,
+          "stage": "request",
+          "action": "B",
+          "submissions": 2,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "B",
+          "running": true,
+          "returned": false,
+          "checkpoint": {
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "RSW",
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 4,
+          "stage": "finish",
+          "action": "F",
+          "submissions": 2,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": "B",
+          "running": false,
+          "returned": true,
+          "checkpoint": {
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 5,
+          "offset": 5,
+          "stage": "request",
+          "action": "A",
+          "submissions": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": true,
+          "returned": false,
+          "checkpoint": {
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "RSW",
+          "dispatch": null
+        },
+        {
+          "point": 6,
+          "offset": 6,
+          "stage": "finish",
+          "action": "F",
+          "submissions": 3,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": false,
+          "returned": true,
+          "checkpoint": {
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 7,
+          "offset": 7,
+          "stage": "dispatch",
+          "action": "P",
+          "submissions": 3,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {
+            "active_query_": "A",
+            "has_results_": true,
+            "report_": {
+              "considered": 9,
+              "embedded": 8,
+              "items": [
+                [
+                  "A0",
+                  "0",
+                  0.9300000071525574
+                ],
+                [
+                  "A1",
+                  "1",
+                  0.9120000004768372
+                ],
+                [
+                  "A2",
+                  "2",
+                  0.8939999938011169
+                ],
+                [
+                  "A3",
+                  "3",
+                  0.8759999871253967
+                ],
+                [
+                  "A4",
+                  "4",
+                  0.8580000400543213
+                ],
+                [
+                  "A5",
+                  "5",
+                  0.8400000333786011
+                ],
+                [
+                  "A6",
+                  "6",
+                  0.8220000267028809
+                ],
+                [
+                  "A7",
+                  "7",
+                  0.8040000200271606
+                ]
+              ],
+              "skipped": 1,
+              "truncated": false
+            },
+            "state_": "Ready"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "RS",
+          "dispatch": {
+            "returnedBefore": true,
+            "startedWorker": false,
+            "published": true
+          }
+        },
+        {
+          "point": 8,
+          "offset": 8,
+          "stage": "finish",
+          "action": "F",
+          "submissions": 3,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {
+            "active_query_": "A",
+            "has_results_": true,
+            "report_": {
+              "considered": 9,
+              "embedded": 8,
+              "items": [
+                [
+                  "A0",
+                  "0",
+                  0.9300000071525574
+                ],
+                [
+                  "A1",
+                  "1",
+                  0.9120000004768372
+                ],
+                [
+                  "A2",
+                  "2",
+                  0.8939999938011169
+                ],
+                [
+                  "A3",
+                  "3",
+                  0.8759999871253967
+                ],
+                [
+                  "A4",
+                  "4",
+                  0.8580000400543213
+                ],
+                [
+                  "A5",
+                  "5",
+                  0.8400000333786011
+                ],
+                [
+                  "A6",
+                  "6",
+                  0.8220000267028809
+                ],
+                [
+                  "A7",
+                  "7",
+                  0.8040000200271606
+                ]
+              ],
+              "skipped": 1,
+              "truncated": false
+            },
+            "state_": "Ready"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 9,
+          "offset": 9,
+          "stage": "dispatch",
+          "action": "P",
+          "submissions": 3,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {
+            "active_query_": "A",
+            "has_results_": true,
+            "report_": {
+              "considered": 9,
+              "embedded": 8,
+              "items": [
+                [
+                  "A0",
+                  "0",
+                  0.9300000071525574
+                ],
+                [
+                  "A1",
+                  "1",
+                  0.9120000004768372
+                ],
+                [
+                  "A2",
+                  "2",
+                  0.8939999938011169
+                ],
+                [
+                  "A3",
+                  "3",
+                  0.8759999871253967
+                ],
+                [
+                  "A4",
+                  "4",
+                  0.8580000400543213
+                ],
+                [
+                  "A5",
+                  "5",
+                  0.8400000333786011
+                ],
+                [
+                  "A6",
+                  "6",
+                  0.8220000267028809
+                ],
+                [
+                  "A7",
+                  "7",
+                  0.8040000200271606
+                ]
+              ],
+              "skipped": 1,
+              "truncated": false
+            },
+            "state_": "Ready"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": {
+            "returnedBefore": false,
+            "startedWorker": false,
+            "published": false
+          }
+        },
+        {
+          "point": 10,
+          "offset": 10,
+          "stage": "finish",
+          "action": "F",
+          "submissions": 3,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {
+            "active_query_": "A",
+            "has_results_": true,
+            "report_": {
+              "considered": 9,
+              "embedded": 8,
+              "items": [
+                [
+                  "A0",
+                  "0",
+                  0.9300000071525574
+                ],
+                [
+                  "A1",
+                  "1",
+                  0.9120000004768372
+                ],
+                [
+                  "A2",
+                  "2",
+                  0.8939999938011169
+                ],
+                [
+                  "A3",
+                  "3",
+                  0.8759999871253967
+                ],
+                [
+                  "A4",
+                  "4",
+                  0.8580000400543213
+                ],
+                [
+                  "A5",
+                  "5",
+                  0.8400000333786011
+                ],
+                [
+                  "A6",
+                  "6",
+                  0.8220000267028809
+                ],
+                [
+                  "A7",
+                  "7",
+                  0.8040000200271606
+                ]
+              ],
+              "skipped": 1,
+              "truncated": false
+            },
+            "state_": "Ready"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 11,
+          "offset": 11,
+          "stage": "drain",
+          "action": "P",
+          "submissions": 3,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {
+            "active_query_": "A",
+            "has_results_": true,
+            "report_": {
+              "considered": 9,
+              "embedded": 8,
+              "items": [
+                [
+                  "A0",
+                  "0",
+                  0.9300000071525574
+                ],
+                [
+                  "A1",
+                  "1",
+                  0.9120000004768372
+                ],
+                [
+                  "A2",
+                  "2",
+                  0.8939999938011169
+                ],
+                [
+                  "A3",
+                  "3",
+                  0.8759999871253967
+                ],
+                [
+                  "A4",
+                  "4",
+                  0.8580000400543213
+                ],
+                [
+                  "A5",
+                  "5",
+                  0.8400000333786011
+                ],
+                [
+                  "A6",
+                  "6",
+                  0.8220000267028809
+                ],
+                [
+                  "A7",
+                  "7",
+                  0.8040000200271606
+                ]
+              ],
+              "skipped": 1,
+              "truncated": false
+            },
+            "state_": "Ready"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": {
+            "returnedBefore": false,
+            "startedWorker": false,
+            "published": false
+          }
+        }
+      ],
+      "workers": 3,
+      "dispatchStarted": false,
+      "latest": true
+    },
+    {
+      "revision": "493",
+      "word": "ABA!",
+      "schedule": "held",
+      "operations": "ABAPFPFP",
+      "source": {
+        "row": 12
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "submissions": 0,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {},
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 1,
+          "stage": "request",
+          "action": "A",
+          "submissions": 1,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": true,
+          "returned": false,
+          "checkpoint": {
+            "active_token_": 1,
+            "request_in_flight_": true,
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "RSW",
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 2,
+          "stage": "request",
+          "action": "B",
+          "submissions": 2,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": true,
+          "returned": false,
+          "checkpoint": {
+            "active_token_": 1,
+            "discard_result_": true,
+            "pending_query_": "B",
+            "request_in_flight_": true,
+            "state_": "Running"
+          },
+          "pending": "B",
+          "discard": true,
+          "events": "K",
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 3,
+          "stage": "request",
+          "action": "A",
+          "submissions": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": true,
+          "returned": false,
+          "checkpoint": {
+            "active_token_": 1,
+            "discard_result_": true,
+            "pending_query_": "A",
+            "request_in_flight_": true,
+            "state_": "Running"
+          },
+          "pending": "A",
+          "discard": true,
+          "events": "K",
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 4,
+          "stage": "dispatch",
+          "action": "P",
+          "submissions": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": true,
+          "returned": false,
+          "checkpoint": {
+            "active_token_": 1,
+            "discard_result_": true,
+            "pending_query_": "A",
+            "request_in_flight_": true,
+            "state_": "Running"
+          },
+          "pending": "A",
+          "discard": true,
+          "events": "",
+          "dispatch": {
+            "returnedBefore": false,
+            "startedWorker": false,
+            "published": false
+          }
+        },
+        {
+          "point": 5,
+          "offset": 5,
+          "stage": "finish",
+          "action": "F",
+          "submissions": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": false,
+          "returned": true,
+          "checkpoint": {
+            "active_token_": 1,
+            "discard_result_": true,
+            "pending_query_": "A",
+            "request_in_flight_": true,
+            "state_": "Running"
+          },
+          "pending": "A",
+          "discard": true,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 6,
+          "offset": 6,
+          "stage": "dispatch",
+          "action": "P",
+          "submissions": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": true,
+          "returned": false,
+          "checkpoint": {
+            "active_token_": 2,
+            "request_in_flight_": true,
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "SRSW",
+          "dispatch": {
+            "returnedBefore": true,
+            "startedWorker": true,
+            "published": false
+          }
+        },
+        {
+          "point": 7,
+          "offset": 7,
+          "stage": "finish",
+          "action": "F",
+          "submissions": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": false,
+          "returned": true,
+          "checkpoint": {
+            "active_token_": 2,
+            "request_in_flight_": true,
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 8,
+          "offset": 8,
+          "stage": "drain",
+          "action": "P",
+          "submissions": 3,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {
+            "active_query_": "A",
+            "active_token_": 2,
+            "has_results_": true,
+            "report_": {
+              "considered": 9,
+              "embedded": 8,
+              "items": [
+                [
+                  "A0",
+                  "0",
+                  0.9300000071525574
+                ],
+                [
+                  "A1",
+                  "1",
+                  0.9120000004768372
+                ],
+                [
+                  "A2",
+                  "2",
+                  0.8939999938011169
+                ],
+                [
+                  "A3",
+                  "3",
+                  0.8759999871253967
+                ],
+                [
+                  "A4",
+                  "4",
+                  0.8580000400543213
+                ],
+                [
+                  "A5",
+                  "5",
+                  0.8400000333786011
+                ],
+                [
+                  "A6",
+                  "6",
+                  0.8220000267028809
+                ],
+                [
+                  "A7",
+                  "7",
+                  0.8040000200271606
+                ]
+              ],
+              "skipped": 1,
+              "truncated": false
+            },
+            "state_": "Ready"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "RS",
+          "dispatch": {
+            "returnedBefore": true,
+            "startedWorker": false,
+            "published": true
+          }
+        }
+      ],
+      "workers": 2,
+      "dispatchStarted": true,
+      "latest": true
+    },
+    {
+      "revision": "493",
+      "word": "aba!",
+      "schedule": "returned",
+      "operations": "AFBFAFPFPFP",
+      "source": {
+        "row": 13
+      },
+      "frames": [
+        {
+          "point": 0,
+          "offset": 0,
+          "stage": "initial",
+          "action": null,
+          "submissions": 0,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {},
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 1,
+          "offset": 1,
+          "stage": "request",
+          "action": "A",
+          "submissions": 1,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": true,
+          "returned": false,
+          "checkpoint": {
+            "active_token_": 1,
+            "request_in_flight_": true,
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "RSW",
+          "dispatch": null
+        },
+        {
+          "point": 2,
+          "offset": 2,
+          "stage": "finish",
+          "action": "F",
+          "submissions": 1,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": false,
+          "returned": true,
+          "checkpoint": {
+            "active_token_": 1,
+            "request_in_flight_": true,
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 3,
+          "offset": 3,
+          "stage": "request",
+          "action": "B",
+          "submissions": 2,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": false,
+          "returned": true,
+          "checkpoint": {
+            "active_token_": 1,
+            "discard_result_": true,
+            "pending_query_": "B",
+            "request_in_flight_": true,
+            "state_": "Running"
+          },
+          "pending": "B",
+          "discard": true,
+          "events": "K",
+          "dispatch": null
+        },
+        {
+          "point": 4,
+          "offset": 4,
+          "stage": "finish",
+          "action": "F",
+          "submissions": 2,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": false,
+          "returned": true,
+          "checkpoint": {
+            "active_token_": 1,
+            "discard_result_": true,
+            "pending_query_": "B",
+            "request_in_flight_": true,
+            "state_": "Running"
+          },
+          "pending": "B",
+          "discard": true,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 5,
+          "offset": 5,
+          "stage": "request",
+          "action": "A",
+          "submissions": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": false,
+          "returned": true,
+          "checkpoint": {
+            "active_token_": 1,
+            "discard_result_": true,
+            "pending_query_": "A",
+            "request_in_flight_": true,
+            "state_": "Running"
+          },
+          "pending": "A",
+          "discard": true,
+          "events": "K",
+          "dispatch": null
+        },
+        {
+          "point": 6,
+          "offset": 6,
+          "stage": "finish",
+          "action": "F",
+          "submissions": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": false,
+          "returned": true,
+          "checkpoint": {
+            "active_token_": 1,
+            "discard_result_": true,
+            "pending_query_": "A",
+            "request_in_flight_": true,
+            "state_": "Running"
+          },
+          "pending": "A",
+          "discard": true,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 7,
+          "offset": 7,
+          "stage": "dispatch",
+          "action": "P",
+          "submissions": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": true,
+          "returned": false,
+          "checkpoint": {
+            "active_token_": 2,
+            "request_in_flight_": true,
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "SRSW",
+          "dispatch": {
+            "returnedBefore": true,
+            "startedWorker": true,
+            "published": false
+          }
+        },
+        {
+          "point": 8,
+          "offset": 8,
+          "stage": "finish",
+          "action": "F",
+          "submissions": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "taskInput": "A",
+          "running": false,
+          "returned": true,
+          "checkpoint": {
+            "active_token_": 2,
+            "request_in_flight_": true,
+            "state_": "Running"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 9,
+          "offset": 9,
+          "stage": "dispatch",
+          "action": "P",
+          "submissions": 3,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {
+            "active_query_": "A",
+            "active_token_": 2,
+            "has_results_": true,
+            "report_": {
+              "considered": 9,
+              "embedded": 8,
+              "items": [
+                [
+                  "A0",
+                  "0",
+                  0.9300000071525574
+                ],
+                [
+                  "A1",
+                  "1",
+                  0.9120000004768372
+                ],
+                [
+                  "A2",
+                  "2",
+                  0.8939999938011169
+                ],
+                [
+                  "A3",
+                  "3",
+                  0.8759999871253967
+                ],
+                [
+                  "A4",
+                  "4",
+                  0.8580000400543213
+                ],
+                [
+                  "A5",
+                  "5",
+                  0.8400000333786011
+                ],
+                [
+                  "A6",
+                  "6",
+                  0.8220000267028809
+                ],
+                [
+                  "A7",
+                  "7",
+                  0.8040000200271606
+                ]
+              ],
+              "skipped": 1,
+              "truncated": false
+            },
+            "state_": "Ready"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "RS",
+          "dispatch": {
+            "returnedBefore": true,
+            "startedWorker": false,
+            "published": true
+          }
+        },
+        {
+          "point": 10,
+          "offset": 10,
+          "stage": "finish",
+          "action": "F",
+          "submissions": 3,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {
+            "active_query_": "A",
+            "active_token_": 2,
+            "has_results_": true,
+            "report_": {
+              "considered": 9,
+              "embedded": 8,
+              "items": [
+                [
+                  "A0",
+                  "0",
+                  0.9300000071525574
+                ],
+                [
+                  "A1",
+                  "1",
+                  0.9120000004768372
+                ],
+                [
+                  "A2",
+                  "2",
+                  0.8939999938011169
+                ],
+                [
+                  "A3",
+                  "3",
+                  0.8759999871253967
+                ],
+                [
+                  "A4",
+                  "4",
+                  0.8580000400543213
+                ],
+                [
+                  "A5",
+                  "5",
+                  0.8400000333786011
+                ],
+                [
+                  "A6",
+                  "6",
+                  0.8220000267028809
+                ],
+                [
+                  "A7",
+                  "7",
+                  0.8040000200271606
+                ]
+              ],
+              "skipped": 1,
+              "truncated": false
+            },
+            "state_": "Ready"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": null
+        },
+        {
+          "point": 11,
+          "offset": 11,
+          "stage": "drain",
+          "action": "P",
+          "submissions": 3,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "taskInput": "",
+          "running": false,
+          "returned": false,
+          "checkpoint": {
+            "active_query_": "A",
+            "active_token_": 2,
+            "has_results_": true,
+            "report_": {
+              "considered": 9,
+              "embedded": 8,
+              "items": [
+                [
+                  "A0",
+                  "0",
+                  0.9300000071525574
+                ],
+                [
+                  "A1",
+                  "1",
+                  0.9120000004768372
+                ],
+                [
+                  "A2",
+                  "2",
+                  0.8939999938011169
+                ],
+                [
+                  "A3",
+                  "3",
+                  0.8759999871253967
+                ],
+                [
+                  "A4",
+                  "4",
+                  0.8580000400543213
+                ],
+                [
+                  "A5",
+                  "5",
+                  0.8400000333786011
+                ],
+                [
+                  "A6",
+                  "6",
+                  0.8220000267028809
+                ],
+                [
+                  "A7",
+                  "7",
+                  0.8040000200271606
+                ]
+              ],
+              "skipped": 1,
+              "truncated": false
+            },
+            "state_": "Ready"
+          },
+          "pending": null,
+          "discard": null,
+          "events": "",
+          "dispatch": {
+            "returnedBefore": false,
+            "startedWorker": false,
+            "published": false
+          }
+        }
+      ],
+      "workers": 2,
+      "dispatchStarted": true,
+      "latest": true
+    }
+  ],
+  "originalRows": [
+    {
+      "revision": "353",
+      "schedule": "held",
+      "row": 12,
+      "frames": [
+        {
+          "point": 0,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 1,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": "RSW"
+        },
+        {
+          "point": 2,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 4,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 5,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 6,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "events": "RS"
+        },
+        {
+          "point": 7,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "events": ""
+        },
+        {
+          "point": 8,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "events": ""
+        }
+      ]
+    },
+    {
+      "revision": "353",
+      "schedule": "returned",
+      "row": 13,
+      "frames": [
+        {
+          "point": 0,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 1,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": "RSW"
+        },
+        {
+          "point": 2,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": "RSW"
+        },
+        {
+          "point": 4,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 5,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": "RSW"
+        },
+        {
+          "point": 6,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 7,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "events": "RS"
+        },
+        {
+          "point": 8,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "events": ""
+        },
+        {
+          "point": 9,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "events": ""
+        },
+        {
+          "point": 10,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "events": ""
+        },
+        {
+          "point": 11,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "events": ""
+        }
+      ]
+    },
+    {
+      "revision": "493",
+      "schedule": "held",
+      "row": 12,
+      "frames": [
+        {
+          "point": 0,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 1,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": "RSW"
+        },
+        {
+          "point": 2,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": "K"
+        },
+        {
+          "point": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": "K"
+        },
+        {
+          "point": 4,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 5,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 6,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": "SRSW"
+        },
+        {
+          "point": 7,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 8,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "events": "RS"
+        }
+      ]
+    },
+    {
+      "revision": "493",
+      "schedule": "returned",
+      "row": 13,
+      "frames": [
+        {
+          "point": 0,
+          "busy": false,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 1,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": "RSW"
+        },
+        {
+          "point": 2,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 3,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": "K"
+        },
+        {
+          "point": 4,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 5,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": "K"
+        },
+        {
+          "point": 6,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 7,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": "SRSW"
+        },
+        {
+          "point": 8,
+          "busy": true,
+          "results": false,
+          "query": "",
+          "events": ""
+        },
+        {
+          "point": 9,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "events": "RS"
+        },
+        {
+          "point": 10,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "events": ""
+        },
+        {
+          "point": 11,
+          "busy": false,
+          "results": true,
+          "query": "A",
+          "events": ""
+        }
+      ]
+    }
+  ],
+  "crossChecks": {
+    "contract": "latest",
+    "fullPublicTraceComparisons": 16,
+    "learnedModel": "第十期封存的主动黑盒表",
+    "modelRevisions": [
+      "353",
+      "493"
+    ],
+    "instrumentedVersusPlainUiAndSignals": 4,
+    "sharedPrefixCrossChecks": 4,
+    "sourceSemanticsReexecuted": false
+  },
+  "digest": "083de8c495fd245f5933a05b03e91a29a04326049ac949745f1d3d329692bb2a",
+  "timing": {
+    "archiveIoMs": 0.653,
+    "unpackMs": 7.013,
+    "projectionMs": 4.765,
+    "sourceCheckMs": 2.776,
+    "evidenceCheckMs": 1.208,
+    "staticSourceSliceMs": null,
+    "nativeRunMs": null,
+    "compileMs": null,
+    "historicalNativeMs": null
+  }
+}

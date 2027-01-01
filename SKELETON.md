@@ -162,3 +162,8 @@
 - [第二十一期入口](scripts/qualify.mjs)依次衔接[源和旧证据封存](experiments/qualification/seal.mjs)、[静态解释](experiments/qualification/static/index.mjs)、[选择与推断](experiments/qualification/plan.mjs)、[受限进程中的原件裁判](experiments/qualification/judge/index.mjs)与[对照](experiments/qualification/audit.mjs)。[一步投影](experiments/qualification/region.mjs)只需清单和选择性复采。
 - [独立核验器](src/attest/index.mjs)自行核查[局部递推](src/attest/equation.mjs)，必要时走原全验。[配对计量](experiments/qualification/review.mjs)与[补采](experiments/qualification/fill.mjs)的成本分开。见[数学条件](docs/qualification.md)与[报告](experiments/qualification/REPORT.md)。
 - [不透明布尔函数](experiments/qualification/opaque/index.mjs)只处理有显式纯性前提的单调用点。[事后核对](experiments/qualification/opaque/verify.mjs)把代表回执和其余行分开使用。
+
+## 一次运行中的可判定性
+
+- [第二十二期命令](scripts/diagnose.mjs)从[两次推入](experiments/diagnosis/history/index.mjs)、[双通知反例](experiments/diagnosis/double/index.mjs)和[Shadow 调度档案](experiments/diagnosis/shadow/index.mjs)恢复证据。[要求与观测协议](experiments/diagnosis/questions.mjs)分别给出所问标签和可用动作。
+- [状态与读数后继](src/diagnose/arena.mjs)、[最坏步数](src/diagnose/solve.mjs)、[独立校验](src/diagnose/check.mjs)只接收有限关系。[局部查询](experiments/diagnosis/workflow.mjs)保留已采取的次优动作，[计量](experiments/diagnosis/measure.mjs)分离构图、求解、证书和执行。见[推导](docs/diagnosis.md)与[实验结果](experiments/diagnosis/REPORT.md)。

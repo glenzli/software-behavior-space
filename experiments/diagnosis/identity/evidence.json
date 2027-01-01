@@ -1,0 +1,126 @@
+{
+  "format": "sbs.diagnosis.identity/1",
+  "scope": "只计算显式列举的稳定函数 F、G 和已发物理键集合。没有语言前端或应用执行。",
+  "node": "24.13.0",
+  "exact": {
+    "relation": {
+      "reachableStates": 522,
+      "logicalTransitions": 1566,
+      "passiveChecks": 3132,
+      "satisfyingTables": {
+        "concrete": 156,
+        "reduced": 15
+      }
+    },
+    "cases": {
+      "concrete": {
+        "worlds": 216,
+        "problem": "631bc39d1cbb645efa2d08cb98532942803ecec19460d164916f9adfa5dfc5d3",
+        "certificate": "1cb220c1954c97fae25d0e972fe0eb56d059afaea6469e76248da5b4f9c1a4f9",
+        "depth": 5,
+        "fixed": 6,
+        "first": "alias01",
+        "beliefs": 191,
+        "fixedStates": 64,
+        "fixedWord": [
+          "alias01",
+          "alias02",
+          "alias12",
+          "permit0",
+          "permit1",
+          "permit2"
+        ],
+        "unknown": 0,
+        "fixedUnknown": 0
+      },
+      "reduced": {
+        "worlds": 22,
+        "problem": "ea99293942b020ce2200a5b1140d65f28a2852dfe1baf2a75d87db7d2cbb3cb6",
+        "certificate": "42a4769b99170c441a4bb444918efc9b9f77a78f112b830e196e79808fcbf140",
+        "depth": 5,
+        "fixed": 6,
+        "first": "alias01",
+        "beliefs": 191,
+        "fixedStates": 64,
+        "fixedWord": [
+          "alias01",
+          "alias02",
+          "alias12",
+          "permit0",
+          "permit1",
+          "permit2"
+        ],
+        "unknown": 0,
+        "fixedUnknown": 0
+      },
+      "permissionOnly": {
+        "worlds": 22,
+        "problem": "668e6e5a4308837ab6bbaca03ee5ff8b3b56aa3ad30ba03d254415b9759db4b9",
+        "certificate": "04360ae22e91b69f02143d5a4b982fceb0e554c291c7451e72967b476e9936b1",
+        "depth": null,
+        "fixed": null,
+        "first": null,
+        "beliefs": 26,
+        "fixedStates": 8,
+        "fixedWord": null,
+        "unknown": 20,
+        "fixedUnknown": 8
+      }
+    },
+    "removedAliasWitness": {
+      "common": [
+        true,
+        true,
+        true
+      ],
+      "positive": {
+        "F": [
+          0,
+          0,
+          0
+        ],
+        "G": [
+          true
+        ]
+      },
+      "negative": {
+        "F": [
+          0,
+          1,
+          2
+        ],
+        "G": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "tables": "2c1aaca6c52da3f108c932b4b397f3d5b0d1f8ba13558adcf61f95b9028bb873",
+    "references": "e6a50bf35eafecc91be2ed9feb329771b5590c9eb5b7b1c4cfa8450f54077556"
+  },
+  "ms": {
+    "tables": 0.919,
+    "machineCheck": 3.163,
+    "cases": {
+      "concrete": {
+        "graph": 16.533,
+        "solve": 1.226,
+        "certify": 4.012,
+        "check": 22.849
+      },
+      "reduced": {
+        "graph": 3.14,
+        "solve": 0.773,
+        "certify": 2.044,
+        "check": 5.503
+      },
+      "permissionOnly": {
+        "graph": 0.374,
+        "solve": 0.079,
+        "certify": 0.236,
+        "check": 0.703
+      }
+    }
+  }
+}

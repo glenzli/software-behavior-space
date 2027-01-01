@@ -1,0 +1,3422 @@
+{
+  "format": "sbs.diagnosis-study/1",
+  "program": {
+    "experiments/assurance/check.mjs": "093d9ecceaef7b055d3116ff0e4fb69a1e29f3c552cc8ba8d64671d688371eb7",
+    "experiments/assurance/engine.mjs": "860b5ec2b916e84c8b85961e80a58ac441bd8beb27128491150d133057bea5c6",
+    "experiments/assurance/history/adapter.mjs": "899db8cd12dbf87172e10e499b4f246a3d1c733ab63d1e4d9ef6ebe3d67d1383",
+    "experiments/assurance/history/syntax.mjs": "e1bb1b359c8135cbedac7a3643c5afa9069f4040f6eab104a1cf7c9101e8ea7a",
+    "experiments/compile/verify.mjs": "e4ea20a318ac145d464cf8d1ad9712c017da79a5a138826fe5109ae053383d39",
+    "experiments/diagnosis/double/index.mjs": "a4b2db396bec50d5a4e583f952d49005534974143217699ac4cb8d5c1e13d5e7",
+    "experiments/diagnosis/double/native.mjs": "854aa7c44250b1153b430e2a0f6f8e44661fd42fde3bd0ace0236c4d122a42c9",
+    "experiments/diagnosis/history/fixtures.mjs": "4ce7d10fb62ec1eeaf40290688044ccbb1c0a4a87bcedac1187e6ae2e368cf69",
+    "experiments/diagnosis/history/index.mjs": "e1ba96622204d109ce7ababa013d2aafb6e41441821d8b011379befe71d2f11d",
+    "experiments/diagnosis/history/model.mjs": "02e86112f0bf004c2c2e530922bd1df5fe5bc4b68e4e5bf97da8958e2408d478",
+    "experiments/diagnosis/history/native.mjs": "385ce308925a2d0014f47b35753e087a893d8855223e407951a8566554cba35e",
+    "experiments/diagnosis/measure.mjs": "269d684e9f7daba2a6cb279d7e3e2e9dcf47a3b89ed7f6d156f6bf3cdf12b121",
+    "experiments/diagnosis/protocol.md": "95a93fe2fb032ab4990956a0990291d67d2665e8d18e750dadadfdf07dc23776",
+    "experiments/diagnosis/questions.mjs": "16f81646717c569f16138d44dfea13b52443542e60d0963bef4786608ac92527",
+    "experiments/diagnosis/shadow/index.mjs": "d4d2de1cb22175c96ac81b573fa9ede77f88e704cbfecaca6f11e966d8f924be",
+    "experiments/diagnosis/workflow.mjs": "d0004b9350ba95e1983eeb490c6268b66422550920a7c7adf89de18222515e42",
+    "experiments/retry/storybook/source.mjs": "d6e007e5573109e7bdf04ca06db99ea1adb8d0fd380e464287d3648733844f49",
+    "scripts/diagnose.mjs": "8a669c71f2ee683d8d95f75287c82dfd2f5671dbce9980410317eadbd0e8c815",
+    "src/assurance/archive.mjs": "e3d940bcc508038e1c55d5a8f438dad59af62ae17a10c0ae4dc07a4b1ccebf6c",
+    "src/compile/constraints.mjs": "b7ac552041d9be74f7846f57fd5dc2c74185181a22c6a868943dffc80851b4a4",
+    "src/compile/ir.mjs": "88579aa37087e1ddd178ef6465496ffebe90e9cfb517ac8fd57b8c456d7624b6",
+    "src/diagnose/arena.mjs": "2a0f01988301e84154374f81a64ee0f97680f5f7dbd7a02443ddc25af46eae10",
+    "src/diagnose/check.mjs": "0e639d7d2b11c2fd8c4548301d23367305e679424045e968f403933ffb9faee5",
+    "src/diagnose/index.mjs": "b0ac3f05d06c7b25737ecfdffdf21a4ebf872038c979a4489363855c708345c7",
+    "src/diagnose/input.mjs": "711b514d9d1d6eacc5d1baecb14e29f4684d7a27d2352479472ba74da1e660be",
+    "src/diagnose/solve.mjs": "592e1974c96513a62e257c85b81262089e838c2aadd5a8339b9121d71dad7e49",
+    "src/transfer/challenge.mjs": "106f3ec7da43b766a65e3ff928ec9668c5abbb781c5648454cc2914920229719"
+  },
+  "sources": {
+    "history": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+    "expanded": "14d73474e6dccbc48aa86832eca9c4b1f81d8a2a5f924c0d02d021c568a818c9",
+    "shadow": "bdaf6c8828b6e54292e4923ed2fb53185bbf9f8163148f1354ca0e73d58c446d"
+  },
+  "runtime": {
+    "node": "v24.13.0",
+    "arch": "arm64",
+    "platform": "darwin"
+  },
+  "offlineLoadMs": 129.00729099999998,
+  "records": {
+    "atomic": {
+      "request": {
+        "source": "history",
+        "view": "open",
+        "ask": [
+          [
+            "or",
+            [
+              "var",
+              "first.ok"
+            ],
+            [
+              "and",
+              [
+                "var",
+                "first.canRedo"
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "first.notices"
+                ],
+                [
+                  "lit",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+        "requirement": "d44cfc752e8086b49f7586bc0d84d2e229ee935dcaab4e1bea978a6fb18481d7",
+        "protocol": "9b0bd17f7479fbacef5872594f77eaf1d5aef6ddb9f6b5bcf0b6848d176250a9",
+        "scope": "6a054c7e60125e3e450fec654a4659d99a30aaf99020d615c6ebb26766765c19",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "56f6041c9c46defb9b32a551bfb3b523f81456618d2f8e1b546576d421e56e3a",
+      "states": 64,
+      "worlds": 32,
+      "labels": 2,
+      "summary": {
+        "depth": 3,
+        "fixed": 3,
+        "first": "receipt",
+        "beliefs": 108,
+        "fixedStates": 22,
+        "fixedWord": [
+          "receipt",
+          "canRedo",
+          "count"
+        ],
+        "unknown": 50,
+        "fixedUnknown": 12
+      },
+      "counts": [
+        0,
+        16,
+        8,
+        8
+      ]
+    },
+    "once": {
+      "request": {
+        "source": "history",
+        "view": "open",
+        "ask": [
+          [
+            "le",
+            [
+              "var",
+              "retry.notices"
+            ],
+            [
+              "lit",
+              1
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+        "requirement": "9c31abf286eafec2ea6fa8915e665f2a27bcda548fa956ba28dbe54f4ef752e2",
+        "protocol": "9b0bd17f7479fbacef5872594f77eaf1d5aef6ddb9f6b5bcf0b6848d176250a9",
+        "scope": "6a054c7e60125e3e450fec654a4659d99a30aaf99020d615c6ebb26766765c19",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "e3ac36bbcb88e33ada41d865d646066794eb900f6b32feb7831ede2dce682edd",
+      "states": 64,
+      "worlds": 32,
+      "labels": 2,
+      "summary": {
+        "depth": 2,
+        "fixed": 2,
+        "first": "retry",
+        "beliefs": 135,
+        "fixedStates": 17,
+        "fixedWord": [
+          "retry",
+          "count"
+        ],
+        "unknown": 0,
+        "fixedUnknown": 0
+      },
+      "counts": [
+        0,
+        0,
+        32
+      ]
+    },
+    "both": {
+      "request": {
+        "source": "history",
+        "view": "open",
+        "ask": [
+          [
+            "and",
+            [
+              "or",
+              [
+                "var",
+                "first.ok"
+              ],
+              [
+                "and",
+                [
+                  "var",
+                  "first.canRedo"
+                ],
+                [
+                  "eq",
+                  [
+                    "var",
+                    "first.notices"
+                  ],
+                  [
+                    "lit",
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              "le",
+              [
+                "var",
+                "retry.notices"
+              ],
+              [
+                "lit",
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+        "requirement": "1f4987caabb6849aa046e30b30585d3aee46cd481f874fd72af18a58a1b31ed7",
+        "protocol": "9b0bd17f7479fbacef5872594f77eaf1d5aef6ddb9f6b5bcf0b6848d176250a9",
+        "scope": "6a054c7e60125e3e450fec654a4659d99a30aaf99020d615c6ebb26766765c19",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "7a2bd176787005da67cd8230a8c7036d96293814f535cfb8116ab4fcaa102e65",
+      "states": 64,
+      "worlds": 32,
+      "labels": 2,
+      "summary": {
+        "depth": 3,
+        "fixed": 5,
+        "first": "receipt",
+        "beliefs": 145,
+        "fixedStates": 24,
+        "fixedWord": [
+          "receipt",
+          "canRedo",
+          "count",
+          "retry",
+          "count"
+        ],
+        "unknown": 44,
+        "fixedUnknown": 12
+      },
+      "counts": [
+        0,
+        0,
+        8,
+        24
+      ]
+    },
+    "separate": {
+      "request": {
+        "source": "history",
+        "view": "open",
+        "ask": [
+          [
+            "or",
+            [
+              "var",
+              "first.ok"
+            ],
+            [
+              "and",
+              [
+                "var",
+                "first.canRedo"
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "first.notices"
+                ],
+                [
+                  "lit",
+                  0
+                ]
+              ]
+            ]
+          ],
+          [
+            "le",
+            [
+              "var",
+              "retry.notices"
+            ],
+            [
+              "lit",
+              1
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+        "requirement": "938b25284bd51e87d0e9b9bb41d317304b8f3967a1158f50bacbaa0ebd8cb540",
+        "protocol": "9b0bd17f7479fbacef5872594f77eaf1d5aef6ddb9f6b5bcf0b6848d176250a9",
+        "scope": "6a054c7e60125e3e450fec654a4659d99a30aaf99020d615c6ebb26766765c19",
+        "types": [
+          "bool",
+          "bool"
+        ]
+      },
+      "digest": "da3235111b5dd178352adb7b79e8ec8cb18cdeda699a90af58ff40b84b272857",
+      "states": 64,
+      "worlds": 32,
+      "labels": 4,
+      "summary": {
+        "depth": 4,
+        "fixed": 5,
+        "first": "receipt",
+        "beliefs": 159,
+        "fixedStates": 24,
+        "fixedWord": [
+          "receipt",
+          "canRedo",
+          "count",
+          "retry",
+          "count"
+        ],
+        "unknown": 50,
+        "fixedUnknown": 12
+      },
+      "counts": [
+        0,
+        0,
+        0,
+        24,
+        8
+      ]
+    },
+    "conditional": {
+      "request": {
+        "source": "history",
+        "view": "open",
+        "ask": [
+          [
+            "if",
+            [
+              "var",
+              "first.ok"
+            ],
+            [
+              "le",
+              [
+                "var",
+                "retry.notices"
+              ],
+              [
+                "lit",
+                1
+              ]
+            ],
+            [
+              "and",
+              [
+                "var",
+                "first.canRedo"
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "first.notices"
+                ],
+                [
+                  "lit",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+        "requirement": "1f5c8dcb3d3284fb75dff0bb3bc20772aa9cc0ff4204d51af1c187f74237da3d",
+        "protocol": "9b0bd17f7479fbacef5872594f77eaf1d5aef6ddb9f6b5bcf0b6848d176250a9",
+        "scope": "6a054c7e60125e3e450fec654a4659d99a30aaf99020d615c6ebb26766765c19",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "c64bcbe7f784f943cd196d226741f0c9e85b14f17012dacc6321493265f4db6a",
+      "states": 64,
+      "worlds": 32,
+      "labels": 2,
+      "summary": {
+        "depth": 3,
+        "fixed": 5,
+        "first": "receipt",
+        "beliefs": 145,
+        "fixedStates": 24,
+        "fixedWord": [
+          "receipt",
+          "canRedo",
+          "count",
+          "retry",
+          "count"
+        ],
+        "unknown": 44,
+        "fixedUnknown": 12
+      },
+      "counts": [
+        0,
+        0,
+        8,
+        24
+      ]
+    },
+    "timeline": {
+      "request": {
+        "source": "history",
+        "view": "open",
+        "ask": [
+          [
+            "var",
+            "first.ok"
+          ],
+          [
+            "var",
+            "first.notices"
+          ],
+          [
+            "var",
+            "first.canRedo"
+          ],
+          [
+            "var",
+            "retry.ok"
+          ],
+          [
+            "var",
+            "retry.notices"
+          ],
+          [
+            "var",
+            "retry.canRedo"
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+        "requirement": "7f2adedd1293fca8302ac21d0cce97547962c2376332972db505fdf65307e30d",
+        "protocol": "9b0bd17f7479fbacef5872594f77eaf1d5aef6ddb9f6b5bcf0b6848d176250a9",
+        "scope": "6a054c7e60125e3e450fec654a4659d99a30aaf99020d615c6ebb26766765c19",
+        "types": [
+          "bool",
+          "int",
+          "bool",
+          "bool",
+          "int",
+          "bool"
+        ]
+      },
+      "digest": "835f96fd3cb9f84bbc9d0fdb1b4f2db4c5b4d52e1cc17ea7a8df8bedbfa81222",
+      "states": 64,
+      "worlds": 32,
+      "labels": 32,
+      "summary": {
+        "depth": 5,
+        "fixed": 5,
+        "first": "receipt",
+        "beliefs": 171,
+        "fixedStates": 24,
+        "fixedWord": [
+          "receipt",
+          "canRedo",
+          "count",
+          "retry",
+          "count"
+        ],
+        "unknown": 72,
+        "fixedUnknown": 12
+      },
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        32
+      ]
+    },
+    "readonly": {
+      "request": {
+        "source": "history",
+        "view": "readonly",
+        "ask": [
+          [
+            "le",
+            [
+              "var",
+              "retry.notices"
+            ],
+            [
+              "lit",
+              1
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+        "requirement": "9c31abf286eafec2ea6fa8915e665f2a27bcda548fa956ba28dbe54f4ef752e2",
+        "protocol": "8ec5efa2d868f4f99f337b498112f400aaa9711205ee284097fd1eeb3b141416",
+        "scope": "6a054c7e60125e3e450fec654a4659d99a30aaf99020d615c6ebb26766765c19",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "96f69b7dd66e7d6a180737eae9e49402e484357c10f8adbedf851d695fb511d6",
+      "states": 32,
+      "worlds": 32,
+      "labels": 2,
+      "summary": {
+        "depth": null,
+        "fixed": null,
+        "first": null,
+        "beliefs": 27,
+        "fixedStates": 8,
+        "fixedWord": null,
+        "unknown": 18,
+        "fixedUnknown": 8
+      },
+      "counts": null
+    },
+    "late": {
+      "request": {
+        "source": "history",
+        "view": "late",
+        "ask": [
+          [
+            "or",
+            [
+              "var",
+              "first.ok"
+            ],
+            [
+              "and",
+              [
+                "var",
+                "first.canRedo"
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "first.notices"
+                ],
+                [
+                  "lit",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+        "requirement": "d44cfc752e8086b49f7586bc0d84d2e229ee935dcaab4e1bea978a6fb18481d7",
+        "protocol": "17fbb13e21f687d0d2a57b5dcde9d807fd22ed79fb0e8dffcebdb683cab6a398",
+        "scope": "a418be38e7bfcea90dc21e0a0325d2cd47641b3684f00a84e57b6596d796813f",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "47b1939965a5108917f148b7b32c513269359e47b76cd34d4efd11466add2308",
+      "states": 32,
+      "worlds": 32,
+      "labels": 2,
+      "summary": {
+        "depth": null,
+        "fixed": null,
+        "first": null,
+        "beliefs": 36,
+        "fixedStates": 8,
+        "fixedWord": null,
+        "unknown": 33,
+        "fixedUnknown": 8
+      },
+      "counts": null
+    },
+    "acknowledged": {
+      "request": {
+        "source": "history",
+        "view": "slot",
+        "ask": [
+          [
+            "var",
+            "first.ok"
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+        "requirement": "27f3658bd8807bbf9b5ca26cc3ac6c52340862edf114f450232332e161ad83fe",
+        "protocol": "ade2aae0e20b1e9e3c92d3a34c1df04218d6b818ea049f5d27964f1f35f7faee",
+        "scope": "6a054c7e60125e3e450fec654a4659d99a30aaf99020d615c6ebb26766765c19",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "f712437030384579c6dac5221c25d4d9e6f14e4fbeca99561fbd06d56e1a996b",
+      "states": 96,
+      "worlds": 32,
+      "labels": 2,
+      "summary": {
+        "depth": 1,
+        "fixed": 1,
+        "first": "receipt",
+        "beliefs": 55,
+        "fixedStates": 12,
+        "fixedWord": [
+          "receipt"
+        ],
+        "unknown": 52,
+        "fixedUnknown": 10
+      },
+      "counts": [
+        0,
+        32
+      ]
+    },
+    "silent": {
+      "request": {
+        "source": "history",
+        "view": "slot",
+        "ask": [
+          [
+            "eq",
+            [
+              "var",
+              "first.notices"
+            ],
+            [
+              "lit",
+              0
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+        "requirement": "f90527f8c6d036096ca45c520eec8a7170ac4d04ebe49aeb4440b50b6b72483d",
+        "protocol": "ade2aae0e20b1e9e3c92d3a34c1df04218d6b818ea049f5d27964f1f35f7faee",
+        "scope": "6a054c7e60125e3e450fec654a4659d99a30aaf99020d615c6ebb26766765c19",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "e94017dd4f8f892f964f72b7dfed824788934572617cc59d0f7506ff04bc6d85",
+      "states": 96,
+      "worlds": 32,
+      "labels": 2,
+      "summary": {
+        "depth": 1,
+        "fixed": 1,
+        "first": "count",
+        "beliefs": 79,
+        "fixedStates": 12,
+        "fixedWord": [
+          "count"
+        ],
+        "unknown": 40,
+        "fixedUnknown": 10
+      },
+      "counts": [
+        0,
+        32
+      ]
+    },
+    "simultaneous": {
+      "request": {
+        "source": "history",
+        "view": "slot",
+        "ask": [
+          [
+            "var",
+            "first.ok"
+          ],
+          [
+            "eq",
+            [
+              "var",
+              "first.notices"
+            ],
+            [
+              "lit",
+              0
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+        "requirement": "79b35a8e67693ca131043e7244ca44cb97e48df0634e0e81616d09f6af290868",
+        "protocol": "ade2aae0e20b1e9e3c92d3a34c1df04218d6b818ea049f5d27964f1f35f7faee",
+        "scope": "6a054c7e60125e3e450fec654a4659d99a30aaf99020d615c6ebb26766765c19",
+        "types": [
+          "bool",
+          "bool"
+        ]
+      },
+      "digest": "ffeaa9cc11d2f09927b869388be231ca426fcb219809a3f51f8ecf0091d042d4",
+      "states": 96,
+      "worlds": 32,
+      "labels": 4,
+      "summary": {
+        "depth": null,
+        "fixed": null,
+        "first": null,
+        "beliefs": 103,
+        "fixedStates": 16,
+        "fixedWord": null,
+        "unknown": 79,
+        "fixedUnknown": 16
+      },
+      "counts": null
+    },
+    "accepted": {
+      "request": {
+        "source": "history",
+        "view": "slot",
+        "ask": [
+          [
+            "and",
+            [
+              "var",
+              "first.ok"
+            ],
+            [
+              "eq",
+              [
+                "var",
+                "first.notices"
+              ],
+              [
+                "lit",
+                0
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+        "requirement": "f5383d743d0e645eb65c76e61788c8eaea06d58de7a935a6cefd599d7a92fabe",
+        "protocol": "ade2aae0e20b1e9e3c92d3a34c1df04218d6b818ea049f5d27964f1f35f7faee",
+        "scope": "6a054c7e60125e3e450fec654a4659d99a30aaf99020d615c6ebb26766765c19",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "baf7f70fc885753a53148570fc77b59f446d7c55708fcffbcbeb9d8428c6dcf1",
+      "states": 96,
+      "worlds": 32,
+      "labels": 2,
+      "summary": {
+        "depth": null,
+        "fixed": null,
+        "first": null,
+        "beliefs": 67,
+        "fixedStates": 16,
+        "fixedWord": null,
+        "unknown": 47,
+        "fixedUnknown": 16
+      },
+      "counts": null
+    },
+    "race": {
+      "request": {
+        "source": "history",
+        "view": "race",
+        "ask": [
+          [
+            "var",
+            "first.ok"
+          ],
+          [
+            "eq",
+            [
+              "var",
+              "first.notices"
+            ],
+            [
+              "lit",
+              0
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+        "requirement": "79b35a8e67693ca131043e7244ca44cb97e48df0634e0e81616d09f6af290868",
+        "protocol": "9f90e8d0688c3e2a5a89c431a57b0bfdded4452cb2851991f4916501deb7b6de",
+        "scope": "6a054c7e60125e3e450fec654a4659d99a30aaf99020d615c6ebb26766765c19",
+        "types": [
+          "bool",
+          "bool"
+        ]
+      },
+      "digest": "d2c5fd4f263c370c4d753e4b9fd9c918a6cd0320fefcaee7363dc6f36874b1bf",
+      "states": 96,
+      "worlds": 32,
+      "labels": 4,
+      "summary": {
+        "depth": null,
+        "fixed": null,
+        "first": null,
+        "beliefs": 103,
+        "fixedStates": 16,
+        "fixedWord": null,
+        "unknown": 79,
+        "fixedUnknown": 16
+      },
+      "counts": null
+    },
+    "snapshot": {
+      "request": {
+        "source": "history",
+        "view": "snapshot",
+        "ask": [
+          [
+            "var",
+            "first.ok"
+          ],
+          [
+            "eq",
+            [
+              "var",
+              "first.notices"
+            ],
+            [
+              "lit",
+              0
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+        "requirement": "79b35a8e67693ca131043e7244ca44cb97e48df0634e0e81616d09f6af290868",
+        "protocol": "9760a5a70856dedb18f89080ae58c7df36b98185ffed1ac3dbc21cc096cde06f",
+        "scope": "6a054c7e60125e3e450fec654a4659d99a30aaf99020d615c6ebb26766765c19",
+        "types": [
+          "bool",
+          "bool"
+        ]
+      },
+      "digest": "1856e8463bc0414b9ad25d930effb7d1c4b219e8b1ceb89846ce5eeb8d68a932",
+      "states": 96,
+      "worlds": 32,
+      "labels": 4,
+      "summary": {
+        "depth": 1,
+        "fixed": 1,
+        "first": "capture",
+        "beliefs": 107,
+        "fixedStates": 17,
+        "fixedWord": [
+          "capture"
+        ],
+        "unknown": 78,
+        "fixedUnknown": 15
+      },
+      "counts": [
+        0,
+        32
+      ]
+    },
+    "expanded": {
+      "request": {
+        "source": "expanded",
+        "view": "open",
+        "ask": [
+          [
+            "and",
+            [
+              "or",
+              [
+                "var",
+                "first.ok"
+              ],
+              [
+                "and",
+                [
+                  "var",
+                  "first.canRedo"
+                ],
+                [
+                  "eq",
+                  [
+                    "var",
+                    "first.notices"
+                  ],
+                  [
+                    "lit",
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              "le",
+              [
+                "var",
+                "retry.notices"
+              ],
+              [
+                "lit",
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "14d73474e6dccbc48aa86832eca9c4b1f81d8a2a5f924c0d02d021c568a818c9",
+        "requirement": "1f4987caabb6849aa046e30b30585d3aee46cd481f874fd72af18a58a1b31ed7",
+        "protocol": "80491323291baf5c92181c2583aa9af48358b9af39569b19751b44be7a4b289b",
+        "scope": "768ed94da1bf6141bcc28e511c6705db6d2e213f3c862dd2123e13719add34c1",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "7b1986d88ab5b3ccbe4348b96bfa279ead931f06731133d4c4cbdd6a1fb089de",
+      "states": 66,
+      "worlds": 33,
+      "labels": 2,
+      "summary": {
+        "depth": 4,
+        "fixed": 5,
+        "first": "count",
+        "beliefs": 148,
+        "fixedStates": 24,
+        "fixedWord": [
+          "receipt",
+          "canRedo",
+          "count",
+          "retry",
+          "count"
+        ],
+        "unknown": 44,
+        "fixedUnknown": 12
+      },
+      "counts": [
+        0,
+        0,
+        8,
+        12,
+        13
+      ]
+    },
+    "shortcut": {
+      "request": {
+        "source": "expanded",
+        "view": "open",
+        "ask": [
+          [
+            "if",
+            [
+              "var",
+              "first.ok"
+            ],
+            [
+              "le",
+              [
+                "var",
+                "retry.notices"
+              ],
+              [
+                "lit",
+                1
+              ]
+            ],
+            [
+              "and",
+              [
+                "var",
+                "first.canRedo"
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "first.notices"
+                ],
+                [
+                  "lit",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "14d73474e6dccbc48aa86832eca9c4b1f81d8a2a5f924c0d02d021c568a818c9",
+        "requirement": "1f5c8dcb3d3284fb75dff0bb3bc20772aa9cc0ff4204d51af1c187f74237da3d",
+        "protocol": "80491323291baf5c92181c2583aa9af48358b9af39569b19751b44be7a4b289b",
+        "scope": "768ed94da1bf6141bcc28e511c6705db6d2e213f3c862dd2123e13719add34c1",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "14af45c3d91581159095a7e363f3ce3b3615bdaa177260207b6ccd5f71da0921",
+      "states": 66,
+      "worlds": 33,
+      "labels": 2,
+      "summary": {
+        "depth": 3,
+        "fixed": 5,
+        "first": "receipt",
+        "beliefs": 149,
+        "fixedStates": 24,
+        "fixedWord": [
+          "receipt",
+          "canRedo",
+          "count",
+          "retry",
+          "count"
+        ],
+        "unknown": 48,
+        "fixedUnknown": 12
+      },
+      "counts": [
+        0,
+        0,
+        8,
+        25
+      ]
+    },
+    "law": {
+      "request": {
+        "source": "history",
+        "view": "open",
+        "ask": [
+          [
+            "eq",
+            [
+              "and",
+              [
+                "or",
+                [
+                  "var",
+                  "first.ok"
+                ],
+                [
+                  "and",
+                  [
+                    "var",
+                    "first.canRedo"
+                  ],
+                  [
+                    "eq",
+                    [
+                      "var",
+                      "first.notices"
+                    ],
+                    [
+                      "lit",
+                      0
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "le",
+                [
+                  "var",
+                  "retry.notices"
+                ],
+                [
+                  "lit",
+                  1
+                ]
+              ]
+            ],
+            [
+              "if",
+              [
+                "var",
+                "first.ok"
+              ],
+              [
+                "le",
+                [
+                  "var",
+                  "retry.notices"
+                ],
+                [
+                  "lit",
+                  1
+                ]
+              ],
+              [
+                "and",
+                [
+                  "var",
+                  "first.canRedo"
+                ],
+                [
+                  "eq",
+                  [
+                    "var",
+                    "first.notices"
+                  ],
+                  [
+                    "lit",
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "be8b3dca5f7160ae351a39d437d0aa851bc58bc7ec91612aefeee266698ff66e",
+        "requirement": "30667c0b0774d387406a12b8d4360a22cd5cd8612ceb0bb2ed2b1f043e24713d",
+        "protocol": "9b0bd17f7479fbacef5872594f77eaf1d5aef6ddb9f6b5bcf0b6848d176250a9",
+        "scope": "6a054c7e60125e3e450fec654a4659d99a30aaf99020d615c6ebb26766765c19",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "387f77f994e3bbd2a2b4a442bdbd183c6eb72c0a9e6e544befd8911fb502b702",
+      "states": 64,
+      "worlds": 32,
+      "labels": 1,
+      "summary": {
+        "depth": 0,
+        "fixed": 0,
+        "first": null,
+        "beliefs": 1,
+        "fixedStates": 1,
+        "fixedWord": [],
+        "unknown": 0,
+        "fixedUnknown": 0
+      },
+      "counts": [
+        32
+      ]
+    },
+    "weakened": {
+      "request": {
+        "source": "expanded",
+        "view": "open",
+        "ask": [
+          [
+            "eq",
+            [
+              "and",
+              [
+                "or",
+                [
+                  "var",
+                  "first.ok"
+                ],
+                [
+                  "and",
+                  [
+                    "var",
+                    "first.canRedo"
+                  ],
+                  [
+                    "eq",
+                    [
+                      "var",
+                      "first.notices"
+                    ],
+                    [
+                      "lit",
+                      0
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "le",
+                [
+                  "var",
+                  "retry.notices"
+                ],
+                [
+                  "lit",
+                  1
+                ]
+              ]
+            ],
+            [
+              "if",
+              [
+                "var",
+                "first.ok"
+              ],
+              [
+                "le",
+                [
+                  "var",
+                  "retry.notices"
+                ],
+                [
+                  "lit",
+                  1
+                ]
+              ],
+              [
+                "and",
+                [
+                  "var",
+                  "first.canRedo"
+                ],
+                [
+                  "eq",
+                  [
+                    "var",
+                    "first.notices"
+                  ],
+                  [
+                    "lit",
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "14d73474e6dccbc48aa86832eca9c4b1f81d8a2a5f924c0d02d021c568a818c9",
+        "requirement": "30667c0b0774d387406a12b8d4360a22cd5cd8612ceb0bb2ed2b1f043e24713d",
+        "protocol": "80491323291baf5c92181c2583aa9af48358b9af39569b19751b44be7a4b289b",
+        "scope": "768ed94da1bf6141bcc28e511c6705db6d2e213f3c862dd2123e13719add34c1",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "c1ce0bcc56bc2af76ebec674df50de552c2445c25a7f0318abf216fa45734df8",
+      "states": 66,
+      "worlds": 33,
+      "labels": 2,
+      "summary": {
+        "depth": 3,
+        "fixed": 3,
+        "first": "count",
+        "beliefs": 59,
+        "fixedStates": 21,
+        "fixedWord": [
+          "count",
+          "retry",
+          "count"
+        ],
+        "unknown": 8,
+        "fixedUnknown": 8
+      },
+      "counts": [
+        0,
+        16,
+        8,
+        9
+      ]
+    },
+    "before": {
+      "request": {
+        "source": "mixed",
+        "view": "early",
+        "version": "353",
+        "ask": [
+          [
+            "and",
+            [
+              "not",
+              [
+                "var",
+                "final.busy"
+              ]
+            ],
+            [
+              "and",
+              [
+                "var",
+                "final.results"
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "final.query"
+                ],
+                [
+                  "lit",
+                  "A"
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "bdaf6c8828b6e54292e4923ed2fb53185bbf9f8163148f1354ca0e73d58c446d",
+        "requirement": "f4a9f25109f57b1293e2d478d9f8e2ade7b0f93cead469aa62e362d85990e000",
+        "protocol": "8fb086b07c7beb23bea6b26c6923d2ba137c2785b743a48d9766e42546e3db4b",
+        "scope": "1ad21a5fff14f7a340deb2ee08e777c000edaad9b32ef359b7ce93a441f91b19",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "1e21cfcb9f0a1c7ca9dbe94746422fb39ea67d2c23287af3da4802c0b8338261",
+      "states": 32,
+      "worlds": 8,
+      "labels": 2,
+      "summary": {
+        "depth": 2,
+        "fixed": 2,
+        "first": "t1",
+        "beliefs": 13,
+        "fixedStates": 7,
+        "fixedWord": [
+          "t1",
+          "t2"
+        ],
+        "unknown": 7,
+        "fixedUnknown": 4
+      },
+      "counts": [
+        0,
+        4,
+        4
+      ]
+    },
+    "after": {
+      "request": {
+        "source": "mixed",
+        "view": "allowFinal",
+        "version": "353",
+        "ask": [
+          [
+            "and",
+            [
+              "not",
+              [
+                "var",
+                "final.busy"
+              ]
+            ],
+            [
+              "and",
+              [
+                "var",
+                "final.results"
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "final.query"
+                ],
+                [
+                  "lit",
+                  "A"
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "bdaf6c8828b6e54292e4923ed2fb53185bbf9f8163148f1354ca0e73d58c446d",
+        "requirement": "f4a9f25109f57b1293e2d478d9f8e2ade7b0f93cead469aa62e362d85990e000",
+        "protocol": "9d000ac198d434f121ecbfe1b6fd3e1aa2659b4b1835ca57ad5a488fdbb7f79c",
+        "scope": "1ad21a5fff14f7a340deb2ee08e777c000edaad9b32ef359b7ce93a441f91b19",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "60323f47f7a14b43f772dba6c21dfae7b032bf87b292222868fefe46deb81ba5",
+      "states": 40,
+      "worlds": 8,
+      "labels": 2,
+      "summary": {
+        "depth": 1,
+        "fixed": 1,
+        "first": "t4",
+        "beliefs": 25,
+        "fixedStates": 7,
+        "fixedWord": [
+          "t4"
+        ],
+        "unknown": 0,
+        "fixedUnknown": 0
+      },
+      "counts": [
+        0,
+        8
+      ]
+    },
+    "missed": {
+      "request": {
+        "source": "mixed",
+        "view": "late",
+        "version": "353",
+        "ask": [
+          [
+            "and",
+            [
+              "not",
+              [
+                "var",
+                "final.busy"
+              ]
+            ],
+            [
+              "and",
+              [
+                "var",
+                "final.results"
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "final.query"
+                ],
+                [
+                  "lit",
+                  "A"
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "bdaf6c8828b6e54292e4923ed2fb53185bbf9f8163148f1354ca0e73d58c446d",
+        "requirement": "f4a9f25109f57b1293e2d478d9f8e2ade7b0f93cead469aa62e362d85990e000",
+        "protocol": "4a37e73fa1412859dd598359440be3160eba2e5e53661cd707ba8a9cea16428a",
+        "scope": "1ad21a5fff14f7a340deb2ee08e777c000edaad9b32ef359b7ce93a441f91b19",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "4a800b61abfb76ca801a7172138a23dca536cca49a0f0befe2bf28e8c05e3548",
+      "states": 16,
+      "worlds": 8,
+      "labels": 2,
+      "summary": {
+        "depth": null,
+        "fixed": null,
+        "first": null,
+        "beliefs": 3,
+        "fixedStates": 2,
+        "fixedWord": null,
+        "unknown": 3,
+        "fixedUnknown": 2
+      },
+      "counts": null
+    },
+    "blind": {
+      "request": {
+        "source": "mixed",
+        "view": "noBusy",
+        "version": "353",
+        "ask": [
+          [
+            "and",
+            [
+              "not",
+              [
+                "var",
+                "final.busy"
+              ]
+            ],
+            [
+              "and",
+              [
+                "var",
+                "final.results"
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "final.query"
+                ],
+                [
+                  "lit",
+                  "A"
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "bdaf6c8828b6e54292e4923ed2fb53185bbf9f8163148f1354ca0e73d58c446d",
+        "requirement": "f4a9f25109f57b1293e2d478d9f8e2ade7b0f93cead469aa62e362d85990e000",
+        "protocol": "a0d236e0c93a338919b57e2876162e133f7b62ddb3f302dbf1c3761a9455dc93",
+        "scope": "1ad21a5fff14f7a340deb2ee08e777c000edaad9b32ef359b7ce93a441f91b19",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "5548c1155a12106ffd7cbe0b8fa09e312481295cae4803624ca6171fa4c96383",
+      "states": 32,
+      "worlds": 8,
+      "labels": 2,
+      "summary": {
+        "depth": null,
+        "fixed": null,
+        "first": null,
+        "beliefs": 4,
+        "fixedStates": 4,
+        "fixedWord": null,
+        "unknown": 4,
+        "fixedUnknown": 4
+      },
+      "counts": null
+    },
+    "unstable": {
+      "request": {
+        "source": "mixed",
+        "view": "race",
+        "version": "353",
+        "ask": [
+          [
+            "and",
+            [
+              "not",
+              [
+                "var",
+                "final.busy"
+              ]
+            ],
+            [
+              "and",
+              [
+                "var",
+                "final.results"
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "final.query"
+                ],
+                [
+                  "lit",
+                  "A"
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "bdaf6c8828b6e54292e4923ed2fb53185bbf9f8163148f1354ca0e73d58c446d",
+        "requirement": "f4a9f25109f57b1293e2d478d9f8e2ade7b0f93cead469aa62e362d85990e000",
+        "protocol": "69b047c1a248629f8afafb7c61f21234ad63153c52a3c63f2bbca522d5753bfd",
+        "scope": "1ad21a5fff14f7a340deb2ee08e777c000edaad9b32ef359b7ce93a441f91b19",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "d73c3a473f031d2a3cd91b961fdd25c35309b94caf8bc4305e2a65d95a62da35",
+      "states": 32,
+      "worlds": 8,
+      "labels": 2,
+      "summary": {
+        "depth": null,
+        "fixed": null,
+        "first": null,
+        "beliefs": 9,
+        "fixedStates": 5,
+        "fixedWord": null,
+        "unknown": 7,
+        "fixedUnknown": 5
+      },
+      "counts": null
+    },
+    "newer": {
+      "request": {
+        "source": "mixed",
+        "view": "early",
+        "version": "493",
+        "ask": [
+          [
+            "and",
+            [
+              "not",
+              [
+                "var",
+                "final.busy"
+              ]
+            ],
+            [
+              "and",
+              [
+                "var",
+                "final.results"
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "final.query"
+                ],
+                [
+                  "lit",
+                  "A"
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "bdaf6c8828b6e54292e4923ed2fb53185bbf9f8163148f1354ca0e73d58c446d",
+        "requirement": "f4a9f25109f57b1293e2d478d9f8e2ade7b0f93cead469aa62e362d85990e000",
+        "protocol": "36dca73ec970ec610f33fefd19ecbd76b9ccbce822f6fba47b12e626d3aa0521",
+        "scope": "8d3964f00a8aa64e7435a54183267446f5617cf46ae36daafe918d537b3c897f",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "71dde7d3e0062eaf16fe64cc877009fed37653b66dc977601cd481978744698e",
+      "states": 32,
+      "worlds": 8,
+      "labels": 1,
+      "summary": {
+        "depth": 0,
+        "fixed": 0,
+        "first": null,
+        "beliefs": 1,
+        "fixedStates": 1,
+        "fixedWord": [],
+        "unknown": 0,
+        "fixedUnknown": 0
+      },
+      "counts": [
+        8
+      ]
+    },
+    "pooled": {
+      "request": {
+        "source": "mixed",
+        "view": "early",
+        "version": "both",
+        "ask": [
+          [
+            "and",
+            [
+              "not",
+              [
+                "var",
+                "final.busy"
+              ]
+            ],
+            [
+              "and",
+              [
+                "var",
+                "final.results"
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "final.query"
+                ],
+                [
+                  "lit",
+                  "A"
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "bdaf6c8828b6e54292e4923ed2fb53185bbf9f8163148f1354ca0e73d58c446d",
+        "requirement": "f4a9f25109f57b1293e2d478d9f8e2ade7b0f93cead469aa62e362d85990e000",
+        "protocol": "50fcb548937fbcf4caaf2f2163afb6481e9f80a475f9d4da7cf64c5f67a959c1",
+        "scope": "5a24a8b55b0a85e59a745ffae51ead338ab3097d62c2ee6e0ca948c3a44f738f",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "b7508f48f62f50a4339b84da31e2d2897e4c7ef64340d3249221550c4c23785c",
+      "states": 64,
+      "worlds": 16,
+      "labels": 2,
+      "summary": {
+        "depth": 2,
+        "fixed": 2,
+        "first": "t1",
+        "beliefs": 13,
+        "fixedStates": 7,
+        "fixedWord": [
+          "t1",
+          "t2"
+        ],
+        "unknown": 7,
+        "fixedUnknown": 4
+      },
+      "counts": [
+        0,
+        12,
+        4
+      ]
+    },
+    "service": {
+      "request": {
+        "source": "instrumented",
+        "view": "finalUI",
+        "version": "both",
+        "ask": [
+          [
+            "var",
+            "callback.startedWorker"
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "bdaf6c8828b6e54292e4923ed2fb53185bbf9f8163148f1354ca0e73d58c446d",
+        "requirement": "d9762d4c257b874ca5e2924af563a4c61433c4fed42c44d6a8f5ce6b69e8ce1e",
+        "protocol": "97b5e7653e40bece3f7678ab35900d2e39c6f74216af482ae7500754ebaa882b",
+        "scope": "435281bc058364b7f470f8d42081cf09e8d3a9707c0070325f0cc1cc75e01a38",
+        "types": [
+          "bool"
+        ]
+      },
+      "digest": "f99cd3cec79ab280b659a0386cb72f41d49bae1f3fc71242e443c068a10a8446",
+      "states": 4,
+      "worlds": 4,
+      "labels": 2,
+      "summary": {
+        "depth": null,
+        "fixed": null,
+        "first": null,
+        "beliefs": 1,
+        "fixedStates": 1,
+        "fixedWord": null,
+        "unknown": 1,
+        "fixedUnknown": 1
+      },
+      "counts": null
+    },
+    "jobs": {
+      "request": {
+        "source": "instrumented",
+        "view": "finalUI",
+        "version": "both",
+        "ask": [
+          [
+            "var",
+            "total.workers"
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "bdaf6c8828b6e54292e4923ed2fb53185bbf9f8163148f1354ca0e73d58c446d",
+        "requirement": "ec4b94e5ac9dffc73f94bcae73eb7194c78e9780b966edb330b7e66c80fc9b2d",
+        "protocol": "97b5e7653e40bece3f7678ab35900d2e39c6f74216af482ae7500754ebaa882b",
+        "scope": "435281bc058364b7f470f8d42081cf09e8d3a9707c0070325f0cc1cc75e01a38",
+        "types": [
+          "int"
+        ]
+      },
+      "digest": "ccdc067f7f32ee2c59adc678439e0bbfc5b8a158877e2a66a025dbf4e9bde144",
+      "states": 4,
+      "worlds": 4,
+      "labels": 3,
+      "summary": {
+        "depth": null,
+        "fixed": null,
+        "first": null,
+        "beliefs": 1,
+        "fixedStates": 1,
+        "fixedWord": null,
+        "unknown": 1,
+        "fixedUnknown": 1
+      },
+      "counts": null
+    },
+    "traced": {
+      "request": {
+        "source": "instrumented",
+        "view": "traced",
+        "version": "both",
+        "ask": [
+          [
+            "var",
+            "callback.startedWorker"
+          ],
+          [
+            "var",
+            "total.workers"
+          ]
+        ]
+      },
+      "binding": {
+        "corpus": "bdaf6c8828b6e54292e4923ed2fb53185bbf9f8163148f1354ca0e73d58c446d",
+        "requirement": "c8271235c336f712e9c445e3a63d5f33d0db082b8afe73fca15ace6dba0e96d9",
+        "protocol": "832f9bbac75606330ba8e41496dbe618b7fb9d526b1b3fa1c3d7e37354b6c2e6",
+        "scope": "435281bc058364b7f470f8d42081cf09e8d3a9707c0070325f0cc1cc75e01a38",
+        "types": [
+          "bool",
+          "int"
+        ]
+      },
+      "digest": "f682da4c0a49039ad498dbca539ed2b010242e6270655aa19c72bb734dc08921",
+      "states": 4,
+      "worlds": 4,
+      "labels": 3,
+      "summary": {
+        "depth": 1,
+        "fixed": 1,
+        "first": "starts",
+        "beliefs": 5,
+        "fixedStates": 3,
+        "fixedWord": [
+          "starts"
+        ],
+        "unknown": 0,
+        "fixedUnknown": 0
+      },
+      "counts": [
+        0,
+        4
+      ]
+    }
+  },
+  "times": [
+    {
+      "atomic": {
+        "contract": 0.8618329999999901,
+        "graph": 2.666082999999986,
+        "kernel": 0.6205420000000004,
+        "certificate": 0.8624169999999935,
+        "check": 4.130667000000017,
+        "total": 9.160540999999995
+      },
+      "once": {
+        "contract": 0.5947079999999971,
+        "graph": 1.5589579999999899,
+        "kernel": 0.35020799999998076,
+        "certificate": 0.8041659999999808,
+        "check": 3.8530000000000086,
+        "total": 7.184875000000005
+      },
+      "both": {
+        "contract": 0.5207090000000107,
+        "graph": 1.4749579999999867,
+        "kernel": 0.31491600000001085,
+        "certificate": 0.884208000000001,
+        "check": 2.8980840000000114,
+        "total": 6.098917
+      },
+      "separate": {
+        "contract": 0.5210419999999942,
+        "graph": 1.2295000000000016,
+        "kernel": 0.33020799999999895,
+        "certificate": 1.0881669999999986,
+        "check": 2.5308339999999987,
+        "total": 5.7067499999999995
+      },
+      "conditional": {
+        "contract": 0.5322500000000048,
+        "graph": 1.4281249999999943,
+        "kernel": 0.17054199999998332,
+        "certificate": 0.915333000000004,
+        "check": 1.7382090000000119,
+        "total": 4.790500000000009
+      },
+      "timeline": {
+        "contract": 0.47562500000000796,
+        "graph": 1.1499999999999773,
+        "kernel": 0.21587499999998272,
+        "certificate": 1.2842500000000143,
+        "check": 2.751958000000002,
+        "total": 5.885000000000019
+      },
+      "readonly": {
+        "contract": 0.31270900000001234,
+        "graph": 0.35641700000002174,
+        "kernel": 0.0453329999999994,
+        "certificate": 0.24583300000000463,
+        "check": 0.5963329999999871,
+        "total": 1.5597500000000082
+      },
+      "late": {
+        "contract": 0.28737499999999727,
+        "graph": 0.3843339999999955,
+        "kernel": 0.04933299999999008,
+        "certificate": 0.30666699999997604,
+        "check": 0.6624580000000151,
+        "total": 1.6927919999999972
+      },
+      "acknowledged": {
+        "contract": 0.5070410000000152,
+        "graph": 0.6975410000000011,
+        "kernel": 0.07849999999999113,
+        "certificate": 0.49420800000001464,
+        "check": 1.2497919999999851,
+        "total": 3.0337920000000054
+      },
+      "silent": {
+        "contract": 0.5184580000000096,
+        "graph": 0.6801249999999754,
+        "kernel": 0.09654199999999946,
+        "certificate": 0.48191600000001245,
+        "check": 1.0432500000000005,
+        "total": 2.824208999999996
+      },
+      "simultaneous": {
+        "contract": 0.719458000000003,
+        "graph": 0.8092080000000124,
+        "kernel": 0.10262500000001751,
+        "certificate": 0.7204169999999976,
+        "check": 1.4595000000000198,
+        "total": 3.8155000000000143
+      },
+      "accepted": {
+        "contract": 0.4557920000000024,
+        "graph": 0.671166999999997,
+        "kernel": 0.06908300000000622,
+        "certificate": 0.44966700000000515,
+        "check": 1.1454580000000192,
+        "total": 2.7940419999999904
+      },
+      "race": {
+        "contract": 0.5999999999999943,
+        "graph": 0.9289999999999736,
+        "kernel": 0.1006670000000156,
+        "certificate": 0.7335830000000101,
+        "check": 1.570666000000017,
+        "total": 3.9401670000000024
+      },
+      "snapshot": {
+        "contract": 0.5075420000000008,
+        "graph": 0.8133750000000077,
+        "kernel": 0.09875000000002387,
+        "certificate": 0.6969160000000159,
+        "check": 1.7057499999999948,
+        "total": 3.8250419999999963
+      },
+      "expanded": {
+        "contract": 0.45300000000000296,
+        "graph": 0.8902090000000271,
+        "kernel": 0.1383340000000146,
+        "certificate": 0.8835830000000158,
+        "check": 1.5513329999999996,
+        "total": 3.9192079999999976
+      },
+      "shortcut": {
+        "contract": 0.4163329999999803,
+        "graph": 0.8774579999999901,
+        "kernel": 0.1341250000000116,
+        "certificate": 0.8885840000000087,
+        "check": 1.5504580000000203,
+        "total": 3.8706249999999898
+      },
+      "law": {
+        "contract": 0.48979099999999676,
+        "graph": 0.3697919999999897,
+        "kernel": 0.00662500000001387,
+        "certificate": 0.03458299999999781,
+        "check": 0.3265829999999994,
+        "total": 1.2307090000000187
+      },
+      "weakened": {
+        "contract": 0.5826670000000149,
+        "graph": 0.5227089999999919,
+        "kernel": 0.0584999999999809,
+        "certificate": 0.3520419999999831,
+        "check": 0.7895420000000115,
+        "total": 2.3075409999999863
+      },
+      "before": {
+        "contract": 0.46545900000000984,
+        "graph": 0.21566699999999628,
+        "kernel": 0.014291000000014265,
+        "certificate": 0.0695829999999944,
+        "check": 0.23487499999998818,
+        "total": 1.0051249999999925
+      },
+      "after": {
+        "contract": 0.2872500000000002,
+        "graph": 0.2208750000000066,
+        "kernel": 0.02049999999999841,
+        "certificate": 0.10820800000001896,
+        "check": 0.3072920000000181,
+        "total": 0.9463750000000175
+      },
+      "missed": {
+        "contract": 0.06895800000000918,
+        "graph": 0.05095900000000597,
+        "kernel": 0.0040830000000084965,
+        "certificate": 0.020792000000000144,
+        "check": 0.06908300000000622,
+        "total": 0.21537499999999454
+      },
+      "blind": {
+        "contract": 0.10841700000000287,
+        "graph": 0.12220899999996959,
+        "kernel": 0.005084000000010747,
+        "certificate": 0.03474999999997408,
+        "check": 0.15654100000000426,
+        "total": 0.42816700000000196
+      },
+      "unstable": {
+        "contract": 0.15570800000000418,
+        "graph": 0.16970800000001418,
+        "kernel": 0.007332999999960066,
+        "certificate": 0.04445799999996325,
+        "check": 0.20654099999995879,
+        "total": 0.5851670000000126
+      },
+      "newer": {
+        "contract": 0.10316599999998743,
+        "graph": 0.10450000000003001,
+        "kernel": 0.002165999999988344,
+        "certificate": 0.009999999999990905,
+        "check": 0.11829199999999673,
+        "total": 0.33941600000002836
+      },
+      "pooled": {
+        "contract": 0.20983299999994642,
+        "graph": 0.21683299999995143,
+        "kernel": 0.010083000000008724,
+        "certificate": 0.06541699999996808,
+        "check": 0.2947089999999548,
+        "total": 0.7982079999999883
+      },
+      "service": {
+        "contract": 0.05933399999997846,
+        "graph": 0.021791000000007443,
+        "kernel": 0.0021670000000426626,
+        "certificate": 0.012041000000010627,
+        "check": 0.051333999999997104,
+        "total": 0.1479999999999677
+      },
+      "jobs": {
+        "contract": 0.03000000000002956,
+        "graph": 0.0202499999999759,
+        "kernel": 0.002082999999970525,
+        "certificate": 0.011832999999967342,
+        "check": 0.025374999999996817,
+        "total": 0.09083299999997507
+      },
+      "traced": {
+        "contract": 0.03983299999998735,
+        "graph": 0.03716700000001083,
+        "kernel": 0.006832999999971889,
+        "certificate": 0.03262499999999591,
+        "check": 0.05854199999998855,
+        "total": 0.17625000000003865
+      }
+    },
+    {
+      "readonly": {
+        "contract": 0.27579100000002654,
+        "graph": 0.30529099999995424,
+        "kernel": 0.02512500000000273,
+        "certificate": 0.21195899999997891,
+        "check": 0.9001250000000027,
+        "total": 1.7208329999999705
+      },
+      "timeline": {
+        "contract": 0.45949999999999136,
+        "graph": 1.1498749999999518,
+        "kernel": 0.21645799999998871,
+        "certificate": 1.3274579999999787,
+        "check": 2.0831669999999463,
+        "total": 5.239708000000007
+      },
+      "conditional": {
+        "contract": 0.4182920000000081,
+        "graph": 0.8696659999999952,
+        "kernel": 0.1377090000000294,
+        "certificate": 0.9606249999999932,
+        "check": 1.5600410000000124,
+        "total": 3.9492079999999987
+      },
+      "separate": {
+        "contract": 0.4201659999999947,
+        "graph": 0.9192919999999845,
+        "kernel": 0.1570419999999899,
+        "certificate": 1.0387920000000008,
+        "check": 2.185791999999992,
+        "total": 4.731208000000038
+      },
+      "both": {
+        "contract": 0.4917090000000144,
+        "graph": 0.9913329999999974,
+        "kernel": 0.13983299999995324,
+        "certificate": 0.9687909999999533,
+        "check": 1.6195829999999773,
+        "total": 4.21383400000002
+      },
+      "once": {
+        "contract": 0.4295410000000288,
+        "graph": 1.1654169999999908,
+        "kernel": 0.1263749999999959,
+        "certificate": 0.8372079999999755,
+        "check": 1.5689590000000067,
+        "total": 4.132499999999993
+      },
+      "atomic": {
+        "contract": 0.45375000000001364,
+        "graph": 1.0086670000000026,
+        "kernel": 0.17820800000004056,
+        "certificate": 1.2446669999999926,
+        "check": 1.4445420000000126,
+        "total": 4.334583000000009
+      },
+      "traced": {
+        "contract": 0.07849999999996271,
+        "graph": 0.0735000000000241,
+        "kernel": 0.016832999999962794,
+        "certificate": 0.057790999999951964,
+        "check": 0.08558300000004238,
+        "total": 0.3142920000000231
+      },
+      "jobs": {
+        "contract": 0.050707999999985987,
+        "graph": 0.036791999999991276,
+        "kernel": 0.00304199999999355,
+        "certificate": 0.015958000000011907,
+        "check": 0.04254200000002584,
+        "total": 0.150416000000007
+      },
+      "service": {
+        "contract": 0.0342499999999859,
+        "graph": 0.023667000000045846,
+        "kernel": 0.0032080000000291875,
+        "certificate": 0.01191599999998516,
+        "check": 0.03166599999997288,
+        "total": 0.10575000000000045
+      },
+      "pooled": {
+        "contract": 0.2341250000000059,
+        "graph": 0.24929199999996854,
+        "kernel": 0.011332999999979165,
+        "certificate": 0.06691599999999198,
+        "check": 0.3269999999999982,
+        "total": 0.8898750000000177
+      },
+      "newer": {
+        "contract": 0.16695800000002237,
+        "graph": 0.10649999999998272,
+        "kernel": 0.0018330000000332802,
+        "certificate": 0.010249999999984993,
+        "check": 0.11445799999995643,
+        "total": 0.4012079999999969
+      },
+      "unstable": {
+        "contract": 0.16729200000003175,
+        "graph": 0.16804199999995717,
+        "kernel": 0.007833000000005086,
+        "certificate": 0.043917000000021744,
+        "check": 0.2002909999999929,
+        "total": 0.5885839999999689
+      },
+      "blind": {
+        "contract": 0.10462499999999864,
+        "graph": 0.10541699999998855,
+        "kernel": 0.008708000000012817,
+        "certificate": 0.03891700000002629,
+        "check": 0.13879200000002356,
+        "total": 0.3977090000000203
+      },
+      "missed": {
+        "contract": 0.08174999999999955,
+        "graph": 0.05254200000001674,
+        "kernel": 0.0211659999999938,
+        "certificate": 0.017707999999970525,
+        "check": 0.06599999999997408,
+        "total": 0.2403749999999718
+      },
+      "after": {
+        "contract": 0.14879200000001447,
+        "graph": 0.18404099999997925,
+        "kernel": 0.03100000000000591,
+        "certificate": 0.09883299999995643,
+        "check": 0.31508300000001555,
+        "total": 0.7788749999999709
+      },
+      "before": {
+        "contract": 0.10870799999997871,
+        "graph": 0.1144170000000031,
+        "kernel": 0.010917000000006283,
+        "certificate": 0.058500000000037744,
+        "check": 0.1832499999999868,
+        "total": 0.476791999999989
+      },
+      "weakened": {
+        "contract": 0.6927919999999972,
+        "graph": 0.6215419999999767,
+        "kernel": 0.0635000000000332,
+        "certificate": 0.4087499999999977,
+        "check": 0.8073330000000283,
+        "total": 2.5972919999999817
+      },
+      "law": {
+        "contract": 0.5139999999999532,
+        "graph": 0.35345899999998664,
+        "kernel": 0.007457999999985532,
+        "certificate": 0.033124999999984084,
+        "check": 0.32441699999998264,
+        "total": 1.234583999999984
+      },
+      "shortcut": {
+        "contract": 0.4159999999999968,
+        "graph": 1.0207090000000107,
+        "kernel": 0.13375000000002046,
+        "certificate": 0.8784590000000208,
+        "check": 1.476541999999995,
+        "total": 3.9273749999999836
+      },
+      "expanded": {
+        "contract": 0.4016250000000241,
+        "graph": 1.0584590000000276,
+        "kernel": 0.1519999999999868,
+        "certificate": 0.9821660000000065,
+        "check": 1.6361249999999927,
+        "total": 4.234125000000006
+      },
+      "snapshot": {
+        "contract": 0.47591600000004064,
+        "graph": 1.1048749999999927,
+        "kernel": 0.09904199999999719,
+        "certificate": 0.7099169999999617,
+        "check": 1.3175830000000133,
+        "total": 3.7099589999999694
+      },
+      "race": {
+        "contract": 0.5638339999999857,
+        "graph": 0.9588749999999777,
+        "kernel": 0.09408300000001191,
+        "certificate": 0.7094999999999914,
+        "check": 1.382709000000034,
+        "total": 3.7109159999999974
+      },
+      "accepted": {
+        "contract": 0.4825419999999667,
+        "graph": 0.6843340000000353,
+        "kernel": 0.06420800000000781,
+        "certificate": 0.5117079999999987,
+        "check": 1.0594169999999963,
+        "total": 2.805416999999977
+      },
+      "simultaneous": {
+        "contract": 0.4595830000000092,
+        "graph": 0.861959000000013,
+        "kernel": 0.13324999999997544,
+        "certificate": 0.7371669999999995,
+        "check": 1.2869999999999777,
+        "total": 3.4819160000000124
+      },
+      "silent": {
+        "contract": 0.4613340000000221,
+        "graph": 0.6245000000000118,
+        "kernel": 0.05925000000002001,
+        "certificate": 0.4437499999999659,
+        "check": 0.9244580000000155,
+        "total": 2.5185000000000173
+      },
+      "acknowledged": {
+        "contract": 0.4403750000000173,
+        "graph": 0.795833000000016,
+        "kernel": 0.05416700000000674,
+        "certificate": 0.45316600000001017,
+        "check": 0.9912919999999872,
+        "total": 2.737083000000041
+      },
+      "late": {
+        "contract": 0.2782090000000039,
+        "graph": 0.6595840000000521,
+        "kernel": 0.0464579999999728,
+        "certificate": 0.3772920000000113,
+        "check": 0.6695839999999862,
+        "total": 2.03366699999998
+      }
+    },
+    {
+      "expanded": {
+        "contract": 0.4592079999999896,
+        "graph": 0.8748329999999669,
+        "kernel": 0.1273750000000291,
+        "certificate": 0.8875840000000039,
+        "check": 1.5121669999999767,
+        "total": 3.8640419999999835
+      },
+      "shortcut": {
+        "contract": 0.4947920000000181,
+        "graph": 1.1299170000000345,
+        "kernel": 0.130958000000021,
+        "certificate": 0.8882090000000176,
+        "check": 1.461749999999995,
+        "total": 4.108082999999965
+      },
+      "law": {
+        "contract": 0.44549999999998136,
+        "graph": 0.32679100000001426,
+        "kernel": 0.004166999999995369,
+        "certificate": 0.030624999999986358,
+        "check": 0.3654589999999871,
+        "total": 1.174541999999974
+      },
+      "weakened": {
+        "contract": 0.5002090000000408,
+        "graph": 0.539792000000034,
+        "kernel": 0.05608300000000099,
+        "certificate": 0.38187499999997954,
+        "check": 0.7787079999999946,
+        "total": 2.2578750000000127
+      },
+      "before": {
+        "contract": 0.12104099999999107,
+        "graph": 0.11091600000003154,
+        "kernel": 0.009957999999983258,
+        "certificate": 0.06079200000004903,
+        "check": 0.14729099999999562,
+        "total": 0.45129099999996924
+      },
+      "after": {
+        "contract": 0.16637499999995953,
+        "graph": 0.16320799999999736,
+        "kernel": 0.016083000000037373,
+        "certificate": 0.09950000000003456,
+        "check": 0.21945799999997462,
+        "total": 0.6659589999999866
+      },
+      "missed": {
+        "contract": 0.05458300000003646,
+        "graph": 0.03974999999996953,
+        "kernel": 0.0029170000000249274,
+        "certificate": 0.019875000000013188,
+        "check": 0.05083300000001145,
+        "total": 0.169166999999959
+      },
+      "blind": {
+        "contract": 0.11108299999995097,
+        "graph": 0.10020899999994981,
+        "kernel": 0.004707999999993717,
+        "certificate": 0.035124999999993634,
+        "check": 0.11824999999998909,
+        "total": 0.37058300000001054
+      },
+      "unstable": {
+        "contract": 0.12150000000002592,
+        "graph": 0.12425000000001774,
+        "kernel": 0.0060839999999871,
+        "certificate": 0.04670799999996689,
+        "check": 0.15191700000002584,
+        "total": 0.4516249999999786
+      },
+      "newer": {
+        "contract": 0.10037499999998545,
+        "graph": 0.084083000000021,
+        "kernel": 0.0017920000000231084,
+        "certificate": 0.008958000000006905,
+        "check": 0.08650000000000091,
+        "total": 0.28283299999998235
+      },
+      "pooled": {
+        "contract": 0.183208000000036,
+        "graph": 0.23070899999999028,
+        "kernel": 0.012083000000018274,
+        "certificate": 0.08066700000000537,
+        "check": 0.2534999999999741,
+        "total": 0.7620420000000081
+      },
+      "service": {
+        "contract": 0.04395900000002939,
+        "graph": 0.02191699999997354,
+        "kernel": 0.0027499999999918145,
+        "certificate": 0.014416999999980362,
+        "check": 0.02820800000000645,
+        "total": 0.11283299999996643
+      },
+      "jobs": {
+        "contract": 0.028999999999996362,
+        "graph": 0.021374999999977717,
+        "kernel": 0.001833999999973912,
+        "certificate": 0.011833999999964817,
+        "check": 0.024999999999977263,
+        "total": 0.09029199999997672
+      },
+      "traced": {
+        "contract": 0.03674999999998363,
+        "graph": 0.03516700000000128,
+        "kernel": 0.006457999999952335,
+        "certificate": 0.03491700000000719,
+        "check": 0.05479200000002038,
+        "total": 0.169208000000026
+      },
+      "atomic": {
+        "contract": 0.4275000000000091,
+        "graph": 0.7153330000000437,
+        "kernel": 0.10216700000000856,
+        "certificate": 0.7735409999999661,
+        "check": 1.2553749999999582,
+        "total": 3.2749999999999773
+      },
+      "once": {
+        "contract": 0.3988329999999678,
+        "graph": 0.7088330000000269,
+        "kernel": 0.10154199999999491,
+        "certificate": 0.7413329999999974,
+        "check": 1.1722500000000196,
+        "total": 3.125541999999996
+      },
+      "both": {
+        "contract": 0.5824170000000208,
+        "graph": 1.3276670000000195,
+        "kernel": 0.12183300000003783,
+        "certificate": 0.9526250000000118,
+        "check": 1.8246670000000336,
+        "total": 4.812165999999991
+      },
+      "separate": {
+        "contract": 0.42129099999999653,
+        "graph": 1.0697920000000067,
+        "kernel": 0.136916000000042,
+        "certificate": 1.0850410000000466,
+        "check": 1.5074160000000347,
+        "total": 4.222207999999966
+      },
+      "conditional": {
+        "contract": 0.43524999999999636,
+        "graph": 0.8470829999999978,
+        "kernel": 0.12995900000004212,
+        "certificate": 0.9415409999999724,
+        "check": 1.4267909999999802,
+        "total": 3.7838330000000155
+      },
+      "timeline": {
+        "contract": 0.41608300000001464,
+        "graph": 1.081292000000019,
+        "kernel": 0.20708300000001145,
+        "certificate": 1.7128749999999968,
+        "check": 1.9888329999999996,
+        "total": 5.408875000000023
+      },
+      "readonly": {
+        "contract": 0.29325000000000045,
+        "graph": 0.34641600000003336,
+        "kernel": 0.06887499999999136,
+        "certificate": 0.31383299999998826,
+        "check": 0.5017499999999586,
+        "total": 1.528541999999959
+      },
+      "late": {
+        "contract": 0.25945899999999256,
+        "graph": 0.379792000000009,
+        "kernel": 0.0483340000000112,
+        "certificate": 0.33841699999999264,
+        "check": 0.5611669999999549,
+        "total": 1.588374999999985
+      },
+      "acknowledged": {
+        "contract": 0.7536659999999529,
+        "graph": 0.6874579999999924,
+        "kernel": 0.0992909999999938,
+        "certificate": 0.5454160000000456,
+        "check": 1.0000420000000076,
+        "total": 3.08966700000002
+      },
+      "silent": {
+        "contract": 0.47854200000000446,
+        "graph": 0.6235419999999863,
+        "kernel": 0.06941599999998971,
+        "certificate": 0.5185419999999681,
+        "check": 0.9735000000000014,
+        "total": 2.6655420000000163
+      },
+      "simultaneous": {
+        "contract": 0.46350000000001046,
+        "graph": 1.0212080000000014,
+        "kernel": 0.11429199999997763,
+        "certificate": 0.8055830000000128,
+        "check": 1.210916999999995,
+        "total": 3.617375000000038
+      },
+      "accepted": {
+        "contract": 0.4856659999999806,
+        "graph": 0.6469999999999914,
+        "kernel": 0.06495799999999008,
+        "certificate": 0.5075420000000008,
+        "check": 1.0756659999999556,
+        "total": 2.7837499999999977
+      },
+      "race": {
+        "contract": 0.5155000000000314,
+        "graph": 1.2498340000000212,
+        "kernel": 0.0917919999999981,
+        "certificate": 0.7948749999999905,
+        "check": 1.3311250000000427,
+        "total": 3.9872499999999604
+      },
+      "snapshot": {
+        "contract": 0.48604199999999764,
+        "graph": 0.7743749999999636,
+        "kernel": 0.10025000000001683,
+        "certificate": 0.842708000000016,
+        "check": 1.2876670000000559,
+        "total": 3.4932919999999967
+      }
+    },
+    {
+      "missed": {
+        "contract": 0.07629099999996924,
+        "graph": 0.19583299999999326,
+        "kernel": 0.004791999999952168,
+        "certificate": 0.02749999999997499,
+        "check": 0.06512500000002319,
+        "total": 0.37125000000003183
+      },
+      "after": {
+        "contract": 0.16208299999999554,
+        "graph": 0.17333399999995436,
+        "kernel": 0.021666999999979453,
+        "certificate": 0.10849999999999227,
+        "check": 0.2239160000000311,
+        "total": 0.6909160000000156
+      },
+      "before": {
+        "contract": 0.10237500000005184,
+        "graph": 0.10712499999999636,
+        "kernel": 0.009500000000002728,
+        "certificate": 0.05979200000001583,
+        "check": 0.14095900000000938,
+        "total": 0.4209589999999821
+      },
+      "weakened": {
+        "contract": 0.38904200000001765,
+        "graph": 0.4787910000000011,
+        "kernel": 0.0494160000000079,
+        "certificate": 0.3816250000000423,
+        "check": 0.7621659999999792,
+        "total": 2.0634580000000255
+      },
+      "law": {
+        "contract": 0.38937500000002956,
+        "graph": 0.3180409999999938,
+        "kernel": 0.00437499999998181,
+        "certificate": 0.04033300000003237,
+        "check": 0.3432500000000118,
+        "total": 1.0974170000000072
+      },
+      "shortcut": {
+        "contract": 0.36737499999998136,
+        "graph": 0.7985830000000078,
+        "kernel": 0.16679199999998673,
+        "certificate": 0.9593340000000126,
+        "check": 1.7330409999999574,
+        "total": 4.02675000000005
+      },
+      "expanded": {
+        "contract": 0.38341700000000856,
+        "graph": 0.7813340000000153,
+        "kernel": 0.1265409999999747,
+        "certificate": 1.0599579999999946,
+        "check": 1.5143749999999727,
+        "total": 3.8678330000000187
+      },
+      "snapshot": {
+        "contract": 0.4340419999999767,
+        "graph": 0.7372499999999604,
+        "kernel": 0.0887499999999477,
+        "certificate": 0.7678339999999935,
+        "check": 1.2487499999999727,
+        "total": 3.278291999999965
+      },
+      "race": {
+        "contract": 0.49858299999999645,
+        "graph": 0.822749999999985,
+        "kernel": 0.08987500000000637,
+        "certificate": 0.7842909999999961,
+        "check": 1.7459589999999707,
+        "total": 3.943749999999966
+      },
+      "accepted": {
+        "contract": 0.42399999999997817,
+        "graph": 0.6138750000000073,
+        "kernel": 0.061958000000004176,
+        "certificate": 0.5127919999999904,
+        "check": 0.9315829999999892,
+        "total": 2.5461250000000177
+      },
+      "simultaneous": {
+        "contract": 0.40312499999998863,
+        "graph": 0.6950410000000034,
+        "kernel": 0.08424999999999727,
+        "certificate": 0.7375410000000215,
+        "check": 1.7675419999999917,
+        "total": 3.69074999999998
+      },
+      "silent": {
+        "contract": 0.43916699999999764,
+        "graph": 0.5984580000000506,
+        "kernel": 0.07437499999997499,
+        "certificate": 0.5449590000000057,
+        "check": 0.9493750000000318,
+        "total": 2.609166000000016
+      },
+      "acknowledged": {
+        "contract": 0.41541599999999335,
+        "graph": 0.6537909999999556,
+        "kernel": 0.05737499999997908,
+        "certificate": 0.5176669999999604,
+        "check": 1.0039160000000038,
+        "total": 2.6504170000000045
+      },
+      "late": {
+        "contract": 0.24495800000005374,
+        "graph": 0.33766599999995606,
+        "kernel": 0.037082999999995536,
+        "certificate": 0.34654199999999946,
+        "check": 0.5613329999999905,
+        "total": 1.5294590000000312
+      },
+      "readonly": {
+        "contract": 0.24995799999999235,
+        "graph": 0.28983299999998735,
+        "kernel": 0.024583000000006905,
+        "certificate": 0.24691699999999628,
+        "check": 0.450540999999987,
+        "total": 1.2633329999999887
+      },
+      "timeline": {
+        "contract": 0.36812500000002046,
+        "graph": 0.9759159999999838,
+        "kernel": 0.17183399999998983,
+        "certificate": 1.370834000000002,
+        "check": 2.2520830000000274,
+        "total": 5.140874999999994
+      },
+      "conditional": {
+        "contract": 0.370666999999969,
+        "graph": 0.7299999999999613,
+        "kernel": 0.12349999999997863,
+        "certificate": 0.9215829999999983,
+        "check": 1.3727499999999964,
+        "total": 3.521082999999976
+      },
+      "separate": {
+        "contract": 0.7840419999999995,
+        "graph": 0.7903330000000324,
+        "kernel": 0.13583399999998846,
+        "certificate": 1.0823750000000132,
+        "check": 1.457334000000003,
+        "total": 4.251916999999992
+      },
+      "both": {
+        "contract": 0.37775000000004866,
+        "graph": 0.8389999999999986,
+        "kernel": 0.12279099999994969,
+        "certificate": 0.9713749999999663,
+        "check": 1.8042500000000246,
+        "total": 4.14141699999999
+      },
+      "once": {
+        "contract": 0.3837920000000281,
+        "graph": 0.6602090000000089,
+        "kernel": 0.10858400000000756,
+        "certificate": 0.9189580000000319,
+        "check": 1.2202500000000214,
+        "total": 3.2955409999999574
+      },
+      "atomic": {
+        "contract": 0.40483299999999645,
+        "graph": 0.78937499999995,
+        "kernel": 0.10120899999998301,
+        "certificate": 0.8091670000000022,
+        "check": 1.435124999999971,
+        "total": 3.5421249999999986
+      },
+      "traced": {
+        "contract": 0.05350000000004229,
+        "graph": 0.04070799999999508,
+        "kernel": 0.008791999999971267,
+        "certificate": 0.05224999999995816,
+        "check": 0.05629199999998491,
+        "total": 0.21300000000002228
+      },
+      "jobs": {
+        "contract": 0.027625000000000455,
+        "graph": 0.05616700000001629,
+        "kernel": 0.0025420000000053733,
+        "certificate": 0.015917000000001735,
+        "check": 0.09512499999999591,
+        "total": 0.19858399999998255
+      },
+      "service": {
+        "contract": 0.057499999999947704,
+        "graph": 0.017666999999960353,
+        "kernel": 0.0018749999999840838,
+        "certificate": 0.011874999999974989,
+        "check": 0.02862500000003365,
+        "total": 0.118583000000001
+      },
+      "pooled": {
+        "contract": 0.21195899999997891,
+        "graph": 0.19170800000000554,
+        "kernel": 0.009583000000020547,
+        "certificate": 0.07266700000002402,
+        "check": 0.289209000000028,
+        "total": 0.7762500000000045
+      },
+      "newer": {
+        "contract": 0.12208299999997507,
+        "graph": 0.086166999999989,
+        "kernel": 0.0017500000000154614,
+        "certificate": 0.009582999999963704,
+        "check": 0.08575000000001864,
+        "total": 0.3064579999999637
+      },
+      "unstable": {
+        "contract": 0.1209999999999809,
+        "graph": 0.1274169999999799,
+        "kernel": 0.006250000000022737,
+        "certificate": 0.04779200000001538,
+        "check": 0.18129200000004175,
+        "total": 0.4848330000000374
+      },
+      "blind": {
+        "contract": 0.10354200000000446,
+        "graph": 0.09487500000000182,
+        "kernel": 0.004500000000007276,
+        "certificate": 0.035292000000026746,
+        "check": 0.1388329999999769,
+        "total": 0.37812500000001137
+      }
+    },
+    {
+      "atomic": {
+        "contract": 0.43212500000004184,
+        "graph": 0.6709169999999745,
+        "kernel": 0.09995899999995572,
+        "certificate": 0.7977500000000077,
+        "check": 2.364208000000019,
+        "total": 4.367457999999999
+      },
+      "once": {
+        "contract": 0.38545799999997143,
+        "graph": 0.6457500000000209,
+        "kernel": 0.09929199999999128,
+        "certificate": 0.8040840000000458,
+        "check": 1.2450829999999655,
+        "total": 3.1817080000000715
+      },
+      "both": {
+        "contract": 0.4058750000000373,
+        "graph": 0.7147089999999707,
+        "kernel": 0.12008400000001984,
+        "certificate": 1.0130830000000515,
+        "check": 1.8678750000000264,
+        "total": 4.123291999999992
+      },
+      "separate": {
+        "contract": 0.36741700000004585,
+        "graph": 0.7696250000000191,
+        "kernel": 0.15145799999993415,
+        "certificate": 1.074041999999963,
+        "check": 1.5303330000000415,
+        "total": 3.8944999999999936
+      },
+      "conditional": {
+        "contract": 0.39345800000000963,
+        "graph": 0.7587090000000671,
+        "kernel": 0.13962499999990996,
+        "certificate": 1.0019170000000486,
+        "check": 1.4869999999999663,
+        "total": 3.7851670000000013
+      },
+      "timeline": {
+        "contract": 0.44041699999991124,
+        "graph": 1.393083000000047,
+        "kernel": 0.3376660000000129,
+        "certificate": 1.4003750000000537,
+        "check": 1.9266250000000582,
+        "total": 5.507167000000095
+      },
+      "readonly": {
+        "contract": 0.25108300000010786,
+        "graph": 0.2957499999999982,
+        "kernel": 0.04549999999994725,
+        "certificate": 0.24320799999998144,
+        "check": 0.49899999999990996,
+        "total": 1.3367909999999483
+      },
+      "late": {
+        "contract": 0.34437500000001364,
+        "graph": 0.3279170000000704,
+        "kernel": 0.06204200000001947,
+        "certificate": 0.3805409999999938,
+        "check": 2.114125000000058,
+        "total": 3.2334170000000313
+      },
+      "acknowledged": {
+        "contract": 0.42183299999999235,
+        "graph": 0.6500829999999951,
+        "kernel": 0.09212500000001,
+        "certificate": 0.48275000000001,
+        "check": 0.9454170000000204,
+        "total": 2.594333000000006
+      },
+      "silent": {
+        "contract": 0.4024580000000242,
+        "graph": 0.5460000000000491,
+        "kernel": 0.08966700000007677,
+        "certificate": 0.46279100000003837,
+        "check": 0.8824999999999363,
+        "total": 2.385208000000034
+      },
+      "simultaneous": {
+        "contract": 0.4497079999999869,
+        "graph": 0.8877079999999751,
+        "kernel": 0.1722499999999627,
+        "certificate": 0.8849999999999909,
+        "check": 1.754000000000019,
+        "total": 4.152499999999918
+      },
+      "accepted": {
+        "contract": 0.5354169999999385,
+        "graph": 0.7663330000000315,
+        "kernel": 0.17745800000000145,
+        "certificate": 0.5601669999999785,
+        "check": 1.2386670000000777,
+        "total": 3.2811249999999745
+      },
+      "race": {
+        "contract": 0.5918749999999591,
+        "graph": 1.0976250000001073,
+        "kernel": 0.08866699999998673,
+        "certificate": 0.7677499999999782,
+        "check": 1.36200000000008,
+        "total": 3.909582999999998
+      },
+      "snapshot": {
+        "contract": 0.46450000000004366,
+        "graph": 0.7344999999999118,
+        "kernel": 0.09579199999996035,
+        "certificate": 0.7848750000000564,
+        "check": 1.2875420000000304,
+        "total": 3.3692909999999756
+      },
+      "expanded": {
+        "contract": 0.47125000000005457,
+        "graph": 0.9421670000000404,
+        "kernel": 0.18058300000006966,
+        "certificate": 1.00162499999999,
+        "check": 1.7264999999999873,
+        "total": 4.324082999999973
+      },
+      "shortcut": {
+        "contract": 0.4678749999999354,
+        "graph": 0.947791000000052,
+        "kernel": 0.1602500000000191,
+        "certificate": 1.0847079999999778,
+        "check": 1.6928329999999505,
+        "total": 4.355750000000057
+      },
+      "law": {
+        "contract": 0.4080420000000231,
+        "graph": 0.38733399999989615,
+        "kernel": 0.005583000000001448,
+        "certificate": 0.03341699999998582,
+        "check": 0.3317500000000564,
+        "total": 1.1687089999999216
+      },
+      "weakened": {
+        "contract": 0.3802500000000464,
+        "graph": 0.6056659999999283,
+        "kernel": 0.05095800000003692,
+        "certificate": 0.3955000000000837,
+        "check": 0.7990000000000919,
+        "total": 2.2328750000000355
+      },
+      "before": {
+        "contract": 0.13379199999997127,
+        "graph": 0.11354199999993853,
+        "kernel": 0.010167000000024018,
+        "certificate": 0.0660410000000411,
+        "check": 0.14270799999997053,
+        "total": 0.46737500000006094
+      },
+      "after": {
+        "contract": 0.12304199999994125,
+        "graph": 0.14904200000000856,
+        "kernel": 0.015334000000052583,
+        "certificate": 0.10720800000001418,
+        "check": 0.20441700000003493,
+        "total": 0.6001250000000482
+      },
+      "missed": {
+        "contract": 0.04870800000003328,
+        "graph": 0.0432500000000573,
+        "kernel": 0.0028750000000172804,
+        "certificate": 0.01941599999997834,
+        "check": 0.049624999999991815,
+        "total": 0.16495800000006966
+      },
+      "blind": {
+        "contract": 0.09041600000000471,
+        "graph": 0.09183299999995143,
+        "kernel": 0.004290999999966516,
+        "certificate": 0.035708999999997104,
+        "check": 0.11208400000009533,
+        "total": 0.3353749999999991
+      },
+      "unstable": {
+        "contract": 0.12058400000000802,
+        "graph": 0.14666699999997945,
+        "kernel": 0.0073749999999108695,
+        "certificate": 0.048499999999989996,
+        "check": 0.18124999999997726,
+        "total": 0.5055000000000973
+      },
+      "newer": {
+        "contract": 0.09808300000008785,
+        "graph": 0.07841700000005858,
+        "kernel": 0.0017920000000231084,
+        "certificate": 0.008958000000006905,
+        "check": 0.0811669999999367,
+        "total": 0.269457999999986
+      },
+      "pooled": {
+        "contract": 0.1737910000000511,
+        "graph": 0.17595800000003692,
+        "kernel": 0.008417000000008557,
+        "certificate": 0.06779200000005403,
+        "check": 0.3429999999999609,
+        "total": 0.7712500000000091
+      },
+      "service": {
+        "contract": 0.04166699999996126,
+        "graph": 0.03116699999998218,
+        "kernel": 0.006374999999934516,
+        "certificate": 0.03529100000002927,
+        "check": 0.027458000000024185,
+        "total": 0.143416000000002
+      },
+      "jobs": {
+        "contract": 0.029541999999992186,
+        "graph": 0.0182079999999587,
+        "kernel": 0.002166999999985819,
+        "certificate": 0.014165999999931955,
+        "check": 0.0242919999999458,
+        "total": 0.08950000000004366
+      },
+      "traced": {
+        "contract": 0.03712499999994634,
+        "graph": 0.03404199999999946,
+        "kernel": 0.0314579999999296,
+        "certificate": 0.038165999999932865,
+        "check": 0.0533340000000635,
+        "total": 0.1951249999999618
+      }
+    },
+    {
+      "readonly": {
+        "contract": 0.2690420000000131,
+        "graph": 0.3478330000000369,
+        "kernel": 0.023583000000030552,
+        "certificate": 0.2586670000000595,
+        "check": 0.4614169999999831,
+        "total": 1.3616250000000036
+      },
+      "timeline": {
+        "contract": 0.3681250000000773,
+        "graph": 0.9367920000000822,
+        "kernel": 0.16650000000004184,
+        "certificate": 1.3416669999999158,
+        "check": 2.2371669999999995,
+        "total": 5.05174999999997
+      },
+      "conditional": {
+        "contract": 0.41537499999992633,
+        "graph": 0.7540420000000267,
+        "kernel": 0.12266699999997854,
+        "certificate": 0.9467919999999594,
+        "check": 1.3489999999999327,
+        "total": 3.589958000000024
+      },
+      "separate": {
+        "contract": 0.36208299999998417,
+        "graph": 0.8197910000000093,
+        "kernel": 0.1685420000000022,
+        "certificate": 1.0784590000000662,
+        "check": 1.6186250000000655,
+        "total": 4.049333000000047
+      },
+      "both": {
+        "contract": 0.3844579999999951,
+        "graph": 0.7297079999999596,
+        "kernel": 0.12437499999998636,
+        "certificate": 0.9406249999999545,
+        "check": 1.737166000000002,
+        "total": 3.91862500000002
+      },
+      "once": {
+        "contract": 0.3887499999999591,
+        "graph": 0.630457999999976,
+        "kernel": 0.1047919999999749,
+        "certificate": 0.786707999999976,
+        "check": 1.2478330000000142,
+        "total": 3.1620410000000447
+      },
+      "atomic": {
+        "contract": 0.37779199999999946,
+        "graph": 0.6794579999999542,
+        "kernel": 0.10987499999998818,
+        "certificate": 0.7992079999999078,
+        "check": 1.1407920000000331,
+        "total": 3.1085839999999507
+      },
+      "traced": {
+        "contract": 0.054333000000042375,
+        "graph": 0.04754200000002129,
+        "kernel": 0.010333999999943444,
+        "certificate": 0.04883299999994506,
+        "check": 0.06333399999994072,
+        "total": 0.22587499999997362
+      },
+      "jobs": {
+        "contract": 0.027082999999947788,
+        "graph": 0.019042000000013104,
+        "kernel": 0.002207999999995991,
+        "certificate": 0.012875000000008185,
+        "check": 0.024249999999938154,
+        "total": 0.08650000000000091
+      },
+      "service": {
+        "contract": 0.032125000000064574,
+        "graph": 0.017333000000007814,
+        "kernel": 0.0017080000000078144,
+        "certificate": 0.011957999999935964,
+        "check": 0.023583000000030552,
+        "total": 0.08762500000000273
+      },
+      "pooled": {
+        "contract": 0.18020799999999326,
+        "graph": 0.18183399999998073,
+        "kernel": 0.009667000000035841,
+        "certificate": 0.07229199999994762,
+        "check": 0.24145899999996345,
+        "total": 0.6863749999999982
+      },
+      "newer": {
+        "contract": 0.12545799999998053,
+        "graph": 0.08870899999999438,
+        "kernel": 0.0017920000000231084,
+        "certificate": 0.009957999999983258,
+        "check": 0.10045800000000327,
+        "total": 0.3273750000000746
+      },
+      "unstable": {
+        "contract": 0.15970900000002075,
+        "graph": 0.14995799999996962,
+        "kernel": 0.007540999999946507,
+        "certificate": 0.04650000000003729,
+        "check": 0.1610000000000582,
+        "total": 0.5255829999999833
+      },
+      "blind": {
+        "contract": 0.10095899999998892,
+        "graph": 0.09074999999995725,
+        "kernel": 0.00437499999998181,
+        "certificate": 0.0362920000000031,
+        "check": 0.11708299999997962,
+        "total": 0.3504169999999931
+      },
+      "missed": {
+        "contract": 0.04454199999997854,
+        "graph": 0.04704200000003311,
+        "kernel": 0.0027090000000953296,
+        "certificate": 0.018041000000039276,
+        "check": 0.04587499999990996,
+        "total": 0.15908300000000963
+      },
+      "after": {
+        "contract": 0.12033399999995709,
+        "graph": 0.15354200000001583,
+        "kernel": 0.015458999999964362,
+        "certificate": 0.10070799999994051,
+        "check": 0.20545800000002146,
+        "total": 0.59637500000008
+      },
+      "before": {
+        "contract": 0.09054200000002766,
+        "graph": 0.10037499999998545,
+        "kernel": 0.008707999999955973,
+        "certificate": 0.057542000000012195,
+        "check": 0.13041600000008202,
+        "total": 0.3884580000000142
+      },
+      "weakened": {
+        "contract": 0.39183300000001964,
+        "graph": 0.7124170000000731,
+        "kernel": 0.049500000000080036,
+        "certificate": 0.38658300000008694,
+        "check": 0.7757090000000062,
+        "total": 2.317542000000003
+      },
+      "law": {
+        "contract": 0.39591700000005403,
+        "graph": 0.31087500000001,
+        "kernel": 0.003207999999972344,
+        "certificate": 0.024874999999951797,
+        "check": 0.3344170000000304,
+        "total": 1.0705829999999423
+      },
+      "shortcut": {
+        "contract": 0.37437499999998636,
+        "graph": 0.7426250000000891,
+        "kernel": 0.12266599999998107,
+        "certificate": 1.1572090000000799,
+        "check": 1.3753749999999627,
+        "total": 3.7752080000000205
+      },
+      "expanded": {
+        "contract": 0.3718749999999318,
+        "graph": 0.7457079999999223,
+        "kernel": 0.14104199999997036,
+        "certificate": 1.0658750000000055,
+        "check": 1.3016669999999522,
+        "total": 3.6278330000000096
+      },
+      "snapshot": {
+        "contract": 0.4607499999999618,
+        "graph": 0.7120419999999967,
+        "kernel": 0.12704200000007404,
+        "certificate": 0.9553750000000036,
+        "check": 1.7964999999999236,
+        "total": 4.054875000000038
+      },
+      "race": {
+        "contract": 0.5056660000000193,
+        "graph": 0.8174580000001015,
+        "kernel": 0.10470799999995961,
+        "certificate": 0.7927089999999453,
+        "check": 1.2730830000000424,
+        "total": 3.495457999999985
+      },
+      "accepted": {
+        "contract": 0.4097919999999249,
+        "graph": 0.5670840000000226,
+        "kernel": 0.07995800000003328,
+        "certificate": 0.49337500000001455,
+        "check": 0.8581669999999804,
+        "total": 2.409750000000031
+      },
+      "simultaneous": {
+        "contract": 0.40533300000004147,
+        "graph": 0.69175000000007,
+        "kernel": 0.32179100000007566,
+        "certificate": 0.8255829999999378,
+        "check": 1.195583000000056,
+        "total": 3.4427080000000387
+      },
+      "silent": {
+        "contract": 0.424082999999996,
+        "graph": 0.5677080000000387,
+        "kernel": 0.10454100000004019,
+        "certificate": 0.4803749999999809,
+        "check": 0.8337500000000091,
+        "total": 2.4123329999999896
+      },
+      "acknowledged": {
+        "contract": 0.3947499999999309,
+        "graph": 0.5618339999999762,
+        "kernel": 0.08687500000007731,
+        "certificate": 0.5207499999999072,
+        "check": 0.9222909999999729,
+        "total": 2.4878340000000208
+      },
+      "late": {
+        "contract": 0.2271250000000009,
+        "graph": 0.31341600000007475,
+        "kernel": 0.08125000000006821,
+        "certificate": 0.3572080000000142,
+        "check": 0.5646669999999858,
+        "total": 1.547790999999961
+      }
+    }
+  ],
+  "medians": {
+    "perQuestion": {
+      "atomic": {
+        "contract": 0.4275000000000091,
+        "graph": 0.7153330000000437,
+        "kernel": 0.10216700000000856,
+        "certificate": 0.7992079999999078,
+        "check": 1.435124999999971,
+        "total": 3.5421249999999986
+      },
+      "once": {
+        "contract": 0.3887499999999591,
+        "graph": 0.6602090000000089,
+        "kernel": 0.1047919999999749,
+        "certificate": 0.8040840000000458,
+        "check": 1.2450829999999655,
+        "total": 3.1817080000000715
+      },
+      "both": {
+        "contract": 0.4058750000000373,
+        "graph": 0.8389999999999986,
+        "kernel": 0.12279099999994969,
+        "certificate": 0.9687909999999533,
+        "check": 1.8042500000000246,
+        "total": 4.14141699999999
+      },
+      "separate": {
+        "contract": 0.4201659999999947,
+        "graph": 0.8197910000000093,
+        "kernel": 0.15145799999993415,
+        "certificate": 1.0784590000000662,
+        "check": 1.5303330000000415,
+        "total": 4.222207999999966
+      },
+      "conditional": {
+        "contract": 0.41537499999992633,
+        "graph": 0.7587090000000671,
+        "kernel": 0.12995900000004212,
+        "certificate": 0.9467919999999594,
+        "check": 1.4267909999999802,
+        "total": 3.7838330000000155
+      },
+      "timeline": {
+        "contract": 0.41608300000001464,
+        "graph": 1.081292000000019,
+        "kernel": 0.20708300000001145,
+        "certificate": 1.370834000000002,
+        "check": 2.0831669999999463,
+        "total": 5.239708000000007
+      },
+      "readonly": {
+        "contract": 0.2690420000000131,
+        "graph": 0.30529099999995424,
+        "kernel": 0.02512500000000273,
+        "certificate": 0.24691699999999628,
+        "check": 0.49899999999990996,
+        "total": 1.3616250000000036
+      },
+      "late": {
+        "contract": 0.25945899999999256,
+        "graph": 0.33766599999995606,
+        "kernel": 0.0483340000000112,
+        "certificate": 0.3572080000000142,
+        "check": 0.5646669999999858,
+        "total": 1.588374999999985
+      },
+      "acknowledged": {
+        "contract": 0.42183299999999235,
+        "graph": 0.6537909999999556,
+        "kernel": 0.08687500000007731,
+        "certificate": 0.5176669999999604,
+        "check": 0.9912919999999872,
+        "total": 2.6504170000000045
+      },
+      "silent": {
+        "contract": 0.43916699999999764,
+        "graph": 0.5984580000000506,
+        "kernel": 0.07437499999997499,
+        "certificate": 0.4803749999999809,
+        "check": 0.9244580000000155,
+        "total": 2.5185000000000173
+      },
+      "simultaneous": {
+        "contract": 0.4497079999999869,
+        "graph": 0.861959000000013,
+        "kernel": 0.13324999999997544,
+        "certificate": 0.8055830000000128,
+        "check": 1.2869999999999777,
+        "total": 3.617375000000038
+      },
+      "accepted": {
+        "contract": 0.4825419999999667,
+        "graph": 0.6469999999999914,
+        "kernel": 0.06495799999999008,
+        "certificate": 0.5117079999999987,
+        "check": 1.0594169999999963,
+        "total": 2.7837499999999977
+      },
+      "race": {
+        "contract": 0.5155000000000314,
+        "graph": 0.9588749999999777,
+        "kernel": 0.0917919999999981,
+        "certificate": 0.7842909999999961,
+        "check": 1.36200000000008,
+        "total": 3.909582999999998
+      },
+      "snapshot": {
+        "contract": 0.46450000000004366,
+        "graph": 0.7372499999999604,
+        "kernel": 0.09904199999999719,
+        "certificate": 0.7848750000000564,
+        "check": 1.2876670000000559,
+        "total": 3.4932919999999967
+      },
+      "expanded": {
+        "contract": 0.4016250000000241,
+        "graph": 0.8748329999999669,
+        "kernel": 0.14104199999997036,
+        "certificate": 1.00162499999999,
+        "check": 1.5143749999999727,
+        "total": 3.8678330000000187
+      },
+      "shortcut": {
+        "contract": 0.4159999999999968,
+        "graph": 0.947791000000052,
+        "kernel": 0.13375000000002046,
+        "certificate": 0.9593340000000126,
+        "check": 1.476541999999995,
+        "total": 4.02675000000005
+      },
+      "law": {
+        "contract": 0.4080420000000231,
+        "graph": 0.32679100000001426,
+        "kernel": 0.00437499999998181,
+        "certificate": 0.033124999999984084,
+        "check": 0.3344170000000304,
+        "total": 1.1687089999999216
+      },
+      "weakened": {
+        "contract": 0.39183300000001964,
+        "graph": 0.6056659999999283,
+        "kernel": 0.05095800000003692,
+        "certificate": 0.38658300000008694,
+        "check": 0.7787079999999946,
+        "total": 2.2578750000000127
+      },
+      "before": {
+        "contract": 0.10870799999997871,
+        "graph": 0.11091600000003154,
+        "kernel": 0.009957999999983258,
+        "certificate": 0.05979200000001583,
+        "check": 0.14270799999997053,
+        "total": 0.45129099999996924
+      },
+      "after": {
+        "contract": 0.14879200000001447,
+        "graph": 0.16320799999999736,
+        "kernel": 0.016083000000037373,
+        "certificate": 0.10070799999994051,
+        "check": 0.21945799999997462,
+        "total": 0.6659589999999866
+      },
+      "missed": {
+        "contract": 0.05458300000003646,
+        "graph": 0.04704200000003311,
+        "kernel": 0.0029170000000249274,
+        "certificate": 0.01941599999997834,
+        "check": 0.05083300000001145,
+        "total": 0.169166999999959
+      },
+      "blind": {
+        "contract": 0.10354200000000446,
+        "graph": 0.09487500000000182,
+        "kernel": 0.004500000000007276,
+        "certificate": 0.035708999999997104,
+        "check": 0.11824999999998909,
+        "total": 0.37058300000001054
+      },
+      "unstable": {
+        "contract": 0.12150000000002592,
+        "graph": 0.14666699999997945,
+        "kernel": 0.0073749999999108695,
+        "certificate": 0.04670799999996689,
+        "check": 0.18124999999997726,
+        "total": 0.5055000000000973
+      },
+      "newer": {
+        "contract": 0.12208299999997507,
+        "graph": 0.086166999999989,
+        "kernel": 0.0017920000000231084,
+        "certificate": 0.009582999999963704,
+        "check": 0.08650000000000091,
+        "total": 0.3064579999999637
+      },
+      "pooled": {
+        "contract": 0.183208000000036,
+        "graph": 0.19170800000000554,
+        "kernel": 0.009667000000035841,
+        "certificate": 0.07229199999994762,
+        "check": 0.289209000000028,
+        "total": 0.7712500000000091
+      },
+      "service": {
+        "contract": 0.04166699999996126,
+        "graph": 0.02191699999997354,
+        "kernel": 0.0027499999999918145,
+        "certificate": 0.011957999999935964,
+        "check": 0.02820800000000645,
+        "total": 0.11283299999996643
+      },
+      "jobs": {
+        "contract": 0.028999999999996362,
+        "graph": 0.021374999999977717,
+        "kernel": 0.002207999999995991,
+        "certificate": 0.014165999999931955,
+        "check": 0.024999999999977263,
+        "total": 0.09029199999997672
+      },
+      "traced": {
+        "contract": 0.05350000000004229,
+        "graph": 0.04070799999999508,
+        "kernel": 0.010333999999943444,
+        "certificate": 0.04883299999994506,
+        "check": 0.05629199999998491,
+        "total": 0.21300000000002228
+      }
+    },
+    "aggregate": {
+      "contract": 8.51016600000014,
+      "graph": 14.023793000000126,
+      "kernel": 2.0037890000000402,
+      "certificate": 13.474958000000015,
+      "check": 23.858749000000046,
+      "total": 62.31179199999974
+    }
+  },
+  "seal": "3f40e0c1fb37543092e13d9923512da0b8e9c60bb2b710ac78c0d73f5f13554e"
+}

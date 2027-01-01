@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第二十二期 · 一次运行里还要看几次](experiments/diagnosis/REPORT.md)** · [交互查询](scripts/diagnose.mjs) · [最少步数与组合条件](docs/diagnosis.md) · [独立证书核验](src/diagnose/check.mjs)
 - **[第二十一期 · 新版原件运行前，哪些结论能带过去](experiments/qualification/REPORT.md)** · [预登记](experiments/qualification/PROTOCOL.md) · [隔离迁移和复核](scripts/qualify.mjs) · [子证书与取证下界](docs/qualification.md)
 - **[第二十期 · 版本变了，哪些保证还在](experiments/renew/report.md)** · [顺序维护](scripts/renew.mjs) · [可复放输入](experiments/renew/series.mjs) · [复用与撤回条件](docs/renew.md)
 - **[第十九期 · 看到哪些值，就敢作出保证](experiments/region/report.md)** · [换需求](experiments/region/requests/) · [局部条件与最少读数](docs/region.md) · [证据复验](experiments/region/verify.mjs)
@@ -35,6 +36,19 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 这次执行还缺哪些信息
+
+在 Node.js 24 下对同一组受控执行提问。第一条检查 Storybook 的首次失败和重试通知要求是否同时成立。第二条假设已经收到成功回执，查看下一问。第三条查看 Shadow 错过前两个采样点后还剩什么证据。
+
+```sh
+node scripts/diagnose.mjs both
+node scripts/diagnose.mjs both --read '[["receipt",true]]'
+node scripts/diagnose.mjs missed
+node scripts/diagnose.mjs --verify
+```
+
+这些命令只读归档。每个最短步数都有固定的候选执行、可用探针和计价方式。无法保证判明时，入口会给出仍相容的答案和各首问可能遇到的障碍。[第二十二期报告](experiments/diagnosis/REPORT.md)说明如何定义问题、导出证书和复核来源。
 
 ## 新版本需要重跑哪些输入
 
