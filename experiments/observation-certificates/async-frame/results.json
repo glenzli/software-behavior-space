@@ -1,0 +1,3150 @@
+{
+  "add_page_cut": {
+    "assumption": "exact empty built-in keywords list",
+    "source": {
+      "kind": "FunctionDef",
+      "lines": [
+        21,
+        31
+      ],
+      "sha256": "1052971f65a602499403a35578c051b735abebcc2c8ba5020ff04a384e383ad4"
+    },
+    "writes": [
+      "self.pages referent append",
+      "self.pages_by_id[page.id]"
+    ]
+  },
+  "admitted_environment_words": 68,
+  "all_candidate_words": 86,
+  "counts": {
+    "actual": {
+      "STALE": 0,
+      "VALUE": 2176,
+      "false_on_VALUE": {
+        "entry_frame": 880,
+        "live_frame": 976,
+        "membership": 288
+      },
+      "request_mutated": 384,
+      "request_mutated_even_on_STALE": 0
+    },
+    "freeze": {
+      "STALE": 0,
+      "VALUE": 2176,
+      "false_on_VALUE": {
+        "entry_frame": 752,
+        "live_frame": 1080,
+        "membership": 0
+      },
+      "request_mutated": 384,
+      "request_mutated_even_on_STALE": 0
+    },
+    "guard_full": {
+      "STALE": 1984,
+      "VALUE": 192,
+      "false_on_VALUE": {
+        "entry_frame": 0,
+        "live_frame": 0,
+        "membership": 0
+      },
+      "request_mutated": 384,
+      "request_mutated_even_on_STALE": 384
+    },
+    "guard_partial": {
+      "STALE": 1536,
+      "VALUE": 640,
+      "false_on_VALUE": {
+        "entry_frame": 240,
+        "live_frame": 0,
+        "membership": 0
+      },
+      "request_mutated": 384,
+      "request_mutated_even_on_STALE": 192
+    }
+  },
+  "environment_rows_sha256": "f8bdc374e75f0e9de2f42eafbb2f911c1b278a3d8b2ffe736c14adb6efeab2d7",
+  "excluded_words": [
+    [
+      "empty_index",
+      [
+        "manifest_alias"
+      ]
+    ],
+    [
+      "empty_index",
+      [
+        "append_index",
+        "append_index"
+      ]
+    ],
+    [
+      "empty_index",
+      [
+        "append_index",
+        "manifest_alias"
+      ]
+    ],
+    [
+      "empty_index",
+      [
+        "add_page",
+        "add_page"
+      ]
+    ],
+    [
+      "empty_index",
+      [
+        "add_page",
+        "manifest_alias"
+      ]
+    ],
+    [
+      "empty_index",
+      [
+        "clear",
+        "append_index"
+      ]
+    ],
+    [
+      "empty_index",
+      [
+        "clear",
+        "manifest_alias"
+      ]
+    ],
+    [
+      "empty_index",
+      [
+        "direct_summary",
+        "manifest_alias"
+      ]
+    ],
+    [
+      "empty_index",
+      [
+        "manifest_alias",
+        "append_index"
+      ]
+    ],
+    [
+      "empty_index",
+      [
+        "manifest_alias",
+        "add_page"
+      ]
+    ],
+    [
+      "empty_index",
+      [
+        "manifest_alias",
+        "clear"
+      ]
+    ],
+    [
+      "empty_index",
+      [
+        "manifest_alias",
+        "direct_summary"
+      ]
+    ],
+    [
+      "empty_index",
+      [
+        "manifest_alias",
+        "manifest_alias"
+      ]
+    ],
+    [
+      "empty_index",
+      [
+        "manifest_alias",
+        "irrelevant"
+      ]
+    ],
+    [
+      "empty_index",
+      [
+        "irrelevant",
+        "manifest_alias"
+      ]
+    ],
+    [
+      "initial_index",
+      [
+        "append_index",
+        "append_index"
+      ]
+    ],
+    [
+      "initial_index",
+      [
+        "add_page",
+        "add_page"
+      ]
+    ],
+    [
+      "initial_index",
+      [
+        "clear",
+        "append_index"
+      ]
+    ]
+  ],
+  "incremental": {
+    "freeze": {
+      "affected_counts": {
+        "live_projection": 0,
+        "obligations": 2176,
+        "offered": 0,
+        "request_after": 0,
+        "returned": 2176,
+        "status": 0
+      },
+      "changed_counts": {
+        "live_projection": 0,
+        "obligations": 288,
+        "offered": 0,
+        "request_after": 0,
+        "returned": 288,
+        "status": 0
+      },
+      "full_equals_incremental_sha256": "deb6eca05d491bb6b6c9df79e72c8e350df7849fa14b8712facff996a901c41e",
+      "recomputed_observation_cells": 4352,
+      "reused_observation_cells": 8704
+    },
+    "guard_full": {
+      "affected_counts": {
+        "live_projection": 0,
+        "obligations": 2176,
+        "offered": 0,
+        "request_after": 0,
+        "returned": 2176,
+        "status": 2176
+      },
+      "changed_counts": {
+        "live_projection": 0,
+        "obligations": 448,
+        "offered": 0,
+        "request_after": 0,
+        "returned": 336,
+        "status": 448
+      },
+      "full_equals_incremental_sha256": "56208d3500370f2075bf3f72a7e266abd0a297829619274a5ff1169122686253",
+      "recomputed_observation_cells": 6528,
+      "reused_observation_cells": 6528
+    },
+    "guard_partial": {
+      "affected_counts": {
+        "live_projection": 0,
+        "obligations": 2176,
+        "offered": 0,
+        "request_after": 0,
+        "returned": 2176,
+        "status": 2176
+      },
+      "changed_counts": {
+        "live_projection": 0,
+        "obligations": 1536,
+        "offered": 0,
+        "request_after": 0,
+        "returned": 1224,
+        "status": 1536
+      },
+      "full_equals_incremental_sha256": "b99661b7f3ecd72ffe658eb05acb618634f2e36375386afb24123c4f6fa4d7e7",
+      "recomputed_observation_cells": 6528,
+      "reused_observation_cells": 6528
+    }
+  },
+  "independent_native_stage_comparisons": 86,
+  "isolated_exception_propagation_observed": true,
+  "manifest_fields": {
+    "IndexPage": {
+      "fields": {
+        "id": {
+          "reads": [
+            "id"
+          ],
+          "shared_list_alias": []
+        },
+        "semantic_keywords": {
+          "reads": [
+            "theme"
+          ],
+          "shared_list_alias": []
+        },
+        "source_page_ids": {
+          "reads": [
+            "page_ids"
+          ],
+          "shared_list_alias": [
+            "page_ids"
+          ]
+        },
+        "summary": {
+          "reads": [
+            "index_summary"
+          ],
+          "shared_list_alias": []
+        },
+        "timestamp": {
+          "reads": [
+            "timestamp"
+          ],
+          "shared_list_alias": []
+        }
+      },
+      "semantic_key": "90ce1f4f3f14ebdfddf0709d55cc15b300337aa8bb7ca55fd7d2fe64ef88ef25",
+      "source": {
+        "kind": "FunctionDef",
+        "lines": [
+          57,
+          64
+        ],
+        "sha256": "8c3bb90bbce73ec2afb1f891cbd57c5a6e7b6182260c3857a5a47ac0592e6b02"
+      }
+    },
+    "Page": {
+      "fields": {
+        "id": {
+          "reads": [
+            "id"
+          ],
+          "shared_list_alias": []
+        },
+        "is_pivot": {
+          "reads": [
+            "is_pivot"
+          ],
+          "shared_list_alias": []
+        },
+        "parent_index_id": {
+          "reads": [
+            "parent_index_id"
+          ],
+          "shared_list_alias": []
+        },
+        "semantic_keywords": {
+          "reads": [
+            "keywords"
+          ],
+          "shared_list_alias": []
+        },
+        "summary": {
+          "reads": [
+            "summary"
+          ],
+          "shared_list_alias": []
+        },
+        "timestamp": {
+          "reads": [
+            "timestamp"
+          ],
+          "shared_list_alias": []
+        }
+      },
+      "semantic_key": "ae69f25fc47421bb7b3853ffea7847e98d9c40b9a8a73139197bc47f3b2c5127",
+      "source": {
+        "kind": "FunctionDef",
+        "lines": [
+          36,
+          44
+        ],
+        "sha256": "5a54cc334dfb7ad6ba6a5bc6b23aa35d11508f25148631fa2937060963f71ccc"
+      }
+    }
+  },
+  "model_environment_boundary": {
+    "boundary_sha256": "e1bde6c2c481cdd1bab6ad5bbc4796d11658313d15cb15091e299419cc69d61b",
+    "extractor": "narrow Python AST plus declared environment relation",
+    "name": "heap_snapshot_replay",
+    "observations": [
+      "entry_offer",
+      "returned_aliases",
+      "owner_live",
+      "version"
+    ],
+    "source_dependency_pins": {
+      "engine": "7accaf9e2f14b8167b6b52cfa5903172f96b8572e4af9ad59558d5f1c113fbb6",
+      "evidence": "905149221e47faada9a11eda81bd7f228f7f27b8a7dae5f31cd9607605962873",
+      "models": "f431f6529c2124807f4451d204f2a61cbb71cfb91dd29a0760fce29ecf8c904b",
+      "prior_case": "4f451f71463f7cc5cf460a53ecbac0cc0d75adbb3d300919d0e8b8ce10b0b993",
+      "prior_frontend": "12fb34f52a788ae0e90035d2a4fea23db593ce66c0995fad94ff773817a34f61",
+      "storage": "a06c193994de4130451720ae7512eb5dca9b3ae94d3f659a07580f6a2279d1a8"
+    },
+    "typed_scope": {
+      "event_alphabet": [
+        "append_index",
+        "add_page",
+        "clear",
+        "direct_summary",
+        "manifest_alias",
+        "irrelevant"
+      ],
+      "ids": [
+        "A",
+        "B",
+        "C",
+        "I",
+        "N"
+      ],
+      "one_suspend": true,
+      "ordinary_records": true,
+      "words_max": 2
+    },
+    "unknowns": [
+      "external router implementation",
+      "unbounded schedule",
+      "ordinary exceptions/cancellation",
+      "ABA/wrap",
+      "untracked aliases",
+      "actual application synchronization"
+    ]
+  },
+  "native_comparisons": 8704,
+  "per_mode_table_sha256": {
+    "actual": "fea4196d91d8a337969770ba3318bcfb20065ad42051461ee708a97ed0abe808",
+    "freeze": "3ca21c3f19946c35dbd7f780015e15c6cdea2bbfff8731fb4c2fd5ecac94ee49",
+    "guard_full": "4a93a11098059854090c405ece808ab99f68a425a8685fa0f4b0932b11f4d757",
+    "guard_partial": "732831af33ed6560d2e7ab7171552052edf38d72da9b6bf8e0f4ff95f0258ca0"
+  },
+  "probes": [
+    {
+      "input": [
+        "empty_index",
+        [
+          "append_index"
+        ],
+        [
+          "N"
+        ]
+      ],
+      "label": "unoffered_index",
+      "results": {
+        "actual": {
+          "live_projection": [
+            {
+              "id": "N",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "B"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": false,
+            "live_frame": true,
+            "membership": false,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "N",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "B"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        },
+        "freeze": {
+          "live_projection": [
+            {
+              "id": "N",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "B"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": true,
+            "live_frame": false,
+            "membership": true,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [],
+          "status": "VALUE"
+        },
+        "guard_full": {
+          "live_projection": [
+            {
+              "id": "N",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "B"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": null,
+            "live_frame": null,
+            "membership": null,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [],
+          "status": "STALE"
+        },
+        "guard_partial": {
+          "live_projection": [
+            {
+              "id": "N",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "B"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": null,
+            "live_frame": null,
+            "membership": null,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [],
+          "status": "STALE"
+        }
+      }
+    },
+    {
+      "input": [
+        "empty_index",
+        [
+          "append_index"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "label": "old_free_page_retained",
+      "results": {
+        "actual": {
+          "live_projection": [],
+          "obligations": {
+            "entry_frame": false,
+            "live_frame": false,
+            "membership": true,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": "N",
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        },
+        "freeze": {
+          "live_projection": [],
+          "obligations": {
+            "entry_frame": false,
+            "live_frame": false,
+            "membership": true,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": "N",
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        },
+        "guard_full": {
+          "live_projection": [],
+          "obligations": {
+            "entry_frame": null,
+            "live_frame": null,
+            "membership": null,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [],
+          "status": "STALE"
+        },
+        "guard_partial": {
+          "live_projection": [],
+          "obligations": {
+            "entry_frame": null,
+            "live_frame": null,
+            "membership": null,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [],
+          "status": "STALE"
+        }
+      }
+    },
+    {
+      "input": [
+        "initial_index",
+        [
+          "clear"
+        ],
+        [
+          "B",
+          "I"
+        ]
+      ],
+      "label": "clear_old_alias",
+      "results": {
+        "actual": {
+          "live_projection": [],
+          "obligations": {
+            "entry_frame": true,
+            "live_frame": false,
+            "membership": true,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        },
+        "freeze": {
+          "live_projection": [],
+          "obligations": {
+            "entry_frame": true,
+            "live_frame": false,
+            "membership": true,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        },
+        "guard_full": {
+          "live_projection": [],
+          "obligations": {
+            "entry_frame": null,
+            "live_frame": null,
+            "membership": null,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [],
+          "status": "STALE"
+        },
+        "guard_partial": {
+          "live_projection": [],
+          "obligations": {
+            "entry_frame": null,
+            "live_frame": null,
+            "membership": null,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [],
+          "status": "STALE"
+        }
+      }
+    },
+    {
+      "input": [
+        "initial_index",
+        [
+          "manifest_alias"
+        ],
+        [
+          "I"
+        ]
+      ],
+      "label": "escaped_manifest_list",
+      "results": {
+        "actual": {
+          "live_projection": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A",
+                "marker"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": false,
+            "live_frame": true,
+            "membership": true,
+            "request_immutable": false
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A",
+                "marker"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A",
+                "marker"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        },
+        "freeze": {
+          "live_projection": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A",
+                "marker"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": false,
+            "live_frame": true,
+            "membership": true,
+            "request_immutable": false
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A",
+                "marker"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A",
+                "marker"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        },
+        "guard_full": {
+          "live_projection": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A",
+                "marker"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": null,
+            "live_frame": null,
+            "membership": null,
+            "request_immutable": false
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A",
+                "marker"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [],
+          "status": "STALE"
+        },
+        "guard_partial": {
+          "live_projection": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A",
+                "marker"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": false,
+            "live_frame": true,
+            "membership": true,
+            "request_immutable": false
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A",
+                "marker"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A",
+                "marker"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        }
+      }
+    },
+    {
+      "input": [
+        "empty_index",
+        [
+          "direct_summary"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "label": "direct_summary",
+      "results": {
+        "actual": {
+          "live_projection": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "changed",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": false,
+            "live_frame": true,
+            "membership": true,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "changed",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        },
+        "freeze": {
+          "live_projection": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "changed",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": false,
+            "live_frame": true,
+            "membership": true,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "changed",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        },
+        "guard_full": {
+          "live_projection": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "changed",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": null,
+            "live_frame": null,
+            "membership": null,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [],
+          "status": "STALE"
+        },
+        "guard_partial": {
+          "live_projection": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "changed",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": false,
+            "live_frame": true,
+            "membership": true,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "A",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "changed",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        }
+      }
+    },
+    {
+      "input": [
+        "initial_index",
+        [
+          "irrelevant"
+        ],
+        [
+          "B",
+          "I"
+        ]
+      ],
+      "label": "irrelevant_write",
+      "results": {
+        "actual": {
+          "live_projection": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": true,
+            "live_frame": true,
+            "membership": true,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        },
+        "freeze": {
+          "live_projection": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": true,
+            "live_frame": true,
+            "membership": true,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        },
+        "guard_full": {
+          "live_projection": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": true,
+            "live_frame": true,
+            "membership": true,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        },
+        "guard_partial": {
+          "live_projection": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "obligations": {
+            "entry_frame": true,
+            "live_frame": true,
+            "membership": true,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        }
+      }
+    },
+    {
+      "input": [
+        "initial_index",
+        [
+          "append_index",
+          "clear"
+        ],
+        [
+          "B",
+          "I",
+          "N"
+        ]
+      ],
+      "label": "append_then_clear",
+      "results": {
+        "actual": {
+          "live_projection": [],
+          "obligations": {
+            "entry_frame": false,
+            "live_frame": false,
+            "membership": false,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "N",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "B"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": "N",
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        },
+        "freeze": {
+          "live_projection": [],
+          "obligations": {
+            "entry_frame": false,
+            "live_frame": false,
+            "membership": true,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": "N",
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "status": "VALUE"
+        },
+        "guard_full": {
+          "live_projection": [],
+          "obligations": {
+            "entry_frame": null,
+            "live_frame": null,
+            "membership": null,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [],
+          "status": "STALE"
+        },
+        "guard_partial": {
+          "live_projection": [],
+          "obligations": {
+            "entry_frame": null,
+            "live_frame": null,
+            "membership": null,
+            "request_immutable": true
+          },
+          "offered": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "request_after": [
+            {
+              "id": "I",
+              "semantic_keywords": "synthetic, index, consolidated, synthetic",
+              "source_page_ids": [
+                "A"
+              ],
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            },
+            {
+              "id": "B",
+              "is_pivot": false,
+              "parent_index_id": null,
+              "semantic_keywords": "",
+              "summary": "synthetic",
+              "timestamp": "2000-01-01T00:00:00"
+            }
+          ],
+          "returned": [],
+          "status": "STALE"
+        }
+      }
+    }
+  ],
+  "raw_subset_count": 32,
+  "requests_per_mode": 2176,
+  "scope": {
+    "event_alphabet": [
+      "append_index",
+      "add_page",
+      "clear",
+      "direct_summary",
+      "manifest_alias",
+      "irrelevant"
+    ],
+    "ids": [
+      "A",
+      "B",
+      "C",
+      "I",
+      "N"
+    ],
+    "one_suspend": true,
+    "ordinary_records": true,
+    "words_max": 2
+  },
+  "source_caller": {
+    "actual": {
+      "anchors": [
+        {
+          "kind": "Assign",
+          "lines": [
+            19,
+            19
+          ],
+          "loads": [
+            "self"
+          ],
+          "op": "pool",
+          "sha256": "92c9e93981e86a458c9eb51a3d9c8e90b93cd3bcf34275e7504b7bd9556a6e7b"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            21,
+            21
+          ],
+          "loads": [],
+          "op": "manifest_list",
+          "sha256": "9e58c18849287e27be98da95dea1148f51216f58911fe88f612d9587cd94a037"
+        },
+        {
+          "kind": "For",
+          "lines": [
+            22,
+            23
+          ],
+          "loads": [
+            "cluster_manifests",
+            "ip",
+            "ips_all"
+          ],
+          "op": "offer_index",
+          "sha256": "143f9a24db6ce65a390ae3c2290387aec1995f3405a056d0e648c508af91eca0"
+        },
+        {
+          "kind": "For",
+          "lines": [
+            24,
+            25
+          ],
+          "loads": [
+            "cluster_manifests",
+            "p",
+            "p_all"
+          ],
+          "op": "offer_page",
+          "sha256": "d9bd60ad98f22944a1175461d34fd30615e721a5a78ca1679e723b90d3d75d5a"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            31,
+            31
+          ],
+          "loads": [
+            "cluster_manifests",
+            "self",
+            "user_input"
+          ],
+          "op": "suspend",
+          "sha256": "46c2499bbb9bee9f4335016d1dd20b0125b319ffe50aa77a461518bb2a79f65f"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            32,
+            32
+          ],
+          "loads": [
+            "raw_ids",
+            "sid",
+            "str"
+          ],
+          "op": "normalize",
+          "sha256": "30875bb00a50a3c5e2f005cae8afb685db0fae325ebb6066078da77283313ee2"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            36,
+            37
+          ],
+          "loads": [
+            "ips_all",
+            "p",
+            "p_all",
+            "selected_ids"
+          ],
+          "op": "select",
+          "sha256": "612677259e9d328f22edc30114ee49093f8619d10ff4aa274e6b9a48d2165530"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            38,
+            38
+          ],
+          "loads": [
+            "candidate_pages",
+            "p"
+          ],
+          "op": "observe",
+          "sha256": "08e70e668846c9a8f63c5513f36ff6fb024363903c4dbf060f711b1eb9edde2e"
+        }
+      ],
+      "external": {
+        "argument": "cluster_manifests",
+        "call": "self.router.broad_recall",
+        "result": "raw_ids",
+        "unknown": [
+          "implementation",
+          "exceptions",
+          "cancellation",
+          "other_tasks",
+          "arbitrary_callbacks",
+          "outside_declared_event_alphabet"
+        ]
+      },
+      "log_anchors": [
+        {
+          "kind": "Assign",
+          "lines": [
+            15,
+            15
+          ],
+          "sha256": "6eeeea75708e6b86653f4d3d4d2a23b3eaa6e64cd9ad4934c6f3156e80054306"
+        },
+        {
+          "kind": "Expr",
+          "lines": [
+            18,
+            18
+          ],
+          "sha256": "676d6ce028007e913f31cf48b58791b9f7b6335c96562c947d1e43172e19c726"
+        },
+        {
+          "kind": "Expr",
+          "lines": [
+            27,
+            27
+          ],
+          "sha256": "a97afe7822e53a8a53ae7e7c3d08af596b7eac9a9f442836e74dd88e1891bd3f"
+        },
+        {
+          "kind": "Expr",
+          "lines": [
+            30,
+            30
+          ],
+          "sha256": "802ed180dbea722cb77475df68c19937cdeef1ac448b1be7a00d61b2cf042e80"
+        },
+        {
+          "kind": "Expr",
+          "lines": [
+            33,
+            33
+          ],
+          "sha256": "b338cc0ccb4c711de57c157d0d6bcacf9757be466ff3f515a49730cc6f0d501c"
+        }
+      ],
+      "post": [
+        "normalize",
+        "select",
+        "observe"
+      ],
+      "post_key": "1892185b851239d2359210e89c59d47254a9b2b1a6b2aa24dcd33f4fc623a56e",
+      "pre": [
+        "pool",
+        "manifest_list",
+        "offer_index",
+        "offer_page"
+      ],
+      "pre_key": "dc814628170cea76b35d0e878e6d88c0627cdebcbffe5274cfb6f175a7258e2c",
+      "source_key": "c6e23574a350405c64283cb90d52f511c7e3b603ba2c9d37a45a80ea3d710813"
+    },
+    "freeze": {
+      "anchors": [
+        {
+          "kind": "Assign",
+          "lines": [
+            19,
+            19
+          ],
+          "loads": [
+            "self"
+          ],
+          "op": "pool",
+          "sha256": "92c9e93981e86a458c9eb51a3d9c8e90b93cd3bcf34275e7504b7bd9556a6e7b"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            20,
+            20
+          ],
+          "loads": [
+            "ips_all",
+            "list"
+          ],
+          "op": "freeze_index",
+          "sha256": "fa661444b35601190574df86abc06857de3ac0268f4602f4be03c7558e7443c4"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            22,
+            22
+          ],
+          "loads": [],
+          "op": "manifest_list",
+          "sha256": "9e58c18849287e27be98da95dea1148f51216f58911fe88f612d9587cd94a037"
+        },
+        {
+          "kind": "For",
+          "lines": [
+            23,
+            24
+          ],
+          "loads": [
+            "cluster_manifests",
+            "ip",
+            "ips_all"
+          ],
+          "op": "offer_index",
+          "sha256": "143f9a24db6ce65a390ae3c2290387aec1995f3405a056d0e648c508af91eca0"
+        },
+        {
+          "kind": "For",
+          "lines": [
+            25,
+            26
+          ],
+          "loads": [
+            "cluster_manifests",
+            "p",
+            "p_all"
+          ],
+          "op": "offer_page",
+          "sha256": "d9bd60ad98f22944a1175461d34fd30615e721a5a78ca1679e723b90d3d75d5a"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            32,
+            32
+          ],
+          "loads": [
+            "cluster_manifests",
+            "self",
+            "user_input"
+          ],
+          "op": "suspend",
+          "sha256": "46c2499bbb9bee9f4335016d1dd20b0125b319ffe50aa77a461518bb2a79f65f"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            33,
+            33
+          ],
+          "loads": [
+            "raw_ids",
+            "sid",
+            "str"
+          ],
+          "op": "normalize",
+          "sha256": "30875bb00a50a3c5e2f005cae8afb685db0fae325ebb6066078da77283313ee2"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            37,
+            38
+          ],
+          "loads": [
+            "ips_all",
+            "p",
+            "p_all",
+            "selected_ids"
+          ],
+          "op": "select",
+          "sha256": "612677259e9d328f22edc30114ee49093f8619d10ff4aa274e6b9a48d2165530"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            39,
+            39
+          ],
+          "loads": [
+            "candidate_pages",
+            "p"
+          ],
+          "op": "observe",
+          "sha256": "08e70e668846c9a8f63c5513f36ff6fb024363903c4dbf060f711b1eb9edde2e"
+        }
+      ],
+      "external": {
+        "argument": "cluster_manifests",
+        "call": "self.router.broad_recall",
+        "result": "raw_ids",
+        "unknown": [
+          "implementation",
+          "exceptions",
+          "cancellation",
+          "other_tasks",
+          "arbitrary_callbacks",
+          "outside_declared_event_alphabet"
+        ]
+      },
+      "log_anchors": [
+        {
+          "kind": "Assign",
+          "lines": [
+            15,
+            15
+          ],
+          "sha256": "6eeeea75708e6b86653f4d3d4d2a23b3eaa6e64cd9ad4934c6f3156e80054306"
+        },
+        {
+          "kind": "Expr",
+          "lines": [
+            18,
+            18
+          ],
+          "sha256": "676d6ce028007e913f31cf48b58791b9f7b6335c96562c947d1e43172e19c726"
+        },
+        {
+          "kind": "Expr",
+          "lines": [
+            28,
+            28
+          ],
+          "sha256": "a97afe7822e53a8a53ae7e7c3d08af596b7eac9a9f442836e74dd88e1891bd3f"
+        },
+        {
+          "kind": "Expr",
+          "lines": [
+            31,
+            31
+          ],
+          "sha256": "802ed180dbea722cb77475df68c19937cdeef1ac448b1be7a00d61b2cf042e80"
+        },
+        {
+          "kind": "Expr",
+          "lines": [
+            34,
+            34
+          ],
+          "sha256": "b338cc0ccb4c711de57c157d0d6bcacf9757be466ff3f515a49730cc6f0d501c"
+        }
+      ],
+      "post": [
+        "normalize",
+        "select",
+        "observe"
+      ],
+      "post_key": "1892185b851239d2359210e89c59d47254a9b2b1a6b2aa24dcd33f4fc623a56e",
+      "pre": [
+        "pool",
+        "freeze_index",
+        "manifest_list",
+        "offer_index",
+        "offer_page"
+      ],
+      "pre_key": "cba89a35ee55871f6634a9407b1697709eb1116f881ce397303d3ae8cc7fb3ff",
+      "source_key": "44df14aea41ceb012ec2e0e27cf19a6961cf005d1804d68f8ca390819f84838a"
+    },
+    "guard": {
+      "anchors": [
+        {
+          "kind": "Assign",
+          "lines": [
+            19,
+            19
+          ],
+          "loads": [
+            "self"
+          ],
+          "op": "version_capture",
+          "sha256": "7f05202732ab90abfd263219aefc9adcf7d3322b400778dafcb52d714a8aa750"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            20,
+            20
+          ],
+          "loads": [
+            "self"
+          ],
+          "op": "pool",
+          "sha256": "92c9e93981e86a458c9eb51a3d9c8e90b93cd3bcf34275e7504b7bd9556a6e7b"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            22,
+            22
+          ],
+          "loads": [],
+          "op": "manifest_list",
+          "sha256": "9e58c18849287e27be98da95dea1148f51216f58911fe88f612d9587cd94a037"
+        },
+        {
+          "kind": "For",
+          "lines": [
+            23,
+            24
+          ],
+          "loads": [
+            "cluster_manifests",
+            "ip",
+            "ips_all"
+          ],
+          "op": "offer_index",
+          "sha256": "143f9a24db6ce65a390ae3c2290387aec1995f3405a056d0e648c508af91eca0"
+        },
+        {
+          "kind": "For",
+          "lines": [
+            25,
+            26
+          ],
+          "loads": [
+            "cluster_manifests",
+            "p",
+            "p_all"
+          ],
+          "op": "offer_page",
+          "sha256": "d9bd60ad98f22944a1175461d34fd30615e721a5a78ca1679e723b90d3d75d5a"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            32,
+            32
+          ],
+          "loads": [
+            "cluster_manifests",
+            "self",
+            "user_input"
+          ],
+          "op": "suspend",
+          "sha256": "46c2499bbb9bee9f4335016d1dd20b0125b319ffe50aa77a461518bb2a79f65f"
+        },
+        {
+          "kind": "If",
+          "lines": [
+            33,
+            34
+          ],
+          "loads": [
+            "entry_version",
+            "self"
+          ],
+          "op": "version_guard",
+          "sha256": "bea3d5163115d475324a2cb8ab88dd4a2b2cd4cfa43933b70100e90a3f39f120"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            35,
+            35
+          ],
+          "loads": [
+            "raw_ids",
+            "sid",
+            "str"
+          ],
+          "op": "normalize",
+          "sha256": "30875bb00a50a3c5e2f005cae8afb685db0fae325ebb6066078da77283313ee2"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            39,
+            40
+          ],
+          "loads": [
+            "ips_all",
+            "p",
+            "p_all",
+            "selected_ids"
+          ],
+          "op": "select",
+          "sha256": "612677259e9d328f22edc30114ee49093f8619d10ff4aa274e6b9a48d2165530"
+        },
+        {
+          "kind": "Assign",
+          "lines": [
+            41,
+            41
+          ],
+          "loads": [
+            "candidate_pages",
+            "p"
+          ],
+          "op": "observe",
+          "sha256": "08e70e668846c9a8f63c5513f36ff6fb024363903c4dbf060f711b1eb9edde2e"
+        }
+      ],
+      "external": {
+        "argument": "cluster_manifests",
+        "call": "self.router.broad_recall",
+        "result": "raw_ids",
+        "unknown": [
+          "implementation",
+          "exceptions",
+          "cancellation",
+          "other_tasks",
+          "arbitrary_callbacks",
+          "outside_declared_event_alphabet"
+        ]
+      },
+      "log_anchors": [
+        {
+          "kind": "Assign",
+          "lines": [
+            15,
+            15
+          ],
+          "sha256": "6eeeea75708e6b86653f4d3d4d2a23b3eaa6e64cd9ad4934c6f3156e80054306"
+        },
+        {
+          "kind": "Expr",
+          "lines": [
+            18,
+            18
+          ],
+          "sha256": "676d6ce028007e913f31cf48b58791b9f7b6335c96562c947d1e43172e19c726"
+        },
+        {
+          "kind": "Expr",
+          "lines": [
+            28,
+            28
+          ],
+          "sha256": "a97afe7822e53a8a53ae7e7c3d08af596b7eac9a9f442836e74dd88e1891bd3f"
+        },
+        {
+          "kind": "Expr",
+          "lines": [
+            31,
+            31
+          ],
+          "sha256": "802ed180dbea722cb77475df68c19937cdeef1ac448b1be7a00d61b2cf042e80"
+        },
+        {
+          "kind": "Expr",
+          "lines": [
+            36,
+            36
+          ],
+          "sha256": "b338cc0ccb4c711de57c157d0d6bcacf9757be466ff3f515a49730cc6f0d501c"
+        }
+      ],
+      "post": [
+        "version_guard",
+        "normalize",
+        "select",
+        "observe"
+      ],
+      "post_key": "3713ccfd56310bff1a2fc965604d7f853539fb1cde90fcd4004b20f209c663d8",
+      "pre": [
+        "version_capture",
+        "pool",
+        "manifest_list",
+        "offer_index",
+        "offer_page"
+      ],
+      "pre_key": "0e003008cb9561dacc9263aa8bcc2f0101c8c1e5af9686797d2e65a8a426be72",
+      "source_key": "174af3e9625d3b195b67627f2f85bd7887e8b9eec3f3b1f750e252e359e8abd1"
+    }
+  },
+  "source_pins": {
+    "engine": "7accaf9e2f14b8167b6b52cfa5903172f96b8572e4af9ad59558d5f1c113fbb6",
+    "evidence": "905149221e47faada9a11eda81bd7f228f7f27b8a7dae5f31cd9607605962873",
+    "models": "f431f6529c2124807f4451d204f2a61cbb71cfb91dd29a0760fce29ecf8c904b",
+    "prior_case": "4f451f71463f7cc5cf460a53ecbac0cc0d75adbb3d300919d0e8b8ce10b0b993",
+    "prior_frontend": "12fb34f52a788ae0e90035d2a4fea23db593ce66c0995fad94ff773817a34f61",
+    "storage": "a06c193994de4130451720ae7512eb5dca9b3ae94d3f659a07580f6a2279d1a8"
+  },
+  "store_read_write_aliases": {
+    "add_index_page": {
+      "aliases": [
+        [
+          "local_binding",
+          "p",
+          "self.pages_by_id[*]"
+        ]
+      ],
+      "reads": [
+        [
+          "IndexPage",
+          "id",
+          "arg:index_page"
+        ],
+        [
+          "IndexPage",
+          "page_ids",
+          "arg:index_page"
+        ],
+        [
+          "PageStore",
+          "index_pages",
+          "self"
+        ],
+        [
+          "PageStore",
+          "pages_by_id",
+          "self"
+        ],
+        [
+          "list_iteration",
+          "str",
+          "arg:index_page.page_ids"
+        ],
+        [
+          "map_item",
+          "str",
+          "self.pages_by_id"
+        ],
+        [
+          "membership",
+          "str",
+          "self.pages_by_id"
+        ]
+      ],
+      "semantic_key": "d1e779f9ddd564f1ecd2289fe2e8e12bc99025f1fef8444f2ca17dd87547a644",
+      "source_sha256": "7678cb3836c558dceb88e41f17b700d2fec465c550978ca3843d7648c2d0b208",
+      "writes": [
+        [
+          "record_field",
+          "Page",
+          "indexed",
+          "self.pages_by_id[*]"
+        ],
+        [
+          "record_field",
+          "Page",
+          "parent_index_id",
+          "self.pages_by_id[*]"
+        ],
+        [
+          "referent_append",
+          "List[IndexPage]",
+          "self.index_pages"
+        ]
+      ]
+    },
+    "clear": {
+      "aliases": [],
+      "reads": [],
+      "semantic_key": "18ae2bb8d162a0d9353ee915ffbb4e8768a77edfdd41f0a23ded41d32be9d7fa",
+      "source_sha256": "66038a68a01ea5fcb10a5c0f0e608e209d90e259b3c898b6033ff2c22e8c27c4",
+      "writes": [
+        [
+          "owner_rebind",
+          "PageStore",
+          "index_pages",
+          "self"
+        ],
+        [
+          "owner_rebind",
+          "PageStore",
+          "keyword_index",
+          "self"
+        ],
+        [
+          "owner_rebind",
+          "PageStore",
+          "pages",
+          "self"
+        ],
+        [
+          "owner_rebind",
+          "PageStore",
+          "pages_by_id",
+          "self"
+        ],
+        [
+          "owner_rebind",
+          "PageStore",
+          "theme_index",
+          "self"
+        ]
+      ]
+    },
+    "get_search_pool": {
+      "aliases": [
+        [
+          "fresh_list_elements",
+          "self.pages[*]"
+        ],
+        [
+          "local_binding",
+          "unindexed_pages",
+          "fresh_list"
+        ],
+        [
+          "tuple_component",
+          0,
+          "List[IndexPage]",
+          "self.index_pages"
+        ],
+        [
+          "tuple_component",
+          1,
+          "List[Page]",
+          "fresh_list"
+        ],
+        [
+          "return_capability",
+          "Tuple[List[IndexPage],List[Page]]",
+          "tuple"
+        ]
+      ],
+      "reads": [
+        [
+          "Page",
+          "parent_index_id",
+          "self.pages[*]"
+        ],
+        [
+          "PageStore",
+          "index_pages",
+          "self"
+        ],
+        [
+          "PageStore",
+          "pages",
+          "self"
+        ],
+        [
+          "list_iteration",
+          "Page",
+          "self.pages"
+        ]
+      ],
+      "semantic_key": "1da391d3ebba0fdf7c3c9d1ff0379ed96ba718b2615fbd2fbbbbb99ac867130b",
+      "source_sha256": "85064287009bcafc6ce486bbc4ddadd8deac9596b64f8467517cb7ed3974ce1d",
+      "writes": []
+    }
+  },
+  "unknown": [
+    "No actual concurrent caller/Router implementation or IO was run",
+    "No claim that synthetic version field exists in production",
+    "Complete-cut version contract applies only declared event alphabet; direct external aliases are otherwise unknown",
+    "No open-world scheduling, reentrancy, version overflow/ABA or exception guarantee",
+    "Shallow snapshot assumes stable IDs; it does not snapshot records or manifest nested values",
+    "A post-await guard cannot un-mutate an already shared request argument",
+    "Second and later awaits and all worker/archive/application behaviors remain unqualified"
+  ],
+  "unsupported_callback_refused": true,
+  "version_cover_analysis": {
+    "minimal_event_version_supports": [
+      [
+        "add_page",
+        "append_index",
+        "clear",
+        "direct_summary",
+        "manifest_alias"
+      ]
+    ],
+    "offered_ids_only": {
+      "false_entry_frame": 94,
+      "false_live_frame": 92,
+      "false_membership": 0,
+      "requests": 272
+    },
+    "one_event_necessity_witnesses": {
+      "add_page": [
+        "empty_index",
+        [
+          "add_page"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "append_index": [
+        "empty_index",
+        [
+          "append_index"
+        ],
+        [
+          "N"
+        ]
+      ],
+      "clear": [
+        "empty_index",
+        [
+          "clear"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "direct_summary": [
+        "empty_index",
+        [
+          "direct_summary"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "manifest_alias": [
+        "initial_index",
+        [
+          "manifest_alias"
+        ],
+        [
+          "I"
+        ]
+      ]
+    },
+    "request_immutability_not_repaired_by_post_guard": true,
+    "request_mutating_words": 12,
+    "satisfying_support_sets": 2,
+    "unsafe_environment_words": 62
+  }
+}

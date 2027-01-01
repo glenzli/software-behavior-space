@@ -530,3 +530,19 @@ cd experiments/observation-certificates/python-lifecycle
 shasum -a 256 -c MANIFEST.sha256
 python3 -B run.py | cmp - results.json
 ```
+
+[实际 Python 异步边界与引用 frame](async-frame/REPORT.md)：截取PagedContext第一await，owner活列表/元素浅引用/manifest嵌套外逃引用分离，clear重绑不使旧引用消失。68合法环境词×32子集=2176每模式，四模式8704实际CPython和独立AST/heap逐行相符。仅owner版本守卫仍留240入口frame违反；完整声明切面合成版本守卫192 VALUE三义务均满足，却仍有384已发嵌套manifest被改，STALE不能事后撤销。62不安全环境词推出声明最小五类触发事件；条件单调版本frame组合，不是生产并发bug或开放环境全称。外部router/IO/异常/ABA/后续await明确未知。
+
+```sh
+cd experiments/observation-certificates/async-frame
+shasum -a 256 -c MANIFEST.sha256
+python3 -B run.py | cmp - results.json
+```
+
+[探针的可扩展数学搜索与资源限额证书](scalable-probes/REPORT.md)：候选只有语言signature及所有剩余probe响应支持相同才可精确合并；仅语言相同而响应相关性不同反例。独立同构、localized probe、加法不相交义务下，n因子预算B及最小成本c最多触碰k=min(n,floor(B/c))，在线重标号证明 V_n(B)=(n-k)D0+V_k(B)。受控10,000副本B2仅保留2槽/7展开，精确残余；共享证据、跨模块依赖不同权重不适用。24副本B4资源封顶后合并独立合法上下界，保留有效policy与差距而非声称最优；partial Story最坏可证零改善。联合词域需(G,E)双坐标，不能简单相加unknown。60随机精确联合oracle及容量/对称/dominance和篡改负控通过；无生产行为概率假设。
+
+```sh
+cd experiments/observation-certificates/scalable-probes
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+```
