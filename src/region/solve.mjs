@@ -3,6 +3,11 @@ import { format, graphInput, limits, queryInput, same, verdict, verdicts } from 
 
 export { check } from './check.mjs';
 
+export function supportsDistance(edge, distances, level, terminal) {
+  return (edge.kind === terminal && level === 1)
+    || (edge.kind === 'pass' && distances[edge.to] > 0 && distances[edge.to] + 1 === level);
+}
+
 function shortest(rows, incoming, terminal) {
   const distance = new Int32Array(rows.length);
   const queue = [];
@@ -20,18 +25,19 @@ function shortest(rows, incoming, terminal) {
     }
   }
   const first = rows.map(({ edges }, index) => edges.find(edge =>
-    (edge.kind === terminal && distance[index] === 1)
-    || (edge.kind === 'pass' && distance[edge.to] > 0 && distance[edge.to] + 1 === distance[index]))?.action ?? null);
+    supportsDistance(edge, distance, distance[index], terminal))?.action ?? null);
   return { distance, first };
 }
 
-function solveDistances(graph, horizon) {
+export function incomingEdges(graph) {
   const incoming = graph.rows.map(() => []);
   for (const [index, { edges }] of graph.rows.entries()) {
     for (const { kind, to } of edges) if (kind === 'pass') incoming[to].push(index);
   }
-  const bad = shortest(graph.rows, incoming, 'bad');
-  const unknown = shortest(graph.rows, incoming, 'unknown');
+  return incoming;
+}
+
+export function describeDistances(graph, horizon, { bad, unknown }) {
   return graph.rows.map(({ id }, index) => ({ id, bad: bad.distance[index] || null,
     unknown: unknown.distance[index] || null, badFirst: bad.first[index], unknownFirst: unknown.first[index],
     verdict: verdict(bad.distance[index] || null, unknown.distance[index] || null, horizon) }));
@@ -98,7 +104,7 @@ function recordCondition(graph, distances, unsafe, covered, group, columns, mask
   };
 }
 
-function projections(graph, query, distances) {
+export function projectDistances(graph, query, distances) {
   const width = graph.rows.length;
   const unsafe = new Int32Array(width * graph.masks);
   const covered = new Uint8Array(width);
@@ -140,15 +146,21 @@ function projections(graph, query, distances) {
     local: { covered: covered.reduce((sum, value) => sum + value, 0), conditions } };
 }
 
-export function solve(graph, query) {
-  const model = graphInput(graph);
-  const normalized = queryInput(model, query);
-  const distances = solveDistances(model, normalized.horizon);
+export function regionCertificate(model, normalized, distances, projection) {
   const counts = { states: model.rows.length, actions: model.actions.length, fields: model.fields.length,
     edges: model.explicit, missing: model.missing, safe: 0, bad: 0, unknown: 0 };
   for (const row of distances) counts[row.verdict]++;
-  return { format, graph: { identity: model.identity, sha256: model.sha256 }, query: normalized, counts, distances,
-    ...projections(model, normalized, distances) };
+  return { format, graph: { identity: model.identity, sha256: model.sha256 }, query: normalized, counts, distances, ...projection };
+}
+
+export function solve(graph, query) {
+  const model = graphInput(graph);
+  const normalized = queryInput(model, query);
+  const incoming = incomingEdges(model);
+  const bad = shortest(model.rows, incoming, 'bad');
+  const unknown = shortest(model.rows, incoming, 'unknown');
+  const distances = describeDistances(model, normalized.horizon, { bad, unknown });
+  return regionCertificate(model, normalized, distances, projectDistances(model, normalized, distances));
 }
 
 export function route(model, distances, id, kind) {

@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第二十期 · 版本变了，哪些保证还在](experiments/renew/report.md)** · [顺序维护](scripts/renew.mjs) · [可复放输入](experiments/renew/series.mjs) · [复用与撤回条件](docs/renew.md)
 - **[第十九期 · 看到哪些值，就敢作出保证](experiments/region/report.md)** · [换需求](experiments/region/requests/) · [局部条件与最少读数](docs/region.md) · [证据复验](experiments/region/verify.mjs)
 - **[第十八期 · 四个状态能约束实现吗，最早的快照能保多少步](experiments/refinement/report.md)** · [从设计开始](experiments/refinement/design.json) · [从一条需求开始](experiments/refinement/retention.json) · [数学推导](docs/refinement.md)
 - **[第十七期 · 什么值得重跑，什么可以重算](experiments/assurance/report.md)** · [逻辑身份、观察与安全条件](docs/assurance.md) · [修改要求](experiments/assurance/contracts/README.md)
@@ -33,6 +34,19 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 连续变更后，还能相信哪条结论
+
+在仓库根目录用 Node.js 24 离线运行。第一条跟踪 Storybook 三版历史类，第二条在同一版本逐次修改读数、验收条件和回调能力，第三条把 Shadow 的完整问题逐行送进维护会话。加 `--audit` 会在每次更新后另走第十九期全量路径做对照。
+
+```sh
+node scripts/renew.mjs history --audit
+node scripts/renew.mjs policy
+node scripts/renew.mjs shadow --inputs | node scripts/renew.mjs --stream
+node scripts/renew.mjs --verify
+```
+
+会话只在进程内保存上一次已核查的结果。入口只接受已登记的证据来源。源码、行为判断和原件轨迹分别判断能否复用，缺少外部效果语义就保留未知。[第二十期报告](experiments/renew/report.md)列出逐版判断、未决范围与计时。
 
 ## 只看到部分状态，哪些保证可以成立
 

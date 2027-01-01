@@ -150,3 +150,9 @@
 - [第十九期入口](scripts/region.mjs)通过[编排](experiments/region/workflow.mjs)接入[顺序图](experiments/region/history/index.mjs)和[单次合同](experiments/region/compiled/index.mjs)。前者恢复退出、复制与后态，后者保留完整合同格与独立原件点。原件复采能力和来源资格各归对应适配器。
 - [逐边监视与候选观察](src/region/compile.mjs)、[最短距离与极小条件](src/region/solve.mjs)、[独立校验](src/region/check.mjs)和[选测](src/region/probes.mjs)只操作带终结标记的有限关系。[读数与时限](experiments/region/readings.mjs)只在已核验的表内查询。
 - [离线复验](experiments/region/verify.mjs)绑定实测记录并对替换要求重判。[模型计时](experiments/region/performance.mjs)和[原件配对](experiments/region/compiled/bench.mjs)分开核对。[数学条件](docs/region.md)和[实验记录](experiments/region/report.md)说明边界。
+
+## 连续变更与证据撤回
+
+- [第二十期入口](scripts/renew.mjs)接受[完整输入序列](experiments/renew/series.mjs)。[会话](experiments/renew/session.mjs)控制证书、初态读数和探针的生命周期，并可逐步从头重建对照。
+- [历史动作的依赖](experiments/renew/history/dependencies.mjs)与[局部要求](experiments/renew/history/guard.mjs)决定哪些边需要重判。[合同切面](experiments/renew/compiled/index.mjs)分别检查网格、IR 与[原件绑定](experiments/renew/compiled/bindings.mjs)。
+- [图差分](src/region/maintain.mjs)和[距离修复](src/region/repair.mjs)处理两类终结与观察投影，不读取应用字段。[配对计时](experiments/renew/measure.mjs)与[复核](experiments/renew/audit.mjs)分开。参见[推导](docs/renew.md)与[实验报告](experiments/renew/report.md)。
