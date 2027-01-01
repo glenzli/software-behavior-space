@@ -587,3 +587,11 @@ shasum -a 256 -c MANIFEST.sha256
 node ts-cut.mjs | cmp - ts-results.json
 PYTHONHASHSEED=433 python3 -B run.py | cmp - results.json
 ```
+
+[参数安全区域与 Pareto 证书](parameter-region/REPORT.md)：固定已资格化源关系及非负 sum/max 参数需求向量，双极性可达反链精确表达安全、已知失败和未决区域。最小坏路径可去环，无需逐项展开预算与时限；严格同一具体 seam 才可组合，相关预算不能取坐标外包盒。受控 Rust stale 协议全长安全 iff H≤3 或 pending≤1 或任一 owner apply=0；受控 Paint stale 同理得到有限/无限正交区域，Story 未知 writer 的可能失败最早21步而无具体坏见证。5,821 参数格点独立 budget-product oracle、5次证书篡改拒绝；反链最坏指数，不宣称通用运行加速。Root 独立逐字节复验通过。
+
+```sh
+cd experiments/observation-certificates/parameter-region
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+```
