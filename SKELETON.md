@@ -214,3 +214,9 @@
 - [CLI](scripts/environment.py)通过[来源选择](src/environment/source.py)复用第 29 期受控回执，或只读核对 [Paint 的 C 切片](experiments/environment/paint/cut.py)与 [Vox 的 Rust 切片](experiments/environment/vox/cut.py)。[请求检查](src/environment/contract.py)限制静态来源的步数和动作权限。
 - [全信息求解](src/environment/game.py)由[局部证书检查](src/environment/check.py)核验。[服务窗口和状态约简](src/environment/policy.py)与[粗观察求解](src/environment/coarse.py)共享同一关系。[证书](src/environment/certificate.py)串起证据绑定、双距离、调度约束与重算。
 - [原件区分路径](experiments/environment/replay.py)、[归档对照](experiments/environment/lineage.py)、[计时](experiments/environment/measure.py)和[独立穷举对照](test/environment/test_oracle.py)分离。参见[数学条件](docs/environment.md)与[第三十期报告](experiments/environment/REPORT.md)。
+
+## 调用者权限、观察和部署条件
+
+- [CLI](scripts/enforcement.py)通过[证书](src/enforcement/certificate.py)复核原调度与[来源](src/enforcement/admission.py)。[TypeScript 调用点](src/enforcement/callers.mjs)提供代码位置和顺序，[入口适配](src/enforcement/storybook.py)把受限调用契约映射到旧积图。
+- [控制权检查](src/enforcement/control.py)复用原求解器，[观察判据](src/enforcement/observe.py)比较当前观测与通知历史。[逐期证据](src/enforcement/ledger.py)和[词域分账](src/enforcement/domain.py)分别检查缺口与限制代价。
+- [原件切片](experiments/enforcement/native.mjs)执行两种调用次序，[轨迹核对](src/enforcement/witness.py)匹配义务和实际前缀。见[数学条件](docs/enforcement.md)、[专项测试](test/enforcement/)和[第 31 期报告](experiments/enforcement/REPORT.md)。
