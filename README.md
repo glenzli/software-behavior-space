@@ -6,8 +6,9 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 
 **[SBS 核心数学规范](docs/sbs-core-spec.md)**：四类核心对象、五种证书操作与严格的观察、约束、保障边界。
 
-**[当前统一评估入口](scripts/sbs_current.py)**：provider 名册、原件资格、单项与同事务多需求评估、明确复验、只读影响计划及当前证据维护、原域明确重发；[使用规则](docs/assessment-current.md) · [多需求](docs/assessment-batch.md) · [证据维护](docs/assessment-maintenance.md) · [原域重发](docs/assessment-reissue.md)。历史入口仍保留原证复验。
+**[当前统一评估入口](scripts/sbs_current.py)**：provider 名册、原件资格、单项与同事务多需求评估、明确复验、只读影响计划及当前证据维护、原域明确重发；[使用规则](docs/assessment-current.md) · [多需求](docs/assessment-batch.md) · [证据维护](docs/assessment-maintenance.md) · [原域重发](docs/assessment-reissue.md) · [固定两步证据维护](docs/assessment-wave-maintenance.md)。各 provider 支持动作见 providers --actions；历史入口保留原证复验。
 
+- **[第七十五期 · 固定两步来源可以先维护证据，不假装能重发新源码](experiments/assessment-wave-maintenance/REPORT.md)** · [Wave 当前证据维护](docs/assessment-wave-maintenance.md) · [当前 CLI](scripts/sbs_current.py) · [条件两步记录](experiments/assessment-wave-maintenance/receipts/g1-admitted-record.json) · [支持动作视图](experiments/assessment-wave-maintenance/receipts/provider-actions.json)
 - **[第七十四期 · 从旧要求到本次当前源码：明确计划和原域再验](experiments/assessment-reissue/REPORT.md)** · [显式原需求重发](docs/assessment-reissue.md) · [当前 CLI](scripts/sbs_current.py) · [原域重发计划](experiments/assessment-reissue/receipts/paint-plan.json) · [重发证据](experiments/assessment-reissue/receipts/paint-bundle.json)
 - **[第七十三期 · 同一 owner 两次完成怎样进入独立需求评估](experiments/assessment-wave-pair/REPORT.md)** · [串行连接需求规则](docs/assessment-wave-pair.md) · [当前 CLI](scripts/sbs_current.py) · [要求 offer 的独立请求](experiments/assessment-wave-pair/requests/g1-required-slot0.json) · [条件评估证书](experiments/assessment-wave-pair/receipts/g1-required-slot0-proof.json)
 - **[第七十二期 · RAII slot reset 怎样在同一 owner 上接到 collect 完成关系](experiments/raii-release/REPORT.md)** · [完整投影 frame 与显式连接](docs/raii-release.md) · [固定源码资格入口](scripts/raii_release.mjs) · [源码证书](experiments/raii-release/receipts/proof.json) · [可选旧历史](experiments/raii-release/receipts/historical-calibration.json)

@@ -16,7 +16,7 @@ def main():
     if not __debug__ or sys.flags.optimize:raise ValueError('OPTIMIZED_RUNTIME')
     p=Parser(description=__doc__,allow_abbrev=False)
     s=p.add_subparsers(dest='command',required=True)
-    s.add_parser('providers',allow_abbrev=False)
+    provider_options=s.add_parser('providers',allow_abbrev=False);provider_options.add_argument('--actions',action='store_true')
     q=s.add_parser('qualify',allow_abbrev=False);q.add_argument('--provider',required=True)
     q.add_argument('--workspace',required=True);q.add_argument('--source-request',required=True)
     a=s.add_parser('assess',allow_abbrev=False);a.add_argument('--request',required=True)
@@ -49,20 +49,54 @@ def main():
             from src.assessment import current_reissue as cr
             need(x.approved_plan is None or x.execute,'REISSUE_MODE')
             record=documents(x.record,cm.LIMIT)
+            need(record.get('provider')!='CPP_CURRENT_WAVE_SERIAL_PAIR','CURRENT_WAVE_MAINTENANCE_REISSUE_UNAVAILABLE')
             a=(record,x.old_workspace,x.old_request,x.old_qualification,x.old_proof,x.workspace)
             if x.plan:return cr.plan(*a)
             if x.check:return cr.check(*a,documents(x.check,cm.LIMIT))
             return cr.execute(*a,approved_plan=None if x.approved_plan is None else documents(x.approved_plan,cm.LIMIT))
         if x.operation=='intake':
-            if x.check:return cm.check_record(x.workspace,x.request,x.qualification,x.proof,documents(x.check,cm.LIMIT))
-            return cm.intake(x.workspace,x.request,x.qualification,x.proof)
+            _,request=cm.load(x.request,32768)
+            record_owner=cm
+            if type(request) is dict and request.get('provider')=='CPP_CURRENT_WAVE_SERIAL_PAIR':
+                from src.assessment import wave_pair_maintenance as record_owner
+            if x.check:return record_owner.check_record(x.workspace,x.request,x.qualification,x.proof,documents(x.check,cm.LIMIT))
+            return record_owner.intake(x.workspace,x.request,x.qualification,x.proof)
         record=documents(x.record,cm.LIMIT)
+        if type(record) is dict and record.get('provider')=='CPP_CURRENT_WAVE_SERIAL_PAIR':
+            need(x.operation=='inspect','CURRENT_WAVE_MAINTENANCE_COMPARE_UNAVAILABLE')
+            from src.assessment import wave_pair_maintenance as wave_maintenance
+            return wave_maintenance.inspect(x.workspace,x.request,x.qualification,x.proof,record)
         if x.operation=='inspect':return cm.inspect(x.workspace,x.request,x.qualification,x.proof,record)
         result=cm.compare(record,x.old_workspace,x.old_request,x.old_qualification,x.old_proof,
                           x.workspace,x.request,x.qualification,x.proof)
         if x.check:need(canonical(result)==canonical(documents(x.check,cm.LIMIT)),'MAINTENANCE_COMPARISON_REPLAY')
         return result
-    if x.command=='providers':return registry.inventory()
+    if x.command=='providers':
+        inventory=registry.inventory()
+        if not x.actions:return inventory
+        for item in inventory['providers']:
+            if item['id'] in ('TYPESCRIPT_CURRENT_RAW_CALL','PYTHON_CURRENT_RAW_CALL'):
+                mode='DYNAMIC_RAW_STATIC'
+                actions=['qualify','assess','verify','batch','maintain-intake','maintain-inspect','maintain-compare','maintain-reissue']
+                limits=['no actual application or probe authority']
+            elif item['id']=='CPP_CURRENT_WAVE_SERIAL_PAIR':
+                mode='PINNED_CURRENT_BYTES_STATIC'
+                actions=['qualify','assess','verify','maintain-intake','maintain-inspect']
+                limits=['changed-source comparison and reissue unavailable; fixed existing header/test bytes only',
+                        'no batch, actionable or actual application/probe authority']
+            else:mode='UNREGISTERED';actions=[];limits=['no supported actions']
+            item['qualificationMode']=mode
+            item['supportedActions']=actions if item['status']=='REGISTERED_DESCRIPTOR_IDENTITY_ONLY' else []
+            item['actionLimits']=limits
+            if item['status']=='REGISTERED_DESCRIPTOR_IDENTITY_ONLY':
+                d=registry.descriptor(item['id'])
+                item['qualificationInputs']=[{'role':'SOURCE','file':d['sourceFile']}]
+                if item['id']=='CPP_CURRENT_WAVE_SERIAL_PAIR':
+                    item['qualificationInputs']=[{'role':'HEADER','file':d['sourceFile']},
+                                                 {'role':'DIAGNOSTIC_TEST_OPEN','file':d['diagnosticTestFile']}]
+                    item['externalQualificationReceiptRequired']=True
+        inventory['actionView']='STATIC_ROUTE_METADATA_NOT_SOURCE_QUALIFICATION'
+        return inventory
     if x.command=='qualify':return registry.select(x.provider).qualify(x.workspace,documents(x.source_request))
     if x.command=='impact':
         from src.assessment import impact_catalog
