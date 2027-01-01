@@ -1,5 +1,7 @@
 # SBS 代码导航
 
+**[按数学对象与职责索引](docs/architecture-index.md)**：现有模块、公开入口和证据的主线导航；下文保留按历史演进的代码导航。
+
 先读 [README](README.md)、[系统设计](docs/system.md) 和 [核心数学规范](docs/sbs-core-spec.md)。归属按判断与证据的来源划分。
 
 | 责任 | 入口 | 约束 |
