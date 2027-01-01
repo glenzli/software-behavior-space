@@ -546,3 +546,19 @@ cd experiments/observation-certificates/scalable-probes
 shasum -a 256 -c SHA256SUMS
 python3 -B run.py --verify .
 ```
+
+[PageStore 参数化操作律与最粗观察商](parametric-store/REPORT.md)：按对象引用而非显示ID提取任意有限成员列表右偏字段覆盖及尾append，固定map任意有限词组合律结合；真实过滤器一致 iff 不一致引用集D为空，D_m=D_0\union targets，coherent入态及明示合法add_page/clear/add_index混合词任意有限前缀闭合。固定L、M与未来Boolean一致查询，P为可修复owner引用，U不可达；D触及U均DOOMED，否则保留D⊆P，构造区分词严格证明最粗2^|P|+1_{U≠∅}类。100个对象仅2可达，2^100不一致态精确5类；全部可达则不能压缩。任意长度结论来自书面归纳/区分定理，3328真实原件对照和trace仅机械机制证据。外逃引用历史、开放动态map、完整trace和系统并发不被这个商覆盖。
+
+```sh
+cd experiments/observation-certificates/parametric-store
+shasum -a 256 -c MANIFEST.sha256
+python3 -B run.py | cmp - results.json
+```
+
+[多需求最粗距离读出与共享边界](multi-query/REPORT.md)：无标签所有≤H路径三值安全读出，截断双极性距离对是全时限唯一最粗等价；单H仅最多3类。保留距离rank三角与有限降一见证的细化/上界lift即使拼出伪边仍精确原需求radius；不转移动作语言、活性、耦合新义务。多需求共享读出取距离向量交，但10独立位局部20块/统一1024块，避免无必要统一。确定性同scope层稳定meet成立，非确定性或跨scope不一定；局部后继关系join仅上界，joint须共同具体edge witness或无损join。Paint 1680态6需求，局部19块共享11，lift preserve 59边含52伪且原336起点radius精确；Story 32态8需求共享13块，某拼接伪循环仅导致UNKNOWN而非真实loop。9804词、1851层最粗枚举、180 joint及180 lift复验。
+
+```sh
+cd experiments/observation-certificates/multi-query
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+```

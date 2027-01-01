@@ -1,0 +1,672 @@
+{
+  "fixture_counts": {
+    "alias_all": 832,
+    "empty_map": 832,
+    "empty_order": 832,
+    "native_endpoint": 3328,
+    "trace_ir": 52,
+    "unreachable": 832
+  },
+  "mechanism_probes_not_proof": true,
+  "mixed_probe": {
+    "coherent_observer_identity_match": true,
+    "duplicate_logical_id_routes_latest_ref": true,
+    "extra_actions": 28,
+    "old_alias_reinserted_changed": true,
+    "old_list_identity_detached": true
+  },
+  "mutations": {
+    "append_inside_loop": {
+      "native_append_count_for_two_repeats": 2,
+      "qualified": false,
+      "reason": "one loop plus one tail append required",
+      "source_sha256": "01846ac526bceb75051fb7b1875b9d6d9d878563524e1397b3ae3593d174513c"
+    },
+    "drop_membership_guard": {
+      "native_missing_key_raises": true,
+      "qualified": false,
+      "reason": "one guarded loop body",
+      "source_sha256": "dfb2f57a1f1e26facdc841ff45a9acc0062688aefd25deccaead6b37ac4e5e8b"
+    },
+    "drop_parent": {
+      "changed_dependencies": {
+        "mixed_coherence": true,
+        "observer_equivalence_and_repair_quotient": true,
+        "parametric_endpoint_summary": true
+      },
+      "coherence_action": false,
+      "mixed_invariant_admitted": false,
+      "native_probe": {
+        "append_refs": [
+          "one"
+        ],
+        "fields": {
+          "r0": {
+            "indexed": true,
+            "parent_index_id": null
+          },
+          "r1": {
+            "indexed": false,
+            "parent_index_id": null
+          },
+          "r2": {
+            "indexed": false,
+            "parent_index_id": null
+          }
+        },
+        "map": {
+          "a": "r0"
+        },
+        "observers": [
+          [],
+          [
+            "r0"
+          ]
+        ],
+        "page_order": [
+          "r0"
+        ]
+      },
+      "observer_comparison": "coherence_equivalent",
+      "qualified": true,
+      "repair_quotient_admitted": false,
+      "source_sha256": "d8455098208bef10e48e3d8570477aa1639d7c68848ce673bdf25e542532701c"
+    },
+    "false_index": {
+      "changed_dependencies": {
+        "mixed_coherence": true,
+        "observer_equivalence_and_repair_quotient": true,
+        "parametric_endpoint_summary": true
+      },
+      "coherence_action": false,
+      "mixed_invariant_admitted": false,
+      "native_probe": {
+        "append_refs": [
+          "one"
+        ],
+        "fields": {
+          "r0": {
+            "indexed": false,
+            "parent_index_id": "new"
+          },
+          "r1": {
+            "indexed": false,
+            "parent_index_id": null
+          },
+          "r2": {
+            "indexed": false,
+            "parent_index_id": null
+          }
+        },
+        "map": {
+          "a": "r0"
+        },
+        "observers": [
+          [
+            "r0"
+          ],
+          []
+        ],
+        "page_order": [
+          "r0"
+        ]
+      },
+      "observer_comparison": "coherence_equivalent",
+      "qualified": true,
+      "repair_quotient_admitted": false,
+      "source_sha256": "c790163a5d76bea90f9b85be2eb49bf8c18e7e8f86987894dfaac5a4d42930d7"
+    },
+    "same_filter": {
+      "changed_dependencies": {
+        "mixed_coherence": false,
+        "observer_equivalence_and_repair_quotient": true,
+        "parametric_endpoint_summary": false
+      },
+      "coherence_action": true,
+      "mixed_invariant_admitted": true,
+      "native_probe": {
+        "append_refs": [
+          "one"
+        ],
+        "fields": {
+          "r0": {
+            "indexed": true,
+            "parent_index_id": "new"
+          },
+          "r1": {
+            "indexed": false,
+            "parent_index_id": null
+          },
+          "r2": {
+            "indexed": false,
+            "parent_index_id": null
+          }
+        },
+        "map": {
+          "a": "r0"
+        },
+        "observers": [
+          [],
+          []
+        ],
+        "page_order": [
+          "r0"
+        ]
+      },
+      "observer_comparison": "identical_predicates",
+      "qualified": true,
+      "repair_quotient_admitted": false,
+      "source_sha256": "09de38b0d5946b62f23f709c40f0cebecb26ca2c8565fcfafb1f821e0fe7ee54"
+    }
+  },
+  "native_table_sha256": "5e988c45814a8e36fcbcf23214d3c4bbaabfb0a1f54bc6208c6a65564f39291c",
+  "proof_boundary": {
+    "boundary_sha256": "0f6445ae2e0a63db46ce79ba54dd8717555e01e149559e9417b320d968ab96a0",
+    "extractor": "typed AST matcher; written induction/theorems",
+    "name": "parametric-keyed-overwrite",
+    "observations": [
+      "owner frame",
+      "last writer",
+      "observer equality residual",
+      "coarsest continuation quotient"
+    ],
+    "source_dependency_pins": {
+      "mixed_coherence": "b665fbfbbd0adbaf0e7c2a5c8922fd81760dbc6aa2c56dc0d710b8d34bd0b501",
+      "observer_equivalence_and_repair_quotient": "a855cbe5861ffe01014751ba09b54466bb370ff64c1ad1f62c104bddde8b8485",
+      "parametric_endpoint_summary": "1107d4b1c9a18f1dd3699be8ce6ca55bae3331e704f575b80619eb2698b1dd4e"
+    },
+    "typed_scope": {
+      "execution": "sequential terminating normal actions; no external callbacks, concurrent/interleaving writes, exceptions, memory failures or mutable descriptors",
+      "fixed_map_block": "owner map and ordered owner page references unchanged across add_index actions; no external writes; every finite key word permitted; input index lists/objects chosen in admitted ordinary heap",
+      "heap": "finite ordinary builtin list/dict and original dataclasses; typed distinct owner collections and no structural alias to input member lists; reference aliases between Page occurrences/map values allowed",
+      "input": "arbitrary finite string-key member list; stable input IndexPage.id is a non-None str; input reference and member list stable during call; existing Page flags bool/Optional[str]",
+      "mixed_actions": "add_index_page as above; add_page with exactly empty keywords and incoming coherent Page; clear fresh owner slots; arbitrary finite legal sequences",
+      "observation": "Page reference identity, not display ID/dataclass equality, with order/multiplicity; separate returned index-list and transient trace ports"
+    },
+    "unknowns": [
+      "no generic Python theorem",
+      "no exceptions/concurrency",
+      "no untracked alias mutation",
+      "no mechanically kernel-checked general proof"
+    ]
+  },
+  "proof_qualification_keys": {
+    "mixed_coherence": "b665fbfbbd0adbaf0e7c2a5c8922fd81760dbc6aa2c56dc0d710b8d34bd0b501",
+    "observer_equivalence_and_repair_quotient": "a855cbe5861ffe01014751ba09b54466bb370ff64c1ad1f62c104bddde8b8485",
+    "parametric_endpoint_summary": "1107d4b1c9a18f1dd3699be8ce6ca55bae3331e704f575b80619eb2698b1dd4e"
+  },
+  "quotient_fixtures": {
+    "alias_all": {
+      "coarsest_classes": 4,
+      "concrete_disagreement_states": 4,
+      "formula": "2^|P| + 1_{U nonempty}; all doomed states one class; otherwise exactly D subset P",
+      "native_comparisons": 16,
+      "refs": [
+        "r0",
+        "r1"
+      ],
+      "targetable": [
+        "r0",
+        "r1"
+      ],
+      "unreachable": []
+    },
+    "empty_map": {
+      "coarsest_classes": 2,
+      "concrete_disagreement_states": 4,
+      "formula": "2^|P| + 1_{U nonempty}; all doomed states one class; otherwise exactly D subset P",
+      "native_comparisons": 4,
+      "refs": [
+        "r0",
+        "r1"
+      ],
+      "targetable": [],
+      "unreachable": [
+        "r0",
+        "r1"
+      ]
+    },
+    "empty_order": {
+      "coarsest_classes": 1,
+      "concrete_disagreement_states": 1,
+      "formula": "2^|P| + 1_{U nonempty}; all doomed states one class; otherwise exactly D subset P",
+      "native_comparisons": 1,
+      "refs": [],
+      "targetable": [],
+      "unreachable": []
+    },
+    "unreachable": {
+      "coarsest_classes": 3,
+      "concrete_disagreement_states": 4,
+      "formula": "2^|P| + 1_{U nonempty}; all doomed states one class; otherwise exactly D subset P",
+      "native_comparisons": 8,
+      "refs": [
+        "r0",
+        "r1"
+      ],
+      "targetable": [
+        "r0"
+      ],
+      "unreachable": [
+        "r1"
+      ]
+    }
+  },
+  "source_pins": {
+    "evidence": "905149221e47faada9a11eda81bd7f228f7f27b8a7dae5f31cd9607605962873",
+    "models": "f431f6529c2124807f4451d204f2a61cbb71cfb91dd29a0760fce29ecf8c904b",
+    "prior_case": "4f451f71463f7cc5cf460a53ecbac0cc0d75adbb3d300919d0e8b8ce10b0b993",
+    "prior_frontend": "12fb34f52a788ae0e90035d2a4fea23db593ce66c0995fad94ff773817a34f61",
+    "storage": "a06c193994de4130451720ae7512eb5dca9b3ae94d3f659a07580f6a2279d1a8"
+  },
+  "structural_certificate": {
+    "add_page_cut": {
+      "scope": "exact empty built-in keywords list; body executes zero times",
+      "semantic_key": "a8452f955605311589a8ca673c048693292f0648828f9d1e9fe24bcd6ef1879b",
+      "source_sha256": "1052971f65a602499403a35578c051b735abebcc2c8ba5020ff04a384e383ad4",
+      "writes": [
+        "append pages referent",
+        "map update at input.id"
+      ]
+    },
+    "assumptions": {
+      "execution": "sequential terminating normal actions; no external callbacks, concurrent/interleaving writes, exceptions, memory failures or mutable descriptors",
+      "fixed_map_block": "owner map and ordered owner page references unchanged across add_index actions; no external writes; every finite key word permitted; input index lists/objects chosen in admitted ordinary heap",
+      "heap": "finite ordinary builtin list/dict and original dataclasses; typed distinct owner collections and no structural alias to input member lists; reference aliases between Page occurrences/map values allowed",
+      "input": "arbitrary finite string-key member list; stable input IndexPage.id is a non-None str; input reference and member list stable during call; existing Page flags bool/Optional[str]",
+      "mixed_actions": "add_index_page as above; add_page with exactly empty keywords and incoming coherent Page; clear fresh owner slots; arbitrary finite legal sequences",
+      "observation": "Page reference identity, not display ID/dataclass equality, with order/multiplicity; separate returned index-list and transient trace ports"
+    },
+    "coarsest_repair_quotient_admitted": true,
+    "coherence_action": true,
+    "comparison": "coherence_equivalent",
+    "fresh_epoch": {
+      "ir": [
+        [
+          "fresh_slot",
+          "pages",
+          "list"
+        ],
+        [
+          "fresh_slot",
+          "pages_by_id",
+          "dict"
+        ],
+        [
+          "fresh_slot",
+          "index_pages",
+          "list"
+        ],
+        [
+          "fresh_slot",
+          "keyword_index",
+          "dict"
+        ],
+        [
+          "fresh_slot",
+          "theme_index",
+          "dict"
+        ]
+      ],
+      "semantic_key": "18ae2bb8d162a0d9353ee915ffbb4e8768a77edfdd41f0a23ded41d32be9d7fa",
+      "source_sha256": "66038a68a01ea5fcb10a5c0f0e608e209d90e259b3c898b6033ff2c22e8c27c4"
+    },
+    "mixed_invariant_admitted": true,
+    "model_schema_sha256": "5aa32804ae7810b19afd83a6e7b1e14a047ee9c2051a87ff024a49c6c1d9052f",
+    "observers": {
+      "get_retrieval_candidates": {
+        "fresh_outer_list_shared_elements": true,
+        "other_return": null,
+        "predicate": "not_indexed",
+        "preserves_order_and_multiplicity": true,
+        "semantic_key": "3e0660dc9225c963b22037a623e4aa55045f3db8785c7dcf5814b2b6c758c0e6",
+        "source_sha256": "4c98d453d8fcd7940901f8470373cac027dc49173cfe6f65a32c5f6a9e04c2ca"
+      },
+      "get_search_pool": {
+        "fresh_outer_list_shared_elements": true,
+        "other_return": "owner index_pages reference",
+        "predicate": "parent_none",
+        "preserves_order_and_multiplicity": true,
+        "semantic_key": "1da391d3ebba0fdf7c3c9d1ff0379ed96ba718b2615fbd2fbbbbb99ac867130b",
+        "source_sha256": "85064287009bcafc6ce486bbc4ddadd8deac9596b64f8467517cb7ed3974ce1d"
+      }
+    },
+    "rule": {
+      "anchors": [
+        {
+          "column": 8,
+          "endcolumn": 49,
+          "endline": 39,
+          "kind": "For",
+          "line": 35,
+          "sha256": "8fe212c089d81e45e685c792c63a559deb46a2d86867eb2df058aaf2445f43b0"
+        },
+        {
+          "column": 19,
+          "endcolumn": 38,
+          "endline": 35,
+          "kind": "Attribute",
+          "line": 35,
+          "sha256": "43291d314aff7ef958ba0400b653481fa92c34ff5013018dd2b2a3f7800d4cd6"
+        },
+        {
+          "column": 19,
+          "endcolumn": 29,
+          "endline": 35,
+          "kind": "Name",
+          "line": 35,
+          "sha256": "ea3c5c150d1de26ba63786459a5a9dfc88ddfb5cbe5ded0f814331cef9cf63aa"
+        },
+        {
+          "column": 12,
+          "endcolumn": 49,
+          "endline": 39,
+          "kind": "If",
+          "line": 36,
+          "sha256": "4a56aaaf291a50ac8875264495db11cef7ccbe47a78528381a76adca3ed9505b"
+        },
+        {
+          "column": 15,
+          "endcolumn": 38,
+          "endline": 36,
+          "kind": "Compare",
+          "line": 36,
+          "sha256": "dd5b866b767a7aa6335a6d46595b054c4d9ee9a447032ae4529d09d7980ddfa6"
+        },
+        {
+          "column": 15,
+          "endcolumn": 18,
+          "endline": 36,
+          "kind": "Name",
+          "line": 36,
+          "sha256": "ce71df4dc560de1e3e3d08a85db646710b493e3106c7af94ae10372d61f9eda8"
+        },
+        {
+          "column": 22,
+          "endcolumn": 38,
+          "endline": 36,
+          "kind": "Attribute",
+          "line": 36,
+          "sha256": "adbf9e1418bb3d633924e564502d875145a551c199fb0446f504c62bfc2d2a14"
+        },
+        {
+          "column": 22,
+          "endcolumn": 26,
+          "endline": 36,
+          "kind": "Name",
+          "line": 36,
+          "sha256": "06c604b332b386b6cce8355ccf27fffd3a98b7a7a5b9b3a550c039c6ebae38e4"
+        },
+        {
+          "column": 16,
+          "endcolumn": 41,
+          "endline": 37,
+          "kind": "Assign",
+          "line": 37,
+          "sha256": "19983c7ae294063dfae1f2f7ae88fee2cf72a587715ad66a0ff476c19c1a4383"
+        },
+        {
+          "column": 20,
+          "endcolumn": 41,
+          "endline": 37,
+          "kind": "Subscript",
+          "line": 37,
+          "sha256": "ffeb7c79df06c82d4da91ddfe7778825d0d95070c18884ac040f6e12a3a85034"
+        },
+        {
+          "column": 20,
+          "endcolumn": 36,
+          "endline": 37,
+          "kind": "Attribute",
+          "line": 37,
+          "sha256": "adbf9e1418bb3d633924e564502d875145a551c199fb0446f504c62bfc2d2a14"
+        },
+        {
+          "column": 20,
+          "endcolumn": 24,
+          "endline": 37,
+          "kind": "Name",
+          "line": 37,
+          "sha256": "06c604b332b386b6cce8355ccf27fffd3a98b7a7a5b9b3a550c039c6ebae38e4"
+        },
+        {
+          "column": 37,
+          "endcolumn": 40,
+          "endline": 37,
+          "kind": "Name",
+          "line": 37,
+          "sha256": "ce71df4dc560de1e3e3d08a85db646710b493e3106c7af94ae10372d61f9eda8"
+        },
+        {
+          "column": 16,
+          "endcolumn": 32,
+          "endline": 38,
+          "kind": "Assign",
+          "line": 38,
+          "sha256": "8e6218d36602711e64d0f9f58618285cbaa98cd419725838f17d3bb0904aacd9"
+        },
+        {
+          "column": 28,
+          "endcolumn": 32,
+          "endline": 38,
+          "kind": "Constant",
+          "line": 38,
+          "sha256": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18"
+        },
+        {
+          "column": 16,
+          "endcolumn": 17,
+          "endline": 38,
+          "kind": "Name",
+          "line": 38,
+          "sha256": "148de9c5a7a44d19e56cd9ae1a554bf67847afb0c58f6e12fa29ac7ddfca9940"
+        },
+        {
+          "column": 16,
+          "endcolumn": 49,
+          "endline": 39,
+          "kind": "Assign",
+          "line": 39,
+          "sha256": "be02a0439fcd7dfd7e7bdba48e89a37386220a5715cf2233881bb1817c85a33d"
+        },
+        {
+          "column": 36,
+          "endcolumn": 49,
+          "endline": 39,
+          "kind": "Attribute",
+          "line": 39,
+          "sha256": "d61991682a3f9c09067e834f17c185947cea9b5bd104de7abdd35b342fbcba71"
+        },
+        {
+          "column": 36,
+          "endcolumn": 46,
+          "endline": 39,
+          "kind": "Name",
+          "line": 39,
+          "sha256": "ea3c5c150d1de26ba63786459a5a9dfc88ddfb5cbe5ded0f814331cef9cf63aa"
+        },
+        {
+          "column": 16,
+          "endcolumn": 17,
+          "endline": 39,
+          "kind": "Name",
+          "line": 39,
+          "sha256": "148de9c5a7a44d19e56cd9ae1a554bf67847afb0c58f6e12fa29ac7ddfca9940"
+        },
+        {
+          "column": 8,
+          "endcolumn": 43,
+          "endline": 42,
+          "kind": "Expr",
+          "line": 42,
+          "sha256": "90e170ed503883e69f06badc153a932ffd4c125df88c4cfc82f5c169a7bb0f52"
+        },
+        {
+          "column": 8,
+          "endcolumn": 24,
+          "endline": 42,
+          "kind": "Attribute",
+          "line": 42,
+          "sha256": "466f6891fac055a27dbc7d9b6315af00e7b38885c21b57e4b3affe2477282ca5"
+        },
+        {
+          "column": 8,
+          "endcolumn": 12,
+          "endline": 42,
+          "kind": "Name",
+          "line": 42,
+          "sha256": "06c604b332b386b6cce8355ccf27fffd3a98b7a7a5b9b3a550c039c6ebae38e4"
+        },
+        {
+          "column": 32,
+          "endcolumn": 42,
+          "endline": 42,
+          "kind": "Name",
+          "line": 42,
+          "sha256": "ea3c5c150d1de26ba63786459a5a9dfc88ddfb5cbe5ded0f814331cef9cf63aa"
+        }
+      ],
+      "input": "index_page",
+      "input_list_field": "page_ids",
+      "key_binder": "pid",
+      "owner_map": "pages_by_id",
+      "owner_tail_list": "index_pages",
+      "proof_rule": "keyed constant/immutable-input overwrite; skip missing; suffix append once",
+      "semantic_key": "d1e779f9ddd564f1ecd2289fe2e8e12bc99025f1fef8444f2ca17dd87547a644",
+      "source_sha256": "7678cb3836c558dceb88e41f17b700d2fec465c550978ca3843d7648c2d0b208",
+      "target_binding": "p",
+      "updates": [
+        [
+          "indexed",
+          [
+            "lit",
+            true
+          ]
+        ],
+        [
+          "parent_index_id",
+          [
+            "attr",
+            [
+              "read",
+              "index_page"
+            ],
+            "id"
+          ]
+        ]
+      ]
+    }
+  },
+  "symbolic_class_examples": [
+    {
+      "P": 0,
+      "R": 0,
+      "U": 0,
+      "classes": "1"
+    },
+    {
+      "P": 0,
+      "R": 1,
+      "U": 1,
+      "classes": "2"
+    },
+    {
+      "P": 2,
+      "R": 100,
+      "U": 98,
+      "classes": "5"
+    },
+    {
+      "P": 100,
+      "R": 100,
+      "U": 0,
+      "classes": "1267650600228229401496703205376"
+    },
+    {
+      "P": 20,
+      "R": 1000,
+      "U": 980,
+      "classes": "1048577"
+    }
+  ],
+  "trace_witness": {
+    "noncommutative_append_order": {
+      "XY": [
+        "X",
+        "Y"
+      ],
+      "YX": [
+        "Y",
+        "X"
+      ]
+    },
+    "noncommutative_parent_order": {
+      "XY": "y",
+      "YX": "x"
+    },
+    "one_write_list_trace": [
+      [
+        "r0",
+        "indexed",
+        true
+      ],
+      [
+        "r0",
+        "parent_index_id",
+        "same"
+      ],
+      [
+        "append",
+        "R"
+      ]
+    ],
+    "repeated_member_list_trace": [
+      [
+        "r0",
+        "indexed",
+        true
+      ],
+      [
+        "r0",
+        "parent_index_id",
+        "same"
+      ],
+      [
+        "r0",
+        "indexed",
+        true
+      ],
+      [
+        "r0",
+        "parent_index_id",
+        "same"
+      ],
+      [
+        "r0",
+        "indexed",
+        true
+      ],
+      [
+        "r0",
+        "parent_index_id",
+        "same"
+      ],
+      [
+        "append",
+        "R"
+      ]
+    ],
+    "same_full_heap_claim": false,
+    "same_projected_endpoint": [
+      {
+        "r0": {
+          "indexed": true,
+          "parent_index_id": "same"
+        }
+      },
+      [
+        "R"
+      ]
+    ]
+  }
+}
