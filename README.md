@@ -6,6 +6,7 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 
 **[SBS 核心数学规范](docs/sbs-core-spec.md)**：四类核心对象、五种证书操作与严格的观察、约束、保障边界。
 
+- **[第五十一期 · 实际源码怎样自动进入有类型的行为关系](experiments/python-qualification/REPORT.md)** · [原始 Python 源资格](docs/python-qualification.md) · [源码资格入口](scripts/python_qualification.mjs) · [独立请求](experiments/python-qualification/request.json) · [归档证书](experiments/python-qualification/receipts/proof.json)
 - **[第五十期 · 从独立需求到证书与补证计划](experiments/assessment/REPORT.md)** · [自动评估流程](docs/assessment.md) · [评估入口](scripts/assess_sbs.py) · [独立请求](experiments/assessment/requests/demand-rebind.json) · [归档证书](experiments/assessment/receipts/demand-rebind-proof.json)
 - **[第四十九期 · 并非每一步都要看，但省下的读数会花掉多少记忆](experiments/adaptive-sampling/REPORT.md)** · [付费观测与截止条件](docs/adaptive-sampling.md) · [采样代价核验入口](scripts/adaptive_sampling.mjs) · [归档证书](experiments/adaptive-sampling/receipts/proof.json)
 - **[第四十八期 · 什么样的微步可以从局部结果时钟消去](experiments/weak-cut/REPORT.md)** · [观察与逐纤维弱提升](docs/weak-cut.md) · [有限提升核验入口](scripts/weak_cut.mjs) · [归档证书](experiments/weak-cut/receipts/proof.json)
@@ -66,6 +67,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 实际源码怎样自动进入有类型的行为关系
+
+原始 Python 源字节和独立 caller 输入域直接进入已有 AST template 与 scalar BIL。Shadow orientation 八个条件点完整核验，四个 RETURN、四个 RAISE，两个分支来自可信 AST roster，不预先按需求筛掉异常。其中六个点另有旧隔离原件观察，两个点只有条件静态资格；矩阵函数超出模板，保持 OPEN。实际模块调用、跨步组合与真实运行仍未获证。
+
+```sh
+node --max-old-space-size=192 scripts/python_qualification.mjs --check experiments/python-qualification/receipts/proof.json
+```
+
+[第五十一期报告](experiments/python-qualification/REPORT.md)另提供源码及请求直接入参，用重新提取完整分支和来源核验候选，不执行应用原件。
 
 ## 并非每一步都要看，但省下的读数会花掉多少记忆
 

@@ -322,3 +322,9 @@
 
 - [CLI](scripts/assess_sbs.py)由[固定源准入](src/assessment/admission.py)校验既有 Storybook 源关系、适配器、独立需求及至多两个连续阶段，沿用义务和环境核。
 - [需求缺口与重绑定](src/assessment/plan.py)区分源点和产品上下文、已知前缀、批准归档和真实运行权限；不跳过未匹配的后继。[评估编排](src/assessment/runner.py)记录四个核心对象、策略下界/乐观上界与无过滤前缀，重放原生证明及路由，实际运行 UNKNOWN。见[数学条件](docs/assessment.md)、[报告](experiments/assessment/REPORT.md)、[专项测试](test/assessment/)。
+
+
+## 原始 Python 字节、调用者域与类型化出口
+
+- [CLI](scripts/python_qualification.mjs)通过[源、工具与解析配置准入](src/python_qualification/admission.mjs)和[静态 AST roster](src/python_qualification/frontend.py)复用第十五期已冻结的 guarded integer table template，不执行应用函数或模块。
+- [调用资格](src/python_qualification/compile.mjs)把独立有限 caller 域的 membership 与正常返回交给已有 scalar BIL，另明确 RAISE、RETURN 和未知 OPEN，跟踪所有源分支及有序局部跨度。[历史绑定](src/python_qualification/archive.mjs)独立核验旧实际隔离观察与条件语义的对应；[证书](src/python_qualification/certificate.mjs)从原件字节和独立请求完整重提取，不让候选自报覆盖。见[数学条件](docs/python-qualification.md)、[报告](experiments/python-qualification/REPORT.md)、[专项测试](test/python-qualification.test.mjs)。

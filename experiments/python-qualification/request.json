@@ -1,0 +1,41 @@
+{
+  "format": "sbs.python-qualification-suite/1",
+  "cases": [
+    {
+      "id": "shadow-orientation",
+      "request": {
+        "format": "sbs.python-raw-qualification-request/1",
+        "source": {
+          "language": "Python",
+          "file": "tools/raw-highlight-oracle/research_dng.py",
+          "sha256": "19cfee436df2a68f8acf497e06f0a4ef5c43dc02ed84ab346c9505a0386d3ed4"
+        },
+        "entry": "_orientation",
+        "caller": {
+          "id": "stage15-orientation-isolated-caller",
+          "contract": "ISOLATED_STANDARD_PYTHON_3_14_EXACT_INT_CALL_V1",
+          "parameter": "libraw_orientation",
+          "values": [-1, 0, 1, 2, 3, 5, 6, 7]
+        }
+      }
+    },
+    {
+      "id": "shadow-matrix-unsupported",
+      "request": {
+        "format": "sbs.python-raw-qualification-request/1",
+        "source": {
+          "language": "Python",
+          "file": "tools/raw-highlight-oracle/research_dng.py",
+          "sha256": "19cfee436df2a68f8acf497e06f0a4ef5c43dc02ed84ab346c9505a0386d3ed4"
+        },
+        "entry": "_camera_matrix",
+        "caller": {
+          "id": "stage15-matrix-unqualified-caller",
+          "contract": "ISOLATED_STANDARD_PYTHON_3_14_EXACT_INT_CALL_V1",
+          "parameter": "mosaic",
+          "values": [0]
+        }
+      }
+    }
+  ]
+}
