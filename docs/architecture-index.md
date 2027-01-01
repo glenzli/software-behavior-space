@@ -62,4 +62,6 @@ SBS 的目标是判断软件在什么条件、操作范围和观察精度下满�
 - [独立需求批评估](assessment-batch.md)复用同事务内的合格来源和名册，逐项调用原监视器；[当前证据维护](assessment-maintenance.md)绑定原需求、源与工具，变化触发核验或撤回。这些接口不授予跨事务缓存或实际运行权限。
 - [代码导航](../SKELETON.md)保留具体文件归属与各历史实验入口。[实验入口和报告](../README.md)连接封存的源码范围、模型、独立验收条件、受控观察、checker、反例与 receipt。这些档案保留已核验的条件数学/静态证书和历史受控观察；后者用于校准，不替代实际应用全覆盖。
 
+**工具依赖与历史证据。** [标量求值核](../src/compile/ir.mjs)和[三值谓词核](../src/feedback/monitor.py)不依赖应用或夹具。现有 Python [源码资格器](../src/python_qualification/frontend.py)实际加载 experiments 内固定的[旧静态 AST 模板](../experiments/compile/python/frontend.py)；[公共证据工具模块](../src/feedback/runtime.py)导入时核验旧 [theory 档案](../experiments/observation-certificates/python-vertical-slice/theory/)的 SHA256SUMS、pins.py、registry.py，并导入其中 Registry。这些是已验收 Python 方向映射固定六点单次调用所需的工具依赖（不是执行应用源码或使用历史答案），受既有证书的字节 pin 约束，不能当成可清理的实验结果。历史受控观察、独立预期和实验回执则按各自来源与范围提供证据。
+
 现阶段先按以上职责组织数学说明和代码导航，不搬动已经被历史证明固定字节（pinned）的源 owner、工具或回执；同名或同值的实验也不因此合并证明。对于缺少别名、调用者、外部响应、生命周期及真实环境证据的工作，继续标记局部实验或 OPEN。当前真实应用的自动保证仍未获证。
