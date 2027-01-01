@@ -36,9 +36,23 @@ def main():
         if operation=='compare':
             for name in ('workspace','request','qualification','proof'):u.add_argument('--old-'+name,required=True)
         if operation!='inspect':u.add_argument('--check')
+    u=m.add_parser('reissue',allow_abbrev=False)
+    u.add_argument('--record',required=True);u.add_argument('--workspace',required=True)
+    for name in ('workspace','request','qualification','proof'):u.add_argument('--old-'+name,required=True)
+    g=u.add_mutually_exclusive_group(required=True);g.add_argument('--plan',action='store_true')
+    g.add_argument('--execute',action='store_true');g.add_argument('--check')
+    u.add_argument('--approved-plan')
     x=p.parse_args()
     if x.command=='maintain':
         from src.assessment import current_maintenance as cm
+        if x.operation=='reissue':
+            from src.assessment import current_reissue as cr
+            need(x.approved_plan is None or x.execute,'REISSUE_MODE')
+            record=documents(x.record,cm.LIMIT)
+            a=(record,x.old_workspace,x.old_request,x.old_qualification,x.old_proof,x.workspace)
+            if x.plan:return cr.plan(*a)
+            if x.check:return cr.check(*a,documents(x.check,cm.LIMIT))
+            return cr.execute(*a,approved_plan=None if x.approved_plan is None else documents(x.approved_plan,cm.LIMIT))
         if x.operation=='intake':
             if x.check:return cm.check_record(x.workspace,x.request,x.qualification,x.proof,documents(x.check,cm.LIMIT))
             return cm.intake(x.workspace,x.request,x.qualification,x.proof)

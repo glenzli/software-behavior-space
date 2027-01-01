@@ -436,3 +436,8 @@
 
 - [固定源码入口](scripts/raii_release.mjs)、[准入](src/raii_release/admission.mjs)、[typed AST 及 caller 检查](src/raii_release/frontend.mjs)仅在实际所给 header 与旧 AST 原字节一致时复用独立源资格；固定 engaged optional reset 完成与接续同 owner collect 须同一明确串行 retained-owner 合同，真实测试及生产 caller 保持 OPEN。
 - [完整投影关系](src/raii_release/relation.mjs)独立源规则核验352个条件连接和152个 offer=false/语义 OPEN，固定完整 seam 与两次完成时钟，旧 Stage58 组成状态原样；[源码证书](src/raii_release/certificate.mjs)不依赖旧图 edges 或 native rows 推导，[可选旧历史](src/raii_release/history.mjs)单独校准，非新连续实际观测。见[数学条件](docs/raii-release.md)、[报告](experiments/raii-release/REPORT.md)、[专项测试](test/raii-release.test.mjs)。实际运行 UNKNOWN。
+
+## 当前原域重发的明确计划与静态事务
+
+- [持久 CLI](scripts/sbs_current.py)的 maintain reissue 明确 plan/execute/check；[重发 owner](src/assessment/current_reissue.py)独立复验旧记录、固定原 caller 有序域与原独立要求，仅根据明确允许当前 workspace 替换源码 SHA。计划绑定双工作区及源版本，尚无新来源资格。
+- 显式执行复用原 TS/Python 资格、单项/批 owner 与现有维护 intake，已审查两版本直接比较不额外复跑原核；当前未获证来源保持 OPEN。全过程字节重绑、统一输出预算、不改目录或实际应用。见[规则](docs/assessment-reissue.md)、[报告](experiments/assessment-reissue/REPORT.md)、[专项测试](test/assessment/test_current_reissue.py)。实际运行 UNKNOWN。
