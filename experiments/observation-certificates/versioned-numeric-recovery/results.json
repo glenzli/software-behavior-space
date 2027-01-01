@@ -1,0 +1,3249 @@
+{
+  "grid": {
+    "invalid_hybrids": 238,
+    "invalid_no_field_conflict": 70,
+    "one_rebase_checks": 3375,
+    "states": 15,
+    "support_drops": 2710,
+    "three_step_checks": 9375
+  },
+  "history_checks": 18036,
+  "scope": "Fixed numeric leaf projection, controlled invocation/native/asset qualification; no Qt, real DB, app or Rust execution.",
+  "sync": {
+    "collision": {
+      "accepted": [],
+      "actual": {
+        "last_modified": "2027-01-01T00:00:00.000Z",
+        "rect": [
+          0.125,
+          0.25
+        ]
+      },
+      "calls": [
+        [
+          "read",
+          "2027-01-01T00:00:00.000Z"
+        ]
+      ],
+      "frontend": {
+        "last_modified": "2027-01-01T00:00:00.000Z",
+        "rect": [
+          0.25,
+          0.25
+        ]
+      },
+      "kind": "collision",
+      "outcome": [
+        "return",
+        {
+          "last_modified": "2027-01-01T00:00:00.000Z",
+          "rect": [
+            0.25,
+            0.25
+          ]
+        }
+      ]
+    },
+    "continual-writer": {
+      "accepted": [
+        {
+          "conflict": false,
+          "rect": [
+            0.5,
+            0.3125
+          ],
+          "revision": "2027-01-01T00:00:00.003Z"
+        },
+        {
+          "conflict": false,
+          "rect": [
+            0.5,
+            0.375
+          ],
+          "revision": "2027-01-01T00:00:00.005Z"
+        },
+        {
+          "conflict": false,
+          "rect": [
+            0.5,
+            0.4375
+          ],
+          "revision": "2027-01-01T00:00:00.007Z"
+        }
+      ],
+      "actual": {
+        "last_modified": "2027-01-01T00:00:00.006Z",
+        "rect": [
+          0.25,
+          0.4375
+        ]
+      },
+      "calls": [
+        [
+          "write",
+          "2027-01-01T00:00:00.000Z",
+          [
+            0.5,
+            0.25
+          ],
+          "2027-01-01T00:00:00.002Z"
+        ],
+        [
+          "read",
+          "2027-01-01T00:00:00.002Z"
+        ],
+        [
+          "write",
+          "2027-01-01T00:00:00.002Z",
+          [
+            0.5,
+            0.3125
+          ],
+          "2027-01-01T00:00:00.004Z"
+        ],
+        [
+          "read",
+          "2027-01-01T00:00:00.004Z"
+        ],
+        [
+          "write",
+          "2027-01-01T00:00:00.004Z",
+          [
+            0.5,
+            0.375
+          ],
+          "2027-01-01T00:00:00.006Z"
+        ],
+        [
+          "read",
+          "2027-01-01T00:00:00.006Z"
+        ]
+      ],
+      "frontend": {
+        "last_modified": "2027-01-01T00:00:00.007Z",
+        "rect": [
+          0.5,
+          0.4375
+        ]
+      },
+      "kind": "continual-writer",
+      "outcome": [
+        "error",
+        "STALE_PROJECT_STATE"
+      ]
+    },
+    "invalid-hybrid": {
+      "accepted": [
+        {
+          "conflict": false,
+          "rect": [
+            0.5,
+            0.625
+          ],
+          "revision": "2027-01-01T00:00:00.003Z"
+        }
+      ],
+      "actual": {
+        "last_modified": "2027-01-01T00:00:00.002Z",
+        "rect": [
+          0.25,
+          0.625
+        ]
+      },
+      "calls": [
+        [
+          "write",
+          "2027-01-01T00:00:00.000Z",
+          [
+            0.5,
+            0.25
+          ],
+          "2027-01-01T00:00:00.002Z"
+        ],
+        [
+          "read",
+          "2027-01-01T00:00:00.002Z"
+        ],
+        [
+          "write",
+          "2027-01-01T00:00:00.002Z",
+          [
+            0.5,
+            0.625
+          ],
+          "2027-01-01T00:00:00.002Z"
+        ]
+      ],
+      "frontend": {
+        "last_modified": "2027-01-01T00:00:00.003Z",
+        "rect": [
+          0.5,
+          0.625
+        ]
+      },
+      "kind": "invalid-hybrid",
+      "outcome": [
+        "error",
+        "INVALID_REGION_RECT"
+      ]
+    },
+    "safe-rebase": {
+      "accepted": [
+        {
+          "conflict": false,
+          "rect": [
+            0.5,
+            0.375
+          ],
+          "revision": "2027-01-01T00:00:00.003Z"
+        }
+      ],
+      "actual": {
+        "last_modified": "2027-01-01T00:00:00.003Z",
+        "rect": [
+          0.5,
+          0.375
+        ]
+      },
+      "calls": [
+        [
+          "write",
+          "2027-01-01T00:00:00.000Z",
+          [
+            0.5,
+            0.25
+          ],
+          "2027-01-01T00:00:00.002Z"
+        ],
+        [
+          "read",
+          "2027-01-01T00:00:00.002Z"
+        ],
+        [
+          "write",
+          "2027-01-01T00:00:00.002Z",
+          [
+            0.5,
+            0.375
+          ],
+          "2027-01-01T00:00:00.002Z"
+        ]
+      ],
+      "frontend": {
+        "last_modified": "2027-01-01T00:00:00.003Z",
+        "rect": [
+          0.5,
+          0.375
+        ]
+      },
+      "kind": "safe-rebase",
+      "outcome": [
+        "return",
+        {
+          "last_modified": "2027-01-01T00:00:00.003Z",
+          "rect": [
+            0.5,
+            0.375
+          ]
+        }
+      ]
+    }
+  },
+  "wave_cases": 320,
+  "wave_control": {
+    "actual_reload_function": [
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": true,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": true,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": true,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -900,
+          "hist": [
+            -900
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -900
+        },
+        {
+          "asset": [
+            2,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -900,
+          "hist": [
+            -900
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -900
+        }
+      ],
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": true,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": true,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": true,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -900,
+          "hist": [
+            -900
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -900
+        },
+        {
+          "asset": [
+            2,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -900,
+          "hist": [
+            -900
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -900
+        }
+      ]
+    ],
+    "conflict_reset": [
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": true,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": true,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": true,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": true,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        }
+      ],
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": true,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": true,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": true,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": true,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        }
+      ]
+    ],
+    "gesture_cancel": [
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -900,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        }
+      ],
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -900,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        }
+      ]
+    ],
+    "history_reset": [
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -200,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        }
+      ],
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        }
+      ]
+    ],
+    "newer_during_publish": [
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            3,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            3,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            3,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            3,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            3,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            3,
+            -900
+          ],
+          "base": 3,
+          "conf": false,
+          "dirty": false,
+          "gain": -900,
+          "hist": [
+            -900
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -900
+        }
+      ],
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            3,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            3,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            3,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            3,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            3,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            3,
+            -900
+          ],
+          "base": 3,
+          "conf": false,
+          "dirty": false,
+          "gain": -900,
+          "hist": [
+            -900
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -900
+        }
+      ]
+    ],
+    "revision_collision": [
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        }
+      ],
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -900
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        }
+      ]
+    ],
+    "same_graph_external": [
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        }
+      ],
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        }
+      ]
+    ],
+    "save_undo_redo": [
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -200,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        }
+      ],
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        }
+      ]
+    ],
+    "undo_save_new_revision": [
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -200,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -200,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 0,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 3,
+          "conf": false,
+          "dirty": true,
+          "gain": -200,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 0,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -600
+        },
+        {
+          "asset": [
+            3,
+            -200
+          ],
+          "base": 3,
+          "conf": false,
+          "dirty": true,
+          "gain": -200,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 0,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            3,
+            -200
+          ],
+          "base": 3,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 0,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            3,
+            -200
+          ],
+          "base": 3,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        }
+      ],
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 2,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 3,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": true,
+          "revisionConflict": true,
+          "saved": -600
+        },
+        {
+          "asset": [
+            3,
+            -200
+          ],
+          "base": 3,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            3,
+            -200
+          ],
+          "base": 3,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": true,
+          "revisionConflict": false,
+          "saved": -600
+        },
+        {
+          "asset": [
+            3,
+            -200
+          ],
+          "base": 3,
+          "conf": false,
+          "dirty": false,
+          "gain": -600,
+          "hist": [
+            -600
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -600
+        }
+      ]
+    ],
+    "unrelated_ack": [
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        }
+      ],
+      [
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": false,
+          "gain": -200,
+          "hist": [
+            -200
+          ],
+          "idx": 0,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            1,
+            -200
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": false,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        },
+        {
+          "asset": [
+            2,
+            -600
+          ],
+          "base": 1,
+          "conf": false,
+          "dirty": true,
+          "gain": -600,
+          "hist": [
+            -200,
+            -600
+          ],
+          "idx": 1,
+          "pub": false,
+          "revisionConflict": true,
+          "saved": -200
+        }
+      ]
+    ]
+  },
+  "wave_steps": 3466
+}
