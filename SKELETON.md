@@ -466,3 +466,8 @@
 
 - [固定 provider](src/assessment/providers/CPP_CURRENT_WAVE_ARCHIVE_REPEAT_SUFFIX.json)经[持久 CLI](scripts/sbs_current.py)分派至[来源 owner](src/assessment/raw_wave_repeat.py)，复用 Stage72 固定当前字节及独立已验父关系，增加归档 caller text、明确假设及同一 world/完整 frame；不将当前 caller、初始化或实际运行资格从旧 pair 外推。
 - [条件关系与独立目标](src/assessment/wave_repeat_roster.py)保留原504点，按明确 N/j/k、driver tail、位置/输入/进入及 primitive 语义前提重新绑定局部模板与 fresh occurrence；分别给已知 method prefix、method/driver 终点资格及数学容量反证。见[规则](docs/assessment-wave-repeat.md)、[报告](experiments/assessment-wave-repeat/REPORT.md)、[专项测试](test/assessment/test_wave_repeat_suffix.py)。实际运行 UNKNOWN、原 Stage73 后续仍 OPEN。
+
+## 固定 Wave 两步的精确联合有序观察
+
+- [版本化原子资格](src/assessment/wave_goal_projection/joint_atoms.py)复用原已验完整 ordered frame、同一 source/owner/epoch/clock 和完整 paired contexts，独立于前后边际或 b 位，明确 J 在 clear 和 nonclear 域上的精确代数等式；实际未提供动作和后续 OPEN 不代入完成关系。
+- [显式窄联合 owner](src/assessment/wave_goal_projection/joint.py)每次公开复验由原固定来源 checker 一次重新资格，保留 Stage76 原证及 FULL/WEIGHTED 边界。仅对达域 nonclear 精确成员原子按同一 before stateRef 定向检查，保持 slot/pointRef 扇出；不支持的读明确需细化。见[规则](docs/assessment-wave-joint.md)、[报告](experiments/assessment-wave-joint/REPORT.md)、[专项测试](test/assessment/test_wave_joint_observation.py)。实际运行 UNKNOWN，后续 seam OPEN。
