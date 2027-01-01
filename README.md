@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第三十五期 · 新增答案，旧的下界还能用吗](experiments/readout-reuse/REPORT.md)** · [读数下界与紧边](docs/readout-reuse.md) · [旧证书复用入口](scripts/readout_reuse.py) · [归档证书](experiments/readout-reuse/receipts/proof.json)
 - **[第三十四期 · 六个端点可以核验多少能力包](experiments/capability-frontier/REPORT.md)** · [偏序和边界覆盖](docs/capability-frontier.md) · [反链验证入口](scripts/capability_frontier.py) · [归档证书](experiments/capability-frontier/receipts/proof.json)
 - **[第三十三期 · 跨调用身份与共同见证](experiments/call-link/REPORT.md)** · [共同中间状态](docs/call-link.md) · [路径组合入口](scripts/call_link.py) · [归档证书](experiments/call-link/receipts/proof.json)
 - **[第三十二期 · 要保留多少操作，就要知道多少](experiments/capabilities/REPORT.md)** · [观察、补证与权限](docs/capabilities.md) · [需求反推入口](scripts/capabilities.py) · [基本证书](experiments/capabilities/receipts/requirements-proof.json)
@@ -48,6 +49,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 新增答案，旧的下界还能用吗
+
+在固定、完整、不可变的合成快照上，Shadow 旧最优证明经独立核验后，另一棵 19 节点的树提供两个答案且达到同一最坏和质量总费用，无须新增下界搜索；旧选择的树却有两个混合叶。当前 Shadow 源字节漂移使该档案不能实时复用。
+
+```sh
+python3 -I -S -B scripts/readout_reuse.py --check experiments/readout-reuse/receipts/proof.json
+```
+
+[第三十五期报告](experiments/readout-reuse/REPORT.md)分开旧下界核验、共同叶标签和紧边检查，并用 Shadow 与 Wave 的纯嵌套合取对照独立产品质量假设。作用域、费用和快照变化不能沿用旧最优数值；真实运行仍是 UNKNOWN。
 
 ## 六个端点可以核验多少能力包
 

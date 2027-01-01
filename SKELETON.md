@@ -236,3 +236,8 @@
 
 - [CLI](scripts/capability_frontier.py)对[固定来源](src/capability_frontier/admission.py)和[手动入口能力](src/capability_frontier/storybook.py)绑定可选增广前提，复用已有全信息、入口守卫与记忆内证；不会把变更了的时钟、必需动作或真实权限当成同一作用域。
 - [反链结构覆盖](src/capability_frontier/cover.py)生成和独立核验子立方体树，保留未覆盖域；[证书编排](src/capability_frontier/certificate.py)核对六个边界点，价格独立于行为可行性。见[数学条件](docs/capability-frontier.md)、[报告](experiments/capability-frontier/REPORT.md)、[专项测试](test/capability_frontier/)，独立 oracle 与分项计时均为实验对照，不是新行为求解器。
+
+## 同一快照的新输出与旧下界复用
+
+- [CLI](scripts/readout_reuse.py)由[固定归档与源字节检查](src/readout_reuse/admission.py)和[源标签适配](src/readout_reuse/case.py)确定作用域，不把冻结证书变为实时运行承诺。复用现有 adaptive-observation 独立 checker 核验原来游戏的最优证明。
+- [紧边与联合叶核验](src/readout_reuse/reuse.py)逐行投影并验证实际给定替代树，不新建优化器；[独立产品合取捷径](src/readout_reuse/chain.py)仅支持完整正质量、纯嵌套布尔字面量。[证书](src/readout_reuse/certificate.py)结合这些限定见证，分开既有联合参考和实际源漂移。见[数学条件](docs/readout-reuse.md)、[报告](experiments/readout-reuse/REPORT.md)、[专项测试](test/readout_reuse/)。
