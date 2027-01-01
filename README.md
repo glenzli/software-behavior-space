@@ -6,6 +6,7 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 
 **[SBS 核心数学规范](docs/sbs-core-spec.md)**：四类核心对象、五种证书操作与严格的观察、约束、保障边界。
 
+- **[第六十六期 · 不枚举有界整数域，怎样核验 Python 符号分支与异常前像](experiments/safe-int/REPORT.md)** · [抽象整数数学合同](docs/safe-int.md) · [符号核验入口](scripts/safe_int.mjs) · [独立请求](experiments/safe-int/request.json) · [归档证书](experiments/safe-int/receipts/proof.json)
 - **[第六十五期 · 当前原始源码怎样进入独立需求评估](experiments/assessment-active/REPORT.md)** · [当前评估入口与规则](docs/assessment-active.md) · [统一 CLI](scripts/sbs_assessment.py) · [独立请求](experiments/assessment-active/requests/selection-contract.json) · [当前条件证书](experiments/assessment-active/receipts/selection-contract-proof.json)
 - **[第六十四期 · 固定串行夹具怎样核验多步保障与需求相关保留信息](experiments/fixture-assessment/REPORT.md)** · [完成时钟与信息事实范围](docs/fixture-assessment.md) · [固定核验入口](scripts/fixture_assessment.py) · [归档证书](experiments/fixture-assessment/receipts/proof.json)
 - **[第六十三期 · 不枚举补集，怎样核验擦除类型的原始字符串作用域](experiments/erased-string/REPORT.md)** · [抽象 code-unit 数学合同](docs/erased-string.md) · [符号核验入口](scripts/erased_string.mjs) · [独立请求](experiments/erased-string/request.json) · [归档证书](experiments/erased-string/receipts/proof.json)

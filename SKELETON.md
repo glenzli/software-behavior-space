@@ -400,3 +400,8 @@
 
 - [CLI](scripts/sbs_assessment.py)是当前入口，接续既有四个归档 provider 与 Stage62 只读影响目录；[当前 TS 原件桥](src/assessment/raw_ts.py)只在明确允许的 workspace 内固定源路径、入口和独立 caller 合同下复用已有 raw qualification single/checkSingle。每次评估独立核验给定回执一次，当前事务的已验句柄进入现有 TS roster 与三值监视器，不执行应用。
 - 保留旧 owner、固定注册和历史证书，当前证据不自动登记或提升运行权限；未合格来源与 OPEN 不获得完成时钟。见[规则](docs/assessment-active.md)、[报告](experiments/assessment-active/REPORT.md)、[专项测试](test/assessment/test_active_raw.py)。
+
+## 有界精确 builtin-int 符号作用域
+
+- [核验入口](scripts/safe_int.mjs)经[固定准入](src/safe_int/admission.mjs)复验原有限 Python 源资格、符号名册与[独立 AST](src/safe_int/frontend.py)；[数学分区](src/safe_int/model.mjs)在另一个明确有界 ideal-int 合同内核验四个单点和参数化异常补集，保留有序事件、源位置模式及精确十进制。
+- [独立字面监视](src/safe_int/monitor.mjs)区分缺读和假值，使用精确前像及计数；[证书](src/safe_int/certificate.mjs)仅对照原8点投影，不迁移历史或注册原监视桥。见[数学合同](docs/safe-int.md)、[报告](experiments/safe-int/REPORT.md)、[专项测试](test/safe-int.test.mjs)。实际运行 UNKNOWN，物理 carrier OPEN。

@@ -1,0 +1,129 @@
+{
+  "format": "sbs.abstract-safe-int-symbolic-request/1",
+  "scopeContract": "ABSTRACT_ISOLATED_EXACT_BUILTIN_PYTHON_SAFE_INT_TABLE_CALL_V1",
+  "source": {
+    "language": "Python",
+    "file": "tools/raw-highlight-oracle/research_dng.py",
+    "sha256": "19cfee436df2a68f8acf497e06f0a4ef5c43dc02ed84ab346c9505a0386d3ed4"
+  },
+  "entry": "_orientation",
+  "caller": "abstract-safe-exact-int-caller",
+  "domain": {
+    "kind": "ABSTRACT_SAFE_EXACT_BUILTIN_INT_INTERVAL",
+    "min": "-9007199254740991",
+    "max": "9007199254740991"
+  },
+  "monitors": [
+    {
+      "format": "sbs.safe-int-symbolic-monitor-request/1",
+      "id": "guarded-message-seven",
+      "scopeContract": "ABSTRACT_ISOLATED_EXACT_BUILTIN_PYTHON_SAFE_INT_TABLE_CALL_V1",
+      "forbidden": {
+        "kind": "GUARDED_RAISE_MESSAGE_EQ",
+        "literal": "unsupported LibRaw orientation: 7"
+      }
+    },
+    {
+      "format": "sbs.safe-int-symbolic-monitor-request/1",
+      "id": "unguarded-message-seven",
+      "scopeContract": "ABSTRACT_ISOLATED_EXACT_BUILTIN_PYTHON_SAFE_INT_TABLE_CALL_V1",
+      "forbidden": {
+        "kind": "UNGUARDED_RAISE_MESSAGE_EQ",
+        "literal": "unsupported LibRaw orientation: 7"
+      }
+    },
+    {
+      "format": "sbs.safe-int-symbolic-monitor-request/1",
+      "id": "guarded-noncanonical-message",
+      "scopeContract": "ABSTRACT_ISOLATED_EXACT_BUILTIN_PYTHON_SAFE_INT_TABLE_CALL_V1",
+      "forbidden": {
+        "kind": "GUARDED_RAISE_MESSAGE_EQ",
+        "literal": "unsupported LibRaw orientation: 07"
+      }
+    },
+    {
+      "format": "sbs.safe-int-symbolic-monitor-request/1",
+      "id": "guarded-member-message",
+      "scopeContract": "ABSTRACT_ISOLATED_EXACT_BUILTIN_PYTHON_SAFE_INT_TABLE_CALL_V1",
+      "forbidden": {
+        "kind": "GUARDED_RAISE_MESSAGE_EQ",
+        "literal": "unsupported LibRaw orientation: 5"
+      }
+    },
+    {
+      "format": "sbs.safe-int-symbolic-monitor-request/1",
+      "id": "guarded-outside-message",
+      "scopeContract": "ABSTRACT_ISOLATED_EXACT_BUILTIN_PYTHON_SAFE_INT_TABLE_CALL_V1",
+      "forbidden": {
+        "kind": "GUARDED_RAISE_MESSAGE_EQ",
+        "literal": "unsupported LibRaw orientation: 9007199254740992"
+      }
+    },
+    {
+      "format": "sbs.safe-int-symbolic-monitor-request/1",
+      "id": "param-max",
+      "scopeContract": "ABSTRACT_ISOLATED_EXACT_BUILTIN_PYTHON_SAFE_INT_TABLE_CALL_V1",
+      "forbidden": {
+        "kind": "PARAM_EXACT_INT_EQ",
+        "literal": {
+          "sort": "EXACT_BUILTIN_PYTHON_INT_SAFE_DECIMAL",
+          "decimal": "9007199254740991"
+        }
+      }
+    },
+    {
+      "format": "sbs.safe-int-symbolic-monitor-request/1",
+      "id": "param-key-five",
+      "scopeContract": "ABSTRACT_ISOLATED_EXACT_BUILTIN_PYTHON_SAFE_INT_TABLE_CALL_V1",
+      "forbidden": {
+        "kind": "PARAM_EXACT_INT_EQ",
+        "literal": {
+          "sort": "EXACT_BUILTIN_PYTHON_INT_SAFE_DECIMAL",
+          "decimal": "5"
+        }
+      }
+    },
+    {
+      "format": "sbs.safe-int-symbolic-monitor-request/1",
+      "id": "guarded-return-eight",
+      "scopeContract": "ABSTRACT_ISOLATED_EXACT_BUILTIN_PYTHON_SAFE_INT_TABLE_CALL_V1",
+      "forbidden": {
+        "kind": "GUARDED_RETURN_INT_EQ",
+        "literal": {
+          "sort": "EXACT_BUILTIN_PYTHON_INT_SAFE_DECIMAL",
+          "decimal": "8"
+        }
+      }
+    },
+    {
+      "format": "sbs.safe-int-symbolic-monitor-request/1",
+      "id": "all-raise-forbidden",
+      "scopeContract": "ABSTRACT_ISOLATED_EXACT_BUILTIN_PYTHON_SAFE_INT_TABLE_CALL_V1",
+      "forbidden": {
+        "kind": "OUTCOME_KIND_EQ",
+        "literal": "RAISE"
+      }
+    },
+    {
+      "format": "sbs.safe-int-symbolic-monitor-request/1",
+      "id": "wrong-bool-literal",
+      "scopeContract": "ABSTRACT_ISOLATED_EXACT_BUILTIN_PYTHON_SAFE_INT_TABLE_CALL_V1",
+      "forbidden": {
+        "kind": "PARAM_EXACT_INT_EQ",
+        "literal": {
+          "sort": "BOOL",
+          "value": true
+        }
+      }
+    },
+    {
+      "format": "sbs.safe-int-symbolic-monitor-request/1",
+      "id": "unsupported-monitor-bridge",
+      "scopeContract": "ABSTRACT_ISOLATED_EXACT_BUILTIN_PYTHON_SAFE_INT_TABLE_CALL_V1",
+      "forbidden": {
+        "kind": "UNQUALIFIED_NATIVE_MONITOR_READ",
+        "literal": "unsupported LibRaw orientation: 7"
+      }
+    }
+  ]
+}
