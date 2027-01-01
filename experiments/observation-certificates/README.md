@@ -472,3 +472,19 @@ cd experiments/observation-certificates/composed-regions
 shasum -a 256 -c SHA256SUMS
 python3 -B run.py --verify .
 ```
+
+[实际 Wave 调用者资格化](caller-qualification/REPORT.md)：以锁定 CXX 1.0.198 生成与默认构造链、实际调用者 Clang AST、微型 RustVec 原件验证强化 fresh 容器前提；400 个声明域请求中390局部拒绝、10条件性解码成功，局部状态只需 accepted，完整局部轨迹还需 journal。preseed 和删除拒绝 return 均使旧资格失效；后者8个旧接受前缀、382请求引入7种未资格 wire，未知不当拒绝。真实部署 ABI、其他 guards、资产与事务结果未证。
+
+```sh
+cd experiments/observation-certificates/caller-qualification
+shasum -a 256 -c MANIFEST.sha256
+python3 -B run.py | cmp - results.json
+```
+
+[定量评估的动作词边界与增量复用](counted-evaluability/REPORT.md)：固定 scenario × 动作词计数宇宙，分别计算可达/访问坏/全程安全上下界，区分全保证、已知坏见证与未知，绝不将词数当概率。粗 Paint × Storybook closed 20步 33,714,880,634,736 词中 8,981,956,616,976 安全，24,732,924,017,760 未知，加入明示 compatibility 后全认证。未知 writer 时不可直接相乘局部风险；条件图中最早可能坏1、受控已知坏2。沿已验 H100 checkpoint 延伸 H120，DP从冷启动1,310变为新增220，结果精确一致；初次建模和墙钟成本另计。707整数、80随机oracle、5冷/增量及303单调性复验，不是生产系统安全声明。
+
+```sh
+cd experiments/observation-certificates/counted-evaluability
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+```
