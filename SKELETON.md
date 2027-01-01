@@ -131,6 +131,8 @@
 
 ## 从约束生成探针并跟踪证据
 
+- [评价入口](scripts/evaluate.mjs)从[已绑定的版本与观察](experiments/assurance/evaluate.mjs)列出每条要求的证据、未决范围和下一次探针。[违反数上下界](src/assurance/bounds.mjs)只根据已给出的原件记录和输入约束计算。`--audit` 单独加入全量对照。
+
 - [第十七期入口](scripts/assure.mjs)按[协议](experiments/assurance/protocol.md)连接固定版本、独立[验收条件](experiments/assurance/contracts/README.md)、选测、实际执行和冷对照。原有 `scripts/sbs.mjs` 与 `package.json` 是第十四期归档的字节依赖。
 - [有限行与检查](src/assurance/model.mjs)调用第十五期的类型推断和第十六期的逐点求值。[选择器](src/assurance/select.mjs)处理同观察下的相反判定、变更和预算。[计划与证据](src/assurance/archive.mjs)记录哪些行可继续使用，以及原件和预测在哪里分开。
 - [历史前端](experiments/assurance/history/syntax.mjs)、[模型](experiments/assurance/history/model.mjs)和[原类入口](experiments/assurance/history/adapter.mjs)独立于 [Rust 源码提取](experiments/assurance/writer/source.mjs)、[消息与事务判定](experiments/assurance/writer/adapter.mjs)及[原件驱动](experiments/assurance/writer/probe.rs)。每条路径都保留有序事件与结束事实。

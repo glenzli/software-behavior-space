@@ -32,16 +32,19 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
 
-## 先跑一次行为验收
+## 先看一条保证有多少证据
 
 用 Node.js 24 或以上版本，在仓库根目录运行
 
 ```sh
+node scripts/evaluate.mjs writer
+node scripts/evaluate.mjs writer --audit
 node experiments/assurance/metrics.mjs
-node scripts/assure.mjs check writer
 ```
 
-第一条命令从已封存的证据重算选测命中与成本。第二条查看 Shadow 按版本的核对结果，换成 `history` 可查看 Storybook 的撤销历史。查看每个场景的预测、实测和判定可用 `node scripts/assure.mjs report writer --json`。复验不需要启动应用。重新采集要有对应的源码和工具链，详见[实验报告](experiments/assurance/report.md)。
+第一条命令只看 Shadow 三版保存程序的计划和预算内记录。它分开列出有限模型结论、已取得的反例、仍未判定的范围和建议补测的输入。第二条才核对全量记录。第三条比较相同预算下不同选测方法的命中和成本。
+
+换成 `history` 可评估 Storybook 的撤销历史。`node scripts/evaluate.mjs history --json` 能定位每条义务与源码边界。`node scripts/assure.mjs report history --json` 列出完整轨迹。复验不需要启动应用。重新采集要有对应的源码和工具链，详见[实验报告](experiments/assurance/report.md)。
 
 ## 出错之后，怎样决定下一步
 
