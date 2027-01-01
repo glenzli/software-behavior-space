@@ -1,0 +1,444 @@
+{
+  "boundSource": {
+    "manual": "bcbf2482226905a35e5e0924f783b307057fccf15a06de2cd7182f6002b19bfa",
+    "control": "f2f8fdfcd53fd974c2db820e71137258ad763160b79ec95bf4912ceb4bb8f789",
+    "service": "5c9f7f693331216ea1528faa1b98b9a7d995c3eab88e2263a6a91b1bb1e05be2"
+  },
+  "clock": "admission or settlement, excluding early false and pre-entry denial",
+  "qualifiedTargetEdges": [
+    [
+      "state_0",
+      "start-A",
+      "state_1"
+    ],
+    [
+      "state_0",
+      "start-B",
+      "state_2"
+    ],
+    [
+      "state_1",
+      "finish-A",
+      "state_0"
+    ],
+    [
+      "state_1",
+      "abort-A",
+      "state_0"
+    ],
+    [
+      "state_2",
+      "finish-B",
+      "state_0"
+    ],
+    [
+      "state_2",
+      "abort-B",
+      "state_0"
+    ]
+  ],
+  "decisionRows": [
+    {
+      "id": "state_0/start-A",
+      "values": {
+        "request": "start-A",
+        "directBusy": 0,
+        "tickParity": 0
+      },
+      "availableResponses": {
+        "allow": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "state_0/start-B",
+      "values": {
+        "request": "start-B",
+        "directBusy": 0,
+        "tickParity": 0
+      },
+      "availableResponses": {
+        "allow": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "state_1/start-B",
+      "values": {
+        "request": "start-B",
+        "directBusy": 1,
+        "tickParity": 1
+      },
+      "availableResponses": {
+        "deny": [
+          [
+            "gB"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "state_2/start-A",
+      "values": {
+        "request": "start-A",
+        "directBusy": 1,
+        "tickParity": 1
+      },
+      "availableResponses": {
+        "deny": [
+          [
+            "gA"
+          ]
+        ]
+      }
+    }
+  ],
+  "formulaClauses": [
+    {
+      "clause": [
+        [
+          "busy"
+        ],
+        [
+          "mem",
+          "ticks"
+        ]
+      ],
+      "reasonContexts": [
+        "state_0/start-A",
+        "state_2/start-A"
+      ]
+    },
+    {
+      "clause": [
+        [
+          "gA"
+        ]
+      ],
+      "reasonContexts": [
+        "state_2/start-A"
+      ]
+    },
+    {
+      "clause": [
+        [
+          "gB"
+        ]
+      ],
+      "reasonContexts": [
+        "state_1/start-B"
+      ]
+    }
+  ],
+  "compileStats": {
+    "rowGroups": 10,
+    "nontrivialUnique": 3,
+    "retained": 3
+  },
+  "minFeasible": [
+    [
+      "busy",
+      "gA",
+      "gB"
+    ],
+    [
+      "gA",
+      "gB",
+      "mem",
+      "ticks"
+    ]
+  ],
+  "minBlockerComplements": [
+    [
+      "gA"
+    ],
+    [
+      "gB"
+    ],
+    [
+      "busy",
+      "mem"
+    ],
+    [
+      "busy",
+      "ticks"
+    ]
+  ],
+  "maxInfeasible": [
+    [
+      "gA",
+      "gB",
+      "mem"
+    ],
+    [
+      "gA",
+      "gB",
+      "ticks"
+    ],
+    [
+      "busy",
+      "gA",
+      "mem",
+      "ticks"
+    ],
+    [
+      "busy",
+      "gB",
+      "mem",
+      "ticks"
+    ]
+  ],
+  "positiveBoundaryChecks": [
+    [
+      "busy",
+      "gA",
+      "gB"
+    ],
+    [
+      "gA",
+      "gB",
+      "mem",
+      "ticks"
+    ]
+  ],
+  "negativeBoundaryChecks": [
+    {
+      "package": [
+        "busy",
+        "gA",
+        "mem",
+        "ticks"
+      ],
+      "missing": [
+        "gB"
+      ],
+      "contextWitnesses": [
+        [
+          "state_1/start-B"
+        ]
+      ]
+    },
+    {
+      "package": [
+        "busy",
+        "gB",
+        "mem",
+        "ticks"
+      ],
+      "missing": [
+        "gA"
+      ],
+      "contextWitnesses": [
+        [
+          "state_2/start-A"
+        ]
+      ]
+    },
+    {
+      "package": [
+        "gA",
+        "gB",
+        "mem"
+      ],
+      "missing": [
+        "busy",
+        "ticks"
+      ],
+      "contextWitnesses": [
+        [
+          "state_0/start-A",
+          "state_2/start-A"
+        ]
+      ]
+    },
+    {
+      "package": [
+        "gA",
+        "gB",
+        "ticks"
+      ],
+      "missing": [
+        "busy",
+        "mem"
+      ],
+      "contextWitnesses": [
+        [
+          "state_0/start-A",
+          "state_2/start-A"
+        ]
+      ]
+    }
+  ],
+  "coverageCNF": {
+    "clauses": [
+      [
+        [
+          "gA",
+          true
+        ]
+      ],
+      [
+        [
+          "gB",
+          true
+        ]
+      ],
+      [
+        [
+          "busy",
+          true
+        ],
+        [
+          "mem",
+          true
+        ]
+      ],
+      [
+        [
+          "busy",
+          true
+        ],
+        [
+          "ticks",
+          true
+        ]
+      ],
+      [
+        [
+          "busy",
+          false
+        ],
+        [
+          "gA",
+          false
+        ],
+        [
+          "gB",
+          false
+        ]
+      ],
+      [
+        [
+          "gA",
+          false
+        ],
+        [
+          "gB",
+          false
+        ],
+        [
+          "mem",
+          false
+        ],
+        [
+          "ticks",
+          false
+        ]
+      ]
+    ],
+    "unitSteps": [
+      {
+        "clause": 0,
+        "unit": [
+          "gA",
+          true
+        ]
+      },
+      {
+        "clause": 1,
+        "unit": [
+          "gB",
+          true
+        ]
+      },
+      {
+        "clause": 4,
+        "unit": [
+          "busy",
+          false
+        ]
+      },
+      {
+        "clause": 2,
+        "unit": [
+          "mem",
+          true
+        ]
+      },
+      {
+        "clause": 3,
+        "unit": [
+          "ticks",
+          true
+        ]
+      }
+    ],
+    "contradictionClause": 5
+  },
+  "checkedPackages": 6,
+  "totalPackages": 32,
+  "priceControls": [
+    {
+      "syntheticPrices": {
+        "gA": 1,
+        "gB": 1,
+        "busy": 4,
+        "ticks": 1,
+        "mem": 1
+      },
+      "min": 4,
+      "minPackages": [
+        [
+          "gA",
+          "gB",
+          "mem",
+          "ticks"
+        ]
+      ]
+    },
+    {
+      "syntheticPrices": {
+        "gA": 1,
+        "gB": 1,
+        "busy": 4,
+        "ticks": 5,
+        "mem": 1
+      },
+      "min": 6,
+      "minPackages": [
+        [
+          "busy",
+          "gA",
+          "gB"
+        ]
+      ]
+    }
+  ],
+  "witnessBoundControls": [
+    {
+      "outputAlphabet": 3,
+      "allSmallerGroupsAppearFeasible": true,
+      "fullConflictWitness": [
+        "h0",
+        "h1",
+        "h2"
+      ],
+      "groups": 7
+    },
+    {
+      "outputAlphabet": 4,
+      "allSmallerGroupsAppearFeasible": true,
+      "fullConflictWitness": [
+        "h0",
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "groups": 15
+    }
+  ],
+  "liveRuntime": "UNKNOWN",
+  "scope": "fixed qualified Storybook beforeAccept target; hypothetical availability only; tick contract not actual installed runtime"
+}

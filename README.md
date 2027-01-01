@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第三十四期 · 六个端点可以核验多少能力包](experiments/capability-frontier/REPORT.md)** · [偏序和边界覆盖](docs/capability-frontier.md) · [反链验证入口](scripts/capability_frontier.py) · [归档证书](experiments/capability-frontier/receipts/proof.json)
 - **[第三十三期 · 跨调用身份与共同见证](experiments/call-link/REPORT.md)** · [共同中间状态](docs/call-link.md) · [路径组合入口](scripts/call_link.py) · [归档证书](experiments/call-link/receipts/proof.json)
 - **[第三十二期 · 要保留多少操作，就要知道多少](experiments/capabilities/REPORT.md)** · [观察、补证与权限](docs/capabilities.md) · [需求反推入口](scripts/capabilities.py) · [基本证书](experiments/capabilities/receipts/requirements-proof.json)
 - **[第三十一期 · 算出来的规则，调用者真能做到吗](experiments/enforcement/REPORT.md)** · [控制权和观察判据](docs/enforcement.md) · [入口守卫](scripts/enforcement.py) · [原件回放](experiments/enforcement/receipts/guarded.json)
@@ -47,6 +48,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 六个端点可以核验多少能力包
+
+在固定手动调用范围、时钟、必需动作和可忽略的新增能力下，核验两个极小可行包、四个极大不可行包。11 个结构节点覆盖全部 32 个组合，不需要逐包调用行为求解器；未覆盖域不作不可行判断，也不声称精确成本最优。实际运行仍是 UNKNOWN。
+
+```sh
+python3 -I -S -B scripts/capability_frontier.py --check experiments/capability-frontier/receipts/proof.json
+```
+
+[第三十四期报告](experiments/capability-frontier/REPORT.md)分别列出独立穷举工作量、结构覆盖与原生内证检查、历史证书重发耗时。费用单独重计；观测与记忆须有共同供给保证，任意改变权限、必需动作或计步不沿用旧结论。
 
 ## 跨调用身份与共同见证
 

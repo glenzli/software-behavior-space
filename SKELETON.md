@@ -231,3 +231,8 @@
 
 - [CLI](scripts/call_link.py)从候选证书之外的[受阅归档](src/call_link/admission.py)加载固定来源；[封闭路径核对](src/call_link/paths.py)仅接收单响应、单分支并完整覆盖的声明关系。
 - [Paint](src/call_link/paint.py)负责带类型的字节位置及原样接线；[Vox](src/call_link/vox.py)负责线标识、代次和声明期限。[证书](src/call_link/certificate.py)重新核验外部固定证据、原有 compatibility、obligation 及 environment 内证，不另建求解器。见[数学条件](docs/call-link.md)、[报告](experiments/call-link/REPORT.md)、[专项测试](test/call_link/)。
+
+## 可选能力偏序与反链覆盖
+
+- [CLI](scripts/capability_frontier.py)对[固定来源](src/capability_frontier/admission.py)和[手动入口能力](src/capability_frontier/storybook.py)绑定可选增广前提，复用已有全信息、入口守卫与记忆内证；不会把变更了的时钟、必需动作或真实权限当成同一作用域。
+- [反链结构覆盖](src/capability_frontier/cover.py)生成和独立核验子立方体树，保留未覆盖域；[证书编排](src/capability_frontier/certificate.py)核对六个边界点，价格独立于行为可行性。见[数学条件](docs/capability-frontier.md)、[报告](experiments/capability-frontier/REPORT.md)、[专项测试](test/capability_frontier/)，独立 oracle 与分项计时均为实验对照，不是新行为求解器。
