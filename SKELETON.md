@@ -268,3 +268,8 @@
 
 - [CLI](scripts/observation_family.mjs)通过[归档准入](src/observation_family/admission.mjs)与[源适配](src/observation_family/archive.py)重用已验 C++ 夹具、Storybook 源义务证据和 Vox 声明帧；分别绑定源身份、资格、作用域、细关系和基础商。[标签批次](src/observation_family/labels.py)复用现有监视器 DSL，不将缺失读数解释成 false 或 null。
 - [通用关系核验](src/observation_family/relation.mjs)检查纤维因子与区分后缀，利用原最小商与独立 checker 核验细化及等价关系交。[证书](src/observation_family/certificate.mjs)接受单独的未来观察请求，不更改源动作与启用性；见[数学条件](docs/observation-family.md)、[报告](experiments/observation-family/REPORT.md)、[专项测试](test/observation-family.test.mjs)。未决观察不会推出完整共同商，真实运行仍是 UNKNOWN。
+
+## 固定联合监视器的终点支持与计数
+
+- [CLI](scripts/monitor_histogram.py)通过[证书](src/monitor_histogram/certificate.py)及[Storybook 适配](src/monitor_histogram/storybook.py)重绑既有源产品、策略与时钟，核对已给定标号商的观察、允许动作和后继类一致；不寻找新商，也不增加运行时观察资格。
+- [支持计数](src/monitor_histogram/support.py)核验逐层状态集合与不同词的计数，分开路径重数、空支持、显式阻塞和未知；同一终点分布通过 zeta/Möbius 变换支持任意声明谓词。[独立对照](src/monitor_histogram/controls.py)检查边际不足、路径重复与非空全称，终点分布不是跨片段可复合关系。见[数学条件](docs/monitor-histogram.md)、[报告](experiments/monitor-histogram/REPORT.md)、[专项测试](test/monitor_histogram/)。

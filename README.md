@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第四十一期 · 一个联合终点直方图可以回答多少问题](experiments/monitor-histogram/REPORT.md)** · [联合监视器与支持计数](docs/monitor-histogram.md) · [核验入口](scripts/monitor_histogram.py) · [归档证书](experiments/monitor-histogram/receipts/proof.json)
 - **[第四十期 · 换一组未来观察，原来的商还能用吗](experiments/observation-family/REPORT.md)** · [观察因子与共同最小商](docs/observation-family.md) · [观察资格入口](scripts/observation_family.mjs) · [独立请求](experiments/observation-family/request.json) · [归档证书](experiments/observation-family/receipts/proof.json)
 - **[第三十九期 · 一个已核验的新边，究竟增加了多少操作词](experiments/word-delta/REPORT.md)** · [局部变化与词数差](docs/word-delta.md) · [增量词数核验入口](scripts/word_delta.py) · [归档证书](experiments/word-delta/receipts/proof.json)
 - **[第三十八期 · 哪些状态不必进入行为空间](experiments/state-erasure/REPORT.md)** · [有限域消去资格](docs/state-erasure.md) · [投影核验入口](scripts/state_erasure.mjs) · [归档证书](experiments/state-erasure/receipts/proof.json)
@@ -54,6 +55,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 一个联合终点直方图可以回答多少问题
+
+固定已资格化的 Storybook driver 和旧保守策略，9 状态的联合 holder-age 监视器投影到已有 7 类商。四动作词共 1,296 个，保留 960 个、空支持 336 个；联合终点支持能够精确回答 65,536 个终点存在型谓词，再经 Möbius 逆变换恢复完整分布。非确定性路径数与词数分开，已知阻塞和未决结果不会被合并抹掉。
+
+```sh
+python3 -I -S -B scripts/monitor_histogram.py --check experiments/monitor-histogram/receipts/proof.json
+```
+
+[第四十一期报告](experiments/monitor-histogram/REPORT.md)还指出终点直方图不能直接作为可复合的行为关系，联合边际也不足以还原相关性。这里不增加运行时观察资格，不搜索新商或新控制策略，实际运行仍是 UNKNOWN。
 
 ## 换一组未来观察，原来的商还能用吗
 
