@@ -138,3 +138,9 @@
 - [历史前端](experiments/assurance/history/syntax.mjs)、[模型](experiments/assurance/history/model.mjs)和[原类入口](experiments/assurance/history/adapter.mjs)独立于 [Rust 源码提取](experiments/assurance/writer/source.mjs)、[消息与事务判定](experiments/assurance/writer/adapter.mjs)及[原件驱动](experiments/assurance/writer/probe.rs)。每条路径都保留有序事件与结束事实。
 - [观察复验](experiments/assurance/observation/check.py)将受限分类问题交给[已验收的有限关系检查器](experiments/observation-certificates/generic-query/core.py)。[条件与证明](docs/assurance.md)讨论切点、晚到写入和何时能把一条保证延至任意有限步。[实验报告](experiments/assurance/report.md)列出实际计数和未覆盖情形。
 - [选测对照](experiments/assurance/metrics.mjs)从封存的实际轨迹复算固定顺序、均匀抽样与约束指导的差异。[在途写入](experiments/assurance/overlap/notes.md)与[配对计时](experiments/assurance/timing/notes.md)分别检查重试条件和编译后选测能省的时间，独立于主批取证额度。
+
+## 从设计到有限模拟，从需求到步数保证
+
+- [第十八期入口](scripts/refine.mjs)用[独立设计](experiments/refinement/design.json)检查粗状态上的允许转移。[模拟检查](src/refinement/simulation.mjs)处理声明域、正常前缀、反例、效果和进度，设计之外的语义交给适配器。
+- [历史解释器](experiments/refinement/history.mjs)从已封存的语句产生细状态转移。[原类复验](experiments/refinement/native.mjs)把隔离执行与模型分开记录。
+- [保留要求](experiments/refinement/retention.json)只指定事件和作用域。[反向距离和投影](experiments/refinement/retention.mjs)求安全步数和最少观察，另查编辑次数的归纳界。参见[推导](docs/refinement.md)与[结果](experiments/refinement/report.md)。

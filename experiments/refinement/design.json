@@ -1,0 +1,42 @@
+{
+  "format": "sbs.coarse-history/1",
+  "initial": "alone",
+  "states": {
+    "alone": { "canUndo": false, "canRedo": false },
+    "front": { "canUndo": false, "canRedo": true },
+    "middle": { "canUndo": true, "canRedo": true },
+    "back": { "canUndo": true, "canRedo": false }
+  },
+  "actions": {
+    "undo": {
+      "alone": ["blocked", "alone"],
+      "front": ["blocked", "front"],
+      "middle": ["ok", "front", "middle"],
+      "back": ["ok", "front", "middle"]
+    },
+    "redo": {
+      "alone": ["blocked", "alone"],
+      "front": ["ok", "middle", "back"],
+      "middle": ["ok", "middle", "back"],
+      "back": ["blocked", "back"]
+    },
+    "edit": {
+      "alone": ["ok", "back"],
+      "front": ["ok", "back"],
+      "middle": ["ok", "back"],
+      "back": ["ok", "back"]
+    },
+    "refresh": {
+      "alone": ["ok", "alone"],
+      "front": ["ok", "front"],
+      "middle": ["ok", "middle"],
+      "back": ["ok", "back"]
+    }
+  },
+  "environment": {
+    "normal": { "onEnabled": "normal", "events": [] },
+    "fail": { "onEnabled": "throw-preserve", "events": [] },
+    "notifyFail": { "onEnabled": "throw-preserve", "events": [] }
+  },
+  "progress": { "action": "undo", "environment": "normal", "while": "canUndo" }
+}

@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第十八期 · 四个状态能约束实现吗，最早的快照能保多少步](experiments/refinement/report.md)** · [从设计开始](experiments/refinement/design.json) · [从一条需求开始](experiments/refinement/retention.json) · [数学推导](docs/refinement.md)
 - **[第十七期 · 什么值得重跑，什么可以重算](experiments/assurance/report.md)** · [逻辑身份、观察与安全条件](docs/assurance.md) · [修改要求](experiments/assurance/contracts/README.md)
 - [六层设计方向](experiments/observation-certificates/DESIGN-DIRECTION.md) · [观测、组合与证书研究](experiments/observation-certificates/README.md)
 - **[第十六期 · 操作失败，能直接再来一次吗](experiments/retry/report.md)** · [交互页 · 失败之后怎样继续](experiments/retry/explorer/index.html) · [重试条件、同构和恢复长度证明](docs/retry.md) · [可改动的验收约束](experiments/retry/contracts/)
@@ -31,6 +32,17 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 先给出设计，或只给一条需求
+
+在 Node.js 24 或以上版本中运行下面的命令。两条命令用同一份 Storybook 源码证据，分别从不同的问题出发。
+
+```sh
+node scripts/refine.mjs --all
+node experiments/refinement/retention.mjs
+```
+
+第一条检查三个版本的受限模型是否符合独立设计的导航操作，并复核原类记录。它分开报告正常、抛错和已经产生外部作用的路径。第二条只问容量何时会淘汰最早的快照，反推最短反例、所有动作组合的步数保证和足够的观察字段。见[实验与可复验范围](experiments/refinement/report.md)。
 
 ## 先看一条保证有多少证据
 

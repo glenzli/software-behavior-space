@@ -1,0 +1,12 @@
+{
+  "format": "sbs.retention/1",
+  "requirement": "在每个允许的动作之后，历史最早的一项仍未被容量策略淘汰。",
+  "forbid": "evicted",
+  "environment": "normal",
+  "horizons": [1, 20, 49, 50, 100],
+  "profiles": {
+    "editing": ["undo", "redo", "edit", "metadata", "keys"],
+    "navigation": ["undo", "redo", "metadata", "keys"]
+  },
+  "features": ["n", "i", "canUndo", "canRedo"]
+}
