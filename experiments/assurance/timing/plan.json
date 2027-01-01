@@ -1,0 +1,154 @@
+{
+  "format": "sbs.assurance.writer-timing.plan/1",
+  "anchors": {
+    "plan": "5316a5397b2aa4335b167982633e54de3e613e9bc9ddb62ba56490cc61ae67f4",
+    "run": "4e5ab9deb77890c2c76ea7c06e7cc463285d3e2af34c1d04d351a23f04f4648d",
+    "audit": "1e70c4204203355aefb8b94e8786acdde62d7f7922729e623f58e7b767bf18f1"
+  },
+  "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+  "measureProgram": "97321c7f7fcf99afc9307070d0b99d8d8c1b4bacd334707b3a17c7ca2aa5c371",
+  "sourceExecution": {
+    "adapter": {
+      "experiments/assurance/writer/adapter.mjs": "46fb61ed1b224018eff7660261f940dd53fc22a0087920e74d7409a479d9731f",
+      "experiments/assurance/writer/native.mjs": "ee3c5d7b81dd93285f4b6abfb12a60f6777dc60fc6dc8f36f2067536151eebc4",
+      "experiments/assurance/writer/probe.rs": "4d2561d6c787f067ff6c837627823c6a73e01d445aa95d4efb180ba47373215a",
+      "experiments/assurance/writer/source.mjs": "a80c17e94d7b16a913bd180a4c8d737295f4084edd24159a0cfbd90be9dea2e9",
+      "experiments/compile/rust/parser.mjs": "60417558894cd2ee3da76c22f8c286b12c43a374924e6306a5d2cf7f7ff62ee6"
+    },
+    "node": "24.13.0",
+    "v8": "13.6.233.17-node.37",
+    "platform": "darwin",
+    "arch": "arm64",
+    "binding": {
+      "rust": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "sqlite": "3.54.0",
+      "system": "26A434",
+      "arch": "arm64",
+      "platform": "darwin",
+      "dependencies": {
+        "librusqlite-d9430c5c69198595.rlib": "9c3fc10eab22f9c3d3b02b066a77da2d24d93c4afa1d278fa5ef4f05cedf2e01",
+        "libbitflags-613ce62ebb9e635b.rlib": "c58eb39221c1415df577a2dc63dd5d32bea82226d3ac14e836e63c0f706571ed",
+        "libfallible_iterator-6dda69686e04b20b.rlib": "0e5b986a7c6371c4b7827cc05e21216aa4e01d36fecdda11c79ea537429e9708",
+        "libfallible_streaming_iterator-4f18fcfd8fdbe4cb.rlib": "19f646660eefa36b2066700e90eda55f155662b0f6d08ad43fcc31d355406476",
+        "libhashbrown-33eec884acb2f6e3.rlib": "a2e81753961ffa381141988fd28065fce59443e7ce1ee5cccfbdf2715549da97",
+        "libhashlink-fbe0395a76eb47e9.rlib": "b4eccf9576127aea5b3005fec210239c7f64cf24c5f98fbb36c08abf70ee0c26",
+        "liblibsqlite3_sys-ff122afd720d721a.rlib": "0797e6b6362a9e4c71402bbf6c07037ddf59e733f1eaeae29e3621e7f4f611d1",
+        "libsmallvec-0b5414891b03801e.rlib": "a4b13ca4570ac60effa7bad78e7a33fa73670ab02ffd1daad88d520434b6aa34",
+        "libfoldhash-0a9f384c68612dcb.rlib": "c1dc788dfe015806eb165f254c2f5680e2ffd8b946b2376fb5f79ce8ef7ba9c0"
+      },
+      "fixture": "4d2561d6c787f067ff6c837627823c6a73e01d445aa95d4efb180ba47373215a",
+      "flags": [
+        "--edition=2024",
+        "codegen-units=1",
+        "debuginfo=0"
+      ]
+    }
+  },
+  "ids": {
+    "selected": [
+      "before_commit",
+      "after_commit",
+      "after_check",
+      "wrong_variant"
+    ],
+    "full": [
+      "normal",
+      "before_send",
+      "before_commit",
+      "after_commit",
+      "wrong_variant",
+      "prior_head",
+      "after_check",
+      "prior_head_no_reply"
+    ]
+  },
+  "inputs": {
+    "normal": {
+      "fault": "none",
+      "race": "none",
+      "variantMatches": true,
+      "attempt": "attempt-normal",
+      "intent": "working-target"
+    },
+    "before_send": {
+      "fault": "before-send",
+      "race": "none",
+      "variantMatches": true,
+      "attempt": "attempt-before_send",
+      "intent": "working-target"
+    },
+    "before_commit": {
+      "fault": "before-commit",
+      "race": "none",
+      "variantMatches": true,
+      "attempt": "attempt-before_commit",
+      "intent": "working-target"
+    },
+    "after_commit": {
+      "fault": "after-commit",
+      "race": "none",
+      "variantMatches": true,
+      "attempt": "attempt-after_commit",
+      "intent": "working-target"
+    },
+    "wrong_variant": {
+      "fault": "none",
+      "race": "none",
+      "variantMatches": false,
+      "attempt": "attempt-wrong_variant",
+      "intent": "working-target"
+    },
+    "prior_head": {
+      "fault": "none",
+      "race": "before-begin",
+      "variantMatches": true,
+      "attempt": "attempt-prior_head",
+      "intent": "working-target"
+    },
+    "after_check": {
+      "fault": "none",
+      "race": "after-check",
+      "variantMatches": true,
+      "attempt": "attempt-after_check",
+      "intent": "working-target"
+    },
+    "prior_head_no_reply": {
+      "fault": "after-decision",
+      "race": "before-begin",
+      "variantMatches": true,
+      "attempt": "attempt-prior_head_no_reply",
+      "intent": "working-target"
+    }
+  },
+  "previous": {
+    "newNs": 997528000,
+    "coldNs": 1010271000
+  },
+  "order": [
+    [
+      "selected",
+      "full"
+    ],
+    [
+      "full",
+      "selected"
+    ],
+    [
+      "selected",
+      "full"
+    ],
+    [
+      "full",
+      "selected"
+    ]
+  ],
+  "scope": {
+    "warmup": "one full untimed-for-estimation calibration, checked against cold observations",
+    "process": "fresh process and SQLite files per sample, one compiled binary shared by every sample",
+    "timing": "process wall clock includes launcher, receipt channels and fixture setup, excluding row parsing and verification",
+    "limit": "single pinned version and local run, finite samples, no assertion about complete workflow speed"
+  },
+  "renderedSha256": "ea7592a07eea72815395f632f76a24b192efc1ca2c607afa7328a0ab288d9c6e",
+  "prepareNs": 510517958,
+  "seal": "a714b6f5bbb8a80a4a02611f57c980005de019a13e1d0427e768d0297811c189"
+}

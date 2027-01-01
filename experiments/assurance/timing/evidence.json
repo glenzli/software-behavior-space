@@ -1,0 +1,1442 @@
+{
+  "format": "sbs.assurance.writer-timing.evidence/1",
+  "plan": "a714b6f5bbb8a80a4a02611f57c980005de019a13e1d0427e768d0297811c189",
+  "compilations": 1,
+  "binarySha256": "de444a0e9ad77bb7c2dd6ee2b04e2fd4cfd257c89f3ca06fd3364a87b88c9bfa",
+  "bindingNs": 423320666,
+  "compileNs": 767730750,
+  "resource": {
+    "start": {
+      "pageouts": 430441,
+      "swapouts": 5327717
+    },
+    "checkpoints": [
+      {
+        "pageouts": 430441,
+        "swapouts": 5327717
+      },
+      {
+        "pageouts": 430441,
+        "swapouts": 5327717
+      },
+      {
+        "pageouts": 430441,
+        "swapouts": 5327717
+      },
+      {
+        "pageouts": 430441,
+        "swapouts": 5327717
+      },
+      {
+        "pageouts": 430441,
+        "swapouts": 5327717
+      },
+      {
+        "pageouts": 430441,
+        "swapouts": 5327717
+      },
+      {
+        "pageouts": 430441,
+        "swapouts": 5327717
+      },
+      {
+        "pageouts": 430441,
+        "swapouts": 5327717
+      },
+      {
+        "pageouts": 430441,
+        "swapouts": 5327717
+      },
+      {
+        "pageouts": 430441,
+        "swapouts": 5327717
+      },
+      {
+        "pageouts": 430441,
+        "swapouts": 5327717
+      }
+    ]
+  },
+  "warmup": {
+    "group": "full",
+    "ids": [
+      "normal",
+      "before_send",
+      "before_commit",
+      "after_commit",
+      "wrong_variant",
+      "prior_head",
+      "after_check",
+      "prior_head_no_reply"
+    ],
+    "sqlite": "3.54.0",
+    "rows": [
+      {
+        "id": "normal",
+        "observed": {
+          "facts": {
+            "received": true,
+            "reply": "ok",
+            "head": "target",
+            "targetCommits": 1,
+            "rivalCommits": 0,
+            "acknowledged": true
+          },
+          "events": [
+            "receive",
+            "begin",
+            "variant-check",
+            "head-check",
+            "target-commit",
+            "reply-ok"
+          ]
+        }
+      },
+      {
+        "id": "before_send",
+        "observed": {
+          "facts": {
+            "received": false,
+            "reply": "actor-unavailable",
+            "head": "old",
+            "targetCommits": 0,
+            "rivalCommits": 0,
+            "acknowledged": false
+          },
+          "events": [
+            "send-closed"
+          ]
+        }
+      },
+      {
+        "id": "before_commit",
+        "observed": {
+          "facts": {
+            "received": true,
+            "reply": "actor-unavailable",
+            "head": "old",
+            "targetCommits": 0,
+            "rivalCommits": 0,
+            "acknowledged": false
+          },
+          "events": [
+            "receive",
+            "begin",
+            "variant-check",
+            "head-check",
+            "target-staged",
+            "drop-before-commit",
+            "reply-lost"
+          ]
+        }
+      },
+      {
+        "id": "after_commit",
+        "observed": {
+          "facts": {
+            "received": true,
+            "reply": "actor-unavailable",
+            "head": "target",
+            "targetCommits": 1,
+            "rivalCommits": 0,
+            "acknowledged": false
+          },
+          "events": [
+            "receive",
+            "begin",
+            "variant-check",
+            "head-check",
+            "target-commit",
+            "drop-after-decision",
+            "reply-lost"
+          ]
+        }
+      },
+      {
+        "id": "wrong_variant",
+        "observed": {
+          "facts": {
+            "received": true,
+            "reply": "variant-conflict",
+            "head": "old",
+            "targetCommits": 0,
+            "rivalCommits": 0,
+            "acknowledged": false
+          },
+          "events": [
+            "receive",
+            "begin",
+            "variant-check",
+            "reply-error"
+          ]
+        }
+      },
+      {
+        "id": "prior_head",
+        "observed": {
+          "facts": {
+            "received": true,
+            "reply": "head-conflict",
+            "head": "rival",
+            "targetCommits": 0,
+            "rivalCommits": 1,
+            "acknowledged": false
+          },
+          "events": [
+            "rival-commit",
+            "receive",
+            "begin",
+            "variant-check",
+            "head-check",
+            "reply-error"
+          ]
+        }
+      },
+      {
+        "id": "after_check",
+        "observed": {
+          "facts": {
+            "received": true,
+            "reply": "ok",
+            "head": "target",
+            "targetCommits": 1,
+            "rivalCommits": 0,
+            "acknowledged": true
+          },
+          "events": [
+            "receive",
+            "begin",
+            "variant-check",
+            "head-check",
+            "rival-busy",
+            "target-commit",
+            "reply-ok",
+            "rival-head-conflict"
+          ]
+        }
+      },
+      {
+        "id": "prior_head_no_reply",
+        "observed": {
+          "facts": {
+            "received": true,
+            "reply": "actor-unavailable",
+            "head": "rival",
+            "targetCommits": 0,
+            "rivalCommits": 1,
+            "acknowledged": false
+          },
+          "events": [
+            "rival-commit",
+            "receive",
+            "begin",
+            "variant-check",
+            "head-check",
+            "drop-after-decision",
+            "reply-lost"
+          ]
+        }
+      }
+    ],
+    "processNs": 1290171667,
+    "checkNs": 218875
+  },
+  "pairs": [
+    [
+      {
+        "group": "selected",
+        "ids": [
+          "before_commit",
+          "after_commit",
+          "after_check",
+          "wrong_variant"
+        ],
+        "sqlite": "3.54.0",
+        "rows": [
+          {
+            "id": "before_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-staged",
+                "drop-before-commit",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "after_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-commit",
+                "drop-after-decision",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "after_check",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "ok",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": true
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "rival-busy",
+                "target-commit",
+                "reply-ok",
+                "rival-head-conflict"
+              ]
+            }
+          },
+          {
+            "id": "wrong_variant",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "variant-conflict",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "reply-error"
+              ]
+            }
+          }
+        ],
+        "processNs": 38121958,
+        "checkNs": 85375
+      },
+      {
+        "group": "full",
+        "ids": [
+          "normal",
+          "before_send",
+          "before_commit",
+          "after_commit",
+          "wrong_variant",
+          "prior_head",
+          "after_check",
+          "prior_head_no_reply"
+        ],
+        "sqlite": "3.54.0",
+        "rows": [
+          {
+            "id": "normal",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "ok",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": true
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-commit",
+                "reply-ok"
+              ]
+            }
+          },
+          {
+            "id": "before_send",
+            "observed": {
+              "facts": {
+                "received": false,
+                "reply": "actor-unavailable",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "send-closed"
+              ]
+            }
+          },
+          {
+            "id": "before_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-staged",
+                "drop-before-commit",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "after_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-commit",
+                "drop-after-decision",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "wrong_variant",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "variant-conflict",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "reply-error"
+              ]
+            }
+          },
+          {
+            "id": "prior_head",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "head-conflict",
+                "head": "rival",
+                "targetCommits": 0,
+                "rivalCommits": 1,
+                "acknowledged": false
+              },
+              "events": [
+                "rival-commit",
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "reply-error"
+              ]
+            }
+          },
+          {
+            "id": "after_check",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "ok",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": true
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "rival-busy",
+                "target-commit",
+                "reply-ok",
+                "rival-head-conflict"
+              ]
+            }
+          },
+          {
+            "id": "prior_head_no_reply",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "rival",
+                "targetCommits": 0,
+                "rivalCommits": 1,
+                "acknowledged": false
+              },
+              "events": [
+                "rival-commit",
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "drop-after-decision",
+                "reply-lost"
+              ]
+            }
+          }
+        ],
+        "processNs": 69333375,
+        "checkNs": 83917
+      }
+    ],
+    [
+      {
+        "group": "full",
+        "ids": [
+          "normal",
+          "before_send",
+          "before_commit",
+          "after_commit",
+          "wrong_variant",
+          "prior_head",
+          "after_check",
+          "prior_head_no_reply"
+        ],
+        "sqlite": "3.54.0",
+        "rows": [
+          {
+            "id": "normal",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "ok",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": true
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-commit",
+                "reply-ok"
+              ]
+            }
+          },
+          {
+            "id": "before_send",
+            "observed": {
+              "facts": {
+                "received": false,
+                "reply": "actor-unavailable",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "send-closed"
+              ]
+            }
+          },
+          {
+            "id": "before_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-staged",
+                "drop-before-commit",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "after_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-commit",
+                "drop-after-decision",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "wrong_variant",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "variant-conflict",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "reply-error"
+              ]
+            }
+          },
+          {
+            "id": "prior_head",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "head-conflict",
+                "head": "rival",
+                "targetCommits": 0,
+                "rivalCommits": 1,
+                "acknowledged": false
+              },
+              "events": [
+                "rival-commit",
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "reply-error"
+              ]
+            }
+          },
+          {
+            "id": "after_check",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "ok",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": true
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "rival-busy",
+                "target-commit",
+                "reply-ok",
+                "rival-head-conflict"
+              ]
+            }
+          },
+          {
+            "id": "prior_head_no_reply",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "rival",
+                "targetCommits": 0,
+                "rivalCommits": 1,
+                "acknowledged": false
+              },
+              "events": [
+                "rival-commit",
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "drop-after-decision",
+                "reply-lost"
+              ]
+            }
+          }
+        ],
+        "processNs": 70907916,
+        "checkNs": 79625
+      },
+      {
+        "group": "selected",
+        "ids": [
+          "before_commit",
+          "after_commit",
+          "after_check",
+          "wrong_variant"
+        ],
+        "sqlite": "3.54.0",
+        "rows": [
+          {
+            "id": "before_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-staged",
+                "drop-before-commit",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "after_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-commit",
+                "drop-after-decision",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "after_check",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "ok",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": true
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "rival-busy",
+                "target-commit",
+                "reply-ok",
+                "rival-head-conflict"
+              ]
+            }
+          },
+          {
+            "id": "wrong_variant",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "variant-conflict",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "reply-error"
+              ]
+            }
+          }
+        ],
+        "processNs": 34235500,
+        "checkNs": 67584
+      }
+    ],
+    [
+      {
+        "group": "selected",
+        "ids": [
+          "before_commit",
+          "after_commit",
+          "after_check",
+          "wrong_variant"
+        ],
+        "sqlite": "3.54.0",
+        "rows": [
+          {
+            "id": "before_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-staged",
+                "drop-before-commit",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "after_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-commit",
+                "drop-after-decision",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "after_check",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "ok",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": true
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "rival-busy",
+                "target-commit",
+                "reply-ok",
+                "rival-head-conflict"
+              ]
+            }
+          },
+          {
+            "id": "wrong_variant",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "variant-conflict",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "reply-error"
+              ]
+            }
+          }
+        ],
+        "processNs": 35046333,
+        "checkNs": 89625
+      },
+      {
+        "group": "full",
+        "ids": [
+          "normal",
+          "before_send",
+          "before_commit",
+          "after_commit",
+          "wrong_variant",
+          "prior_head",
+          "after_check",
+          "prior_head_no_reply"
+        ],
+        "sqlite": "3.54.0",
+        "rows": [
+          {
+            "id": "normal",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "ok",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": true
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-commit",
+                "reply-ok"
+              ]
+            }
+          },
+          {
+            "id": "before_send",
+            "observed": {
+              "facts": {
+                "received": false,
+                "reply": "actor-unavailable",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "send-closed"
+              ]
+            }
+          },
+          {
+            "id": "before_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-staged",
+                "drop-before-commit",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "after_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-commit",
+                "drop-after-decision",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "wrong_variant",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "variant-conflict",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "reply-error"
+              ]
+            }
+          },
+          {
+            "id": "prior_head",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "head-conflict",
+                "head": "rival",
+                "targetCommits": 0,
+                "rivalCommits": 1,
+                "acknowledged": false
+              },
+              "events": [
+                "rival-commit",
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "reply-error"
+              ]
+            }
+          },
+          {
+            "id": "after_check",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "ok",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": true
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "rival-busy",
+                "target-commit",
+                "reply-ok",
+                "rival-head-conflict"
+              ]
+            }
+          },
+          {
+            "id": "prior_head_no_reply",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "rival",
+                "targetCommits": 0,
+                "rivalCommits": 1,
+                "acknowledged": false
+              },
+              "events": [
+                "rival-commit",
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "drop-after-decision",
+                "reply-lost"
+              ]
+            }
+          }
+        ],
+        "processNs": 65977417,
+        "checkNs": 86333
+      }
+    ],
+    [
+      {
+        "group": "full",
+        "ids": [
+          "normal",
+          "before_send",
+          "before_commit",
+          "after_commit",
+          "wrong_variant",
+          "prior_head",
+          "after_check",
+          "prior_head_no_reply"
+        ],
+        "sqlite": "3.54.0",
+        "rows": [
+          {
+            "id": "normal",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "ok",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": true
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-commit",
+                "reply-ok"
+              ]
+            }
+          },
+          {
+            "id": "before_send",
+            "observed": {
+              "facts": {
+                "received": false,
+                "reply": "actor-unavailable",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "send-closed"
+              ]
+            }
+          },
+          {
+            "id": "before_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-staged",
+                "drop-before-commit",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "after_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-commit",
+                "drop-after-decision",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "wrong_variant",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "variant-conflict",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "reply-error"
+              ]
+            }
+          },
+          {
+            "id": "prior_head",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "head-conflict",
+                "head": "rival",
+                "targetCommits": 0,
+                "rivalCommits": 1,
+                "acknowledged": false
+              },
+              "events": [
+                "rival-commit",
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "reply-error"
+              ]
+            }
+          },
+          {
+            "id": "after_check",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "ok",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": true
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "rival-busy",
+                "target-commit",
+                "reply-ok",
+                "rival-head-conflict"
+              ]
+            }
+          },
+          {
+            "id": "prior_head_no_reply",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "rival",
+                "targetCommits": 0,
+                "rivalCommits": 1,
+                "acknowledged": false
+              },
+              "events": [
+                "rival-commit",
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "drop-after-decision",
+                "reply-lost"
+              ]
+            }
+          }
+        ],
+        "processNs": 67338292,
+        "checkNs": 69209
+      },
+      {
+        "group": "selected",
+        "ids": [
+          "before_commit",
+          "after_commit",
+          "after_check",
+          "wrong_variant"
+        ],
+        "sqlite": "3.54.0",
+        "rows": [
+          {
+            "id": "before_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-staged",
+                "drop-before-commit",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "after_commit",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "actor-unavailable",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "target-commit",
+                "drop-after-decision",
+                "reply-lost"
+              ]
+            }
+          },
+          {
+            "id": "after_check",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "ok",
+                "head": "target",
+                "targetCommits": 1,
+                "rivalCommits": 0,
+                "acknowledged": true
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "head-check",
+                "rival-busy",
+                "target-commit",
+                "reply-ok",
+                "rival-head-conflict"
+              ]
+            }
+          },
+          {
+            "id": "wrong_variant",
+            "observed": {
+              "facts": {
+                "received": true,
+                "reply": "variant-conflict",
+                "head": "old",
+                "targetCommits": 0,
+                "rivalCommits": 0,
+                "acknowledged": false
+              },
+              "events": [
+                "receive",
+                "begin",
+                "variant-check",
+                "reply-error"
+              ]
+            }
+          }
+        ],
+        "processNs": 38728750,
+        "checkNs": 55083
+      }
+    ]
+  ],
+  "summary": {
+    "pairsMs": [
+      {
+        "number": 1,
+        "order": [
+          "selected",
+          "full"
+        ],
+        "selected": 38.122,
+        "full": 69.333,
+        "selectedSavings": 31.211
+      },
+      {
+        "number": 2,
+        "order": [
+          "full",
+          "selected"
+        ],
+        "selected": 34.236,
+        "full": 70.908,
+        "selectedSavings": 36.672
+      },
+      {
+        "number": 3,
+        "order": [
+          "selected",
+          "full"
+        ],
+        "selected": 35.046,
+        "full": 65.977,
+        "selectedSavings": 30.931
+      },
+      {
+        "number": 4,
+        "order": [
+          "full",
+          "selected"
+        ],
+        "selected": 38.729,
+        "full": 67.338,
+        "selectedSavings": 28.61
+      }
+    ],
+    "mediansMs": {
+      "selected": 36.584,
+      "full": 68.336,
+      "pairedSavings": 31.071
+    },
+    "medianRuntimesDifferencePercent": 46.46,
+    "selectedFasterPairs": 4
+  },
+  "seal": "e1cc8624c095b9abec61cb5a3753eb245116e91eff28c6ccd2f225561cf38995"
+}

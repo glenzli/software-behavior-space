@@ -4,6 +4,8 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第十七期 · 什么值得重跑，什么可以重算](experiments/assurance/report.md)** · [逻辑身份、观察与安全条件](docs/assurance.md) · [修改要求](experiments/assurance/contracts/README.md)
+- [六层设计方向](experiments/observation-certificates/DESIGN-DIRECTION.md) · [观测、组合与证书研究](experiments/observation-certificates/README.md)
 - **[第十六期 · 操作失败，能直接再来一次吗](experiments/retry/report.md)** · [交互页 · 失败之后怎样继续](experiments/retry/explorer/index.html) · [重试条件、同构和恢复长度证明](docs/retry.md) · [可改动的验收约束](experiments/retry/contracts/)
 - **[第十五期 · 从存储状态到行为判断](experiments/compile/report.md)** · [交互页 · 哪一位不能丢](experiments/compile/explorer/index.html) · [约束编译、动作关系与取商](docs/compilation.md)
 - **[第十四期 · 在运行新版之前选测试](experiments/prospective/report.md)** · [逐项对照 · 这一次能省吗](experiments/prospective/explorer/index.html) · [跳过执行的条件与最小测试集](docs/prospective.md)
@@ -29,6 +31,17 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 先跑一次行为验收
+
+用 Node.js 24 或以上版本，在仓库根目录运行
+
+```sh
+node experiments/assurance/metrics.mjs
+node scripts/assure.mjs check writer
+```
+
+第一条命令从已封存的证据重算选测命中与成本。第二条查看 Shadow 按版本的核对结果，换成 `history` 可查看 Storybook 的撤销历史。查看每个场景的预测、实测和判定可用 `node scripts/assure.mjs report writer --json`。复验不需要启动应用。重新采集要有对应的源码和工具链，详见[实验报告](experiments/assurance/report.md)。
 
 ## 出错之后，怎样决定下一步
 

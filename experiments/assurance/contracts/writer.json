@@ -1,0 +1,36 @@
+{
+  "format": "sbs.assurance/1",
+  "observe": ["fact.reply"],
+  "rules": [
+    {
+      "id": "unavailable_means_unwritten",
+      "weight": 100,
+      "when": ["eq", ["var", "fact.reply"], ["lit", "actor-unavailable"]],
+      "require": ["eq", ["var", "fact.targetCommits"], ["lit", 0]]
+    },
+    {
+      "id": "ack_matches_publication",
+      "weight": 85,
+      "when": ["eq", ["var", "fact.reply"], ["lit", "ok"]],
+      "require": ["and", ["var", "fact.acknowledged"], ["and", ["eq", ["var", "fact.targetCommits"], ["lit", 1]], ["eq", ["var", "fact.head"], ["lit", "target"]]]]
+    },
+    {
+      "id": "shared_head_single_winner",
+      "weight": 80,
+      "when": ["and", ["and", ["ne", ["var", "input.race"], ["lit", "none"]], ["var", "input.variantMatches"]], ["eq", ["var", "input.fault"], ["lit", "none"]]],
+      "require": ["eq", ["add", ["var", "fact.targetCommits"], ["var", "fact.rivalCommits"]], ["lit", 1]]
+    },
+    {
+      "id": "race_has_semantic_outcome",
+      "weight": 95,
+      "when": ["and", ["and", ["ne", ["var", "input.race"], ["lit", "none"]], ["var", "input.variantMatches"]], ["eq", ["var", "input.fault"], ["lit", "none"]]],
+      "require": ["or", ["eq", ["var", "fact.reply"], ["lit", "ok"]], ["eq", ["var", "fact.reply"], ["lit", "head-conflict"]]]
+    },
+    {
+      "id": "reject_wrong_variant",
+      "weight": 75,
+      "when": ["not", ["var", "input.variantMatches"]],
+      "require": ["and", ["not", ["var", "fact.acknowledged"]], ["eq", ["var", "fact.targetCommits"], ["lit", 0]]]
+    }
+  ]
+}

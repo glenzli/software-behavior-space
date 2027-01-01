@@ -128,3 +128,11 @@
 - [工作线程对照](experiments/retry/shadow/worker/cli.mjs)检查异常经过字符串转换后还保留了什么。[目录库提取](experiments/retry/catalog/extract.mjs)定位 Rust 中的提交和回执顺序，[版本模型](experiments/retry/catalog/model.mjs)给出重试关系。
 - [跨层补测](experiments/retry/shadow/cross/cli.mjs)跟进空错误消息分支，把工作线程返回值、回执是否被接受和控制器发布的状态消息逐条对应，保留[五条轨迹](experiments/retry/shadow/cross/evidence.json)。
 - [独立命令](experiments/retry/cli.mjs)读取模型和声明。[离线复验](experiments/retry/check.mjs)核对存档、判定和反例，[单测](test/retry.test.mjs)覆盖缺失前提、未配对回调与错误复用。[交互页生成器](experiments/retry/explorer/build.mjs)从复算后的证据生成[本地页面](experiments/retry/explorer/index.html)。
+
+## 从约束生成探针并跟踪证据
+
+- [第十七期入口](scripts/assure.mjs)按[协议](experiments/assurance/protocol.md)连接固定版本、独立[验收条件](experiments/assurance/contracts/README.md)、选测、实际执行和冷对照。原有 `scripts/sbs.mjs` 与 `package.json` 是第十四期归档的字节依赖。
+- [有限行与检查](src/assurance/model.mjs)调用第十五期的类型推断和第十六期的逐点求值。[选择器](src/assurance/select.mjs)处理同观察下的相反判定、变更和预算。[计划与证据](src/assurance/archive.mjs)记录哪些行可继续使用，以及原件和预测在哪里分开。
+- [历史前端](experiments/assurance/history/syntax.mjs)、[模型](experiments/assurance/history/model.mjs)和[原类入口](experiments/assurance/history/adapter.mjs)独立于 [Rust 源码提取](experiments/assurance/writer/source.mjs)、[消息与事务判定](experiments/assurance/writer/adapter.mjs)及[原件驱动](experiments/assurance/writer/probe.rs)。每条路径都保留有序事件与结束事实。
+- [观察复验](experiments/assurance/observation/check.py)将受限分类问题交给[已验收的有限关系检查器](experiments/observation-certificates/generic-query/core.py)。[条件与证明](docs/assurance.md)讨论切点、晚到写入和何时能把一条保证延至任意有限步。[实验报告](experiments/assurance/report.md)列出实际计数和未覆盖情形。
+- [选测对照](experiments/assurance/metrics.mjs)从封存的实际轨迹复算固定顺序、均匀抽样与约束指导的差异。[在途写入](experiments/assurance/overlap/notes.md)与[配对计时](experiments/assurance/timing/notes.md)分别检查重试条件和编译后选测能省的时间，独立于主批取证额度。

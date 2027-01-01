@@ -1,0 +1,36 @@
+{
+  "format": "sbs.assurance/1",
+  "observe": ["fact.push", "fact.beforeCanRedo"],
+  "rules": [
+    {
+      "id": "failed_push_preserves_future",
+      "weight": 100,
+      "when": ["and", ["eq", ["var", "fact.push"], ["lit", "throw"]], ["var", "fact.beforeCanRedo"]],
+      "require": ["and", ["var", "fact.canRedoAfterPush"], ["eq", ["var", "fact.redoValue"], ["lit", "future"]]]
+    },
+    {
+      "id": "same_content_preserves_future",
+      "weight": 90,
+      "when": ["and", ["and", ["eq", ["var", "fact.push"], ["lit", "ok"]], ["var", "fact.beforeCanRedo"]], ["ne", ["var", "input.draft"], ["lit", "edit"]]],
+      "require": ["and", ["var", "fact.canRedoAfterPush"], ["eq", ["var", "fact.redoValue"], ["lit", "future"]]]
+    },
+    {
+      "id": "successful_edit_forks",
+      "weight": 55,
+      "when": ["and", ["eq", ["var", "fact.push"], ["lit", "ok"]], ["eq", ["var", "input.draft"], ["lit", "edit"]]],
+      "require": ["and", ["not", ["var", "fact.canRedoAfterPush"]], ["eq", ["var", "fact.currentValue"], ["lit", "edited"]]]
+    },
+    {
+      "id": "failed_push_preserves_cursor",
+      "weight": 60,
+      "when": ["eq", ["var", "fact.push"], ["lit", "throw"]],
+      "require": ["eq", ["var", "fact.cursorAfterPush"], ["if", ["eq", ["var", "input.prefix"], ["lit", "rewound"]], ["lit", 1], ["lit", 2]]]
+    },
+    {
+      "id": "failed_push_is_silent",
+      "weight": 65,
+      "when": ["eq", ["var", "fact.push"], ["lit", "throw"]],
+      "require": ["eq", ["var", "fact.noticeCount"], ["lit", 0]]
+    }
+  ]
+}

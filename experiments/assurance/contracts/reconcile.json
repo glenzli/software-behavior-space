@@ -1,0 +1,24 @@
+{
+  "format": "sbs.assurance/1",
+  "observe": ["fact.reply", "fact.received", "fact.acknowledged"],
+  "rules": [
+    {
+      "id": "unavailable_means_unwritten",
+      "weight": 100,
+      "when": ["eq", ["var", "fact.reply"], ["lit", "actor-unavailable"]],
+      "require": ["eq", ["var", "fact.targetCommits"], ["lit", 0]]
+    },
+    {
+      "id": "never_consumed_means_unwritten",
+      "weight": 95,
+      "when": ["and", ["eq", ["var", "fact.reply"], ["lit", "actor-unavailable"]], ["not", ["var", "fact.received"]]],
+      "require": ["eq", ["var", "fact.targetCommits"], ["lit", 0]]
+    },
+    {
+      "id": "unavailable_has_no_checked_receipt",
+      "weight": 75,
+      "when": ["eq", ["var", "fact.reply"], ["lit", "actor-unavailable"]],
+      "require": ["not", ["var", "fact.acknowledged"]]
+    }
+  ]
+}

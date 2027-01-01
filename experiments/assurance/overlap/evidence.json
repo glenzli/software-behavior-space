@@ -1,0 +1,164 @@
+{
+  "format": "sbs.assurance.overlap.evidence/1",
+  "plan": "59d0ca6f91fd3987893ea4c9cc5a156c66f1bb438b6968a6db62a4af63905bb9",
+  "rows": [
+    {
+      "id": "published-lost",
+      "early": {
+        "head": "old",
+        "aCommits": 0,
+        "bCommits": 0
+      },
+      "aStaged": 1,
+      "aReturnedEarly": false,
+      "first": {
+        "attempt": "A",
+        "intent": "working-target",
+        "expected": "old",
+        "reply": "actor-unavailable",
+        "receipt": null,
+        "acknowledged": false
+      },
+      "afterA": {
+        "head": "A",
+        "aCommits": 1,
+        "bCommits": 0
+      },
+      "second": {
+        "attempt": "B",
+        "intent": "working-target",
+        "expected": "old",
+        "reply": "head-conflict",
+        "receipt": null,
+        "acknowledged": false
+      },
+      "afterB": {
+        "head": "A",
+        "aCommits": 1,
+        "bCommits": 0
+      },
+      "aTrace": [
+        "receive",
+        "begin",
+        "variant-check",
+        "head-check",
+        "target-commit",
+        "drop-after-decision"
+      ],
+      "bTrace": [
+        "receive",
+        "begin",
+        "variant-check",
+        "head-check"
+      ]
+    },
+    {
+      "id": "rollback-lost",
+      "early": {
+        "head": "old",
+        "aCommits": 0,
+        "bCommits": 0
+      },
+      "aStaged": 1,
+      "aReturnedEarly": false,
+      "first": {
+        "attempt": "A",
+        "intent": "working-target",
+        "expected": "old",
+        "reply": "actor-unavailable",
+        "receipt": null,
+        "acknowledged": false
+      },
+      "afterA": {
+        "head": "old",
+        "aCommits": 0,
+        "bCommits": 0
+      },
+      "second": {
+        "attempt": "B",
+        "intent": "working-target",
+        "expected": "old",
+        "reply": "ok",
+        "receipt": "B",
+        "acknowledged": true
+      },
+      "afterB": {
+        "head": "B",
+        "aCommits": 0,
+        "bCommits": 1
+      },
+      "aTrace": [
+        "receive",
+        "begin",
+        "variant-check",
+        "head-check",
+        "target-staged",
+        "drop-before-commit"
+      ],
+      "bTrace": [
+        "receive",
+        "begin",
+        "variant-check",
+        "head-check",
+        "target-commit"
+      ]
+    },
+    {
+      "id": "retargeted",
+      "early": {
+        "head": "old",
+        "aCommits": 0,
+        "bCommits": 0
+      },
+      "aStaged": 1,
+      "aReturnedEarly": false,
+      "first": {
+        "attempt": "A",
+        "intent": "working-target",
+        "expected": "old",
+        "reply": "actor-unavailable",
+        "receipt": null,
+        "acknowledged": false
+      },
+      "afterA": {
+        "head": "A",
+        "aCommits": 1,
+        "bCommits": 0
+      },
+      "second": {
+        "attempt": "B",
+        "intent": "working-target",
+        "expected": "A",
+        "reply": "ok",
+        "receipt": "B",
+        "acknowledged": true
+      },
+      "afterB": {
+        "head": "B",
+        "aCommits": 1,
+        "bCommits": 1
+      },
+      "aTrace": [
+        "receive",
+        "begin",
+        "variant-check",
+        "head-check",
+        "target-commit",
+        "drop-after-decision"
+      ],
+      "bTrace": [
+        "receive",
+        "begin",
+        "variant-check",
+        "head-check",
+        "target-commit"
+      ]
+    }
+  ],
+  "timing": {
+    "stageMs": 312.728083,
+    "compileMs": 603.186708,
+    "nativeMs": 329.35533399999986
+  },
+  "seal": "56ef45916392a33765746a97c46c1799cfe6ba76c2a73ca3758584ec17dbd732"
+}

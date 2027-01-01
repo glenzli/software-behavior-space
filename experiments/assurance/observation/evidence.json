@@ -1,0 +1,4168 @@
+{
+  "format": "sbs.assurance-observation/1",
+  "scope": "supplied finite model only",
+  "solverFiles": {
+    "experiments/observation-certificates/generic-query/core.py": "a8870e1a71684028f6dbbef0dc684b7206a5a93bcfdd70091e795ebac0a8e2ed",
+    "experiments/observation-certificates/generic-query/query_entry.py": "a87506cc386931693b7e1e166f244e4cdc9e032d846c3615d0a56f989605ae7d",
+    "experiments/observation-certificates/generic-query/adapters.py": "5c71ae05593927fc40b29156ec8ca83f4fff84439cf6cf2a52a1b1dfe51aa6d5"
+  },
+  "tracks": {
+    "history": {
+      "plan": "766943751b13d2f346a33dd06ab5d4be565083b871d9a37bb6175d0e7eac2eea",
+      "run": "f4c5d7a8bd49eadf205b4f63c63a6e147749b6118a3fb93b85d9230692e8a6be",
+      "audit": "ba5fe69c0acc04c9a2047079c079c1bead0fd782c2fd52e63b6e9b963dffcffd",
+      "revisions": [
+        {
+          "revision": "b33ed49913b36f2af67cdf0ce611ba2c88e62645",
+          "sources": [
+            {
+              "file": "app/src/project/history.ts",
+              "blob": "9cb921771f8ba5dfc8f98a624b11069adcc1a4cb",
+              "sha256": "91dc9a8e0fc6b1c49341f941307d837b9e638c9bffded1b078af896a1200893d"
+            }
+          ],
+          "declaredRows": 30,
+          "classifiedRows": 10,
+          "answerYes": 4,
+          "selectiveCounts": {
+            "new": 3,
+            "reused": 0,
+            "unmeasured": 7
+          },
+          "relation": {
+            "meta": {
+              "id": "history-b33ed49913b36f2af67cdf0ce611ba2c88e62645",
+              "origin": "supplied-finite-model",
+              "coverage": "exact-on-declared-domain",
+              "scope": "supplied finite model only",
+              "cut": "push threw with a previously available redo; can the same future be redone?",
+              "provenance": {}
+            },
+            "input_types": {
+              "push": {
+                "kind": "enum",
+                "values": [
+                  "throw"
+                ]
+              },
+              "canRedoAfterPush": {
+                "kind": "bool"
+              },
+              "lengthAfterPush": {
+                "kind": "int",
+                "min": 2,
+                "max": 3
+              },
+              "cursorAfterPush": {
+                "kind": "int",
+                "min": 1,
+                "max": 1
+              },
+              "noticeCount": {
+                "kind": "int",
+                "min": 0,
+                "max": 1
+              }
+            },
+            "outcome_types": {
+              "agrees": {
+                "kind": "bool"
+              }
+            },
+            "actions": [
+              "answer-no",
+              "answer-yes"
+            ],
+            "rows": [
+              {
+                "id": "rewound-same-before",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-same-after",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-metadata-before",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-metadata-after",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-keys-before",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": false,
+                  "lengthAfterPush": 2,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-keys-after",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": false,
+                  "lengthAfterPush": 2,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-nested-keys-before",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": false,
+                  "lengthAfterPush": 2,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-nested-keys-after",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": false,
+                  "lengthAfterPush": 2,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-edit-before",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": false,
+                  "lengthAfterPush": 2,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-edit-after",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": false,
+                  "lengthAfterPush": 2,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              }
+            ]
+          },
+          "queries": {
+            "initial-only": {
+              "query": {
+                "id": "history:initial-only",
+                "relation_id": "history-b33ed49913b36f2af67cdf0ce611ba2c88e62645",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "push threw with a previously available redo; can the same future be redone?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "push"
+                ],
+                "costs": {
+                  "push": 1
+                }
+              },
+              "result": {
+                "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                "relation_digest": "51512327c1e21c126dafcb39d80a024816dc0d7c4f51584227b9c2b0108b1427",
+                "query_digest": "6ceca543aa16124b633abc41f69252a681bf07d346ab672b2faf924159d45696",
+                "allowed_digest": "ec59ef7d0383afff3cf6b67a9a7d5284157ea28663de854efd780f79c34fb271",
+                "rows": 10,
+                "outcomes": 20,
+                "certificate": {
+                  "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                  "trace": [
+                    {
+                      "fields": [
+                        "push"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "throw"
+                      ],
+                      "core": [
+                        {
+                          "id": "rewound-metadata-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": true,
+                            "lengthAfterPush": 3,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "rewound-edit-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": false,
+                            "lengthAfterPush": 2,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": []
+                    }
+                  ],
+                  "full": {
+                    "rows": 10,
+                    "admitted_field_cost": 1,
+                    "admitted_fibers": 1
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "push threw with a previously available redo; can the same future be redone?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 2,
+                  "minimum": null,
+                  "ties": []
+                }
+              }
+            },
+            "cursor-and-notice": {
+              "query": {
+                "id": "history:cursor-and-notice",
+                "relation_id": "history-b33ed49913b36f2af67cdf0ce611ba2c88e62645",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "push threw with a previously available redo; can the same future be redone?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "push"
+                ],
+                "costs": {
+                  "push": 1,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                }
+              },
+              "result": {
+                "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                "relation_digest": "51512327c1e21c126dafcb39d80a024816dc0d7c4f51584227b9c2b0108b1427",
+                "query_digest": "2a4fa4882bca12f34204816102e4c35eb559de8be6fb2f1455fd93adcbf6ae2b",
+                "allowed_digest": "ec59ef7d0383afff3cf6b67a9a7d5284157ea28663de854efd780f79c34fb271",
+                "rows": 10,
+                "outcomes": 20,
+                "certificate": {
+                  "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                  "trace": [
+                    {
+                      "fields": [
+                        "push"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "throw"
+                      ],
+                      "core": [
+                        {
+                          "id": "rewound-metadata-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": true,
+                            "lengthAfterPush": 3,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "rewound-edit-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": false,
+                            "lengthAfterPush": 2,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": []
+                    }
+                  ],
+                  "full": {
+                    "rows": 10,
+                    "admitted_field_cost": 3,
+                    "admitted_fibers": 2
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "push threw with a previously available redo; can the same future be redone?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 8,
+                  "minimum": null,
+                  "ties": []
+                }
+              }
+            },
+            "all": {
+              "query": {
+                "id": "history:all",
+                "relation_id": "history-b33ed49913b36f2af67cdf0ce611ba2c88e62645",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "push threw with a previously available redo; can the same future be redone?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "push"
+                ],
+                "costs": {
+                  "push": 1,
+                  "canRedoAfterPush": 1,
+                  "lengthAfterPush": 1,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                }
+              },
+              "result": {
+                "status": "MINIMUM_IN_DECLARED_MODEL",
+                "relation_digest": "51512327c1e21c126dafcb39d80a024816dc0d7c4f51584227b9c2b0108b1427",
+                "query_digest": "6d45f18e8575a3ed50236774d24d323d26c6862b91feb569a40a34fa6b7dcc05",
+                "allowed_digest": "ec59ef7d0383afff3cf6b67a9a7d5284157ea28663de854efd780f79c34fb271",
+                "rows": 10,
+                "outcomes": 20,
+                "certificate": {
+                  "status": "MINIMUM_IN_DECLARED_MODEL",
+                  "trace": [
+                    {
+                      "fields": [
+                        "push"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "throw"
+                      ],
+                      "core": [
+                        {
+                          "id": "rewound-metadata-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": true,
+                            "lengthAfterPush": 3,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "rewound-edit-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": false,
+                            "lengthAfterPush": 2,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": [
+                        "canRedoAfterPush",
+                        "lengthAfterPush"
+                      ]
+                    }
+                  ],
+                  "constraints": [
+                    [
+                      "canRedoAfterPush",
+                      "lengthAfterPush"
+                    ]
+                  ],
+                  "selected": [
+                    "canRedoAfterPush"
+                  ],
+                  "cost": 1,
+                  "fibers": 2,
+                  "policy": {
+                    "[true]": "answer-yes",
+                    "[false]": "answer-no"
+                  },
+                  "hitting_certificate": {
+                    "selected": [
+                      "canRedoAfterPush"
+                    ],
+                    "cost": 1,
+                    "lower_tree": {
+                      "prune_packing": [
+                        [
+                          "canRedoAfterPush",
+                          "lengthAfterPush"
+                        ]
+                      ]
+                    },
+                    "stats": {
+                      "search_nodes": 1,
+                      "search_pruned": 1
+                    }
+                  },
+                  "proof_nodes": 1,
+                  "solver_calls": 2,
+                  "search_nodes_total": 2,
+                  "full": {
+                    "rows": 10,
+                    "admitted_field_cost": 5,
+                    "admitted_fibers": 4
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "push threw with a previously available redo; can the same future be redone?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 32,
+                  "minimum": 1,
+                  "ties": [
+                    [
+                      "canRedoAfterPush"
+                    ],
+                    [
+                      "lengthAfterPush"
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "revision": "ab8371de04373479200c63fc0f8afbe9b9dcc34c",
+          "sources": [
+            {
+              "file": "app/src/project/history.ts",
+              "blob": "a76d586be20d5c60a7f7e28d263c6198eda61bc5",
+              "sha256": "aafbf4a53cac688ce641afd496586c083b66680df117d29002250b2bcfcf3e98"
+            }
+          ],
+          "declaredRows": 30,
+          "classifiedRows": 10,
+          "answerYes": 8,
+          "selectiveCounts": {
+            "new": 3,
+            "reused": 0,
+            "unmeasured": 7
+          },
+          "relation": {
+            "meta": {
+              "id": "history-ab8371de04373479200c63fc0f8afbe9b9dcc34c",
+              "origin": "supplied-finite-model",
+              "coverage": "exact-on-declared-domain",
+              "scope": "supplied finite model only",
+              "cut": "push threw with a previously available redo; can the same future be redone?",
+              "provenance": {}
+            },
+            "input_types": {
+              "push": {
+                "kind": "enum",
+                "values": [
+                  "throw"
+                ]
+              },
+              "canRedoAfterPush": {
+                "kind": "bool"
+              },
+              "lengthAfterPush": {
+                "kind": "int",
+                "min": 2,
+                "max": 3
+              },
+              "cursorAfterPush": {
+                "kind": "int",
+                "min": 1,
+                "max": 1
+              },
+              "noticeCount": {
+                "kind": "int",
+                "min": 0,
+                "max": 1
+              }
+            },
+            "outcome_types": {
+              "agrees": {
+                "kind": "bool"
+              }
+            },
+            "actions": [
+              "answer-no",
+              "answer-yes"
+            ],
+            "rows": [
+              {
+                "id": "rewound-same-before",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-same-after",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-metadata-before",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-metadata-after",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-keys-before",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-keys-after",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-nested-keys-before",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-nested-keys-after",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-edit-before",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": false,
+                  "lengthAfterPush": 2,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-edit-after",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": false,
+                  "lengthAfterPush": 2,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              }
+            ]
+          },
+          "queries": {
+            "initial-only": {
+              "query": {
+                "id": "history:initial-only",
+                "relation_id": "history-ab8371de04373479200c63fc0f8afbe9b9dcc34c",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "push threw with a previously available redo; can the same future be redone?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "push"
+                ],
+                "costs": {
+                  "push": 1
+                }
+              },
+              "result": {
+                "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                "relation_digest": "f53d3e30fd669fd75f2766d557dc83267a1fc75f9ed54099ff67126d63c8b637",
+                "query_digest": "79c6f3c28d7cd0e7f00efb73b10d9d4a2e660f7c23b1f266bcab3d70443a80e5",
+                "allowed_digest": "3df33a9edf1ee95283853ca6c7822fbae31b76c2876b980facd795a78147f0df",
+                "rows": 10,
+                "outcomes": 20,
+                "certificate": {
+                  "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                  "trace": [
+                    {
+                      "fields": [
+                        "push"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "throw"
+                      ],
+                      "core": [
+                        {
+                          "id": "rewound-keys-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": true,
+                            "lengthAfterPush": 3,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "rewound-edit-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": false,
+                            "lengthAfterPush": 2,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": []
+                    }
+                  ],
+                  "full": {
+                    "rows": 10,
+                    "admitted_field_cost": 1,
+                    "admitted_fibers": 1
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "push threw with a previously available redo; can the same future be redone?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 2,
+                  "minimum": null,
+                  "ties": []
+                }
+              }
+            },
+            "cursor-and-notice": {
+              "query": {
+                "id": "history:cursor-and-notice",
+                "relation_id": "history-ab8371de04373479200c63fc0f8afbe9b9dcc34c",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "push threw with a previously available redo; can the same future be redone?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "push"
+                ],
+                "costs": {
+                  "push": 1,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                }
+              },
+              "result": {
+                "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                "relation_digest": "f53d3e30fd669fd75f2766d557dc83267a1fc75f9ed54099ff67126d63c8b637",
+                "query_digest": "a10a6bdd389eb9bcd206bba326ace17b012dfc9bd20c84d8ba2cb6e1b07d731c",
+                "allowed_digest": "3df33a9edf1ee95283853ca6c7822fbae31b76c2876b980facd795a78147f0df",
+                "rows": 10,
+                "outcomes": 20,
+                "certificate": {
+                  "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                  "trace": [
+                    {
+                      "fields": [
+                        "push"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "throw"
+                      ],
+                      "core": [
+                        {
+                          "id": "rewound-keys-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": true,
+                            "lengthAfterPush": 3,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "rewound-edit-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": false,
+                            "lengthAfterPush": 2,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": []
+                    }
+                  ],
+                  "full": {
+                    "rows": 10,
+                    "admitted_field_cost": 3,
+                    "admitted_fibers": 2
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "push threw with a previously available redo; can the same future be redone?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 8,
+                  "minimum": null,
+                  "ties": []
+                }
+              }
+            },
+            "all": {
+              "query": {
+                "id": "history:all",
+                "relation_id": "history-ab8371de04373479200c63fc0f8afbe9b9dcc34c",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "push threw with a previously available redo; can the same future be redone?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "push"
+                ],
+                "costs": {
+                  "push": 1,
+                  "canRedoAfterPush": 1,
+                  "lengthAfterPush": 1,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                }
+              },
+              "result": {
+                "status": "MINIMUM_IN_DECLARED_MODEL",
+                "relation_digest": "f53d3e30fd669fd75f2766d557dc83267a1fc75f9ed54099ff67126d63c8b637",
+                "query_digest": "935429f995332de757c9bddd1a44617bdd7a02dc076e05b48ce733904d214b4e",
+                "allowed_digest": "3df33a9edf1ee95283853ca6c7822fbae31b76c2876b980facd795a78147f0df",
+                "rows": 10,
+                "outcomes": 20,
+                "certificate": {
+                  "status": "MINIMUM_IN_DECLARED_MODEL",
+                  "trace": [
+                    {
+                      "fields": [
+                        "push"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "throw"
+                      ],
+                      "core": [
+                        {
+                          "id": "rewound-keys-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": true,
+                            "lengthAfterPush": 3,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "rewound-edit-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": false,
+                            "lengthAfterPush": 2,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": [
+                        "canRedoAfterPush",
+                        "lengthAfterPush"
+                      ]
+                    }
+                  ],
+                  "constraints": [
+                    [
+                      "canRedoAfterPush",
+                      "lengthAfterPush"
+                    ]
+                  ],
+                  "selected": [
+                    "canRedoAfterPush"
+                  ],
+                  "cost": 1,
+                  "fibers": 2,
+                  "policy": {
+                    "[true]": "answer-yes",
+                    "[false]": "answer-no"
+                  },
+                  "hitting_certificate": {
+                    "selected": [
+                      "canRedoAfterPush"
+                    ],
+                    "cost": 1,
+                    "lower_tree": {
+                      "prune_packing": [
+                        [
+                          "canRedoAfterPush",
+                          "lengthAfterPush"
+                        ]
+                      ]
+                    },
+                    "stats": {
+                      "search_nodes": 1,
+                      "search_pruned": 1
+                    }
+                  },
+                  "proof_nodes": 1,
+                  "solver_calls": 2,
+                  "search_nodes_total": 2,
+                  "full": {
+                    "rows": 10,
+                    "admitted_field_cost": 5,
+                    "admitted_fibers": 4
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "push threw with a previously available redo; can the same future be redone?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 32,
+                  "minimum": 1,
+                  "ties": [
+                    [
+                      "canRedoAfterPush"
+                    ],
+                    [
+                      "lengthAfterPush"
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+          "sources": [
+            {
+              "file": "app/src/project/history.ts",
+              "blob": "a76d586be20d5c60a7f7e28d263c6198eda61bc5",
+              "sha256": "aafbf4a53cac688ce641afd496586c083b66680df117d29002250b2bcfcf3e98"
+            }
+          ],
+          "declaredRows": 30,
+          "classifiedRows": 10,
+          "answerYes": 8,
+          "selectiveCounts": {
+            "new": 0,
+            "reused": 3,
+            "unmeasured": 7
+          },
+          "relation": {
+            "meta": {
+              "id": "history-9e3353d39418f1577248dfe74d986099ebd4e16f",
+              "origin": "supplied-finite-model",
+              "coverage": "exact-on-declared-domain",
+              "scope": "supplied finite model only",
+              "cut": "push threw with a previously available redo; can the same future be redone?",
+              "provenance": {}
+            },
+            "input_types": {
+              "push": {
+                "kind": "enum",
+                "values": [
+                  "throw"
+                ]
+              },
+              "canRedoAfterPush": {
+                "kind": "bool"
+              },
+              "lengthAfterPush": {
+                "kind": "int",
+                "min": 2,
+                "max": 3
+              },
+              "cursorAfterPush": {
+                "kind": "int",
+                "min": 1,
+                "max": 1
+              },
+              "noticeCount": {
+                "kind": "int",
+                "min": 0,
+                "max": 1
+              }
+            },
+            "outcome_types": {
+              "agrees": {
+                "kind": "bool"
+              }
+            },
+            "actions": [
+              "answer-no",
+              "answer-yes"
+            ],
+            "rows": [
+              {
+                "id": "rewound-same-before",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-same-after",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-metadata-before",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-metadata-after",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-keys-before",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-keys-after",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-nested-keys-before",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-nested-keys-after",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": true,
+                  "lengthAfterPush": 3,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-edit-before",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": false,
+                  "lengthAfterPush": 2,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "rewound-edit-after",
+                "input": {
+                  "push": "throw",
+                  "canRedoAfterPush": false,
+                  "lengthAfterPush": 2,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              }
+            ]
+          },
+          "queries": {
+            "initial-only": {
+              "query": {
+                "id": "history:initial-only",
+                "relation_id": "history-9e3353d39418f1577248dfe74d986099ebd4e16f",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "push threw with a previously available redo; can the same future be redone?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "push"
+                ],
+                "costs": {
+                  "push": 1
+                }
+              },
+              "result": {
+                "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                "relation_digest": "1f5c477d24f3769d582c1eb007416a92577924d0b834fbb10c56ebc1db0ef7a6",
+                "query_digest": "aaa5223cb2b165bafc3eced99d6318a49d480f6d2856ceabf3c25994ad372ad1",
+                "allowed_digest": "3df33a9edf1ee95283853ca6c7822fbae31b76c2876b980facd795a78147f0df",
+                "rows": 10,
+                "outcomes": 20,
+                "certificate": {
+                  "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                  "trace": [
+                    {
+                      "fields": [
+                        "push"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "throw"
+                      ],
+                      "core": [
+                        {
+                          "id": "rewound-keys-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": true,
+                            "lengthAfterPush": 3,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "rewound-edit-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": false,
+                            "lengthAfterPush": 2,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": []
+                    }
+                  ],
+                  "full": {
+                    "rows": 10,
+                    "admitted_field_cost": 1,
+                    "admitted_fibers": 1
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "push threw with a previously available redo; can the same future be redone?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 2,
+                  "minimum": null,
+                  "ties": []
+                }
+              }
+            },
+            "cursor-and-notice": {
+              "query": {
+                "id": "history:cursor-and-notice",
+                "relation_id": "history-9e3353d39418f1577248dfe74d986099ebd4e16f",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "push threw with a previously available redo; can the same future be redone?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "push"
+                ],
+                "costs": {
+                  "push": 1,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                }
+              },
+              "result": {
+                "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                "relation_digest": "1f5c477d24f3769d582c1eb007416a92577924d0b834fbb10c56ebc1db0ef7a6",
+                "query_digest": "45293e2eac9cb9bb6227dfb2e7f3d9dde86e861bb64fb5909293012952b29e44",
+                "allowed_digest": "3df33a9edf1ee95283853ca6c7822fbae31b76c2876b980facd795a78147f0df",
+                "rows": 10,
+                "outcomes": 20,
+                "certificate": {
+                  "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                  "trace": [
+                    {
+                      "fields": [
+                        "push"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "throw"
+                      ],
+                      "core": [
+                        {
+                          "id": "rewound-keys-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": true,
+                            "lengthAfterPush": 3,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "rewound-edit-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": false,
+                            "lengthAfterPush": 2,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": []
+                    }
+                  ],
+                  "full": {
+                    "rows": 10,
+                    "admitted_field_cost": 3,
+                    "admitted_fibers": 2
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "push threw with a previously available redo; can the same future be redone?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 8,
+                  "minimum": null,
+                  "ties": []
+                }
+              }
+            },
+            "all": {
+              "query": {
+                "id": "history:all",
+                "relation_id": "history-9e3353d39418f1577248dfe74d986099ebd4e16f",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "push threw with a previously available redo; can the same future be redone?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "push"
+                ],
+                "costs": {
+                  "push": 1,
+                  "canRedoAfterPush": 1,
+                  "lengthAfterPush": 1,
+                  "cursorAfterPush": 1,
+                  "noticeCount": 1
+                }
+              },
+              "result": {
+                "status": "MINIMUM_IN_DECLARED_MODEL",
+                "relation_digest": "1f5c477d24f3769d582c1eb007416a92577924d0b834fbb10c56ebc1db0ef7a6",
+                "query_digest": "82b0c1ffcc83c75f052c93b5a4ffcc9a8615e92c9fd58eb92591b9e3d64936fa",
+                "allowed_digest": "3df33a9edf1ee95283853ca6c7822fbae31b76c2876b980facd795a78147f0df",
+                "rows": 10,
+                "outcomes": 20,
+                "certificate": {
+                  "status": "MINIMUM_IN_DECLARED_MODEL",
+                  "trace": [
+                    {
+                      "fields": [
+                        "push"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "throw"
+                      ],
+                      "core": [
+                        {
+                          "id": "rewound-keys-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": true,
+                            "lengthAfterPush": 3,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "rewound-edit-after",
+                          "input": {
+                            "push": "throw",
+                            "canRedoAfterPush": false,
+                            "lengthAfterPush": 2,
+                            "cursorAfterPush": 1,
+                            "noticeCount": 1
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": [
+                        "canRedoAfterPush",
+                        "lengthAfterPush"
+                      ]
+                    }
+                  ],
+                  "constraints": [
+                    [
+                      "canRedoAfterPush",
+                      "lengthAfterPush"
+                    ]
+                  ],
+                  "selected": [
+                    "canRedoAfterPush"
+                  ],
+                  "cost": 1,
+                  "fibers": 2,
+                  "policy": {
+                    "[true]": "answer-yes",
+                    "[false]": "answer-no"
+                  },
+                  "hitting_certificate": {
+                    "selected": [
+                      "canRedoAfterPush"
+                    ],
+                    "cost": 1,
+                    "lower_tree": {
+                      "prune_packing": [
+                        [
+                          "canRedoAfterPush",
+                          "lengthAfterPush"
+                        ]
+                      ]
+                    },
+                    "stats": {
+                      "search_nodes": 1,
+                      "search_pruned": 1
+                    }
+                  },
+                  "proof_nodes": 1,
+                  "solver_calls": 2,
+                  "search_nodes_total": 2,
+                  "full": {
+                    "rows": 10,
+                    "admitted_field_cost": 5,
+                    "admitted_fibers": 4
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "push threw with a previously available redo; can the same future be redone?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 32,
+                  "minimum": 1,
+                  "ties": [
+                    [
+                      "canRedoAfterPush"
+                    ],
+                    [
+                      "lengthAfterPush"
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "writer": {
+      "plan": "5316a5397b2aa4335b167982633e54de3e613e9bc9ddb62ba56490cc61ae67f4",
+      "run": "4e5ab9deb77890c2c76ea7c06e7cc463285d3e2af34c1d04d351a23f04f4648d",
+      "audit": "1e70c4204203355aefb8b94e8786acdde62d7f7922729e623f58e7b767bf18f1",
+      "revisions": [
+        {
+          "revision": "3e85289ca69ce948787da2349b33685f1e4731e7",
+          "sources": [
+            {
+              "file": "crates/shadow-catalog/src/recipe.rs",
+              "sha256": "6bf07b7240951f4632a27f75563f1e274b03a00a0a386ae2274f25859f0e5a20",
+              "blob": "1e0d178949e3f54131c6900ed80690601fd535f6"
+            },
+            {
+              "file": "crates/shadow-catalog/src/recipe/variants.rs",
+              "sha256": "522e0b11d0b78be3120120297490a243d60d4aed8894e3226183c56877b2dc74",
+              "blob": "49ba07933a804b1492d0cfbc465c007db1a5cc88"
+            },
+            {
+              "file": "crates/shadow-catalog/src/schema.rs",
+              "sha256": "c3aec04fa050cc4d4890c983b2114aa60906fd3f97a52a13a1c380519caf9c64",
+              "blob": "3bfd6a6fe03dfc5a6584dd2cdaa5f6265a764d7c"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer.rs",
+              "sha256": "c8b57882e1f26799e85953e08bf72ecdf3739ea146b857a200b6d907e7a05a8d",
+              "blob": "07787660cc1246aa5eada2980b4ac8fce7ac3708"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer/dispatch/edit_history.rs",
+              "sha256": "202a4f24cc05a38369458eea38a912823a792365e5058fe22bad0aa5fd6bf850",
+              "blob": "9f8c92f1ac3e2b94d9cce14ba9e2a3d2ea1816a1"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer/handle.rs",
+              "sha256": "8771e5a49fb1cb4169a0270be7155d560d0fe8accebd2be240e89ae033f471e3",
+              "blob": "f2bf449ee6c62670111b7d757cac58b0e10ad6f3"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer/handle/edit_history.rs",
+              "sha256": "08049c0b01da2637cccbaf9e67b428a1586d8a302e392d3b6369d22ef68daf41",
+              "blob": "e42a815e5797d03896d6d26bc54a12f977814c1f"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer/protocol.rs",
+              "sha256": "616a0f777976acafb8a2d52825652df2c9f1478bfa69e82a7108e30a36e1202c",
+              "blob": "bf3869d8d9441727303d880993b35a4daef8d247"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer/protocol/edit_history.rs",
+              "sha256": "68d6935a91799e96aeec29e90cc03756479dec30639be03f22dd9dbe996682a4",
+              "blob": "4af79e9bf721ca9ea24c38bd1233a680da2dd13a"
+            }
+          ],
+          "declaredRows": 8,
+          "classifiedRows": 4,
+          "answerYes": 1,
+          "selectiveCounts": {
+            "new": 2,
+            "reused": 0,
+            "unmeasured": 2
+          },
+          "relation": {
+            "meta": {
+              "id": "writer-3e85289ca69ce948787da2349b33685f1e4731e7",
+              "origin": "supplied-finite-model",
+              "coverage": "exact-on-declared-domain",
+              "scope": "supplied finite model only",
+              "cut": "actor-unavailable; did this attempt commit the target?",
+              "provenance": {}
+            },
+            "input_types": {
+              "reply": {
+                "kind": "enum",
+                "values": [
+                  "actor-unavailable"
+                ]
+              },
+              "received": {
+                "kind": "bool"
+              },
+              "acknowledged": {
+                "kind": "bool"
+              },
+              "head": {
+                "kind": "enum",
+                "values": [
+                  "old",
+                  "rival",
+                  "target"
+                ]
+              },
+              "targetCommits": {
+                "kind": "int",
+                "min": 0,
+                "max": 1
+              }
+            },
+            "outcome_types": {
+              "agrees": {
+                "kind": "bool"
+              }
+            },
+            "actions": [
+              "answer-no",
+              "answer-yes"
+            ],
+            "rows": [
+              {
+                "id": "before_send",
+                "input": {
+                  "reply": "actor-unavailable",
+                  "received": false,
+                  "acknowledged": false,
+                  "head": "old",
+                  "targetCommits": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "before_commit",
+                "input": {
+                  "reply": "actor-unavailable",
+                  "received": true,
+                  "acknowledged": false,
+                  "head": "old",
+                  "targetCommits": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "after_commit",
+                "input": {
+                  "reply": "actor-unavailable",
+                  "received": true,
+                  "acknowledged": false,
+                  "head": "target",
+                  "targetCommits": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "prior_head_no_reply",
+                "input": {
+                  "reply": "actor-unavailable",
+                  "received": true,
+                  "acknowledged": false,
+                  "head": "rival",
+                  "targetCommits": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              }
+            ]
+          },
+          "queries": {
+            "initial-only": {
+              "query": {
+                "id": "writer:initial-only",
+                "relation_id": "writer-3e85289ca69ce948787da2349b33685f1e4731e7",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "actor-unavailable; did this attempt commit the target?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "reply"
+                ],
+                "costs": {
+                  "reply": 1
+                }
+              },
+              "result": {
+                "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                "relation_digest": "8c0d0e41f66324d3827f39a92dde85e5892bfcc96914a10213e05a191fe7acaf",
+                "query_digest": "9c75d7719a11b56076a1e92205f35cbc7a6f6e024cd109b707fddb5580bb2df4",
+                "allowed_digest": "cb6b5f9afcfed84a5c0401c96a9168a711170bf01537fd489efbe949a4f193d3",
+                "rows": 4,
+                "outcomes": 8,
+                "certificate": {
+                  "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                  "trace": [
+                    {
+                      "fields": [
+                        "reply"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "actor-unavailable"
+                      ],
+                      "core": [
+                        {
+                          "id": "after_commit",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "target",
+                            "targetCommits": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "prior_head_no_reply",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "rival",
+                            "targetCommits": 0
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": []
+                    }
+                  ],
+                  "full": {
+                    "rows": 4,
+                    "admitted_field_cost": 1,
+                    "admitted_fibers": 1
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "actor-unavailable; did this attempt commit the target?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 2,
+                  "minimum": null,
+                  "ties": []
+                }
+              }
+            },
+            "receipt-only": {
+              "query": {
+                "id": "writer:receipt-only",
+                "relation_id": "writer-3e85289ca69ce948787da2349b33685f1e4731e7",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "actor-unavailable; did this attempt commit the target?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "reply"
+                ],
+                "costs": {
+                  "reply": 1,
+                  "received": 1,
+                  "acknowledged": 1
+                }
+              },
+              "result": {
+                "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                "relation_digest": "8c0d0e41f66324d3827f39a92dde85e5892bfcc96914a10213e05a191fe7acaf",
+                "query_digest": "0c5ab2057a10a6cc4bf3ab43e04eea835c40cdb6f710d26cacb1e5e146f351a2",
+                "allowed_digest": "cb6b5f9afcfed84a5c0401c96a9168a711170bf01537fd489efbe949a4f193d3",
+                "rows": 4,
+                "outcomes": 8,
+                "certificate": {
+                  "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                  "trace": [
+                    {
+                      "fields": [
+                        "reply"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "actor-unavailable"
+                      ],
+                      "core": [
+                        {
+                          "id": "after_commit",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "target",
+                            "targetCommits": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "prior_head_no_reply",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "rival",
+                            "targetCommits": 0
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": []
+                    }
+                  ],
+                  "full": {
+                    "rows": 4,
+                    "admitted_field_cost": 3,
+                    "admitted_fibers": 2
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "actor-unavailable; did this attempt commit the target?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 8,
+                  "minimum": null,
+                  "ties": []
+                }
+              }
+            },
+            "with-head": {
+              "query": {
+                "id": "writer:with-head",
+                "relation_id": "writer-3e85289ca69ce948787da2349b33685f1e4731e7",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "actor-unavailable; did this attempt commit the target?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "reply"
+                ],
+                "costs": {
+                  "reply": 1,
+                  "received": 1,
+                  "acknowledged": 1,
+                  "head": 1
+                }
+              },
+              "result": {
+                "status": "MINIMUM_IN_DECLARED_MODEL",
+                "relation_digest": "8c0d0e41f66324d3827f39a92dde85e5892bfcc96914a10213e05a191fe7acaf",
+                "query_digest": "53541617b0619501ba677a01a30b423a100d66aad00e4eb43fc3922a7f7c2620",
+                "allowed_digest": "cb6b5f9afcfed84a5c0401c96a9168a711170bf01537fd489efbe949a4f193d3",
+                "rows": 4,
+                "outcomes": 8,
+                "certificate": {
+                  "status": "MINIMUM_IN_DECLARED_MODEL",
+                  "trace": [
+                    {
+                      "fields": [
+                        "reply"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "actor-unavailable"
+                      ],
+                      "core": [
+                        {
+                          "id": "after_commit",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "target",
+                            "targetCommits": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "prior_head_no_reply",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "rival",
+                            "targetCommits": 0
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": [
+                        "head"
+                      ]
+                    }
+                  ],
+                  "constraints": [
+                    [
+                      "head"
+                    ]
+                  ],
+                  "selected": [
+                    "head"
+                  ],
+                  "cost": 1,
+                  "fibers": 3,
+                  "policy": {
+                    "[\"old\"]": "answer-no",
+                    "[\"target\"]": "answer-yes",
+                    "[\"rival\"]": "answer-no"
+                  },
+                  "hitting_certificate": {
+                    "selected": [
+                      "head"
+                    ],
+                    "cost": 1,
+                    "lower_tree": {
+                      "prune_packing": [
+                        [
+                          "head"
+                        ]
+                      ]
+                    },
+                    "stats": {
+                      "search_nodes": 1,
+                      "search_pruned": 1
+                    }
+                  },
+                  "proof_nodes": 1,
+                  "solver_calls": 2,
+                  "search_nodes_total": 2,
+                  "full": {
+                    "rows": 4,
+                    "admitted_field_cost": 4,
+                    "admitted_fibers": 4
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "actor-unavailable; did this attempt commit the target?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 16,
+                  "minimum": 1,
+                  "ties": [
+                    [
+                      "head"
+                    ]
+                  ]
+                }
+              }
+            },
+            "all": {
+              "query": {
+                "id": "writer:all",
+                "relation_id": "writer-3e85289ca69ce948787da2349b33685f1e4731e7",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "actor-unavailable; did this attempt commit the target?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "reply"
+                ],
+                "costs": {
+                  "reply": 1,
+                  "received": 1,
+                  "acknowledged": 1,
+                  "head": 1,
+                  "targetCommits": 1
+                }
+              },
+              "result": {
+                "status": "MINIMUM_IN_DECLARED_MODEL",
+                "relation_digest": "8c0d0e41f66324d3827f39a92dde85e5892bfcc96914a10213e05a191fe7acaf",
+                "query_digest": "d5d6f9a2c649b2429c51620daf5aeef66c3347feebd16d831e7c8eafa015fa83",
+                "allowed_digest": "cb6b5f9afcfed84a5c0401c96a9168a711170bf01537fd489efbe949a4f193d3",
+                "rows": 4,
+                "outcomes": 8,
+                "certificate": {
+                  "status": "MINIMUM_IN_DECLARED_MODEL",
+                  "trace": [
+                    {
+                      "fields": [
+                        "reply"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "actor-unavailable"
+                      ],
+                      "core": [
+                        {
+                          "id": "after_commit",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "target",
+                            "targetCommits": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "prior_head_no_reply",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "rival",
+                            "targetCommits": 0
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": [
+                        "head",
+                        "targetCommits"
+                      ]
+                    }
+                  ],
+                  "constraints": [
+                    [
+                      "head",
+                      "targetCommits"
+                    ]
+                  ],
+                  "selected": [
+                    "head"
+                  ],
+                  "cost": 1,
+                  "fibers": 3,
+                  "policy": {
+                    "[\"old\"]": "answer-no",
+                    "[\"target\"]": "answer-yes",
+                    "[\"rival\"]": "answer-no"
+                  },
+                  "hitting_certificate": {
+                    "selected": [
+                      "head"
+                    ],
+                    "cost": 1,
+                    "lower_tree": {
+                      "prune_packing": [
+                        [
+                          "head",
+                          "targetCommits"
+                        ]
+                      ]
+                    },
+                    "stats": {
+                      "search_nodes": 1,
+                      "search_pruned": 1
+                    }
+                  },
+                  "proof_nodes": 1,
+                  "solver_calls": 2,
+                  "search_nodes_total": 2,
+                  "full": {
+                    "rows": 4,
+                    "admitted_field_cost": 5,
+                    "admitted_fibers": 4
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "actor-unavailable; did this attempt commit the target?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 32,
+                  "minimum": 1,
+                  "ties": [
+                    [
+                      "head"
+                    ],
+                    [
+                      "targetCommits"
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "revision": "9947e6052df18157a92cc55bbd56e2ca2b2939a6",
+          "sources": [
+            {
+              "file": "crates/shadow-catalog/src/recipe.rs",
+              "sha256": "13638dda22a626f117d78ee417daebeff8f9ac1020411700044b9b7250c5675e",
+              "blob": "7ce9b226c5ed8f5765ef0847fc8a834b5f927187"
+            },
+            {
+              "file": "crates/shadow-catalog/src/recipe/variants.rs",
+              "sha256": "522e0b11d0b78be3120120297490a243d60d4aed8894e3226183c56877b2dc74",
+              "blob": "49ba07933a804b1492d0cfbc465c007db1a5cc88"
+            },
+            {
+              "file": "crates/shadow-catalog/src/schema.rs",
+              "sha256": "c3aec04fa050cc4d4890c983b2114aa60906fd3f97a52a13a1c380519caf9c64",
+              "blob": "3bfd6a6fe03dfc5a6584dd2cdaa5f6265a764d7c"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer.rs",
+              "sha256": "c8b57882e1f26799e85953e08bf72ecdf3739ea146b857a200b6d907e7a05a8d",
+              "blob": "07787660cc1246aa5eada2980b4ac8fce7ac3708"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer/dispatch/edit_history.rs",
+              "sha256": "202a4f24cc05a38369458eea38a912823a792365e5058fe22bad0aa5fd6bf850",
+              "blob": "9f8c92f1ac3e2b94d9cce14ba9e2a3d2ea1816a1"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer/handle.rs",
+              "sha256": "8771e5a49fb1cb4169a0270be7155d560d0fe8accebd2be240e89ae033f471e3",
+              "blob": "f2bf449ee6c62670111b7d757cac58b0e10ad6f3"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer/handle/edit_history.rs",
+              "sha256": "08049c0b01da2637cccbaf9e67b428a1586d8a302e392d3b6369d22ef68daf41",
+              "blob": "e42a815e5797d03896d6d26bc54a12f977814c1f"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer/protocol.rs",
+              "sha256": "616a0f777976acafb8a2d52825652df2c9f1478bfa69e82a7108e30a36e1202c",
+              "blob": "bf3869d8d9441727303d880993b35a4daef8d247"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer/protocol/edit_history.rs",
+              "sha256": "68d6935a91799e96aeec29e90cc03756479dec30639be03f22dd9dbe996682a4",
+              "blob": "4af79e9bf721ca9ea24c38bd1233a680da2dd13a"
+            }
+          ],
+          "declaredRows": 8,
+          "classifiedRows": 4,
+          "answerYes": 1,
+          "selectiveCounts": {
+            "new": 2,
+            "reused": 0,
+            "unmeasured": 2
+          },
+          "relation": {
+            "meta": {
+              "id": "writer-9947e6052df18157a92cc55bbd56e2ca2b2939a6",
+              "origin": "supplied-finite-model",
+              "coverage": "exact-on-declared-domain",
+              "scope": "supplied finite model only",
+              "cut": "actor-unavailable; did this attempt commit the target?",
+              "provenance": {}
+            },
+            "input_types": {
+              "reply": {
+                "kind": "enum",
+                "values": [
+                  "actor-unavailable"
+                ]
+              },
+              "received": {
+                "kind": "bool"
+              },
+              "acknowledged": {
+                "kind": "bool"
+              },
+              "head": {
+                "kind": "enum",
+                "values": [
+                  "old",
+                  "rival",
+                  "target"
+                ]
+              },
+              "targetCommits": {
+                "kind": "int",
+                "min": 0,
+                "max": 1
+              }
+            },
+            "outcome_types": {
+              "agrees": {
+                "kind": "bool"
+              }
+            },
+            "actions": [
+              "answer-no",
+              "answer-yes"
+            ],
+            "rows": [
+              {
+                "id": "before_send",
+                "input": {
+                  "reply": "actor-unavailable",
+                  "received": false,
+                  "acknowledged": false,
+                  "head": "old",
+                  "targetCommits": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "before_commit",
+                "input": {
+                  "reply": "actor-unavailable",
+                  "received": true,
+                  "acknowledged": false,
+                  "head": "old",
+                  "targetCommits": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "after_commit",
+                "input": {
+                  "reply": "actor-unavailable",
+                  "received": true,
+                  "acknowledged": false,
+                  "head": "target",
+                  "targetCommits": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "prior_head_no_reply",
+                "input": {
+                  "reply": "actor-unavailable",
+                  "received": true,
+                  "acknowledged": false,
+                  "head": "rival",
+                  "targetCommits": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              }
+            ]
+          },
+          "queries": {
+            "initial-only": {
+              "query": {
+                "id": "writer:initial-only",
+                "relation_id": "writer-9947e6052df18157a92cc55bbd56e2ca2b2939a6",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "actor-unavailable; did this attempt commit the target?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "reply"
+                ],
+                "costs": {
+                  "reply": 1
+                }
+              },
+              "result": {
+                "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                "relation_digest": "db57a03383c9243d28d1a50ac58fd2cf3187b560309c6630c58886cb0572d1bc",
+                "query_digest": "e630abfa0103242a3f66f48e4428e7433d95b6ccd20960148bc9ebbb3cab8086",
+                "allowed_digest": "cb6b5f9afcfed84a5c0401c96a9168a711170bf01537fd489efbe949a4f193d3",
+                "rows": 4,
+                "outcomes": 8,
+                "certificate": {
+                  "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                  "trace": [
+                    {
+                      "fields": [
+                        "reply"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "actor-unavailable"
+                      ],
+                      "core": [
+                        {
+                          "id": "after_commit",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "target",
+                            "targetCommits": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "prior_head_no_reply",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "rival",
+                            "targetCommits": 0
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": []
+                    }
+                  ],
+                  "full": {
+                    "rows": 4,
+                    "admitted_field_cost": 1,
+                    "admitted_fibers": 1
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "actor-unavailable; did this attempt commit the target?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 2,
+                  "minimum": null,
+                  "ties": []
+                }
+              }
+            },
+            "receipt-only": {
+              "query": {
+                "id": "writer:receipt-only",
+                "relation_id": "writer-9947e6052df18157a92cc55bbd56e2ca2b2939a6",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "actor-unavailable; did this attempt commit the target?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "reply"
+                ],
+                "costs": {
+                  "reply": 1,
+                  "received": 1,
+                  "acknowledged": 1
+                }
+              },
+              "result": {
+                "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                "relation_digest": "db57a03383c9243d28d1a50ac58fd2cf3187b560309c6630c58886cb0572d1bc",
+                "query_digest": "237565179b717826fcc3bd83060f309353fd69b0f58a52acfacd5611ad807bb0",
+                "allowed_digest": "cb6b5f9afcfed84a5c0401c96a9168a711170bf01537fd489efbe949a4f193d3",
+                "rows": 4,
+                "outcomes": 8,
+                "certificate": {
+                  "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                  "trace": [
+                    {
+                      "fields": [
+                        "reply"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "actor-unavailable"
+                      ],
+                      "core": [
+                        {
+                          "id": "after_commit",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "target",
+                            "targetCommits": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "prior_head_no_reply",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "rival",
+                            "targetCommits": 0
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": []
+                    }
+                  ],
+                  "full": {
+                    "rows": 4,
+                    "admitted_field_cost": 3,
+                    "admitted_fibers": 2
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "actor-unavailable; did this attempt commit the target?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 8,
+                  "minimum": null,
+                  "ties": []
+                }
+              }
+            },
+            "with-head": {
+              "query": {
+                "id": "writer:with-head",
+                "relation_id": "writer-9947e6052df18157a92cc55bbd56e2ca2b2939a6",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "actor-unavailable; did this attempt commit the target?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "reply"
+                ],
+                "costs": {
+                  "reply": 1,
+                  "received": 1,
+                  "acknowledged": 1,
+                  "head": 1
+                }
+              },
+              "result": {
+                "status": "MINIMUM_IN_DECLARED_MODEL",
+                "relation_digest": "db57a03383c9243d28d1a50ac58fd2cf3187b560309c6630c58886cb0572d1bc",
+                "query_digest": "44ef8eab601667374ac23f42811e38ec43126a2b3551a25bbf131ee27a7211b6",
+                "allowed_digest": "cb6b5f9afcfed84a5c0401c96a9168a711170bf01537fd489efbe949a4f193d3",
+                "rows": 4,
+                "outcomes": 8,
+                "certificate": {
+                  "status": "MINIMUM_IN_DECLARED_MODEL",
+                  "trace": [
+                    {
+                      "fields": [
+                        "reply"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "actor-unavailable"
+                      ],
+                      "core": [
+                        {
+                          "id": "after_commit",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "target",
+                            "targetCommits": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "prior_head_no_reply",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "rival",
+                            "targetCommits": 0
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": [
+                        "head"
+                      ]
+                    }
+                  ],
+                  "constraints": [
+                    [
+                      "head"
+                    ]
+                  ],
+                  "selected": [
+                    "head"
+                  ],
+                  "cost": 1,
+                  "fibers": 3,
+                  "policy": {
+                    "[\"old\"]": "answer-no",
+                    "[\"target\"]": "answer-yes",
+                    "[\"rival\"]": "answer-no"
+                  },
+                  "hitting_certificate": {
+                    "selected": [
+                      "head"
+                    ],
+                    "cost": 1,
+                    "lower_tree": {
+                      "prune_packing": [
+                        [
+                          "head"
+                        ]
+                      ]
+                    },
+                    "stats": {
+                      "search_nodes": 1,
+                      "search_pruned": 1
+                    }
+                  },
+                  "proof_nodes": 1,
+                  "solver_calls": 2,
+                  "search_nodes_total": 2,
+                  "full": {
+                    "rows": 4,
+                    "admitted_field_cost": 4,
+                    "admitted_fibers": 4
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "actor-unavailable; did this attempt commit the target?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 16,
+                  "minimum": 1,
+                  "ties": [
+                    [
+                      "head"
+                    ]
+                  ]
+                }
+              }
+            },
+            "all": {
+              "query": {
+                "id": "writer:all",
+                "relation_id": "writer-9947e6052df18157a92cc55bbd56e2ca2b2939a6",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "actor-unavailable; did this attempt commit the target?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "reply"
+                ],
+                "costs": {
+                  "reply": 1,
+                  "received": 1,
+                  "acknowledged": 1,
+                  "head": 1,
+                  "targetCommits": 1
+                }
+              },
+              "result": {
+                "status": "MINIMUM_IN_DECLARED_MODEL",
+                "relation_digest": "db57a03383c9243d28d1a50ac58fd2cf3187b560309c6630c58886cb0572d1bc",
+                "query_digest": "1fd2d295039b2ac45d6b18c446545cd1f41ba32c6bf3bb6e471403dbc8be6cd1",
+                "allowed_digest": "cb6b5f9afcfed84a5c0401c96a9168a711170bf01537fd489efbe949a4f193d3",
+                "rows": 4,
+                "outcomes": 8,
+                "certificate": {
+                  "status": "MINIMUM_IN_DECLARED_MODEL",
+                  "trace": [
+                    {
+                      "fields": [
+                        "reply"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "actor-unavailable"
+                      ],
+                      "core": [
+                        {
+                          "id": "after_commit",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "target",
+                            "targetCommits": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "prior_head_no_reply",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "rival",
+                            "targetCommits": 0
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": [
+                        "head",
+                        "targetCommits"
+                      ]
+                    }
+                  ],
+                  "constraints": [
+                    [
+                      "head",
+                      "targetCommits"
+                    ]
+                  ],
+                  "selected": [
+                    "head"
+                  ],
+                  "cost": 1,
+                  "fibers": 3,
+                  "policy": {
+                    "[\"old\"]": "answer-no",
+                    "[\"target\"]": "answer-yes",
+                    "[\"rival\"]": "answer-no"
+                  },
+                  "hitting_certificate": {
+                    "selected": [
+                      "head"
+                    ],
+                    "cost": 1,
+                    "lower_tree": {
+                      "prune_packing": [
+                        [
+                          "head",
+                          "targetCommits"
+                        ]
+                      ]
+                    },
+                    "stats": {
+                      "search_nodes": 1,
+                      "search_pruned": 1
+                    }
+                  },
+                  "proof_nodes": 1,
+                  "solver_calls": 2,
+                  "search_nodes_total": 2,
+                  "full": {
+                    "rows": 4,
+                    "admitted_field_cost": 5,
+                    "admitted_fibers": 4
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "actor-unavailable; did this attempt commit the target?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 32,
+                  "minimum": 1,
+                  "ties": [
+                    [
+                      "head"
+                    ],
+                    [
+                      "targetCommits"
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+          "sources": [
+            {
+              "file": "crates/shadow-catalog/src/recipe.rs",
+              "sha256": "c6e79eed73743ac48a9b552d4789986281364489080f0f461789181258b6baf1",
+              "blob": "4a1f22b2abf1a3e39e698144f671b7a2f6fda85e"
+            },
+            {
+              "file": "crates/shadow-catalog/src/recipe/variants.rs",
+              "sha256": "522e0b11d0b78be3120120297490a243d60d4aed8894e3226183c56877b2dc74",
+              "blob": "49ba07933a804b1492d0cfbc465c007db1a5cc88"
+            },
+            {
+              "file": "crates/shadow-catalog/src/schema.rs",
+              "sha256": "dfb7111de8e68d357f57d8f07e343f6fabbaa52303d70252d5a4addc52c42dfb",
+              "blob": "9f5c54aa0c0ec447d801066752d4f05c9b6ab62b"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer.rs",
+              "sha256": "c8b57882e1f26799e85953e08bf72ecdf3739ea146b857a200b6d907e7a05a8d",
+              "blob": "07787660cc1246aa5eada2980b4ac8fce7ac3708"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer/dispatch/edit_history.rs",
+              "sha256": "72ebf68781df9e1f6fd4eb97a9ab4a4cf07a1e4447e6936d830fd308be0e0fb8",
+              "blob": "1bca6091dbde3d425dc3d7424914638cc69bad21"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer/handle.rs",
+              "sha256": "8771e5a49fb1cb4169a0270be7155d560d0fe8accebd2be240e89ae033f471e3",
+              "blob": "f2bf449ee6c62670111b7d757cac58b0e10ad6f3"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer/handle/edit_history.rs",
+              "sha256": "557d2d95f5635619dc545f7ffb51300200b00189c751bab4526bb4d982dc8a70",
+              "blob": "00a77449f6e157463beced722fe1f6edfff7375d"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer/protocol.rs",
+              "sha256": "616a0f777976acafb8a2d52825652df2c9f1478bfa69e82a7108e30a36e1202c",
+              "blob": "bf3869d8d9441727303d880993b35a4daef8d247"
+            },
+            {
+              "file": "crates/shadow-catalog/src/writer/protocol/edit_history.rs",
+              "sha256": "396e5e5d77643f354662f8b17110a8b4c139abf7e4637213abd7bd8dc7aeeffe",
+              "blob": "d506b482bafdd886c718f6ceef0e0b2a047b1a01"
+            }
+          ],
+          "declaredRows": 8,
+          "classifiedRows": 4,
+          "answerYes": 1,
+          "selectiveCounts": {
+            "new": 2,
+            "reused": 0,
+            "unmeasured": 2
+          },
+          "relation": {
+            "meta": {
+              "id": "writer-cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+              "origin": "supplied-finite-model",
+              "coverage": "exact-on-declared-domain",
+              "scope": "supplied finite model only",
+              "cut": "actor-unavailable; did this attempt commit the target?",
+              "provenance": {}
+            },
+            "input_types": {
+              "reply": {
+                "kind": "enum",
+                "values": [
+                  "actor-unavailable"
+                ]
+              },
+              "received": {
+                "kind": "bool"
+              },
+              "acknowledged": {
+                "kind": "bool"
+              },
+              "head": {
+                "kind": "enum",
+                "values": [
+                  "old",
+                  "rival",
+                  "target"
+                ]
+              },
+              "targetCommits": {
+                "kind": "int",
+                "min": 0,
+                "max": 1
+              }
+            },
+            "outcome_types": {
+              "agrees": {
+                "kind": "bool"
+              }
+            },
+            "actions": [
+              "answer-no",
+              "answer-yes"
+            ],
+            "rows": [
+              {
+                "id": "before_send",
+                "input": {
+                  "reply": "actor-unavailable",
+                  "received": false,
+                  "acknowledged": false,
+                  "head": "old",
+                  "targetCommits": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "before_commit",
+                "input": {
+                  "reply": "actor-unavailable",
+                  "received": true,
+                  "acknowledged": false,
+                  "head": "old",
+                  "targetCommits": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "after_commit",
+                "input": {
+                  "reply": "actor-unavailable",
+                  "received": true,
+                  "acknowledged": false,
+                  "head": "target",
+                  "targetCommits": 1
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": false
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": true
+                    }
+                  ]
+                },
+                "evidence": null
+              },
+              {
+                "id": "prior_head_no_reply",
+                "input": {
+                  "reply": "actor-unavailable",
+                  "received": true,
+                  "acknowledged": false,
+                  "head": "rival",
+                  "targetCommits": 0
+                },
+                "suffixes": {
+                  "answer-no": [
+                    {
+                      "agrees": true
+                    }
+                  ],
+                  "answer-yes": [
+                    {
+                      "agrees": false
+                    }
+                  ]
+                },
+                "evidence": null
+              }
+            ]
+          },
+          "queries": {
+            "initial-only": {
+              "query": {
+                "id": "writer:initial-only",
+                "relation_id": "writer-cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "actor-unavailable; did this attempt commit the target?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "reply"
+                ],
+                "costs": {
+                  "reply": 1
+                }
+              },
+              "result": {
+                "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                "relation_digest": "ceac899837204cea9725778250d5abeaa776ab9d698b22a7e237744270161034",
+                "query_digest": "6a20ca427c6d898c72c37c143de504ccead21993ade1b6c37c0913b49ba979b8",
+                "allowed_digest": "cb6b5f9afcfed84a5c0401c96a9168a711170bf01537fd489efbe949a4f193d3",
+                "rows": 4,
+                "outcomes": 8,
+                "certificate": {
+                  "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                  "trace": [
+                    {
+                      "fields": [
+                        "reply"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "actor-unavailable"
+                      ],
+                      "core": [
+                        {
+                          "id": "after_commit",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "target",
+                            "targetCommits": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "prior_head_no_reply",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "rival",
+                            "targetCommits": 0
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": []
+                    }
+                  ],
+                  "full": {
+                    "rows": 4,
+                    "admitted_field_cost": 1,
+                    "admitted_fibers": 1
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "actor-unavailable; did this attempt commit the target?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 2,
+                  "minimum": null,
+                  "ties": []
+                }
+              }
+            },
+            "receipt-only": {
+              "query": {
+                "id": "writer:receipt-only",
+                "relation_id": "writer-cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "actor-unavailable; did this attempt commit the target?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "reply"
+                ],
+                "costs": {
+                  "reply": 1,
+                  "received": 1,
+                  "acknowledged": 1
+                }
+              },
+              "result": {
+                "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                "relation_digest": "ceac899837204cea9725778250d5abeaa776ab9d698b22a7e237744270161034",
+                "query_digest": "90bfa190441465b4232794eaf1d06cdf365cc2cbd8a44b02bc4fd8304fa819e4",
+                "allowed_digest": "cb6b5f9afcfed84a5c0401c96a9168a711170bf01537fd489efbe949a4f193d3",
+                "rows": 4,
+                "outcomes": 8,
+                "certificate": {
+                  "status": "ADMITTED_OBSERVATIONS_INSUFFICIENT",
+                  "trace": [
+                    {
+                      "fields": [
+                        "reply"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "actor-unavailable"
+                      ],
+                      "core": [
+                        {
+                          "id": "after_commit",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "target",
+                            "targetCommits": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "prior_head_no_reply",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "rival",
+                            "targetCommits": 0
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": []
+                    }
+                  ],
+                  "full": {
+                    "rows": 4,
+                    "admitted_field_cost": 3,
+                    "admitted_fibers": 2
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "actor-unavailable; did this attempt commit the target?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 8,
+                  "minimum": null,
+                  "ties": []
+                }
+              }
+            },
+            "with-head": {
+              "query": {
+                "id": "writer:with-head",
+                "relation_id": "writer-cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "actor-unavailable; did this attempt commit the target?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "reply"
+                ],
+                "costs": {
+                  "reply": 1,
+                  "received": 1,
+                  "acknowledged": 1,
+                  "head": 1
+                }
+              },
+              "result": {
+                "status": "MINIMUM_IN_DECLARED_MODEL",
+                "relation_digest": "ceac899837204cea9725778250d5abeaa776ab9d698b22a7e237744270161034",
+                "query_digest": "0d4474292c63eb475524a6265554c4f3ac6b797870090d7d7abfce5b60aec774",
+                "allowed_digest": "cb6b5f9afcfed84a5c0401c96a9168a711170bf01537fd489efbe949a4f193d3",
+                "rows": 4,
+                "outcomes": 8,
+                "certificate": {
+                  "status": "MINIMUM_IN_DECLARED_MODEL",
+                  "trace": [
+                    {
+                      "fields": [
+                        "reply"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "actor-unavailable"
+                      ],
+                      "core": [
+                        {
+                          "id": "after_commit",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "target",
+                            "targetCommits": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "prior_head_no_reply",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "rival",
+                            "targetCommits": 0
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": [
+                        "head"
+                      ]
+                    }
+                  ],
+                  "constraints": [
+                    [
+                      "head"
+                    ]
+                  ],
+                  "selected": [
+                    "head"
+                  ],
+                  "cost": 1,
+                  "fibers": 3,
+                  "policy": {
+                    "[\"old\"]": "answer-no",
+                    "[\"target\"]": "answer-yes",
+                    "[\"rival\"]": "answer-no"
+                  },
+                  "hitting_certificate": {
+                    "selected": [
+                      "head"
+                    ],
+                    "cost": 1,
+                    "lower_tree": {
+                      "prune_packing": [
+                        [
+                          "head"
+                        ]
+                      ]
+                    },
+                    "stats": {
+                      "search_nodes": 1,
+                      "search_pruned": 1
+                    }
+                  },
+                  "proof_nodes": 1,
+                  "solver_calls": 2,
+                  "search_nodes_total": 2,
+                  "full": {
+                    "rows": 4,
+                    "admitted_field_cost": 4,
+                    "admitted_fibers": 4
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "actor-unavailable; did this attempt commit the target?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 16,
+                  "minimum": 1,
+                  "ties": [
+                    [
+                      "head"
+                    ]
+                  ]
+                }
+              }
+            },
+            "all": {
+              "query": {
+                "id": "writer:all",
+                "relation_id": "writer-cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+                "expected_scope": "supplied finite model only",
+                "expected_cut": "actor-unavailable; did this attempt commit the target?",
+                "require_nonempty": true,
+                "actions": [
+                  "answer-no",
+                  "answer-yes"
+                ],
+                "requirement": [
+                  "get",
+                  "o.agrees"
+                ],
+                "initial_observations": [
+                  "reply"
+                ],
+                "costs": {
+                  "reply": 1,
+                  "received": 1,
+                  "acknowledged": 1,
+                  "head": 1,
+                  "targetCommits": 1
+                }
+              },
+              "result": {
+                "status": "MINIMUM_IN_DECLARED_MODEL",
+                "relation_digest": "ceac899837204cea9725778250d5abeaa776ab9d698b22a7e237744270161034",
+                "query_digest": "5a02fc9ae1ad37baa1492fc5b53acac1ed7157a59cc2e5328366df2d9b592cd7",
+                "allowed_digest": "cb6b5f9afcfed84a5c0401c96a9168a711170bf01537fd489efbe949a4f193d3",
+                "rows": 4,
+                "outcomes": 8,
+                "certificate": {
+                  "status": "MINIMUM_IN_DECLARED_MODEL",
+                  "trace": [
+                    {
+                      "fields": [
+                        "reply"
+                      ],
+                      "adequate": false,
+                      "observation": [
+                        "actor-unavailable"
+                      ],
+                      "core": [
+                        {
+                          "id": "after_commit",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "target",
+                            "targetCommits": 1
+                          },
+                          "allowed": [
+                            "answer-yes"
+                          ],
+                          "bad": {
+                            "answer-no": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        },
+                        {
+                          "id": "prior_head_no_reply",
+                          "input": {
+                            "reply": "actor-unavailable",
+                            "received": true,
+                            "acknowledged": false,
+                            "head": "rival",
+                            "targetCommits": 0
+                          },
+                          "allowed": [
+                            "answer-no"
+                          ],
+                          "bad": {
+                            "answer-yes": {
+                              "bad_outcome": {
+                                "agrees": false
+                              }
+                            }
+                          },
+                          "evidence": null
+                        }
+                      ],
+                      "distinguishers": [
+                        "head",
+                        "targetCommits"
+                      ]
+                    }
+                  ],
+                  "constraints": [
+                    [
+                      "head",
+                      "targetCommits"
+                    ]
+                  ],
+                  "selected": [
+                    "head"
+                  ],
+                  "cost": 1,
+                  "fibers": 3,
+                  "policy": {
+                    "[\"old\"]": "answer-no",
+                    "[\"target\"]": "answer-yes",
+                    "[\"rival\"]": "answer-no"
+                  },
+                  "hitting_certificate": {
+                    "selected": [
+                      "head"
+                    ],
+                    "cost": 1,
+                    "lower_tree": {
+                      "prune_packing": [
+                        [
+                          "head",
+                          "targetCommits"
+                        ]
+                      ]
+                    },
+                    "stats": {
+                      "search_nodes": 1,
+                      "search_pruned": 1
+                    }
+                  },
+                  "proof_nodes": 1,
+                  "solver_calls": 2,
+                  "search_nodes_total": 2,
+                  "full": {
+                    "rows": 4,
+                    "admitted_field_cost": 5,
+                    "admitted_fibers": 4
+                  }
+                },
+                "scope": "supplied finite model only",
+                "cut": "actor-unavailable; did this attempt commit the target?",
+                "coverage": "exact-on-declared-domain",
+                "source_provenance": {},
+                "replayed": true,
+                "independent_small_subset_oracle": {
+                  "subsets": 32,
+                  "minimum": 1,
+                  "ties": [
+                    [
+                      "head"
+                    ],
+                    [
+                      "targetCommits"
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
