@@ -1,0 +1,164 @@
+{
+  "format": "sbs.assessment-current-raw/1",
+  "provider": "PYTHON_CURRENT_RAW_CALL",
+  "qualificationRequest": {
+    "caller": {
+      "contract": "ISOLATED_STANDARD_PYTHON_3_14_EXACT_INT_CALL_V1",
+      "id": "current-orientation-six",
+      "parameter": "libraw_orientation",
+      "values": [
+        -2,
+        0,
+        4,
+        5,
+        6,
+        9
+      ]
+    },
+    "entry": "_orientation",
+    "format": "sbs.python-raw-qualification-request/1",
+    "source": {
+      "file": "tools/raw-highlight-oracle/research_dng.py",
+      "language": "Python",
+      "sha256": "8c04deb16977f15dbe6f2b4d1a0f3df4240fc7848dc55e7d51d460632e8f57ea"
+    }
+  },
+  "requirement": {
+    "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+    "forbidden": [
+      "and",
+      [
+        "not",
+        [
+          "and",
+          [
+            "eq",
+            [
+              "read",
+              "outcome",
+              "kind"
+            ],
+            [
+              "lit",
+              "RETURN"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "read",
+              "outcome",
+              "type"
+            ],
+            [
+              "lit",
+              "int"
+            ]
+          ],
+          [
+            "contains",
+            [
+              "lit",
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  5,
+                  8
+                ],
+                [
+                  6,
+                  6
+                ]
+              ]
+            ],
+            [
+              "array",
+              [
+                "read",
+                "params",
+                "libraw_orientation"
+              ],
+              [
+                "read",
+                "outcome",
+                "value"
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "not",
+        [
+          "and",
+          [
+            "eq",
+            [
+              "read",
+              "outcome",
+              "kind"
+            ],
+            [
+              "lit",
+              "RAISE"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "read",
+              "outcome",
+              "exception",
+              "type"
+            ],
+            [
+              "lit",
+              "builtins.ValueError"
+            ]
+          ],
+          [
+            "contains",
+            [
+              "lit",
+              [
+                [
+                  -2,
+                  "unsupported LibRaw orientation: -2"
+                ],
+                [
+                  4,
+                  "unsupported LibRaw orientation: 4"
+                ],
+                [
+                  9,
+                  "unsupported LibRaw orientation: 9"
+                ]
+              ]
+            ],
+            [
+              "array",
+              [
+                "read",
+                "params",
+                "libraw_orientation"
+              ],
+              [
+                "read",
+                "outcome",
+                "exception",
+                "message"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "format": "sbs.assessment-completion-requirement/1",
+    "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+    "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+    "role": "independent exact orientation mapping and typed exceptional messages for six declared inputs"
+  }
+}

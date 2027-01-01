@@ -405,3 +405,8 @@
 
 - [核验入口](scripts/safe_int.mjs)经[固定准入](src/safe_int/admission.mjs)复验原有限 Python 源资格、符号名册与[独立 AST](src/safe_int/frontend.py)；[数学分区](src/safe_int/model.mjs)在另一个明确有界 ideal-int 合同内核验四个单点和参数化异常补集，保留有序事件、源位置模式及精确十进制。
 - [独立字面监视](src/safe_int/monitor.mjs)区分缺读和假值，使用精确前像及计数；[证书](src/safe_int/certificate.mjs)仅对照原8点投影，不迁移历史或注册原监视桥。见[数学合同](docs/safe-int.md)、[报告](experiments/safe-int/REPORT.md)、[专项测试](test/safe-int.test.mjs)。实际运行 UNKNOWN，物理 carrier OPEN。
+
+## 持久评估入口、独立注册与当前 Python 原件
+
+- [当前 CLI](scripts/sbs_current.py)与[固定分派](src/assessment/current_registry.py)是 route-only，不拥有语义证书；每个 [provider descriptor](src/assessment/providers/)使用固定文件名和已审查 owner，目标复验与全目录身份审计分开。阶段65入口及原证保留原字节。
+- [当前 Python 原件 owner](src/assessment/raw_python.py)固定实际源路径、caller 合同及自身 descriptor/原核依赖，复用阶段51 raw checker、阶段52 名册消费和监视器；显式无点源分支保留完整名册，仅占据点组进入原消费核。独立原核不依赖不相交 provider 的登记，未合格来源与 OPEN 不获得完成时钟；实际运行 UNKNOWN。见[使用与数学条件](docs/assessment-current.md)、[报告](experiments/assessment-current/REPORT.md)、[专项测试](test/assessment/test_current_registry.py)。
