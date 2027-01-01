@@ -1,6 +1,6 @@
 # SBS 代码导航
 
-先读 [README](README.md) 和 [系统设计](docs/system.md)。归属按判断与证据的来源划分。
+先读 [README](README.md)、[系统设计](docs/system.md) 和 [核心数学规范](docs/sbs-core-spec.md)。归属按判断与证据的来源划分。
 
 | 责任 | 入口 | 约束 |
 |---|---|---|
