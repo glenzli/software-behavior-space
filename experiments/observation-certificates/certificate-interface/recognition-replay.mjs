@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+const root=process.env.SBS_REPO_ROOT??'/Users/g4i/lab/code-formalization';
+const pins=JSON.parse(fs.readFileSync(new URL('pins.json',import.meta.url)));
+const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+const load=k=>{const p=pins[k],b=fs.readFileSync(root+'/'+p.path);assert.equal(sha(b),p.sha256);return b};
+for(const k of ['recognize','canonical','rec-contract','rec-study','rec-ts','rec-qt','rec-ts-source-check','rec-qt-source-check'])load(k);
+const {qualify,check}=await import(pathToFileURL(root+'/'+pins.recognize.path).href);
+const {jsonDigest}=await import(pathToFileURL(root+'/'+pins.canonical.path).href);
+const parse=k=>JSON.parse(load(k)),ts=parse('rec-ts'),qt=parse('rec-qt'),study=parse('rec-study'),contract=parse('rec-contract');
+const {seal:tsSeal,...tsBody}=ts;assert.equal(sha(JSON.stringify(tsBody)),tsSeal);assert.equal(load('rec-ts-anchor').toString().trim(),tsSeal);
+for(const x of [qt,study]){const {seal,...body}=x;assert.equal(jsonDigest(body),seal)}
+assert.equal(load('rec-study-anchor').toString().trim(),study.seal);
+const context={compiler:ts.compiler,assumptions:ts.assumptions};
+const records=[...ts.records.map(r=>({...r,context})),qt.record];
+const certificates=records.map(r=>{const c=qualify(r,contract);assert(check(r,contract,c));return c});
+const families=Object.fromEntries(certificates.map(c=>{const a={QUALIFIED:0,UNKNOWN:0,BLOCKED:0};for(const s of c.sites)a[s.verdict]++;return [c.id,a]}));
+assert.deepEqual(families,study.result.families);
+console.log(JSON.stringify({format:'sbs.compatibility-recognizer-replay/1',scope:'pure current recognizer check on exact archived extraction records; source raw qualification remains prerequisite',records:records.map(r=>({id:r.id,recordDigest:jsonDigest(r)})),contractDigest:jsonDigest(contract),certificates,families},null,2));

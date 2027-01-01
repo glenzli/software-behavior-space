@@ -1,0 +1,4462 @@
+{
+  "request": {
+    "format": "sbs.receipt-request/1",
+    "queries": [
+      {
+        "id": "recognition-held@TS held-page local (new native archive)",
+        "scopeRef": "c88835bb5f322a1dcb84525cc42d56bbc9fbcc64e2dd219e62574c1d4f156cf6",
+        "obligationRef": "bac386016630785b4f612951f879722171f8837e3de560e1726a11f024154432",
+        "statement": {
+          "kind": "held-key-exclusion",
+          "subject": "same registered key on same local store while held",
+          "not": "permanent uniqueness or external effect"
+        },
+        "mode": "HISTORICAL_PINNED",
+        "horizon": null,
+        "startId": null
+      },
+      {
+        "id": "recognition-progress@TS held-page local (new native archive)",
+        "scopeRef": "c88835bb5f322a1dcb84525cc42d56bbc9fbcc64e2dd219e62574c1d4f156cf6",
+        "obligationRef": "b57de1d9bf64de6bbdfb98b962925b678de35de96e758ce1cc9381e5413f1971",
+        "statement": {
+          "kind": "eventual-release",
+          "subject": "same recognized local store",
+          "not": "inferred from registration"
+        },
+        "mode": "HISTORICAL_PINNED",
+        "horizon": null,
+        "startId": null
+      },
+      {
+        "id": "shadow-slot-held@C++ coordinator slot local (new native archive)",
+        "scopeRef": "7258c84758dbfb5178f73c97e2bc53e7a695a8ae1da49d3c011811356a58181a",
+        "obligationRef": "8c4829694da33a0db36f8b346861f553a647467998bc39baaaa47c1399f80d64",
+        "statement": {
+          "kind": "held-key-exclusion",
+          "subject": "same declared coordinator one-slot",
+          "not": "caller assertion as runtime rejection"
+        },
+        "mode": "HISTORICAL_PINNED",
+        "horizon": null,
+        "startId": null
+      },
+      {
+        "id": "paint-take@Paint Mutex Option take",
+        "scopeRef": "3f2fe93f773de401ec1b0a78e05831bc26fe9a39b086577ea7fbc74f6dc3b2d8",
+        "obligationRef": "d903b12d42a40b85848343f225a929ad329f8aaae5955024c0b434ddc9beec66",
+        "statement": {
+          "kind": "event-count-upper",
+          "event": "successful take",
+          "upper": 1,
+          "subject": "same concrete mutex and slot, fixed epoch",
+          "horizon": "all finite admitted operation calls",
+          "not": "downstream commit/publication success"
+        },
+        "mode": "HISTORICAL_PINNED",
+        "horizon": null,
+        "startId": null
+      },
+      {
+        "id": "shadow-cas@Shadow atomic terminal claim",
+        "scopeRef": "8ab35f2f682fd0277b3e08602039750fc409f65a8f14da6c90a836cb82ccf869",
+        "obligationRef": "468de9a4f4c47fead7f5fb00977f67e420d7b9268ae06eb2510c614392f3215f",
+        "statement": {
+          "kind": "event-count-upper",
+          "event": "successful terminal CAS",
+          "upper": 1,
+          "subject": "same concrete atomic allocation, fixed lineage",
+          "horizon": "all finite admitted microsteps",
+          "not": "token-global identity or external publication"
+        },
+        "mode": "HISTORICAL_PINNED",
+        "horizon": null,
+        "startId": null
+      },
+      {
+        "id": "foundation-terminal@Shadow serialized generation/job",
+        "scopeRef": "1e78c3d30bc6d5c086adb1a4294227557fd102ae7a85e0fa8d9534cf1b1d1985",
+        "obligationRef": "d11809ec749ed45468a39cef105fa76763af8e3b5d8094fe3fa55ef6dbca7cdb",
+        "statement": {
+          "kind": "event-count-upper",
+          "event": "accepted terminal status or successful fail consumption",
+          "upper": 1,
+          "subject": "same serialized controller object, context epoch and job grant",
+          "horizon": "all finite admitted serialized calls",
+          "not": "atomic/concurrent or downstream materialization"
+        },
+        "mode": "HISTORICAL_PINNED",
+        "horizon": null,
+        "startId": null
+      },
+      {
+        "id": "warmup-distance@Shadow compiled one-check",
+        "scopeRef": "db5daa6f0c0434c4dde615baac0a4f524587730fd38dd22a578d9d9e798832c9",
+        "obligationRef": "2c90caa645f048ea903da46b9be6d6174555c8c111f59be4dff13c6366e15f93",
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "declared contract failure or unknown evidence",
+          "scope": "one complete archived Boolean contract trace",
+          "horizons": [
+            1
+          ],
+          "not": "repeated runtime behavior"
+        },
+        "mode": "HISTORICAL_PINNED",
+        "horizon": 1,
+        "startId": "cell_1"
+      },
+      {
+        "id": "retry-distance@Shadow closed retry stub",
+        "scopeRef": "182299788ebdc305f363da4844bce8d4bab0965f505eeb9a7420c0f60b84dbc9",
+        "obligationRef": "5c51463aaaa53d37992ca44b63197d427f4ae1da8b4332f743d7935e35e3c37c",
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "this.setAutosaveFailure",
+          "scope": "qualified isolated retry stub graph",
+          "horizons": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "not": "production defect or recovery after event"
+        },
+        "mode": "HISTORICAL_PINNED",
+        "horizon": 2,
+        "startId": "stub_0"
+      },
+      {
+        "id": "retry-distance@Shadow open success prefix",
+        "scopeRef": "db2008a935c288001bd58cce493ceefe9b680031750563f1911f2ffeea05ccf7",
+        "obligationRef": "d0421c09e49d1f3c762088114a4f6f657ef1f913439f021d2907e6d447e568f8",
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "this.setAutosaveFailure",
+          "scope": "qualified isolated retry stub graph",
+          "horizons": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "not": "production defect or recovery after event"
+        },
+        "mode": "HISTORICAL_PINNED",
+        "horizon": 2,
+        "startId": "stub_0"
+      },
+      {
+        "id": "python-distance@Python partial cache original",
+        "scopeRef": "586c057149c73b0daf2ad0674d94433fbf7d16b90f30ad750c46ffb131d51234",
+        "obligationRef": "85fda6143d269165799ada4d5fba34342bbf8e4a4ef1947808d26be1a3a4b97e",
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "same-identity rejected after partial cache publication",
+          "scope": "qualified isolated Python worker graph",
+          "horizons": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "not": "actual external model failure frequency or concurrent atomicity"
+        },
+        "mode": "HISTORICAL_PINNED",
+        "horizon": 2,
+        "startId": "py_0"
+      },
+      {
+        "id": "python-distance@Python open processor outcome",
+        "scopeRef": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+        "obligationRef": "fe370468aeca54c24d2d25c9bef13880c5cb3851d50935b05c0a6a7ea760b8ae",
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "same-identity rejected after partial cache publication",
+          "scope": "qualified isolated Python worker graph",
+          "horizons": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "not": "actual external model failure frequency or concurrent atomicity"
+        },
+        "mode": "HISTORICAL_PINNED",
+        "horizon": 1,
+        "startId": "py_0"
+      },
+      {
+        "id": "python-open-h2",
+        "scopeRef": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+        "obligationRef": "fe370468aeca54c24d2d25c9bef13880c5cb3851d50935b05c0a6a7ea760b8ae",
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "same-identity rejected after partial cache publication",
+          "scope": "qualified isolated Python worker graph",
+          "horizons": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "not": "actual external model failure frequency or concurrent atomicity"
+        },
+        "mode": "HISTORICAL_PINNED",
+        "horizon": 2,
+        "startId": "py_0"
+      }
+    ]
+  },
+  "response": {
+    "format": "sbs.receipt-response/1",
+    "requestDigest": "71d312f8da63186ba0180fa4b33c8052dcff5ee4889751dcb4086520366aee3b",
+    "authority": "explicit root-accepted Driver28 registry plus separate new native stage23 archived CLI validation",
+    "results": [
+      {
+        "id": "recognition-held@TS held-page local (new native archive)",
+        "scopeRef": "c88835bb5f322a1dcb84525cc42d56bbc9fbcc64e2dd219e62574c1d4f156cf6",
+        "obligationRef": "bac386016630785b4f612951f879722171f8837e3de560e1726a11f024154432",
+        "mode": "HISTORICAL_PINNED",
+        "horizon": null,
+        "startId": null,
+        "status": "ADMITTED_CONDITIONAL_EVIDENCE",
+        "reason": null,
+        "proofStatus": "PROVED_CONDITIONAL",
+        "semanticStatus": "APPLICABLE",
+        "claimSchema": "recognition-conditional-local-claim/1",
+        "proofRef": "49cffcc4c25a88e203feb3def916c36645c78f86eb9093b670c396615a337148",
+        "sourceAuthority": {
+          "status": "VERIFIED_PINNED_NATIVE_ARCHIVE_NEW_RECORD_SCOPE",
+          "bundleSeal": "0e77ee130381d0ba5ad687a5c9b8c893488b79d5229e8cf639ef9941733c3d3a",
+          "programDigest": "94978d88c841145b25a3204776c4ecf6d9d5c25be279b9e718bbff3dad097513",
+          "source": "independent admission-time archived frontend checks recorded; pinned snapshot + native rule replay now, not live source/application qualification",
+          "revision": null
+        },
+        "scope": {
+          "authority": "INDEPENDENTLY_REQUALIFIED_NEW_ARCHIVED_INPUT",
+          "subject": {
+            "repo": "storybook-co-editor",
+            "file": "app/src/components/studio/useIllustrationQueue.ts",
+            "revision": "4e02c4ba73f99f635909b29bf05b0863659f4d12",
+            "line": 296,
+            "identityKind": "source local store/key only"
+          },
+          "source": {
+            "artifact": "native-current-ts",
+            "pointer": "/records/0",
+            "role": "source-record",
+            "sha256": "d84890c219044baeff2dbbdf964ae8ee1731d1e6678e55745f8a86890d3df0b3"
+          },
+          "recordDigest": "2c32ac382a3224acb80b0c537944e01ac7ea2c94d80274cdad1c88585d45bccc",
+          "environment": {
+            "episode": "single-store",
+            "inputs": "immutable-data",
+            "keys": "exact",
+            "isolation": "no-outside-writers"
+          },
+          "contract": {
+            "artifact": "native-current-contract",
+            "pointer": "",
+            "role": "payload",
+            "sha256": "fa9ab9bae0507c8ad06dbee0b58a56882fdcee858345f5b23d35e34531c94afb"
+          },
+          "nativeBundle": {
+            "artifact": "native-current-bundle",
+            "pointer": "",
+            "role": "payload",
+            "sha256": "74923ab6ff03700e7e33052963e7926e51bf98e903cf56f83acc5a9b7a1c6a7e"
+          },
+          "scopeBound": "one local recognized interval; no global eventual behavior"
+        },
+        "statement": {
+          "kind": "held-key-exclusion",
+          "subject": "same registered key on same local store while held",
+          "not": "permanent uniqueness or external effect"
+        },
+        "conclusion": {
+          "type": "LOCAL_RECOGNITION_CLAIM",
+          "applicability": "QUALIFIED",
+          "nativeClaim": {
+            "verdict": "PROVED",
+            "scope": "同一存储、同一精确键，在登记仍存在时按相同守卫不再登记"
+          },
+          "externalGlobal": "UNKNOWN",
+          "sourceCoverage": "lexical-candidates",
+          "probesAreCandidates": []
+        },
+        "openPremises": [
+          {
+            "id": "absence-dominates-write",
+            "status": "established",
+            "observed": "absent",
+            "expected": "absent",
+            "at": {
+              "file": "app/src/components/studio/useIllustrationQueue.ts",
+              "line": 296
+            }
+          },
+          {
+            "id": "local-registration",
+            "status": "established",
+            "observed": "present",
+            "expected": "present",
+            "at": {
+              "file": "app/src/components/studio/useIllustrationQueue.ts",
+              "line": 297
+            }
+          },
+          {
+            "id": "same-store",
+            "status": "established",
+            "observed": "same",
+            "expected": "same",
+            "at": {
+              "file": "app/src/components/studio/useIllustrationQueue.ts",
+              "line": 297
+            }
+          },
+          {
+            "id": "same-operand",
+            "status": "established",
+            "observed": "same",
+            "expected": "same",
+            "at": {
+              "file": "app/src/components/studio/useIllustrationQueue.ts",
+              "line": 297
+            }
+          },
+          {
+            "id": "clear-check-write-gap",
+            "status": "established",
+            "observed": "clear",
+            "expected": "clear",
+            "at": {
+              "file": "app/src/components/studio/useIllustrationQueue.ts",
+              "line": 297
+            }
+          }
+        ],
+        "evidence": [
+          {
+            "nodeId": "f90e60fa2f0c9eb90c0ab5e1f52a68e3fefff2bb6bda4d57e25710273d08eeea",
+            "kind": "SOURCE",
+            "schema": "stage23-new-archived-extraction/1",
+            "status": "QUALIFIED",
+            "checkerRef": {
+              "artifact": "native-current-checker",
+              "id": "fresh-archive-admission-not-live-source",
+              "role": "source",
+              "sha256": "3561d40e258549eae2b1b38c53c7e098f11adde5e6c4fae0f08039372d40df1f"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "native-current-ts",
+                "pointer": "/records/0",
+                "role": "payload",
+                "sha256": "d84890c219044baeff2dbbdf964ae8ee1731d1e6678e55745f8a86890d3df0b3"
+              },
+              {
+                "artifact": "native-current-admission",
+                "pointer": "",
+                "role": "payload",
+                "sha256": "4d29c4d8e5866832165148f3223cc1b1af27e7c2ba7d5862cc6f6cb7317a6da8"
+              },
+              {
+                "artifact": "native-current-program",
+                "pointer": "",
+                "role": "payload",
+                "sha256": "91133b06de6954599f4567020c7af5f830e92114ad004458c75139fcc546d039"
+              }
+            ]
+          },
+          {
+            "nodeId": "de980c34d70159dfc402ba349c52af2f67303fc804f63da92d31204fe912fff5",
+            "kind": "SEMANTIC",
+            "schema": "sbs.recognition-local-premises/1",
+            "status": "APPLICABLE",
+            "checkerRef": {
+              "artifact": "recognize",
+              "id": "native-qualify-check",
+              "role": "semantic",
+              "sha256": "3e0d7d27e7fbb233bfc684e1d64503127171b1b6df12e2f5f8dbbf20ff8ebacd"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "native-current-bundle",
+                "pointer": "/certificates/0/sites/1",
+                "role": "payload",
+                "sha256": "74923ab6ff03700e7e33052963e7926e51bf98e903cf56f83acc5a9b7a1c6a7e"
+              },
+              {
+                "artifact": "native-current-contract",
+                "pointer": "",
+                "role": "payload",
+                "sha256": "fa9ab9bae0507c8ad06dbee0b58a56882fdcee858345f5b23d35e34531c94afb"
+              }
+            ]
+          },
+          {
+            "nodeId": "bac386016630785b4f612951f879722171f8837e3de560e1726a11f024154432",
+            "kind": "OBLIGATION",
+            "schema": "declared-local-claim/1",
+            "status": "DECLARED",
+            "checkerRef": null,
+            "payloadRefs": [
+              {
+                "artifact": "obligations",
+                "pointer": "/properties/recognition-held",
+                "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+                "role": "independent-property"
+              }
+            ]
+          },
+          {
+            "nodeId": "49cffcc4c25a88e203feb3def916c36645c78f86eb9093b670c396615a337148",
+            "kind": "PROOF",
+            "schema": "recognition-conditional-local-claim/1",
+            "status": "PROVED_CONDITIONAL",
+            "checkerRef": {
+              "artifact": "recognize",
+              "id": "native-qualify-check",
+              "role": "proof",
+              "sha256": "3e0d7d27e7fbb233bfc684e1d64503127171b1b6df12e2f5f8dbbf20ff8ebacd"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "native-current-bundle",
+                "pointer": "/certificates/0/sites/1/claims/whileHeld",
+                "role": "payload",
+                "sha256": "74923ab6ff03700e7e33052963e7926e51bf98e903cf56f83acc5a9b7a1c6a7e"
+              }
+            ]
+          }
+        ],
+        "admittedArtifacts": [
+          {
+            "artifact": "native-current-admission",
+            "sha256": "4d29c4d8e5866832165148f3223cc1b1af27e7c2ba7d5862cc6f6cb7317a6da8"
+          },
+          {
+            "artifact": "native-current-bundle",
+            "sha256": "74923ab6ff03700e7e33052963e7926e51bf98e903cf56f83acc5a9b7a1c6a7e"
+          },
+          {
+            "artifact": "native-current-checker",
+            "sha256": "3561d40e258549eae2b1b38c53c7e098f11adde5e6c4fae0f08039372d40df1f"
+          },
+          {
+            "artifact": "native-current-contract",
+            "sha256": "fa9ab9bae0507c8ad06dbee0b58a56882fdcee858345f5b23d35e34531c94afb"
+          },
+          {
+            "artifact": "native-current-program",
+            "sha256": "91133b06de6954599f4567020c7af5f830e92114ad004458c75139fcc546d039"
+          },
+          {
+            "artifact": "native-current-ts",
+            "sha256": "d84890c219044baeff2dbbdf964ae8ee1731d1e6678e55745f8a86890d3df0b3"
+          },
+          {
+            "artifact": "obligations",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325"
+          },
+          {
+            "artifact": "recognize",
+            "sha256": "3e0d7d27e7fbb233bfc684e1d64503127171b1b6df12e2f5f8dbbf20ff8ebacd"
+          }
+        ],
+        "limitations": [
+          "no live source/app authority",
+          "exact identity and declared domain only",
+          "proof status is not global application safety",
+          "no inference from probe count"
+        ]
+      },
+      {
+        "id": "recognition-progress@TS held-page local (new native archive)",
+        "scopeRef": "c88835bb5f322a1dcb84525cc42d56bbc9fbcc64e2dd219e62574c1d4f156cf6",
+        "obligationRef": "b57de1d9bf64de6bbdfb98b962925b678de35de96e758ce1cc9381e5413f1971",
+        "mode": "HISTORICAL_PINNED",
+        "horizon": null,
+        "startId": null,
+        "status": "UNKNOWN",
+        "reason": "不能从局部操作推出最终结算或释放",
+        "proofStatus": "UNKNOWN",
+        "semanticStatus": "APPLICABLE",
+        "claimSchema": "recognition-conditional-local-claim/1",
+        "proofRef": "ac987d4a81f3e95ccd98754cfd585cd69aef9c656a55c6771b3d686da564d8c1",
+        "sourceAuthority": {
+          "status": "VERIFIED_PINNED_NATIVE_ARCHIVE_NEW_RECORD_SCOPE",
+          "bundleSeal": "0e77ee130381d0ba5ad687a5c9b8c893488b79d5229e8cf639ef9941733c3d3a",
+          "programDigest": "94978d88c841145b25a3204776c4ecf6d9d5c25be279b9e718bbff3dad097513",
+          "source": "independent admission-time archived frontend checks recorded; pinned snapshot + native rule replay now, not live source/application qualification",
+          "revision": null
+        },
+        "scope": {
+          "authority": "INDEPENDENTLY_REQUALIFIED_NEW_ARCHIVED_INPUT",
+          "subject": {
+            "repo": "storybook-co-editor",
+            "file": "app/src/components/studio/useIllustrationQueue.ts",
+            "revision": "4e02c4ba73f99f635909b29bf05b0863659f4d12",
+            "line": 296,
+            "identityKind": "source local store/key only"
+          },
+          "source": {
+            "artifact": "native-current-ts",
+            "pointer": "/records/0",
+            "role": "source-record",
+            "sha256": "d84890c219044baeff2dbbdf964ae8ee1731d1e6678e55745f8a86890d3df0b3"
+          },
+          "recordDigest": "2c32ac382a3224acb80b0c537944e01ac7ea2c94d80274cdad1c88585d45bccc",
+          "environment": {
+            "episode": "single-store",
+            "inputs": "immutable-data",
+            "keys": "exact",
+            "isolation": "no-outside-writers"
+          },
+          "contract": {
+            "artifact": "native-current-contract",
+            "pointer": "",
+            "role": "payload",
+            "sha256": "fa9ab9bae0507c8ad06dbee0b58a56882fdcee858345f5b23d35e34531c94afb"
+          },
+          "nativeBundle": {
+            "artifact": "native-current-bundle",
+            "pointer": "",
+            "role": "payload",
+            "sha256": "74923ab6ff03700e7e33052963e7926e51bf98e903cf56f83acc5a9b7a1c6a7e"
+          },
+          "scopeBound": "one local recognized interval; no global eventual behavior"
+        },
+        "statement": {
+          "kind": "eventual-release",
+          "subject": "same recognized local store",
+          "not": "inferred from registration"
+        },
+        "conclusion": {
+          "type": "LOCAL_RECOGNITION_CLAIM",
+          "applicability": "QUALIFIED",
+          "nativeClaim": {
+            "verdict": "UNKNOWN",
+            "reason": "不能从局部操作推出最终结算或释放"
+          },
+          "externalGlobal": "UNKNOWN",
+          "sourceCoverage": "lexical-candidates",
+          "probesAreCandidates": []
+        },
+        "openPremises": [
+          {
+            "id": "absence-dominates-write",
+            "status": "established",
+            "observed": "absent",
+            "expected": "absent",
+            "at": {
+              "file": "app/src/components/studio/useIllustrationQueue.ts",
+              "line": 296
+            }
+          },
+          {
+            "id": "local-registration",
+            "status": "established",
+            "observed": "present",
+            "expected": "present",
+            "at": {
+              "file": "app/src/components/studio/useIllustrationQueue.ts",
+              "line": 297
+            }
+          },
+          {
+            "id": "same-store",
+            "status": "established",
+            "observed": "same",
+            "expected": "same",
+            "at": {
+              "file": "app/src/components/studio/useIllustrationQueue.ts",
+              "line": 297
+            }
+          },
+          {
+            "id": "same-operand",
+            "status": "established",
+            "observed": "same",
+            "expected": "same",
+            "at": {
+              "file": "app/src/components/studio/useIllustrationQueue.ts",
+              "line": 297
+            }
+          },
+          {
+            "id": "clear-check-write-gap",
+            "status": "established",
+            "observed": "clear",
+            "expected": "clear",
+            "at": {
+              "file": "app/src/components/studio/useIllustrationQueue.ts",
+              "line": 297
+            }
+          }
+        ],
+        "evidence": [
+          {
+            "nodeId": "f90e60fa2f0c9eb90c0ab5e1f52a68e3fefff2bb6bda4d57e25710273d08eeea",
+            "kind": "SOURCE",
+            "schema": "stage23-new-archived-extraction/1",
+            "status": "QUALIFIED",
+            "checkerRef": {
+              "artifact": "native-current-checker",
+              "id": "fresh-archive-admission-not-live-source",
+              "role": "source",
+              "sha256": "3561d40e258549eae2b1b38c53c7e098f11adde5e6c4fae0f08039372d40df1f"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "native-current-ts",
+                "pointer": "/records/0",
+                "role": "payload",
+                "sha256": "d84890c219044baeff2dbbdf964ae8ee1731d1e6678e55745f8a86890d3df0b3"
+              },
+              {
+                "artifact": "native-current-admission",
+                "pointer": "",
+                "role": "payload",
+                "sha256": "4d29c4d8e5866832165148f3223cc1b1af27e7c2ba7d5862cc6f6cb7317a6da8"
+              },
+              {
+                "artifact": "native-current-program",
+                "pointer": "",
+                "role": "payload",
+                "sha256": "91133b06de6954599f4567020c7af5f830e92114ad004458c75139fcc546d039"
+              }
+            ]
+          },
+          {
+            "nodeId": "de980c34d70159dfc402ba349c52af2f67303fc804f63da92d31204fe912fff5",
+            "kind": "SEMANTIC",
+            "schema": "sbs.recognition-local-premises/1",
+            "status": "APPLICABLE",
+            "checkerRef": {
+              "artifact": "recognize",
+              "id": "native-qualify-check",
+              "role": "semantic",
+              "sha256": "3e0d7d27e7fbb233bfc684e1d64503127171b1b6df12e2f5f8dbbf20ff8ebacd"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "native-current-bundle",
+                "pointer": "/certificates/0/sites/1",
+                "role": "payload",
+                "sha256": "74923ab6ff03700e7e33052963e7926e51bf98e903cf56f83acc5a9b7a1c6a7e"
+              },
+              {
+                "artifact": "native-current-contract",
+                "pointer": "",
+                "role": "payload",
+                "sha256": "fa9ab9bae0507c8ad06dbee0b58a56882fdcee858345f5b23d35e34531c94afb"
+              }
+            ]
+          },
+          {
+            "nodeId": "b57de1d9bf64de6bbdfb98b962925b678de35de96e758ce1cc9381e5413f1971",
+            "kind": "OBLIGATION",
+            "schema": "declared-local-claim/1",
+            "status": "DECLARED",
+            "checkerRef": null,
+            "payloadRefs": [
+              {
+                "artifact": "obligations",
+                "pointer": "/properties/recognition-progress",
+                "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+                "role": "independent-property"
+              }
+            ]
+          },
+          {
+            "nodeId": "ac987d4a81f3e95ccd98754cfd585cd69aef9c656a55c6771b3d686da564d8c1",
+            "kind": "PROOF",
+            "schema": "recognition-conditional-local-claim/1",
+            "status": "UNKNOWN",
+            "checkerRef": {
+              "artifact": "recognize",
+              "id": "native-qualify-check",
+              "role": "proof",
+              "sha256": "3e0d7d27e7fbb233bfc684e1d64503127171b1b6df12e2f5f8dbbf20ff8ebacd"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "native-current-bundle",
+                "pointer": "/certificates/0/sites/1/claims/progress",
+                "role": "payload",
+                "sha256": "74923ab6ff03700e7e33052963e7926e51bf98e903cf56f83acc5a9b7a1c6a7e"
+              }
+            ]
+          }
+        ],
+        "admittedArtifacts": [
+          {
+            "artifact": "native-current-admission",
+            "sha256": "4d29c4d8e5866832165148f3223cc1b1af27e7c2ba7d5862cc6f6cb7317a6da8"
+          },
+          {
+            "artifact": "native-current-bundle",
+            "sha256": "74923ab6ff03700e7e33052963e7926e51bf98e903cf56f83acc5a9b7a1c6a7e"
+          },
+          {
+            "artifact": "native-current-checker",
+            "sha256": "3561d40e258549eae2b1b38c53c7e098f11adde5e6c4fae0f08039372d40df1f"
+          },
+          {
+            "artifact": "native-current-contract",
+            "sha256": "fa9ab9bae0507c8ad06dbee0b58a56882fdcee858345f5b23d35e34531c94afb"
+          },
+          {
+            "artifact": "native-current-program",
+            "sha256": "91133b06de6954599f4567020c7af5f830e92114ad004458c75139fcc546d039"
+          },
+          {
+            "artifact": "native-current-ts",
+            "sha256": "d84890c219044baeff2dbbdf964ae8ee1731d1e6678e55745f8a86890d3df0b3"
+          },
+          {
+            "artifact": "obligations",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325"
+          },
+          {
+            "artifact": "recognize",
+            "sha256": "3e0d7d27e7fbb233bfc684e1d64503127171b1b6df12e2f5f8dbbf20ff8ebacd"
+          }
+        ],
+        "limitations": [
+          "no live source/app authority",
+          "exact identity and declared domain only",
+          "proof status is not global application safety",
+          "no inference from probe count"
+        ]
+      },
+      {
+        "id": "shadow-slot-held@C++ coordinator slot local (new native archive)",
+        "scopeRef": "7258c84758dbfb5178f73c97e2bc53e7a695a8ae1da49d3c011811356a58181a",
+        "obligationRef": "8c4829694da33a0db36f8b346861f553a647467998bc39baaaa47c1399f80d64",
+        "mode": "HISTORICAL_PINNED",
+        "horizon": null,
+        "startId": null,
+        "status": "UNKNOWN",
+        "reason": "局部互斥前提未齐备",
+        "proofStatus": "UNKNOWN",
+        "semanticStatus": "UNKNOWN",
+        "claimSchema": "recognition-conditional-local-claim/1",
+        "proofRef": "8b3ac6b59a12d63b7c9c75badbb405e1fcbaeff849a5734cf8a2e3ff1b220125",
+        "sourceAuthority": {
+          "status": "VERIFIED_PINNED_NATIVE_ARCHIVE_NEW_RECORD_SCOPE",
+          "bundleSeal": "0e77ee130381d0ba5ad687a5c9b8c893488b79d5229e8cf639ef9941733c3d3a",
+          "programDigest": "94978d88c841145b25a3204776c4ecf6d9d5c25be279b9e718bbff3dad097513",
+          "source": "independent admission-time archived frontend checks recorded; pinned snapshot + native rule replay now, not live source/application qualification",
+          "revision": null
+        },
+        "scope": {
+          "authority": "INDEPENDENTLY_REQUALIFIED_NEW_ARCHIVED_INPUT",
+          "subject": {
+            "repo": "shadow",
+            "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+            "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+            "line": 35,
+            "identityKind": "source local store/key only"
+          },
+          "source": {
+            "artifact": "native-current-qt",
+            "pointer": "/record",
+            "role": "source-record",
+            "sha256": "a3735d31b3cc1cba5be594f0ffca5b9344b54c73b6c1088dfc5a400f3e2790ee"
+          },
+          "recordDigest": "2303c7d60df289e2f1f2c54ce8512c55a5b638fe2151c623a394a9866cb2f8a1",
+          "environment": {
+            "episode": "single-store",
+            "inputs": "immutable-data",
+            "keys": "exact",
+            "isolation": "no-outside-writers"
+          },
+          "contract": {
+            "artifact": "native-current-contract",
+            "pointer": "",
+            "role": "payload",
+            "sha256": "fa9ab9bae0507c8ad06dbee0b58a56882fdcee858345f5b23d35e34531c94afb"
+          },
+          "nativeBundle": {
+            "artifact": "native-current-bundle",
+            "pointer": "",
+            "role": "payload",
+            "sha256": "74923ab6ff03700e7e33052963e7926e51bf98e903cf56f83acc5a9b7a1c6a7e"
+          },
+          "scopeBound": "one local recognized interval; no global eventual behavior"
+        },
+        "statement": {
+          "kind": "held-key-exclusion",
+          "subject": "same declared coordinator one-slot",
+          "not": "caller assertion as runtime rejection"
+        },
+        "conclusion": {
+          "type": "LOCAL_RECOGNITION_CLAIM",
+          "applicability": "UNKNOWN",
+          "nativeClaim": {
+            "verdict": "UNKNOWN",
+            "reason": "局部互斥前提未齐备"
+          },
+          "externalGlobal": "UNKNOWN",
+          "sourceCoverage": "no-storage-origin",
+          "probesAreCandidates": []
+        },
+        "openPremises": [
+          {
+            "id": "absence-dominates-write",
+            "status": "open",
+            "observed": "assert-absent",
+            "expected": "absent",
+            "at": {
+              "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+              "line": 35
+            }
+          },
+          {
+            "id": "local-registration",
+            "status": "established",
+            "observed": "present",
+            "expected": "present",
+            "at": {
+              "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+              "line": 38
+            }
+          },
+          {
+            "id": "same-store",
+            "status": "established",
+            "observed": "same",
+            "expected": "same",
+            "at": {
+              "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+              "line": 38
+            }
+          },
+          {
+            "id": "same-operand",
+            "status": "established",
+            "observed": "same",
+            "expected": "same",
+            "at": {
+              "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+              "line": 38
+            }
+          },
+          {
+            "id": "clear-check-write-gap",
+            "status": "open",
+            "observed": "unclosed",
+            "expected": "clear",
+            "at": {
+              "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+              "line": 38
+            }
+          }
+        ],
+        "evidence": [
+          {
+            "nodeId": "fa8990797ff35dfff02b85cc3d8f0e4aa80776ac7429e9d62c5fccbe3c42a802",
+            "kind": "SOURCE",
+            "schema": "stage23-new-archived-extraction/1",
+            "status": "QUALIFIED",
+            "checkerRef": {
+              "artifact": "native-current-checker",
+              "id": "fresh-archive-admission-not-live-source",
+              "role": "source",
+              "sha256": "3561d40e258549eae2b1b38c53c7e098f11adde5e6c4fae0f08039372d40df1f"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "native-current-qt",
+                "pointer": "/record",
+                "role": "payload",
+                "sha256": "a3735d31b3cc1cba5be594f0ffca5b9344b54c73b6c1088dfc5a400f3e2790ee"
+              },
+              {
+                "artifact": "native-current-admission",
+                "pointer": "",
+                "role": "payload",
+                "sha256": "4d29c4d8e5866832165148f3223cc1b1af27e7c2ba7d5862cc6f6cb7317a6da8"
+              },
+              {
+                "artifact": "native-current-program",
+                "pointer": "",
+                "role": "payload",
+                "sha256": "91133b06de6954599f4567020c7af5f830e92114ad004458c75139fcc546d039"
+              },
+              {
+                "artifact": "native-current-qt",
+                "pointer": "",
+                "role": "payload",
+                "sha256": "a3735d31b3cc1cba5be594f0ffca5b9344b54c73b6c1088dfc5a400f3e2790ee"
+              }
+            ]
+          },
+          {
+            "nodeId": "965e14b4036cb193306c5ba1c1764d30ca00e94993ff652a661791241e0c8218",
+            "kind": "SEMANTIC",
+            "schema": "sbs.recognition-local-premises/1",
+            "status": "UNKNOWN",
+            "checkerRef": {
+              "artifact": "recognize",
+              "id": "native-qualify-check",
+              "role": "semantic",
+              "sha256": "3e0d7d27e7fbb233bfc684e1d64503127171b1b6df12e2f5f8dbbf20ff8ebacd"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "native-current-bundle",
+                "pointer": "/certificates/5/sites/0",
+                "role": "payload",
+                "sha256": "74923ab6ff03700e7e33052963e7926e51bf98e903cf56f83acc5a9b7a1c6a7e"
+              },
+              {
+                "artifact": "native-current-contract",
+                "pointer": "",
+                "role": "payload",
+                "sha256": "fa9ab9bae0507c8ad06dbee0b58a56882fdcee858345f5b23d35e34531c94afb"
+              }
+            ]
+          },
+          {
+            "nodeId": "8c4829694da33a0db36f8b346861f553a647467998bc39baaaa47c1399f80d64",
+            "kind": "OBLIGATION",
+            "schema": "declared-local-claim/1",
+            "status": "DECLARED",
+            "checkerRef": null,
+            "payloadRefs": [
+              {
+                "artifact": "obligations",
+                "pointer": "/properties/shadow-slot-held",
+                "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+                "role": "independent-property"
+              }
+            ]
+          },
+          {
+            "nodeId": "8b3ac6b59a12d63b7c9c75badbb405e1fcbaeff849a5734cf8a2e3ff1b220125",
+            "kind": "PROOF",
+            "schema": "recognition-conditional-local-claim/1",
+            "status": "UNKNOWN",
+            "checkerRef": {
+              "artifact": "recognize",
+              "id": "native-qualify-check",
+              "role": "proof",
+              "sha256": "3e0d7d27e7fbb233bfc684e1d64503127171b1b6df12e2f5f8dbbf20ff8ebacd"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "native-current-bundle",
+                "pointer": "/certificates/5/sites/0/claims/whileHeld",
+                "role": "payload",
+                "sha256": "74923ab6ff03700e7e33052963e7926e51bf98e903cf56f83acc5a9b7a1c6a7e"
+              }
+            ]
+          }
+        ],
+        "admittedArtifacts": [
+          {
+            "artifact": "native-current-admission",
+            "sha256": "4d29c4d8e5866832165148f3223cc1b1af27e7c2ba7d5862cc6f6cb7317a6da8"
+          },
+          {
+            "artifact": "native-current-bundle",
+            "sha256": "74923ab6ff03700e7e33052963e7926e51bf98e903cf56f83acc5a9b7a1c6a7e"
+          },
+          {
+            "artifact": "native-current-checker",
+            "sha256": "3561d40e258549eae2b1b38c53c7e098f11adde5e6c4fae0f08039372d40df1f"
+          },
+          {
+            "artifact": "native-current-contract",
+            "sha256": "fa9ab9bae0507c8ad06dbee0b58a56882fdcee858345f5b23d35e34531c94afb"
+          },
+          {
+            "artifact": "native-current-program",
+            "sha256": "91133b06de6954599f4567020c7af5f830e92114ad004458c75139fcc546d039"
+          },
+          {
+            "artifact": "native-current-qt",
+            "sha256": "a3735d31b3cc1cba5be594f0ffca5b9344b54c73b6c1088dfc5a400f3e2790ee"
+          },
+          {
+            "artifact": "obligations",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325"
+          },
+          {
+            "artifact": "recognize",
+            "sha256": "3e0d7d27e7fbb233bfc684e1d64503127171b1b6df12e2f5f8dbbf20ff8ebacd"
+          }
+        ],
+        "limitations": [
+          "no live source/app authority",
+          "exact identity and declared domain only",
+          "proof status is not global application safety",
+          "no inference from probe count"
+        ]
+      },
+      {
+        "id": "paint-take@Paint Mutex Option take",
+        "scopeRef": "3f2fe93f773de401ec1b0a78e05831bc26fe9a39b086577ea7fbc74f6dc3b2d8",
+        "obligationRef": "d903b12d42a40b85848343f225a929ad329f8aaae5955024c0b434ddc9beec66",
+        "mode": "HISTORICAL_PINNED",
+        "horizon": null,
+        "startId": null,
+        "status": "ADMITTED_CONDITIONAL_EVIDENCE",
+        "reason": null,
+        "proofStatus": "PROVED_CONDITIONAL",
+        "semanticStatus": "EXACT",
+        "claimSchema": "fixed-resource-epoch-count/1",
+        "proofRef": "6f1c2bde4f4fba250fd99cc8e7e53470b0146b9790388a35db4871a4ffb4fd84",
+        "sourceAuthority": {
+          "status": "ROOT_ACCEPTED_PINNED_RECEIPT_REUSED",
+          "admission": "Driver28 root independent replay",
+          "sourceScope": "ROOT_ACCEPTED_ARCHIVE"
+        },
+        "scope": {
+          "authority": "ROOT_ACCEPTED_ARCHIVE",
+          "source": {
+            "artifact": "paint-source",
+            "pointer": "",
+            "sha256": "36cdfc8fed06893b9fa721690a3bd8dc90e92dccc5d43c1cc458b8087d83006c",
+            "role": "payload"
+          },
+          "sourcePins": {
+            "revision": "6f740969ae0c6188e6845a9d62995f7890981669",
+            "path": "src-tauri/src/recovery.rs",
+            "function": {
+              "start": 4308,
+              "end": 4621,
+              "line": 136,
+              "sha256": "d4b9a7647d7ac6235a17e7926c919f991014162762e9ae15c86097d5c5ab180b"
+            },
+            "lock": {
+              "start": 4399,
+              "end": 4462,
+              "startLine": 137,
+              "endLine": 137,
+              "sha256": "85e95bf9cfaec4843f220593de480fe4ccc751b09488a58a1088037f09d79c8c",
+              "text": "let mut slot = slot.lock().map_err(|error| error.to_string())?;"
+            },
+            "guard": {
+              "start": 4470,
+              "end": 4519,
+              "startLine": 138,
+              "endLine": 138,
+              "sha256": "0bfb1bbe9858dd89628d655ba9c9db44048806308ba4082eb05ff3a0aaa43808",
+              "text": "slot.as_ref().is_none_or(|(id, _)| *id != ticket)"
+            },
+            "remove": {
+              "start": 4593,
+              "end": 4619,
+              "startLine": 141,
+              "endLine": 141,
+              "sha256": "aba201de340d53bbb55a7d5970c247bfaca777995a14fdfc34854d8dc8b33634",
+              "text": "Ok(slot.take().unwrap().1)"
+            },
+            "astDigest": "7ae01bc657988fa7b201a9c3b30b78e122c046440f5c4f5ce5a66a4928e751ba"
+          },
+          "subject": {
+            "owner": {
+              "kind": "runtime-object-identity",
+              "symbol": "μ",
+              "notDerivedFrom": "u32 ticket"
+            },
+            "slot": {
+              "kind": "single-Option-location",
+              "symbol": "slot"
+            },
+            "epoch": {
+              "kind": "symbolic-admission-boundary",
+              "symbol": "ε",
+              "notDerivedFrom": "numeric equality or value reuse"
+            }
+          },
+          "identityObservation": {
+            "kind": "native-u32",
+            "expected": "request.ticket",
+            "actual": "current Some.ticket",
+            "comparison": "exact equality",
+            "authorizationScope": "current-slot value match only; generation authorization not claimed"
+          },
+          "unknownBoundary": [
+            "outside writers and refill, ticket ABA/wrap, generation authentication, arbitrary callbacks",
+            "full app proc-macro expansion and runtime caller schedule, downstream update.commit and publication",
+            "fairness, eventual success, timing and performance"
+          ],
+          "horizon": "arbitrary finite sequence of calls to same μ in same ε without outside slot replenishment",
+          "environment": [
+            "std Mutex and MutexGuard exclusive lock/deref and std Option/Result primitive semantics",
+            "exact AST source and ordinary Rust 2021 standard bindings; procedural macro expansion in whole Paint binary unverified",
+            "no outside mutation/replenishment within epoch, no unsafe corruption/process abort"
+          ]
+        },
+        "statement": {
+          "kind": "event-count-upper",
+          "event": "successful take",
+          "upper": 1,
+          "subject": "same concrete mutex and slot, fixed epoch",
+          "horizon": "all finite admitted operation calls",
+          "not": "downstream commit/publication success"
+        },
+        "conclusion": {
+          "type": "CONDITIONAL_EVENT_COUNT_BOUND",
+          "upper": 1,
+          "unit": "successful take",
+          "horizon": "all finite admitted operation calls",
+          "condition": "same concrete mutex and slot, fixed epoch",
+          "excludedInference": "downstream commit/publication success"
+        },
+        "openPremises": null,
+        "evidence": [
+          {
+            "nodeId": "ff45528ed55300c0e265287941784f492d4bdbff6c1e15c3c7b8e2ee98c05702",
+            "kind": "SOURCE",
+            "schema": "sbs.epoch-linear-consumption-source/1",
+            "status": "QUALIFIED",
+            "checkerRef": {
+              "artifact": "paint-source-check",
+              "sha256": "f3a87fcb055507f6efd0baabff88a9acfe759ef6409f5b00295a0483049e419a",
+              "id": "qualified-source-effect-paint",
+              "role": "source"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "paint-source",
+                "pointer": "",
+                "sha256": "36cdfc8fed06893b9fa721690a3bd8dc90e92dccc5d43c1cc458b8087d83006c",
+                "role": "payload"
+              },
+              {
+                "artifact": "paint-ledger",
+                "pointer": "",
+                "sha256": "95f162a702633f67437ee098d0e5334be1077532c87d707c4d03c8b846e78eb3",
+                "role": "source pins/typed subject"
+              }
+            ]
+          },
+          {
+            "nodeId": "54f503e6394c34c1050bb788caeb469a68251b956f817271503153fd2b30c2eb",
+            "kind": "SEMANTIC",
+            "schema": "sbs.epoch-linear-consumption/1",
+            "status": "EXACT",
+            "checkerRef": {
+              "artifact": "paint-proof-check",
+              "sha256": "8a325b1b4b7915dd433893460084bff0c1ecd2166c952f7c75e840f61dad8350",
+              "id": "qualified-local-typed-ledger-paint",
+              "role": "semantic"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "paint-ledger",
+                "pointer": "",
+                "sha256": "95f162a702633f67437ee098d0e5334be1077532c87d707c4d03c8b846e78eb3",
+                "role": "payload"
+              }
+            ]
+          },
+          {
+            "nodeId": "d903b12d42a40b85848343f225a929ad329f8aaae5955024c0b434ddc9beec66",
+            "kind": "OBLIGATION",
+            "schema": "declared-event-count/1",
+            "status": "DECLARED",
+            "checkerRef": null,
+            "payloadRefs": [
+              {
+                "artifact": "obligations",
+                "pointer": "/properties/paint-take",
+                "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+                "role": "independent-property"
+              }
+            ]
+          },
+          {
+            "nodeId": "6f1c2bde4f4fba250fd99cc8e7e53470b0146b9790388a35db4871a4ffb4fd84",
+            "kind": "PROOF",
+            "schema": "fixed-resource-epoch-count/1",
+            "status": "PROVED_CONDITIONAL",
+            "checkerRef": {
+              "artifact": "paint-proof-check",
+              "sha256": "8a325b1b4b7915dd433893460084bff0c1ecd2166c952f7c75e840f61dad8350",
+              "id": "independent-local-induction-paint",
+              "role": "proof"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "paint-proof",
+                "pointer": "",
+                "sha256": "d2e4a8916fb5b20d9fbbff578c15073b5d0d7e6da2be6a7f48fbc550f8b94855",
+                "role": "payload"
+              }
+            ]
+          }
+        ],
+        "admittedArtifacts": [
+          {
+            "artifact": "obligations",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325"
+          },
+          {
+            "artifact": "paint-ledger",
+            "sha256": "95f162a702633f67437ee098d0e5334be1077532c87d707c4d03c8b846e78eb3"
+          },
+          {
+            "artifact": "paint-proof",
+            "sha256": "d2e4a8916fb5b20d9fbbff578c15073b5d0d7e6da2be6a7f48fbc550f8b94855"
+          },
+          {
+            "artifact": "paint-proof-check",
+            "sha256": "8a325b1b4b7915dd433893460084bff0c1ecd2166c952f7c75e840f61dad8350"
+          },
+          {
+            "artifact": "paint-source",
+            "sha256": "36cdfc8fed06893b9fa721690a3bd8dc90e92dccc5d43c1cc458b8087d83006c"
+          },
+          {
+            "artifact": "paint-source-check",
+            "sha256": "f3a87fcb055507f6efd0baabff88a9acfe759ef6409f5b00295a0483049e419a"
+          }
+        ],
+        "limitations": [
+          "no live source/app authority",
+          "exact identity and declared domain only",
+          "proof status is not global application safety",
+          "no inference from probe count"
+        ]
+      },
+      {
+        "id": "shadow-cas@Shadow atomic terminal claim",
+        "scopeRef": "8ab35f2f682fd0277b3e08602039750fc409f65a8f14da6c90a836cb82ccf869",
+        "obligationRef": "468de9a4f4c47fead7f5fb00977f67e420d7b9268ae06eb2510c614392f3215f",
+        "mode": "HISTORICAL_PINNED",
+        "horizon": null,
+        "startId": null,
+        "status": "ADMITTED_CONDITIONAL_EVIDENCE",
+        "reason": null,
+        "proofStatus": "PROVED_CONDITIONAL",
+        "semanticStatus": "EXACT",
+        "claimSchema": "fixed-resource-epoch-count/1",
+        "proofRef": "77b4dd7a4d527d849b19c764a796bbba7b1486be5151540be811d87034fe870c",
+        "sourceAuthority": {
+          "status": "ROOT_ACCEPTED_PINNED_RECEIPT_REUSED",
+          "admission": "Driver28 root independent replay",
+          "sourceScope": "ROOT_ACCEPTED_ARCHIVE"
+        },
+        "scope": {
+          "authority": "ROOT_ACCEPTED_ARCHIVE",
+          "source": {
+            "artifact": "cas-source",
+            "pointer": "",
+            "sha256": "b430a18dd3003f64d06c6852a5b2ce453ca34a68a0c1fda6fa4bfd2f7f01414c",
+            "role": "payload"
+          },
+          "sourcePins": {
+            "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+            "path": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+            "sourceSha256": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+            "constants": {
+              "ACTIVE": 0,
+              "CANCELLED": 1,
+              "TERMINAL_CLAIMED": 2
+            },
+            "cas1": {
+              "from": "ACTIVE",
+              "to": "TERMINAL_CLAIMED",
+              "successOrder": "AcqRel",
+              "failureOrder": "Acquire",
+              "strong": true,
+              "anchor": {
+                "start": 6293,
+                "end": 6437,
+                "startLine": 174,
+                "endLine": 179,
+                "sha256": "d70b2870a14d1ab640e77a466170e944bd97e7ca0b374ab094f8ef9a5cc3ae72",
+                "text": "state.compare_exchange(\n            ACTIVE,\n            TERMINAL_CLAIMED,\n            Ordering::AcqRel,\n            Ordering::Acquire,\n        )"
+              }
+            },
+            "cas2": {
+              "from": "CANCELLED",
+              "to": "TERMINAL_CLAIMED",
+              "successOrder": "AcqRel",
+              "failureOrder": "Acquire",
+              "strong": true,
+              "anchor": {
+                "start": 6539,
+                "end": 6706,
+                "startLine": 181,
+                "endLine": 186,
+                "sha256": "4c1c152f3a4bebabce6275a921b0c8057036053ef3ed7de30b8cb156c18780c2",
+                "text": "state.compare_exchange(\n                CANCELLED,\n                TERMINAL_CLAIMED,\n                Ordering::AcqRel,\n                Ordering::Acquire,\n            )"
+              }
+            },
+            "cancel": {
+              "from": "ACTIVE",
+              "to": "CANCELLED",
+              "successOrder": "AcqRel",
+              "failureOrder": "Acquire",
+              "strong": true,
+              "anchor": {
+                "start": 4464,
+                "end": 4626,
+                "startLine": 126,
+                "endLine": 131,
+                "sha256": "2682f8a569aa5b8c16b48089a0c790829c01c1614cf6086b13a303acc4d22ea7",
+                "text": "if state\n            .compare_exchange(ACTIVE, CANCELLED, Ordering::AcqRel, Ordering::Acquire)\n            .is_err()\n        {\n            return false;\n        }"
+              }
+            },
+            "lookup": {
+              "slice": {
+                "start": 6247,
+                "end": 6278,
+                "startLine": 173,
+                "endLine": 173,
+                "sha256": "ee12a1cbf3317fbb04ef594a5f39a80be0b7a1434b79a5581a6675df8585c766",
+                "text": "let state = self.state(token)?;"
+              },
+              "admission": "state(token) must resolve the same α or return error; success identity is an explicit scope premise",
+              "unknown": "entry_handles iteration, token reuse/wrap and global registry schedule not qualified"
+            },
+            "unqualifiedTail": [
+              {
+                "start": 4635,
+                "end": 4686,
+                "startLine": 132,
+                "endLine": 132,
+                "sha256": "6c29ca4f5ee4215fbfd4e3a348f015d11952c6d8632a26e4d80985db6e997b49",
+                "text": "let native_stop_won = native_cancellation.cancel();"
+              },
+              {
+                "start": 4695,
+                "end": 4728,
+                "startLine": 133,
+                "endLine": 133,
+                "sha256": "bd55106b2ce7eb9104f2272a27494b1cf7c328bdbae0ee1db9c0421fef059728",
+                "text": "foundation_cancellation.cancel();"
+              },
+              {
+                "start": 4737,
+                "end": 4873,
+                "startLine": 134,
+                "endLine": 137,
+                "sha256": "54052b0c0ebbe17e14992434951c623ee7793fb9d2d3ab76684b1d891933b98a",
+                "text": "debug_assert!(\n            native_stop_won,\n            \"only the registry may signal a preview's native cancellation handle\"\n        );"
+              },
+              {
+                "start": 4882,
+                "end": 4886,
+                "startLine": 138,
+                "endLine": 138,
+                "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "text": "true"
+              }
+            ]
+          },
+          "subject": {
+            "resource": {
+              "kind": "actual AtomicU8 allocation identity",
+              "symbol": "α",
+              "not": "token"
+            },
+            "epoch": {
+              "kind": "fixed entry lineage",
+              "symbol": "ε",
+              "not": "numeric token equality"
+            }
+          },
+          "identityObservation": null,
+          "unknownBoundary": [
+            "token→Arc lookup generation, wrap/ABA, registry replacement, arbitrary external writers, full app macro expansion",
+            "native stop delivery and actual native/AI cancellation outcomes, arbitrary callback/FFI behavior, UI/cache/publication",
+            "global token-count or cross-lineage ownership, progress/ordering/timing claims beyond fixed atomic object"
+          ],
+          "horizon": "all finite admitted microstep histories on same α/ε, no reset or outside state writer",
+          "environment": [
+            "same Arc allocation identity from lookup, no reset or outside writers; no token-wrap or generation-identity proof",
+            "std strong compare_exchange semantics, AcqRel success/Acquire failure, per-object atomic modification order",
+            "unknown whole Rust macro expansion and native callback errors, FFI stop delivery, cache admission or UI publication",
+            "native test wrapper supplies fixed Arc lookup and uses exact method text; actual cancel CAS prefix only; no whole application execution or benchmark"
+          ]
+        },
+        "statement": {
+          "kind": "event-count-upper",
+          "event": "successful terminal CAS",
+          "upper": 1,
+          "subject": "same concrete atomic allocation, fixed lineage",
+          "horizon": "all finite admitted microsteps",
+          "not": "token-global identity or external publication"
+        },
+        "conclusion": {
+          "type": "CONDITIONAL_EVENT_COUNT_BOUND",
+          "upper": 1,
+          "unit": "successful terminal CAS",
+          "horizon": "all finite admitted microsteps",
+          "condition": "same concrete atomic allocation, fixed lineage",
+          "excludedInference": "token-global identity or external publication"
+        },
+        "openPremises": null,
+        "evidence": [
+          {
+            "nodeId": "a1da8a2828e8fb9a6c0f32067d3b592de68c4ea73e43293f596284edf1e9e570",
+            "kind": "SOURCE",
+            "schema": "sbs.monotone-cas-credit-source/1",
+            "status": "QUALIFIED",
+            "checkerRef": {
+              "artifact": "cas-source-check",
+              "sha256": "6fd2ffcd08455eb83b3dcac7979d567d8985be922c657d7ff7b573397950badc",
+              "id": "qualified-source-effect-cas",
+              "role": "source"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "cas-source",
+                "pointer": "",
+                "sha256": "b430a18dd3003f64d06c6852a5b2ce453ca34a68a0c1fda6fa4bfd2f7f01414c",
+                "role": "payload"
+              },
+              {
+                "artifact": "cas-ledger",
+                "pointer": "",
+                "sha256": "bcc476975c33fbaa90d21bbc8d1b4ed0ab3b203210b560ff033c4b5f6f8ea1ae",
+                "role": "source pins/typed subject"
+              }
+            ]
+          },
+          {
+            "nodeId": "a45560951fa6b9e368f5af64df2a83dca9d7674a259a0ddbbb3271ee6179033e",
+            "kind": "SEMANTIC",
+            "schema": "sbs.monotone-cas-credit/1",
+            "status": "EXACT",
+            "checkerRef": {
+              "artifact": "cas-proof-check",
+              "sha256": "504372300b66a2cb2b19a909d1bb3341680ffd38a46cf5de308dc72a91be055c",
+              "id": "qualified-local-typed-ledger-cas",
+              "role": "semantic"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "cas-ledger",
+                "pointer": "",
+                "sha256": "bcc476975c33fbaa90d21bbc8d1b4ed0ab3b203210b560ff033c4b5f6f8ea1ae",
+                "role": "payload"
+              }
+            ]
+          },
+          {
+            "nodeId": "468de9a4f4c47fead7f5fb00977f67e420d7b9268ae06eb2510c614392f3215f",
+            "kind": "OBLIGATION",
+            "schema": "declared-event-count/1",
+            "status": "DECLARED",
+            "checkerRef": null,
+            "payloadRefs": [
+              {
+                "artifact": "obligations",
+                "pointer": "/properties/shadow-cas",
+                "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+                "role": "independent-property"
+              }
+            ]
+          },
+          {
+            "nodeId": "77b4dd7a4d527d849b19c764a796bbba7b1486be5151540be811d87034fe870c",
+            "kind": "PROOF",
+            "schema": "fixed-resource-epoch-count/1",
+            "status": "PROVED_CONDITIONAL",
+            "checkerRef": {
+              "artifact": "cas-proof-check",
+              "sha256": "504372300b66a2cb2b19a909d1bb3341680ffd38a46cf5de308dc72a91be055c",
+              "id": "independent-local-induction-cas",
+              "role": "proof"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "cas-proof",
+                "pointer": "",
+                "sha256": "c2034d8f73bac0df153344b51e475b9eb6db289fbbd2c49baad3c77e6582f0c2",
+                "role": "payload"
+              }
+            ]
+          }
+        ],
+        "admittedArtifacts": [
+          {
+            "artifact": "cas-ledger",
+            "sha256": "bcc476975c33fbaa90d21bbc8d1b4ed0ab3b203210b560ff033c4b5f6f8ea1ae"
+          },
+          {
+            "artifact": "cas-proof",
+            "sha256": "c2034d8f73bac0df153344b51e475b9eb6db289fbbd2c49baad3c77e6582f0c2"
+          },
+          {
+            "artifact": "cas-proof-check",
+            "sha256": "504372300b66a2cb2b19a909d1bb3341680ffd38a46cf5de308dc72a91be055c"
+          },
+          {
+            "artifact": "cas-source",
+            "sha256": "b430a18dd3003f64d06c6852a5b2ce453ca34a68a0c1fda6fa4bfd2f7f01414c"
+          },
+          {
+            "artifact": "cas-source-check",
+            "sha256": "6fd2ffcd08455eb83b3dcac7979d567d8985be922c657d7ff7b573397950badc"
+          },
+          {
+            "artifact": "obligations",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325"
+          }
+        ],
+        "limitations": [
+          "no live source/app authority",
+          "exact identity and declared domain only",
+          "proof status is not global application safety",
+          "no inference from probe count"
+        ]
+      },
+      {
+        "id": "foundation-terminal@Shadow serialized generation/job",
+        "scopeRef": "1e78c3d30bc6d5c086adb1a4294227557fd102ae7a85e0fa8d9534cf1b1d1985",
+        "obligationRef": "d11809ec749ed45468a39cef105fa76763af8e3b5d8094fe3fa55ef6dbca7cdb",
+        "mode": "HISTORICAL_PINNED",
+        "horizon": null,
+        "startId": null,
+        "status": "ADMITTED_CONDITIONAL_EVIDENCE",
+        "reason": null,
+        "proofStatus": "PROVED_CONDITIONAL",
+        "semanticStatus": "EXACT",
+        "claimSchema": "fixed-resource-epoch-count/1",
+        "proofRef": "93f0f06d4b9bae9fe79dc07fef16d651dea2439033e0c1ab407d3190f63e57a3",
+        "sourceAuthority": {
+          "status": "ROOT_ACCEPTED_PINNED_RECEIPT_REUSED",
+          "admission": "Driver28 root independent replay",
+          "sourceScope": "ROOT_ACCEPTED_PORTABLE_replay_PENDING_ARCHIVE"
+        },
+        "scope": {
+          "authority": "ROOT_ACCEPTED_PORTABLE_replay_PENDING_ARCHIVE",
+          "source": {
+            "artifact": "cpp-source",
+            "pointer": "",
+            "sha256": "66005365614b7dfd786b9b2def2fc629c15311b71c5749d3f48ac8641603487e",
+            "role": "payload"
+          },
+          "sourcePins": {
+            "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+            "sourcePath": "apps/desktop/src/edit_raw_foundation_state.cpp",
+            "headerPath": "apps/desktop/src/edit_raw_foundation_state.hpp",
+            "originalSourceSha256": "2cbe6eb9276e32c950971cb25eeae45920aa3664a100c18aad8afe4f67a0d652",
+            "headerSha256": "389cdc990e49fe91fe92ab6cce2e60309f5e3eec71b347756a92f30666a8cbe8",
+            "normalizedASTSha256": "be47bf3dc7f1ad835af194169968e8be34684c29a2fa70a3ce94ac0426b1711a",
+            "rawClangASTSha256": "15f9ff21ec735bc4dc3d55e82f69e92297e281e8ae8333d1e1281b3a54fb5e1e",
+            "nativeProbeSourceSha256": "c0dd2c787e1bb8abc3eebad102a62806227ed13c62e8d7396f14218747a6e412",
+            "nativeProbeBinarySha256": "f4f9958f31e0d654016478c8b73c758987df9ff7802f5aa1bb9f8b5015e07707",
+            "compilerShimSha256": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+            "desktopCmakeSha256": "f40e85ca0c29a8da608a4656c80d20704af64f634f4787d757a9d4706f3114c6",
+            "astWrapperSha256": "9471938a20c4696ef9b676ffaf32e1ef432b20f4f8a82f8c3083ca1f1ac050fa"
+          },
+          "subject": {
+            "owner": {
+              "kind": "same serialized C++ controller-state object",
+              "symbol": "o"
+            },
+            "contextLifetime": {
+              "kind": "fixed context epoch",
+              "symbol": "ε"
+            },
+            "jobOccurrence": {
+              "kind": "one fixed job grant within ε",
+              "symbol": "j"
+            }
+          },
+          "identityObservation": {
+            "generation": "std::uint64_t",
+            "token": "std::uint64_t, stored as optional",
+            "guard": "active, engaged slot, exact generation and ticket equality; valid enum for status",
+            "semanticIdentity": "(owner, context lifetime, job occurrence)",
+            "fiberCondition": "to lift numeric guard to authorization of hidden fresh job, all admitted comparison pairs in same observed generation+token fiber must agree on freshness; not qualified across reset/reuse/wrap",
+            "wrap": "UNKNOWN; source reset_context explicitly wraps maximum uint64 generation to 1; token reuse/queued stale callbacks need separate causal admission"
+          },
+          "unknownBoundary": [
+            "global identity and callback schedule across resets/token reuse/generation wrap",
+            "concurrent calls or data-race-freedom (no mutex in this owner), outside controller methods/writers",
+            "actual device/renderer/materialization validity or success, FFI and UI behavior; not implied by flag/phase"
+          ],
+          "horizon": "arbitrary finite serialized calls on same object/context/job epoch, no reset or regrant",
+          "environment": [
+            "global identity and callback schedule across resets/token reuse/generation wrap",
+            "concurrent calls or data-race-freedom (no mutex in this owner), outside controller methods/writers",
+            "actual device/renderer/materialization validity or success, FFI and UI behavior; not implied by flag/phase"
+          ]
+        },
+        "statement": {
+          "kind": "event-count-upper",
+          "event": "accepted terminal status or successful fail consumption",
+          "upper": 1,
+          "subject": "same serialized controller object, context epoch and job grant",
+          "horizon": "all finite admitted serialized calls",
+          "not": "atomic/concurrent or downstream materialization"
+        },
+        "conclusion": {
+          "type": "CONDITIONAL_EVENT_COUNT_BOUND",
+          "upper": 1,
+          "unit": "accepted terminal status or successful fail consumption",
+          "horizon": "all finite admitted serialized calls",
+          "condition": "same serialized controller object, context epoch and job grant",
+          "excludedInference": "atomic/concurrent or downstream materialization"
+        },
+        "openPremises": null,
+        "evidence": [
+          {
+            "nodeId": "8dd078f6e98463737b014c08f948b15a54eff570a2f830834eb3d7d91a522886",
+            "kind": "SOURCE",
+            "schema": "sbs.serialized-generation-job-ledger-source/1",
+            "status": "QUALIFIED",
+            "checkerRef": {
+              "artifact": "cpp-source-check",
+              "sha256": "9201249d953f50130bf371ea84c2af96b184c49a3f9adc3850bdbdb7846176a3",
+              "id": "qualified-source-effect-cpp",
+              "role": "source"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "cpp-source",
+                "pointer": "",
+                "sha256": "66005365614b7dfd786b9b2def2fc629c15311b71c5749d3f48ac8641603487e",
+                "role": "payload"
+              },
+              {
+                "artifact": "cpp-ledger",
+                "pointer": "",
+                "sha256": "b59244b381d272674936fd20c460a2c7e77e214d586f259473d8d157b7b86230",
+                "role": "source pins/typed subject"
+              }
+            ]
+          },
+          {
+            "nodeId": "fc6d77b7b2556ccee6869b1e5d4e5d1075cb139ce98289e87ace6322406241fd",
+            "kind": "SEMANTIC",
+            "schema": "sbs.serialized-generation-job-ledger/1",
+            "status": "EXACT",
+            "checkerRef": {
+              "artifact": "cpp-proof-check",
+              "sha256": "5f8cee50798149c8641131e7b7ad7ccfb8ddc13f11222720f1ff3f54e9e7f2ef",
+              "id": "qualified-local-typed-ledger-cpp",
+              "role": "semantic"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "cpp-ledger",
+                "pointer": "",
+                "sha256": "b59244b381d272674936fd20c460a2c7e77e214d586f259473d8d157b7b86230",
+                "role": "payload"
+              }
+            ]
+          },
+          {
+            "nodeId": "d11809ec749ed45468a39cef105fa76763af8e3b5d8094fe3fa55ef6dbca7cdb",
+            "kind": "OBLIGATION",
+            "schema": "declared-event-count/1",
+            "status": "DECLARED",
+            "checkerRef": null,
+            "payloadRefs": [
+              {
+                "artifact": "obligations",
+                "pointer": "/properties/foundation-terminal",
+                "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+                "role": "independent-property"
+              }
+            ]
+          },
+          {
+            "nodeId": "93f0f06d4b9bae9fe79dc07fef16d651dea2439033e0c1ab407d3190f63e57a3",
+            "kind": "PROOF",
+            "schema": "fixed-resource-epoch-count/1",
+            "status": "PROVED_CONDITIONAL",
+            "checkerRef": {
+              "artifact": "cpp-proof-check",
+              "sha256": "5f8cee50798149c8641131e7b7ad7ccfb8ddc13f11222720f1ff3f54e9e7f2ef",
+              "id": "independent-local-induction-cpp",
+              "role": "proof"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "cpp-proof",
+                "pointer": "",
+                "sha256": "a2715a3dd768404bfac939c578086e25fb0a31ca8c9bc60009d092b2e78dbf18",
+                "role": "payload"
+              }
+            ]
+          }
+        ],
+        "admittedArtifacts": [
+          {
+            "artifact": "cpp-ledger",
+            "sha256": "b59244b381d272674936fd20c460a2c7e77e214d586f259473d8d157b7b86230"
+          },
+          {
+            "artifact": "cpp-proof",
+            "sha256": "a2715a3dd768404bfac939c578086e25fb0a31ca8c9bc60009d092b2e78dbf18"
+          },
+          {
+            "artifact": "cpp-proof-check",
+            "sha256": "5f8cee50798149c8641131e7b7ad7ccfb8ddc13f11222720f1ff3f54e9e7f2ef"
+          },
+          {
+            "artifact": "cpp-source",
+            "sha256": "66005365614b7dfd786b9b2def2fc629c15311b71c5749d3f48ac8641603487e"
+          },
+          {
+            "artifact": "cpp-source-check",
+            "sha256": "9201249d953f50130bf371ea84c2af96b184c49a3f9adc3850bdbdb7846176a3"
+          },
+          {
+            "artifact": "obligations",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325"
+          }
+        ],
+        "limitations": [
+          "no live source/app authority",
+          "exact identity and declared domain only",
+          "proof status is not global application safety",
+          "no inference from probe count"
+        ]
+      },
+      {
+        "id": "warmup-distance@Shadow compiled one-check",
+        "scopeRef": "db5daa6f0c0434c4dde615baac0a4f524587730fd38dd22a578d9d9e798832c9",
+        "obligationRef": "2c90caa645f048ea903da46b9be6d6174555c8c111f59be4dff13c6366e15f93",
+        "mode": "HISTORICAL_PINNED",
+        "horizon": 1,
+        "startId": "cell_1",
+        "status": "ADMITTED_CONDITIONAL_EVIDENCE",
+        "reason": null,
+        "proofStatus": "PROVED_CONDITIONAL",
+        "semanticStatus": "EXACT",
+        "claimSchema": "exact-terminal-distance-pair-in-declared-model/1",
+        "proofRef": "654fea71734570d6265f5cea0b292adcb55e819f1d80e5c6047ef5695ceadc8c",
+        "sourceAuthority": {
+          "status": "ROOT_ACCEPTED_PINNED_RECEIPT_REUSED",
+          "admission": "Driver28 root independent replay",
+          "sourceScope": "ROOT_ACCEPTED_ARCHIVE"
+        },
+        "scope": {
+          "authority": "ROOT_ACCEPTED_ARCHIVE",
+          "sourcePins": {
+            "cohort": "sbs.compile/15",
+            "case": "shadow_warmup",
+            "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+            "repo": "shadow",
+            "frontend": "cpp",
+            "file": "apps/desktop/src/edit_work_scheduler.cpp",
+            "entry": "admitsIdleDetailWarmup",
+            "scope": "single-complete-contract-trace",
+            "horizon": 1,
+            "seals": {
+              "freeze": "8ded9c794cb16ea63388a6fabade9344ded6fce980184da766ac8266472939ff",
+              "plan": "af4a3fd199beaa001d2dc2ea6f3ad05e8ef6f07fb39cb3b6618f13f9d71006ee",
+              "run": "720e960405644ed4f3b19af1fbf25464d714bf864e22066f521a0a1620fbf9e1",
+              "audit": "0ee40eaac4e14df7af2da842d9e892edf6eda2ea35a53cfb2ceaac0a2b5c56e9"
+            },
+            "sources": [
+              {
+                "file": "apps/desktop/src/edit_display_scope_task.hpp",
+                "line": 1,
+                "sha256": "faa18be85c1f3043e78076400e057b1675a97af6be9a9f3aa9629a5d670df0ab",
+                "blob": "b50e9580439bcc1406e1eee589d0e4be748a33a2"
+              },
+              {
+                "file": "apps/desktop/src/edit_mask_coverage_contract.hpp",
+                "line": 1,
+                "sha256": "f9569ff5ea97072223e3c3f0aceccda8016ba6d4bea7fbf763b87db6f1f1f343",
+                "blob": "c33263e1522ee291e1a1f5ffac78d3d06edc172a"
+              },
+              {
+                "file": "apps/desktop/src/edit_preview_contract.hpp",
+                "line": 1,
+                "sha256": "bf8d6265254477addb88256493fe02b4b53f9e7dc760f86c05394a2839f194a2",
+                "blob": "040a12300b347fe250294b89470108d8cfe5692e"
+              },
+              {
+                "file": "apps/desktop/src/edit_work_scheduler.cpp",
+                "line": 18,
+                "sha256": "584bc36dedffefb4f1c835dd1850d64cffc7b040e846dec0a686c23e5d80d16a",
+                "blob": "80baaf671fd35d7ebc397b107ec03a961e2efcdc"
+              },
+              {
+                "file": "apps/desktop/src/edit_work_scheduler.hpp",
+                "line": 8,
+                "sha256": "903b77e57445b6430e897f9e78b4eb2a66250077c0dd573b7fd6dece920b95b3",
+                "blob": "86db44f833255b0aa83dfd687bdcecd7fb61c187"
+              },
+              {
+                "file": "apps/desktop/src/preview_diagnostics.hpp",
+                "line": 1,
+                "sha256": "9c2017ccfed9063b9dc9dd327d73dde0e83b290c8d43713fa49eb4d8d8911f69",
+                "blob": "6000f9e942992f54d3c6c6bac729e89a35797e8a"
+              }
+            ],
+            "absentSources": [],
+            "irDigest": "ecdae42b61acbfe045e5922ffa1cd4631ce2d46623d0810c190ae937fe314fde",
+            "archivedVerdict": "holds-in-model",
+            "archivedContractHash": "d91c22281a3990105eaa020b280a39bc8321811f719ca60debcd0246eb0dbccc",
+            "contractHash": "201d2ce4bb799d33260cf5efa4e454b00c723765f5eede295d0ce006e51af1fd"
+          },
+          "admittedActions": [
+            "check"
+          ],
+          "subject": {
+            "kind": "typed isolated source state/valuation with admitted action environment",
+            "graphCase": "original"
+          },
+          "horizon": [
+            1
+          ],
+          "environment": "single-complete-contract-trace",
+          "noProductionExtrapolation": true
+        },
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "declared contract failure or unknown evidence",
+          "scope": "one complete archived Boolean contract trace",
+          "horizons": [
+            1
+          ],
+          "not": "repeated runtime behavior"
+        },
+        "conclusion": {
+          "type": "EXACT_MODELED_DUAL_DISTANCE_QUERY",
+          "horizon": 1,
+          "unit": "admitted start states in named graph, not sampled executions, probabilities or production coverage",
+          "starts": 512,
+          "counts": {
+            "safe": 512
+          },
+          "independent": {
+            "badReachable": 0,
+            "unknownReachable": 0,
+            "both": 0
+          },
+          "selectedStart": {
+            "id": "cell_1",
+            "dBad": null,
+            "dUnknown": null,
+            "badReachable": false,
+            "unknownReachable": false,
+            "verdict": "safe",
+            "firstBad": null,
+            "firstUnknown": null
+          },
+          "semantics": "bad = reachable known terminal witness; unknown = reachable unknown evidence without a known bad within horizon; safe = neither within admitted horizon. Both distances retained; a known bad witness can coexist with independent unknown.",
+          "targetEvidence": null,
+          "proofBinding": {
+            "graphDigest": "947093c54cef263cab40a52710f7afb6b82b1a30653e09ba5140fc85318533de",
+            "regionCertificate": "a453eca59860604fb3295c552093dc6e255749c7a446795a83efb07019b64e08",
+            "rankArtifact": "warmup-source",
+            "rankPointer": "/cases/0/partitions/0"
+          }
+        },
+        "openPremises": null,
+        "evidence": [
+          {
+            "nodeId": "6cd472be200891f53e238df0567c6506a5c6d6a38c6d561fc7f8645d868eb9c6",
+            "kind": "SOURCE",
+            "schema": "qualified-scoped-source-relation/1",
+            "status": "QUALIFIED",
+            "checkerRef": {
+              "artifact": "warmup-source-check",
+              "sha256": "c764465ebdc3b7a18cebaaf73d6a817e80fabb7cd4db56042bc6973bed68314b",
+              "id": "accepted-source-adapter-warmup",
+              "role": "source"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "warmup-source",
+                "pointer": "/cases/0/source",
+                "sha256": "f7b39a6680d179a7c8e90a6c5df2e239d55d6dc5571c59afa3b8da5707aed4de",
+                "role": "payload"
+              },
+              {
+                "artifact": "warmup-proof",
+                "pointer": "",
+                "sha256": "ade46d0b4a99d87d0a04fef5dda0399e22a726346a67a4d34ca2194b458904e7",
+                "role": "source qualification check receipt"
+              }
+            ]
+          },
+          {
+            "nodeId": "2c90caa645f048ea903da46b9be6d6174555c8c111f59be4dff13c6366e15f93",
+            "kind": "OBLIGATION",
+            "schema": "declared-region-terminal-query/1",
+            "status": "DECLARED",
+            "checkerRef": null,
+            "payloadRefs": [
+              {
+                "artifact": "obligations",
+                "pointer": "/properties/warmup-distance",
+                "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+                "role": "independent-property"
+              },
+              {
+                "artifact": "warmup-source",
+                "pointer": "/cases/0/query",
+                "sha256": "f7b39a6680d179a7c8e90a6c5df2e239d55d6dc5571c59afa3b8da5707aed4de",
+                "role": "canonical-monitor/query"
+              }
+            ]
+          },
+          {
+            "nodeId": "d9a999e49d8033526de3bae95d37f1bc7dc8554b1cd3ba5e8fcbb5b192f2e163",
+            "kind": "SEMANTIC",
+            "schema": "exact-normalized-region-relation/1",
+            "status": "EXACT",
+            "checkerRef": {
+              "artifact": "warmup-proof-check",
+              "sha256": "c764465ebdc3b7a18cebaaf73d6a817e80fabb7cd4db56042bc6973bed68314b",
+              "id": "source-monitor-closure-warmup",
+              "role": "semantic"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "warmup-source",
+                "pointer": "/cases/0/graph",
+                "sha256": "f7b39a6680d179a7c8e90a6c5df2e239d55d6dc5571c59afa3b8da5707aed4de",
+                "role": "payload"
+              }
+            ]
+          },
+          {
+            "nodeId": "654fea71734570d6265f5cea0b292adcb55e819f1d80e5c6047ef5695ceadc8c",
+            "kind": "PROOF",
+            "schema": "exact-terminal-distance-pair-in-declared-model/1",
+            "status": "PROVED_CONDITIONAL",
+            "checkerRef": {
+              "artifact": "warmup-proof-check",
+              "sha256": "c764465ebdc3b7a18cebaaf73d6a817e80fabb7cd4db56042bc6973bed68314b",
+              "id": "independent-rank-and-original-region-certificate-warmup",
+              "role": "proof"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "warmup-proof",
+                "pointer": "/checked/original",
+                "sha256": "ade46d0b4a99d87d0a04fef5dda0399e22a726346a67a4d34ca2194b458904e7",
+                "role": "payload"
+              },
+              {
+                "artifact": "warmup-source",
+                "pointer": "/cases/0/partitions",
+                "sha256": "f7b39a6680d179a7c8e90a6c5df2e239d55d6dc5571c59afa3b8da5707aed4de",
+                "role": "rank-lift evidence"
+              }
+            ]
+          }
+        ],
+        "admittedArtifacts": [
+          {
+            "artifact": "obligations",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325"
+          },
+          {
+            "artifact": "warmup-proof",
+            "sha256": "ade46d0b4a99d87d0a04fef5dda0399e22a726346a67a4d34ca2194b458904e7"
+          },
+          {
+            "artifact": "warmup-proof-check",
+            "sha256": "c764465ebdc3b7a18cebaaf73d6a817e80fabb7cd4db56042bc6973bed68314b"
+          },
+          {
+            "artifact": "warmup-source",
+            "sha256": "f7b39a6680d179a7c8e90a6c5df2e239d55d6dc5571c59afa3b8da5707aed4de"
+          },
+          {
+            "artifact": "warmup-source-check",
+            "sha256": "c764465ebdc3b7a18cebaaf73d6a817e80fabb7cd4db56042bc6973bed68314b"
+          }
+        ],
+        "limitations": [
+          "no live source/app authority",
+          "exact identity and declared domain only",
+          "proof status is not global application safety",
+          "no inference from probe count"
+        ]
+      },
+      {
+        "id": "retry-distance@Shadow closed retry stub",
+        "scopeRef": "182299788ebdc305f363da4844bce8d4bab0965f505eeb9a7420c0f60b84dbc9",
+        "obligationRef": "5c51463aaaa53d37992ca44b63197d427f4ae1da8b4332f743d7935e35e3c37c",
+        "mode": "HISTORICAL_PINNED",
+        "horizon": 2,
+        "startId": "stub_0",
+        "status": "ADMITTED_CONDITIONAL_EVIDENCE",
+        "reason": null,
+        "proofStatus": "PROVED_CONDITIONAL",
+        "semanticStatus": "EXACT",
+        "claimSchema": "exact-terminal-distance-pair-in-declared-model/1",
+        "proofRef": "add0a45be7d52d4458739ca9ece1179f27a203415e889cf3b1bc20a4e1e8b6ef",
+        "sourceAuthority": {
+          "status": "ROOT_ACCEPTED_PINNED_RECEIPT_REUSED",
+          "admission": "Driver28 root independent replay",
+          "sourceScope": "ROOT_ACCEPTED_ARCHIVE"
+        },
+        "scope": {
+          "authority": "ROOT_ACCEPTED_ARCHIVE",
+          "sourcePins": {
+            "repoRevision": "43fb80ab6fee852a620f2265a7e2b7852f30d2cf",
+            "shadowRevision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+            "planSeal": "ad5d7e3a28c3409a22c7f66a76e192a1ef7908e34c839ee3bafe9875b6d2ebd6",
+            "evidenceSeal": "7d6459f66d4184e404574b631bba443e60f626aceff471fd58da58bd265cd74a",
+            "sourceFiles": [
+              {
+                "file": "apps/desktop/src/backend/cache_types.hpp",
+                "blob": "de53796788646f06dfa9c3c46442a738cce813bb",
+                "sha256": "d11b801f4516f2e04f1f01bef31f74ce5c16936e1080688b2a68bfefadd503c0"
+              },
+              {
+                "file": "apps/desktop/src/backend/document_types.hpp",
+                "blob": "05dca2b055a98fb18daa0907e16b305d3bbac144",
+                "sha256": "3358c129d081cd93965e37987f3ce4c8b328803a2f197113505ccb34d9f338a3"
+              },
+              {
+                "file": "apps/desktop/src/backend/edit_preview_frame.hpp",
+                "blob": "ac248d455dcdbfe175bc5d3fd86dabc0ae541622",
+                "sha256": "0c7fdd39691cee0aca8facca99ed726714cfc1fef665abba393b2acbd00e67b9"
+              },
+              {
+                "file": "apps/desktop/src/backend/edit_types.hpp",
+                "blob": "f39fd5c5cd1e4d63c251d4aef8893d2dfbb12ab7",
+                "sha256": "d2803663d703ebc1119e52e4251dcf0d3afc9b96c568a6dde7581ed17b6ef56e"
+              },
+              {
+                "file": "apps/desktop/src/backend/history_types.hpp",
+                "blob": "e9ed18767776726b29eb5f7b5421cc2bc58038ba",
+                "sha256": "6f3c12fcf6c6f376c01059c27857c735b8837dcee0bf86fc2c55c803a8f023f0"
+              },
+              {
+                "file": "apps/desktop/src/backend/image_understanding_types.hpp",
+                "blob": "a18a38b69cd3035f06e1be650a5f3e8cffda36cc",
+                "sha256": "43810d037cd82b4eccc24f6df773b35459bddaa4a6d5b3f4ef2cf95742486d12"
+              },
+              {
+                "file": "apps/desktop/src/backend/library_server_types.hpp",
+                "blob": "2130be70dc10fc5498232667c99f04a0799e039b",
+                "sha256": "463ed5d8fafabf9804d6e44547e4dfb856b60acaa2f309caba4c81f6a1bf8c37"
+              },
+              {
+                "file": "apps/desktop/src/backend/library_types.hpp",
+                "blob": "ec7523d9d5380ace89244bbfa36011a995c9db35",
+                "sha256": "deee1234816f5ed963824da5d39fa2bbea40cff0c2a9bc25c5bcda1861aee671"
+              },
+              {
+                "file": "apps/desktop/src/backend/lut_export_types.hpp",
+                "blob": "8776832336fa1eded7e2c512d76be16ab2627a00",
+                "sha256": "e1056daf1eb0e9dc4c86516a13688118cb28424b15c9b32a338fe5bec3259994"
+              },
+              {
+                "file": "apps/desktop/src/backend/people_analysis_types.hpp",
+                "blob": "426a3fa5795dd23b64c1479750148ecdf9274f81",
+                "sha256": "616e3dbe94207772f673dde5a50eb98e41b7c65ca98cf69843bd98144c10f75f"
+              },
+              {
+                "file": "apps/desktop/src/backend/remote_library_types.hpp",
+                "blob": "804faed2c9195125e92e12e391c92222b7e5e793",
+                "sha256": "a4f8fa4d651d861aaad06c456392802d142c097013f16c4e8a25fa95dc141074"
+              },
+              {
+                "file": "apps/desktop/src/backend/review_types.hpp",
+                "blob": "7bb641bbca75f2995bdd43ac267a10a2e51ba969",
+                "sha256": "1c00523ae945d61d6072bb7bdacb31678c1d06cd35ca8645e1b3fde6a77394bc"
+              },
+              {
+                "file": "apps/desktop/src/backend/semantic_search_types.hpp",
+                "blob": "72ced9213276dec082a369f6cebc76a315adfeb8",
+                "sha256": "a4276456b2d42b29ed796cf83d8bef78216c8cb06f6a6e607f4efe636293c5b4"
+              },
+              {
+                "file": "apps/desktop/src/backend/shared_grade_link_types.hpp",
+                "blob": "35326a56dc5b1b8b2ce508ec10b7c721546332f5",
+                "sha256": "8dd8fc048eb07af6fe4993ad9c4a8e3997415d53875af4493c73f19138617c32"
+              },
+              {
+                "file": "apps/desktop/src/backend/smart_category_types.hpp",
+                "blob": "6569b7b8bbe2eb3985a0a01ef2b991a1dd51733f",
+                "sha256": "d704a91d638a26157f1ec873afd3c550f48bc2a7c198d6b721093bf1ab0c92ac"
+              },
+              {
+                "file": "apps/desktop/src/desktop_backend.hpp",
+                "blob": "5d507ca4c1623306664741c7cee68cf4cc9db5e9",
+                "sha256": "dc8af604411e436eb37972729e907e8b0d8fdec624694594622c06e90d6350e3"
+              },
+              {
+                "file": "apps/desktop/src/edit_before_preview_state.hpp",
+                "blob": "2227845a3e9ab673d8dc1851df39293233a03595",
+                "sha256": "5bd16e61a9c19aedfb06bd58033ddbdcd08bc7f2bb2395c59bdabdcb9c40952e"
+              },
+              {
+                "file": "apps/desktop/src/edit_controller.hpp",
+                "blob": "6a8ff566fe85f8b97eef4c6644ff43dc37d877ce",
+                "sha256": "e343522e51da51de07a8306cae1abd97a6a0fa776fafa4cf69f31e2b0fdd6e8c"
+              },
+              {
+                "file": "apps/desktop/src/edit_display_scope_task.hpp",
+                "blob": "b50e9580439bcc1406e1eee589d0e4be748a33a2",
+                "sha256": "faa18be85c1f3043e78076400e057b1675a97af6be9a9f3aa9629a5d670df0ab"
+              },
+              {
+                "file": "apps/desktop/src/edit_history_snapshot.hpp",
+                "blob": "04844e3b5869eadcd7f56c4149ac38e2f0dd4fef",
+                "sha256": "2f09c1204180ca1d637cc2cab2dbfd510b878342f3413c87c4f3185a6ea1f1ce"
+              },
+              {
+                "file": "apps/desktop/src/edit_history.hpp",
+                "blob": "9713ea16d8d35f60f8ca0b7f43575809f94afcff",
+                "sha256": "32d1bae2b61bd4cad71cd4242a69c4373caf0a36e6725ba002dcfe7b2af4110d"
+              },
+              {
+                "file": "apps/desktop/src/edit_mask_coverage_contract.hpp",
+                "blob": "c33263e1522ee291e1a1f5ffac78d3d06edc172a",
+                "sha256": "f9569ff5ea97072223e3c3f0aceccda8016ba6d4bea7fbf763b87db6f1f1f343"
+              },
+              {
+                "file": "apps/desktop/src/edit_paint_controller.hpp",
+                "blob": "f73e4e5d19f405786da0d704dd6960268d4f43d9",
+                "sha256": "6a9b0cc3d328d072876f4aa222db54b50fbc4f7c639149f26d9a54b11c7d236f"
+              },
+              {
+                "file": "apps/desktop/src/edit_performance_diagnostics.hpp",
+                "blob": "4e142ac62b3d11997bdd89a38817c6e1a344d763",
+                "sha256": "c5a0b195afa27b791a8328fbd8b5e9b8c4db4f64dc75ce3480d0351e6e562c9c"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "blob": "5e6346c53f940711accd658e55fe7bc4ce27f4f6",
+                "sha256": "4521abacd4b423ac7458641f9f38c5f815b9a8fed6fd7388493b937871c81f7a"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_state.cpp",
+                "blob": "08cea245d9469f05dc7f56901ed874e59f5067b8",
+                "sha256": "4712dd479ae7aa906cf6e0fdeed379d8d2e439914ab19afd4cd6f12421ade781"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_state.hpp",
+                "blob": "a4a6f22bf48b95fed71bf6aa9961d5b0a9aacca7",
+                "sha256": "02b2490897a69aa808c46d1dc25a33521e90b57e919c20de65c7f9cf3d9371dd"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+                "blob": "0f4c791b10d7bd9d7d8c58b3469ec0bb5f89abe5",
+                "sha256": "612328036b32e8331cb587a444d24c3d2e161ce6d82671e8bd35a45b129ab161"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_task_coordinator.hpp",
+                "blob": "5389bd2b9294f5f013b30aa953035e94f4b16f6d",
+                "sha256": "29f01fe10d40d5ce4e2bb53b721c3868c3361ecd11e5861182e59fe30c5c63e9"
+              },
+              {
+                "file": "apps/desktop/src/edit_preview_contract.hpp",
+                "blob": "040a12300b347fe250294b89470108d8cfe5692e",
+                "sha256": "bf8d6265254477addb88256493fe02b4b53f9e7dc760f86c05394a2839f194a2"
+              },
+              {
+                "file": "apps/desktop/src/edit_preview_provider.hpp",
+                "blob": "f4ffa23b849cf665d0c11c9ee117db32ecdb2aa3",
+                "sha256": "a1bd38ea08ab0a7feea7ecea50c692124ce45f986001be92690b3974a84aab34"
+              },
+              {
+                "file": "apps/desktop/src/edit_source_admission.hpp",
+                "blob": "f32a0ed5654fa17652ce941b74cd36b7dba818e3",
+                "sha256": "6b529039516d3f751fe343441b990be08724083ffa6272d835b3c464d5a14397"
+              },
+              {
+                "file": "apps/desktop/src/edit_task_runner.cpp",
+                "blob": "d6ba2454f83008b19f90c96de6734f8933867204",
+                "sha256": "8f3071bb0a74c84abba6d0e5cb52f81c411c37bc80b07b237cdb23a386aa7b20"
+              },
+              {
+                "file": "apps/desktop/src/edit_task_runner.hpp",
+                "blob": "f91585a52f6908d9f12745005d82a277c7419592",
+                "sha256": "7aef92f0e11881bb98d057ab791b5253756b09c4ce2f497675291d649691fb28"
+              },
+              {
+                "file": "apps/desktop/src/edit_version_model.hpp",
+                "blob": "29ade494cacbd867c6760e797219e6d2e8bab57f",
+                "sha256": "949390a2349d98157f08e7c94a7538a39f759d317f89b150f5dec76824fc841e"
+              },
+              {
+                "file": "apps/desktop/src/edit_work_scheduler.hpp",
+                "blob": "86db44f833255b0aa83dfd687bdcecd7fb61c187",
+                "sha256": "903b77e57445b6430e897f9e78b4eb2a66250077c0dd573b7fd6dece920b95b3"
+              },
+              {
+                "file": "apps/desktop/src/folder_scan_backend.hpp",
+                "blob": "6a00b3f1c41a7c264b546afa917527267adcdf40",
+                "sha256": "5ef219209c93eedcf783d7ee5947a0769b67f35ffa25524b52fd9244f574656f"
+              },
+              {
+                "file": "apps/desktop/src/localized_ui_message.hpp",
+                "blob": "d77a2b6592d774fc7c8cebe1eadb50d58fdab51c",
+                "sha256": "604ab3b9a5c71512020c483efe5002769710432fcf10bd07a505ec72845d25e4"
+              },
+              {
+                "file": "apps/desktop/src/paint_brush_presets.hpp",
+                "blob": "f9bed7825cf75b6c720493844f95e249b1bd842a",
+                "sha256": "79083f0a903ddecab6fe5d188df96ccf09b5930406299ced2f2d34b21342fb9e"
+              },
+              {
+                "file": "apps/desktop/src/preview_diagnostics.hpp",
+                "blob": "6000f9e942992f54d3c6c6bac729e89a35797e8a",
+                "sha256": "9c2017ccfed9063b9dc9dd327d73dde0e83b290c8d43713fa49eb4d8d8911f69"
+              },
+              {
+                "file": "apps/desktop/src/tone_curve_point_model.hpp",
+                "blob": "6d482a931d395d18d7d9ee664ea73468e9ca1b39",
+                "sha256": "eb788508d505f661f180b6cd014a5cbdd993518697c8fa29c5598634bccb4ef2"
+              },
+              {
+                "file": "apps/desktop/src/xmp_develop_import.hpp",
+                "blob": "541c738ed75b81f81e84b2a05057944c99610222",
+                "sha256": "946d8d3c61b022ca4a3d6bf39fe364a127f87ef61c0d897df2b3d7e4140f6cd3"
+              },
+              {
+                "file": "apps/desktop/tests/edit_persistence_task_coordinator_test.cpp",
+                "blob": "6cf2ae6ebe88431d80673069417b523adc87bbd2",
+                "sha256": "d231bac8146cc4c52c093ef695cbae31ceb6cc62b8dd87eb3190046e25a952c4"
+              },
+              {
+                "file": "cpp/shadow-image/include/shadow/image/decoder_types.hpp",
+                "blob": "8ea84e7725280a3ac195953583c899a2f2c44566",
+                "sha256": "13ac9a57a6ba19363d6860af50ba5804855ee65cb37ee6d4fc8372e5078efa07"
+              },
+              {
+                "file": "cpp/shadow-image/include/shadow/image/photo_liquify.hpp",
+                "blob": "86e8576841dfe8c2a19cca95752b7db4dc6d5d16",
+                "sha256": "69efab50a79575338ee395194095d9d355154c2adb9dc0a161278b29e905cf7c"
+              }
+            ],
+            "sourceSpans": {
+              "finishStateTask": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 19543,
+                "end": 24238,
+                "suffix": "\n}",
+                "sha256": "1cc82d3724bcec1781cf9fef0b95efcaacbc3221a42a98e01af91ce71eae22bd"
+              },
+              "retryAutosave": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 16475,
+                "end": 16654,
+                "suffix": "",
+                "sha256": "0471838687cfefe9833863e74619626410bcd9813579c95030a96402af74e638"
+              },
+              "startAutosave": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 31954,
+                "end": 32986,
+                "suffix": "",
+                "sha256": "4321e1c8b4617d8ee8d6f60494cec1fd03c512f31009f77f443401be5c86e97c"
+              },
+              "scheduleAutosave": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 31579,
+                "end": 31952,
+                "suffix": "",
+                "sha256": "727bbc2cdc93db07966df41c927e2314ab7ffba38b67a44af2d70568e77fd912"
+              },
+              "debounceConstant": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 485,
+                "end": 530,
+                "suffix": ";",
+                "sha256": "536fba570398d1320dcedbd3c4f4e837b8fa1de825271ec8b87634d8965a92eb"
+              }
+            },
+            "repoFiles": {
+              "experiments/retry/shadow/cli.mjs": "8fb197079c1789c91315b380752ed9b816fc0b1dbf0f5f1c0890ae9ba96e17b5",
+              "experiments/retry/shadow/controller-probe.cpp": "53521fe4b437c7d9fd51df38a06b8b80696784df7ed67ff850cb4cecb4c5b5e0",
+              "experiments/retry/shadow/extract.mjs": "206bac52d46653604d0f2638207c55ed68785e35ed80b7d22b422f0f72f5933c",
+              "experiments/retry/shadow/fixtures.mjs": "3901c61efb86fb61c77d8f3cc8bb2478c1a6f9f5d55675233fee1071c367ce7b",
+              "experiments/retry/shadow/host.mjs": "3d9929fc629019fd9b676f522d481a7541f679622704fe572725fc377df62f80",
+              "experiments/retry/shadow/model.mjs": "646bd109f2776faab88034face59b4c9c1184c818f52d51b84c5ee8c0fcccca7",
+              "experiments/retry/shadow/qt-probe.cpp": "844ecca23116ef124fb41a5f90c66bd54242b50088070903d16c12893268ae41",
+              "experiments/compile/cpp/host.mjs": "47a0cf5435e9b8f7eb474410018bc4c3822ed0a5d36231746329d97f939cb8aa",
+              "src/behavior/clang.mjs": "26e1435561826182f87e775df3a12d7f891b2bf4ec9d0ab2707ec5763bdd1f86",
+              "src/retry/ir.mjs": "bcb9a5b478283e31185ce48a1078ccf750f30a590dfa863b3f833c1b5ac71de3",
+              "src/compile/ir.mjs": "88579aa37087e1ddd178ef6465496ffebe90e9cfb517ac8fd57b8c456d7624b6",
+              "src/transfer/challenge.mjs": "106f3ec7da43b766a65e3ff928ec9668c5abbb781c5648454cc2914920229719",
+              "src/region/input.mjs": "98817ccbacafc75b0863584a00f6592ef772264bfc1f5b88c4f08958130a8986",
+              "src/region/solve.mjs": "3ad04576611a6bab72f59b58c331430799ad1b4658e0cfb2020ef2254294e33a",
+              "src/region/check.mjs": "e7e4b4a11bb523ceeb284d463b9982479c380dee03cf91cd132878cd6d1f60b4",
+              "experiments/retry/shadow/plan.json": "10cc2d35d9adf83e3b1ff9d91c66b5a7fb72b8c997dd621bbcf9ddea08322323",
+              "experiments/retry/shadow/evidence.json": "86566e35d1f9953b51d05693bc3df14a2d81eecfdf865b0d572fcf3c73538775"
+            },
+            "controllerIR": "b3e618aad103df24b9a472d6bb037b39c9166f2ab2fd8c521be66bfe0c94edb0",
+            "nativeControllerRows": 142,
+            "sourceCapsule": [
+              "edit_persistence_coordinator.cpp:483–488",
+              "edit_persistence_coordinator.cpp:570–678",
+              "edit_persistence_coordinator.cpp:880–919",
+              "controller-probe.cpp:32–147"
+            ]
+          },
+          "admittedActions": [
+            "retry",
+            "start",
+            "schedule",
+            "finish-current-error",
+            "finish-stale-error"
+          ],
+          "subject": {
+            "kind": "typed isolated source state/valuation with admitted action environment",
+            "graphCase": "closed-error-stub"
+          },
+          "horizon": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "environment": "isolated controller-probe.cpp actors, fixed Autosave current/stale result scripts; no subscriber/reentry, real worker, or real Qt callback sequencing; running fixed by stub. All external calls ok unless unsupported success prefix. Every pass has exact full projected state update; no production extrapolation",
+          "noProductionExtrapolation": true
+        },
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "this.setAutosaveFailure",
+          "scope": "qualified isolated retry stub graph",
+          "horizons": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "not": "production defect or recovery after event"
+        },
+        "conclusion": {
+          "type": "EXACT_MODELED_DUAL_DISTANCE_QUERY",
+          "horizon": 2,
+          "unit": "admitted start states in named graph, not sampled executions, probabilities or production coverage",
+          "starts": 276,
+          "counts": {
+            "bad": 248,
+            "safe": 28
+          },
+          "independent": {
+            "badReachable": 248,
+            "unknownReachable": 0,
+            "both": 0
+          },
+          "selectedStart": {
+            "id": "stub_0",
+            "dBad": 1,
+            "dUnknown": null,
+            "badReachable": true,
+            "unknownReachable": false,
+            "verdict": "bad",
+            "firstBad": "finish-current-error",
+            "firstUnknown": null
+          },
+          "semantics": "bad = reachable known terminal witness; unknown = reachable unknown evidence without a known bad within horizon; safe = neither within admitted horizon. Both distances retained; a known bad witness can coexist with independent unknown.",
+          "targetEvidence": null,
+          "proofBinding": {
+            "graphDigest": "a0eabe2ba16d2e35dd54b3776d813bfdf70f164fe7d48b09af265d29f316756f",
+            "regionCertificate": "83909c9ebeb1b3b0b447719356ca10afd53e706bc518ec9b519852f949dcbb8c",
+            "rankArtifact": "retry-source",
+            "rankPointer": "/cases/0/parts/0"
+          }
+        },
+        "openPremises": null,
+        "evidence": [
+          {
+            "nodeId": "399e0dfdfe5ed54429122d56c1d59d19ac880fd125671cc5823035227a756d9a",
+            "kind": "SOURCE",
+            "schema": "qualified-scoped-source-relation/1",
+            "status": "QUALIFIED",
+            "checkerRef": {
+              "artifact": "retry-source-check",
+              "sha256": "11b67887158116ea3f4f8329ce198d33ef9c3385c9adadc07e83d8aba6f8633c",
+              "id": "accepted-source-adapter-retry",
+              "role": "source"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "retry-source",
+                "pointer": "/evidenceMap/authority",
+                "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+                "role": "payload"
+              },
+              {
+                "artifact": "retry-proof",
+                "pointer": "",
+                "sha256": "a66a2ca5fa81ad9a07333f337642a400880d4c5009a2a60076fdcd35be2da0fd",
+                "role": "source qualification check receipt"
+              }
+            ]
+          },
+          {
+            "nodeId": "5c51463aaaa53d37992ca44b63197d427f4ae1da8b4332f743d7935e35e3c37c",
+            "kind": "OBLIGATION",
+            "schema": "declared-region-terminal-query/1",
+            "status": "DECLARED",
+            "checkerRef": null,
+            "payloadRefs": [
+              {
+                "artifact": "obligations",
+                "pointer": "/properties/retry-distance",
+                "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+                "role": "independent-property"
+              },
+              {
+                "artifact": "retry-source",
+                "pointer": "/evidenceMap/monitor",
+                "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+                "role": "canonical-monitor/query"
+              }
+            ]
+          },
+          {
+            "nodeId": "d420aaf89cb80464f39ef42a03122e60e26d7ab2ab4a9a6d55cae0ee41084cc4",
+            "kind": "SEMANTIC",
+            "schema": "exact-normalized-region-relation/1",
+            "status": "EXACT",
+            "checkerRef": {
+              "artifact": "retry-proof-check",
+              "sha256": "f0b7ed8e1ebb30a827132c4fa29e163ab094fde78a3619bfd1769c3d1c0246ee",
+              "id": "source-monitor-closure-retry",
+              "role": "semantic"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "retry-source",
+                "pointer": "/cases/0/graph",
+                "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+                "role": "payload"
+              },
+              {
+                "artifact": "retry-source",
+                "pointer": "/cases/0/controls",
+                "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+                "role": "explicit evidence loss or empty controls"
+              }
+            ]
+          },
+          {
+            "nodeId": "add0a45be7d52d4458739ca9ece1179f27a203415e889cf3b1bc20a4e1e8b6ef",
+            "kind": "PROOF",
+            "schema": "exact-terminal-distance-pair-in-declared-model/1",
+            "status": "PROVED_CONDITIONAL",
+            "checkerRef": {
+              "artifact": "retry-proof-check",
+              "sha256": "f0b7ed8e1ebb30a827132c4fa29e163ab094fde78a3619bfd1769c3d1c0246ee",
+              "id": "independent-rank-and-original-region-certificate-retry",
+              "role": "proof"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "retry-proof",
+                "pointer": "/cases/0",
+                "sha256": "a66a2ca5fa81ad9a07333f337642a400880d4c5009a2a60076fdcd35be2da0fd",
+                "role": "payload"
+              },
+              {
+                "artifact": "retry-source",
+                "pointer": "/cases/0/parts",
+                "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+                "role": "rank-lift evidence"
+              }
+            ]
+          }
+        ],
+        "admittedArtifacts": [
+          {
+            "artifact": "obligations",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325"
+          },
+          {
+            "artifact": "retry-proof",
+            "sha256": "a66a2ca5fa81ad9a07333f337642a400880d4c5009a2a60076fdcd35be2da0fd"
+          },
+          {
+            "artifact": "retry-proof-check",
+            "sha256": "f0b7ed8e1ebb30a827132c4fa29e163ab094fde78a3619bfd1769c3d1c0246ee"
+          },
+          {
+            "artifact": "retry-source",
+            "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7"
+          },
+          {
+            "artifact": "retry-source-check",
+            "sha256": "11b67887158116ea3f4f8329ce198d33ef9c3385c9adadc07e83d8aba6f8633c"
+          }
+        ],
+        "limitations": [
+          "no live source/app authority",
+          "exact identity and declared domain only",
+          "proof status is not global application safety",
+          "no inference from probe count"
+        ]
+      },
+      {
+        "id": "retry-distance@Shadow open success prefix",
+        "scopeRef": "db2008a935c288001bd58cce493ceefe9b680031750563f1911f2ffeea05ccf7",
+        "obligationRef": "d0421c09e49d1f3c762088114a4f6f657ef1f913439f021d2907e6d447e568f8",
+        "mode": "HISTORICAL_PINNED",
+        "horizon": 2,
+        "startId": "stub_0",
+        "status": "ADMITTED_CONDITIONAL_EVIDENCE",
+        "reason": null,
+        "proofStatus": "PROVED_CONDITIONAL",
+        "semanticStatus": "EXACT",
+        "claimSchema": "exact-terminal-distance-pair-in-declared-model/1",
+        "proofRef": "8a3fb8b1d691370f0df3fb1b0b73431c07e45c2920f400aed5441a8eb5dee269",
+        "sourceAuthority": {
+          "status": "ROOT_ACCEPTED_PINNED_RECEIPT_REUSED",
+          "admission": "Driver28 root independent replay",
+          "sourceScope": "ROOT_ACCEPTED_ARCHIVE"
+        },
+        "scope": {
+          "authority": "ROOT_ACCEPTED_ARCHIVE",
+          "sourcePins": {
+            "repoRevision": "43fb80ab6fee852a620f2265a7e2b7852f30d2cf",
+            "shadowRevision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+            "planSeal": "ad5d7e3a28c3409a22c7f66a76e192a1ef7908e34c839ee3bafe9875b6d2ebd6",
+            "evidenceSeal": "7d6459f66d4184e404574b631bba443e60f626aceff471fd58da58bd265cd74a",
+            "sourceFiles": [
+              {
+                "file": "apps/desktop/src/backend/cache_types.hpp",
+                "blob": "de53796788646f06dfa9c3c46442a738cce813bb",
+                "sha256": "d11b801f4516f2e04f1f01bef31f74ce5c16936e1080688b2a68bfefadd503c0"
+              },
+              {
+                "file": "apps/desktop/src/backend/document_types.hpp",
+                "blob": "05dca2b055a98fb18daa0907e16b305d3bbac144",
+                "sha256": "3358c129d081cd93965e37987f3ce4c8b328803a2f197113505ccb34d9f338a3"
+              },
+              {
+                "file": "apps/desktop/src/backend/edit_preview_frame.hpp",
+                "blob": "ac248d455dcdbfe175bc5d3fd86dabc0ae541622",
+                "sha256": "0c7fdd39691cee0aca8facca99ed726714cfc1fef665abba393b2acbd00e67b9"
+              },
+              {
+                "file": "apps/desktop/src/backend/edit_types.hpp",
+                "blob": "f39fd5c5cd1e4d63c251d4aef8893d2dfbb12ab7",
+                "sha256": "d2803663d703ebc1119e52e4251dcf0d3afc9b96c568a6dde7581ed17b6ef56e"
+              },
+              {
+                "file": "apps/desktop/src/backend/history_types.hpp",
+                "blob": "e9ed18767776726b29eb5f7b5421cc2bc58038ba",
+                "sha256": "6f3c12fcf6c6f376c01059c27857c735b8837dcee0bf86fc2c55c803a8f023f0"
+              },
+              {
+                "file": "apps/desktop/src/backend/image_understanding_types.hpp",
+                "blob": "a18a38b69cd3035f06e1be650a5f3e8cffda36cc",
+                "sha256": "43810d037cd82b4eccc24f6df773b35459bddaa4a6d5b3f4ef2cf95742486d12"
+              },
+              {
+                "file": "apps/desktop/src/backend/library_server_types.hpp",
+                "blob": "2130be70dc10fc5498232667c99f04a0799e039b",
+                "sha256": "463ed5d8fafabf9804d6e44547e4dfb856b60acaa2f309caba4c81f6a1bf8c37"
+              },
+              {
+                "file": "apps/desktop/src/backend/library_types.hpp",
+                "blob": "ec7523d9d5380ace89244bbfa36011a995c9db35",
+                "sha256": "deee1234816f5ed963824da5d39fa2bbea40cff0c2a9bc25c5bcda1861aee671"
+              },
+              {
+                "file": "apps/desktop/src/backend/lut_export_types.hpp",
+                "blob": "8776832336fa1eded7e2c512d76be16ab2627a00",
+                "sha256": "e1056daf1eb0e9dc4c86516a13688118cb28424b15c9b32a338fe5bec3259994"
+              },
+              {
+                "file": "apps/desktop/src/backend/people_analysis_types.hpp",
+                "blob": "426a3fa5795dd23b64c1479750148ecdf9274f81",
+                "sha256": "616e3dbe94207772f673dde5a50eb98e41b7c65ca98cf69843bd98144c10f75f"
+              },
+              {
+                "file": "apps/desktop/src/backend/remote_library_types.hpp",
+                "blob": "804faed2c9195125e92e12e391c92222b7e5e793",
+                "sha256": "a4f8fa4d651d861aaad06c456392802d142c097013f16c4e8a25fa95dc141074"
+              },
+              {
+                "file": "apps/desktop/src/backend/review_types.hpp",
+                "blob": "7bb641bbca75f2995bdd43ac267a10a2e51ba969",
+                "sha256": "1c00523ae945d61d6072bb7bdacb31678c1d06cd35ca8645e1b3fde6a77394bc"
+              },
+              {
+                "file": "apps/desktop/src/backend/semantic_search_types.hpp",
+                "blob": "72ced9213276dec082a369f6cebc76a315adfeb8",
+                "sha256": "a4276456b2d42b29ed796cf83d8bef78216c8cb06f6a6e607f4efe636293c5b4"
+              },
+              {
+                "file": "apps/desktop/src/backend/shared_grade_link_types.hpp",
+                "blob": "35326a56dc5b1b8b2ce508ec10b7c721546332f5",
+                "sha256": "8dd8fc048eb07af6fe4993ad9c4a8e3997415d53875af4493c73f19138617c32"
+              },
+              {
+                "file": "apps/desktop/src/backend/smart_category_types.hpp",
+                "blob": "6569b7b8bbe2eb3985a0a01ef2b991a1dd51733f",
+                "sha256": "d704a91d638a26157f1ec873afd3c550f48bc2a7c198d6b721093bf1ab0c92ac"
+              },
+              {
+                "file": "apps/desktop/src/desktop_backend.hpp",
+                "blob": "5d507ca4c1623306664741c7cee68cf4cc9db5e9",
+                "sha256": "dc8af604411e436eb37972729e907e8b0d8fdec624694594622c06e90d6350e3"
+              },
+              {
+                "file": "apps/desktop/src/edit_before_preview_state.hpp",
+                "blob": "2227845a3e9ab673d8dc1851df39293233a03595",
+                "sha256": "5bd16e61a9c19aedfb06bd58033ddbdcd08bc7f2bb2395c59bdabdcb9c40952e"
+              },
+              {
+                "file": "apps/desktop/src/edit_controller.hpp",
+                "blob": "6a8ff566fe85f8b97eef4c6644ff43dc37d877ce",
+                "sha256": "e343522e51da51de07a8306cae1abd97a6a0fa776fafa4cf69f31e2b0fdd6e8c"
+              },
+              {
+                "file": "apps/desktop/src/edit_display_scope_task.hpp",
+                "blob": "b50e9580439bcc1406e1eee589d0e4be748a33a2",
+                "sha256": "faa18be85c1f3043e78076400e057b1675a97af6be9a9f3aa9629a5d670df0ab"
+              },
+              {
+                "file": "apps/desktop/src/edit_history_snapshot.hpp",
+                "blob": "04844e3b5869eadcd7f56c4149ac38e2f0dd4fef",
+                "sha256": "2f09c1204180ca1d637cc2cab2dbfd510b878342f3413c87c4f3185a6ea1f1ce"
+              },
+              {
+                "file": "apps/desktop/src/edit_history.hpp",
+                "blob": "9713ea16d8d35f60f8ca0b7f43575809f94afcff",
+                "sha256": "32d1bae2b61bd4cad71cd4242a69c4373caf0a36e6725ba002dcfe7b2af4110d"
+              },
+              {
+                "file": "apps/desktop/src/edit_mask_coverage_contract.hpp",
+                "blob": "c33263e1522ee291e1a1f5ffac78d3d06edc172a",
+                "sha256": "f9569ff5ea97072223e3c3f0aceccda8016ba6d4bea7fbf763b87db6f1f1f343"
+              },
+              {
+                "file": "apps/desktop/src/edit_paint_controller.hpp",
+                "blob": "f73e4e5d19f405786da0d704dd6960268d4f43d9",
+                "sha256": "6a9b0cc3d328d072876f4aa222db54b50fbc4f7c639149f26d9a54b11c7d236f"
+              },
+              {
+                "file": "apps/desktop/src/edit_performance_diagnostics.hpp",
+                "blob": "4e142ac62b3d11997bdd89a38817c6e1a344d763",
+                "sha256": "c5a0b195afa27b791a8328fbd8b5e9b8c4db4f64dc75ce3480d0351e6e562c9c"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "blob": "5e6346c53f940711accd658e55fe7bc4ce27f4f6",
+                "sha256": "4521abacd4b423ac7458641f9f38c5f815b9a8fed6fd7388493b937871c81f7a"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_state.cpp",
+                "blob": "08cea245d9469f05dc7f56901ed874e59f5067b8",
+                "sha256": "4712dd479ae7aa906cf6e0fdeed379d8d2e439914ab19afd4cd6f12421ade781"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_state.hpp",
+                "blob": "a4a6f22bf48b95fed71bf6aa9961d5b0a9aacca7",
+                "sha256": "02b2490897a69aa808c46d1dc25a33521e90b57e919c20de65c7f9cf3d9371dd"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+                "blob": "0f4c791b10d7bd9d7d8c58b3469ec0bb5f89abe5",
+                "sha256": "612328036b32e8331cb587a444d24c3d2e161ce6d82671e8bd35a45b129ab161"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_task_coordinator.hpp",
+                "blob": "5389bd2b9294f5f013b30aa953035e94f4b16f6d",
+                "sha256": "29f01fe10d40d5ce4e2bb53b721c3868c3361ecd11e5861182e59fe30c5c63e9"
+              },
+              {
+                "file": "apps/desktop/src/edit_preview_contract.hpp",
+                "blob": "040a12300b347fe250294b89470108d8cfe5692e",
+                "sha256": "bf8d6265254477addb88256493fe02b4b53f9e7dc760f86c05394a2839f194a2"
+              },
+              {
+                "file": "apps/desktop/src/edit_preview_provider.hpp",
+                "blob": "f4ffa23b849cf665d0c11c9ee117db32ecdb2aa3",
+                "sha256": "a1bd38ea08ab0a7feea7ecea50c692124ce45f986001be92690b3974a84aab34"
+              },
+              {
+                "file": "apps/desktop/src/edit_source_admission.hpp",
+                "blob": "f32a0ed5654fa17652ce941b74cd36b7dba818e3",
+                "sha256": "6b529039516d3f751fe343441b990be08724083ffa6272d835b3c464d5a14397"
+              },
+              {
+                "file": "apps/desktop/src/edit_task_runner.cpp",
+                "blob": "d6ba2454f83008b19f90c96de6734f8933867204",
+                "sha256": "8f3071bb0a74c84abba6d0e5cb52f81c411c37bc80b07b237cdb23a386aa7b20"
+              },
+              {
+                "file": "apps/desktop/src/edit_task_runner.hpp",
+                "blob": "f91585a52f6908d9f12745005d82a277c7419592",
+                "sha256": "7aef92f0e11881bb98d057ab791b5253756b09c4ce2f497675291d649691fb28"
+              },
+              {
+                "file": "apps/desktop/src/edit_version_model.hpp",
+                "blob": "29ade494cacbd867c6760e797219e6d2e8bab57f",
+                "sha256": "949390a2349d98157f08e7c94a7538a39f759d317f89b150f5dec76824fc841e"
+              },
+              {
+                "file": "apps/desktop/src/edit_work_scheduler.hpp",
+                "blob": "86db44f833255b0aa83dfd687bdcecd7fb61c187",
+                "sha256": "903b77e57445b6430e897f9e78b4eb2a66250077c0dd573b7fd6dece920b95b3"
+              },
+              {
+                "file": "apps/desktop/src/folder_scan_backend.hpp",
+                "blob": "6a00b3f1c41a7c264b546afa917527267adcdf40",
+                "sha256": "5ef219209c93eedcf783d7ee5947a0769b67f35ffa25524b52fd9244f574656f"
+              },
+              {
+                "file": "apps/desktop/src/localized_ui_message.hpp",
+                "blob": "d77a2b6592d774fc7c8cebe1eadb50d58fdab51c",
+                "sha256": "604ab3b9a5c71512020c483efe5002769710432fcf10bd07a505ec72845d25e4"
+              },
+              {
+                "file": "apps/desktop/src/paint_brush_presets.hpp",
+                "blob": "f9bed7825cf75b6c720493844f95e249b1bd842a",
+                "sha256": "79083f0a903ddecab6fe5d188df96ccf09b5930406299ced2f2d34b21342fb9e"
+              },
+              {
+                "file": "apps/desktop/src/preview_diagnostics.hpp",
+                "blob": "6000f9e942992f54d3c6c6bac729e89a35797e8a",
+                "sha256": "9c2017ccfed9063b9dc9dd327d73dde0e83b290c8d43713fa49eb4d8d8911f69"
+              },
+              {
+                "file": "apps/desktop/src/tone_curve_point_model.hpp",
+                "blob": "6d482a931d395d18d7d9ee664ea73468e9ca1b39",
+                "sha256": "eb788508d505f661f180b6cd014a5cbdd993518697c8fa29c5598634bccb4ef2"
+              },
+              {
+                "file": "apps/desktop/src/xmp_develop_import.hpp",
+                "blob": "541c738ed75b81f81e84b2a05057944c99610222",
+                "sha256": "946d8d3c61b022ca4a3d6bf39fe364a127f87ef61c0d897df2b3d7e4140f6cd3"
+              },
+              {
+                "file": "apps/desktop/tests/edit_persistence_task_coordinator_test.cpp",
+                "blob": "6cf2ae6ebe88431d80673069417b523adc87bbd2",
+                "sha256": "d231bac8146cc4c52c093ef695cbae31ceb6cc62b8dd87eb3190046e25a952c4"
+              },
+              {
+                "file": "cpp/shadow-image/include/shadow/image/decoder_types.hpp",
+                "blob": "8ea84e7725280a3ac195953583c899a2f2c44566",
+                "sha256": "13ac9a57a6ba19363d6860af50ba5804855ee65cb37ee6d4fc8372e5078efa07"
+              },
+              {
+                "file": "cpp/shadow-image/include/shadow/image/photo_liquify.hpp",
+                "blob": "86e8576841dfe8c2a19cca95752b7db4dc6d5d16",
+                "sha256": "69efab50a79575338ee395194095d9d355154c2adb9dc0a161278b29e905cf7c"
+              }
+            ],
+            "sourceSpans": {
+              "finishStateTask": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 19543,
+                "end": 24238,
+                "suffix": "\n}",
+                "sha256": "1cc82d3724bcec1781cf9fef0b95efcaacbc3221a42a98e01af91ce71eae22bd"
+              },
+              "retryAutosave": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 16475,
+                "end": 16654,
+                "suffix": "",
+                "sha256": "0471838687cfefe9833863e74619626410bcd9813579c95030a96402af74e638"
+              },
+              "startAutosave": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 31954,
+                "end": 32986,
+                "suffix": "",
+                "sha256": "4321e1c8b4617d8ee8d6f60494cec1fd03c512f31009f77f443401be5c86e97c"
+              },
+              "scheduleAutosave": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 31579,
+                "end": 31952,
+                "suffix": "",
+                "sha256": "727bbc2cdc93db07966df41c927e2314ab7ffba38b67a44af2d70568e77fd912"
+              },
+              "debounceConstant": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 485,
+                "end": 530,
+                "suffix": ";",
+                "sha256": "536fba570398d1320dcedbd3c4f4e837b8fa1de825271ec8b87634d8965a92eb"
+              }
+            },
+            "repoFiles": {
+              "experiments/retry/shadow/cli.mjs": "8fb197079c1789c91315b380752ed9b816fc0b1dbf0f5f1c0890ae9ba96e17b5",
+              "experiments/retry/shadow/controller-probe.cpp": "53521fe4b437c7d9fd51df38a06b8b80696784df7ed67ff850cb4cecb4c5b5e0",
+              "experiments/retry/shadow/extract.mjs": "206bac52d46653604d0f2638207c55ed68785e35ed80b7d22b422f0f72f5933c",
+              "experiments/retry/shadow/fixtures.mjs": "3901c61efb86fb61c77d8f3cc8bb2478c1a6f9f5d55675233fee1071c367ce7b",
+              "experiments/retry/shadow/host.mjs": "3d9929fc629019fd9b676f522d481a7541f679622704fe572725fc377df62f80",
+              "experiments/retry/shadow/model.mjs": "646bd109f2776faab88034face59b4c9c1184c818f52d51b84c5ee8c0fcccca7",
+              "experiments/retry/shadow/qt-probe.cpp": "844ecca23116ef124fb41a5f90c66bd54242b50088070903d16c12893268ae41",
+              "experiments/compile/cpp/host.mjs": "47a0cf5435e9b8f7eb474410018bc4c3822ed0a5d36231746329d97f939cb8aa",
+              "src/behavior/clang.mjs": "26e1435561826182f87e775df3a12d7f891b2bf4ec9d0ab2707ec5763bdd1f86",
+              "src/retry/ir.mjs": "bcb9a5b478283e31185ce48a1078ccf750f30a590dfa863b3f833c1b5ac71de3",
+              "src/compile/ir.mjs": "88579aa37087e1ddd178ef6465496ffebe90e9cfb517ac8fd57b8c456d7624b6",
+              "src/transfer/challenge.mjs": "106f3ec7da43b766a65e3ff928ec9668c5abbb781c5648454cc2914920229719",
+              "src/region/input.mjs": "98817ccbacafc75b0863584a00f6592ef772264bfc1f5b88c4f08958130a8986",
+              "src/region/solve.mjs": "3ad04576611a6bab72f59b58c331430799ad1b4658e0cfb2020ef2254294e33a",
+              "src/region/check.mjs": "e7e4b4a11bb523ceeb284d463b9982479c380dee03cf91cd132878cd6d1f60b4",
+              "experiments/retry/shadow/plan.json": "10cc2d35d9adf83e3b1ff9d91c66b5a7fb72b8c997dd621bbcf9ddea08322323",
+              "experiments/retry/shadow/evidence.json": "86566e35d1f9953b51d05693bc3df14a2d81eecfdf865b0d572fcf3c73538775"
+            },
+            "controllerIR": "b3e618aad103df24b9a472d6bb037b39c9166f2ab2fd8c521be66bfe0c94edb0",
+            "nativeControllerRows": 142,
+            "sourceCapsule": [
+              "edit_persistence_coordinator.cpp:483–488",
+              "edit_persistence_coordinator.cpp:570–678",
+              "edit_persistence_coordinator.cpp:880–919",
+              "controller-probe.cpp:32–147"
+            ]
+          },
+          "admittedActions": [
+            "retry",
+            "start",
+            "schedule",
+            "finish-current-error",
+            "finish-stale-error",
+            "finish-current-success"
+          ],
+          "subject": {
+            "kind": "typed isolated source state/valuation with admitted action environment",
+            "graphCase": "open-success-prefix"
+          },
+          "horizon": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "environment": "isolated controller-probe.cpp actors, fixed Autosave current/stale result scripts; no subscriber/reentry, real worker, or real Qt callback sequencing; running fixed by stub. All external calls ok unless unsupported success prefix. Every pass has exact full projected state update; no production extrapolation",
+          "noProductionExtrapolation": true
+        },
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "this.setAutosaveFailure",
+          "scope": "qualified isolated retry stub graph",
+          "horizons": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "not": "production defect or recovery after event"
+        },
+        "conclusion": {
+          "type": "EXACT_MODELED_DUAL_DISTANCE_QUERY",
+          "horizon": 2,
+          "unit": "admitted start states in named graph, not sampled executions, probabilities or production coverage",
+          "starts": 276,
+          "counts": {
+            "bad": 248,
+            "unknown": 28
+          },
+          "independent": {
+            "badReachable": 248,
+            "unknownReachable": 276,
+            "both": 248
+          },
+          "selectedStart": {
+            "id": "stub_0",
+            "dBad": 1,
+            "dUnknown": 1,
+            "badReachable": true,
+            "unknownReachable": true,
+            "verdict": "bad",
+            "firstBad": "finish-current-error",
+            "firstUnknown": "finish-current-success"
+          },
+          "semantics": "bad = reachable known terminal witness; unknown = reachable unknown evidence without a known bad within horizon; safe = neither within admitted horizon. Both distances retained; a known bad witness can coexist with independent unknown.",
+          "targetEvidence": {
+            "status": "CANDIDATE_ONLY",
+            "source": "first action of canonical shortest unknown prefix in admitted model",
+            "startId": "stub_0",
+            "action": "finish-current-success",
+            "not": "not an executed probe; bind native operation/opaque effect and preserve prior path before replay"
+          },
+          "proofBinding": {
+            "graphDigest": "662fa4dc6885e2016048f75667d3f099863e463f4315edae45ecd2ec96ff25ee",
+            "regionCertificate": "3e88ed41be001e80ed35536f28e21e50934797467abb86555f9fbc57c1957a36",
+            "rankArtifact": "retry-source",
+            "rankPointer": "/cases/2/parts/0"
+          }
+        },
+        "openPremises": null,
+        "evidence": [
+          {
+            "nodeId": "727e3b8149574928a91de1ab6fdd5eb3223e80f3b0dbd48ffc927f6396ee8ede",
+            "kind": "SOURCE",
+            "schema": "qualified-scoped-source-relation/1",
+            "status": "QUALIFIED",
+            "checkerRef": {
+              "artifact": "retry-source-check",
+              "sha256": "11b67887158116ea3f4f8329ce198d33ef9c3385c9adadc07e83d8aba6f8633c",
+              "id": "accepted-source-adapter-retry",
+              "role": "source"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "retry-source",
+                "pointer": "/evidenceMap/authority",
+                "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+                "role": "payload"
+              },
+              {
+                "artifact": "retry-proof",
+                "pointer": "",
+                "sha256": "a66a2ca5fa81ad9a07333f337642a400880d4c5009a2a60076fdcd35be2da0fd",
+                "role": "source qualification check receipt"
+              }
+            ]
+          },
+          {
+            "nodeId": "d0421c09e49d1f3c762088114a4f6f657ef1f913439f021d2907e6d447e568f8",
+            "kind": "OBLIGATION",
+            "schema": "declared-region-terminal-query/1",
+            "status": "DECLARED",
+            "checkerRef": null,
+            "payloadRefs": [
+              {
+                "artifact": "obligations",
+                "pointer": "/properties/retry-distance",
+                "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+                "role": "independent-property"
+              },
+              {
+                "artifact": "retry-source",
+                "pointer": "/evidenceMap/monitor",
+                "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+                "role": "canonical-monitor/query"
+              }
+            ]
+          },
+          {
+            "nodeId": "d04aa482dbe1fc5aa6d62c39df34065bdbff6c24f6e949550cddfb4f8ba4742c",
+            "kind": "SEMANTIC",
+            "schema": "exact-normalized-region-relation/1",
+            "status": "EXACT",
+            "checkerRef": {
+              "artifact": "retry-proof-check",
+              "sha256": "f0b7ed8e1ebb30a827132c4fa29e163ab094fde78a3619bfd1769c3d1c0246ee",
+              "id": "source-monitor-closure-retry",
+              "role": "semantic"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "retry-source",
+                "pointer": "/cases/2/graph",
+                "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+                "role": "payload"
+              },
+              {
+                "artifact": "retry-source",
+                "pointer": "/cases/2/controls",
+                "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+                "role": "explicit evidence loss or empty controls"
+              }
+            ]
+          },
+          {
+            "nodeId": "8a3fb8b1d691370f0df3fb1b0b73431c07e45c2920f400aed5441a8eb5dee269",
+            "kind": "PROOF",
+            "schema": "exact-terminal-distance-pair-in-declared-model/1",
+            "status": "PROVED_CONDITIONAL",
+            "checkerRef": {
+              "artifact": "retry-proof-check",
+              "sha256": "f0b7ed8e1ebb30a827132c4fa29e163ab094fde78a3619bfd1769c3d1c0246ee",
+              "id": "independent-rank-and-original-region-certificate-retry",
+              "role": "proof"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "retry-proof",
+                "pointer": "/cases/2",
+                "sha256": "a66a2ca5fa81ad9a07333f337642a400880d4c5009a2a60076fdcd35be2da0fd",
+                "role": "payload"
+              },
+              {
+                "artifact": "retry-source",
+                "pointer": "/cases/2/parts",
+                "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+                "role": "rank-lift evidence"
+              }
+            ]
+          }
+        ],
+        "admittedArtifacts": [
+          {
+            "artifact": "obligations",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325"
+          },
+          {
+            "artifact": "retry-proof",
+            "sha256": "a66a2ca5fa81ad9a07333f337642a400880d4c5009a2a60076fdcd35be2da0fd"
+          },
+          {
+            "artifact": "retry-proof-check",
+            "sha256": "f0b7ed8e1ebb30a827132c4fa29e163ab094fde78a3619bfd1769c3d1c0246ee"
+          },
+          {
+            "artifact": "retry-source",
+            "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7"
+          },
+          {
+            "artifact": "retry-source-check",
+            "sha256": "11b67887158116ea3f4f8329ce198d33ef9c3385c9adadc07e83d8aba6f8633c"
+          }
+        ],
+        "limitations": [
+          "no live source/app authority",
+          "exact identity and declared domain only",
+          "proof status is not global application safety",
+          "no inference from probe count"
+        ]
+      },
+      {
+        "id": "python-distance@Python partial cache original",
+        "scopeRef": "586c057149c73b0daf2ad0674d94433fbf7d16b90f30ad750c46ffb131d51234",
+        "obligationRef": "85fda6143d269165799ada4d5fba34342bbf8e4a4ef1947808d26be1a3a4b97e",
+        "mode": "HISTORICAL_PINNED",
+        "horizon": 2,
+        "startId": "py_0",
+        "status": "ADMITTED_CONDITIONAL_EVIDENCE",
+        "reason": null,
+        "proofStatus": "PROVED_CONDITIONAL",
+        "semanticStatus": "EXACT",
+        "claimSchema": "exact-terminal-distance-pair-in-declared-model/1",
+        "proofRef": "f08a39eab8b2d20e04084cbe2f391c7a3172de12dfe8f92e842edcefea7fc951",
+        "sourceAuthority": {
+          "status": "ROOT_ACCEPTED_PINNED_RECEIPT_REUSED",
+          "admission": "Driver28 root independent replay",
+          "sourceScope": "ROOT_REPLAYED_PYTHON_PENDING_ARCHIVE"
+        },
+        "scope": {
+          "authority": "ROOT_REPLAYED_PYTHON_PENDING_ARCHIVE",
+          "sourcePins": {
+            "SBSRevision": "43fb80ab6fee852a620f2265a7e2b7852f30d2cf",
+            "legacyFrontend": "experiments/observation-certificates/python-lifecycle/frontend.py",
+            "legacyFrontendSHA": "12fb34f52a788ae0e90035d2a4fea23db593ce66c0995fad94ff773817a34f61",
+            "privateMutationSHA": "0436c3a2298a32acd14209434235d1f91842ccb6ef37e5b2a09edb7c65fd8fc2",
+            "repoRevision": "3eaf67c5d98d8f9789ee86cf90e200fe5d1a2911",
+            "sourceBlob": "ec30a168c893b373b2821005d27004b62b55c5ed",
+            "sourceFile": "workers/embeddinggemma2_worker.py",
+            "sourceSHA": "b24e3f6168604ac0bdf2a1195fa3f007fe1cb409dfe658157535fded1474749a",
+            "regionPins": {
+              "src/region/input.mjs": "98817ccbacafc75b0863584a00f6592ef772264bfc1f5b88c4f08958130a8986",
+              "src/region/solve.mjs": "3ad04576611a6bab72f59b58c331430799ad1b4658e0cfb2020ef2254294e33a",
+              "src/region/check.mjs": "e7e4b4a11bb523ceeb284d463b9982479c380dee03cf91cd132878cd6d1f60b4",
+              "src/transfer/challenge.mjs": "106f3ec7da43b766a65e3ff928ec9668c5abbb781c5648454cc2914920229719",
+              "src/compile/ir.mjs": "88579aa37087e1ddd178ef6465496ffebe90e9cfb517ac8fd57b8c456d7624b6"
+            },
+            "pythonArtifact": "1f56aec8fd59c8afcbf4ec3bba4e513933e5bf80a1d80d8a8924b626359aaaa6",
+            "driverQuotientSHA": "033758cc4372d160c6662271d7c0c18661a029870811606227b391df3103317b"
+          },
+          "admittedActions": [
+            "canon-00/ok",
+            "canon-00/resolve-fail",
+            "canon-00/validate-fail",
+            "canon-00/entry-fail",
+            "canon-00/model-fail",
+            "canon-00/processor-fail",
+            "canon-01/ok",
+            "canon-01/resolve-fail",
+            "canon-01/validate-fail",
+            "canon-01/entry-fail",
+            "canon-01/model-fail",
+            "canon-01/processor-fail",
+            "canon-02/ok",
+            "canon-02/resolve-fail",
+            "canon-02/validate-fail",
+            "canon-02/entry-fail",
+            "canon-02/model-fail",
+            "canon-02/processor-fail",
+            "canon-03/ok",
+            "canon-03/resolve-fail",
+            "canon-03/validate-fail",
+            "canon-03/entry-fail",
+            "canon-03/model-fail",
+            "canon-03/processor-fail",
+            "canon-04/ok",
+            "canon-04/resolve-fail",
+            "canon-04/validate-fail",
+            "canon-04/entry-fail",
+            "canon-04/model-fail",
+            "canon-04/processor-fail",
+            "canon-05/ok",
+            "canon-05/resolve-fail",
+            "canon-05/validate-fail",
+            "canon-05/entry-fail",
+            "canon-05/model-fail",
+            "canon-05/processor-fail",
+            "canon-06/ok",
+            "canon-06/resolve-fail",
+            "canon-06/validate-fail",
+            "canon-06/entry-fail",
+            "canon-06/model-fail",
+            "canon-06/processor-fail",
+            "canon-07/ok",
+            "canon-07/resolve-fail",
+            "canon-07/validate-fail",
+            "canon-07/entry-fail",
+            "canon-07/model-fail",
+            "canon-07/processor-fail",
+            "canon-08/ok",
+            "canon-08/resolve-fail",
+            "canon-08/validate-fail",
+            "canon-08/entry-fail",
+            "canon-08/model-fail",
+            "canon-08/processor-fail",
+            "canon-09/ok",
+            "canon-09/resolve-fail",
+            "canon-09/validate-fail",
+            "canon-09/entry-fail",
+            "canon-09/model-fail",
+            "canon-09/processor-fail",
+            "canon-10/ok",
+            "canon-10/resolve-fail",
+            "canon-10/validate-fail",
+            "canon-10/entry-fail",
+            "canon-10/model-fail",
+            "canon-10/processor-fail",
+            "canon-11/ok",
+            "canon-11/resolve-fail",
+            "canon-11/validate-fail",
+            "canon-11/entry-fail",
+            "canon-11/model-fail",
+            "canon-11/processor-fail",
+            "canon-00/alias-ok",
+            "canon-01/alias-ok",
+            "canon-02/alias-ok",
+            "canon-03/alias-ok",
+            "canon-04/alias-ok",
+            "canon-05/alias-ok",
+            "canon-06/alias-ok",
+            "canon-07/alias-ok",
+            "canon-08/alias-ok",
+            "canon-09/alias-ok",
+            "canon-10/alias-ok",
+            "canon-11/alias-ok"
+          ],
+          "subject": {
+            "kind": "typed isolated source state/valuation with admitted action environment",
+            "graphCase": "original"
+          },
+          "horizon": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "environment": "closed isolated exact request loop, 12 synthetic paths with alias, trusted external scripts, no model/file/network/native production run, no reentrant global mutation, no process restart",
+          "noProductionExtrapolation": true
+        },
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "same-identity rejected after partial cache publication",
+          "scope": "qualified isolated Python worker graph",
+          "horizons": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "not": "actual external model failure frequency or concurrent atomicity"
+        },
+        "conclusion": {
+          "type": "EXACT_MODELED_DUAL_DISTANCE_QUERY",
+          "horizon": 2,
+          "unit": "admitted start states in named graph, not sampled executions, probabilities or production coverage",
+          "starts": 25,
+          "counts": {
+            "bad": 13,
+            "safe": 12
+          },
+          "independent": {
+            "badReachable": 13,
+            "unknownReachable": 0,
+            "both": 0
+          },
+          "selectedStart": {
+            "id": "py_0",
+            "dBad": 2,
+            "dUnknown": null,
+            "badReachable": true,
+            "unknownReachable": false,
+            "verdict": "bad",
+            "firstBad": "canon-00/processor-fail",
+            "firstUnknown": null
+          },
+          "semantics": "bad = reachable known terminal witness; unknown = reachable unknown evidence without a known bad within horizon; safe = neither within admitted horizon. Both distances retained; a known bad witness can coexist with independent unknown.",
+          "targetEvidence": null,
+          "proofBinding": {
+            "graphDigest": "a3f1844afef32b8b2e706fab36444bc89f4573c508bd8ecf87176ba16162dcb9",
+            "regionCertificate": "397dfa78fb81b4817d5c82aa85801759e40421a3561fb749d8fe692031f0b25c",
+            "rankArtifact": "py-source",
+            "rankPointer": "/cases/0/parts/0"
+          }
+        },
+        "openPremises": null,
+        "evidence": [
+          {
+            "nodeId": "e7371fa2addf35da038f047eb66dce079916b7b43cfafb2d7b312828acf65d2e",
+            "kind": "SOURCE",
+            "schema": "qualified-scoped-source-relation/1",
+            "status": "QUALIFIED",
+            "checkerRef": {
+              "artifact": "py-source-check",
+              "sha256": "f12df4028f6379a44785a7877fb23839998ec57a4fe0f7966bbff0e379ecb403",
+              "id": "accepted-source-adapter-py",
+              "role": "source"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "py-source",
+                "pointer": "/pins",
+                "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+                "role": "payload"
+              },
+              {
+                "artifact": "py-proof",
+                "pointer": "",
+                "sha256": "72117aaa3fa01eb4e72d6ea6e9cf62c56fbeb6a56b5266ee94dd433b024e3ade",
+                "role": "source qualification check receipt"
+              }
+            ]
+          },
+          {
+            "nodeId": "85fda6143d269165799ada4d5fba34342bbf8e4a4ef1947808d26be1a3a4b97e",
+            "kind": "OBLIGATION",
+            "schema": "declared-region-terminal-query/1",
+            "status": "DECLARED",
+            "checkerRef": null,
+            "payloadRefs": [
+              {
+                "artifact": "obligations",
+                "pointer": "/properties/python-distance",
+                "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+                "role": "independent-property"
+              },
+              {
+                "artifact": "py-source",
+                "pointer": "/monitor",
+                "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+                "role": "canonical-monitor/query"
+              }
+            ]
+          },
+          {
+            "nodeId": "9a15b3c9343b9740371ee93c9b3d6535d54d72551974adc1e28db2a640846b21",
+            "kind": "SEMANTIC",
+            "schema": "exact-normalized-region-relation/1",
+            "status": "EXACT",
+            "checkerRef": {
+              "artifact": "py-proof-check",
+              "sha256": "c6a4120c60a7e6113eba965d134728b1bea97c6a0063dfb6a62c25ac586f181c",
+              "id": "source-monitor-closure-py",
+              "role": "semantic"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "py-source",
+                "pointer": "/cases/0/graph",
+                "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+                "role": "payload"
+              },
+              {
+                "artifact": "py-source",
+                "pointer": "/cases/0/controls",
+                "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+                "role": "explicit evidence loss or empty controls"
+              }
+            ]
+          },
+          {
+            "nodeId": "f08a39eab8b2d20e04084cbe2f391c7a3172de12dfe8f92e842edcefea7fc951",
+            "kind": "PROOF",
+            "schema": "exact-terminal-distance-pair-in-declared-model/1",
+            "status": "PROVED_CONDITIONAL",
+            "checkerRef": {
+              "artifact": "py-proof-check",
+              "sha256": "c6a4120c60a7e6113eba965d134728b1bea97c6a0063dfb6a62c25ac586f181c",
+              "id": "independent-rank-and-original-region-certificate-py",
+              "role": "proof"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "py-proof",
+                "pointer": "/cases/0",
+                "sha256": "72117aaa3fa01eb4e72d6ea6e9cf62c56fbeb6a56b5266ee94dd433b024e3ade",
+                "role": "payload"
+              },
+              {
+                "artifact": "py-source",
+                "pointer": "/cases/0/parts",
+                "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+                "role": "rank-lift evidence"
+              }
+            ]
+          }
+        ],
+        "admittedArtifacts": [
+          {
+            "artifact": "obligations",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325"
+          },
+          {
+            "artifact": "py-proof",
+            "sha256": "72117aaa3fa01eb4e72d6ea6e9cf62c56fbeb6a56b5266ee94dd433b024e3ade"
+          },
+          {
+            "artifact": "py-proof-check",
+            "sha256": "c6a4120c60a7e6113eba965d134728b1bea97c6a0063dfb6a62c25ac586f181c"
+          },
+          {
+            "artifact": "py-source",
+            "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576"
+          },
+          {
+            "artifact": "py-source-check",
+            "sha256": "f12df4028f6379a44785a7877fb23839998ec57a4fe0f7966bbff0e379ecb403"
+          }
+        ],
+        "limitations": [
+          "no live source/app authority",
+          "exact identity and declared domain only",
+          "proof status is not global application safety",
+          "no inference from probe count"
+        ]
+      },
+      {
+        "id": "python-distance@Python open processor outcome",
+        "scopeRef": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+        "obligationRef": "fe370468aeca54c24d2d25c9bef13880c5cb3851d50935b05c0a6a7ea760b8ae",
+        "mode": "HISTORICAL_PINNED",
+        "horizon": 1,
+        "startId": "py_0",
+        "status": "ADMITTED_CONDITIONAL_EVIDENCE",
+        "reason": null,
+        "proofStatus": "PROVED_CONDITIONAL",
+        "semanticStatus": "EXACT",
+        "claimSchema": "exact-terminal-distance-pair-in-declared-model/1",
+        "proofRef": "4db03d68a37440a0ee328fd9df12bc8cda39518315fa5bdd650473c15ecda2a7",
+        "sourceAuthority": {
+          "status": "ROOT_ACCEPTED_PINNED_RECEIPT_REUSED",
+          "admission": "Driver28 root independent replay",
+          "sourceScope": "ROOT_REPLAYED_PYTHON_PENDING_ARCHIVE"
+        },
+        "scope": {
+          "authority": "ROOT_REPLAYED_PYTHON_PENDING_ARCHIVE",
+          "sourcePins": {
+            "SBSRevision": "43fb80ab6fee852a620f2265a7e2b7852f30d2cf",
+            "legacyFrontend": "experiments/observation-certificates/python-lifecycle/frontend.py",
+            "legacyFrontendSHA": "12fb34f52a788ae0e90035d2a4fea23db593ce66c0995fad94ff773817a34f61",
+            "privateMutationSHA": "0436c3a2298a32acd14209434235d1f91842ccb6ef37e5b2a09edb7c65fd8fc2",
+            "repoRevision": "3eaf67c5d98d8f9789ee86cf90e200fe5d1a2911",
+            "sourceBlob": "ec30a168c893b373b2821005d27004b62b55c5ed",
+            "sourceFile": "workers/embeddinggemma2_worker.py",
+            "sourceSHA": "b24e3f6168604ac0bdf2a1195fa3f007fe1cb409dfe658157535fded1474749a",
+            "regionPins": {
+              "src/region/input.mjs": "98817ccbacafc75b0863584a00f6592ef772264bfc1f5b88c4f08958130a8986",
+              "src/region/solve.mjs": "3ad04576611a6bab72f59b58c331430799ad1b4658e0cfb2020ef2254294e33a",
+              "src/region/check.mjs": "e7e4b4a11bb523ceeb284d463b9982479c380dee03cf91cd132878cd6d1f60b4",
+              "src/transfer/challenge.mjs": "106f3ec7da43b766a65e3ff928ec9668c5abbb781c5648454cc2914920229719",
+              "src/compile/ir.mjs": "88579aa37087e1ddd178ef6465496ffebe90e9cfb517ac8fd57b8c456d7624b6"
+            },
+            "pythonArtifact": "1f56aec8fd59c8afcbf4ec3bba4e513933e5bf80a1d80d8a8924b626359aaaa6",
+            "driverQuotientSHA": "033758cc4372d160c6662271d7c0c18661a029870811606227b391df3103317b"
+          },
+          "admittedActions": [
+            "canon-00/ok",
+            "canon-00/resolve-fail",
+            "canon-00/validate-fail",
+            "canon-00/entry-fail",
+            "canon-00/model-fail",
+            "canon-00/processor-fail",
+            "canon-01/ok",
+            "canon-01/resolve-fail",
+            "canon-01/validate-fail",
+            "canon-01/entry-fail",
+            "canon-01/model-fail",
+            "canon-01/processor-fail",
+            "canon-02/ok",
+            "canon-02/resolve-fail",
+            "canon-02/validate-fail",
+            "canon-02/entry-fail",
+            "canon-02/model-fail",
+            "canon-02/processor-fail",
+            "canon-03/ok",
+            "canon-03/resolve-fail",
+            "canon-03/validate-fail",
+            "canon-03/entry-fail",
+            "canon-03/model-fail",
+            "canon-03/processor-fail",
+            "canon-04/ok",
+            "canon-04/resolve-fail",
+            "canon-04/validate-fail",
+            "canon-04/entry-fail",
+            "canon-04/model-fail",
+            "canon-04/processor-fail",
+            "canon-05/ok",
+            "canon-05/resolve-fail",
+            "canon-05/validate-fail",
+            "canon-05/entry-fail",
+            "canon-05/model-fail",
+            "canon-05/processor-fail",
+            "canon-06/ok",
+            "canon-06/resolve-fail",
+            "canon-06/validate-fail",
+            "canon-06/entry-fail",
+            "canon-06/model-fail",
+            "canon-06/processor-fail",
+            "canon-07/ok",
+            "canon-07/resolve-fail",
+            "canon-07/validate-fail",
+            "canon-07/entry-fail",
+            "canon-07/model-fail",
+            "canon-07/processor-fail",
+            "canon-08/ok",
+            "canon-08/resolve-fail",
+            "canon-08/validate-fail",
+            "canon-08/entry-fail",
+            "canon-08/model-fail",
+            "canon-08/processor-fail",
+            "canon-09/ok",
+            "canon-09/resolve-fail",
+            "canon-09/validate-fail",
+            "canon-09/entry-fail",
+            "canon-09/model-fail",
+            "canon-09/processor-fail",
+            "canon-10/ok",
+            "canon-10/resolve-fail",
+            "canon-10/validate-fail",
+            "canon-10/entry-fail",
+            "canon-10/model-fail",
+            "canon-10/processor-fail",
+            "canon-11/ok",
+            "canon-11/resolve-fail",
+            "canon-11/validate-fail",
+            "canon-11/entry-fail",
+            "canon-11/model-fail",
+            "canon-11/processor-fail",
+            "canon-00/alias-ok",
+            "canon-01/alias-ok",
+            "canon-02/alias-ok",
+            "canon-03/alias-ok",
+            "canon-04/alias-ok",
+            "canon-05/alias-ok",
+            "canon-06/alias-ok",
+            "canon-07/alias-ok",
+            "canon-08/alias-ok",
+            "canon-09/alias-ok",
+            "canon-10/alias-ok",
+            "canon-11/alias-ok",
+            "canon-00/processor-unqualified",
+            "canon-01/processor-unqualified",
+            "canon-02/processor-unqualified",
+            "canon-03/processor-unqualified",
+            "canon-04/processor-unqualified",
+            "canon-05/processor-unqualified",
+            "canon-06/processor-unqualified",
+            "canon-07/processor-unqualified",
+            "canon-08/processor-unqualified",
+            "canon-09/processor-unqualified",
+            "canon-10/processor-unqualified",
+            "canon-11/processor-unqualified"
+          ],
+          "subject": {
+            "kind": "typed isolated source state/valuation with admitted action environment",
+            "graphCase": "open"
+          },
+          "horizon": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "environment": "closed isolated exact request loop, 12 synthetic paths with alias, trusted external scripts, no model/file/network/native production run, no reentrant global mutation, no process restart",
+          "noProductionExtrapolation": true
+        },
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "same-identity rejected after partial cache publication",
+          "scope": "qualified isolated Python worker graph",
+          "horizons": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "not": "actual external model failure frequency or concurrent atomicity"
+        },
+        "conclusion": {
+          "type": "EXACT_MODELED_DUAL_DISTANCE_QUERY",
+          "horizon": 1,
+          "unit": "admitted start states in named graph, not sampled executions, probabilities or production coverage",
+          "starts": 25,
+          "counts": {
+            "unknown": 1,
+            "safe": 12,
+            "bad": 12
+          },
+          "independent": {
+            "badReachable": 12,
+            "unknownReachable": 1,
+            "both": 0
+          },
+          "selectedStart": {
+            "id": "py_0",
+            "dBad": 2,
+            "dUnknown": 1,
+            "badReachable": false,
+            "unknownReachable": true,
+            "verdict": "unknown",
+            "firstBad": "canon-00/processor-fail",
+            "firstUnknown": "canon-00/processor-unqualified"
+          },
+          "semantics": "bad = reachable known terminal witness; unknown = reachable unknown evidence without a known bad within horizon; safe = neither within admitted horizon. Both distances retained; a known bad witness can coexist with independent unknown.",
+          "targetEvidence": {
+            "status": "CANDIDATE_ONLY",
+            "source": "first action of canonical shortest unknown prefix in admitted model",
+            "startId": "py_0",
+            "action": "canon-00/processor-unqualified",
+            "not": "not an executed probe; bind native operation/opaque effect and preserve prior path before replay"
+          },
+          "proofBinding": {
+            "graphDigest": "c6a83af23672a5883f6b20c957a063b6e7b18bd31f1c350dec304e743209deb8",
+            "regionCertificate": "f41436cdd01f57cdce23cc1a8a1d88e7fc0bd9731bb03ef26f59561ebee0b077",
+            "rankArtifact": "py-source",
+            "rankPointer": "/cases/1/parts/0"
+          }
+        },
+        "openPremises": null,
+        "evidence": [
+          {
+            "nodeId": "c3d573f403189e5227a65ebe25c2965d0d815bdf77cb34dfc3d43568b257aec8",
+            "kind": "SOURCE",
+            "schema": "qualified-scoped-source-relation/1",
+            "status": "QUALIFIED",
+            "checkerRef": {
+              "artifact": "py-source-check",
+              "sha256": "f12df4028f6379a44785a7877fb23839998ec57a4fe0f7966bbff0e379ecb403",
+              "id": "accepted-source-adapter-py",
+              "role": "source"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "py-source",
+                "pointer": "/pins",
+                "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+                "role": "payload"
+              },
+              {
+                "artifact": "py-proof",
+                "pointer": "",
+                "sha256": "72117aaa3fa01eb4e72d6ea6e9cf62c56fbeb6a56b5266ee94dd433b024e3ade",
+                "role": "source qualification check receipt"
+              }
+            ]
+          },
+          {
+            "nodeId": "fe370468aeca54c24d2d25c9bef13880c5cb3851d50935b05c0a6a7ea760b8ae",
+            "kind": "OBLIGATION",
+            "schema": "declared-region-terminal-query/1",
+            "status": "DECLARED",
+            "checkerRef": null,
+            "payloadRefs": [
+              {
+                "artifact": "obligations",
+                "pointer": "/properties/python-distance",
+                "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+                "role": "independent-property"
+              },
+              {
+                "artifact": "py-source",
+                "pointer": "/monitor",
+                "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+                "role": "canonical-monitor/query"
+              }
+            ]
+          },
+          {
+            "nodeId": "42fe0a4aecc0a4f73b664c14c8761bc929a4d3440720df828c92a6aea18fbdac",
+            "kind": "SEMANTIC",
+            "schema": "exact-normalized-region-relation/1",
+            "status": "EXACT",
+            "checkerRef": {
+              "artifact": "py-proof-check",
+              "sha256": "c6a4120c60a7e6113eba965d134728b1bea97c6a0063dfb6a62c25ac586f181c",
+              "id": "source-monitor-closure-py",
+              "role": "semantic"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "py-source",
+                "pointer": "/cases/1/graph",
+                "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+                "role": "payload"
+              },
+              {
+                "artifact": "py-source",
+                "pointer": "/cases/1/controls",
+                "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+                "role": "explicit evidence loss or empty controls"
+              }
+            ]
+          },
+          {
+            "nodeId": "4db03d68a37440a0ee328fd9df12bc8cda39518315fa5bdd650473c15ecda2a7",
+            "kind": "PROOF",
+            "schema": "exact-terminal-distance-pair-in-declared-model/1",
+            "status": "PROVED_CONDITIONAL",
+            "checkerRef": {
+              "artifact": "py-proof-check",
+              "sha256": "c6a4120c60a7e6113eba965d134728b1bea97c6a0063dfb6a62c25ac586f181c",
+              "id": "independent-rank-and-original-region-certificate-py",
+              "role": "proof"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "py-proof",
+                "pointer": "/cases/1",
+                "sha256": "72117aaa3fa01eb4e72d6ea6e9cf62c56fbeb6a56b5266ee94dd433b024e3ade",
+                "role": "payload"
+              },
+              {
+                "artifact": "py-source",
+                "pointer": "/cases/1/parts",
+                "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+                "role": "rank-lift evidence"
+              }
+            ]
+          }
+        ],
+        "admittedArtifacts": [
+          {
+            "artifact": "obligations",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325"
+          },
+          {
+            "artifact": "py-proof",
+            "sha256": "72117aaa3fa01eb4e72d6ea6e9cf62c56fbeb6a56b5266ee94dd433b024e3ade"
+          },
+          {
+            "artifact": "py-proof-check",
+            "sha256": "c6a4120c60a7e6113eba965d134728b1bea97c6a0063dfb6a62c25ac586f181c"
+          },
+          {
+            "artifact": "py-source",
+            "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576"
+          },
+          {
+            "artifact": "py-source-check",
+            "sha256": "f12df4028f6379a44785a7877fb23839998ec57a4fe0f7966bbff0e379ecb403"
+          }
+        ],
+        "limitations": [
+          "no live source/app authority",
+          "exact identity and declared domain only",
+          "proof status is not global application safety",
+          "no inference from probe count"
+        ]
+      },
+      {
+        "id": "python-open-h2",
+        "scopeRef": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+        "obligationRef": "fe370468aeca54c24d2d25c9bef13880c5cb3851d50935b05c0a6a7ea760b8ae",
+        "mode": "HISTORICAL_PINNED",
+        "horizon": 2,
+        "startId": "py_0",
+        "status": "ADMITTED_CONDITIONAL_EVIDENCE",
+        "reason": null,
+        "proofStatus": "PROVED_CONDITIONAL",
+        "semanticStatus": "EXACT",
+        "claimSchema": "exact-terminal-distance-pair-in-declared-model/1",
+        "proofRef": "4db03d68a37440a0ee328fd9df12bc8cda39518315fa5bdd650473c15ecda2a7",
+        "sourceAuthority": {
+          "status": "ROOT_ACCEPTED_PINNED_RECEIPT_REUSED",
+          "admission": "Driver28 root independent replay",
+          "sourceScope": "ROOT_REPLAYED_PYTHON_PENDING_ARCHIVE"
+        },
+        "scope": {
+          "authority": "ROOT_REPLAYED_PYTHON_PENDING_ARCHIVE",
+          "sourcePins": {
+            "SBSRevision": "43fb80ab6fee852a620f2265a7e2b7852f30d2cf",
+            "legacyFrontend": "experiments/observation-certificates/python-lifecycle/frontend.py",
+            "legacyFrontendSHA": "12fb34f52a788ae0e90035d2a4fea23db593ce66c0995fad94ff773817a34f61",
+            "privateMutationSHA": "0436c3a2298a32acd14209434235d1f91842ccb6ef37e5b2a09edb7c65fd8fc2",
+            "repoRevision": "3eaf67c5d98d8f9789ee86cf90e200fe5d1a2911",
+            "sourceBlob": "ec30a168c893b373b2821005d27004b62b55c5ed",
+            "sourceFile": "workers/embeddinggemma2_worker.py",
+            "sourceSHA": "b24e3f6168604ac0bdf2a1195fa3f007fe1cb409dfe658157535fded1474749a",
+            "regionPins": {
+              "src/region/input.mjs": "98817ccbacafc75b0863584a00f6592ef772264bfc1f5b88c4f08958130a8986",
+              "src/region/solve.mjs": "3ad04576611a6bab72f59b58c331430799ad1b4658e0cfb2020ef2254294e33a",
+              "src/region/check.mjs": "e7e4b4a11bb523ceeb284d463b9982479c380dee03cf91cd132878cd6d1f60b4",
+              "src/transfer/challenge.mjs": "106f3ec7da43b766a65e3ff928ec9668c5abbb781c5648454cc2914920229719",
+              "src/compile/ir.mjs": "88579aa37087e1ddd178ef6465496ffebe90e9cfb517ac8fd57b8c456d7624b6"
+            },
+            "pythonArtifact": "1f56aec8fd59c8afcbf4ec3bba4e513933e5bf80a1d80d8a8924b626359aaaa6",
+            "driverQuotientSHA": "033758cc4372d160c6662271d7c0c18661a029870811606227b391df3103317b"
+          },
+          "admittedActions": [
+            "canon-00/ok",
+            "canon-00/resolve-fail",
+            "canon-00/validate-fail",
+            "canon-00/entry-fail",
+            "canon-00/model-fail",
+            "canon-00/processor-fail",
+            "canon-01/ok",
+            "canon-01/resolve-fail",
+            "canon-01/validate-fail",
+            "canon-01/entry-fail",
+            "canon-01/model-fail",
+            "canon-01/processor-fail",
+            "canon-02/ok",
+            "canon-02/resolve-fail",
+            "canon-02/validate-fail",
+            "canon-02/entry-fail",
+            "canon-02/model-fail",
+            "canon-02/processor-fail",
+            "canon-03/ok",
+            "canon-03/resolve-fail",
+            "canon-03/validate-fail",
+            "canon-03/entry-fail",
+            "canon-03/model-fail",
+            "canon-03/processor-fail",
+            "canon-04/ok",
+            "canon-04/resolve-fail",
+            "canon-04/validate-fail",
+            "canon-04/entry-fail",
+            "canon-04/model-fail",
+            "canon-04/processor-fail",
+            "canon-05/ok",
+            "canon-05/resolve-fail",
+            "canon-05/validate-fail",
+            "canon-05/entry-fail",
+            "canon-05/model-fail",
+            "canon-05/processor-fail",
+            "canon-06/ok",
+            "canon-06/resolve-fail",
+            "canon-06/validate-fail",
+            "canon-06/entry-fail",
+            "canon-06/model-fail",
+            "canon-06/processor-fail",
+            "canon-07/ok",
+            "canon-07/resolve-fail",
+            "canon-07/validate-fail",
+            "canon-07/entry-fail",
+            "canon-07/model-fail",
+            "canon-07/processor-fail",
+            "canon-08/ok",
+            "canon-08/resolve-fail",
+            "canon-08/validate-fail",
+            "canon-08/entry-fail",
+            "canon-08/model-fail",
+            "canon-08/processor-fail",
+            "canon-09/ok",
+            "canon-09/resolve-fail",
+            "canon-09/validate-fail",
+            "canon-09/entry-fail",
+            "canon-09/model-fail",
+            "canon-09/processor-fail",
+            "canon-10/ok",
+            "canon-10/resolve-fail",
+            "canon-10/validate-fail",
+            "canon-10/entry-fail",
+            "canon-10/model-fail",
+            "canon-10/processor-fail",
+            "canon-11/ok",
+            "canon-11/resolve-fail",
+            "canon-11/validate-fail",
+            "canon-11/entry-fail",
+            "canon-11/model-fail",
+            "canon-11/processor-fail",
+            "canon-00/alias-ok",
+            "canon-01/alias-ok",
+            "canon-02/alias-ok",
+            "canon-03/alias-ok",
+            "canon-04/alias-ok",
+            "canon-05/alias-ok",
+            "canon-06/alias-ok",
+            "canon-07/alias-ok",
+            "canon-08/alias-ok",
+            "canon-09/alias-ok",
+            "canon-10/alias-ok",
+            "canon-11/alias-ok",
+            "canon-00/processor-unqualified",
+            "canon-01/processor-unqualified",
+            "canon-02/processor-unqualified",
+            "canon-03/processor-unqualified",
+            "canon-04/processor-unqualified",
+            "canon-05/processor-unqualified",
+            "canon-06/processor-unqualified",
+            "canon-07/processor-unqualified",
+            "canon-08/processor-unqualified",
+            "canon-09/processor-unqualified",
+            "canon-10/processor-unqualified",
+            "canon-11/processor-unqualified"
+          ],
+          "subject": {
+            "kind": "typed isolated source state/valuation with admitted action environment",
+            "graphCase": "open"
+          },
+          "horizon": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "environment": "closed isolated exact request loop, 12 synthetic paths with alias, trusted external scripts, no model/file/network/native production run, no reentrant global mutation, no process restart",
+          "noProductionExtrapolation": true
+        },
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "same-identity rejected after partial cache publication",
+          "scope": "qualified isolated Python worker graph",
+          "horizons": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "not": "actual external model failure frequency or concurrent atomicity"
+        },
+        "conclusion": {
+          "type": "EXACT_MODELED_DUAL_DISTANCE_QUERY",
+          "horizon": 2,
+          "unit": "admitted start states in named graph, not sampled executions, probabilities or production coverage",
+          "starts": 25,
+          "counts": {
+            "bad": 13,
+            "safe": 12
+          },
+          "independent": {
+            "badReachable": 13,
+            "unknownReachable": 1,
+            "both": 1
+          },
+          "selectedStart": {
+            "id": "py_0",
+            "dBad": 2,
+            "dUnknown": 1,
+            "badReachable": true,
+            "unknownReachable": true,
+            "verdict": "bad",
+            "firstBad": "canon-00/processor-fail",
+            "firstUnknown": "canon-00/processor-unqualified"
+          },
+          "semantics": "bad = reachable known terminal witness; unknown = reachable unknown evidence without a known bad within horizon; safe = neither within admitted horizon. Both distances retained; a known bad witness can coexist with independent unknown.",
+          "targetEvidence": {
+            "status": "CANDIDATE_ONLY",
+            "source": "first action of canonical shortest unknown prefix in admitted model",
+            "startId": "py_0",
+            "action": "canon-00/processor-unqualified",
+            "not": "not an executed probe; bind native operation/opaque effect and preserve prior path before replay"
+          },
+          "proofBinding": {
+            "graphDigest": "c6a83af23672a5883f6b20c957a063b6e7b18bd31f1c350dec304e743209deb8",
+            "regionCertificate": "f53df7bec988b6749794099ca0a40f3ba70c50be5047d476fc70157d39bb78c7",
+            "rankArtifact": "py-source",
+            "rankPointer": "/cases/1/parts/0"
+          }
+        },
+        "openPremises": null,
+        "evidence": [
+          {
+            "nodeId": "c3d573f403189e5227a65ebe25c2965d0d815bdf77cb34dfc3d43568b257aec8",
+            "kind": "SOURCE",
+            "schema": "qualified-scoped-source-relation/1",
+            "status": "QUALIFIED",
+            "checkerRef": {
+              "artifact": "py-source-check",
+              "sha256": "f12df4028f6379a44785a7877fb23839998ec57a4fe0f7966bbff0e379ecb403",
+              "id": "accepted-source-adapter-py",
+              "role": "source"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "py-source",
+                "pointer": "/pins",
+                "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+                "role": "payload"
+              },
+              {
+                "artifact": "py-proof",
+                "pointer": "",
+                "sha256": "72117aaa3fa01eb4e72d6ea6e9cf62c56fbeb6a56b5266ee94dd433b024e3ade",
+                "role": "source qualification check receipt"
+              }
+            ]
+          },
+          {
+            "nodeId": "fe370468aeca54c24d2d25c9bef13880c5cb3851d50935b05c0a6a7ea760b8ae",
+            "kind": "OBLIGATION",
+            "schema": "declared-region-terminal-query/1",
+            "status": "DECLARED",
+            "checkerRef": null,
+            "payloadRefs": [
+              {
+                "artifact": "obligations",
+                "pointer": "/properties/python-distance",
+                "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+                "role": "independent-property"
+              },
+              {
+                "artifact": "py-source",
+                "pointer": "/monitor",
+                "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+                "role": "canonical-monitor/query"
+              }
+            ]
+          },
+          {
+            "nodeId": "42fe0a4aecc0a4f73b664c14c8761bc929a4d3440720df828c92a6aea18fbdac",
+            "kind": "SEMANTIC",
+            "schema": "exact-normalized-region-relation/1",
+            "status": "EXACT",
+            "checkerRef": {
+              "artifact": "py-proof-check",
+              "sha256": "c6a4120c60a7e6113eba965d134728b1bea97c6a0063dfb6a62c25ac586f181c",
+              "id": "source-monitor-closure-py",
+              "role": "semantic"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "py-source",
+                "pointer": "/cases/1/graph",
+                "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+                "role": "payload"
+              },
+              {
+                "artifact": "py-source",
+                "pointer": "/cases/1/controls",
+                "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+                "role": "explicit evidence loss or empty controls"
+              }
+            ]
+          },
+          {
+            "nodeId": "4db03d68a37440a0ee328fd9df12bc8cda39518315fa5bdd650473c15ecda2a7",
+            "kind": "PROOF",
+            "schema": "exact-terminal-distance-pair-in-declared-model/1",
+            "status": "PROVED_CONDITIONAL",
+            "checkerRef": {
+              "artifact": "py-proof-check",
+              "sha256": "c6a4120c60a7e6113eba965d134728b1bea97c6a0063dfb6a62c25ac586f181c",
+              "id": "independent-rank-and-original-region-certificate-py",
+              "role": "proof"
+            },
+            "payloadRefs": [
+              {
+                "artifact": "py-proof",
+                "pointer": "/cases/1",
+                "sha256": "72117aaa3fa01eb4e72d6ea6e9cf62c56fbeb6a56b5266ee94dd433b024e3ade",
+                "role": "payload"
+              },
+              {
+                "artifact": "py-source",
+                "pointer": "/cases/1/parts",
+                "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+                "role": "rank-lift evidence"
+              }
+            ]
+          }
+        ],
+        "admittedArtifacts": [
+          {
+            "artifact": "obligations",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325"
+          },
+          {
+            "artifact": "py-proof",
+            "sha256": "72117aaa3fa01eb4e72d6ea6e9cf62c56fbeb6a56b5266ee94dd433b024e3ade"
+          },
+          {
+            "artifact": "py-proof-check",
+            "sha256": "c6a4120c60a7e6113eba965d134728b1bea97c6a0063dfb6a62c25ac586f181c"
+          },
+          {
+            "artifact": "py-source",
+            "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576"
+          },
+          {
+            "artifact": "py-source-check",
+            "sha256": "f12df4028f6379a44785a7877fb23839998ec57a4fe0f7966bbff0e379ecb403"
+          }
+        ],
+        "limitations": [
+          "no live source/app authority",
+          "exact identity and declared domain only",
+          "proof status is not global application safety",
+          "no inference from probe count"
+        ]
+      }
+    ],
+    "responseDigest": "5b43429a6d6b310a017fa1559b468c973bbbe60b21d9e7351d42f094f9838ff7"
+  },
+  "controls": [
+    {
+      "name": "warmup H100 does not follow from H1",
+      "reason": "OUT_OF_SCOPE_HORIZON"
+    },
+    {
+      "name": "new source needs independent requalification",
+      "reason": "LIVE_SOURCE_NOT_REQUALIFIED"
+    },
+    {
+      "name": "scope substitution",
+      "reason": "NO_EXACT_REGISTERED_OBLIGATION_SCOPE_PAIR"
+    },
+    {
+      "name": "modified requested event",
+      "reason": "NO_EXACT_REGISTERED_OBLIGATION_SCOPE_PAIR"
+    },
+    {
+      "name": "unregistered theorem",
+      "reason": "NO_EXACT_REGISTERED_OBLIGATION_SCOPE_PAIR"
+    },
+    {
+      "name": "mismatched start ID",
+      "reason": "START_STATE_NOT_ADMITTED"
+    },
+    {
+      "name": "local count claim not arbitrary H100 numeric adapter",
+      "reason": "QUERY_SHAPE_NOT_ADMITTED_FOR_PROPERTY"
+    },
+    {
+      "name": "source pin changed after admission",
+      "reason": "DEPENDENCY_PIN_MISMATCH"
+    },
+    {
+      "name": "checker pin changed after admission",
+      "reason": "DEPENDENCY_PIN_MISMATCH"
+    },
+    {
+      "name": "real old TS source pin changed",
+      "reason": "DEPENDENCY_PIN_MISMATCH"
+    },
+    {
+      "name": "old C++ slot study pin changed",
+      "reason": "DEPENDENCY_PIN_MISMATCH"
+    },
+    {
+      "name": "native program changed after admission",
+      "reason": "NATIVE_PROGRAM_OR_ARCHIVE_NOT_QUALIFIED"
+    },
+    {
+      "name": "self-resealed unknown promotion",
+      "reason": "REJECTED"
+    },
+    {
+      "name": "request cannot select checker path",
+      "reason": "REJECTED"
+    }
+  ],
+  "selectiveRetirement": {
+    "paintSource": 1,
+    "pythonProofChecker": 3,
+    "commonObligationArtifact": 12
+  },
+  "catalog": {
+    "format": "sbs.admitted-requirements/1",
+    "registry": "Driver28 externally accepted pinned map",
+    "nativeAuthority": {
+      "status": "VERIFIED_PINNED_NATIVE_ARCHIVE_NEW_RECORD_SCOPE",
+      "bundleSeal": "0e77ee130381d0ba5ad687a5c9b8c893488b79d5229e8cf639ef9941733c3d3a",
+      "programDigest": "94978d88c841145b25a3204776c4ecf6d9d5c25be279b9e718bbff3dad097513",
+      "source": "independent admission-time archived frontend checks recorded; pinned snapshot + native rule replay now, not live source/application qualification",
+      "revision": null
+    },
+    "requirements": [
+      {
+        "obligationRef": "b2647983b699f52e00bdd3f7eb8db56b238e4566337eaae214a2e94349e78437",
+        "scopeRef": "3a00c03a36c635cc4a431c424aece1242c7f6a78b9dda29e7c7b2c842ab4c12b",
+        "statement": {
+          "kind": "held-key-exclusion",
+          "subject": "same registered key on same local store while held",
+          "not": "permanent uniqueness or external effect"
+        },
+        "proofRef": "19c4a78d3ce9366f934834ff1abaadebb53a317f3e6338717ae1c43e8a727fc2",
+        "schema": "recognition-conditional-local-claim/1",
+        "group": "TS held-page local",
+        "supportArtifacts": [
+          "obligations",
+          "rec-contract",
+          "rec-replay",
+          "rec-study",
+          "rec-ts",
+          "rec-ts-source-check",
+          "recognize"
+        ],
+        "stale": [
+          "rec-study",
+          "rec-ts"
+        ]
+      },
+      {
+        "obligationRef": "96e6fef0a2ef893ea58bd349b83b031fc03bc728138a155bdd39a0cbc9fa8992",
+        "scopeRef": "3a00c03a36c635cc4a431c424aece1242c7f6a78b9dda29e7c7b2c842ab4c12b",
+        "statement": {
+          "kind": "eventual-release",
+          "subject": "same recognized local store",
+          "not": "inferred from registration"
+        },
+        "proofRef": "7e0195c9c6659bfd792e05b3c6383a5caba2230590c10c79add684be0c772e23",
+        "schema": "recognition-conditional-local-claim/1",
+        "group": "TS held-page local",
+        "supportArtifacts": [
+          "obligations",
+          "rec-contract",
+          "rec-replay",
+          "rec-study",
+          "rec-ts",
+          "rec-ts-source-check",
+          "recognize"
+        ],
+        "stale": [
+          "rec-study",
+          "rec-ts"
+        ]
+      },
+      {
+        "obligationRef": "aad17a76e554e4a3ba9c46718d3a3baeee19eb81992b393e1a81ed0ef2b57650",
+        "scopeRef": "2f8ac7dd181d8157519cca9121c9b089ebfd0cd7e2b6e26bd600c8baca1b35fc",
+        "statement": {
+          "kind": "held-key-exclusion",
+          "subject": "same declared coordinator one-slot",
+          "not": "caller assertion as runtime rejection"
+        },
+        "proofRef": "71f6030c00af43b40b84e70233c4a62dfa67930dd40879fa9cae3ca3764a3432",
+        "schema": "recognition-conditional-local-claim/1",
+        "group": "C++ coordinator slot local",
+        "supportArtifacts": [
+          "obligations",
+          "rec-contract",
+          "rec-qt",
+          "rec-qt-source-check",
+          "rec-replay",
+          "rec-study",
+          "recognize"
+        ],
+        "stale": [
+          "rec-study"
+        ]
+      },
+      {
+        "obligationRef": "d903b12d42a40b85848343f225a929ad329f8aaae5955024c0b434ddc9beec66",
+        "scopeRef": "3f2fe93f773de401ec1b0a78e05831bc26fe9a39b086577ea7fbc74f6dc3b2d8",
+        "statement": {
+          "kind": "event-count-upper",
+          "event": "successful take",
+          "upper": 1,
+          "subject": "same concrete mutex and slot, fixed epoch",
+          "horizon": "all finite admitted operation calls",
+          "not": "downstream commit/publication success"
+        },
+        "proofRef": "6f1c2bde4f4fba250fd99cc8e7e53470b0146b9790388a35db4871a4ffb4fd84",
+        "schema": "fixed-resource-epoch-count/1",
+        "group": "Paint Mutex Option take",
+        "supportArtifacts": [
+          "obligations",
+          "paint-ledger",
+          "paint-proof",
+          "paint-proof-check",
+          "paint-source",
+          "paint-source-check"
+        ],
+        "stale": []
+      },
+      {
+        "obligationRef": "468de9a4f4c47fead7f5fb00977f67e420d7b9268ae06eb2510c614392f3215f",
+        "scopeRef": "8ab35f2f682fd0277b3e08602039750fc409f65a8f14da6c90a836cb82ccf869",
+        "statement": {
+          "kind": "event-count-upper",
+          "event": "successful terminal CAS",
+          "upper": 1,
+          "subject": "same concrete atomic allocation, fixed lineage",
+          "horizon": "all finite admitted microsteps",
+          "not": "token-global identity or external publication"
+        },
+        "proofRef": "77b4dd7a4d527d849b19c764a796bbba7b1486be5151540be811d87034fe870c",
+        "schema": "fixed-resource-epoch-count/1",
+        "group": "Shadow atomic terminal claim",
+        "supportArtifacts": [
+          "cas-ledger",
+          "cas-proof",
+          "cas-proof-check",
+          "cas-source",
+          "cas-source-check",
+          "obligations"
+        ],
+        "stale": []
+      },
+      {
+        "obligationRef": "d11809ec749ed45468a39cef105fa76763af8e3b5d8094fe3fa55ef6dbca7cdb",
+        "scopeRef": "1e78c3d30bc6d5c086adb1a4294227557fd102ae7a85e0fa8d9534cf1b1d1985",
+        "statement": {
+          "kind": "event-count-upper",
+          "event": "accepted terminal status or successful fail consumption",
+          "upper": 1,
+          "subject": "same serialized controller object, context epoch and job grant",
+          "horizon": "all finite admitted serialized calls",
+          "not": "atomic/concurrent or downstream materialization"
+        },
+        "proofRef": "93f0f06d4b9bae9fe79dc07fef16d651dea2439033e0c1ab407d3190f63e57a3",
+        "schema": "fixed-resource-epoch-count/1",
+        "group": "Shadow serialized generation/job",
+        "supportArtifacts": [
+          "cpp-ledger",
+          "cpp-proof",
+          "cpp-proof-check",
+          "cpp-source",
+          "cpp-source-check",
+          "obligations"
+        ],
+        "stale": []
+      },
+      {
+        "obligationRef": "2c90caa645f048ea903da46b9be6d6174555c8c111f59be4dff13c6366e15f93",
+        "scopeRef": "db5daa6f0c0434c4dde615baac0a4f524587730fd38dd22a578d9d9e798832c9",
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "declared contract failure or unknown evidence",
+          "scope": "one complete archived Boolean contract trace",
+          "horizons": [
+            1
+          ],
+          "not": "repeated runtime behavior"
+        },
+        "proofRef": "654fea71734570d6265f5cea0b292adcb55e819f1d80e5c6047ef5695ceadc8c",
+        "schema": "exact-terminal-distance-pair-in-declared-model/1",
+        "group": "Shadow compiled one-check",
+        "supportArtifacts": [
+          "obligations",
+          "warmup-proof",
+          "warmup-proof-check",
+          "warmup-source",
+          "warmup-source-check"
+        ],
+        "stale": []
+      },
+      {
+        "obligationRef": "5c51463aaaa53d37992ca44b63197d427f4ae1da8b4332f743d7935e35e3c37c",
+        "scopeRef": "182299788ebdc305f363da4844bce8d4bab0965f505eeb9a7420c0f60b84dbc9",
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "this.setAutosaveFailure",
+          "scope": "qualified isolated retry stub graph",
+          "horizons": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "not": "production defect or recovery after event"
+        },
+        "proofRef": "add0a45be7d52d4458739ca9ece1179f27a203415e889cf3b1bc20a4e1e8b6ef",
+        "schema": "exact-terminal-distance-pair-in-declared-model/1",
+        "group": "Shadow closed retry stub",
+        "supportArtifacts": [
+          "obligations",
+          "retry-proof",
+          "retry-proof-check",
+          "retry-source",
+          "retry-source-check"
+        ],
+        "stale": []
+      },
+      {
+        "obligationRef": "d0421c09e49d1f3c762088114a4f6f657ef1f913439f021d2907e6d447e568f8",
+        "scopeRef": "db2008a935c288001bd58cce493ceefe9b680031750563f1911f2ffeea05ccf7",
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "this.setAutosaveFailure",
+          "scope": "qualified isolated retry stub graph",
+          "horizons": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "not": "production defect or recovery after event"
+        },
+        "proofRef": "8a3fb8b1d691370f0df3fb1b0b73431c07e45c2920f400aed5441a8eb5dee269",
+        "schema": "exact-terminal-distance-pair-in-declared-model/1",
+        "group": "Shadow open success prefix",
+        "supportArtifacts": [
+          "obligations",
+          "retry-proof",
+          "retry-proof-check",
+          "retry-source",
+          "retry-source-check"
+        ],
+        "stale": []
+      },
+      {
+        "obligationRef": "85fda6143d269165799ada4d5fba34342bbf8e4a4ef1947808d26be1a3a4b97e",
+        "scopeRef": "586c057149c73b0daf2ad0674d94433fbf7d16b90f30ad750c46ffb131d51234",
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "same-identity rejected after partial cache publication",
+          "scope": "qualified isolated Python worker graph",
+          "horizons": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "not": "actual external model failure frequency or concurrent atomicity"
+        },
+        "proofRef": "f08a39eab8b2d20e04084cbe2f391c7a3172de12dfe8f92e842edcefea7fc951",
+        "schema": "exact-terminal-distance-pair-in-declared-model/1",
+        "group": "Python partial cache original",
+        "supportArtifacts": [
+          "obligations",
+          "py-proof",
+          "py-proof-check",
+          "py-source",
+          "py-source-check"
+        ],
+        "stale": []
+      },
+      {
+        "obligationRef": "fe370468aeca54c24d2d25c9bef13880c5cb3851d50935b05c0a6a7ea760b8ae",
+        "scopeRef": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+        "statement": {
+          "kind": "exact-terminal-distance-pair",
+          "event": "same-identity rejected after partial cache publication",
+          "scope": "qualified isolated Python worker graph",
+          "horizons": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "not": "actual external model failure frequency or concurrent atomicity"
+        },
+        "proofRef": "4db03d68a37440a0ee328fd9df12bc8cda39518315fa5bdd650473c15ecda2a7",
+        "schema": "exact-terminal-distance-pair-in-declared-model/1",
+        "group": "Python open processor outcome",
+        "supportArtifacts": [
+          "obligations",
+          "py-proof",
+          "py-proof-check",
+          "py-source",
+          "py-source-check"
+        ],
+        "stale": []
+      },
+      {
+        "obligationRef": "bac386016630785b4f612951f879722171f8837e3de560e1726a11f024154432",
+        "scopeRef": "c88835bb5f322a1dcb84525cc42d56bbc9fbcc64e2dd219e62574c1d4f156cf6",
+        "statement": {
+          "kind": "held-key-exclusion",
+          "subject": "same registered key on same local store while held",
+          "not": "permanent uniqueness or external effect"
+        },
+        "proofRef": "49cffcc4c25a88e203feb3def916c36645c78f86eb9093b670c396615a337148",
+        "schema": "recognition-conditional-local-claim/1",
+        "group": "TS held-page local (new native archive)",
+        "supportArtifacts": [
+          "native-current-admission",
+          "native-current-bundle",
+          "native-current-checker",
+          "native-current-contract",
+          "native-current-program",
+          "native-current-ts",
+          "obligations",
+          "recognize"
+        ],
+        "stale": []
+      },
+      {
+        "obligationRef": "b57de1d9bf64de6bbdfb98b962925b678de35de96e758ce1cc9381e5413f1971",
+        "scopeRef": "c88835bb5f322a1dcb84525cc42d56bbc9fbcc64e2dd219e62574c1d4f156cf6",
+        "statement": {
+          "kind": "eventual-release",
+          "subject": "same recognized local store",
+          "not": "inferred from registration"
+        },
+        "proofRef": "ac987d4a81f3e95ccd98754cfd585cd69aef9c656a55c6771b3d686da564d8c1",
+        "schema": "recognition-conditional-local-claim/1",
+        "group": "TS held-page local (new native archive)",
+        "supportArtifacts": [
+          "native-current-admission",
+          "native-current-bundle",
+          "native-current-checker",
+          "native-current-contract",
+          "native-current-program",
+          "native-current-ts",
+          "obligations",
+          "recognize"
+        ],
+        "stale": []
+      },
+      {
+        "obligationRef": "8c4829694da33a0db36f8b346861f553a647467998bc39baaaa47c1399f80d64",
+        "scopeRef": "7258c84758dbfb5178f73c97e2bc53e7a695a8ae1da49d3c011811356a58181a",
+        "statement": {
+          "kind": "held-key-exclusion",
+          "subject": "same declared coordinator one-slot",
+          "not": "caller assertion as runtime rejection"
+        },
+        "proofRef": "8b3ac6b59a12d63b7c9c75badbb405e1fcbaeff849a5734cf8a2e3ff1b220125",
+        "schema": "recognition-conditional-local-claim/1",
+        "group": "C++ coordinator slot local (new native archive)",
+        "supportArtifacts": [
+          "native-current-admission",
+          "native-current-bundle",
+          "native-current-checker",
+          "native-current-contract",
+          "native-current-program",
+          "native-current-qt",
+          "obligations",
+          "recognize"
+        ],
+        "stale": []
+      }
+    ],
+    "observedOldPinDifferences": [
+      {
+        "artifact": "rec-study",
+        "expected": "522cdd2670cd5f2c898a7edc7637e42ab7b543638b3e6e662119de4e8b40a731",
+        "actual": "1a309be177ce92f737d56bb6603bbb3f39d116e6e03f1e11c1ceaed3d3af9c39"
+      },
+      {
+        "artifact": "rec-study-anchor",
+        "expected": "e51f4d1770af13d97ef6079628d02e1ec91e11b696c14bae2cc936b28e2dd1b5",
+        "actual": "473a843deba7bf45e6c99f96ab221912ce2f69d33d38963af9d868455d9f4318"
+      },
+      {
+        "artifact": "rec-ts",
+        "expected": "7f73d2c4611f993c638fee693af5a99b0ffff20abb24d43bb7e98f56619c597a",
+        "actual": "d84890c219044baeff2dbbdf964ae8ee1731d1e6678e55745f8a86890d3df0b3"
+      },
+      {
+        "artifact": "rec-ts-anchor",
+        "expected": "4c947399bcda5d4a1aac4d455455509ed4678749418ca6884199237749330ece",
+        "actual": "69542a04b699bc3ad6f166d9e3ce1993847b2718c2f1188c15b7f535ff46bf68"
+      }
+    ]
+  }
+}

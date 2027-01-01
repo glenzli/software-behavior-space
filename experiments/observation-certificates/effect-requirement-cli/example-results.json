@@ -1,0 +1,397 @@
+[
+  {
+    "format": "sbs.effect-requirement-result/1",
+    "requestSha256": "1be210d4f1182f05909849f0a4f1f75c8bac1f8bafadf55b8d062d56887681a9",
+    "authority": {
+      "manifestSha256": "e1bdf52a282e55f33884d333e628d46bb046bc4562eab6dc2801cd19d7563af6",
+      "bundleSha256": "02a09ce28c004623eaef2f7c0303596af670291dacd51319a41b2c127c27abdd",
+      "replaySha256": "7ff3f35322b90ccf046d789e653851e91b4ef1ae5988f654b13cb19e2b52e7bd"
+    },
+    "status": "PROVED_CONDITIONAL",
+    "qualification": "mutex-optional-consume-fixed-epoch/1",
+    "sourceReceipt": "bf87f8c102db940d8f28c9cbe77df736a0a865be3f6704f888929af67a2ad796",
+    "scopeRef": "77f44d827872151879cba662ebc8f0d868259e316f815439ad429436b9cbc5b9",
+    "effectReceipt": "69d46bd60a4097149cdf6d7f352ffce0d3ab2063f4114380bd2eaae593e41f0e",
+    "obligationReceipt": "0722bfd3be9dfcbe5bfbd4e32da59e35749d39ec18ff635751d2c84148425005",
+    "proofReceipt": "f3da9b9d699006d9090fc5bc79a8a23b78af426889330e774f19e5d5d703cb4b",
+    "conclusion": {
+      "unit": "call",
+      "role": "success_take",
+      "H": "ALL_FINITE",
+      "requestedUpper": 1,
+      "provenUpper": 1,
+      "meaning": "Fixed scope/epoch and admitted history only; no claim about arbitrary live work or global progress."
+    },
+    "validity": {
+      "snapshot": "PINNED_SOURCE_REPLAY_PASS",
+      "liveBytes": "NOT_CHECKED",
+      "checkoutRevision": "NOT_VERIFIED",
+      "observedSource": {
+        "state": "NOT_CHECKED"
+      }
+    },
+    "gaps": [],
+    "targetedProbe": {
+      "admission": "NOT_ADMITTED",
+      "reason": "No concrete admitted local observation requested; native probes never imply universal proof.",
+      "execution": "NOT_RUN"
+    },
+    "witness": null
+  },
+  {
+    "format": "sbs.effect-requirement-result/1",
+    "requestSha256": "89326a9f5832ee61525877fc0e5f8488bbd582c2b35fa1f22f34eec47ca34bc9",
+    "authority": {
+      "manifestSha256": "e1bdf52a282e55f33884d333e628d46bb046bc4562eab6dc2801cd19d7563af6",
+      "bundleSha256": "02a09ce28c004623eaef2f7c0303596af670291dacd51319a41b2c127c27abdd",
+      "replaySha256": "7ff3f35322b90ccf046d789e653851e91b4ef1ae5988f654b13cb19e2b52e7bd"
+    },
+    "status": "REFUTED",
+    "qualification": "mutex-optional-consume-fixed-epoch/1",
+    "sourceReceipt": "96d83ae08442f3c3951dd0e48c589ba88f9d4657630670ab0655e06f012d84b6",
+    "scopeRef": "77f44d827872151879cba662ebc8f0d868259e316f815439ad429436b9cbc5b9",
+    "effectReceipt": "84e6c15e6337349f0b8cf2d7f3535862c98f79590828d2330fb29cb07abb029a",
+    "obligationReceipt": "f208d721a9d52604ba97b3c2a9915032a4b83ba082ae1ad4f2d2e4b22242ecdc",
+    "proofReceipt": "f33c20501bbe7b16401d84dd8eb4d8e47a84c4a4ef1f1fea571114bd7e291049",
+    "conclusion": {
+      "unit": "call",
+      "role": "current numeric admission",
+      "H": "ALL_FINITE",
+      "meaning": "Successful take iff normal lock, present slot and equality of current numeric ticket."
+    },
+    "validity": {
+      "snapshot": "PINNED_SOURCE_REPLAY_PASS",
+      "liveBytes": "NOT_CHECKED",
+      "checkoutRevision": "NOT_VERIFIED",
+      "observedSource": {
+        "state": "NOT_CHECKED"
+      }
+    },
+    "gaps": [],
+    "targetedProbe": {
+      "admission": "ADMITTED_PLAN_ONLY",
+      "goal": "REPRODUCE_COUNTEREXAMPLE",
+      "scopeRef": "77f44d827872151879cba662ebc8f0d868259e316f815439ad429436b9cbc5b9",
+      "sourceReceipt": "96d83ae08442f3c3951dd0e48c589ba88f9d4657630670ab0655e06f012d84b6",
+      "effectReceipt": "84e6c15e6337349f0b8cf2d7f3535862c98f79590828d2330fb29cb07abb029a",
+      "plan": {
+        "kind": "one-local-pre-state",
+        "pre": {
+          "occupancy": "present",
+          "comparison": "same",
+          "lock": "normal"
+        },
+        "expectedEffect": "reject"
+      },
+      "archivedObservation": "4ac441b16d67110e6f65afe2344eb4113b7b780531726192fe5e22129b1c0b1c",
+      "explanation": "Concrete refuting local semantic witness. Any later native reproduction is a bounded observation; no production write or execution.",
+      "execution": "NOT_RUN"
+    },
+    "witness": {
+      "pre": {
+        "occupancy": "present",
+        "comparison": "same",
+        "lock": "normal"
+      },
+      "beforeCredit": 1,
+      "afterCredit": 1,
+      "effect": "reject",
+      "consumption": 0,
+      "write": false
+    }
+  },
+  {
+    "format": "sbs.effect-requirement-result/1",
+    "requestSha256": "f6f29e971b8fe32080e1fe54266e5adf1c8a3c990c58d0e9dccd4e0bf2bf89f2",
+    "authority": {
+      "manifestSha256": "e1bdf52a282e55f33884d333e628d46bb046bc4562eab6dc2801cd19d7563af6",
+      "bundleSha256": "02a09ce28c004623eaef2f7c0303596af670291dacd51319a41b2c127c27abdd",
+      "replaySha256": "7ff3f35322b90ccf046d789e653851e91b4ef1ae5988f654b13cb19e2b52e7bd"
+    },
+    "status": "PROVED_CONDITIONAL",
+    "qualification": "atomic-monotone-terminal-claim-lineage/1",
+    "sourceReceipt": "cc7757be29aa393d6bf1a2af63da4e4ba87afbdab93e4aa92e7952bb8aa2bdf1",
+    "scopeRef": "67d1b04c409cb2ba67365296f238c6c4c12877f878bbdfc55578dd8025d6ec78",
+    "effectReceipt": "01352028b7571ef17d14bd13db83c957f03e4eee8c635294e141f5a69efe9f4f",
+    "obligationReceipt": "d5c8c98f752c01fa780fdbffae172735d86df976ec15ddb54d69daea4019c838",
+    "proofReceipt": "cf034fead6df4dc974a87d5a6c042881370bd829614168d0c91d8134ebc36242",
+    "conclusion": {
+      "unit": "microstep",
+      "role": "successful terminal CAS",
+      "H": "ALL_FINITE",
+      "requestedUpper": 1,
+      "provenUpper": 1,
+      "meaning": "Fixed scope/epoch and admitted history only; no claim about arbitrary live work or global progress."
+    },
+    "validity": {
+      "snapshot": "PINNED_SOURCE_REPLAY_PASS",
+      "liveBytes": "NOT_CHECKED",
+      "checkoutRevision": "NOT_VERIFIED",
+      "observedSource": {
+        "state": "NOT_CHECKED"
+      }
+    },
+    "gaps": [],
+    "targetedProbe": {
+      "admission": "NOT_ADMITTED",
+      "reason": "No concrete admitted local observation requested; native probes never imply universal proof.",
+      "execution": "NOT_RUN"
+    },
+    "witness": null
+  },
+  {
+    "format": "sbs.effect-requirement-result/1",
+    "requestSha256": "5d86621023b18c749e75d8694445c2be6cb681e12c75bb38af2a7f54b665c7de",
+    "authority": {
+      "manifestSha256": "e1bdf52a282e55f33884d333e628d46bb046bc4562eab6dc2801cd19d7563af6",
+      "bundleSha256": "02a09ce28c004623eaef2f7c0303596af670291dacd51319a41b2c127c27abdd",
+      "replaySha256": "7ff3f35322b90ccf046d789e653851e91b4ef1ae5988f654b13cb19e2b52e7bd"
+    },
+    "status": "REFUTED",
+    "qualification": "atomic-monotone-terminal-claim-lineage/1",
+    "sourceReceipt": "0900229401eabe05c4a24b9110753662a0a7cef0a2defb59dda79c1e6e8375a6",
+    "scopeRef": "67d1b04c409cb2ba67365296f238c6c4c12877f878bbdfc55578dd8025d6ec78",
+    "effectReceipt": "1490e2d3406ae2db23b7e92d7a4145bfa27a1caffcb11f33206a6b9defd9a91f",
+    "obligationReceipt": "d5c8c98f752c01fa780fdbffae172735d86df976ec15ddb54d69daea4019c838",
+    "proofReceipt": "684a75059748e8757e9c0e5bf5e72562d38cf13ac68f6e78ef25b1f491362d24",
+    "conclusion": {
+      "unit": "microstep",
+      "role": "successful terminal CAS",
+      "H": "ALL_FINITE",
+      "requestedUpper": 1,
+      "provenUpper": null,
+      "meaning": "Fixed scope/epoch and admitted history only; no claim about arbitrary live work or global progress."
+    },
+    "validity": {
+      "snapshot": "PINNED_SOURCE_REPLAY_PASS",
+      "liveBytes": "NOT_CHECKED",
+      "checkoutRevision": "NOT_VERIFIED",
+      "observedSource": {
+        "state": "NOT_CHECKED"
+      }
+    },
+    "gaps": [],
+    "targetedProbe": {
+      "admission": "ADMITTED_PLAN_ONLY",
+      "goal": "REPRODUCE_COUNTEREXAMPLE",
+      "scopeRef": "67d1b04c409cb2ba67365296f238c6c4c12877f878bbdfc55578dd8025d6ec78",
+      "sourceReceipt": "0900229401eabe05c4a24b9110753662a0a7cef0a2defb59dda79c1e6e8375a6",
+      "effectReceipt": "1490e2d3406ae2db23b7e92d7a4145bfa27a1caffcb11f33206a6b9defd9a91f",
+      "plan": {
+        "kind": "two-local-claim-microsteps",
+        "initial": "active fixed allocation",
+        "steps": [
+          "claim1",
+          "claim1"
+        ],
+        "expected": [
+          "completed",
+          "completed"
+        ],
+        "noRegrant": true
+      },
+      "archivedObservation": "175bae5858c8568b26eeac353034ec07fc78513f2b830f2eb5b5be7bfd78886c",
+      "explanation": "Concrete refuting local semantic witness. Any later native reproduction is a bounded observation; no production write or execution.",
+      "execution": "NOT_RUN"
+    },
+    "witness": {
+      "pre": {
+        "stage": "claim1",
+        "before": "active"
+      },
+      "post": {
+        "state": "active",
+        "next": "done"
+      },
+      "beforeCredit": 1,
+      "afterCredit": 1,
+      "effect": "completed",
+      "consumption": 1,
+      "write": false
+    }
+  },
+  {
+    "format": "sbs.effect-requirement-result/1",
+    "requestSha256": "330c766d3a9172434ee6d1064aa4d5536a5ff6f5749c4b26cd600fe1ebc63d60",
+    "authority": {
+      "manifestSha256": "e1bdf52a282e55f33884d333e628d46bb046bc4562eab6dc2801cd19d7563af6",
+      "bundleSha256": "02a09ce28c004623eaef2f7c0303596af670291dacd51319a41b2c127c27abdd",
+      "replaySha256": "7ff3f35322b90ccf046d789e653851e91b4ef1ae5988f654b13cb19e2b52e7bd"
+    },
+    "status": "PROVED_CONDITIONAL",
+    "qualification": "serialized-generation-token-status-epoch/1",
+    "sourceReceipt": "f03ffa58444ac8b21b14660e83afcf220a5cc4775e1195092a47ee2868812881",
+    "scopeRef": "25691f238c945b824c9b046561fc118690059d5015dee271f19eaad8bc281bc0",
+    "effectReceipt": "8e005a4c8f4fa56d2889dcde1d95c3f6f3bc3972452b052c94a528f84df1848d",
+    "obligationReceipt": "b3947aab29b52d632fee40da3f17421e141a7990756d3f37c0b74b32db539b3f",
+    "proofReceipt": "c3f4dbe17e8359be2f184724e1971c23313e6c148bdde418ed52f0b5e0cd712c",
+    "conclusion": {
+      "unit": "call",
+      "role": "terminal-or-fail consumption",
+      "H": "ALL_FINITE",
+      "requestedUpper": 1,
+      "provenUpper": 1,
+      "meaning": "Fixed scope/epoch and admitted history only; no claim about arbitrary live work or global progress."
+    },
+    "validity": {
+      "snapshot": "PINNED_SOURCE_REPLAY_PASS",
+      "liveBytes": "NOT_CHECKED",
+      "checkoutRevision": "NOT_VERIFIED",
+      "observedSource": {
+        "state": "NOT_CHECKED"
+      }
+    },
+    "gaps": [],
+    "targetedProbe": {
+      "admission": "NOT_ADMITTED",
+      "reason": "No concrete admitted local observation requested; native probes never imply universal proof.",
+      "execution": "NOT_RUN"
+    },
+    "witness": null
+  },
+  {
+    "format": "sbs.effect-requirement-result/1",
+    "requestSha256": "e042e0fa20415eb164a98bb98e4925b1d447e814eecbad315018f96537b363b7",
+    "authority": {
+      "manifestSha256": "e1bdf52a282e55f33884d333e628d46bb046bc4562eab6dc2801cd19d7563af6",
+      "bundleSha256": "02a09ce28c004623eaef2f7c0303596af670291dacd51319a41b2c127c27abdd",
+      "replaySha256": "7ff3f35322b90ccf046d789e653851e91b4ef1ae5988f654b13cb19e2b52e7bd"
+    },
+    "status": "REFUTED",
+    "qualification": "serialized-generation-token-status-epoch/1",
+    "sourceReceipt": "e67fad20e12f4f51fbfeffd48a369e6bff65b496a5cc2e099e808b274c29d505",
+    "scopeRef": "25691f238c945b824c9b046561fc118690059d5015dee271f19eaad8bc281bc0",
+    "effectReceipt": "e8c2c0c56f0f64bb4795f6958cb6189bd2bce9470c0bd866a32f8defdbfdfc9f",
+    "obligationReceipt": "909208235bb2f1597e004263d970533230760f439cf785ff8811a2fa5f817f4d",
+    "proofReceipt": "10d598562ec2e9fc6ec252ba5f5092e3513d2dbea5c1820ceeb6f202f0bf257a",
+    "conclusion": {
+      "unit": "call",
+      "role": "intended stale rejection frame",
+      "H": "ALL_FINITE",
+      "meaning": "Declared numeric-mismatch/no-job/inactive/invalid-phase rejection preserves all scoped state fields."
+    },
+    "validity": {
+      "snapshot": "PINNED_SOURCE_REPLAY_PASS",
+      "liveBytes": "NOT_CHECKED",
+      "checkoutRevision": "NOT_VERIFIED",
+      "observedSource": {
+        "state": "NOT_CHECKED"
+      }
+    },
+    "gaps": [],
+    "targetedProbe": {
+      "admission": "ADMITTED_PLAN_ONLY",
+      "goal": "REPRODUCE_COUNTEREXAMPLE",
+      "scopeRef": "25691f238c945b824c9b046561fc118690059d5015dee271f19eaad8bc281bc0",
+      "sourceReceipt": "e67fad20e12f4f51fbfeffd48a369e6bff65b496a5cc2e099e808b274c29d505",
+      "effectReceipt": "e8c2c0c56f0f64bb4795f6958cb6189bd2bce9470c0bd866a32f8defdbfdfc9f",
+      "plan": {
+        "kind": "one-local-pre-state",
+        "pre": {
+          "action": "status",
+          "active": true,
+          "present": true,
+          "genEq": false,
+          "tokenEq": true,
+          "phase": "nonterminal"
+        },
+        "expectedEffect": "active_status"
+      },
+      "archivedObservation": "375b6d5da98506f036daa78bbbf21226b1122b0ce226570b766c0aa396cb7981",
+      "explanation": "Concrete refuting local semantic witness. Any later native reproduction is a bounded observation; no production write or execution.",
+      "execution": "NOT_RUN"
+    },
+    "witness": {
+      "pre": {
+        "action": "status",
+        "active": true,
+        "present": true,
+        "genEq": false,
+        "tokenEq": true,
+        "phase": "nonterminal"
+      },
+      "beforeCredit": 1,
+      "afterCredit": 1,
+      "effect": "active_status",
+      "consumption": 0,
+      "write": true,
+      "progress": "max",
+      "sticky": "or",
+      "ready": "same"
+    }
+  },
+  {
+    "format": "sbs.effect-requirement-result/1",
+    "requestSha256": "5c91584de335698c4a0c0dfb070f19ae0229541e73128061628d29eebc16f8b6",
+    "authority": {
+      "manifestSha256": "e1bdf52a282e55f33884d333e628d46bb046bc4562eab6dc2801cd19d7563af6",
+      "bundleSha256": "02a09ce28c004623eaef2f7c0303596af670291dacd51319a41b2c127c27abdd",
+      "replaySha256": "7ff3f35322b90ccf046d789e653851e91b4ef1ae5988f654b13cb19e2b52e7bd"
+    },
+    "status": "UNKNOWN",
+    "qualification": "serialized-generation-token-status-epoch/1",
+    "sourceReceipt": "f03ffa58444ac8b21b14660e83afcf220a5cc4775e1195092a47ee2868812881",
+    "scopeRef": "25691f238c945b824c9b046561fc118690059d5015dee271f19eaad8bc281bc0",
+    "effectReceipt": "8e005a4c8f4fa56d2889dcde1d95c3f6f3bc3972452b052c94a528f84df1848d",
+    "obligationReceipt": "0e64f5b375d6769a0664797a0c0639347f06017c43a057de39fe87e06fcd063c",
+    "proofReceipt": "7f40b3373a4aa2f28748756aed3376fbe3a02b290e766b98402806d18282fcab",
+    "conclusion": null,
+    "validity": {
+      "snapshot": "PINNED_SOURCE_REPLAY_PASS",
+      "liveBytes": "NOT_CHECKED",
+      "checkoutRevision": "NOT_VERIFIED",
+      "observedSource": {
+        "state": "NOT_CHECKED"
+      }
+    },
+    "gaps": [
+      {
+        "code": "TEMPORAL_IDENTITY_COVERAGE",
+        "detail": "No source proof of homogeneous freshness in observation fibers across reuse/wrap/reset or owner changes."
+      }
+    ],
+    "targetedProbe": {
+      "admission": "NOT_ADMITTED",
+      "reason": "Local native sample cannot resolve this proof/source/scope/identity contract gap.",
+      "concreteGap": "TEMPORAL_IDENTITY_COVERAGE",
+      "execution": "NOT_RUN"
+    }
+  },
+  {
+    "format": "sbs.effect-requirement-result/1",
+    "requestSha256": "7e3e2fadc569d2760162c290db2a2890ff11475f57381741d811518b1bdc8329",
+    "authority": {
+      "manifestSha256": "e1bdf52a282e55f33884d333e628d46bb046bc4562eab6dc2801cd19d7563af6",
+      "bundleSha256": "02a09ce28c004623eaef2f7c0303596af670291dacd51319a41b2c127c27abdd",
+      "replaySha256": "7ff3f35322b90ccf046d789e653851e91b4ef1ae5988f654b13cb19e2b52e7bd"
+    },
+    "status": "UNKNOWN",
+    "qualification": "mutex-optional-consume-fixed-epoch/1",
+    "sourceReceipt": "bf87f8c102db940d8f28c9cbe77df736a0a865be3f6704f888929af67a2ad796",
+    "scopeRef": "77f44d827872151879cba662ebc8f0d868259e316f815439ad429436b9cbc5b9",
+    "effectReceipt": "69d46bd60a4097149cdf6d7f352ffce0d3ab2063f4114380bd2eaae593e41f0e",
+    "obligationReceipt": "31ac444eaa494149233506b41b24085c22bc6ee7315cf3894bcb24b8bf4a7828",
+    "proofReceipt": "a6e5481c2f1afd59932b5a749eb35d1dbdaa85c0d329b074a2088fff1bc4eb9b",
+    "conclusion": null,
+    "validity": {
+      "snapshot": "PINNED_SOURCE_REPLAY_PASS",
+      "liveBytes": "NOT_CHECKED",
+      "checkoutRevision": "NOT_VERIFIED",
+      "observedSource": {
+        "state": "NOT_CHECKED"
+      }
+    },
+    "gaps": [
+      {
+        "code": "CAUSAL_PUBLICATION_CONTRACT",
+        "detail": "No causal bridge to actual FFI/native stop/commit/publication/materialization/cleanup receipt."
+      }
+    ],
+    "targetedProbe": {
+      "admission": "NOT_ADMITTED",
+      "reason": "Local native sample cannot resolve this proof/source/scope/identity contract gap.",
+      "concreteGap": "CAUSAL_PUBLICATION_CONTRACT",
+      "execution": "NOT_RUN"
+    }
+  }
+]

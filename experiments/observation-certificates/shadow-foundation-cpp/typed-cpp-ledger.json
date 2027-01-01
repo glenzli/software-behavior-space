@@ -1,0 +1,202 @@
+{
+  "format": "sbs.serialized-generation-job-ledger/1",
+  "sourceEvidenceSha256": "66005365614b7dfd786b9b2def2fc629c15311b71c5749d3f48ac8641603487e",
+  "rawPriorEvidenceSha256": "c5857a70b691feac2327f5b53a8410a013620372a77bf9ece06f682a1a89fe26",
+  "nativeReceiptSha256": "217949c1b36d5c5251dd78f6eaa81247ff7edcf79641db93de835f0cf813a682",
+  "sourcePins": {
+    "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+    "sourcePath": "apps/desktop/src/edit_raw_foundation_state.cpp",
+    "headerPath": "apps/desktop/src/edit_raw_foundation_state.hpp",
+    "originalSourceSha256": "2cbe6eb9276e32c950971cb25eeae45920aa3664a100c18aad8afe4f67a0d652",
+    "headerSha256": "389cdc990e49fe91fe92ab6cce2e60309f5e3eec71b347756a92f30666a8cbe8",
+    "normalizedASTSha256": "be47bf3dc7f1ad835af194169968e8be34684c29a2fa70a3ce94ac0426b1711a",
+    "rawClangASTSha256": "15f9ff21ec735bc4dc3d55e82f69e92297e281e8ae8333d1e1281b3a54fb5e1e",
+    "nativeProbeSourceSha256": "c0dd2c787e1bb8abc3eebad102a62806227ed13c62e8d7396f14218747a6e412",
+    "nativeProbeBinarySha256": "f4f9958f31e0d654016478c8b73c758987df9ff7802f5aa1bb9f8b5015e07707",
+    "compilerShimSha256": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+    "desktopCmakeSha256": "f40e85ca0c29a8da608a4656c80d20704af64f634f4787d757a9d4706f3114c6",
+    "astWrapperSha256": "9471938a20c4696ef9b676ffaf32e1ef432b20f4f8a82f8c3083ca1f1ac050fa"
+  },
+  "subject": {
+    "owner": {
+      "kind": "same serialized C++ controller-state object",
+      "symbol": "o"
+    },
+    "contextLifetime": {
+      "kind": "fixed context epoch",
+      "symbol": "ε"
+    },
+    "jobOccurrence": {
+      "kind": "one fixed job grant within ε",
+      "symbol": "j"
+    }
+  },
+  "observedKey": {
+    "generation": "std::uint64_t",
+    "token": "std::uint64_t, stored as optional",
+    "guard": "active, engaged slot, exact generation and ticket equality; valid enum for status",
+    "semanticIdentity": "(owner, context lifetime, job occurrence)",
+    "fiberCondition": "to lift numeric guard to authorization of hidden fresh job, all admitted comparison pairs in same observed generation+token fiber must agree on freshness; not qualified across reset/reuse/wrap",
+    "wrap": "UNKNOWN; source reset_context explicitly wraps maximum uint64 generation to 1; token reuse/queued stale callbacks need separate causal admission"
+  },
+  "guard": {
+    "status": "active && engaged && generation==stored && token==stored && phase∈[Queued,Planning,Running,Ready,Unavailable,Cancelled,Failed]",
+    "fail": "same numeric owner/job guard, no phase input",
+    "shortCircuit": "ordered C++ || in rejection checks; disengaged optional never dereferenced"
+  },
+  "ledger": {
+    "grant": {
+      "anchor": "initial active job Some within fixed subject",
+      "creditWhenPresent": 1,
+      "creditWhenAbsent": 0,
+      "freshGrantWithinEpoch": false
+    },
+    "consume": [
+      {
+        "event": "accepted terminal status",
+        "effect": "reset token"
+      },
+      {
+        "event": "successful fail_active_job",
+        "effect": "reset token"
+      }
+    ],
+    "preserve": [
+      "rejected status",
+      "rejected fail",
+      "accepted nonterminal status"
+    ],
+    "bound": {
+      "kind": "terminal-or-fail consumption",
+      "upper": 1,
+      "horizon": "arbitrary finite serialized calls on same object/context/job epoch, no reset or regrant"
+    },
+    "concurrencyClaim": null,
+    "downstreamMaterializationClaim": null
+  },
+  "effects": {
+    "staleFrame": {
+      "allFields": [
+        "context_generation_",
+        "active_job_token_",
+        "phase_",
+        "completed_basis_points_",
+        "active_",
+        "runtime_known_",
+        "runtime_available_",
+        "recipe_enabled_",
+        "materialized_ready_",
+        "cancellation_requested_"
+      ],
+      "noneWritten": true
+    },
+    "progress": {
+      "type": "uint16_t",
+      "range": [
+        0,
+        65535
+      ],
+      "operator": "max(old,input)",
+      "monotone": "within admitted epoch, no 10000 bound inferred"
+    },
+    "cancellation": {
+      "operator": "old || incoming",
+      "sticky": true
+    },
+    "materializedReady": {
+      "operator": "old; set true only on accepted Ready",
+      "sticky": true
+    },
+    "phase": "on accepted job status, set to admitted underlying enum value; fail chooses Cancelled if cancellation flag else Failed"
+  },
+  "unknown": [
+    "global identity and callback schedule across resets/token reuse/generation wrap",
+    "concurrent calls or data-race-freedom (no mutex in this owner), outside controller methods/writers",
+    "actual device/renderer/materialization validity or success, FFI and UI behavior; not implied by flag/phase"
+  ],
+  "evidenceLevel": {
+    "source": "physical Clang AST spans and local declaration ID binding from exact two-file source; canonical IDs only within one AST",
+    "symbolic": "finite guard classes plus exact typed max/OR/member writes; independent upper-bound induction, not exhaustive all u64/u16 values",
+    "native": "actual complete isolated two source files, original+one namespace-renamed mutant; tests public observation projection, not all private fields",
+    "wholeApp": "UNKNOWN"
+  },
+  "independent": {
+    "underlyingPhaseCodes": 256,
+    "independentStatusClassCells": 1920,
+    "stale": 1848,
+    "terminalWithinClasses": 48,
+    "independentFailCells": 32,
+    "fullFrame": true,
+    "orderedOptionalSafety": true,
+    "allCreditConservation": true,
+    "upperAnyFiniteSerializedEpoch": 1,
+    "exactNumericGuardNotHiddenIdentity": true,
+    "progressOrderPartition": "three relations <,=,>; typed max structurally proven, not all 2^32 numeric pairs"
+  },
+  "negativeTests": [
+    {
+      "name": "actual-generation-guard-deletion",
+      "rejected": true
+    },
+    {
+      "name": "generation-equality-as-hidden-auth",
+      "rejected": true
+    },
+    {
+      "name": "concurrent-atomicity-claim",
+      "rejected": true
+    },
+    {
+      "name": "new-grant-within-epoch",
+      "rejected": true
+    },
+    {
+      "name": "downstream-materialization-claim",
+      "rejected": true
+    },
+    {
+      "name": "stale-frame-write",
+      "rejected": true
+    },
+    {
+      "name": "progress-not-max",
+      "rejected": true
+    },
+    {
+      "name": "cancellation-not-sticky",
+      "rejected": true
+    },
+    {
+      "name": "missing-terminal-reset",
+      "rejected": true
+    }
+  ],
+  "nativeReceipt": {
+    "statusCases": 12288,
+    "validStatus": 84,
+    "staleStatuses": 12204,
+    "terminalStatuses": 48,
+    "noJobCases": 32,
+    "failCases": 8,
+    "failSuccesses": 2,
+    "originalOldGenerationRejected": true,
+    "mutantOldGenerationConsumedCurrent": true
+  },
+  "rawStaticQualification": {
+    "original": {
+      "checkedStatusPartitionCells": 196608,
+      "stale": 196272,
+      "accepted": 336,
+      "terminalCount": 192,
+      "failCells": 64,
+      "bad": 0,
+      "badFirst": null,
+      "proofBasis": "all equality/occupancy/active and enum u8 classes; representative u16 order classes only corroborate typed std::max structural identity, not enumerate all values. Untouched fields structurally no write. Actual guarded short-circuit IR ensures optional get only when engaged.",
+      "universal": "fixed serialized owner/job epoch without reset/regrant. Accepted nonterminal keeps grant, successful terminal/fail resets it, rejected frame leaves it. By induction ≤1 terminal/fail consumption. Progress nondecreasing and cancellation/ready sticky within admitted operations. Generation/token numeric guard exact; actual hidden identity requires separate no-collision observer-fiber condition.",
+      "generationWrap": "UNKNOWN; reset_context explicitly wraps generation and regrant/queued event schedule not qualified",
+      "hiddenIdentity": "(owner, context lifetime, job occurrence) not simply (generation,token); exact numeric comparison is necessary, not universally sufficient for hidden freshness without source lifetime proof"
+    },
+    "mutantBad": 336
+  },
+  "nativeLimits": "public getters projection, full private-state no-write is AST proof. Controlled reused token after reset is real isolated sequence, not proof that actual scheduler delivers that stale callback."
+}

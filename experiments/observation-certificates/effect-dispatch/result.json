@@ -1,0 +1,186 @@
+{
+  "cases": [
+    {
+      "caseId": "paint-original",
+      "schema": "mutex-optional-consume-fixed-epoch/1",
+      "recognition": "RECOGNIZED_CONDITIONAL",
+      "judgments": {
+        "fixed-epoch-linear-consumption": "PROVED_CONDITIONAL",
+        "current-numeric-ticket-admission": "PROVED_CONDITIONAL",
+        "actual-rejection-store-frame": "PROVED_CONDITIONAL",
+        "hidden-cross-epoch-identity": "UNKNOWN",
+        "downstream-external-effect": "UNKNOWN",
+        "progress-fairness-global-schedule": "UNKNOWN"
+      }
+    },
+    {
+      "caseId": "paint-mutant",
+      "schema": "mutex-optional-consume-fixed-epoch/1",
+      "recognition": "RECOGNIZED_CONDITIONAL",
+      "judgments": {
+        "fixed-epoch-linear-consumption": "PROVED_CONDITIONAL",
+        "current-numeric-ticket-admission": "REFUTED",
+        "actual-rejection-store-frame": "PROVED_CONDITIONAL",
+        "hidden-cross-epoch-identity": "UNKNOWN",
+        "downstream-external-effect": "UNKNOWN",
+        "progress-fairness-global-schedule": "UNKNOWN"
+      }
+    },
+    {
+      "caseId": "paint-unsupported",
+      "schema": null,
+      "recognition": "UNKNOWN",
+      "judgments": {
+        "supported-effect-schema": "UNKNOWN"
+      }
+    },
+    {
+      "caseId": "cas-original",
+      "schema": "atomic-monotone-terminal-claim-lineage/1",
+      "recognition": "RECOGNIZED_CONDITIONAL",
+      "judgments": {
+        "fixed-epoch-linear-consumption": "PROVED_CONDITIONAL",
+        "prior-cancellation-no-completed-claim": "PROVED_CONDITIONAL",
+        "hidden-cross-epoch-identity": "UNKNOWN",
+        "downstream-external-effect": "UNKNOWN",
+        "progress-fairness-global-schedule": "UNKNOWN"
+      }
+    },
+    {
+      "caseId": "cas-mutant",
+      "schema": "atomic-monotone-terminal-claim-lineage/1",
+      "recognition": "RECOGNIZED_CONDITIONAL",
+      "judgments": {
+        "fixed-epoch-linear-consumption": "REFUTED",
+        "prior-cancellation-no-completed-claim": "PROVED_CONDITIONAL",
+        "hidden-cross-epoch-identity": "UNKNOWN",
+        "downstream-external-effect": "UNKNOWN",
+        "progress-fairness-global-schedule": "UNKNOWN"
+      }
+    },
+    {
+      "caseId": "cas-unsupported",
+      "schema": null,
+      "recognition": "UNKNOWN",
+      "judgments": {
+        "supported-effect-schema": "UNKNOWN"
+      }
+    },
+    {
+      "caseId": "cpp-original",
+      "schema": "serialized-generation-token-status-epoch/1",
+      "recognition": "RECOGNIZED_CONDITIONAL",
+      "judgments": {
+        "fixed-epoch-linear-consumption": "PROVED_CONDITIONAL",
+        "current-numeric-generation-ticket-admission": "PROVED_CONDITIONAL",
+        "intended-stale-full-frame": "PROVED_CONDITIONAL",
+        "actual-rejection-full-frame": "PROVED_CONDITIONAL",
+        "accepted-progress-sticky": "PROVED_CONDITIONAL",
+        "hidden-cross-epoch-identity": "UNKNOWN",
+        "downstream-external-effect": "UNKNOWN",
+        "progress-fairness-global-schedule": "UNKNOWN"
+      }
+    },
+    {
+      "caseId": "cpp-mutant",
+      "schema": "serialized-generation-token-status-epoch/1",
+      "recognition": "RECOGNIZED_CONDITIONAL",
+      "judgments": {
+        "fixed-epoch-linear-consumption": "PROVED_CONDITIONAL",
+        "current-numeric-generation-ticket-admission": "REFUTED",
+        "intended-stale-full-frame": "REFUTED",
+        "actual-rejection-full-frame": "PROVED_CONDITIONAL",
+        "accepted-progress-sticky": "PROVED_CONDITIONAL",
+        "hidden-cross-epoch-identity": "UNKNOWN",
+        "downstream-external-effect": "UNKNOWN",
+        "progress-fairness-global-schedule": "UNKNOWN"
+      }
+    },
+    {
+      "caseId": "cpp-unsupported",
+      "schema": null,
+      "recognition": "UNKNOWN",
+      "judgments": {
+        "supported-effect-schema": "UNKNOWN"
+      }
+    }
+  ],
+  "nodes": 82,
+  "negativeTests": [
+    {
+      "test": "alpha-renamed-role-model-paint-original",
+      "passed": true,
+      "scope": "semantic structure same; no source authority transfer",
+      "semanticCoreDigest": "fea7a9647863826e843c59513ed1a7930a9f34a85393a22268f4358d03265827"
+    },
+    {
+      "test": "epoch-scope-widening-paint-original",
+      "passed": true,
+      "outcome": "UNKNOWN"
+    },
+    {
+      "test": "forged-source-authority-label-paint-original",
+      "passed": true
+    },
+    {
+      "test": "unminted-semantic-row-deletion-paint-original",
+      "passed": true
+    },
+    {
+      "test": "forged-proof-statement-paint-original",
+      "passed": true
+    },
+    {
+      "test": "alpha-renamed-role-model-cas-original",
+      "passed": true,
+      "scope": "semantic structure same; no source authority transfer",
+      "semanticCoreDigest": "712001eac544469857130293890f25c0a7a38f6c265d35013186259d08cafae9"
+    },
+    {
+      "test": "epoch-scope-widening-cas-original",
+      "passed": true,
+      "outcome": "UNKNOWN"
+    },
+    {
+      "test": "forged-source-authority-label-cas-original",
+      "passed": true
+    },
+    {
+      "test": "unminted-semantic-row-deletion-cas-original",
+      "passed": true
+    },
+    {
+      "test": "forged-proof-statement-cas-original",
+      "passed": true
+    },
+    {
+      "test": "alpha-renamed-role-model-cpp-original",
+      "passed": true,
+      "scope": "semantic structure same; no source authority transfer",
+      "semanticCoreDigest": "e430a62d60045887740e58847cc73c16679ca6f6586b60f06d1d47c1a069cc0e"
+    },
+    {
+      "test": "epoch-scope-widening-cpp-original",
+      "passed": true,
+      "outcome": "UNKNOWN"
+    },
+    {
+      "test": "forged-source-authority-label-cpp-original",
+      "passed": true
+    },
+    {
+      "test": "unminted-semantic-row-deletion-cpp-original",
+      "passed": true
+    },
+    {
+      "test": "forged-proof-statement-cpp-original",
+      "passed": true
+    },
+    {
+      "test": "forged-manifest-pin",
+      "passed": true,
+      "executedUntrusted": false
+    }
+  ],
+  "sha256": "02a09ce28c004623eaef2f7c0303596af670291dacd51319a41b2c127c27abdd"
+}

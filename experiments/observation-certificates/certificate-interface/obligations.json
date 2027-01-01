@@ -1,0 +1,14 @@
+{
+  "format": "sbs.compatibility-obligations/1",
+  "properties": {
+    "recognition-held": {"kind":"held-key-exclusion","subject":"same registered key on same local store while held","not":"permanent uniqueness or external effect"},
+    "recognition-progress": {"kind":"eventual-release","subject":"same recognized local store","not":"inferred from registration"},
+    "shadow-slot-held": {"kind":"held-key-exclusion","subject":"same declared coordinator one-slot","not":"caller assertion as runtime rejection"},
+    "paint-take": {"kind":"event-count-upper","event":"successful take","upper":1,"subject":"same concrete mutex and slot, fixed epoch","horizon":"all finite admitted operation calls","not":"downstream commit/publication success"},
+    "shadow-cas": {"kind":"event-count-upper","event":"successful terminal CAS","upper":1,"subject":"same concrete atomic allocation, fixed lineage","horizon":"all finite admitted microsteps","not":"token-global identity or external publication"},
+    "foundation-terminal": {"kind":"event-count-upper","event":"accepted terminal status or successful fail consumption","upper":1,"subject":"same serialized controller object, context epoch and job grant","horizon":"all finite admitted serialized calls","not":"atomic/concurrent or downstream materialization"},
+    "retry-distance": {"kind":"exact-terminal-distance-pair","event":"this.setAutosaveFailure","scope":"qualified isolated retry stub graph","horizons":[0,1,2,4,100],"not":"production defect or recovery after event"},
+    "python-distance": {"kind":"exact-terminal-distance-pair","event":"same-identity rejected after partial cache publication","scope":"qualified isolated Python worker graph","horizons":[0,1,2,4,100],"not":"actual external model failure frequency or concurrent atomicity"},
+    "warmup-distance": {"kind":"exact-terminal-distance-pair","event":"declared contract failure or unknown evidence","scope":"one complete archived Boolean contract trace","horizons":[1],"not":"repeated runtime behavior"}
+  }
+}

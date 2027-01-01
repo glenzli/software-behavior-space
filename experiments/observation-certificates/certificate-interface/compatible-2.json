@@ -1,0 +1,3089 @@
+{
+  "graph": {
+    "format": "sbs.compatibility-receipt-graph/1",
+    "scope": "read-only mapping of already accepted/pinned experimental receipts; not fresh raw source/native validation and not theorem registry",
+    "scopes": [
+      {
+        "id": "3a00c03a36c635cc4a431c424aece1242c7f6a78b9dda29e7c7b2c842ab4c12b",
+        "payload": {
+          "authority": "ARCHIVED_STAGE23_EXTRACTION_ASSUMED; pure current rule replay",
+          "source": {
+            "artifact": "rec-ts",
+            "pointer": "/records/0",
+            "sha256": "7f73d2c4611f993c638fee693af5a99b0ffff20abb24d43bb7e98f56619c597a",
+            "role": "source-record"
+          },
+          "subject": {
+            "repo": "storybook-co-editor",
+            "revision": "4e02c4ba73f99f635909b29bf05b0863659f4d12",
+            "file": "app/src/components/studio/useIllustrationQueue.ts",
+            "line": 296,
+            "identityKind": "source-local store/key only"
+          },
+          "contract": {
+            "artifact": "rec-contract",
+            "pointer": "",
+            "sha256": "fa9ab9bae0507c8ad06dbee0b58a56882fdcee858345f5b23d35e34531c94afb",
+            "role": "domain/environment/views"
+          },
+          "environment": {
+            "episode": "single-store",
+            "inputs": "immutable-data",
+            "keys": "exact",
+            "isolation": "no-outside-writers"
+          },
+          "domain": [
+            {
+              "path": "job.workspaceId",
+              "type": "string"
+            },
+            {
+              "path": "job.page.id",
+              "type": "string"
+            },
+            {
+              "path": "job.region?.id",
+              "type": "optional-string"
+            }
+          ],
+          "recordDigest": "c46b22f8fc42280b725380e578d1b11f27197dd5940a859312a014e61d5eb5c0",
+          "scopeBound": "local check/register interval, not global eventual behavior"
+        }
+      },
+      {
+        "id": "2f8ac7dd181d8157519cca9121c9b089ebfd0cd7e2b6e26bd600c8baca1b35fc",
+        "payload": {
+          "authority": "ARCHIVED_STAGE23_EXTRACTION_ASSUMED; pure current rule replay",
+          "source": {
+            "artifact": "rec-qt",
+            "pointer": "/record",
+            "sha256": "a3735d31b3cc1cba5be594f0ffca5b9344b54c73b6c1088dfc5a400f3e2790ee",
+            "role": "source-record"
+          },
+          "subject": {
+            "repo": "shadow",
+            "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+            "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+            "line": 35,
+            "identityKind": "source-local store/key only"
+          },
+          "contract": {
+            "artifact": "rec-contract",
+            "pointer": "",
+            "sha256": "fa9ab9bae0507c8ad06dbee0b58a56882fdcee858345f5b23d35e34531c94afb",
+            "role": "domain/environment/views"
+          },
+          "environment": {
+            "episode": "single-store",
+            "inputs": "immutable-data",
+            "keys": "exact",
+            "isolation": "no-outside-writers"
+          },
+          "domain": [
+            {
+              "path": "job.workspaceId",
+              "type": "string"
+            },
+            {
+              "path": "job.page.id",
+              "type": "string"
+            },
+            {
+              "path": "job.region?.id",
+              "type": "optional-string"
+            }
+          ],
+          "recordDigest": "2303c7d60df289e2f1f2c54ce8512c55a5b638fe2151c623a394a9866cb2f8a1",
+          "scopeBound": "local check/register interval, not global eventual behavior"
+        }
+      },
+      {
+        "id": "3f2fe93f773de401ec1b0a78e05831bc26fe9a39b086577ea7fbc74f6dc3b2d8",
+        "payload": {
+          "authority": "ROOT_ACCEPTED_ARCHIVE",
+          "source": {
+            "artifact": "paint-source",
+            "pointer": "",
+            "sha256": "36cdfc8fed06893b9fa721690a3bd8dc90e92dccc5d43c1cc458b8087d83006c",
+            "role": "payload"
+          },
+          "sourcePins": {
+            "revision": "6f740969ae0c6188e6845a9d62995f7890981669",
+            "path": "src-tauri/src/recovery.rs",
+            "function": {
+              "start": 4308,
+              "end": 4621,
+              "line": 136,
+              "sha256": "d4b9a7647d7ac6235a17e7926c919f991014162762e9ae15c86097d5c5ab180b"
+            },
+            "lock": {
+              "start": 4399,
+              "end": 4462,
+              "startLine": 137,
+              "endLine": 137,
+              "sha256": "85e95bf9cfaec4843f220593de480fe4ccc751b09488a58a1088037f09d79c8c",
+              "text": "let mut slot = slot.lock().map_err(|error| error.to_string())?;"
+            },
+            "guard": {
+              "start": 4470,
+              "end": 4519,
+              "startLine": 138,
+              "endLine": 138,
+              "sha256": "0bfb1bbe9858dd89628d655ba9c9db44048806308ba4082eb05ff3a0aaa43808",
+              "text": "slot.as_ref().is_none_or(|(id, _)| *id != ticket)"
+            },
+            "remove": {
+              "start": 4593,
+              "end": 4619,
+              "startLine": 141,
+              "endLine": 141,
+              "sha256": "aba201de340d53bbb55a7d5970c247bfaca777995a14fdfc34854d8dc8b33634",
+              "text": "Ok(slot.take().unwrap().1)"
+            },
+            "astDigest": "7ae01bc657988fa7b201a9c3b30b78e122c046440f5c4f5ce5a66a4928e751ba"
+          },
+          "subject": {
+            "owner": {
+              "kind": "runtime-object-identity",
+              "symbol": "μ",
+              "notDerivedFrom": "u32 ticket"
+            },
+            "slot": {
+              "kind": "single-Option-location",
+              "symbol": "slot"
+            },
+            "epoch": {
+              "kind": "symbolic-admission-boundary",
+              "symbol": "ε",
+              "notDerivedFrom": "numeric equality or value reuse"
+            }
+          },
+          "identityObservation": {
+            "kind": "native-u32",
+            "expected": "request.ticket",
+            "actual": "current Some.ticket",
+            "comparison": "exact equality",
+            "authorizationScope": "current-slot value match only; generation authorization not claimed"
+          },
+          "unknownBoundary": [
+            "outside writers and refill, ticket ABA/wrap, generation authentication, arbitrary callbacks",
+            "full app proc-macro expansion and runtime caller schedule, downstream update.commit and publication",
+            "fairness, eventual success, timing and performance"
+          ],
+          "horizon": "arbitrary finite sequence of calls to same μ in same ε without outside slot replenishment",
+          "environment": [
+            "std Mutex and MutexGuard exclusive lock/deref and std Option/Result primitive semantics",
+            "exact AST source and ordinary Rust 2021 standard bindings; procedural macro expansion in whole Paint binary unverified",
+            "no outside mutation/replenishment within epoch, no unsafe corruption/process abort"
+          ]
+        }
+      },
+      {
+        "id": "8ab35f2f682fd0277b3e08602039750fc409f65a8f14da6c90a836cb82ccf869",
+        "payload": {
+          "authority": "ROOT_ACCEPTED_ARCHIVE",
+          "source": {
+            "artifact": "cas-source",
+            "pointer": "",
+            "sha256": "b430a18dd3003f64d06c6852a5b2ce453ca34a68a0c1fda6fa4bfd2f7f01414c",
+            "role": "payload"
+          },
+          "sourcePins": {
+            "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+            "path": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+            "sourceSha256": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+            "constants": {
+              "ACTIVE": 0,
+              "CANCELLED": 1,
+              "TERMINAL_CLAIMED": 2
+            },
+            "cas1": {
+              "from": "ACTIVE",
+              "to": "TERMINAL_CLAIMED",
+              "successOrder": "AcqRel",
+              "failureOrder": "Acquire",
+              "strong": true,
+              "anchor": {
+                "start": 6293,
+                "end": 6437,
+                "startLine": 174,
+                "endLine": 179,
+                "sha256": "d70b2870a14d1ab640e77a466170e944bd97e7ca0b374ab094f8ef9a5cc3ae72",
+                "text": "state.compare_exchange(\n            ACTIVE,\n            TERMINAL_CLAIMED,\n            Ordering::AcqRel,\n            Ordering::Acquire,\n        )"
+              }
+            },
+            "cas2": {
+              "from": "CANCELLED",
+              "to": "TERMINAL_CLAIMED",
+              "successOrder": "AcqRel",
+              "failureOrder": "Acquire",
+              "strong": true,
+              "anchor": {
+                "start": 6539,
+                "end": 6706,
+                "startLine": 181,
+                "endLine": 186,
+                "sha256": "4c1c152f3a4bebabce6275a921b0c8057036053ef3ed7de30b8cb156c18780c2",
+                "text": "state.compare_exchange(\n                CANCELLED,\n                TERMINAL_CLAIMED,\n                Ordering::AcqRel,\n                Ordering::Acquire,\n            )"
+              }
+            },
+            "cancel": {
+              "from": "ACTIVE",
+              "to": "CANCELLED",
+              "successOrder": "AcqRel",
+              "failureOrder": "Acquire",
+              "strong": true,
+              "anchor": {
+                "start": 4464,
+                "end": 4626,
+                "startLine": 126,
+                "endLine": 131,
+                "sha256": "2682f8a569aa5b8c16b48089a0c790829c01c1614cf6086b13a303acc4d22ea7",
+                "text": "if state\n            .compare_exchange(ACTIVE, CANCELLED, Ordering::AcqRel, Ordering::Acquire)\n            .is_err()\n        {\n            return false;\n        }"
+              }
+            },
+            "lookup": {
+              "slice": {
+                "start": 6247,
+                "end": 6278,
+                "startLine": 173,
+                "endLine": 173,
+                "sha256": "ee12a1cbf3317fbb04ef594a5f39a80be0b7a1434b79a5581a6675df8585c766",
+                "text": "let state = self.state(token)?;"
+              },
+              "admission": "state(token) must resolve the same α or return error; success identity is an explicit scope premise",
+              "unknown": "entry_handles iteration, token reuse/wrap and global registry schedule not qualified"
+            },
+            "unqualifiedTail": [
+              {
+                "start": 4635,
+                "end": 4686,
+                "startLine": 132,
+                "endLine": 132,
+                "sha256": "6c29ca4f5ee4215fbfd4e3a348f015d11952c6d8632a26e4d80985db6e997b49",
+                "text": "let native_stop_won = native_cancellation.cancel();"
+              },
+              {
+                "start": 4695,
+                "end": 4728,
+                "startLine": 133,
+                "endLine": 133,
+                "sha256": "bd55106b2ce7eb9104f2272a27494b1cf7c328bdbae0ee1db9c0421fef059728",
+                "text": "foundation_cancellation.cancel();"
+              },
+              {
+                "start": 4737,
+                "end": 4873,
+                "startLine": 134,
+                "endLine": 137,
+                "sha256": "54052b0c0ebbe17e14992434951c623ee7793fb9d2d3ab76684b1d891933b98a",
+                "text": "debug_assert!(\n            native_stop_won,\n            \"only the registry may signal a preview's native cancellation handle\"\n        );"
+              },
+              {
+                "start": 4882,
+                "end": 4886,
+                "startLine": 138,
+                "endLine": 138,
+                "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "text": "true"
+              }
+            ]
+          },
+          "subject": {
+            "resource": {
+              "kind": "actual AtomicU8 allocation identity",
+              "symbol": "α",
+              "not": "token"
+            },
+            "epoch": {
+              "kind": "fixed entry lineage",
+              "symbol": "ε",
+              "not": "numeric token equality"
+            }
+          },
+          "identityObservation": null,
+          "unknownBoundary": [
+            "token→Arc lookup generation, wrap/ABA, registry replacement, arbitrary external writers, full app macro expansion",
+            "native stop delivery and actual native/AI cancellation outcomes, arbitrary callback/FFI behavior, UI/cache/publication",
+            "global token-count or cross-lineage ownership, progress/ordering/timing claims beyond fixed atomic object"
+          ],
+          "horizon": "all finite admitted microstep histories on same α/ε, no reset or outside state writer",
+          "environment": [
+            "same Arc allocation identity from lookup, no reset or outside writers; no token-wrap or generation-identity proof",
+            "std strong compare_exchange semantics, AcqRel success/Acquire failure, per-object atomic modification order",
+            "unknown whole Rust macro expansion and native callback errors, FFI stop delivery, cache admission or UI publication",
+            "native test wrapper supplies fixed Arc lookup and uses exact method text; actual cancel CAS prefix only; no whole application execution or benchmark"
+          ]
+        }
+      },
+      {
+        "id": "1e78c3d30bc6d5c086adb1a4294227557fd102ae7a85e0fa8d9534cf1b1d1985",
+        "payload": {
+          "authority": "ROOT_ACCEPTED_PORTABLE_replay_PENDING_ARCHIVE",
+          "source": {
+            "artifact": "cpp-source",
+            "pointer": "",
+            "sha256": "66005365614b7dfd786b9b2def2fc629c15311b71c5749d3f48ac8641603487e",
+            "role": "payload"
+          },
+          "sourcePins": {
+            "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+            "sourcePath": "apps/desktop/src/edit_raw_foundation_state.cpp",
+            "headerPath": "apps/desktop/src/edit_raw_foundation_state.hpp",
+            "originalSourceSha256": "2cbe6eb9276e32c950971cb25eeae45920aa3664a100c18aad8afe4f67a0d652",
+            "headerSha256": "389cdc990e49fe91fe92ab6cce2e60309f5e3eec71b347756a92f30666a8cbe8",
+            "normalizedASTSha256": "be47bf3dc7f1ad835af194169968e8be34684c29a2fa70a3ce94ac0426b1711a",
+            "rawClangASTSha256": "15f9ff21ec735bc4dc3d55e82f69e92297e281e8ae8333d1e1281b3a54fb5e1e",
+            "nativeProbeSourceSha256": "c0dd2c787e1bb8abc3eebad102a62806227ed13c62e8d7396f14218747a6e412",
+            "nativeProbeBinarySha256": "f4f9958f31e0d654016478c8b73c758987df9ff7802f5aa1bb9f8b5015e07707",
+            "compilerShimSha256": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+            "desktopCmakeSha256": "f40e85ca0c29a8da608a4656c80d20704af64f634f4787d757a9d4706f3114c6",
+            "astWrapperSha256": "9471938a20c4696ef9b676ffaf32e1ef432b20f4f8a82f8c3083ca1f1ac050fa"
+          },
+          "subject": {
+            "owner": {
+              "kind": "same serialized C++ controller-state object",
+              "symbol": "o"
+            },
+            "contextLifetime": {
+              "kind": "fixed context epoch",
+              "symbol": "ε"
+            },
+            "jobOccurrence": {
+              "kind": "one fixed job grant within ε",
+              "symbol": "j"
+            }
+          },
+          "identityObservation": {
+            "generation": "std::uint64_t",
+            "token": "std::uint64_t, stored as optional",
+            "guard": "active, engaged slot, exact generation and ticket equality; valid enum for status",
+            "semanticIdentity": "(owner, context lifetime, job occurrence)",
+            "fiberCondition": "to lift numeric guard to authorization of hidden fresh job, all admitted comparison pairs in same observed generation+token fiber must agree on freshness; not qualified across reset/reuse/wrap",
+            "wrap": "UNKNOWN; source reset_context explicitly wraps maximum uint64 generation to 1; token reuse/queued stale callbacks need separate causal admission"
+          },
+          "unknownBoundary": [
+            "global identity and callback schedule across resets/token reuse/generation wrap",
+            "concurrent calls or data-race-freedom (no mutex in this owner), outside controller methods/writers",
+            "actual device/renderer/materialization validity or success, FFI and UI behavior; not implied by flag/phase"
+          ],
+          "horizon": "arbitrary finite serialized calls on same object/context/job epoch, no reset or regrant",
+          "environment": [
+            "global identity and callback schedule across resets/token reuse/generation wrap",
+            "concurrent calls or data-race-freedom (no mutex in this owner), outside controller methods/writers",
+            "actual device/renderer/materialization validity or success, FFI and UI behavior; not implied by flag/phase"
+          ]
+        }
+      },
+      {
+        "id": "db5daa6f0c0434c4dde615baac0a4f524587730fd38dd22a578d9d9e798832c9",
+        "payload": {
+          "authority": "ROOT_ACCEPTED_ARCHIVE",
+          "sourcePins": {
+            "cohort": "sbs.compile/15",
+            "case": "shadow_warmup",
+            "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+            "repo": "shadow",
+            "frontend": "cpp",
+            "file": "apps/desktop/src/edit_work_scheduler.cpp",
+            "entry": "admitsIdleDetailWarmup",
+            "scope": "single-complete-contract-trace",
+            "horizon": 1,
+            "seals": {
+              "freeze": "8ded9c794cb16ea63388a6fabade9344ded6fce980184da766ac8266472939ff",
+              "plan": "af4a3fd199beaa001d2dc2ea6f3ad05e8ef6f07fb39cb3b6618f13f9d71006ee",
+              "run": "720e960405644ed4f3b19af1fbf25464d714bf864e22066f521a0a1620fbf9e1",
+              "audit": "0ee40eaac4e14df7af2da842d9e892edf6eda2ea35a53cfb2ceaac0a2b5c56e9"
+            },
+            "sources": [
+              {
+                "file": "apps/desktop/src/edit_display_scope_task.hpp",
+                "line": 1,
+                "sha256": "faa18be85c1f3043e78076400e057b1675a97af6be9a9f3aa9629a5d670df0ab",
+                "blob": "b50e9580439bcc1406e1eee589d0e4be748a33a2"
+              },
+              {
+                "file": "apps/desktop/src/edit_mask_coverage_contract.hpp",
+                "line": 1,
+                "sha256": "f9569ff5ea97072223e3c3f0aceccda8016ba6d4bea7fbf763b87db6f1f1f343",
+                "blob": "c33263e1522ee291e1a1f5ffac78d3d06edc172a"
+              },
+              {
+                "file": "apps/desktop/src/edit_preview_contract.hpp",
+                "line": 1,
+                "sha256": "bf8d6265254477addb88256493fe02b4b53f9e7dc760f86c05394a2839f194a2",
+                "blob": "040a12300b347fe250294b89470108d8cfe5692e"
+              },
+              {
+                "file": "apps/desktop/src/edit_work_scheduler.cpp",
+                "line": 18,
+                "sha256": "584bc36dedffefb4f1c835dd1850d64cffc7b040e846dec0a686c23e5d80d16a",
+                "blob": "80baaf671fd35d7ebc397b107ec03a961e2efcdc"
+              },
+              {
+                "file": "apps/desktop/src/edit_work_scheduler.hpp",
+                "line": 8,
+                "sha256": "903b77e57445b6430e897f9e78b4eb2a66250077c0dd573b7fd6dece920b95b3",
+                "blob": "86db44f833255b0aa83dfd687bdcecd7fb61c187"
+              },
+              {
+                "file": "apps/desktop/src/preview_diagnostics.hpp",
+                "line": 1,
+                "sha256": "9c2017ccfed9063b9dc9dd327d73dde0e83b290c8d43713fa49eb4d8d8911f69",
+                "blob": "6000f9e942992f54d3c6c6bac729e89a35797e8a"
+              }
+            ],
+            "absentSources": [],
+            "irDigest": "ecdae42b61acbfe045e5922ffa1cd4631ce2d46623d0810c190ae937fe314fde",
+            "archivedVerdict": "holds-in-model",
+            "archivedContractHash": "d91c22281a3990105eaa020b280a39bc8321811f719ca60debcd0246eb0dbccc",
+            "contractHash": "201d2ce4bb799d33260cf5efa4e454b00c723765f5eede295d0ce006e51af1fd"
+          },
+          "admittedActions": [
+            "check"
+          ],
+          "subject": {
+            "kind": "typed isolated source state/valuation with admitted action environment",
+            "graphCase": "original"
+          },
+          "horizon": [
+            1
+          ],
+          "environment": "single-complete-contract-trace",
+          "noProductionExtrapolation": true
+        }
+      },
+      {
+        "id": "182299788ebdc305f363da4844bce8d4bab0965f505eeb9a7420c0f60b84dbc9",
+        "payload": {
+          "authority": "ROOT_ACCEPTED_ARCHIVE",
+          "sourcePins": {
+            "repoRevision": "43fb80ab6fee852a620f2265a7e2b7852f30d2cf",
+            "shadowRevision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+            "planSeal": "ad5d7e3a28c3409a22c7f66a76e192a1ef7908e34c839ee3bafe9875b6d2ebd6",
+            "evidenceSeal": "7d6459f66d4184e404574b631bba443e60f626aceff471fd58da58bd265cd74a",
+            "sourceFiles": [
+              {
+                "file": "apps/desktop/src/backend/cache_types.hpp",
+                "blob": "de53796788646f06dfa9c3c46442a738cce813bb",
+                "sha256": "d11b801f4516f2e04f1f01bef31f74ce5c16936e1080688b2a68bfefadd503c0"
+              },
+              {
+                "file": "apps/desktop/src/backend/document_types.hpp",
+                "blob": "05dca2b055a98fb18daa0907e16b305d3bbac144",
+                "sha256": "3358c129d081cd93965e37987f3ce4c8b328803a2f197113505ccb34d9f338a3"
+              },
+              {
+                "file": "apps/desktop/src/backend/edit_preview_frame.hpp",
+                "blob": "ac248d455dcdbfe175bc5d3fd86dabc0ae541622",
+                "sha256": "0c7fdd39691cee0aca8facca99ed726714cfc1fef665abba393b2acbd00e67b9"
+              },
+              {
+                "file": "apps/desktop/src/backend/edit_types.hpp",
+                "blob": "f39fd5c5cd1e4d63c251d4aef8893d2dfbb12ab7",
+                "sha256": "d2803663d703ebc1119e52e4251dcf0d3afc9b96c568a6dde7581ed17b6ef56e"
+              },
+              {
+                "file": "apps/desktop/src/backend/history_types.hpp",
+                "blob": "e9ed18767776726b29eb5f7b5421cc2bc58038ba",
+                "sha256": "6f3c12fcf6c6f376c01059c27857c735b8837dcee0bf86fc2c55c803a8f023f0"
+              },
+              {
+                "file": "apps/desktop/src/backend/image_understanding_types.hpp",
+                "blob": "a18a38b69cd3035f06e1be650a5f3e8cffda36cc",
+                "sha256": "43810d037cd82b4eccc24f6df773b35459bddaa4a6d5b3f4ef2cf95742486d12"
+              },
+              {
+                "file": "apps/desktop/src/backend/library_server_types.hpp",
+                "blob": "2130be70dc10fc5498232667c99f04a0799e039b",
+                "sha256": "463ed5d8fafabf9804d6e44547e4dfb856b60acaa2f309caba4c81f6a1bf8c37"
+              },
+              {
+                "file": "apps/desktop/src/backend/library_types.hpp",
+                "blob": "ec7523d9d5380ace89244bbfa36011a995c9db35",
+                "sha256": "deee1234816f5ed963824da5d39fa2bbea40cff0c2a9bc25c5bcda1861aee671"
+              },
+              {
+                "file": "apps/desktop/src/backend/lut_export_types.hpp",
+                "blob": "8776832336fa1eded7e2c512d76be16ab2627a00",
+                "sha256": "e1056daf1eb0e9dc4c86516a13688118cb28424b15c9b32a338fe5bec3259994"
+              },
+              {
+                "file": "apps/desktop/src/backend/people_analysis_types.hpp",
+                "blob": "426a3fa5795dd23b64c1479750148ecdf9274f81",
+                "sha256": "616e3dbe94207772f673dde5a50eb98e41b7c65ca98cf69843bd98144c10f75f"
+              },
+              {
+                "file": "apps/desktop/src/backend/remote_library_types.hpp",
+                "blob": "804faed2c9195125e92e12e391c92222b7e5e793",
+                "sha256": "a4f8fa4d651d861aaad06c456392802d142c097013f16c4e8a25fa95dc141074"
+              },
+              {
+                "file": "apps/desktop/src/backend/review_types.hpp",
+                "blob": "7bb641bbca75f2995bdd43ac267a10a2e51ba969",
+                "sha256": "1c00523ae945d61d6072bb7bdacb31678c1d06cd35ca8645e1b3fde6a77394bc"
+              },
+              {
+                "file": "apps/desktop/src/backend/semantic_search_types.hpp",
+                "blob": "72ced9213276dec082a369f6cebc76a315adfeb8",
+                "sha256": "a4276456b2d42b29ed796cf83d8bef78216c8cb06f6a6e607f4efe636293c5b4"
+              },
+              {
+                "file": "apps/desktop/src/backend/shared_grade_link_types.hpp",
+                "blob": "35326a56dc5b1b8b2ce508ec10b7c721546332f5",
+                "sha256": "8dd8fc048eb07af6fe4993ad9c4a8e3997415d53875af4493c73f19138617c32"
+              },
+              {
+                "file": "apps/desktop/src/backend/smart_category_types.hpp",
+                "blob": "6569b7b8bbe2eb3985a0a01ef2b991a1dd51733f",
+                "sha256": "d704a91d638a26157f1ec873afd3c550f48bc2a7c198d6b721093bf1ab0c92ac"
+              },
+              {
+                "file": "apps/desktop/src/desktop_backend.hpp",
+                "blob": "5d507ca4c1623306664741c7cee68cf4cc9db5e9",
+                "sha256": "dc8af604411e436eb37972729e907e8b0d8fdec624694594622c06e90d6350e3"
+              },
+              {
+                "file": "apps/desktop/src/edit_before_preview_state.hpp",
+                "blob": "2227845a3e9ab673d8dc1851df39293233a03595",
+                "sha256": "5bd16e61a9c19aedfb06bd58033ddbdcd08bc7f2bb2395c59bdabdcb9c40952e"
+              },
+              {
+                "file": "apps/desktop/src/edit_controller.hpp",
+                "blob": "6a8ff566fe85f8b97eef4c6644ff43dc37d877ce",
+                "sha256": "e343522e51da51de07a8306cae1abd97a6a0fa776fafa4cf69f31e2b0fdd6e8c"
+              },
+              {
+                "file": "apps/desktop/src/edit_display_scope_task.hpp",
+                "blob": "b50e9580439bcc1406e1eee589d0e4be748a33a2",
+                "sha256": "faa18be85c1f3043e78076400e057b1675a97af6be9a9f3aa9629a5d670df0ab"
+              },
+              {
+                "file": "apps/desktop/src/edit_history_snapshot.hpp",
+                "blob": "04844e3b5869eadcd7f56c4149ac38e2f0dd4fef",
+                "sha256": "2f09c1204180ca1d637cc2cab2dbfd510b878342f3413c87c4f3185a6ea1f1ce"
+              },
+              {
+                "file": "apps/desktop/src/edit_history.hpp",
+                "blob": "9713ea16d8d35f60f8ca0b7f43575809f94afcff",
+                "sha256": "32d1bae2b61bd4cad71cd4242a69c4373caf0a36e6725ba002dcfe7b2af4110d"
+              },
+              {
+                "file": "apps/desktop/src/edit_mask_coverage_contract.hpp",
+                "blob": "c33263e1522ee291e1a1f5ffac78d3d06edc172a",
+                "sha256": "f9569ff5ea97072223e3c3f0aceccda8016ba6d4bea7fbf763b87db6f1f1f343"
+              },
+              {
+                "file": "apps/desktop/src/edit_paint_controller.hpp",
+                "blob": "f73e4e5d19f405786da0d704dd6960268d4f43d9",
+                "sha256": "6a9b0cc3d328d072876f4aa222db54b50fbc4f7c639149f26d9a54b11c7d236f"
+              },
+              {
+                "file": "apps/desktop/src/edit_performance_diagnostics.hpp",
+                "blob": "4e142ac62b3d11997bdd89a38817c6e1a344d763",
+                "sha256": "c5a0b195afa27b791a8328fbd8b5e9b8c4db4f64dc75ce3480d0351e6e562c9c"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "blob": "5e6346c53f940711accd658e55fe7bc4ce27f4f6",
+                "sha256": "4521abacd4b423ac7458641f9f38c5f815b9a8fed6fd7388493b937871c81f7a"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_state.cpp",
+                "blob": "08cea245d9469f05dc7f56901ed874e59f5067b8",
+                "sha256": "4712dd479ae7aa906cf6e0fdeed379d8d2e439914ab19afd4cd6f12421ade781"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_state.hpp",
+                "blob": "a4a6f22bf48b95fed71bf6aa9961d5b0a9aacca7",
+                "sha256": "02b2490897a69aa808c46d1dc25a33521e90b57e919c20de65c7f9cf3d9371dd"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+                "blob": "0f4c791b10d7bd9d7d8c58b3469ec0bb5f89abe5",
+                "sha256": "612328036b32e8331cb587a444d24c3d2e161ce6d82671e8bd35a45b129ab161"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_task_coordinator.hpp",
+                "blob": "5389bd2b9294f5f013b30aa953035e94f4b16f6d",
+                "sha256": "29f01fe10d40d5ce4e2bb53b721c3868c3361ecd11e5861182e59fe30c5c63e9"
+              },
+              {
+                "file": "apps/desktop/src/edit_preview_contract.hpp",
+                "blob": "040a12300b347fe250294b89470108d8cfe5692e",
+                "sha256": "bf8d6265254477addb88256493fe02b4b53f9e7dc760f86c05394a2839f194a2"
+              },
+              {
+                "file": "apps/desktop/src/edit_preview_provider.hpp",
+                "blob": "f4ffa23b849cf665d0c11c9ee117db32ecdb2aa3",
+                "sha256": "a1bd38ea08ab0a7feea7ecea50c692124ce45f986001be92690b3974a84aab34"
+              },
+              {
+                "file": "apps/desktop/src/edit_source_admission.hpp",
+                "blob": "f32a0ed5654fa17652ce941b74cd36b7dba818e3",
+                "sha256": "6b529039516d3f751fe343441b990be08724083ffa6272d835b3c464d5a14397"
+              },
+              {
+                "file": "apps/desktop/src/edit_task_runner.cpp",
+                "blob": "d6ba2454f83008b19f90c96de6734f8933867204",
+                "sha256": "8f3071bb0a74c84abba6d0e5cb52f81c411c37bc80b07b237cdb23a386aa7b20"
+              },
+              {
+                "file": "apps/desktop/src/edit_task_runner.hpp",
+                "blob": "f91585a52f6908d9f12745005d82a277c7419592",
+                "sha256": "7aef92f0e11881bb98d057ab791b5253756b09c4ce2f497675291d649691fb28"
+              },
+              {
+                "file": "apps/desktop/src/edit_version_model.hpp",
+                "blob": "29ade494cacbd867c6760e797219e6d2e8bab57f",
+                "sha256": "949390a2349d98157f08e7c94a7538a39f759d317f89b150f5dec76824fc841e"
+              },
+              {
+                "file": "apps/desktop/src/edit_work_scheduler.hpp",
+                "blob": "86db44f833255b0aa83dfd687bdcecd7fb61c187",
+                "sha256": "903b77e57445b6430e897f9e78b4eb2a66250077c0dd573b7fd6dece920b95b3"
+              },
+              {
+                "file": "apps/desktop/src/folder_scan_backend.hpp",
+                "blob": "6a00b3f1c41a7c264b546afa917527267adcdf40",
+                "sha256": "5ef219209c93eedcf783d7ee5947a0769b67f35ffa25524b52fd9244f574656f"
+              },
+              {
+                "file": "apps/desktop/src/localized_ui_message.hpp",
+                "blob": "d77a2b6592d774fc7c8cebe1eadb50d58fdab51c",
+                "sha256": "604ab3b9a5c71512020c483efe5002769710432fcf10bd07a505ec72845d25e4"
+              },
+              {
+                "file": "apps/desktop/src/paint_brush_presets.hpp",
+                "blob": "f9bed7825cf75b6c720493844f95e249b1bd842a",
+                "sha256": "79083f0a903ddecab6fe5d188df96ccf09b5930406299ced2f2d34b21342fb9e"
+              },
+              {
+                "file": "apps/desktop/src/preview_diagnostics.hpp",
+                "blob": "6000f9e942992f54d3c6c6bac729e89a35797e8a",
+                "sha256": "9c2017ccfed9063b9dc9dd327d73dde0e83b290c8d43713fa49eb4d8d8911f69"
+              },
+              {
+                "file": "apps/desktop/src/tone_curve_point_model.hpp",
+                "blob": "6d482a931d395d18d7d9ee664ea73468e9ca1b39",
+                "sha256": "eb788508d505f661f180b6cd014a5cbdd993518697c8fa29c5598634bccb4ef2"
+              },
+              {
+                "file": "apps/desktop/src/xmp_develop_import.hpp",
+                "blob": "541c738ed75b81f81e84b2a05057944c99610222",
+                "sha256": "946d8d3c61b022ca4a3d6bf39fe364a127f87ef61c0d897df2b3d7e4140f6cd3"
+              },
+              {
+                "file": "apps/desktop/tests/edit_persistence_task_coordinator_test.cpp",
+                "blob": "6cf2ae6ebe88431d80673069417b523adc87bbd2",
+                "sha256": "d231bac8146cc4c52c093ef695cbae31ceb6cc62b8dd87eb3190046e25a952c4"
+              },
+              {
+                "file": "cpp/shadow-image/include/shadow/image/decoder_types.hpp",
+                "blob": "8ea84e7725280a3ac195953583c899a2f2c44566",
+                "sha256": "13ac9a57a6ba19363d6860af50ba5804855ee65cb37ee6d4fc8372e5078efa07"
+              },
+              {
+                "file": "cpp/shadow-image/include/shadow/image/photo_liquify.hpp",
+                "blob": "86e8576841dfe8c2a19cca95752b7db4dc6d5d16",
+                "sha256": "69efab50a79575338ee395194095d9d355154c2adb9dc0a161278b29e905cf7c"
+              }
+            ],
+            "sourceSpans": {
+              "finishStateTask": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 19543,
+                "end": 24238,
+                "suffix": "\n}",
+                "sha256": "1cc82d3724bcec1781cf9fef0b95efcaacbc3221a42a98e01af91ce71eae22bd"
+              },
+              "retryAutosave": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 16475,
+                "end": 16654,
+                "suffix": "",
+                "sha256": "0471838687cfefe9833863e74619626410bcd9813579c95030a96402af74e638"
+              },
+              "startAutosave": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 31954,
+                "end": 32986,
+                "suffix": "",
+                "sha256": "4321e1c8b4617d8ee8d6f60494cec1fd03c512f31009f77f443401be5c86e97c"
+              },
+              "scheduleAutosave": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 31579,
+                "end": 31952,
+                "suffix": "",
+                "sha256": "727bbc2cdc93db07966df41c927e2314ab7ffba38b67a44af2d70568e77fd912"
+              },
+              "debounceConstant": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 485,
+                "end": 530,
+                "suffix": ";",
+                "sha256": "536fba570398d1320dcedbd3c4f4e837b8fa1de825271ec8b87634d8965a92eb"
+              }
+            },
+            "repoFiles": {
+              "experiments/retry/shadow/cli.mjs": "8fb197079c1789c91315b380752ed9b816fc0b1dbf0f5f1c0890ae9ba96e17b5",
+              "experiments/retry/shadow/controller-probe.cpp": "53521fe4b437c7d9fd51df38a06b8b80696784df7ed67ff850cb4cecb4c5b5e0",
+              "experiments/retry/shadow/extract.mjs": "206bac52d46653604d0f2638207c55ed68785e35ed80b7d22b422f0f72f5933c",
+              "experiments/retry/shadow/fixtures.mjs": "3901c61efb86fb61c77d8f3cc8bb2478c1a6f9f5d55675233fee1071c367ce7b",
+              "experiments/retry/shadow/host.mjs": "3d9929fc629019fd9b676f522d481a7541f679622704fe572725fc377df62f80",
+              "experiments/retry/shadow/model.mjs": "646bd109f2776faab88034face59b4c9c1184c818f52d51b84c5ee8c0fcccca7",
+              "experiments/retry/shadow/qt-probe.cpp": "844ecca23116ef124fb41a5f90c66bd54242b50088070903d16c12893268ae41",
+              "experiments/compile/cpp/host.mjs": "47a0cf5435e9b8f7eb474410018bc4c3822ed0a5d36231746329d97f939cb8aa",
+              "src/behavior/clang.mjs": "26e1435561826182f87e775df3a12d7f891b2bf4ec9d0ab2707ec5763bdd1f86",
+              "src/retry/ir.mjs": "bcb9a5b478283e31185ce48a1078ccf750f30a590dfa863b3f833c1b5ac71de3",
+              "src/compile/ir.mjs": "88579aa37087e1ddd178ef6465496ffebe90e9cfb517ac8fd57b8c456d7624b6",
+              "src/transfer/challenge.mjs": "106f3ec7da43b766a65e3ff928ec9668c5abbb781c5648454cc2914920229719",
+              "src/region/input.mjs": "98817ccbacafc75b0863584a00f6592ef772264bfc1f5b88c4f08958130a8986",
+              "src/region/solve.mjs": "3ad04576611a6bab72f59b58c331430799ad1b4658e0cfb2020ef2254294e33a",
+              "src/region/check.mjs": "e7e4b4a11bb523ceeb284d463b9982479c380dee03cf91cd132878cd6d1f60b4",
+              "experiments/retry/shadow/plan.json": "10cc2d35d9adf83e3b1ff9d91c66b5a7fb72b8c997dd621bbcf9ddea08322323",
+              "experiments/retry/shadow/evidence.json": "86566e35d1f9953b51d05693bc3df14a2d81eecfdf865b0d572fcf3c73538775"
+            },
+            "controllerIR": "b3e618aad103df24b9a472d6bb037b39c9166f2ab2fd8c521be66bfe0c94edb0",
+            "nativeControllerRows": 142,
+            "sourceCapsule": [
+              "edit_persistence_coordinator.cpp:483–488",
+              "edit_persistence_coordinator.cpp:570–678",
+              "edit_persistence_coordinator.cpp:880–919",
+              "controller-probe.cpp:32–147"
+            ]
+          },
+          "admittedActions": [
+            "retry",
+            "start",
+            "schedule",
+            "finish-current-error",
+            "finish-stale-error"
+          ],
+          "subject": {
+            "kind": "typed isolated source state/valuation with admitted action environment",
+            "graphCase": "closed-error-stub"
+          },
+          "horizon": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "environment": "isolated controller-probe.cpp actors, fixed Autosave current/stale result scripts; no subscriber/reentry, real worker, or real Qt callback sequencing; running fixed by stub. All external calls ok unless unsupported success prefix. Every pass has exact full projected state update; no production extrapolation",
+          "noProductionExtrapolation": true
+        }
+      },
+      {
+        "id": "db2008a935c288001bd58cce493ceefe9b680031750563f1911f2ffeea05ccf7",
+        "payload": {
+          "authority": "ROOT_ACCEPTED_ARCHIVE",
+          "sourcePins": {
+            "repoRevision": "43fb80ab6fee852a620f2265a7e2b7852f30d2cf",
+            "shadowRevision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+            "planSeal": "ad5d7e3a28c3409a22c7f66a76e192a1ef7908e34c839ee3bafe9875b6d2ebd6",
+            "evidenceSeal": "7d6459f66d4184e404574b631bba443e60f626aceff471fd58da58bd265cd74a",
+            "sourceFiles": [
+              {
+                "file": "apps/desktop/src/backend/cache_types.hpp",
+                "blob": "de53796788646f06dfa9c3c46442a738cce813bb",
+                "sha256": "d11b801f4516f2e04f1f01bef31f74ce5c16936e1080688b2a68bfefadd503c0"
+              },
+              {
+                "file": "apps/desktop/src/backend/document_types.hpp",
+                "blob": "05dca2b055a98fb18daa0907e16b305d3bbac144",
+                "sha256": "3358c129d081cd93965e37987f3ce4c8b328803a2f197113505ccb34d9f338a3"
+              },
+              {
+                "file": "apps/desktop/src/backend/edit_preview_frame.hpp",
+                "blob": "ac248d455dcdbfe175bc5d3fd86dabc0ae541622",
+                "sha256": "0c7fdd39691cee0aca8facca99ed726714cfc1fef665abba393b2acbd00e67b9"
+              },
+              {
+                "file": "apps/desktop/src/backend/edit_types.hpp",
+                "blob": "f39fd5c5cd1e4d63c251d4aef8893d2dfbb12ab7",
+                "sha256": "d2803663d703ebc1119e52e4251dcf0d3afc9b96c568a6dde7581ed17b6ef56e"
+              },
+              {
+                "file": "apps/desktop/src/backend/history_types.hpp",
+                "blob": "e9ed18767776726b29eb5f7b5421cc2bc58038ba",
+                "sha256": "6f3c12fcf6c6f376c01059c27857c735b8837dcee0bf86fc2c55c803a8f023f0"
+              },
+              {
+                "file": "apps/desktop/src/backend/image_understanding_types.hpp",
+                "blob": "a18a38b69cd3035f06e1be650a5f3e8cffda36cc",
+                "sha256": "43810d037cd82b4eccc24f6df773b35459bddaa4a6d5b3f4ef2cf95742486d12"
+              },
+              {
+                "file": "apps/desktop/src/backend/library_server_types.hpp",
+                "blob": "2130be70dc10fc5498232667c99f04a0799e039b",
+                "sha256": "463ed5d8fafabf9804d6e44547e4dfb856b60acaa2f309caba4c81f6a1bf8c37"
+              },
+              {
+                "file": "apps/desktop/src/backend/library_types.hpp",
+                "blob": "ec7523d9d5380ace89244bbfa36011a995c9db35",
+                "sha256": "deee1234816f5ed963824da5d39fa2bbea40cff0c2a9bc25c5bcda1861aee671"
+              },
+              {
+                "file": "apps/desktop/src/backend/lut_export_types.hpp",
+                "blob": "8776832336fa1eded7e2c512d76be16ab2627a00",
+                "sha256": "e1056daf1eb0e9dc4c86516a13688118cb28424b15c9b32a338fe5bec3259994"
+              },
+              {
+                "file": "apps/desktop/src/backend/people_analysis_types.hpp",
+                "blob": "426a3fa5795dd23b64c1479750148ecdf9274f81",
+                "sha256": "616e3dbe94207772f673dde5a50eb98e41b7c65ca98cf69843bd98144c10f75f"
+              },
+              {
+                "file": "apps/desktop/src/backend/remote_library_types.hpp",
+                "blob": "804faed2c9195125e92e12e391c92222b7e5e793",
+                "sha256": "a4f8fa4d651d861aaad06c456392802d142c097013f16c4e8a25fa95dc141074"
+              },
+              {
+                "file": "apps/desktop/src/backend/review_types.hpp",
+                "blob": "7bb641bbca75f2995bdd43ac267a10a2e51ba969",
+                "sha256": "1c00523ae945d61d6072bb7bdacb31678c1d06cd35ca8645e1b3fde6a77394bc"
+              },
+              {
+                "file": "apps/desktop/src/backend/semantic_search_types.hpp",
+                "blob": "72ced9213276dec082a369f6cebc76a315adfeb8",
+                "sha256": "a4276456b2d42b29ed796cf83d8bef78216c8cb06f6a6e607f4efe636293c5b4"
+              },
+              {
+                "file": "apps/desktop/src/backend/shared_grade_link_types.hpp",
+                "blob": "35326a56dc5b1b8b2ce508ec10b7c721546332f5",
+                "sha256": "8dd8fc048eb07af6fe4993ad9c4a8e3997415d53875af4493c73f19138617c32"
+              },
+              {
+                "file": "apps/desktop/src/backend/smart_category_types.hpp",
+                "blob": "6569b7b8bbe2eb3985a0a01ef2b991a1dd51733f",
+                "sha256": "d704a91d638a26157f1ec873afd3c550f48bc2a7c198d6b721093bf1ab0c92ac"
+              },
+              {
+                "file": "apps/desktop/src/desktop_backend.hpp",
+                "blob": "5d507ca4c1623306664741c7cee68cf4cc9db5e9",
+                "sha256": "dc8af604411e436eb37972729e907e8b0d8fdec624694594622c06e90d6350e3"
+              },
+              {
+                "file": "apps/desktop/src/edit_before_preview_state.hpp",
+                "blob": "2227845a3e9ab673d8dc1851df39293233a03595",
+                "sha256": "5bd16e61a9c19aedfb06bd58033ddbdcd08bc7f2bb2395c59bdabdcb9c40952e"
+              },
+              {
+                "file": "apps/desktop/src/edit_controller.hpp",
+                "blob": "6a8ff566fe85f8b97eef4c6644ff43dc37d877ce",
+                "sha256": "e343522e51da51de07a8306cae1abd97a6a0fa776fafa4cf69f31e2b0fdd6e8c"
+              },
+              {
+                "file": "apps/desktop/src/edit_display_scope_task.hpp",
+                "blob": "b50e9580439bcc1406e1eee589d0e4be748a33a2",
+                "sha256": "faa18be85c1f3043e78076400e057b1675a97af6be9a9f3aa9629a5d670df0ab"
+              },
+              {
+                "file": "apps/desktop/src/edit_history_snapshot.hpp",
+                "blob": "04844e3b5869eadcd7f56c4149ac38e2f0dd4fef",
+                "sha256": "2f09c1204180ca1d637cc2cab2dbfd510b878342f3413c87c4f3185a6ea1f1ce"
+              },
+              {
+                "file": "apps/desktop/src/edit_history.hpp",
+                "blob": "9713ea16d8d35f60f8ca0b7f43575809f94afcff",
+                "sha256": "32d1bae2b61bd4cad71cd4242a69c4373caf0a36e6725ba002dcfe7b2af4110d"
+              },
+              {
+                "file": "apps/desktop/src/edit_mask_coverage_contract.hpp",
+                "blob": "c33263e1522ee291e1a1f5ffac78d3d06edc172a",
+                "sha256": "f9569ff5ea97072223e3c3f0aceccda8016ba6d4bea7fbf763b87db6f1f1f343"
+              },
+              {
+                "file": "apps/desktop/src/edit_paint_controller.hpp",
+                "blob": "f73e4e5d19f405786da0d704dd6960268d4f43d9",
+                "sha256": "6a9b0cc3d328d072876f4aa222db54b50fbc4f7c639149f26d9a54b11c7d236f"
+              },
+              {
+                "file": "apps/desktop/src/edit_performance_diagnostics.hpp",
+                "blob": "4e142ac62b3d11997bdd89a38817c6e1a344d763",
+                "sha256": "c5a0b195afa27b791a8328fbd8b5e9b8c4db4f64dc75ce3480d0351e6e562c9c"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "blob": "5e6346c53f940711accd658e55fe7bc4ce27f4f6",
+                "sha256": "4521abacd4b423ac7458641f9f38c5f815b9a8fed6fd7388493b937871c81f7a"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_state.cpp",
+                "blob": "08cea245d9469f05dc7f56901ed874e59f5067b8",
+                "sha256": "4712dd479ae7aa906cf6e0fdeed379d8d2e439914ab19afd4cd6f12421ade781"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_state.hpp",
+                "blob": "a4a6f22bf48b95fed71bf6aa9961d5b0a9aacca7",
+                "sha256": "02b2490897a69aa808c46d1dc25a33521e90b57e919c20de65c7f9cf3d9371dd"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+                "blob": "0f4c791b10d7bd9d7d8c58b3469ec0bb5f89abe5",
+                "sha256": "612328036b32e8331cb587a444d24c3d2e161ce6d82671e8bd35a45b129ab161"
+              },
+              {
+                "file": "apps/desktop/src/edit_persistence_task_coordinator.hpp",
+                "blob": "5389bd2b9294f5f013b30aa953035e94f4b16f6d",
+                "sha256": "29f01fe10d40d5ce4e2bb53b721c3868c3361ecd11e5861182e59fe30c5c63e9"
+              },
+              {
+                "file": "apps/desktop/src/edit_preview_contract.hpp",
+                "blob": "040a12300b347fe250294b89470108d8cfe5692e",
+                "sha256": "bf8d6265254477addb88256493fe02b4b53f9e7dc760f86c05394a2839f194a2"
+              },
+              {
+                "file": "apps/desktop/src/edit_preview_provider.hpp",
+                "blob": "f4ffa23b849cf665d0c11c9ee117db32ecdb2aa3",
+                "sha256": "a1bd38ea08ab0a7feea7ecea50c692124ce45f986001be92690b3974a84aab34"
+              },
+              {
+                "file": "apps/desktop/src/edit_source_admission.hpp",
+                "blob": "f32a0ed5654fa17652ce941b74cd36b7dba818e3",
+                "sha256": "6b529039516d3f751fe343441b990be08724083ffa6272d835b3c464d5a14397"
+              },
+              {
+                "file": "apps/desktop/src/edit_task_runner.cpp",
+                "blob": "d6ba2454f83008b19f90c96de6734f8933867204",
+                "sha256": "8f3071bb0a74c84abba6d0e5cb52f81c411c37bc80b07b237cdb23a386aa7b20"
+              },
+              {
+                "file": "apps/desktop/src/edit_task_runner.hpp",
+                "blob": "f91585a52f6908d9f12745005d82a277c7419592",
+                "sha256": "7aef92f0e11881bb98d057ab791b5253756b09c4ce2f497675291d649691fb28"
+              },
+              {
+                "file": "apps/desktop/src/edit_version_model.hpp",
+                "blob": "29ade494cacbd867c6760e797219e6d2e8bab57f",
+                "sha256": "949390a2349d98157f08e7c94a7538a39f759d317f89b150f5dec76824fc841e"
+              },
+              {
+                "file": "apps/desktop/src/edit_work_scheduler.hpp",
+                "blob": "86db44f833255b0aa83dfd687bdcecd7fb61c187",
+                "sha256": "903b77e57445b6430e897f9e78b4eb2a66250077c0dd573b7fd6dece920b95b3"
+              },
+              {
+                "file": "apps/desktop/src/folder_scan_backend.hpp",
+                "blob": "6a00b3f1c41a7c264b546afa917527267adcdf40",
+                "sha256": "5ef219209c93eedcf783d7ee5947a0769b67f35ffa25524b52fd9244f574656f"
+              },
+              {
+                "file": "apps/desktop/src/localized_ui_message.hpp",
+                "blob": "d77a2b6592d774fc7c8cebe1eadb50d58fdab51c",
+                "sha256": "604ab3b9a5c71512020c483efe5002769710432fcf10bd07a505ec72845d25e4"
+              },
+              {
+                "file": "apps/desktop/src/paint_brush_presets.hpp",
+                "blob": "f9bed7825cf75b6c720493844f95e249b1bd842a",
+                "sha256": "79083f0a903ddecab6fe5d188df96ccf09b5930406299ced2f2d34b21342fb9e"
+              },
+              {
+                "file": "apps/desktop/src/preview_diagnostics.hpp",
+                "blob": "6000f9e942992f54d3c6c6bac729e89a35797e8a",
+                "sha256": "9c2017ccfed9063b9dc9dd327d73dde0e83b290c8d43713fa49eb4d8d8911f69"
+              },
+              {
+                "file": "apps/desktop/src/tone_curve_point_model.hpp",
+                "blob": "6d482a931d395d18d7d9ee664ea73468e9ca1b39",
+                "sha256": "eb788508d505f661f180b6cd014a5cbdd993518697c8fa29c5598634bccb4ef2"
+              },
+              {
+                "file": "apps/desktop/src/xmp_develop_import.hpp",
+                "blob": "541c738ed75b81f81e84b2a05057944c99610222",
+                "sha256": "946d8d3c61b022ca4a3d6bf39fe364a127f87ef61c0d897df2b3d7e4140f6cd3"
+              },
+              {
+                "file": "apps/desktop/tests/edit_persistence_task_coordinator_test.cpp",
+                "blob": "6cf2ae6ebe88431d80673069417b523adc87bbd2",
+                "sha256": "d231bac8146cc4c52c093ef695cbae31ceb6cc62b8dd87eb3190046e25a952c4"
+              },
+              {
+                "file": "cpp/shadow-image/include/shadow/image/decoder_types.hpp",
+                "blob": "8ea84e7725280a3ac195953583c899a2f2c44566",
+                "sha256": "13ac9a57a6ba19363d6860af50ba5804855ee65cb37ee6d4fc8372e5078efa07"
+              },
+              {
+                "file": "cpp/shadow-image/include/shadow/image/photo_liquify.hpp",
+                "blob": "86e8576841dfe8c2a19cca95752b7db4dc6d5d16",
+                "sha256": "69efab50a79575338ee395194095d9d355154c2adb9dc0a161278b29e905cf7c"
+              }
+            ],
+            "sourceSpans": {
+              "finishStateTask": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 19543,
+                "end": 24238,
+                "suffix": "\n}",
+                "sha256": "1cc82d3724bcec1781cf9fef0b95efcaacbc3221a42a98e01af91ce71eae22bd"
+              },
+              "retryAutosave": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 16475,
+                "end": 16654,
+                "suffix": "",
+                "sha256": "0471838687cfefe9833863e74619626410bcd9813579c95030a96402af74e638"
+              },
+              "startAutosave": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 31954,
+                "end": 32986,
+                "suffix": "",
+                "sha256": "4321e1c8b4617d8ee8d6f60494cec1fd03c512f31009f77f443401be5c86e97c"
+              },
+              "scheduleAutosave": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 31579,
+                "end": 31952,
+                "suffix": "",
+                "sha256": "727bbc2cdc93db07966df41c927e2314ab7ffba38b67a44af2d70568e77fd912"
+              },
+              "debounceConstant": {
+                "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+                "start": 485,
+                "end": 530,
+                "suffix": ";",
+                "sha256": "536fba570398d1320dcedbd3c4f4e837b8fa1de825271ec8b87634d8965a92eb"
+              }
+            },
+            "repoFiles": {
+              "experiments/retry/shadow/cli.mjs": "8fb197079c1789c91315b380752ed9b816fc0b1dbf0f5f1c0890ae9ba96e17b5",
+              "experiments/retry/shadow/controller-probe.cpp": "53521fe4b437c7d9fd51df38a06b8b80696784df7ed67ff850cb4cecb4c5b5e0",
+              "experiments/retry/shadow/extract.mjs": "206bac52d46653604d0f2638207c55ed68785e35ed80b7d22b422f0f72f5933c",
+              "experiments/retry/shadow/fixtures.mjs": "3901c61efb86fb61c77d8f3cc8bb2478c1a6f9f5d55675233fee1071c367ce7b",
+              "experiments/retry/shadow/host.mjs": "3d9929fc629019fd9b676f522d481a7541f679622704fe572725fc377df62f80",
+              "experiments/retry/shadow/model.mjs": "646bd109f2776faab88034face59b4c9c1184c818f52d51b84c5ee8c0fcccca7",
+              "experiments/retry/shadow/qt-probe.cpp": "844ecca23116ef124fb41a5f90c66bd54242b50088070903d16c12893268ae41",
+              "experiments/compile/cpp/host.mjs": "47a0cf5435e9b8f7eb474410018bc4c3822ed0a5d36231746329d97f939cb8aa",
+              "src/behavior/clang.mjs": "26e1435561826182f87e775df3a12d7f891b2bf4ec9d0ab2707ec5763bdd1f86",
+              "src/retry/ir.mjs": "bcb9a5b478283e31185ce48a1078ccf750f30a590dfa863b3f833c1b5ac71de3",
+              "src/compile/ir.mjs": "88579aa37087e1ddd178ef6465496ffebe90e9cfb517ac8fd57b8c456d7624b6",
+              "src/transfer/challenge.mjs": "106f3ec7da43b766a65e3ff928ec9668c5abbb781c5648454cc2914920229719",
+              "src/region/input.mjs": "98817ccbacafc75b0863584a00f6592ef772264bfc1f5b88c4f08958130a8986",
+              "src/region/solve.mjs": "3ad04576611a6bab72f59b58c331430799ad1b4658e0cfb2020ef2254294e33a",
+              "src/region/check.mjs": "e7e4b4a11bb523ceeb284d463b9982479c380dee03cf91cd132878cd6d1f60b4",
+              "experiments/retry/shadow/plan.json": "10cc2d35d9adf83e3b1ff9d91c66b5a7fb72b8c997dd621bbcf9ddea08322323",
+              "experiments/retry/shadow/evidence.json": "86566e35d1f9953b51d05693bc3df14a2d81eecfdf865b0d572fcf3c73538775"
+            },
+            "controllerIR": "b3e618aad103df24b9a472d6bb037b39c9166f2ab2fd8c521be66bfe0c94edb0",
+            "nativeControllerRows": 142,
+            "sourceCapsule": [
+              "edit_persistence_coordinator.cpp:483–488",
+              "edit_persistence_coordinator.cpp:570–678",
+              "edit_persistence_coordinator.cpp:880–919",
+              "controller-probe.cpp:32–147"
+            ]
+          },
+          "admittedActions": [
+            "retry",
+            "start",
+            "schedule",
+            "finish-current-error",
+            "finish-stale-error",
+            "finish-current-success"
+          ],
+          "subject": {
+            "kind": "typed isolated source state/valuation with admitted action environment",
+            "graphCase": "open-success-prefix"
+          },
+          "horizon": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "environment": "isolated controller-probe.cpp actors, fixed Autosave current/stale result scripts; no subscriber/reentry, real worker, or real Qt callback sequencing; running fixed by stub. All external calls ok unless unsupported success prefix. Every pass has exact full projected state update; no production extrapolation",
+          "noProductionExtrapolation": true
+        }
+      },
+      {
+        "id": "586c057149c73b0daf2ad0674d94433fbf7d16b90f30ad750c46ffb131d51234",
+        "payload": {
+          "authority": "ROOT_REPLAYED_PYTHON_PENDING_ARCHIVE",
+          "sourcePins": {
+            "SBSRevision": "43fb80ab6fee852a620f2265a7e2b7852f30d2cf",
+            "legacyFrontend": "experiments/observation-certificates/python-lifecycle/frontend.py",
+            "legacyFrontendSHA": "12fb34f52a788ae0e90035d2a4fea23db593ce66c0995fad94ff773817a34f61",
+            "privateMutationSHA": "0436c3a2298a32acd14209434235d1f91842ccb6ef37e5b2a09edb7c65fd8fc2",
+            "repoRevision": "3eaf67c5d98d8f9789ee86cf90e200fe5d1a2911",
+            "sourceBlob": "ec30a168c893b373b2821005d27004b62b55c5ed",
+            "sourceFile": "workers/embeddinggemma2_worker.py",
+            "sourceSHA": "b24e3f6168604ac0bdf2a1195fa3f007fe1cb409dfe658157535fded1474749a",
+            "regionPins": {
+              "src/region/input.mjs": "98817ccbacafc75b0863584a00f6592ef772264bfc1f5b88c4f08958130a8986",
+              "src/region/solve.mjs": "3ad04576611a6bab72f59b58c331430799ad1b4658e0cfb2020ef2254294e33a",
+              "src/region/check.mjs": "e7e4b4a11bb523ceeb284d463b9982479c380dee03cf91cd132878cd6d1f60b4",
+              "src/transfer/challenge.mjs": "106f3ec7da43b766a65e3ff928ec9668c5abbb781c5648454cc2914920229719",
+              "src/compile/ir.mjs": "88579aa37087e1ddd178ef6465496ffebe90e9cfb517ac8fd57b8c456d7624b6"
+            },
+            "pythonArtifact": "1f56aec8fd59c8afcbf4ec3bba4e513933e5bf80a1d80d8a8924b626359aaaa6",
+            "driverQuotientSHA": "033758cc4372d160c6662271d7c0c18661a029870811606227b391df3103317b"
+          },
+          "admittedActions": [
+            "canon-00/ok",
+            "canon-00/resolve-fail",
+            "canon-00/validate-fail",
+            "canon-00/entry-fail",
+            "canon-00/model-fail",
+            "canon-00/processor-fail",
+            "canon-01/ok",
+            "canon-01/resolve-fail",
+            "canon-01/validate-fail",
+            "canon-01/entry-fail",
+            "canon-01/model-fail",
+            "canon-01/processor-fail",
+            "canon-02/ok",
+            "canon-02/resolve-fail",
+            "canon-02/validate-fail",
+            "canon-02/entry-fail",
+            "canon-02/model-fail",
+            "canon-02/processor-fail",
+            "canon-03/ok",
+            "canon-03/resolve-fail",
+            "canon-03/validate-fail",
+            "canon-03/entry-fail",
+            "canon-03/model-fail",
+            "canon-03/processor-fail",
+            "canon-04/ok",
+            "canon-04/resolve-fail",
+            "canon-04/validate-fail",
+            "canon-04/entry-fail",
+            "canon-04/model-fail",
+            "canon-04/processor-fail",
+            "canon-05/ok",
+            "canon-05/resolve-fail",
+            "canon-05/validate-fail",
+            "canon-05/entry-fail",
+            "canon-05/model-fail",
+            "canon-05/processor-fail",
+            "canon-06/ok",
+            "canon-06/resolve-fail",
+            "canon-06/validate-fail",
+            "canon-06/entry-fail",
+            "canon-06/model-fail",
+            "canon-06/processor-fail",
+            "canon-07/ok",
+            "canon-07/resolve-fail",
+            "canon-07/validate-fail",
+            "canon-07/entry-fail",
+            "canon-07/model-fail",
+            "canon-07/processor-fail",
+            "canon-08/ok",
+            "canon-08/resolve-fail",
+            "canon-08/validate-fail",
+            "canon-08/entry-fail",
+            "canon-08/model-fail",
+            "canon-08/processor-fail",
+            "canon-09/ok",
+            "canon-09/resolve-fail",
+            "canon-09/validate-fail",
+            "canon-09/entry-fail",
+            "canon-09/model-fail",
+            "canon-09/processor-fail",
+            "canon-10/ok",
+            "canon-10/resolve-fail",
+            "canon-10/validate-fail",
+            "canon-10/entry-fail",
+            "canon-10/model-fail",
+            "canon-10/processor-fail",
+            "canon-11/ok",
+            "canon-11/resolve-fail",
+            "canon-11/validate-fail",
+            "canon-11/entry-fail",
+            "canon-11/model-fail",
+            "canon-11/processor-fail",
+            "canon-00/alias-ok",
+            "canon-01/alias-ok",
+            "canon-02/alias-ok",
+            "canon-03/alias-ok",
+            "canon-04/alias-ok",
+            "canon-05/alias-ok",
+            "canon-06/alias-ok",
+            "canon-07/alias-ok",
+            "canon-08/alias-ok",
+            "canon-09/alias-ok",
+            "canon-10/alias-ok",
+            "canon-11/alias-ok"
+          ],
+          "subject": {
+            "kind": "typed isolated source state/valuation with admitted action environment",
+            "graphCase": "original"
+          },
+          "horizon": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "environment": "closed isolated exact request loop, 12 synthetic paths with alias, trusted external scripts, no model/file/network/native production run, no reentrant global mutation, no process restart",
+          "noProductionExtrapolation": true
+        }
+      },
+      {
+        "id": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+        "payload": {
+          "authority": "ROOT_REPLAYED_PYTHON_PENDING_ARCHIVE",
+          "sourcePins": {
+            "SBSRevision": "43fb80ab6fee852a620f2265a7e2b7852f30d2cf",
+            "legacyFrontend": "experiments/observation-certificates/python-lifecycle/frontend.py",
+            "legacyFrontendSHA": "12fb34f52a788ae0e90035d2a4fea23db593ce66c0995fad94ff773817a34f61",
+            "privateMutationSHA": "0436c3a2298a32acd14209434235d1f91842ccb6ef37e5b2a09edb7c65fd8fc2",
+            "repoRevision": "3eaf67c5d98d8f9789ee86cf90e200fe5d1a2911",
+            "sourceBlob": "ec30a168c893b373b2821005d27004b62b55c5ed",
+            "sourceFile": "workers/embeddinggemma2_worker.py",
+            "sourceSHA": "b24e3f6168604ac0bdf2a1195fa3f007fe1cb409dfe658157535fded1474749a",
+            "regionPins": {
+              "src/region/input.mjs": "98817ccbacafc75b0863584a00f6592ef772264bfc1f5b88c4f08958130a8986",
+              "src/region/solve.mjs": "3ad04576611a6bab72f59b58c331430799ad1b4658e0cfb2020ef2254294e33a",
+              "src/region/check.mjs": "e7e4b4a11bb523ceeb284d463b9982479c380dee03cf91cd132878cd6d1f60b4",
+              "src/transfer/challenge.mjs": "106f3ec7da43b766a65e3ff928ec9668c5abbb781c5648454cc2914920229719",
+              "src/compile/ir.mjs": "88579aa37087e1ddd178ef6465496ffebe90e9cfb517ac8fd57b8c456d7624b6"
+            },
+            "pythonArtifact": "1f56aec8fd59c8afcbf4ec3bba4e513933e5bf80a1d80d8a8924b626359aaaa6",
+            "driverQuotientSHA": "033758cc4372d160c6662271d7c0c18661a029870811606227b391df3103317b"
+          },
+          "admittedActions": [
+            "canon-00/ok",
+            "canon-00/resolve-fail",
+            "canon-00/validate-fail",
+            "canon-00/entry-fail",
+            "canon-00/model-fail",
+            "canon-00/processor-fail",
+            "canon-01/ok",
+            "canon-01/resolve-fail",
+            "canon-01/validate-fail",
+            "canon-01/entry-fail",
+            "canon-01/model-fail",
+            "canon-01/processor-fail",
+            "canon-02/ok",
+            "canon-02/resolve-fail",
+            "canon-02/validate-fail",
+            "canon-02/entry-fail",
+            "canon-02/model-fail",
+            "canon-02/processor-fail",
+            "canon-03/ok",
+            "canon-03/resolve-fail",
+            "canon-03/validate-fail",
+            "canon-03/entry-fail",
+            "canon-03/model-fail",
+            "canon-03/processor-fail",
+            "canon-04/ok",
+            "canon-04/resolve-fail",
+            "canon-04/validate-fail",
+            "canon-04/entry-fail",
+            "canon-04/model-fail",
+            "canon-04/processor-fail",
+            "canon-05/ok",
+            "canon-05/resolve-fail",
+            "canon-05/validate-fail",
+            "canon-05/entry-fail",
+            "canon-05/model-fail",
+            "canon-05/processor-fail",
+            "canon-06/ok",
+            "canon-06/resolve-fail",
+            "canon-06/validate-fail",
+            "canon-06/entry-fail",
+            "canon-06/model-fail",
+            "canon-06/processor-fail",
+            "canon-07/ok",
+            "canon-07/resolve-fail",
+            "canon-07/validate-fail",
+            "canon-07/entry-fail",
+            "canon-07/model-fail",
+            "canon-07/processor-fail",
+            "canon-08/ok",
+            "canon-08/resolve-fail",
+            "canon-08/validate-fail",
+            "canon-08/entry-fail",
+            "canon-08/model-fail",
+            "canon-08/processor-fail",
+            "canon-09/ok",
+            "canon-09/resolve-fail",
+            "canon-09/validate-fail",
+            "canon-09/entry-fail",
+            "canon-09/model-fail",
+            "canon-09/processor-fail",
+            "canon-10/ok",
+            "canon-10/resolve-fail",
+            "canon-10/validate-fail",
+            "canon-10/entry-fail",
+            "canon-10/model-fail",
+            "canon-10/processor-fail",
+            "canon-11/ok",
+            "canon-11/resolve-fail",
+            "canon-11/validate-fail",
+            "canon-11/entry-fail",
+            "canon-11/model-fail",
+            "canon-11/processor-fail",
+            "canon-00/alias-ok",
+            "canon-01/alias-ok",
+            "canon-02/alias-ok",
+            "canon-03/alias-ok",
+            "canon-04/alias-ok",
+            "canon-05/alias-ok",
+            "canon-06/alias-ok",
+            "canon-07/alias-ok",
+            "canon-08/alias-ok",
+            "canon-09/alias-ok",
+            "canon-10/alias-ok",
+            "canon-11/alias-ok",
+            "canon-00/processor-unqualified",
+            "canon-01/processor-unqualified",
+            "canon-02/processor-unqualified",
+            "canon-03/processor-unqualified",
+            "canon-04/processor-unqualified",
+            "canon-05/processor-unqualified",
+            "canon-06/processor-unqualified",
+            "canon-07/processor-unqualified",
+            "canon-08/processor-unqualified",
+            "canon-09/processor-unqualified",
+            "canon-10/processor-unqualified",
+            "canon-11/processor-unqualified"
+          ],
+          "subject": {
+            "kind": "typed isolated source state/valuation with admitted action environment",
+            "graphCase": "open"
+          },
+          "horizon": [
+            0,
+            1,
+            2,
+            4,
+            100
+          ],
+          "environment": "closed isolated exact request loop, 12 synthetic paths with alias, trusted external scripts, no model/file/network/native production run, no reentrant global mutation, no process restart",
+          "noProductionExtrapolation": true
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "id": "341bb51f3241a66bda7214650ddec6bbedfa5e3e684fd515e8403365353a219d",
+        "format": "sbs.certificate-node/1",
+        "kind": "SOURCE",
+        "schema": "stage23-archived-local-extraction/1",
+        "scopeRef": "3a00c03a36c635cc4a431c424aece1242c7f6a78b9dda29e7c7b2c842ab4c12b",
+        "status": "QUALIFIED",
+        "payloadRefs": [
+          {
+            "artifact": "rec-ts",
+            "pointer": "/records/0",
+            "sha256": "7f73d2c4611f993c638fee693af5a99b0ffff20abb24d43bb7e98f56619c597a",
+            "role": "payload"
+          },
+          {
+            "artifact": "rec-study",
+            "pointer": "",
+            "sha256": "522cdd2670cd5f2c898a7edc7637e42ab7b543638b3e6e662119de4e8b40a731",
+            "role": "accepted-archive-summary"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "rec-ts-source-check",
+          "sha256": "2e7536bbe10a0b0aaf180c101348766e7497cdef236faa0ff5a85088b5a10588",
+          "id": "existing-stage23-extraction",
+          "role": "source"
+        },
+        "requires": []
+      },
+      {
+        "id": "1ccf5521ff705faff291112806543c94c4053cd515a64d459a05187758b139ad",
+        "format": "sbs.certificate-node/1",
+        "kind": "SEMANTIC",
+        "schema": "sbs.recognition-local-premises/1",
+        "scopeRef": "3a00c03a36c635cc4a431c424aece1242c7f6a78b9dda29e7c7b2c842ab4c12b",
+        "status": "APPLICABLE",
+        "payloadRefs": [
+          {
+            "artifact": "rec-replay",
+            "pointer": "/certificates/0/sites/1",
+            "sha256": "edee9a3c06f9d826b8bfbd532a07b4990dcdd215538d7d1b4869ce98244b541d",
+            "role": "payload"
+          },
+          {
+            "artifact": "rec-contract",
+            "pointer": "",
+            "sha256": "fa9ab9bae0507c8ad06dbee0b58a56882fdcee858345f5b23d35e34531c94afb",
+            "role": "rule contract"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "recognize",
+          "sha256": "3e0d7d27e7fbb233bfc684e1d64503127171b1b6df12e2f5f8dbbf20ff8ebacd",
+          "id": "native-qualify-check",
+          "role": "semantic"
+        },
+        "requires": [
+          "341bb51f3241a66bda7214650ddec6bbedfa5e3e684fd515e8403365353a219d"
+        ]
+      },
+      {
+        "id": "b2647983b699f52e00bdd3f7eb8db56b238e4566337eaae214a2e94349e78437",
+        "format": "sbs.certificate-node/1",
+        "kind": "OBLIGATION",
+        "schema": "declared-local-claim/1",
+        "scopeRef": "3a00c03a36c635cc4a431c424aece1242c7f6a78b9dda29e7c7b2c842ab4c12b",
+        "status": "DECLARED",
+        "payloadRefs": [
+          {
+            "artifact": "obligations",
+            "pointer": "/properties/recognition-held",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+            "role": "independent-property"
+          }
+        ],
+        "checkerRef": null,
+        "requires": []
+      },
+      {
+        "id": "19c4a78d3ce9366f934834ff1abaadebb53a317f3e6338717ae1c43e8a727fc2",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROOF",
+        "schema": "recognition-conditional-local-claim/1",
+        "scopeRef": "3a00c03a36c635cc4a431c424aece1242c7f6a78b9dda29e7c7b2c842ab4c12b",
+        "status": "PROVED_CONDITIONAL",
+        "payloadRefs": [
+          {
+            "artifact": "rec-replay",
+            "pointer": "/certificates/0/sites/1/claims/whileHeld",
+            "sha256": "edee9a3c06f9d826b8bfbd532a07b4990dcdd215538d7d1b4869ce98244b541d",
+            "role": "payload"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "recognize",
+          "sha256": "3e0d7d27e7fbb233bfc684e1d64503127171b1b6df12e2f5f8dbbf20ff8ebacd",
+          "id": "native-qualify-check",
+          "role": "proof"
+        },
+        "requires": [
+          "1ccf5521ff705faff291112806543c94c4053cd515a64d459a05187758b139ad",
+          "b2647983b699f52e00bdd3f7eb8db56b238e4566337eaae214a2e94349e78437"
+        ]
+      },
+      {
+        "id": "96e6fef0a2ef893ea58bd349b83b031fc03bc728138a155bdd39a0cbc9fa8992",
+        "format": "sbs.certificate-node/1",
+        "kind": "OBLIGATION",
+        "schema": "declared-local-claim/1",
+        "scopeRef": "3a00c03a36c635cc4a431c424aece1242c7f6a78b9dda29e7c7b2c842ab4c12b",
+        "status": "DECLARED",
+        "payloadRefs": [
+          {
+            "artifact": "obligations",
+            "pointer": "/properties/recognition-progress",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+            "role": "independent-property"
+          }
+        ],
+        "checkerRef": null,
+        "requires": []
+      },
+      {
+        "id": "7e0195c9c6659bfd792e05b3c6383a5caba2230590c10c79add684be0c772e23",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROOF",
+        "schema": "recognition-conditional-local-claim/1",
+        "scopeRef": "3a00c03a36c635cc4a431c424aece1242c7f6a78b9dda29e7c7b2c842ab4c12b",
+        "status": "UNKNOWN",
+        "payloadRefs": [
+          {
+            "artifact": "rec-replay",
+            "pointer": "/certificates/0/sites/1/claims/progress",
+            "sha256": "edee9a3c06f9d826b8bfbd532a07b4990dcdd215538d7d1b4869ce98244b541d",
+            "role": "payload"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "recognize",
+          "sha256": "3e0d7d27e7fbb233bfc684e1d64503127171b1b6df12e2f5f8dbbf20ff8ebacd",
+          "id": "native-qualify-check",
+          "role": "proof"
+        },
+        "requires": [
+          "1ccf5521ff705faff291112806543c94c4053cd515a64d459a05187758b139ad",
+          "96e6fef0a2ef893ea58bd349b83b031fc03bc728138a155bdd39a0cbc9fa8992"
+        ]
+      },
+      {
+        "id": "ba6aaad1730c1aa04898b4e542c2afd37e6897e71e633d0240c8299cdfbe8fd2",
+        "format": "sbs.certificate-node/1",
+        "kind": "SOURCE",
+        "schema": "stage23-archived-local-extraction/1",
+        "scopeRef": "2f8ac7dd181d8157519cca9121c9b089ebfd0cd7e2b6e26bd600c8baca1b35fc",
+        "status": "QUALIFIED",
+        "payloadRefs": [
+          {
+            "artifact": "rec-qt",
+            "pointer": "/record",
+            "sha256": "a3735d31b3cc1cba5be594f0ffca5b9344b54c73b6c1088dfc5a400f3e2790ee",
+            "role": "payload"
+          },
+          {
+            "artifact": "rec-study",
+            "pointer": "",
+            "sha256": "522cdd2670cd5f2c898a7edc7637e42ab7b543638b3e6e662119de4e8b40a731",
+            "role": "accepted-archive-summary"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "rec-qt-source-check",
+          "sha256": "609b9fb60c9d6705558c945a2c60a7592f0625c106686ccb4d0fc9d8f62f6c4c",
+          "id": "existing-stage23-extraction",
+          "role": "source"
+        },
+        "requires": []
+      },
+      {
+        "id": "21f7b9262ba76e27a27718d16474515cf655b4707ef4d863ab33b2362304d396",
+        "format": "sbs.certificate-node/1",
+        "kind": "SEMANTIC",
+        "schema": "sbs.recognition-local-premises/1",
+        "scopeRef": "2f8ac7dd181d8157519cca9121c9b089ebfd0cd7e2b6e26bd600c8baca1b35fc",
+        "status": "UNKNOWN",
+        "payloadRefs": [
+          {
+            "artifact": "rec-replay",
+            "pointer": "/certificates/5/sites/0",
+            "sha256": "edee9a3c06f9d826b8bfbd532a07b4990dcdd215538d7d1b4869ce98244b541d",
+            "role": "payload"
+          },
+          {
+            "artifact": "rec-contract",
+            "pointer": "",
+            "sha256": "fa9ab9bae0507c8ad06dbee0b58a56882fdcee858345f5b23d35e34531c94afb",
+            "role": "rule contract"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "recognize",
+          "sha256": "3e0d7d27e7fbb233bfc684e1d64503127171b1b6df12e2f5f8dbbf20ff8ebacd",
+          "id": "native-qualify-check",
+          "role": "semantic"
+        },
+        "requires": [
+          "ba6aaad1730c1aa04898b4e542c2afd37e6897e71e633d0240c8299cdfbe8fd2"
+        ]
+      },
+      {
+        "id": "aad17a76e554e4a3ba9c46718d3a3baeee19eb81992b393e1a81ed0ef2b57650",
+        "format": "sbs.certificate-node/1",
+        "kind": "OBLIGATION",
+        "schema": "declared-local-claim/1",
+        "scopeRef": "2f8ac7dd181d8157519cca9121c9b089ebfd0cd7e2b6e26bd600c8baca1b35fc",
+        "status": "DECLARED",
+        "payloadRefs": [
+          {
+            "artifact": "obligations",
+            "pointer": "/properties/shadow-slot-held",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+            "role": "independent-property"
+          }
+        ],
+        "checkerRef": null,
+        "requires": []
+      },
+      {
+        "id": "71f6030c00af43b40b84e70233c4a62dfa67930dd40879fa9cae3ca3764a3432",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROOF",
+        "schema": "recognition-conditional-local-claim/1",
+        "scopeRef": "2f8ac7dd181d8157519cca9121c9b089ebfd0cd7e2b6e26bd600c8baca1b35fc",
+        "status": "UNKNOWN",
+        "payloadRefs": [
+          {
+            "artifact": "rec-replay",
+            "pointer": "/certificates/5/sites/0/claims/whileHeld",
+            "sha256": "edee9a3c06f9d826b8bfbd532a07b4990dcdd215538d7d1b4869ce98244b541d",
+            "role": "payload"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "recognize",
+          "sha256": "3e0d7d27e7fbb233bfc684e1d64503127171b1b6df12e2f5f8dbbf20ff8ebacd",
+          "id": "native-qualify-check",
+          "role": "proof"
+        },
+        "requires": [
+          "21f7b9262ba76e27a27718d16474515cf655b4707ef4d863ab33b2362304d396",
+          "aad17a76e554e4a3ba9c46718d3a3baeee19eb81992b393e1a81ed0ef2b57650"
+        ]
+      },
+      {
+        "id": "ff45528ed55300c0e265287941784f492d4bdbff6c1e15c3c7b8e2ee98c05702",
+        "format": "sbs.certificate-node/1",
+        "kind": "SOURCE",
+        "schema": "sbs.epoch-linear-consumption-source/1",
+        "scopeRef": "3f2fe93f773de401ec1b0a78e05831bc26fe9a39b086577ea7fbc74f6dc3b2d8",
+        "status": "QUALIFIED",
+        "payloadRefs": [
+          {
+            "artifact": "paint-source",
+            "pointer": "",
+            "sha256": "36cdfc8fed06893b9fa721690a3bd8dc90e92dccc5d43c1cc458b8087d83006c",
+            "role": "payload"
+          },
+          {
+            "artifact": "paint-ledger",
+            "pointer": "",
+            "sha256": "95f162a702633f67437ee098d0e5334be1077532c87d707c4d03c8b846e78eb3",
+            "role": "source pins/typed subject"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "paint-source-check",
+          "sha256": "f3a87fcb055507f6efd0baabff88a9acfe759ef6409f5b00295a0483049e419a",
+          "id": "qualified-source-effect-paint",
+          "role": "source"
+        },
+        "requires": []
+      },
+      {
+        "id": "54f503e6394c34c1050bb788caeb469a68251b956f817271503153fd2b30c2eb",
+        "format": "sbs.certificate-node/1",
+        "kind": "SEMANTIC",
+        "schema": "sbs.epoch-linear-consumption/1",
+        "scopeRef": "3f2fe93f773de401ec1b0a78e05831bc26fe9a39b086577ea7fbc74f6dc3b2d8",
+        "status": "EXACT",
+        "payloadRefs": [
+          {
+            "artifact": "paint-ledger",
+            "pointer": "",
+            "sha256": "95f162a702633f67437ee098d0e5334be1077532c87d707c4d03c8b846e78eb3",
+            "role": "payload"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "paint-proof-check",
+          "sha256": "8a325b1b4b7915dd433893460084bff0c1ecd2166c952f7c75e840f61dad8350",
+          "id": "qualified-local-typed-ledger-paint",
+          "role": "semantic"
+        },
+        "requires": [
+          "ff45528ed55300c0e265287941784f492d4bdbff6c1e15c3c7b8e2ee98c05702"
+        ]
+      },
+      {
+        "id": "d903b12d42a40b85848343f225a929ad329f8aaae5955024c0b434ddc9beec66",
+        "format": "sbs.certificate-node/1",
+        "kind": "OBLIGATION",
+        "schema": "declared-event-count/1",
+        "scopeRef": "3f2fe93f773de401ec1b0a78e05831bc26fe9a39b086577ea7fbc74f6dc3b2d8",
+        "status": "DECLARED",
+        "payloadRefs": [
+          {
+            "artifact": "obligations",
+            "pointer": "/properties/paint-take",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+            "role": "independent-property"
+          }
+        ],
+        "checkerRef": null,
+        "requires": []
+      },
+      {
+        "id": "6f1c2bde4f4fba250fd99cc8e7e53470b0146b9790388a35db4871a4ffb4fd84",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROOF",
+        "schema": "fixed-resource-epoch-count/1",
+        "scopeRef": "3f2fe93f773de401ec1b0a78e05831bc26fe9a39b086577ea7fbc74f6dc3b2d8",
+        "status": "PROVED_CONDITIONAL",
+        "payloadRefs": [
+          {
+            "artifact": "paint-proof",
+            "pointer": "",
+            "sha256": "d2e4a8916fb5b20d9fbbff578c15073b5d0d7e6da2be6a7f48fbc550f8b94855",
+            "role": "payload"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "paint-proof-check",
+          "sha256": "8a325b1b4b7915dd433893460084bff0c1ecd2166c952f7c75e840f61dad8350",
+          "id": "independent-local-induction-paint",
+          "role": "proof"
+        },
+        "requires": [
+          "54f503e6394c34c1050bb788caeb469a68251b956f817271503153fd2b30c2eb",
+          "d903b12d42a40b85848343f225a929ad329f8aaae5955024c0b434ddc9beec66"
+        ]
+      },
+      {
+        "id": "7ed7b32c7f210d70d1869c9335e968887418e69f144b376d3244b9d1e8c6e518",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROBE",
+        "schema": "isolated-native-observation/1",
+        "scopeRef": "3f2fe93f773de401ec1b0a78e05831bc26fe9a39b086577ea7fbc74f6dc3b2d8",
+        "status": "OBSERVED_MATCH",
+        "payloadRefs": [
+          {
+            "artifact": "paint-probe",
+            "pointer": "",
+            "sha256": "d4906363e8c9b3a8bb365f2945c630700d1435edeee17a417bdb0d247a11c5ee",
+            "role": "payload"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "paint-proof-check",
+          "sha256": "8a325b1b4b7915dd433893460084bff0c1ecd2166c952f7c75e840f61dad8350",
+          "id": "sealed-native-observation-checked-paint",
+          "role": "probe"
+        },
+        "requires": [
+          "ff45528ed55300c0e265287941784f492d4bdbff6c1e15c3c7b8e2ee98c05702"
+        ]
+      },
+      {
+        "id": "a1da8a2828e8fb9a6c0f32067d3b592de68c4ea73e43293f596284edf1e9e570",
+        "format": "sbs.certificate-node/1",
+        "kind": "SOURCE",
+        "schema": "sbs.monotone-cas-credit-source/1",
+        "scopeRef": "8ab35f2f682fd0277b3e08602039750fc409f65a8f14da6c90a836cb82ccf869",
+        "status": "QUALIFIED",
+        "payloadRefs": [
+          {
+            "artifact": "cas-source",
+            "pointer": "",
+            "sha256": "b430a18dd3003f64d06c6852a5b2ce453ca34a68a0c1fda6fa4bfd2f7f01414c",
+            "role": "payload"
+          },
+          {
+            "artifact": "cas-ledger",
+            "pointer": "",
+            "sha256": "bcc476975c33fbaa90d21bbc8d1b4ed0ab3b203210b560ff033c4b5f6f8ea1ae",
+            "role": "source pins/typed subject"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "cas-source-check",
+          "sha256": "6fd2ffcd08455eb83b3dcac7979d567d8985be922c657d7ff7b573397950badc",
+          "id": "qualified-source-effect-cas",
+          "role": "source"
+        },
+        "requires": []
+      },
+      {
+        "id": "a45560951fa6b9e368f5af64df2a83dca9d7674a259a0ddbbb3271ee6179033e",
+        "format": "sbs.certificate-node/1",
+        "kind": "SEMANTIC",
+        "schema": "sbs.monotone-cas-credit/1",
+        "scopeRef": "8ab35f2f682fd0277b3e08602039750fc409f65a8f14da6c90a836cb82ccf869",
+        "status": "EXACT",
+        "payloadRefs": [
+          {
+            "artifact": "cas-ledger",
+            "pointer": "",
+            "sha256": "bcc476975c33fbaa90d21bbc8d1b4ed0ab3b203210b560ff033c4b5f6f8ea1ae",
+            "role": "payload"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "cas-proof-check",
+          "sha256": "504372300b66a2cb2b19a909d1bb3341680ffd38a46cf5de308dc72a91be055c",
+          "id": "qualified-local-typed-ledger-cas",
+          "role": "semantic"
+        },
+        "requires": [
+          "a1da8a2828e8fb9a6c0f32067d3b592de68c4ea73e43293f596284edf1e9e570"
+        ]
+      },
+      {
+        "id": "468de9a4f4c47fead7f5fb00977f67e420d7b9268ae06eb2510c614392f3215f",
+        "format": "sbs.certificate-node/1",
+        "kind": "OBLIGATION",
+        "schema": "declared-event-count/1",
+        "scopeRef": "8ab35f2f682fd0277b3e08602039750fc409f65a8f14da6c90a836cb82ccf869",
+        "status": "DECLARED",
+        "payloadRefs": [
+          {
+            "artifact": "obligations",
+            "pointer": "/properties/shadow-cas",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+            "role": "independent-property"
+          }
+        ],
+        "checkerRef": null,
+        "requires": []
+      },
+      {
+        "id": "77b4dd7a4d527d849b19c764a796bbba7b1486be5151540be811d87034fe870c",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROOF",
+        "schema": "fixed-resource-epoch-count/1",
+        "scopeRef": "8ab35f2f682fd0277b3e08602039750fc409f65a8f14da6c90a836cb82ccf869",
+        "status": "PROVED_CONDITIONAL",
+        "payloadRefs": [
+          {
+            "artifact": "cas-proof",
+            "pointer": "",
+            "sha256": "c2034d8f73bac0df153344b51e475b9eb6db289fbbd2c49baad3c77e6582f0c2",
+            "role": "payload"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "cas-proof-check",
+          "sha256": "504372300b66a2cb2b19a909d1bb3341680ffd38a46cf5de308dc72a91be055c",
+          "id": "independent-local-induction-cas",
+          "role": "proof"
+        },
+        "requires": [
+          "a45560951fa6b9e368f5af64df2a83dca9d7674a259a0ddbbb3271ee6179033e",
+          "468de9a4f4c47fead7f5fb00977f67e420d7b9268ae06eb2510c614392f3215f"
+        ]
+      },
+      {
+        "id": "a4fbcc5512fb65ac871c4f2a4faa52315281bdc593f02e9b5f94afad23672d46",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROBE",
+        "schema": "isolated-native-observation/1",
+        "scopeRef": "8ab35f2f682fd0277b3e08602039750fc409f65a8f14da6c90a836cb82ccf869",
+        "status": "OBSERVED_MATCH",
+        "payloadRefs": [
+          {
+            "artifact": "cas-probe",
+            "pointer": "",
+            "sha256": "8ade61e7275d6a8eddfb33511b4f72cd17bd6344da30e10304445eaa62ba386a",
+            "role": "payload"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "cas-proof-check",
+          "sha256": "504372300b66a2cb2b19a909d1bb3341680ffd38a46cf5de308dc72a91be055c",
+          "id": "sealed-native-observation-checked-cas",
+          "role": "probe"
+        },
+        "requires": [
+          "a1da8a2828e8fb9a6c0f32067d3b592de68c4ea73e43293f596284edf1e9e570"
+        ]
+      },
+      {
+        "id": "8dd078f6e98463737b014c08f948b15a54eff570a2f830834eb3d7d91a522886",
+        "format": "sbs.certificate-node/1",
+        "kind": "SOURCE",
+        "schema": "sbs.serialized-generation-job-ledger-source/1",
+        "scopeRef": "1e78c3d30bc6d5c086adb1a4294227557fd102ae7a85e0fa8d9534cf1b1d1985",
+        "status": "QUALIFIED",
+        "payloadRefs": [
+          {
+            "artifact": "cpp-source",
+            "pointer": "",
+            "sha256": "66005365614b7dfd786b9b2def2fc629c15311b71c5749d3f48ac8641603487e",
+            "role": "payload"
+          },
+          {
+            "artifact": "cpp-ledger",
+            "pointer": "",
+            "sha256": "b59244b381d272674936fd20c460a2c7e77e214d586f259473d8d157b7b86230",
+            "role": "source pins/typed subject"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "cpp-source-check",
+          "sha256": "9201249d953f50130bf371ea84c2af96b184c49a3f9adc3850bdbdb7846176a3",
+          "id": "qualified-source-effect-cpp",
+          "role": "source"
+        },
+        "requires": []
+      },
+      {
+        "id": "fc6d77b7b2556ccee6869b1e5d4e5d1075cb139ce98289e87ace6322406241fd",
+        "format": "sbs.certificate-node/1",
+        "kind": "SEMANTIC",
+        "schema": "sbs.serialized-generation-job-ledger/1",
+        "scopeRef": "1e78c3d30bc6d5c086adb1a4294227557fd102ae7a85e0fa8d9534cf1b1d1985",
+        "status": "EXACT",
+        "payloadRefs": [
+          {
+            "artifact": "cpp-ledger",
+            "pointer": "",
+            "sha256": "b59244b381d272674936fd20c460a2c7e77e214d586f259473d8d157b7b86230",
+            "role": "payload"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "cpp-proof-check",
+          "sha256": "5f8cee50798149c8641131e7b7ad7ccfb8ddc13f11222720f1ff3f54e9e7f2ef",
+          "id": "qualified-local-typed-ledger-cpp",
+          "role": "semantic"
+        },
+        "requires": [
+          "8dd078f6e98463737b014c08f948b15a54eff570a2f830834eb3d7d91a522886"
+        ]
+      },
+      {
+        "id": "d11809ec749ed45468a39cef105fa76763af8e3b5d8094fe3fa55ef6dbca7cdb",
+        "format": "sbs.certificate-node/1",
+        "kind": "OBLIGATION",
+        "schema": "declared-event-count/1",
+        "scopeRef": "1e78c3d30bc6d5c086adb1a4294227557fd102ae7a85e0fa8d9534cf1b1d1985",
+        "status": "DECLARED",
+        "payloadRefs": [
+          {
+            "artifact": "obligations",
+            "pointer": "/properties/foundation-terminal",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+            "role": "independent-property"
+          }
+        ],
+        "checkerRef": null,
+        "requires": []
+      },
+      {
+        "id": "93f0f06d4b9bae9fe79dc07fef16d651dea2439033e0c1ab407d3190f63e57a3",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROOF",
+        "schema": "fixed-resource-epoch-count/1",
+        "scopeRef": "1e78c3d30bc6d5c086adb1a4294227557fd102ae7a85e0fa8d9534cf1b1d1985",
+        "status": "PROVED_CONDITIONAL",
+        "payloadRefs": [
+          {
+            "artifact": "cpp-proof",
+            "pointer": "",
+            "sha256": "a2715a3dd768404bfac939c578086e25fb0a31ca8c9bc60009d092b2e78dbf18",
+            "role": "payload"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "cpp-proof-check",
+          "sha256": "5f8cee50798149c8641131e7b7ad7ccfb8ddc13f11222720f1ff3f54e9e7f2ef",
+          "id": "independent-local-induction-cpp",
+          "role": "proof"
+        },
+        "requires": [
+          "fc6d77b7b2556ccee6869b1e5d4e5d1075cb139ce98289e87ace6322406241fd",
+          "d11809ec749ed45468a39cef105fa76763af8e3b5d8094fe3fa55ef6dbca7cdb"
+        ]
+      },
+      {
+        "id": "39e962afde6be2d70e278b2fe9be7a697fb1b7db21ff965d46e1d289d313eb39",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROBE",
+        "schema": "isolated-native-observation/1",
+        "scopeRef": "1e78c3d30bc6d5c086adb1a4294227557fd102ae7a85e0fa8d9534cf1b1d1985",
+        "status": "OBSERVED_MATCH",
+        "payloadRefs": [
+          {
+            "artifact": "cpp-probe",
+            "pointer": "",
+            "sha256": "217949c1b36d5c5251dd78f6eaa81247ff7edcf79641db93de835f0cf813a682",
+            "role": "payload"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "cpp-proof-check",
+          "sha256": "5f8cee50798149c8641131e7b7ad7ccfb8ddc13f11222720f1ff3f54e9e7f2ef",
+          "id": "sealed-native-observation-checked-cpp",
+          "role": "probe"
+        },
+        "requires": [
+          "8dd078f6e98463737b014c08f948b15a54eff570a2f830834eb3d7d91a522886"
+        ]
+      },
+      {
+        "id": "6cd472be200891f53e238df0567c6506a5c6d6a38c6d561fc7f8645d868eb9c6",
+        "format": "sbs.certificate-node/1",
+        "kind": "SOURCE",
+        "schema": "qualified-scoped-source-relation/1",
+        "scopeRef": "db5daa6f0c0434c4dde615baac0a4f524587730fd38dd22a578d9d9e798832c9",
+        "status": "QUALIFIED",
+        "payloadRefs": [
+          {
+            "artifact": "warmup-source",
+            "pointer": "/cases/0/source",
+            "sha256": "f7b39a6680d179a7c8e90a6c5df2e239d55d6dc5571c59afa3b8da5707aed4de",
+            "role": "payload"
+          },
+          {
+            "artifact": "warmup-proof",
+            "pointer": "",
+            "sha256": "ade46d0b4a99d87d0a04fef5dda0399e22a726346a67a4d34ca2194b458904e7",
+            "role": "source qualification check receipt"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "warmup-source-check",
+          "sha256": "c764465ebdc3b7a18cebaaf73d6a817e80fabb7cd4db56042bc6973bed68314b",
+          "id": "accepted-source-adapter-warmup",
+          "role": "source"
+        },
+        "requires": []
+      },
+      {
+        "id": "2c90caa645f048ea903da46b9be6d6174555c8c111f59be4dff13c6366e15f93",
+        "format": "sbs.certificate-node/1",
+        "kind": "OBLIGATION",
+        "schema": "declared-region-terminal-query/1",
+        "scopeRef": "db5daa6f0c0434c4dde615baac0a4f524587730fd38dd22a578d9d9e798832c9",
+        "status": "DECLARED",
+        "payloadRefs": [
+          {
+            "artifact": "obligations",
+            "pointer": "/properties/warmup-distance",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+            "role": "independent-property"
+          },
+          {
+            "artifact": "warmup-source",
+            "pointer": "/cases/0/query",
+            "sha256": "f7b39a6680d179a7c8e90a6c5df2e239d55d6dc5571c59afa3b8da5707aed4de",
+            "role": "canonical-monitor/query"
+          }
+        ],
+        "checkerRef": null,
+        "requires": []
+      },
+      {
+        "id": "d9a999e49d8033526de3bae95d37f1bc7dc8554b1cd3ba5e8fcbb5b192f2e163",
+        "format": "sbs.certificate-node/1",
+        "kind": "SEMANTIC",
+        "schema": "exact-normalized-region-relation/1",
+        "scopeRef": "db5daa6f0c0434c4dde615baac0a4f524587730fd38dd22a578d9d9e798832c9",
+        "status": "EXACT",
+        "payloadRefs": [
+          {
+            "artifact": "warmup-source",
+            "pointer": "/cases/0/graph",
+            "sha256": "f7b39a6680d179a7c8e90a6c5df2e239d55d6dc5571c59afa3b8da5707aed4de",
+            "role": "payload"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "warmup-proof-check",
+          "sha256": "c764465ebdc3b7a18cebaaf73d6a817e80fabb7cd4db56042bc6973bed68314b",
+          "id": "source-monitor-closure-warmup",
+          "role": "semantic"
+        },
+        "requires": [
+          "6cd472be200891f53e238df0567c6506a5c6d6a38c6d561fc7f8645d868eb9c6",
+          "2c90caa645f048ea903da46b9be6d6174555c8c111f59be4dff13c6366e15f93"
+        ]
+      },
+      {
+        "id": "654fea71734570d6265f5cea0b292adcb55e819f1d80e5c6047ef5695ceadc8c",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROOF",
+        "schema": "exact-terminal-distance-pair-in-declared-model/1",
+        "scopeRef": "db5daa6f0c0434c4dde615baac0a4f524587730fd38dd22a578d9d9e798832c9",
+        "status": "PROVED_CONDITIONAL",
+        "payloadRefs": [
+          {
+            "artifact": "warmup-proof",
+            "pointer": "/checked/original",
+            "sha256": "ade46d0b4a99d87d0a04fef5dda0399e22a726346a67a4d34ca2194b458904e7",
+            "role": "payload"
+          },
+          {
+            "artifact": "warmup-source",
+            "pointer": "/cases/0/partitions",
+            "sha256": "f7b39a6680d179a7c8e90a6c5df2e239d55d6dc5571c59afa3b8da5707aed4de",
+            "role": "rank-lift evidence"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "warmup-proof-check",
+          "sha256": "c764465ebdc3b7a18cebaaf73d6a817e80fabb7cd4db56042bc6973bed68314b",
+          "id": "independent-rank-and-original-region-certificate-warmup",
+          "role": "proof"
+        },
+        "requires": [
+          "d9a999e49d8033526de3bae95d37f1bc7dc8554b1cd3ba5e8fcbb5b192f2e163",
+          "2c90caa645f048ea903da46b9be6d6174555c8c111f59be4dff13c6366e15f93"
+        ]
+      },
+      {
+        "id": "399e0dfdfe5ed54429122d56c1d59d19ac880fd125671cc5823035227a756d9a",
+        "format": "sbs.certificate-node/1",
+        "kind": "SOURCE",
+        "schema": "qualified-scoped-source-relation/1",
+        "scopeRef": "182299788ebdc305f363da4844bce8d4bab0965f505eeb9a7420c0f60b84dbc9",
+        "status": "QUALIFIED",
+        "payloadRefs": [
+          {
+            "artifact": "retry-source",
+            "pointer": "/evidenceMap/authority",
+            "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+            "role": "payload"
+          },
+          {
+            "artifact": "retry-proof",
+            "pointer": "",
+            "sha256": "a66a2ca5fa81ad9a07333f337642a400880d4c5009a2a60076fdcd35be2da0fd",
+            "role": "source qualification check receipt"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "retry-source-check",
+          "sha256": "11b67887158116ea3f4f8329ce198d33ef9c3385c9adadc07e83d8aba6f8633c",
+          "id": "accepted-source-adapter-retry",
+          "role": "source"
+        },
+        "requires": []
+      },
+      {
+        "id": "5c51463aaaa53d37992ca44b63197d427f4ae1da8b4332f743d7935e35e3c37c",
+        "format": "sbs.certificate-node/1",
+        "kind": "OBLIGATION",
+        "schema": "declared-region-terminal-query/1",
+        "scopeRef": "182299788ebdc305f363da4844bce8d4bab0965f505eeb9a7420c0f60b84dbc9",
+        "status": "DECLARED",
+        "payloadRefs": [
+          {
+            "artifact": "obligations",
+            "pointer": "/properties/retry-distance",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+            "role": "independent-property"
+          },
+          {
+            "artifact": "retry-source",
+            "pointer": "/evidenceMap/monitor",
+            "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+            "role": "canonical-monitor/query"
+          }
+        ],
+        "checkerRef": null,
+        "requires": []
+      },
+      {
+        "id": "d420aaf89cb80464f39ef42a03122e60e26d7ab2ab4a9a6d55cae0ee41084cc4",
+        "format": "sbs.certificate-node/1",
+        "kind": "SEMANTIC",
+        "schema": "exact-normalized-region-relation/1",
+        "scopeRef": "182299788ebdc305f363da4844bce8d4bab0965f505eeb9a7420c0f60b84dbc9",
+        "status": "EXACT",
+        "payloadRefs": [
+          {
+            "artifact": "retry-source",
+            "pointer": "/cases/0/graph",
+            "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+            "role": "payload"
+          },
+          {
+            "artifact": "retry-source",
+            "pointer": "/cases/0/controls",
+            "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+            "role": "explicit evidence loss or empty controls"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "retry-proof-check",
+          "sha256": "f0b7ed8e1ebb30a827132c4fa29e163ab094fde78a3619bfd1769c3d1c0246ee",
+          "id": "source-monitor-closure-retry",
+          "role": "semantic"
+        },
+        "requires": [
+          "399e0dfdfe5ed54429122d56c1d59d19ac880fd125671cc5823035227a756d9a",
+          "5c51463aaaa53d37992ca44b63197d427f4ae1da8b4332f743d7935e35e3c37c"
+        ]
+      },
+      {
+        "id": "add0a45be7d52d4458739ca9ece1179f27a203415e889cf3b1bc20a4e1e8b6ef",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROOF",
+        "schema": "exact-terminal-distance-pair-in-declared-model/1",
+        "scopeRef": "182299788ebdc305f363da4844bce8d4bab0965f505eeb9a7420c0f60b84dbc9",
+        "status": "PROVED_CONDITIONAL",
+        "payloadRefs": [
+          {
+            "artifact": "retry-proof",
+            "pointer": "/cases/0",
+            "sha256": "a66a2ca5fa81ad9a07333f337642a400880d4c5009a2a60076fdcd35be2da0fd",
+            "role": "payload"
+          },
+          {
+            "artifact": "retry-source",
+            "pointer": "/cases/0/parts",
+            "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+            "role": "rank-lift evidence"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "retry-proof-check",
+          "sha256": "f0b7ed8e1ebb30a827132c4fa29e163ab094fde78a3619bfd1769c3d1c0246ee",
+          "id": "independent-rank-and-original-region-certificate-retry",
+          "role": "proof"
+        },
+        "requires": [
+          "d420aaf89cb80464f39ef42a03122e60e26d7ab2ab4a9a6d55cae0ee41084cc4",
+          "5c51463aaaa53d37992ca44b63197d427f4ae1da8b4332f743d7935e35e3c37c"
+        ]
+      },
+      {
+        "id": "727e3b8149574928a91de1ab6fdd5eb3223e80f3b0dbd48ffc927f6396ee8ede",
+        "format": "sbs.certificate-node/1",
+        "kind": "SOURCE",
+        "schema": "qualified-scoped-source-relation/1",
+        "scopeRef": "db2008a935c288001bd58cce493ceefe9b680031750563f1911f2ffeea05ccf7",
+        "status": "QUALIFIED",
+        "payloadRefs": [
+          {
+            "artifact": "retry-source",
+            "pointer": "/evidenceMap/authority",
+            "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+            "role": "payload"
+          },
+          {
+            "artifact": "retry-proof",
+            "pointer": "",
+            "sha256": "a66a2ca5fa81ad9a07333f337642a400880d4c5009a2a60076fdcd35be2da0fd",
+            "role": "source qualification check receipt"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "retry-source-check",
+          "sha256": "11b67887158116ea3f4f8329ce198d33ef9c3385c9adadc07e83d8aba6f8633c",
+          "id": "accepted-source-adapter-retry",
+          "role": "source"
+        },
+        "requires": []
+      },
+      {
+        "id": "d0421c09e49d1f3c762088114a4f6f657ef1f913439f021d2907e6d447e568f8",
+        "format": "sbs.certificate-node/1",
+        "kind": "OBLIGATION",
+        "schema": "declared-region-terminal-query/1",
+        "scopeRef": "db2008a935c288001bd58cce493ceefe9b680031750563f1911f2ffeea05ccf7",
+        "status": "DECLARED",
+        "payloadRefs": [
+          {
+            "artifact": "obligations",
+            "pointer": "/properties/retry-distance",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+            "role": "independent-property"
+          },
+          {
+            "artifact": "retry-source",
+            "pointer": "/evidenceMap/monitor",
+            "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+            "role": "canonical-monitor/query"
+          }
+        ],
+        "checkerRef": null,
+        "requires": []
+      },
+      {
+        "id": "d04aa482dbe1fc5aa6d62c39df34065bdbff6c24f6e949550cddfb4f8ba4742c",
+        "format": "sbs.certificate-node/1",
+        "kind": "SEMANTIC",
+        "schema": "exact-normalized-region-relation/1",
+        "scopeRef": "db2008a935c288001bd58cce493ceefe9b680031750563f1911f2ffeea05ccf7",
+        "status": "EXACT",
+        "payloadRefs": [
+          {
+            "artifact": "retry-source",
+            "pointer": "/cases/2/graph",
+            "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+            "role": "payload"
+          },
+          {
+            "artifact": "retry-source",
+            "pointer": "/cases/2/controls",
+            "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+            "role": "explicit evidence loss or empty controls"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "retry-proof-check",
+          "sha256": "f0b7ed8e1ebb30a827132c4fa29e163ab094fde78a3619bfd1769c3d1c0246ee",
+          "id": "source-monitor-closure-retry",
+          "role": "semantic"
+        },
+        "requires": [
+          "727e3b8149574928a91de1ab6fdd5eb3223e80f3b0dbd48ffc927f6396ee8ede",
+          "d0421c09e49d1f3c762088114a4f6f657ef1f913439f021d2907e6d447e568f8"
+        ]
+      },
+      {
+        "id": "8a3fb8b1d691370f0df3fb1b0b73431c07e45c2920f400aed5441a8eb5dee269",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROOF",
+        "schema": "exact-terminal-distance-pair-in-declared-model/1",
+        "scopeRef": "db2008a935c288001bd58cce493ceefe9b680031750563f1911f2ffeea05ccf7",
+        "status": "PROVED_CONDITIONAL",
+        "payloadRefs": [
+          {
+            "artifact": "retry-proof",
+            "pointer": "/cases/2",
+            "sha256": "a66a2ca5fa81ad9a07333f337642a400880d4c5009a2a60076fdcd35be2da0fd",
+            "role": "payload"
+          },
+          {
+            "artifact": "retry-source",
+            "pointer": "/cases/2/parts",
+            "sha256": "0639bd343b777fff5c38d9eb9a5f5b8cef226ba70a58adbef2ab95fe0858fac7",
+            "role": "rank-lift evidence"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "retry-proof-check",
+          "sha256": "f0b7ed8e1ebb30a827132c4fa29e163ab094fde78a3619bfd1769c3d1c0246ee",
+          "id": "independent-rank-and-original-region-certificate-retry",
+          "role": "proof"
+        },
+        "requires": [
+          "d04aa482dbe1fc5aa6d62c39df34065bdbff6c24f6e949550cddfb4f8ba4742c",
+          "d0421c09e49d1f3c762088114a4f6f657ef1f913439f021d2907e6d447e568f8"
+        ]
+      },
+      {
+        "id": "e7371fa2addf35da038f047eb66dce079916b7b43cfafb2d7b312828acf65d2e",
+        "format": "sbs.certificate-node/1",
+        "kind": "SOURCE",
+        "schema": "qualified-scoped-source-relation/1",
+        "scopeRef": "586c057149c73b0daf2ad0674d94433fbf7d16b90f30ad750c46ffb131d51234",
+        "status": "QUALIFIED",
+        "payloadRefs": [
+          {
+            "artifact": "py-source",
+            "pointer": "/pins",
+            "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+            "role": "payload"
+          },
+          {
+            "artifact": "py-proof",
+            "pointer": "",
+            "sha256": "72117aaa3fa01eb4e72d6ea6e9cf62c56fbeb6a56b5266ee94dd433b024e3ade",
+            "role": "source qualification check receipt"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "py-source-check",
+          "sha256": "f12df4028f6379a44785a7877fb23839998ec57a4fe0f7966bbff0e379ecb403",
+          "id": "accepted-source-adapter-py",
+          "role": "source"
+        },
+        "requires": []
+      },
+      {
+        "id": "85fda6143d269165799ada4d5fba34342bbf8e4a4ef1947808d26be1a3a4b97e",
+        "format": "sbs.certificate-node/1",
+        "kind": "OBLIGATION",
+        "schema": "declared-region-terminal-query/1",
+        "scopeRef": "586c057149c73b0daf2ad0674d94433fbf7d16b90f30ad750c46ffb131d51234",
+        "status": "DECLARED",
+        "payloadRefs": [
+          {
+            "artifact": "obligations",
+            "pointer": "/properties/python-distance",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+            "role": "independent-property"
+          },
+          {
+            "artifact": "py-source",
+            "pointer": "/monitor",
+            "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+            "role": "canonical-monitor/query"
+          }
+        ],
+        "checkerRef": null,
+        "requires": []
+      },
+      {
+        "id": "9a15b3c9343b9740371ee93c9b3d6535d54d72551974adc1e28db2a640846b21",
+        "format": "sbs.certificate-node/1",
+        "kind": "SEMANTIC",
+        "schema": "exact-normalized-region-relation/1",
+        "scopeRef": "586c057149c73b0daf2ad0674d94433fbf7d16b90f30ad750c46ffb131d51234",
+        "status": "EXACT",
+        "payloadRefs": [
+          {
+            "artifact": "py-source",
+            "pointer": "/cases/0/graph",
+            "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+            "role": "payload"
+          },
+          {
+            "artifact": "py-source",
+            "pointer": "/cases/0/controls",
+            "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+            "role": "explicit evidence loss or empty controls"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "py-proof-check",
+          "sha256": "c6a4120c60a7e6113eba965d134728b1bea97c6a0063dfb6a62c25ac586f181c",
+          "id": "source-monitor-closure-py",
+          "role": "semantic"
+        },
+        "requires": [
+          "e7371fa2addf35da038f047eb66dce079916b7b43cfafb2d7b312828acf65d2e",
+          "85fda6143d269165799ada4d5fba34342bbf8e4a4ef1947808d26be1a3a4b97e"
+        ]
+      },
+      {
+        "id": "f08a39eab8b2d20e04084cbe2f391c7a3172de12dfe8f92e842edcefea7fc951",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROOF",
+        "schema": "exact-terminal-distance-pair-in-declared-model/1",
+        "scopeRef": "586c057149c73b0daf2ad0674d94433fbf7d16b90f30ad750c46ffb131d51234",
+        "status": "PROVED_CONDITIONAL",
+        "payloadRefs": [
+          {
+            "artifact": "py-proof",
+            "pointer": "/cases/0",
+            "sha256": "72117aaa3fa01eb4e72d6ea6e9cf62c56fbeb6a56b5266ee94dd433b024e3ade",
+            "role": "payload"
+          },
+          {
+            "artifact": "py-source",
+            "pointer": "/cases/0/parts",
+            "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+            "role": "rank-lift evidence"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "py-proof-check",
+          "sha256": "c6a4120c60a7e6113eba965d134728b1bea97c6a0063dfb6a62c25ac586f181c",
+          "id": "independent-rank-and-original-region-certificate-py",
+          "role": "proof"
+        },
+        "requires": [
+          "9a15b3c9343b9740371ee93c9b3d6535d54d72551974adc1e28db2a640846b21",
+          "85fda6143d269165799ada4d5fba34342bbf8e4a4ef1947808d26be1a3a4b97e"
+        ]
+      },
+      {
+        "id": "e265d9ddbacab84893e1832e29fbb69d205f27485bba4147e3f77627f8fb3deb",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROBE",
+        "schema": "isolated-cpython-controlled-observation/1",
+        "scopeRef": "586c057149c73b0daf2ad0674d94433fbf7d16b90f30ad750c46ffb131d51234",
+        "status": "OBSERVED_MATCH",
+        "payloadRefs": [
+          {
+            "artifact": "py-python",
+            "pointer": "",
+            "sha256": "09aa4cba510ceb25c8abaf377badb24392bd9f486f0531f826daa29167ce3c5a",
+            "role": "payload"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "py-proof-check",
+          "sha256": "c6a4120c60a7e6113eba965d134728b1bea97c6a0063dfb6a62c25ac586f181c",
+          "id": "qualified-stub-native-vs-equation",
+          "role": "probe"
+        },
+        "requires": [
+          "e7371fa2addf35da038f047eb66dce079916b7b43cfafb2d7b312828acf65d2e"
+        ]
+      },
+      {
+        "id": "c3d573f403189e5227a65ebe25c2965d0d815bdf77cb34dfc3d43568b257aec8",
+        "format": "sbs.certificate-node/1",
+        "kind": "SOURCE",
+        "schema": "qualified-scoped-source-relation/1",
+        "scopeRef": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+        "status": "QUALIFIED",
+        "payloadRefs": [
+          {
+            "artifact": "py-source",
+            "pointer": "/pins",
+            "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+            "role": "payload"
+          },
+          {
+            "artifact": "py-proof",
+            "pointer": "",
+            "sha256": "72117aaa3fa01eb4e72d6ea6e9cf62c56fbeb6a56b5266ee94dd433b024e3ade",
+            "role": "source qualification check receipt"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "py-source-check",
+          "sha256": "f12df4028f6379a44785a7877fb23839998ec57a4fe0f7966bbff0e379ecb403",
+          "id": "accepted-source-adapter-py",
+          "role": "source"
+        },
+        "requires": []
+      },
+      {
+        "id": "fe370468aeca54c24d2d25c9bef13880c5cb3851d50935b05c0a6a7ea760b8ae",
+        "format": "sbs.certificate-node/1",
+        "kind": "OBLIGATION",
+        "schema": "declared-region-terminal-query/1",
+        "scopeRef": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+        "status": "DECLARED",
+        "payloadRefs": [
+          {
+            "artifact": "obligations",
+            "pointer": "/properties/python-distance",
+            "sha256": "9a7d133b7b207c6185eb902a416320653c5678fe42cf8695445b7f6f7ddee325",
+            "role": "independent-property"
+          },
+          {
+            "artifact": "py-source",
+            "pointer": "/monitor",
+            "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+            "role": "canonical-monitor/query"
+          }
+        ],
+        "checkerRef": null,
+        "requires": []
+      },
+      {
+        "id": "42fe0a4aecc0a4f73b664c14c8761bc929a4d3440720df828c92a6aea18fbdac",
+        "format": "sbs.certificate-node/1",
+        "kind": "SEMANTIC",
+        "schema": "exact-normalized-region-relation/1",
+        "scopeRef": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+        "status": "EXACT",
+        "payloadRefs": [
+          {
+            "artifact": "py-source",
+            "pointer": "/cases/1/graph",
+            "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+            "role": "payload"
+          },
+          {
+            "artifact": "py-source",
+            "pointer": "/cases/1/controls",
+            "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+            "role": "explicit evidence loss or empty controls"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "py-proof-check",
+          "sha256": "c6a4120c60a7e6113eba965d134728b1bea97c6a0063dfb6a62c25ac586f181c",
+          "id": "source-monitor-closure-py",
+          "role": "semantic"
+        },
+        "requires": [
+          "c3d573f403189e5227a65ebe25c2965d0d815bdf77cb34dfc3d43568b257aec8",
+          "fe370468aeca54c24d2d25c9bef13880c5cb3851d50935b05c0a6a7ea760b8ae"
+        ]
+      },
+      {
+        "id": "4db03d68a37440a0ee328fd9df12bc8cda39518315fa5bdd650473c15ecda2a7",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROOF",
+        "schema": "exact-terminal-distance-pair-in-declared-model/1",
+        "scopeRef": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+        "status": "PROVED_CONDITIONAL",
+        "payloadRefs": [
+          {
+            "artifact": "py-proof",
+            "pointer": "/cases/1",
+            "sha256": "72117aaa3fa01eb4e72d6ea6e9cf62c56fbeb6a56b5266ee94dd433b024e3ade",
+            "role": "payload"
+          },
+          {
+            "artifact": "py-source",
+            "pointer": "/cases/1/parts",
+            "sha256": "7d4e3f6f723e2674b60d7bb9cac2ed0c6ed0d97a3a3352b43f75a4249351c576",
+            "role": "rank-lift evidence"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "py-proof-check",
+          "sha256": "c6a4120c60a7e6113eba965d134728b1bea97c6a0063dfb6a62c25ac586f181c",
+          "id": "independent-rank-and-original-region-certificate-py",
+          "role": "proof"
+        },
+        "requires": [
+          "42fe0a4aecc0a4f73b664c14c8761bc929a4d3440720df828c92a6aea18fbdac",
+          "fe370468aeca54c24d2d25c9bef13880c5cb3851d50935b05c0a6a7ea760b8ae"
+        ]
+      },
+      {
+        "id": "22e0efe12fe6273a2032a6bae8a05ecd4702b42013cb7af4698315b8d0dfd438",
+        "format": "sbs.certificate-node/1",
+        "kind": "PROBE",
+        "schema": "isolated-cpython-controlled-observation/1",
+        "scopeRef": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+        "status": "OBSERVED_MATCH",
+        "payloadRefs": [
+          {
+            "artifact": "py-python",
+            "pointer": "",
+            "sha256": "09aa4cba510ceb25c8abaf377badb24392bd9f486f0531f826daa29167ce3c5a",
+            "role": "payload"
+          }
+        ],
+        "checkerRef": {
+          "artifact": "py-proof-check",
+          "sha256": "c6a4120c60a7e6113eba965d134728b1bea97c6a0063dfb6a62c25ac586f181c",
+          "id": "qualified-stub-native-vs-equation",
+          "role": "probe"
+        },
+        "requires": [
+          "c3d573f403189e5227a65ebe25c2965d0d815bdf77cb34dfc3d43568b257aec8"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "name": "TS held-page local",
+        "scopeRef": "3a00c03a36c635cc4a431c424aece1242c7f6a78b9dda29e7c7b2c842ab4c12b",
+        "nodes": [
+          "341bb51f3241a66bda7214650ddec6bbedfa5e3e684fd515e8403365353a219d",
+          "1ccf5521ff705faff291112806543c94c4053cd515a64d459a05187758b139ad",
+          "b2647983b699f52e00bdd3f7eb8db56b238e4566337eaae214a2e94349e78437",
+          "19c4a78d3ce9366f934834ff1abaadebb53a317f3e6338717ae1c43e8a727fc2",
+          "96e6fef0a2ef893ea58bd349b83b031fc03bc728138a155bdd39a0cbc9fa8992",
+          "7e0195c9c6659bfd792e05b3c6383a5caba2230590c10c79add684be0c772e23"
+        ]
+      },
+      {
+        "name": "C++ coordinator slot local",
+        "scopeRef": "2f8ac7dd181d8157519cca9121c9b089ebfd0cd7e2b6e26bd600c8baca1b35fc",
+        "nodes": [
+          "ba6aaad1730c1aa04898b4e542c2afd37e6897e71e633d0240c8299cdfbe8fd2",
+          "21f7b9262ba76e27a27718d16474515cf655b4707ef4d863ab33b2362304d396",
+          "aad17a76e554e4a3ba9c46718d3a3baeee19eb81992b393e1a81ed0ef2b57650",
+          "71f6030c00af43b40b84e70233c4a62dfa67930dd40879fa9cae3ca3764a3432"
+        ]
+      },
+      {
+        "name": "Paint Mutex Option take",
+        "scopeRef": "3f2fe93f773de401ec1b0a78e05831bc26fe9a39b086577ea7fbc74f6dc3b2d8",
+        "nodes": [
+          "ff45528ed55300c0e265287941784f492d4bdbff6c1e15c3c7b8e2ee98c05702",
+          "54f503e6394c34c1050bb788caeb469a68251b956f817271503153fd2b30c2eb",
+          "d903b12d42a40b85848343f225a929ad329f8aaae5955024c0b434ddc9beec66",
+          "6f1c2bde4f4fba250fd99cc8e7e53470b0146b9790388a35db4871a4ffb4fd84",
+          "7ed7b32c7f210d70d1869c9335e968887418e69f144b376d3244b9d1e8c6e518"
+        ]
+      },
+      {
+        "name": "Shadow atomic terminal claim",
+        "scopeRef": "8ab35f2f682fd0277b3e08602039750fc409f65a8f14da6c90a836cb82ccf869",
+        "nodes": [
+          "a1da8a2828e8fb9a6c0f32067d3b592de68c4ea73e43293f596284edf1e9e570",
+          "a45560951fa6b9e368f5af64df2a83dca9d7674a259a0ddbbb3271ee6179033e",
+          "468de9a4f4c47fead7f5fb00977f67e420d7b9268ae06eb2510c614392f3215f",
+          "77b4dd7a4d527d849b19c764a796bbba7b1486be5151540be811d87034fe870c",
+          "a4fbcc5512fb65ac871c4f2a4faa52315281bdc593f02e9b5f94afad23672d46"
+        ]
+      },
+      {
+        "name": "Shadow serialized generation/job",
+        "scopeRef": "1e78c3d30bc6d5c086adb1a4294227557fd102ae7a85e0fa8d9534cf1b1d1985",
+        "nodes": [
+          "8dd078f6e98463737b014c08f948b15a54eff570a2f830834eb3d7d91a522886",
+          "fc6d77b7b2556ccee6869b1e5d4e5d1075cb139ce98289e87ace6322406241fd",
+          "d11809ec749ed45468a39cef105fa76763af8e3b5d8094fe3fa55ef6dbca7cdb",
+          "93f0f06d4b9bae9fe79dc07fef16d651dea2439033e0c1ab407d3190f63e57a3",
+          "39e962afde6be2d70e278b2fe9be7a697fb1b7db21ff965d46e1d289d313eb39"
+        ]
+      },
+      {
+        "name": "Shadow compiled one-check",
+        "scopeRef": "db5daa6f0c0434c4dde615baac0a4f524587730fd38dd22a578d9d9e798832c9",
+        "nodes": [
+          "6cd472be200891f53e238df0567c6506a5c6d6a38c6d561fc7f8645d868eb9c6",
+          "2c90caa645f048ea903da46b9be6d6174555c8c111f59be4dff13c6366e15f93",
+          "d9a999e49d8033526de3bae95d37f1bc7dc8554b1cd3ba5e8fcbb5b192f2e163",
+          "654fea71734570d6265f5cea0b292adcb55e819f1d80e5c6047ef5695ceadc8c"
+        ]
+      },
+      {
+        "name": "Shadow closed retry stub",
+        "scopeRef": "182299788ebdc305f363da4844bce8d4bab0965f505eeb9a7420c0f60b84dbc9",
+        "nodes": [
+          "399e0dfdfe5ed54429122d56c1d59d19ac880fd125671cc5823035227a756d9a",
+          "5c51463aaaa53d37992ca44b63197d427f4ae1da8b4332f743d7935e35e3c37c",
+          "d420aaf89cb80464f39ef42a03122e60e26d7ab2ab4a9a6d55cae0ee41084cc4",
+          "add0a45be7d52d4458739ca9ece1179f27a203415e889cf3b1bc20a4e1e8b6ef"
+        ]
+      },
+      {
+        "name": "Shadow open success prefix",
+        "scopeRef": "db2008a935c288001bd58cce493ceefe9b680031750563f1911f2ffeea05ccf7",
+        "nodes": [
+          "727e3b8149574928a91de1ab6fdd5eb3223e80f3b0dbd48ffc927f6396ee8ede",
+          "d0421c09e49d1f3c762088114a4f6f657ef1f913439f021d2907e6d447e568f8",
+          "d04aa482dbe1fc5aa6d62c39df34065bdbff6c24f6e949550cddfb4f8ba4742c",
+          "8a3fb8b1d691370f0df3fb1b0b73431c07e45c2920f400aed5441a8eb5dee269"
+        ]
+      },
+      {
+        "name": "Python partial cache original",
+        "scopeRef": "586c057149c73b0daf2ad0674d94433fbf7d16b90f30ad750c46ffb131d51234",
+        "nodes": [
+          "e7371fa2addf35da038f047eb66dce079916b7b43cfafb2d7b312828acf65d2e",
+          "85fda6143d269165799ada4d5fba34342bbf8e4a4ef1947808d26be1a3a4b97e",
+          "9a15b3c9343b9740371ee93c9b3d6535d54d72551974adc1e28db2a640846b21",
+          "f08a39eab8b2d20e04084cbe2f391c7a3172de12dfe8f92e842edcefea7fc951",
+          "e265d9ddbacab84893e1832e29fbb69d205f27485bba4147e3f77627f8fb3deb"
+        ]
+      },
+      {
+        "name": "Python open processor outcome",
+        "scopeRef": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+        "nodes": [
+          "c3d573f403189e5227a65ebe25c2965d0d815bdf77cb34dfc3d43568b257aec8",
+          "fe370468aeca54c24d2d25c9bef13880c5cb3851d50935b05c0a6a7ea760b8ae",
+          "42fe0a4aecc0a4f73b664c14c8761bc929a4d3440720df828c92a6aea18fbdac",
+          "4db03d68a37440a0ee328fd9df12bc8cda39518315fa5bdd650473c15ecda2a7",
+          "22e0efe12fe6273a2032a6bae8a05ecd4702b42013cb7af4698315b8d0dfd438"
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "groups": [
+      {
+        "name": "TS held-page local",
+        "scopeRef": "3a00c03a36c635cc4a431c424aece1242c7f6a78b9dda29e7c7b2c842ab4c12b",
+        "states": [
+          [
+            "SOURCE",
+            "QUALIFIED",
+            "stage23-archived-local-extraction/1"
+          ],
+          [
+            "SEMANTIC",
+            "APPLICABLE",
+            "sbs.recognition-local-premises/1"
+          ],
+          [
+            "OBLIGATION",
+            "DECLARED",
+            "declared-local-claim/1"
+          ],
+          [
+            "PROOF",
+            "PROVED_CONDITIONAL",
+            "recognition-conditional-local-claim/1"
+          ],
+          [
+            "OBLIGATION",
+            "DECLARED",
+            "declared-local-claim/1"
+          ],
+          [
+            "PROOF",
+            "UNKNOWN",
+            "recognition-conditional-local-claim/1"
+          ]
+        ]
+      },
+      {
+        "name": "C++ coordinator slot local",
+        "scopeRef": "2f8ac7dd181d8157519cca9121c9b089ebfd0cd7e2b6e26bd600c8baca1b35fc",
+        "states": [
+          [
+            "SOURCE",
+            "QUALIFIED",
+            "stage23-archived-local-extraction/1"
+          ],
+          [
+            "SEMANTIC",
+            "UNKNOWN",
+            "sbs.recognition-local-premises/1"
+          ],
+          [
+            "OBLIGATION",
+            "DECLARED",
+            "declared-local-claim/1"
+          ],
+          [
+            "PROOF",
+            "UNKNOWN",
+            "recognition-conditional-local-claim/1"
+          ]
+        ]
+      },
+      {
+        "name": "Paint Mutex Option take",
+        "scopeRef": "3f2fe93f773de401ec1b0a78e05831bc26fe9a39b086577ea7fbc74f6dc3b2d8",
+        "states": [
+          [
+            "SOURCE",
+            "QUALIFIED",
+            "sbs.epoch-linear-consumption-source/1"
+          ],
+          [
+            "SEMANTIC",
+            "EXACT",
+            "sbs.epoch-linear-consumption/1"
+          ],
+          [
+            "OBLIGATION",
+            "DECLARED",
+            "declared-event-count/1"
+          ],
+          [
+            "PROOF",
+            "PROVED_CONDITIONAL",
+            "fixed-resource-epoch-count/1"
+          ],
+          [
+            "PROBE",
+            "OBSERVED_MATCH",
+            "isolated-native-observation/1"
+          ]
+        ]
+      },
+      {
+        "name": "Shadow atomic terminal claim",
+        "scopeRef": "8ab35f2f682fd0277b3e08602039750fc409f65a8f14da6c90a836cb82ccf869",
+        "states": [
+          [
+            "SOURCE",
+            "QUALIFIED",
+            "sbs.monotone-cas-credit-source/1"
+          ],
+          [
+            "SEMANTIC",
+            "EXACT",
+            "sbs.monotone-cas-credit/1"
+          ],
+          [
+            "OBLIGATION",
+            "DECLARED",
+            "declared-event-count/1"
+          ],
+          [
+            "PROOF",
+            "PROVED_CONDITIONAL",
+            "fixed-resource-epoch-count/1"
+          ],
+          [
+            "PROBE",
+            "OBSERVED_MATCH",
+            "isolated-native-observation/1"
+          ]
+        ]
+      },
+      {
+        "name": "Shadow serialized generation/job",
+        "scopeRef": "1e78c3d30bc6d5c086adb1a4294227557fd102ae7a85e0fa8d9534cf1b1d1985",
+        "states": [
+          [
+            "SOURCE",
+            "QUALIFIED",
+            "sbs.serialized-generation-job-ledger-source/1"
+          ],
+          [
+            "SEMANTIC",
+            "EXACT",
+            "sbs.serialized-generation-job-ledger/1"
+          ],
+          [
+            "OBLIGATION",
+            "DECLARED",
+            "declared-event-count/1"
+          ],
+          [
+            "PROOF",
+            "PROVED_CONDITIONAL",
+            "fixed-resource-epoch-count/1"
+          ],
+          [
+            "PROBE",
+            "OBSERVED_MATCH",
+            "isolated-native-observation/1"
+          ]
+        ]
+      },
+      {
+        "name": "Shadow compiled one-check",
+        "scopeRef": "db5daa6f0c0434c4dde615baac0a4f524587730fd38dd22a578d9d9e798832c9",
+        "states": [
+          [
+            "SOURCE",
+            "QUALIFIED",
+            "qualified-scoped-source-relation/1"
+          ],
+          [
+            "OBLIGATION",
+            "DECLARED",
+            "declared-region-terminal-query/1"
+          ],
+          [
+            "SEMANTIC",
+            "EXACT",
+            "exact-normalized-region-relation/1"
+          ],
+          [
+            "PROOF",
+            "PROVED_CONDITIONAL",
+            "exact-terminal-distance-pair-in-declared-model/1"
+          ]
+        ]
+      },
+      {
+        "name": "Shadow closed retry stub",
+        "scopeRef": "182299788ebdc305f363da4844bce8d4bab0965f505eeb9a7420c0f60b84dbc9",
+        "states": [
+          [
+            "SOURCE",
+            "QUALIFIED",
+            "qualified-scoped-source-relation/1"
+          ],
+          [
+            "OBLIGATION",
+            "DECLARED",
+            "declared-region-terminal-query/1"
+          ],
+          [
+            "SEMANTIC",
+            "EXACT",
+            "exact-normalized-region-relation/1"
+          ],
+          [
+            "PROOF",
+            "PROVED_CONDITIONAL",
+            "exact-terminal-distance-pair-in-declared-model/1"
+          ]
+        ]
+      },
+      {
+        "name": "Shadow open success prefix",
+        "scopeRef": "db2008a935c288001bd58cce493ceefe9b680031750563f1911f2ffeea05ccf7",
+        "states": [
+          [
+            "SOURCE",
+            "QUALIFIED",
+            "qualified-scoped-source-relation/1"
+          ],
+          [
+            "OBLIGATION",
+            "DECLARED",
+            "declared-region-terminal-query/1"
+          ],
+          [
+            "SEMANTIC",
+            "EXACT",
+            "exact-normalized-region-relation/1"
+          ],
+          [
+            "PROOF",
+            "PROVED_CONDITIONAL",
+            "exact-terminal-distance-pair-in-declared-model/1"
+          ]
+        ]
+      },
+      {
+        "name": "Python partial cache original",
+        "scopeRef": "586c057149c73b0daf2ad0674d94433fbf7d16b90f30ad750c46ffb131d51234",
+        "states": [
+          [
+            "SOURCE",
+            "QUALIFIED",
+            "qualified-scoped-source-relation/1"
+          ],
+          [
+            "OBLIGATION",
+            "DECLARED",
+            "declared-region-terminal-query/1"
+          ],
+          [
+            "SEMANTIC",
+            "EXACT",
+            "exact-normalized-region-relation/1"
+          ],
+          [
+            "PROOF",
+            "PROVED_CONDITIONAL",
+            "exact-terminal-distance-pair-in-declared-model/1"
+          ],
+          [
+            "PROBE",
+            "OBSERVED_MATCH",
+            "isolated-cpython-controlled-observation/1"
+          ]
+        ]
+      },
+      {
+        "name": "Python open processor outcome",
+        "scopeRef": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+        "states": [
+          [
+            "SOURCE",
+            "QUALIFIED",
+            "qualified-scoped-source-relation/1"
+          ],
+          [
+            "OBLIGATION",
+            "DECLARED",
+            "declared-region-terminal-query/1"
+          ],
+          [
+            "SEMANTIC",
+            "EXACT",
+            "exact-normalized-region-relation/1"
+          ],
+          [
+            "PROOF",
+            "PROVED_CONDITIONAL",
+            "exact-terminal-distance-pair-in-declared-model/1"
+          ],
+          [
+            "PROBE",
+            "OBSERVED_MATCH",
+            "isolated-cpython-controlled-observation/1"
+          ]
+        ]
+      }
+    ],
+    "node_count": 47,
+    "negativeControls": [
+      "native probe substituted for semantic proof",
+      "CAS scope substituted into Paint proof",
+      "unknown local premise promoted to proved",
+      "nonexistent evidence selector",
+      "wrong checker version",
+      "proof for different monitor/source graph",
+      "observed numeric token substituted for subject identity"
+    ],
+    "invalidation": {
+      "paintSource": [
+        {
+          "id": "ff45528ed55300c0e265287941784f492d4bdbff6c1e15c3c7b8e2ee98c05702",
+          "kind": "SOURCE",
+          "schema": "sbs.epoch-linear-consumption-source/1"
+        },
+        {
+          "id": "54f503e6394c34c1050bb788caeb469a68251b956f817271503153fd2b30c2eb",
+          "kind": "SEMANTIC",
+          "schema": "sbs.epoch-linear-consumption/1"
+        },
+        {
+          "id": "6f1c2bde4f4fba250fd99cc8e7e53470b0146b9790388a35db4871a4ffb4fd84",
+          "kind": "PROOF",
+          "schema": "fixed-resource-epoch-count/1"
+        },
+        {
+          "id": "7ed7b32c7f210d70d1869c9335e968887418e69f144b376d3244b9d1e8c6e518",
+          "kind": "PROBE",
+          "schema": "isolated-native-observation/1"
+        }
+      ],
+      "paintProperty": [
+        {
+          "id": "d903b12d42a40b85848343f225a929ad329f8aaae5955024c0b434ddc9beec66",
+          "kind": "OBLIGATION",
+          "schema": "declared-event-count/1"
+        },
+        {
+          "id": "6f1c2bde4f4fba250fd99cc8e7e53470b0146b9790388a35db4871a4ffb4fd84",
+          "kind": "PROOF",
+          "schema": "fixed-resource-epoch-count/1"
+        }
+      ],
+      "retryMonitor": [
+        {
+          "id": "5c51463aaaa53d37992ca44b63197d427f4ae1da8b4332f743d7935e35e3c37c",
+          "kind": "OBLIGATION",
+          "schema": "declared-region-terminal-query/1"
+        },
+        {
+          "id": "d420aaf89cb80464f39ef42a03122e60e26d7ab2ab4a9a6d55cae0ee41084cc4",
+          "kind": "SEMANTIC",
+          "schema": "exact-normalized-region-relation/1"
+        },
+        {
+          "id": "add0a45be7d52d4458739ca9ece1179f27a203415e889cf3b1bc20a4e1e8b6ef",
+          "kind": "PROOF",
+          "schema": "exact-terminal-distance-pair-in-declared-model/1"
+        }
+      ]
+    },
+    "authority": "registered accepted/pinned receipt compatibility only; pure recognizer replay conditional on archived extraction; no fresh source/native validation"
+  }
+}

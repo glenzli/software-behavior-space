@@ -1,0 +1,25 @@
+{
+  "format": "sbs.requirement-batch/1",
+  "scopePremise": "finite isolated qualified lifecycle calls only; explicit trusted external scripts, no production worker concurrency or service occurrence; clean initial state_0; unit=action; maxH=100",
+  "properties": {
+    "retry-identity": {
+      "id": "retry-identity", "version": 1, "property": "BOUNDED_SAFETY", "unit": "action", "role": "same canonical identity rejected after partial cache publication", "initial": ["state_0"],
+      "forbidden": ["and", ["eq", ["read", "outcome", "kind"], ["lit", "source-throw"]], ["eq", ["read", "outcome", "reason"], ["lit", "RuntimeError:media_model_identity_changed"]], ["eq", ["read", "before", "PROCESSOR"], ["lit", null]], ["eq", ["read", "before", "MODEL_PATH"], ["lit", null]], ["eq", ["read","before","MODEL","id"], ["array", ["read","choices","resolve",0,"value"]]]],
+      "meaning": "within H admitted request invocations from empty, no retry of same canonical identity is rejected by this guard after model-only partial publication; alternate identity refusal not forbidden"
+    },
+    "return-identity": {
+      "id": "return-identity", "version": 1, "property": "BOUNDED_SAFETY", "unit": "action", "role": "returned engine identity differs from requested detection and recognition identity", "initial": ["state_0"],
+      "forbidden": ["and", ["eq", ["read","outcome","kind"], ["lit","return"]], ["ne", ["read","outcome","value","id"], ["array", ["read","params","detection_model"], ["read","params","recognition_model"]]]],
+      "meaning": "within H admitted request invocations from empty, never return an engine with the wrong declared synthetic identity"
+    }
+  },
+  "requests": [
+    {"id":"embed-h1","case":"embedding","property":"retry-identity","H":1},
+    {"id":"embed-h2","case":"embedding","property":"retry-identity","H":2},
+    {"id":"embed-open-h1","case":"embedding-open","property":"retry-identity","H":1},
+    {"id":"embed-private-repair-h2","case":"embedding-private-repair","property":"retry-identity","H":2},
+    {"id":"ocr-h3","case":"ocr","property":"return-identity","H":3},
+    {"id":"ocr-open-h3","case":"ocr-open","property":"return-identity","H":3},
+    {"id":"ocr-private-mutation-h3","case":"ocr-private-mutation","property":"return-identity","H":3}
+  ]
+}

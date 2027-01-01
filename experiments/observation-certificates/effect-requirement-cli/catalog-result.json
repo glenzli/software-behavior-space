@@ -1,0 +1,528 @@
+{
+  "format": "sbs.effect-catalog/1",
+  "authority": {
+    "manifestSha256": "e1bdf52a282e55f33884d333e628d46bb046bc4562eab6dc2801cd19d7563af6",
+    "bundleSha256": "02a09ce28c004623eaef2f7c0303596af670291dacd51319a41b2c127c27abdd",
+    "replaySha256": "7ff3f35322b90ccf046d789e653851e91b4ef1ae5988f654b13cb19e2b52e7bd"
+  },
+  "cases": [
+    {
+      "caseId": "paint-original",
+      "source": {
+        "sourceReceipt": "bf87f8c102db940d8f28c9cbe77df736a0a865be3f6704f888929af67a2ad796",
+        "sourceRevision": "6f740969ae0c6188e6845a9d62995f7890981669",
+        "sourcePath": "src-tauri/src/recovery.rs",
+        "sourceSha256": "eac2405df23cf1240ed5f7d0c7e4250ebf577c9db61b5a4e70816b5e736b356d",
+        "headerSha256": null,
+        "sourceSpanSha256": "d4b9a7647d7ac6235a17e7926c919f991014162762e9ae15c86097d5c5ab180b",
+        "astSha256": "7d3511eaa5472fefa0e6ec94c46d2303cf06581b8310e8fdb81790744dd97666",
+        "manifestSha256": "4798dde562c79fda2c03887a06033b7e251ff6acf92d0207604536d57f6f5f17"
+      },
+      "scopeRef": "77f44d827872151879cba662ebc8f0d868259e316f815439ad429436b9cbc5b9",
+      "scope": {
+        "sameActualResource": true,
+        "oneGrantEpoch": true,
+        "noRegrant": true,
+        "noOutsideWrites": true,
+        "execution": "lexical-native-mutex",
+        "primitiveSemantics": "std-mutex-option",
+        "identity": "current-numeric-ticket",
+        "hiddenIdentityQualified": false,
+        "downstreamBridge": null
+      },
+      "effectSchema": "mutex-optional-consume-fixed-epoch/1",
+      "supportedRole": {
+        "unit": "call",
+        "role": "success_take",
+        "keys": "current-numeric-ticket-admission",
+        "frame": "actual-rejection-store-frame"
+      },
+      "localObligations": {
+        "fixed-epoch-linear-consumption": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "f3da9b9d699006d9090fc5bc79a8a23b78af426889330e774f19e5d5d703cb4b",
+          "obligationRef": "0722bfd3be9dfcbe5bfbd4e32da59e35749d39ec18ff635751d2c84148425005",
+          "statement": "For a fixed resource epoch, each finite admitted history has at most one successful consuming event. Initial credit 0/1, no fresh grant."
+        },
+        "current-numeric-ticket-admission": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "c671e7ebb775b6d95d14c3acaa52ea2973fd39cdce06fcd98d424c77d18f56fb",
+          "obligationRef": "f208d721a9d52604ba97b3c2a9915032a4b83ba082ae1ad4f2d2e4b22242ecdc",
+          "statement": "Normal acquisition, engaged slot and exact current numeric ticket are equivalent to a successful take."
+        },
+        "actual-rejection-store-frame": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "10d47aa599d3c78b58f041f66e1447203f1880f40acef8ef793d873eb581b17c",
+          "obligationRef": "42f9240897065a949de4617992c3e31aed5c36def88968c30208cfac074202a4",
+          "statement": "Actual rejection leaves scoped optional store unchanged."
+        },
+        "hidden-cross-epoch-identity": {
+          "status": "UNKNOWN",
+          "proofReceipt": "c6fc3cb389b79b9e6fc793e01fc464d1b15194195c7684ece7230c063a75890e",
+          "obligationRef": "55087b8dfc1123809da82f482c0bb359c095c20bd44a4054b6c2b37593cb058b",
+          "statement": "Observed numeric keys authorize the same hidden owner/lifetime/job across all admitted lifetimes."
+        },
+        "downstream-external-effect": {
+          "status": "UNKNOWN",
+          "proofReceipt": "a6e5481c2f1afd59932b5a749eb35d1dbdaa85c0d329b074a2088fff1bc4eb9b",
+          "obligationRef": "31ac444eaa494149233506b41b24085c22bc6ee7315cf3894bcb24b8bf4a7828",
+          "statement": "A local consume/claim causally warrants the required actual external effect receipt."
+        },
+        "progress-fairness-global-schedule": {
+          "status": "UNKNOWN",
+          "proofReceipt": "f9d33eda75e5a5456af601cf2091e6ebc1b80598fbcf4f1a9dee57d1f8a38cb0",
+          "obligationRef": "de85736d93a6fdcc701303c1a6a03255350a403df1e4a1b2bd774f34becec11e",
+          "statement": "Local finite-safety proof warrants global liveness or whole-product execution."
+        }
+      }
+    },
+    {
+      "caseId": "paint-mutant",
+      "source": {
+        "sourceReceipt": "96d83ae08442f3c3951dd0e48c589ba88f9d4657630670ab0655e06f012d84b6",
+        "sourceRevision": "6f740969ae0c6188e6845a9d62995f7890981669",
+        "sourcePath": "src-tauri/src/recovery.rs",
+        "sourceSha256": "9b090ff5e8a54e8f140d675e7bac3e638c9854b8598455280f6f1a53f9b13f6f",
+        "headerSha256": null,
+        "sourceSpanSha256": "24ba50201bd0dd135a6654b72ea9b160914da1b784f91b1d92e9c07c476038bc",
+        "astSha256": "2d945b304b493f789617f2f4104287f6b4a273d5a20b0d0b10779813447ccbc0",
+        "manifestSha256": "4798dde562c79fda2c03887a06033b7e251ff6acf92d0207604536d57f6f5f17"
+      },
+      "scopeRef": "77f44d827872151879cba662ebc8f0d868259e316f815439ad429436b9cbc5b9",
+      "scope": {
+        "sameActualResource": true,
+        "oneGrantEpoch": true,
+        "noRegrant": true,
+        "noOutsideWrites": true,
+        "execution": "lexical-native-mutex",
+        "primitiveSemantics": "std-mutex-option",
+        "identity": "current-numeric-ticket",
+        "hiddenIdentityQualified": false,
+        "downstreamBridge": null
+      },
+      "effectSchema": "mutex-optional-consume-fixed-epoch/1",
+      "supportedRole": {
+        "unit": "call",
+        "role": "success_take",
+        "keys": "current-numeric-ticket-admission",
+        "frame": "actual-rejection-store-frame"
+      },
+      "localObligations": {
+        "fixed-epoch-linear-consumption": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "5408755f23e46f0c232cd19dd32d4351c5da8da15eeafda87e2dfb05cb5a0110",
+          "obligationRef": "0722bfd3be9dfcbe5bfbd4e32da59e35749d39ec18ff635751d2c84148425005",
+          "statement": "For a fixed resource epoch, each finite admitted history has at most one successful consuming event. Initial credit 0/1, no fresh grant."
+        },
+        "current-numeric-ticket-admission": {
+          "status": "REFUTED",
+          "proofReceipt": "f33c20501bbe7b16401d84dd8eb4d8e47a84c4a4ef1f1fea571114bd7e291049",
+          "obligationRef": "f208d721a9d52604ba97b3c2a9915032a4b83ba082ae1ad4f2d2e4b22242ecdc",
+          "statement": "Normal acquisition, engaged slot and exact current numeric ticket are equivalent to a successful take."
+        },
+        "actual-rejection-store-frame": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "df39db6414140a7401a9b32ac81ac99cb014b27be155de771c0e2083bf32372d",
+          "obligationRef": "42f9240897065a949de4617992c3e31aed5c36def88968c30208cfac074202a4",
+          "statement": "Actual rejection leaves scoped optional store unchanged."
+        },
+        "hidden-cross-epoch-identity": {
+          "status": "UNKNOWN",
+          "proofReceipt": "a95b6141b0d1af32266ae78960a99a9098d21541c7100388c01eff4765e40797",
+          "obligationRef": "55087b8dfc1123809da82f482c0bb359c095c20bd44a4054b6c2b37593cb058b",
+          "statement": "Observed numeric keys authorize the same hidden owner/lifetime/job across all admitted lifetimes."
+        },
+        "downstream-external-effect": {
+          "status": "UNKNOWN",
+          "proofReceipt": "471cdb0c28e28b6c8f6c77263b5cdc60ee7bdcfa957a4b1f4e802608d2ebe56a",
+          "obligationRef": "31ac444eaa494149233506b41b24085c22bc6ee7315cf3894bcb24b8bf4a7828",
+          "statement": "A local consume/claim causally warrants the required actual external effect receipt."
+        },
+        "progress-fairness-global-schedule": {
+          "status": "UNKNOWN",
+          "proofReceipt": "e36845e86a444b4c1be833f267726fc651892e02506d044715470537ea5c4e44",
+          "obligationRef": "de85736d93a6fdcc701303c1a6a03255350a403df1e4a1b2bd774f34becec11e",
+          "statement": "Local finite-safety proof warrants global liveness or whole-product execution."
+        }
+      }
+    },
+    {
+      "caseId": "paint-unsupported",
+      "source": {
+        "sourceReceipt": "705dc0f1b75c1061812850c9b55f3045ef04c728eba7c3b0ae2f196777ed65bc",
+        "sourceRevision": "6f740969ae0c6188e6845a9d62995f7890981669",
+        "sourcePath": "src-tauri/src/recovery.rs",
+        "sourceSha256": "eac2405df23cf1240ed5f7d0c7e4250ebf577c9db61b5a4e70816b5e736b356d",
+        "headerSha256": null,
+        "sourceSpanSha256": null,
+        "astSha256": "ac2b6b33aa0a23249d06f9b354f3f6ef1e6535564d57a925b8f1533f94b98bb6",
+        "manifestSha256": "4798dde562c79fda2c03887a06033b7e251ff6acf92d0207604536d57f6f5f17"
+      },
+      "scopeRef": "d73e111feeed43572fd914a8b3aee772d971320c415f7b69d0c3f25101cad6c5",
+      "scope": {
+        "domain": "unqualified-source",
+        "externalEffect": false
+      },
+      "effectSchema": null,
+      "supportedRole": null,
+      "localObligations": {
+        "supported-effect-schema": {
+          "status": "UNKNOWN",
+          "proofReceipt": "e923de9e3e16be0cff8cc3bbe7ef03e59be32361a37430dd97f16285d3636c48",
+          "obligationRef": "ce5e033babfb8a18f753ae777248516ae6a54c04d9d17ba8571a1f1345fb0756",
+          "statement": "A supported effect schema with all required source evidence exists."
+        }
+      }
+    },
+    {
+      "caseId": "cas-original",
+      "source": {
+        "sourceReceipt": "cc7757be29aa393d6bf1a2af63da4e4ba87afbdab93e4aa92e7952bb8aa2bdf1",
+        "sourceRevision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+        "sourcePath": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+        "sourceSha256": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+        "headerSha256": null,
+        "sourceSpanSha256": "c13b1b7df49ae96854b9b43c58e78547586a2408523079f99dd2ee7698609ce8",
+        "astSha256": "61149fd16a68c648fab26c18f25c0434df3ec0359811521c794939f8234aa6f5",
+        "manifestSha256": "05f9b39f482c8404c222942d4fd8a89986b9964efcf5a79417b5c55520c68195"
+      },
+      "scopeRef": "67d1b04c409cb2ba67365296f238c6c4c12877f878bbdfc55578dd8025d6ec78",
+      "scope": {
+        "sameActualResource": true,
+        "oneGrantEpoch": true,
+        "noRegrant": true,
+        "noOutsideWrites": true,
+        "execution": "native-strong-cas-lineage",
+        "primitiveSemantics": "std-atomic-coherence",
+        "identity": "actual-allocation-not-token",
+        "hiddenIdentityQualified": false,
+        "downstreamBridge": null
+      },
+      "effectSchema": "atomic-monotone-terminal-claim-lineage/1",
+      "supportedRole": {
+        "unit": "microstep",
+        "role": "successful terminal CAS",
+        "priorCancel": "prior-cancellation-no-completed-claim"
+      },
+      "localObligations": {
+        "fixed-epoch-linear-consumption": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "cf034fead6df4dc974a87d5a6c042881370bd829614168d0c91d8134ebc36242",
+          "obligationRef": "d5c8c98f752c01fa780fdbffae172735d86df976ec15ddb54d69daea4019c838",
+          "statement": "For a fixed resource epoch, each finite admitted history has at most one successful consuming event. Initial credit 0/1, no fresh grant."
+        },
+        "prior-cancellation-no-completed-claim": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "6a2e27dc03ef0141ec9f7a1778e0ac11746a5281adeebc378ec63191dbeed814",
+          "obligationRef": "d1db8eecb1b845f2564e49ccf7fdbe24777dffa9b010aa3ff800c571894f3668",
+          "statement": "On the same atomic object, after successful cancellation CAS linearizes first, no later terminal success reports Completed."
+        },
+        "hidden-cross-epoch-identity": {
+          "status": "UNKNOWN",
+          "proofReceipt": "23b864f7ea9b0ec8dd6229b1543ea78db1d62adc593544dcb3874b0ab0bc4ce1",
+          "obligationRef": "dfcbbdff9a056be50e2973c86969f2a49819d0aabc9bbf96368fac768c35a7ef",
+          "statement": "Observed numeric keys authorize the same hidden owner/lifetime/job across all admitted lifetimes."
+        },
+        "downstream-external-effect": {
+          "status": "UNKNOWN",
+          "proofReceipt": "356fdb919291602c4d9fea21c2cdfaef9e0e7d8f32c242fa54264b87d69a8436",
+          "obligationRef": "347949d1f61916c6e20b5823033d7373b3890830877208a47ae83043127da5a1",
+          "statement": "A local consume/claim causally warrants the required actual external effect receipt."
+        },
+        "progress-fairness-global-schedule": {
+          "status": "UNKNOWN",
+          "proofReceipt": "b44d10eddf8bbfe1ce43a1a5947199b585b04d0c92229b6a85c10ad368ffb6e4",
+          "obligationRef": "963403eda71394e461b03117e290cb24e2cdad8b6730cc45f8dbe3d38c207500",
+          "statement": "Local finite-safety proof warrants global liveness or whole-product execution."
+        }
+      }
+    },
+    {
+      "caseId": "cas-mutant",
+      "source": {
+        "sourceReceipt": "0900229401eabe05c4a24b9110753662a0a7cef0a2defb59dda79c1e6e8375a6",
+        "sourceRevision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+        "sourcePath": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+        "sourceSha256": "9db6fe7657fa56b71566542baf1efe1a3bd4b489df4b70a3ae5e15085a464660",
+        "headerSha256": null,
+        "sourceSpanSha256": "3f107dbe59f9c39b9439da765f89663627d860f7552549bcab0ff239336e3b30",
+        "astSha256": "3a8408c0da04a3a481a98843347eb3f45884321f95957da7f63e56e654571e09",
+        "manifestSha256": "05f9b39f482c8404c222942d4fd8a89986b9964efcf5a79417b5c55520c68195"
+      },
+      "scopeRef": "67d1b04c409cb2ba67365296f238c6c4c12877f878bbdfc55578dd8025d6ec78",
+      "scope": {
+        "sameActualResource": true,
+        "oneGrantEpoch": true,
+        "noRegrant": true,
+        "noOutsideWrites": true,
+        "execution": "native-strong-cas-lineage",
+        "primitiveSemantics": "std-atomic-coherence",
+        "identity": "actual-allocation-not-token",
+        "hiddenIdentityQualified": false,
+        "downstreamBridge": null
+      },
+      "effectSchema": "atomic-monotone-terminal-claim-lineage/1",
+      "supportedRole": {
+        "unit": "microstep",
+        "role": "successful terminal CAS",
+        "priorCancel": "prior-cancellation-no-completed-claim"
+      },
+      "localObligations": {
+        "fixed-epoch-linear-consumption": {
+          "status": "REFUTED",
+          "proofReceipt": "684a75059748e8757e9c0e5bf5e72562d38cf13ac68f6e78ef25b1f491362d24",
+          "obligationRef": "d5c8c98f752c01fa780fdbffae172735d86df976ec15ddb54d69daea4019c838",
+          "statement": "For a fixed resource epoch, each finite admitted history has at most one successful consuming event. Initial credit 0/1, no fresh grant."
+        },
+        "prior-cancellation-no-completed-claim": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "a324bc2c4aa3406098e7791bf7086a4976cad289aac76f7a408310820e59faab",
+          "obligationRef": "d1db8eecb1b845f2564e49ccf7fdbe24777dffa9b010aa3ff800c571894f3668",
+          "statement": "On the same atomic object, after successful cancellation CAS linearizes first, no later terminal success reports Completed."
+        },
+        "hidden-cross-epoch-identity": {
+          "status": "UNKNOWN",
+          "proofReceipt": "3e0f21f676fd53b2205851107a92c10d9e346b1618cc375dfdebc3a0c20bad2e",
+          "obligationRef": "dfcbbdff9a056be50e2973c86969f2a49819d0aabc9bbf96368fac768c35a7ef",
+          "statement": "Observed numeric keys authorize the same hidden owner/lifetime/job across all admitted lifetimes."
+        },
+        "downstream-external-effect": {
+          "status": "UNKNOWN",
+          "proofReceipt": "0cc85c57b3a5e0fa4bbc8380c7233db50a9b22f8067a38aed2aee3987fabfd84",
+          "obligationRef": "347949d1f61916c6e20b5823033d7373b3890830877208a47ae83043127da5a1",
+          "statement": "A local consume/claim causally warrants the required actual external effect receipt."
+        },
+        "progress-fairness-global-schedule": {
+          "status": "UNKNOWN",
+          "proofReceipt": "93df23d20136c68f713d1f224067a3e659fa3884c36275eea0b4278d44136c35",
+          "obligationRef": "963403eda71394e461b03117e290cb24e2cdad8b6730cc45f8dbe3d38c207500",
+          "statement": "Local finite-safety proof warrants global liveness or whole-product execution."
+        }
+      }
+    },
+    {
+      "caseId": "cas-unsupported",
+      "source": {
+        "sourceReceipt": "330e21483063cba497648ee61e685632097090da74496104d793448073e07156",
+        "sourceRevision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+        "sourcePath": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+        "sourceSha256": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+        "headerSha256": null,
+        "sourceSpanSha256": null,
+        "astSha256": "5e1c0b873c104ea0866b06751d0158a1ca60af492013c7c306e61a6698a9e524",
+        "manifestSha256": "05f9b39f482c8404c222942d4fd8a89986b9964efcf5a79417b5c55520c68195"
+      },
+      "scopeRef": "d73e111feeed43572fd914a8b3aee772d971320c415f7b69d0c3f25101cad6c5",
+      "scope": {
+        "domain": "unqualified-source",
+        "externalEffect": false
+      },
+      "effectSchema": null,
+      "supportedRole": null,
+      "localObligations": {
+        "supported-effect-schema": {
+          "status": "UNKNOWN",
+          "proofReceipt": "7805b31a40501f0e07f6e934d305799d8d2cee89399451fe896d5377c62e5142",
+          "obligationRef": "ce5e033babfb8a18f753ae777248516ae6a54c04d9d17ba8571a1f1345fb0756",
+          "statement": "A supported effect schema with all required source evidence exists."
+        }
+      }
+    },
+    {
+      "caseId": "cpp-original",
+      "source": {
+        "sourceReceipt": "f03ffa58444ac8b21b14660e83afcf220a5cc4775e1195092a47ee2868812881",
+        "sourceRevision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+        "sourcePath": "apps/desktop/src/edit_raw_foundation_state.cpp",
+        "sourceSha256": "2cbe6eb9276e32c950971cb25eeae45920aa3664a100c18aad8afe4f67a0d652",
+        "headerSha256": "389cdc990e49fe91fe92ab6cce2e60309f5e3eec71b347756a92f30666a8cbe8",
+        "sourceSpanSha256": "20207def2ca31bb25884a2403a919c04437e49fd2cfae5bc9d5b4e541ca3c71e",
+        "astSha256": "66005365614b7dfd786b9b2def2fc629c15311b71c5749d3f48ac8641603487e",
+        "manifestSha256": "1469c19b11801feacfe44f479979548dbf9f73dcd1ec04b1966d7a880663b0d4"
+      },
+      "scopeRef": "25691f238c945b824c9b046561fc118690059d5015dee271f19eaad8bc281bc0",
+      "scope": {
+        "sameActualResource": true,
+        "oneGrantEpoch": true,
+        "noRegrant": true,
+        "noOutsideWrites": true,
+        "execution": "serialized-owner",
+        "primitiveSemantics": "cxx-optional-short-circuit-max",
+        "identity": "current-numeric-pair",
+        "hiddenIdentityQualified": false,
+        "downstreamBridge": null
+      },
+      "effectSchema": "serialized-generation-token-status-epoch/1",
+      "supportedRole": {
+        "unit": "call",
+        "role": "terminal-or-fail consumption",
+        "keys": "current-numeric-generation-ticket-admission",
+        "frame": "intended-stale-full-frame",
+        "progress": "accepted-progress-sticky",
+        "actualRejectFrame": "actual-rejection-full-frame"
+      },
+      "localObligations": {
+        "fixed-epoch-linear-consumption": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "c3f4dbe17e8359be2f184724e1971c23313e6c148bdde418ed52f0b5e0cd712c",
+          "obligationRef": "b3947aab29b52d632fee40da3f17421e141a7990756d3f37c0b74b32db539b3f",
+          "statement": "For a fixed resource epoch, each finite admitted history has at most one successful consuming event. Initial credit 0/1, no fresh grant."
+        },
+        "current-numeric-generation-ticket-admission": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "f6325104af6fdcd26d669155daeb149550792b2f16b1c2f58d9fc4e9f94ffb61",
+          "obligationRef": "d69d51597945ad30a88362c6517a6d562b3367f615d4bab69785b822c8e78a40",
+          "statement": "Valid status or fail acceptance is exactly the declared current numeric comparison and occupancy/active/phase gate."
+        },
+        "intended-stale-full-frame": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "4b127c12a9332558cbee6808eb11fd761f4de08e68ba16856a46ecb4ddaecde8",
+          "obligationRef": "909208235bb2f1597e004263d970533230760f439cf785ff8811a2fa5f817f4d",
+          "statement": "A declared stale generation/token/phase or absent/inactive request leaves all scoped fields unchanged."
+        },
+        "actual-rejection-full-frame": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "9909322b218f5d899221c786399cbb81ccf33ae24d53d378dd07d6291275e95b",
+          "obligationRef": "9230026a9252595229dbe406ab9efdda18e9b7d91b02ec783a90aebfd4e7c704",
+          "statement": "Every actual rejected branch leaves all scoped fields unchanged."
+        },
+        "accepted-progress-sticky": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "0125fcd719aa0964e56ed212a628c29ee75fe2ca60416d5518db06578b27b954",
+          "obligationRef": "dcaa777f6626ae756fe2da0c25a4c812ed841c2f29e838186b6132abe6be5e88",
+          "statement": "For admitted status, exact u16 max progress and sticky cancellation/ready fields; no cross-epoch guarantee."
+        },
+        "hidden-cross-epoch-identity": {
+          "status": "UNKNOWN",
+          "proofReceipt": "7f40b3373a4aa2f28748756aed3376fbe3a02b290e766b98402806d18282fcab",
+          "obligationRef": "0e64f5b375d6769a0664797a0c0639347f06017c43a057de39fe87e06fcd063c",
+          "statement": "Observed numeric keys authorize the same hidden owner/lifetime/job across all admitted lifetimes."
+        },
+        "downstream-external-effect": {
+          "status": "UNKNOWN",
+          "proofReceipt": "f43ace232123d76c2318959320d222dac59d9646a5098c261fd30053277e23fa",
+          "obligationRef": "b7cb18f31035a3356d459928074f85b6cc6d2158fd828a5dc4dcfedcb972ede9",
+          "statement": "A local consume/claim causally warrants the required actual external effect receipt."
+        },
+        "progress-fairness-global-schedule": {
+          "status": "UNKNOWN",
+          "proofReceipt": "3e2265d6aabcd1ded350cb2709329090c4a2fff173ad4bf243ce968867456f07",
+          "obligationRef": "072a49ec6153a5c3f45a5b340bf0a28f638223135d3103b51db75cd39c61d16f",
+          "statement": "Local finite-safety proof warrants global liveness or whole-product execution."
+        }
+      }
+    },
+    {
+      "caseId": "cpp-mutant",
+      "source": {
+        "sourceReceipt": "e67fad20e12f4f51fbfeffd48a369e6bff65b496a5cc2e099e808b274c29d505",
+        "sourceRevision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+        "sourcePath": "apps/desktop/src/edit_raw_foundation_state.cpp",
+        "sourceSha256": "ec9b613d02b84b68f373c75ed7bd430eb01fbd395640a67489457b36906c81c4",
+        "headerSha256": "389cdc990e49fe91fe92ab6cce2e60309f5e3eec71b347756a92f30666a8cbe8",
+        "sourceSpanSha256": "e17af9a6b91d268a18f5ec4cafe66533b093e1b829f42ceaef2d050028e0f2f2",
+        "astSha256": "66005365614b7dfd786b9b2def2fc629c15311b71c5749d3f48ac8641603487e",
+        "manifestSha256": "1469c19b11801feacfe44f479979548dbf9f73dcd1ec04b1966d7a880663b0d4"
+      },
+      "scopeRef": "25691f238c945b824c9b046561fc118690059d5015dee271f19eaad8bc281bc0",
+      "scope": {
+        "sameActualResource": true,
+        "oneGrantEpoch": true,
+        "noRegrant": true,
+        "noOutsideWrites": true,
+        "execution": "serialized-owner",
+        "primitiveSemantics": "cxx-optional-short-circuit-max",
+        "identity": "current-numeric-pair",
+        "hiddenIdentityQualified": false,
+        "downstreamBridge": null
+      },
+      "effectSchema": "serialized-generation-token-status-epoch/1",
+      "supportedRole": {
+        "unit": "call",
+        "role": "terminal-or-fail consumption",
+        "keys": "current-numeric-generation-ticket-admission",
+        "frame": "intended-stale-full-frame",
+        "progress": "accepted-progress-sticky",
+        "actualRejectFrame": "actual-rejection-full-frame"
+      },
+      "localObligations": {
+        "fixed-epoch-linear-consumption": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "3812f75bbc5c4adfb6ec7ee28db920407eb8428ebdfe99843f2d610c0f572696",
+          "obligationRef": "b3947aab29b52d632fee40da3f17421e141a7990756d3f37c0b74b32db539b3f",
+          "statement": "For a fixed resource epoch, each finite admitted history has at most one successful consuming event. Initial credit 0/1, no fresh grant."
+        },
+        "current-numeric-generation-ticket-admission": {
+          "status": "REFUTED",
+          "proofReceipt": "c32beb3a5cb21a1aab17992069cd7284e630e2c6586e360ecbacefa0ddbd7210",
+          "obligationRef": "d69d51597945ad30a88362c6517a6d562b3367f615d4bab69785b822c8e78a40",
+          "statement": "Valid status or fail acceptance is exactly the declared current numeric comparison and occupancy/active/phase gate."
+        },
+        "intended-stale-full-frame": {
+          "status": "REFUTED",
+          "proofReceipt": "10d598562ec2e9fc6ec252ba5f5092e3513d2dbea5c1820ceeb6f202f0bf257a",
+          "obligationRef": "909208235bb2f1597e004263d970533230760f439cf785ff8811a2fa5f817f4d",
+          "statement": "A declared stale generation/token/phase or absent/inactive request leaves all scoped fields unchanged."
+        },
+        "actual-rejection-full-frame": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "46bbf602ee519b5689a3792194c83b66086efb7916612a20f444a46be872db89",
+          "obligationRef": "9230026a9252595229dbe406ab9efdda18e9b7d91b02ec783a90aebfd4e7c704",
+          "statement": "Every actual rejected branch leaves all scoped fields unchanged."
+        },
+        "accepted-progress-sticky": {
+          "status": "PROVED_CONDITIONAL",
+          "proofReceipt": "a483290d907a73e19ca07ad385149c52b3a2198dcd76a1d37c8fd901fb4fc17a",
+          "obligationRef": "dcaa777f6626ae756fe2da0c25a4c812ed841c2f29e838186b6132abe6be5e88",
+          "statement": "For admitted status, exact u16 max progress and sticky cancellation/ready fields; no cross-epoch guarantee."
+        },
+        "hidden-cross-epoch-identity": {
+          "status": "UNKNOWN",
+          "proofReceipt": "ee78c1373fe1679f7e086a44343731f3e18ee31363fb82725670ca552d25a81a",
+          "obligationRef": "0e64f5b375d6769a0664797a0c0639347f06017c43a057de39fe87e06fcd063c",
+          "statement": "Observed numeric keys authorize the same hidden owner/lifetime/job across all admitted lifetimes."
+        },
+        "downstream-external-effect": {
+          "status": "UNKNOWN",
+          "proofReceipt": "b9d8996c8ebf07a92e93bbbd884c8a1ede281968a2139fedb42ceb38c4fd6315",
+          "obligationRef": "b7cb18f31035a3356d459928074f85b6cc6d2158fd828a5dc4dcfedcb972ede9",
+          "statement": "A local consume/claim causally warrants the required actual external effect receipt."
+        },
+        "progress-fairness-global-schedule": {
+          "status": "UNKNOWN",
+          "proofReceipt": "7bfca9e0c7703d95e6b6d15fe9aad95e4df3eee10d953a0395f41f0da5748953",
+          "obligationRef": "072a49ec6153a5c3f45a5b340bf0a28f638223135d3103b51db75cd39c61d16f",
+          "statement": "Local finite-safety proof warrants global liveness or whole-product execution."
+        }
+      }
+    },
+    {
+      "caseId": "cpp-unsupported",
+      "source": {
+        "sourceReceipt": "f8ddc45f53c0ad79192b3c34502db7b3da2f118fb20e973c084032541db5aeac",
+        "sourceRevision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+        "sourcePath": "apps/desktop/src/edit_raw_foundation_state.cpp",
+        "sourceSha256": "2cbe6eb9276e32c950971cb25eeae45920aa3664a100c18aad8afe4f67a0d652",
+        "headerSha256": "389cdc990e49fe91fe92ab6cce2e60309f5e3eec71b347756a92f30666a8cbe8",
+        "sourceSpanSha256": null,
+        "astSha256": "66005365614b7dfd786b9b2def2fc629c15311b71c5749d3f48ac8641603487e",
+        "manifestSha256": "1469c19b11801feacfe44f479979548dbf9f73dcd1ec04b1966d7a880663b0d4"
+      },
+      "scopeRef": "d73e111feeed43572fd914a8b3aee772d971320c415f7b69d0c3f25101cad6c5",
+      "scope": {
+        "domain": "unqualified-source",
+        "externalEffect": false
+      },
+      "effectSchema": null,
+      "supportedRole": null,
+      "localObligations": {
+        "supported-effect-schema": {
+          "status": "UNKNOWN",
+          "proofReceipt": "9689ba474edfb8708af9da7150f6ccabbec959212a21119eddbe60a0bcbdb322",
+          "obligationRef": "ce5e033babfb8a18f753ae777248516ae6a54c04d9d17ba8571a1f1345fb0756",
+          "statement": "A supported effect schema with all required source evidence exists."
+        }
+      }
+    }
+  ]
+}

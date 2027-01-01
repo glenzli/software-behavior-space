@@ -1,0 +1,74 @@
+{
+  "original": "QUALIFIED_SERIALIZED_FIXED_EPOCH",
+  "mutant": "PREMISE_FAIL",
+  "reset": {
+    "status": "UNKNOWN",
+    "name": "reset_context",
+    "reason": "unmodeled statement DeclStmt"
+  },
+  "originalCheck": {
+    "checkedStatusPartitionCells": 196608,
+    "stale": 196272,
+    "accepted": 336,
+    "terminalCount": 192,
+    "failCells": 64,
+    "bad": 0,
+    "proofBasis": "all equality/occupancy/active and enum u8 classes; representative u16 order classes only corroborate typed std::max structural identity, not enumerate all values. Untouched fields structurally no write. Actual guarded short-circuit IR ensures optional get only when engaged.",
+    "universal": "fixed serialized owner/job epoch without reset/regrant. Accepted nonterminal keeps grant, successful terminal/fail resets it, rejected frame leaves it. By induction ≤1 terminal/fail consumption. Progress nondecreasing and cancellation/ready sticky within admitted operations. Generation/token numeric guard exact; actual hidden identity requires separate no-collision observer-fiber condition.",
+    "generationWrap": "UNKNOWN; reset_context explicitly wraps generation and regrant/queued event schedule not qualified",
+    "hiddenIdentity": "(owner, context lifetime, job occurrence) not simply (generation,token); exact numeric comparison is necessary, not universally sufficient for hidden freshness without source lifetime proof"
+  },
+  "mutantBad": 336,
+  "mutantFirst": {
+    "s": {
+      "context_generation_": "18446744073709551615",
+      "active_job_token_": "77",
+      "phase_": 5,
+      "completed_basis_points_": 0,
+      "active_": true,
+      "runtime_known_": true,
+      "runtime_available_": false,
+      "recipe_enabled_": true,
+      "materialized_ready_": false,
+      "cancellation_requested_": false
+    },
+    "p": {
+      "context_generation": "0",
+      "job_token": "77",
+      "phase": 3,
+      "completed_basis_points": 0,
+      "cancellation_requested": false
+    },
+    "expected": {
+      "result": 0,
+      "post": {
+        "context_generation_": "18446744073709551615",
+        "active_job_token_": "77",
+        "phase_": 5,
+        "completed_basis_points_": 0,
+        "active_": true,
+        "runtime_known_": true,
+        "runtime_available_": false,
+        "recipe_enabled_": true,
+        "materialized_ready_": false,
+        "cancellation_requested_": false
+      }
+    },
+    "actual": {
+      "result": 1,
+      "post": {
+        "context_generation_": "18446744073709551615",
+        "active_job_token_": "77",
+        "phase_": 3,
+        "completed_basis_points_": 0,
+        "active_": true,
+        "runtime_known_": true,
+        "runtime_available_": false,
+        "recipe_enabled_": true,
+        "materialized_ready_": false,
+        "cancellation_requested_": false
+      }
+    }
+  },
+  "sha256": "66005365614b7dfd786b9b2def2fc629c15311b71c5749d3f48ac8641603487e"
+}

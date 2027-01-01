@@ -1,0 +1,214 @@
+{
+  "format": "sbs.receipt-request/1",
+  "queries": [
+    {
+      "id": "recognition-held@TS held-page local (new native archive)",
+      "scopeRef": "c88835bb5f322a1dcb84525cc42d56bbc9fbcc64e2dd219e62574c1d4f156cf6",
+      "obligationRef": "bac386016630785b4f612951f879722171f8837e3de560e1726a11f024154432",
+      "statement": {
+        "kind": "held-key-exclusion",
+        "subject": "same registered key on same local store while held",
+        "not": "permanent uniqueness or external effect"
+      },
+      "mode": "HISTORICAL_PINNED",
+      "horizon": null,
+      "startId": null
+    },
+    {
+      "id": "recognition-progress@TS held-page local (new native archive)",
+      "scopeRef": "c88835bb5f322a1dcb84525cc42d56bbc9fbcc64e2dd219e62574c1d4f156cf6",
+      "obligationRef": "b57de1d9bf64de6bbdfb98b962925b678de35de96e758ce1cc9381e5413f1971",
+      "statement": {
+        "kind": "eventual-release",
+        "subject": "same recognized local store",
+        "not": "inferred from registration"
+      },
+      "mode": "HISTORICAL_PINNED",
+      "horizon": null,
+      "startId": null
+    },
+    {
+      "id": "shadow-slot-held@C++ coordinator slot local (new native archive)",
+      "scopeRef": "7258c84758dbfb5178f73c97e2bc53e7a695a8ae1da49d3c011811356a58181a",
+      "obligationRef": "8c4829694da33a0db36f8b346861f553a647467998bc39baaaa47c1399f80d64",
+      "statement": {
+        "kind": "held-key-exclusion",
+        "subject": "same declared coordinator one-slot",
+        "not": "caller assertion as runtime rejection"
+      },
+      "mode": "HISTORICAL_PINNED",
+      "horizon": null,
+      "startId": null
+    },
+    {
+      "id": "paint-take@Paint Mutex Option take",
+      "scopeRef": "3f2fe93f773de401ec1b0a78e05831bc26fe9a39b086577ea7fbc74f6dc3b2d8",
+      "obligationRef": "d903b12d42a40b85848343f225a929ad329f8aaae5955024c0b434ddc9beec66",
+      "statement": {
+        "kind": "event-count-upper",
+        "event": "successful take",
+        "upper": 1,
+        "subject": "same concrete mutex and slot, fixed epoch",
+        "horizon": "all finite admitted operation calls",
+        "not": "downstream commit/publication success"
+      },
+      "mode": "HISTORICAL_PINNED",
+      "horizon": null,
+      "startId": null
+    },
+    {
+      "id": "shadow-cas@Shadow atomic terminal claim",
+      "scopeRef": "8ab35f2f682fd0277b3e08602039750fc409f65a8f14da6c90a836cb82ccf869",
+      "obligationRef": "468de9a4f4c47fead7f5fb00977f67e420d7b9268ae06eb2510c614392f3215f",
+      "statement": {
+        "kind": "event-count-upper",
+        "event": "successful terminal CAS",
+        "upper": 1,
+        "subject": "same concrete atomic allocation, fixed lineage",
+        "horizon": "all finite admitted microsteps",
+        "not": "token-global identity or external publication"
+      },
+      "mode": "HISTORICAL_PINNED",
+      "horizon": null,
+      "startId": null
+    },
+    {
+      "id": "foundation-terminal@Shadow serialized generation/job",
+      "scopeRef": "1e78c3d30bc6d5c086adb1a4294227557fd102ae7a85e0fa8d9534cf1b1d1985",
+      "obligationRef": "d11809ec749ed45468a39cef105fa76763af8e3b5d8094fe3fa55ef6dbca7cdb",
+      "statement": {
+        "kind": "event-count-upper",
+        "event": "accepted terminal status or successful fail consumption",
+        "upper": 1,
+        "subject": "same serialized controller object, context epoch and job grant",
+        "horizon": "all finite admitted serialized calls",
+        "not": "atomic/concurrent or downstream materialization"
+      },
+      "mode": "HISTORICAL_PINNED",
+      "horizon": null,
+      "startId": null
+    },
+    {
+      "id": "warmup-distance@Shadow compiled one-check",
+      "scopeRef": "db5daa6f0c0434c4dde615baac0a4f524587730fd38dd22a578d9d9e798832c9",
+      "obligationRef": "2c90caa645f048ea903da46b9be6d6174555c8c111f59be4dff13c6366e15f93",
+      "statement": {
+        "kind": "exact-terminal-distance-pair",
+        "event": "declared contract failure or unknown evidence",
+        "scope": "one complete archived Boolean contract trace",
+        "horizons": [
+          1
+        ],
+        "not": "repeated runtime behavior"
+      },
+      "mode": "HISTORICAL_PINNED",
+      "horizon": 1,
+      "startId": "cell_1"
+    },
+    {
+      "id": "retry-distance@Shadow closed retry stub",
+      "scopeRef": "182299788ebdc305f363da4844bce8d4bab0965f505eeb9a7420c0f60b84dbc9",
+      "obligationRef": "5c51463aaaa53d37992ca44b63197d427f4ae1da8b4332f743d7935e35e3c37c",
+      "statement": {
+        "kind": "exact-terminal-distance-pair",
+        "event": "this.setAutosaveFailure",
+        "scope": "qualified isolated retry stub graph",
+        "horizons": [
+          0,
+          1,
+          2,
+          4,
+          100
+        ],
+        "not": "production defect or recovery after event"
+      },
+      "mode": "HISTORICAL_PINNED",
+      "horizon": 2,
+      "startId": "stub_0"
+    },
+    {
+      "id": "retry-distance@Shadow open success prefix",
+      "scopeRef": "db2008a935c288001bd58cce493ceefe9b680031750563f1911f2ffeea05ccf7",
+      "obligationRef": "d0421c09e49d1f3c762088114a4f6f657ef1f913439f021d2907e6d447e568f8",
+      "statement": {
+        "kind": "exact-terminal-distance-pair",
+        "event": "this.setAutosaveFailure",
+        "scope": "qualified isolated retry stub graph",
+        "horizons": [
+          0,
+          1,
+          2,
+          4,
+          100
+        ],
+        "not": "production defect or recovery after event"
+      },
+      "mode": "HISTORICAL_PINNED",
+      "horizon": 2,
+      "startId": "stub_0"
+    },
+    {
+      "id": "python-distance@Python partial cache original",
+      "scopeRef": "586c057149c73b0daf2ad0674d94433fbf7d16b90f30ad750c46ffb131d51234",
+      "obligationRef": "85fda6143d269165799ada4d5fba34342bbf8e4a4ef1947808d26be1a3a4b97e",
+      "statement": {
+        "kind": "exact-terminal-distance-pair",
+        "event": "same-identity rejected after partial cache publication",
+        "scope": "qualified isolated Python worker graph",
+        "horizons": [
+          0,
+          1,
+          2,
+          4,
+          100
+        ],
+        "not": "actual external model failure frequency or concurrent atomicity"
+      },
+      "mode": "HISTORICAL_PINNED",
+      "horizon": 2,
+      "startId": "py_0"
+    },
+    {
+      "id": "python-distance@Python open processor outcome",
+      "scopeRef": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+      "obligationRef": "fe370468aeca54c24d2d25c9bef13880c5cb3851d50935b05c0a6a7ea760b8ae",
+      "statement": {
+        "kind": "exact-terminal-distance-pair",
+        "event": "same-identity rejected after partial cache publication",
+        "scope": "qualified isolated Python worker graph",
+        "horizons": [
+          0,
+          1,
+          2,
+          4,
+          100
+        ],
+        "not": "actual external model failure frequency or concurrent atomicity"
+      },
+      "mode": "HISTORICAL_PINNED",
+      "horizon": 1,
+      "startId": "py_0"
+    },
+    {
+      "id": "python-open-h2",
+      "scopeRef": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+      "obligationRef": "fe370468aeca54c24d2d25c9bef13880c5cb3851d50935b05c0a6a7ea760b8ae",
+      "statement": {
+        "kind": "exact-terminal-distance-pair",
+        "event": "same-identity rejected after partial cache publication",
+        "scope": "qualified isolated Python worker graph",
+        "horizons": [
+          0,
+          1,
+          2,
+          4,
+          100
+        ],
+        "not": "actual external model failure frequency or concurrent atomicity"
+      },
+      "mode": "HISTORICAL_PINNED",
+      "horizon": 2,
+      "startId": "py_0"
+    }
+  ]
+}

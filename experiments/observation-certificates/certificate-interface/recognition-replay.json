@@ -1,0 +1,6111 @@
+{
+  "format": "sbs.compatibility-recognizer-replay/1",
+  "scope": "pure current recognizer check on exact archived extraction records; source raw qualification remains prerequisite",
+  "records": [
+    {
+      "id": "book0",
+      "recordDigest": "c46b22f8fc42280b725380e578d1b11f27197dd5940a859312a014e61d5eb5c0"
+    },
+    {
+      "id": "book1",
+      "recordDigest": "6b053c35f0228980b538458a75a9577c1a097263e6e93f5c08500e8767950400"
+    },
+    {
+      "id": "book2",
+      "recordDigest": "4b164b698f7adf0fbf062216be620825fd8bb7a888031972d02536fa713da39e"
+    },
+    {
+      "id": "midi",
+      "recordDigest": "8cc92bc302f9e4c2db7c8e8e4d35e54ae11a107b26a90097fcdecc06e6ebcfb4"
+    },
+    {
+      "id": "play",
+      "recordDigest": "5d17783b7938522bb1a4991c9206d4b7ef7e40a5d475575c80d4f15dd5d2fba2"
+    },
+    {
+      "id": "shadow",
+      "recordDigest": "2303c7d60df289e2f1f2c54ce8512c55a5b638fe2151c623a394a9866cb2f8a1"
+    }
+  ],
+  "contractDigest": "1c08b93c0159768c244b5b0966a0c4c46efc450ca196cfb86af59a6537b250a6",
+  "certificates": [
+    {
+      "format": "sbs.recognition-certificate/1",
+      "id": "book0",
+      "recordDigest": "c46b22f8fc42280b725380e578d1b11f27197dd5940a859312a014e61d5eb5c0",
+      "contractDigest": "1c08b93c0159768c244b5b0966a0c4c46efc450ca196cfb86af59a6537b250a6",
+      "sites": [
+        {
+          "line": 247,
+          "verdict": "BLOCKED",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "established",
+              "observed": "absent",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 247
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "established",
+              "observed": "present",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 248
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "contradicted",
+              "observed": "different",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 248
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 248
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "opaque",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 248
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "ae773f5b010037d95ec7380ba9e4962969849976b7a1010c298ef39aef396f2a",
+          "identityDigest": null
+        },
+        {
+          "line": 296,
+          "verdict": "QUALIFIED",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "established",
+              "observed": "absent",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 296
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "established",
+              "observed": "present",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 297
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 297
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 297
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "established",
+              "observed": "clear",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 297
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "PROVED",
+              "scope": "同一存储、同一精确键，在登记仍存在时按相同守卫不再登记"
+            },
+            "isolatedRetention": {
+              "verdict": "PROVED",
+              "scope": "本次无已识别清理的孤立重复切片内仍保有登记，外部路径未纳入"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              },
+              "keyImpliesObservation": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              },
+              "keyImpliesObservation": {
+                "verdict": "COUNTEREXAMPLE",
+                "missing": [
+                  "job.region?.id"
+                ],
+                "witness": {
+                  "field": "job.region?.id",
+                  "left": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  },
+                  "right": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": "b"
+                  }
+                }
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              },
+              "keyImpliesObservation": {
+                "verdict": "COUNTEREXAMPLE",
+                "missing": [
+                  "job.region?.id",
+                  "job.workspaceId"
+                ],
+                "witness": {
+                  "field": "job.region?.id",
+                  "left": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  },
+                  "right": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": "b"
+                  }
+                }
+              }
+            }
+          ],
+          "localDigest": "037affaeba06d40efa052f956e192fb8162e842c8d2c194b43c5fe1b231f8480",
+          "identityDigest": "734d37f49c4bfa1f1eb4e989b55bd22b6f6c821f912f62984cc322b8a3ae1428"
+        },
+        {
+          "line": 427,
+          "verdict": "QUALIFIED",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "established",
+              "observed": "absent",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 427
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "established",
+              "observed": "present",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 428
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 428
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 428
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "established",
+              "observed": "clear",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 428
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "PROVED",
+              "scope": "同一存储、同一精确键，在登记仍存在时按相同守卫不再登记"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "PROVED",
+              "scope": "匹配 try 的退出经过其 finally 时按同键删除，前提是该原生删除操作正常执行"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              },
+              "keyImpliesObservation": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              },
+              "keyImpliesObservation": {
+                "verdict": "COUNTEREXAMPLE",
+                "missing": [
+                  "job.region?.id"
+                ],
+                "witness": {
+                  "field": "job.region?.id",
+                  "left": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  },
+                  "right": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": "b"
+                  }
+                }
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              },
+              "keyImpliesObservation": {
+                "verdict": "COUNTEREXAMPLE",
+                "missing": [
+                  "job.region?.id",
+                  "job.workspaceId"
+                ],
+                "witness": {
+                  "field": "job.region?.id",
+                  "left": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  },
+                  "right": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": "b"
+                  }
+                }
+              }
+            }
+          ],
+          "localDigest": "f235423d186cb55c3bc4efd31ade4eee1abae82c51de92990bd22a4aa3c909ad",
+          "identityDigest": "ab2069dfa80298210ecc96fe360ae415446d08e34d0d104c7eaa1110bb56f0a2"
+        },
+        {
+          "line": 456,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 456
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 456
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 456
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 456
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 456
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 498,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 498
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 498
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 498
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 498
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 498
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 554,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 554
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 554
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 554
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 554
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 554
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        }
+      ]
+    },
+    {
+      "format": "sbs.recognition-certificate/1",
+      "id": "book1",
+      "recordDigest": "6b053c35f0228980b538458a75a9577c1a097263e6e93f5c08500e8767950400",
+      "contractDigest": "1c08b93c0159768c244b5b0966a0c4c46efc450ca196cfb86af59a6537b250a6",
+      "sites": [
+        {
+          "line": 351,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 351
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 351
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 351
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 351
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 351
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 397,
+          "verdict": "QUALIFIED",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "established",
+              "observed": "absent",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 397
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "established",
+              "observed": "present",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 398
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 398
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 398
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "established",
+              "observed": "clear",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 398
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "PROVED",
+              "scope": "同一存储、同一精确键，在登记仍存在时按相同守卫不再登记"
+            },
+            "isolatedRetention": {
+              "verdict": "PROVED",
+              "scope": "本次无已识别清理的孤立重复切片内仍保有登记，外部路径未纳入"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "COUNTEREXAMPLE",
+                "missing": [
+                  "job.region?.id"
+                ],
+                "witness": {
+                  "field": "job.region?.id",
+                  "left": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  },
+                  "right": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": "b"
+                  }
+                }
+              },
+              "keyImpliesObservation": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              },
+              "keyImpliesObservation": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              },
+              "keyImpliesObservation": {
+                "verdict": "COUNTEREXAMPLE",
+                "missing": [
+                  "job.workspaceId"
+                ],
+                "witness": {
+                  "field": "job.workspaceId",
+                  "left": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  },
+                  "right": {
+                    "job.workspaceId": "b",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  }
+                }
+              }
+            }
+          ],
+          "localDigest": "037affaeba06d40efa052f956e192fb8162e842c8d2c194b43c5fe1b231f8480",
+          "identityDigest": "e5cf6d86f75df382a5f615f1b87672633483a08bcab676882c51c1ce22a44aef"
+        },
+        {
+          "line": 583,
+          "verdict": "QUALIFIED",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "established",
+              "observed": "absent",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 583
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "established",
+              "observed": "present",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 584
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 584
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 584
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "established",
+              "observed": "clear",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 584
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "PROVED",
+              "scope": "同一存储、同一精确键，在登记仍存在时按相同守卫不再登记"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "PROVED",
+              "scope": "匹配 try 的退出经过其 finally 时按同键删除，前提是该原生删除操作正常执行"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "COUNTEREXAMPLE",
+                "missing": [
+                  "job.region?.id"
+                ],
+                "witness": {
+                  "field": "job.region?.id",
+                  "left": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  },
+                  "right": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": "b"
+                  }
+                }
+              },
+              "keyImpliesObservation": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              },
+              "keyImpliesObservation": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              },
+              "keyImpliesObservation": {
+                "verdict": "COUNTEREXAMPLE",
+                "missing": [
+                  "job.workspaceId"
+                ],
+                "witness": {
+                  "field": "job.workspaceId",
+                  "left": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  },
+                  "right": {
+                    "job.workspaceId": "b",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  }
+                }
+              }
+            }
+          ],
+          "localDigest": "f235423d186cb55c3bc4efd31ade4eee1abae82c51de92990bd22a4aa3c909ad",
+          "identityDigest": "5df230ffa47a20e1351000ed9c464b9ec4b501d61757d8177d58a6331b964adb"
+        },
+        {
+          "line": 617,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 617
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 617
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 617
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 617
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 617
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 623,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 623
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 623
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 623
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 623
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 623
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 655,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 655
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 655
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 655
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 655
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 655
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 737,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 737
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 737
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 737
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 737
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 737
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        }
+      ]
+    },
+    {
+      "format": "sbs.recognition-certificate/1",
+      "id": "book2",
+      "recordDigest": "4b164b698f7adf0fbf062216be620825fd8bb7a888031972d02536fa713da39e",
+      "contractDigest": "1c08b93c0159768c244b5b0966a0c4c46efc450ca196cfb86af59a6537b250a6",
+      "sites": [
+        {
+          "line": 568,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 568
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 568
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 568
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 568
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 568
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 615,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 615
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 615
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 615
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 615
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 615
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 638,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 638
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 638
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 638
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 638
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 638
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 692,
+          "verdict": "QUALIFIED",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "established",
+              "observed": "absent",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 692
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "established",
+              "observed": "present",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 693
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 693
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 693
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "established",
+              "observed": "clear",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 693
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "PROVED",
+              "scope": "同一存储、同一精确键，在登记仍存在时按相同守卫不再登记"
+            },
+            "isolatedRetention": {
+              "verdict": "PROVED",
+              "scope": "本次无已识别清理的孤立重复切片内仍保有登记，外部路径未纳入"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "COUNTEREXAMPLE",
+                "missing": [
+                  "job.region?.id"
+                ],
+                "witness": {
+                  "field": "job.region?.id",
+                  "left": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  },
+                  "right": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": "b"
+                  }
+                }
+              },
+              "keyImpliesObservation": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              },
+              "keyImpliesObservation": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              },
+              "keyImpliesObservation": {
+                "verdict": "COUNTEREXAMPLE",
+                "missing": [
+                  "job.workspaceId"
+                ],
+                "witness": {
+                  "field": "job.workspaceId",
+                  "left": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  },
+                  "right": {
+                    "job.workspaceId": "b",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  }
+                }
+              }
+            }
+          ],
+          "localDigest": "037affaeba06d40efa052f956e192fb8162e842c8d2c194b43c5fe1b231f8480",
+          "identityDigest": "e5cf6d86f75df382a5f615f1b87672633483a08bcab676882c51c1ce22a44aef"
+        },
+        {
+          "line": 913,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 913
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 913
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 913
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 913
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 913
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 918,
+          "verdict": "QUALIFIED",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "established",
+              "observed": "absent",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 918
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "established",
+              "observed": "present",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 919
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 919
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 919
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "established",
+              "observed": "clear",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 919
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "PROVED",
+              "scope": "同一存储、同一精确键，在登记仍存在时按相同守卫不再登记"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "PROVED",
+              "scope": "匹配 try 的退出经过其 finally 时按同键删除，前提是该原生删除操作正常执行"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "COUNTEREXAMPLE",
+                "missing": [
+                  "job.region?.id",
+                  "job.workspaceId"
+                ],
+                "witness": {
+                  "field": "job.region?.id",
+                  "left": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  },
+                  "right": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": "b"
+                  }
+                }
+              },
+              "keyImpliesObservation": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "COUNTEREXAMPLE",
+                "missing": [
+                  "job.workspaceId"
+                ],
+                "witness": {
+                  "field": "job.workspaceId",
+                  "left": {
+                    "job.workspaceId": "a",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  },
+                  "right": {
+                    "job.workspaceId": "b",
+                    "job.page.id": "a",
+                    "job.region?.id": null
+                  }
+                }
+              },
+              "keyImpliesObservation": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              },
+              "keyImpliesObservation": {
+                "verdict": "PROVED",
+                "missing": [],
+                "witness": null
+              }
+            }
+          ],
+          "localDigest": "f235423d186cb55c3bc4efd31ade4eee1abae82c51de92990bd22a4aa3c909ad",
+          "identityDigest": "0229d88609243f60940490a3f072a436c85505c30aa74b84f96e8f15627acc6e"
+        },
+        {
+          "line": 933,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 933
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 933
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 933
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 933
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 933
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 958,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "established",
+              "observed": "absent",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 958
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "established",
+              "observed": "present",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 969
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 969
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 969
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "opaque",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 969
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "a1864f5f61ef95aed746341bd7cb23fb83d6fe93c97e8ec3595b747e600db030",
+          "identityDigest": null
+        },
+        {
+          "line": 1006,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1006
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1006
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1006
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1006
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1006
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 1014,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1014
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1014
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1014
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1014
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1014
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 1059,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1059
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1059
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1059
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1059
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1059
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 1228,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1228
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1228
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1228
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1228
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1228
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 1323,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1323
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1323
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1323
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1323
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1323
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 1356,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1356
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1356
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1356
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1356
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1356
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 1385,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1385
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1385
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1385
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1385
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1385
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 1424,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "established",
+              "observed": "absent",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1424
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "established",
+              "observed": "present",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1456
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1456
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1456
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "opaque",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1456
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "a1864f5f61ef95aed746341bd7cb23fb83d6fe93c97e8ec3595b747e600db030",
+          "identityDigest": null
+        },
+        {
+          "line": 1473,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1473
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1473
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1473
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1473
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1473
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 1504,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1504
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1504
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1504
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1504
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "app/src/components/studio/useIllustrationQueue.ts",
+                "line": 1504
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        }
+      ]
+    },
+    {
+      "format": "sbs.recognition-certificate/1",
+      "id": "midi",
+      "recordDigest": "8cc92bc302f9e4c2db7c8e8e4d35e54ae11a107b26a90097fcdecc06e6ebcfb4",
+      "contractDigest": "1c08b93c0159768c244b5b0966a0c4c46efc450ca196cfb86af59a6537b250a6",
+      "sites": [
+        {
+          "line": 112,
+          "verdict": "BLOCKED",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "established",
+              "observed": "absent",
+              "expected": "absent",
+              "at": {
+                "file": "src/music/midiImport.ts",
+                "line": 112
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "established",
+              "observed": "present",
+              "expected": "present",
+              "at": {
+                "file": "src/music/midiImport.ts",
+                "line": 112
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "contradicted",
+              "observed": "different",
+              "expected": "same",
+              "at": {
+                "file": "src/music/midiImport.ts",
+                "line": 112
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "src/music/midiImport.ts",
+                "line": 112
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "established",
+              "observed": "clear",
+              "expected": "clear",
+              "at": {
+                "file": "src/music/midiImport.ts",
+                "line": 112
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "674dc3220f606503faf525f90095b7447b419a9129c557af61e2099f955ff637",
+          "identityDigest": null
+        },
+        {
+          "line": 212,
+          "verdict": "QUALIFIED",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "established",
+              "observed": "absent",
+              "expected": "absent",
+              "at": {
+                "file": "src/music/midiImport.ts",
+                "line": 212
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "established",
+              "observed": "present",
+              "expected": "present",
+              "at": {
+                "file": "src/music/midiImport.ts",
+                "line": 212
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "src/music/midiImport.ts",
+                "line": 212
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "src/music/midiImport.ts",
+                "line": 212
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "established",
+              "observed": "clear",
+              "expected": "clear",
+              "at": {
+                "file": "src/music/midiImport.ts",
+                "line": 212
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "PROVED",
+              "scope": "同一存储、同一精确键，在登记仍存在时按相同守卫不再登记"
+            },
+            "isolatedRetention": {
+              "verdict": "PROVED",
+              "scope": "本次无已识别清理的孤立重复切片内仍保有登记，外部路径未纳入"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              }
+            }
+          ],
+          "localDigest": "037affaeba06d40efa052f956e192fb8162e842c8d2c194b43c5fe1b231f8480",
+          "identityDigest": null
+        },
+        {
+          "line": 252,
+          "verdict": "QUALIFIED",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "established",
+              "observed": "absent",
+              "expected": "absent",
+              "at": {
+                "file": "src/music/midiImport.ts",
+                "line": 252
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "established",
+              "observed": "present",
+              "expected": "present",
+              "at": {
+                "file": "src/music/midiImport.ts",
+                "line": 252
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "src/music/midiImport.ts",
+                "line": 252
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "src/music/midiImport.ts",
+                "line": 252
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "established",
+              "observed": "clear",
+              "expected": "clear",
+              "at": {
+                "file": "src/music/midiImport.ts",
+                "line": 252
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "PROVED",
+              "scope": "同一存储、同一精确键，在登记仍存在时按相同守卫不再登记"
+            },
+            "isolatedRetention": {
+              "verdict": "PROVED",
+              "scope": "本次无已识别清理的孤立重复切片内仍保有登记，外部路径未纳入"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              }
+            }
+          ],
+          "localDigest": "037affaeba06d40efa052f956e192fb8162e842c8d2c194b43c5fe1b231f8480",
+          "identityDigest": null
+        }
+      ]
+    },
+    {
+      "format": "sbs.recognition-certificate/1",
+      "id": "play",
+      "recordDigest": "5d17783b7938522bb1a4991c9206d4b7ef7e40a5d475575c80d4f15dd5d2fba2",
+      "contractDigest": "1c08b93c0159768c244b5b0966a0c4c46efc450ca196cfb86af59a6537b250a6",
+      "sites": [
+        {
+          "line": 55,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 55
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 55
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 55
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 55
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 55
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 267,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 267
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 267
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 267
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 267
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 267
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 285,
+          "verdict": "QUALIFIED",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "established",
+              "observed": "absent",
+              "expected": "absent",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 285
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "established",
+              "observed": "present",
+              "expected": "present",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 286
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 286
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 286
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "established",
+              "observed": "clear",
+              "expected": "clear",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 286
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "PROVED",
+              "scope": "同一存储、同一精确键，在登记仍存在时按相同守卫不再登记"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "PROVED",
+              "scope": "只限 Promise 链成功安装清理、实际结算并完成删除"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "物理键未绑定为声明域上的精确字段投影"
+              }
+            }
+          ],
+          "localDigest": "62af24a55d7484da8291775a741a1f763f9b2555d1152483564f294f76f7f58a",
+          "identityDigest": null
+        },
+        {
+          "line": 444,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 444
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 444
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 444
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 444
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 444
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 591,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 591
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 591
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 591
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 591
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 591
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        },
+        {
+          "line": 709,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "absent",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 709
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "open",
+              "observed": "unpaired",
+              "expected": "present",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 709
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 709
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "open",
+              "observed": "unknown",
+              "expected": "same",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 709
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "src/music/playback.ts",
+                "line": 709
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "800071a020547c59197cbd8b0a2d4de64625f5e6dca54aa27c32cb9fa41073c9",
+          "identityDigest": null
+        }
+      ]
+    },
+    {
+      "format": "sbs.recognition-certificate/1",
+      "id": "shadow",
+      "recordDigest": "2303c7d60df289e2f1f2c54ce8512c55a5b638fe2151c623a394a9866cb2f8a1",
+      "contractDigest": "1c08b93c0159768c244b5b0966a0c4c46efc450ca196cfb86af59a6537b250a6",
+      "sites": [
+        {
+          "line": 35,
+          "verdict": "UNKNOWN",
+          "premises": [
+            {
+              "id": "absence-dominates-write",
+              "status": "open",
+              "observed": "assert-absent",
+              "expected": "absent",
+              "at": {
+                "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+                "line": 35
+              }
+            },
+            {
+              "id": "local-registration",
+              "status": "established",
+              "observed": "present",
+              "expected": "present",
+              "at": {
+                "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+                "line": 38
+              }
+            },
+            {
+              "id": "same-store",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+                "line": 38
+              }
+            },
+            {
+              "id": "same-operand",
+              "status": "established",
+              "observed": "same",
+              "expected": "same",
+              "at": {
+                "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+                "line": 38
+              }
+            },
+            {
+              "id": "clear-check-write-gap",
+              "status": "open",
+              "observed": "unclosed",
+              "expected": "clear",
+              "at": {
+                "file": "apps/desktop/src/edit_persistence_task_coordinator.cpp",
+                "line": 38
+              }
+            }
+          ],
+          "claims": {
+            "whileHeld": {
+              "verdict": "UNKNOWN",
+              "reason": "局部互斥前提未齐备"
+            },
+            "isolatedRetention": {
+              "verdict": "UNKNOWN",
+              "reason": "未匹配已登记且无清理的孤立重复切片"
+            },
+            "cleanup": {
+              "verdict": "UNKNOWN",
+              "reason": "未确定相同登记的释放路径"
+            },
+            "externalEffects": {
+              "verdict": "UNKNOWN",
+              "reason": "外部效果另需调用与原件证据"
+            },
+            "progress": {
+              "verdict": "UNKNOWN",
+              "reason": "不能从局部操作推出最终结算或释放"
+            },
+            "permanentUniqueness": {
+              "verdict": "UNKNOWN",
+              "reason": "释放后的合法行为和其它入口需另证"
+            }
+          },
+          "views": [
+            {
+              "id": "page",
+              "fields": [
+                "job.page.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "target",
+              "fields": [
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            },
+            {
+              "id": "workspace-target",
+              "fields": [
+                "job.workspaceId",
+                "job.page.id",
+                "job.region?.id"
+              ],
+              "observationImpliesKey": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              },
+              "keyImpliesObservation": {
+                "verdict": "UNKNOWN",
+                "missing": null,
+                "witness": null,
+                "reason": "检查至登记的局部前提未全部成立"
+              }
+            }
+          ],
+          "localDigest": "581b2813e906244466bd888d02c25bb695236c46b95a93ab97af71c3bcd11c60",
+          "identityDigest": null
+        }
+      ]
+    }
+  ],
+  "families": {
+    "book0": {
+      "QUALIFIED": 2,
+      "UNKNOWN": 3,
+      "BLOCKED": 1
+    },
+    "book1": {
+      "QUALIFIED": 2,
+      "UNKNOWN": 5,
+      "BLOCKED": 0
+    },
+    "book2": {
+      "QUALIFIED": 2,
+      "UNKNOWN": 16,
+      "BLOCKED": 0
+    },
+    "midi": {
+      "QUALIFIED": 2,
+      "UNKNOWN": 0,
+      "BLOCKED": 1
+    },
+    "play": {
+      "QUALIFIED": 1,
+      "UNKNOWN": 5,
+      "BLOCKED": 0
+    },
+    "shadow": {
+      "QUALIFIED": 0,
+      "UNKNOWN": 1,
+      "BLOCKED": 0
+    }
+  }
+}

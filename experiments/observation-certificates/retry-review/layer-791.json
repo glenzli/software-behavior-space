@@ -1,0 +1,122 @@
+{
+  "controls": {
+    "depth_zero_fabricated_action": "depth zero has no action",
+    "disabled_action_inserted": "unadmitted or duplicate edge",
+    "known_stop_removed_not_silently_safe": "lower potential false",
+    "later_tie_not_canonical": "canonical first witness",
+    "missing_as_stop": "finite rank lacks descending witness",
+    "rank_beyond_remaining": "rank must fit per-start remaining depth",
+    "unknown_before_event_forged_bad": "finite rank lacks descending witness"
+  },
+  "first": {
+    "bad": [
+      null,
+      null,
+      null,
+      null,
+      "eventFirst",
+      null,
+      "advanceAlt",
+      "eventFirst",
+      null,
+      "advanceAlt",
+      "eventFirst",
+      null
+    ],
+    "unknown": [
+      null,
+      null,
+      null,
+      "opaque",
+      "unknownFirst",
+      null,
+      "opaque",
+      "unknownFirst",
+      null,
+      "opaque",
+      "unknownFirst",
+      null
+    ]
+  },
+  "initial_violation_separate": true,
+  "normalized_admitted_edges": 27,
+  "query_results": {
+    "A:1:1": {
+      "distance": 1,
+      "first": "opaque",
+      "status": "unknown"
+    },
+    "A:1:2": {
+      "qualified_remaining": 1,
+      "status": "OUT_OF_SCOPE",
+      "typed_unknown_in_qualified_prefix": 1
+    },
+    "A:2:2": {
+      "distance": 2,
+      "first": "advanceAlt",
+      "status": "bad"
+    },
+    "A:2:3": {
+      "known_bad_witness_in_qualified_prefix": 2,
+      "qualified_remaining": 2,
+      "status": "OUT_OF_SCOPE"
+    },
+    "B:0:0": {
+      "qualified_horizon": 0,
+      "status": "safe"
+    },
+    "B:1:1": {
+      "distance": 1,
+      "first": "eventFirst",
+      "status": "bad"
+    },
+    "C:2:2": {
+      "qualified_horizon": 2,
+      "status": "safe"
+    },
+    "C:2:3": {
+      "qualified_remaining": 2,
+      "safe_through_qualified_prefix_only": 2,
+      "status": "OUT_OF_SCOPE"
+    }
+  },
+  "ranks": {
+    "bad": [
+      null,
+      null,
+      null,
+      null,
+      1,
+      null,
+      2,
+      1,
+      null,
+      2,
+      1,
+      null
+    ],
+    "unknown": [
+      null,
+      null,
+      null,
+      1,
+      1,
+      null,
+      1,
+      1,
+      null,
+      1,
+      1,
+      null
+    ]
+  },
+  "scope": "declared synthetic finite depth evidence only; no source/solver/production claims",
+  "source_monitor_controls": {
+    "event_before_unknown": "bad",
+    "failed_call_not_event": "stop",
+    "qualified_caught_exception": "pass",
+    "unknown_before_event": "unknown",
+    "unqualified_caught_exception": "unknown"
+  },
+  "validated_layer_nodes": 12
+}

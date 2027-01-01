@@ -1,0 +1,2803 @@
+{
+  "format": "sbs.cpp-source-epoch-qualification/1",
+  "sourceRevision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+  "sourcePath": "apps/desktop/src/edit_raw_foundation_state.cpp",
+  "headerPath": "apps/desktop/src/edit_raw_foundation_state.hpp",
+  "originalSourceSha256": "2cbe6eb9276e32c950971cb25eeae45920aa3664a100c18aad8afe4f67a0d652",
+  "headerSha256": "389cdc990e49fe91fe92ab6cce2e60309f5e3eec71b347756a92f30666a8cbe8",
+  "mutantSourceSha256": "ec9b613d02b84b68f373c75ed7bd430eb01fbd395640a67489457b36906c81c4",
+  "astSha256": "15f9ff21ec735bc4dc3d55e82f69e92297e281e8ae8333d1e1281b3a54fb5e1e",
+  "astWrapperSha256": "9471938a20c4696ef9b676ffaf32e1ef432b20f4f8a82f8c3083ca1f1ac050fa",
+  "cxx": "C++20",
+  "original": {
+    "qualification": "QUALIFIED_SERIALIZED_FIXED_EPOCH",
+    "mode": "full numeric pair",
+    "functions": {
+      "is_terminal": {
+        "status": "EXTRACTED",
+        "name": "is_terminal",
+        "paramTypes": {
+          "phase": "const EditRawFoundationPhase"
+        },
+        "signature": "bool (const EditRawFoundationPhase) noexcept",
+        "source": {
+          "file": "original/edit_raw_foundation_state.cpp",
+          "start": 137,
+          "end": 411,
+          "startLine": 9,
+          "endLine": 12,
+          "sha256": "0cc6dd04db76f32267d338695429427b0ce6d1ca10d45e904f73654f65c7a813",
+          "text": "constexpr bool is_terminal(const EditRawFoundationPhase phase) noexcept {\n    return phase == EditRawFoundationPhase::Ready || phase == EditRawFoundationPhase::Unavailable\n           || phase == EditRawFoundationPhase::Cancelled || phase == EditRawFoundationPhase::Failed;\n}"
+        },
+        "ir": [
+          [
+            "return",
+            [
+              "or",
+              [
+                "or",
+                [
+                  "or",
+                  [
+                    "eq",
+                    [
+                      "param",
+                      "phase"
+                    ],
+                    [
+                      "enum",
+                      "EditRawFoundationPhase",
+                      "Ready"
+                    ]
+                  ],
+                  [
+                    "eq",
+                    [
+                      "param",
+                      "phase"
+                    ],
+                    [
+                      "enum",
+                      "EditRawFoundationPhase",
+                      "Unavailable"
+                    ]
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "param",
+                    "phase"
+                  ],
+                  [
+                    "enum",
+                    "EditRawFoundationPhase",
+                    "Cancelled"
+                  ]
+                ]
+              ],
+              [
+                "eq",
+                [
+                  "param",
+                  "phase"
+                ],
+                [
+                  "enum",
+                  "EditRawFoundationPhase",
+                  "Failed"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "reads": [],
+        "writes": [],
+        "localHelpers": [],
+        "primitiveAnchors": [],
+        "fieldBindings": {
+          "context_generation_": {
+            "type": "std::uint64_t",
+            "desugared": "unsigned long long",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2365,
+              "end": 2402,
+              "startLine": 68,
+              "endLine": 68,
+              "sha256": "fba80dfdebc5d0bf9410831f316521e1080cd9d21a16b2abd4f6766dacb0ce8f",
+              "text": "std::uint64_t context_generation_ = 0"
+            }
+          },
+          "active_job_token_": {
+            "type": "std::optional<std::uint64_t>",
+            "desugared": "std::optional<unsigned long long>",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2408,
+              "end": 2454,
+              "startLine": 69,
+              "endLine": 69,
+              "sha256": "a2a246aee04f2dc334b0d5da57e667ebf34245b890f19950d55a63cd6b740f3e",
+              "text": "std::optional<std::uint64_t> active_job_token_"
+            }
+          },
+          "phase_": {
+            "type": "EditRawFoundationPhase",
+            "desugared": "shadow::desktop::EditRawFoundationPhase",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2460,
+              "end": 2519,
+              "startLine": 70,
+              "endLine": 70,
+              "sha256": "3c3625d8052b3efdc97c17a0926ed4a374a644a92be30348c5950ab32f8e3562",
+              "text": "EditRawFoundationPhase phase_ = EditRawFoundationPhase::Off"
+            }
+          },
+          "completed_basis_points_": {
+            "type": "std::uint16_t",
+            "desugared": "unsigned short",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2525,
+              "end": 2566,
+              "startLine": 71,
+              "endLine": 71,
+              "sha256": "f8f44798f30bf55c6afa0eb9cfa22b8be0abbfea9c5079860a995f4e4be66370",
+              "text": "std::uint16_t completed_basis_points_ = 0"
+            }
+          },
+          "active_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2572,
+              "end": 2592,
+              "startLine": 72,
+              "endLine": 72,
+              "sha256": "2a0110eb671e94dd774de9a984237cbedb4f00438ad3bae7e4460a3f5f950dea",
+              "text": "bool active_ = false"
+            }
+          },
+          "runtime_known_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2598,
+              "end": 2625,
+              "startLine": 73,
+              "endLine": 73,
+              "sha256": "b53d8bed4c6e3840d7d330279e2aebe847faeb59d3a512ba8286b16b44e93bde",
+              "text": "bool runtime_known_ = false"
+            }
+          },
+          "runtime_available_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2631,
+              "end": 2662,
+              "startLine": 74,
+              "endLine": 74,
+              "sha256": "d24b2a8d2e59dfb66e4e820584907ed422d871f4c2855f989fdc31baf1311f4b",
+              "text": "bool runtime_available_ = false"
+            }
+          },
+          "recipe_enabled_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2668,
+              "end": 2696,
+              "startLine": 75,
+              "endLine": 75,
+              "sha256": "2872b8cd4023655c0f742d4a31db47268a32f0be40c170a0b9430c81d66eea00",
+              "text": "bool recipe_enabled_ = false"
+            }
+          },
+          "materialized_ready_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2702,
+              "end": 2734,
+              "startLine": 76,
+              "endLine": 76,
+              "sha256": "68cf5a7117fd40cfbfa2defe63bcf4bde58544b9f4a5f64ffd9af20da194acc6",
+              "text": "bool materialized_ready_ = false"
+            }
+          },
+          "cancellation_requested_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2740,
+              "end": 2776,
+              "startLine": 77,
+              "endLine": 77,
+              "sha256": "7ac0cfb7a4c31a2c39c1a915707fd6baaa70912aa9a8c4b01c26c9ab407078d6",
+              "text": "bool cancellation_requested_ = false"
+            }
+          }
+        },
+        "enumBindings": {
+          "EditRawFoundationPhase": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Off": 0,
+              "Checking": 1,
+              "Available": 2,
+              "Queued": 3,
+              "Planning": 4,
+              "Running": 5,
+              "Ready": 6,
+              "Unavailable": 7,
+              "Cancelled": 8,
+              "Failed": 9
+            },
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 83,
+              "end": 267,
+              "startLine": 8,
+              "endLine": 19,
+              "sha256": "7d30e16bac37c20d25bc763a26492c6611b3a0220160c18ca67ce92d2d89a91a",
+              "text": "enum class EditRawFoundationPhase : std::uint8_t {\n    Off,\n    Checking,\n    Available,\n    Queued,\n    Planning,\n    Running,\n    Ready,\n    Unavailable,\n    Cancelled,\n    Failed,\n}"
+            }
+          },
+          "EditRawFoundationJobAcceptance": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Stale": 0,
+              "Active": 1,
+              "Terminal": 2
+            },
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 270,
+              "end": 367,
+              "startLine": 21,
+              "endLine": 25,
+              "sha256": "6aa621d87a08a577e67b409e286456b8ba38168efa854c49b88743e8910c97ca",
+              "text": "enum class EditRawFoundationJobAcceptance : std::uint8_t {\n    Stale,\n    Active,\n    Terminal,\n}"
+            }
+          }
+        }
+      },
+      "is_job_phase": {
+        "status": "EXTRACTED",
+        "name": "is_job_phase",
+        "paramTypes": {
+          "phase": "const EditRawFoundationPhase"
+        },
+        "signature": "bool (const EditRawFoundationPhase) noexcept",
+        "source": {
+          "file": "original/edit_raw_foundation_state.cpp",
+          "start": 427,
+          "end": 677,
+          "startLine": 14,
+          "endLine": 17,
+          "sha256": "37201ff3afb1eba19f02c0f80e693dee89e8bb68f76811a669e2a291bacb7cbc",
+          "text": "constexpr bool is_job_phase(const EditRawFoundationPhase phase) noexcept {\n    return phase == EditRawFoundationPhase::Queued || phase == EditRawFoundationPhase::Planning\n           || phase == EditRawFoundationPhase::Running || is_terminal(phase);\n}"
+        },
+        "ir": [
+          [
+            "return",
+            [
+              "or",
+              [
+                "or",
+                [
+                  "or",
+                  [
+                    "eq",
+                    [
+                      "param",
+                      "phase"
+                    ],
+                    [
+                      "enum",
+                      "EditRawFoundationPhase",
+                      "Queued"
+                    ]
+                  ],
+                  [
+                    "eq",
+                    [
+                      "param",
+                      "phase"
+                    ],
+                    [
+                      "enum",
+                      "EditRawFoundationPhase",
+                      "Planning"
+                    ]
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "param",
+                    "phase"
+                  ],
+                  [
+                    "enum",
+                    "EditRawFoundationPhase",
+                    "Running"
+                  ]
+                ]
+              ],
+              [
+                "helper",
+                "is_terminal",
+                [
+                  "param",
+                  "phase"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "reads": [],
+        "writes": [],
+        "localHelpers": [
+          "is_terminal"
+        ],
+        "primitiveAnchors": [
+          {
+            "kind": "local helper",
+            "name": "is_terminal",
+            "source": {
+              "file": "original/edit_raw_foundation_state.cpp",
+              "start": 656,
+              "end": 674,
+              "startLine": 16,
+              "endLine": 16,
+              "sha256": "66bd2a8ed76ef51c1fb9992084fe8bc1bac0902eec17060d5f3c7c5790599a1b",
+              "text": "is_terminal(phase)"
+            }
+          }
+        ],
+        "fieldBindings": {
+          "context_generation_": {
+            "type": "std::uint64_t",
+            "desugared": "unsigned long long",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2365,
+              "end": 2402,
+              "startLine": 68,
+              "endLine": 68,
+              "sha256": "fba80dfdebc5d0bf9410831f316521e1080cd9d21a16b2abd4f6766dacb0ce8f",
+              "text": "std::uint64_t context_generation_ = 0"
+            }
+          },
+          "active_job_token_": {
+            "type": "std::optional<std::uint64_t>",
+            "desugared": "std::optional<unsigned long long>",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2408,
+              "end": 2454,
+              "startLine": 69,
+              "endLine": 69,
+              "sha256": "a2a246aee04f2dc334b0d5da57e667ebf34245b890f19950d55a63cd6b740f3e",
+              "text": "std::optional<std::uint64_t> active_job_token_"
+            }
+          },
+          "phase_": {
+            "type": "EditRawFoundationPhase",
+            "desugared": "shadow::desktop::EditRawFoundationPhase",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2460,
+              "end": 2519,
+              "startLine": 70,
+              "endLine": 70,
+              "sha256": "3c3625d8052b3efdc97c17a0926ed4a374a644a92be30348c5950ab32f8e3562",
+              "text": "EditRawFoundationPhase phase_ = EditRawFoundationPhase::Off"
+            }
+          },
+          "completed_basis_points_": {
+            "type": "std::uint16_t",
+            "desugared": "unsigned short",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2525,
+              "end": 2566,
+              "startLine": 71,
+              "endLine": 71,
+              "sha256": "f8f44798f30bf55c6afa0eb9cfa22b8be0abbfea9c5079860a995f4e4be66370",
+              "text": "std::uint16_t completed_basis_points_ = 0"
+            }
+          },
+          "active_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2572,
+              "end": 2592,
+              "startLine": 72,
+              "endLine": 72,
+              "sha256": "2a0110eb671e94dd774de9a984237cbedb4f00438ad3bae7e4460a3f5f950dea",
+              "text": "bool active_ = false"
+            }
+          },
+          "runtime_known_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2598,
+              "end": 2625,
+              "startLine": 73,
+              "endLine": 73,
+              "sha256": "b53d8bed4c6e3840d7d330279e2aebe847faeb59d3a512ba8286b16b44e93bde",
+              "text": "bool runtime_known_ = false"
+            }
+          },
+          "runtime_available_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2631,
+              "end": 2662,
+              "startLine": 74,
+              "endLine": 74,
+              "sha256": "d24b2a8d2e59dfb66e4e820584907ed422d871f4c2855f989fdc31baf1311f4b",
+              "text": "bool runtime_available_ = false"
+            }
+          },
+          "recipe_enabled_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2668,
+              "end": 2696,
+              "startLine": 75,
+              "endLine": 75,
+              "sha256": "2872b8cd4023655c0f742d4a31db47268a32f0be40c170a0b9430c81d66eea00",
+              "text": "bool recipe_enabled_ = false"
+            }
+          },
+          "materialized_ready_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2702,
+              "end": 2734,
+              "startLine": 76,
+              "endLine": 76,
+              "sha256": "68cf5a7117fd40cfbfa2defe63bcf4bde58544b9f4a5f64ffd9af20da194acc6",
+              "text": "bool materialized_ready_ = false"
+            }
+          },
+          "cancellation_requested_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2740,
+              "end": 2776,
+              "startLine": 77,
+              "endLine": 77,
+              "sha256": "7ac0cfb7a4c31a2c39c1a915707fd6baaa70912aa9a8c4b01c26c9ab407078d6",
+              "text": "bool cancellation_requested_ = false"
+            }
+          }
+        },
+        "enumBindings": {
+          "EditRawFoundationPhase": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Off": 0,
+              "Checking": 1,
+              "Available": 2,
+              "Queued": 3,
+              "Planning": 4,
+              "Running": 5,
+              "Ready": 6,
+              "Unavailable": 7,
+              "Cancelled": 8,
+              "Failed": 9
+            },
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 83,
+              "end": 267,
+              "startLine": 8,
+              "endLine": 19,
+              "sha256": "7d30e16bac37c20d25bc763a26492c6611b3a0220160c18ca67ce92d2d89a91a",
+              "text": "enum class EditRawFoundationPhase : std::uint8_t {\n    Off,\n    Checking,\n    Available,\n    Queued,\n    Planning,\n    Running,\n    Ready,\n    Unavailable,\n    Cancelled,\n    Failed,\n}"
+            }
+          },
+          "EditRawFoundationJobAcceptance": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Stale": 0,
+              "Active": 1,
+              "Terminal": 2
+            },
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 270,
+              "end": 367,
+              "startLine": 21,
+              "endLine": 25,
+              "sha256": "6aa621d87a08a577e67b409e286456b8ba38168efa854c49b88743e8910c97ca",
+              "text": "enum class EditRawFoundationJobAcceptance : std::uint8_t {\n    Stale,\n    Active,\n    Terminal,\n}"
+            }
+          }
+        }
+      },
+      "accept_job_status": {
+        "status": "EXTRACTED",
+        "name": "accept_job_status",
+        "paramTypes": {
+          "job_token": "const std::uint64_t",
+          "context_generation": "const std::uint64_t",
+          "phase": "const EditRawFoundationPhase",
+          "completed_basis_points": "const std::uint16_t",
+          "cancellation_requested": "const bool"
+        },
+        "signature": "EditRawFoundationJobAcceptance (const std::uint64_t, const std::uint64_t, const EditRawFoundationPhase, const std::uint16_t, const bool) noexcept",
+        "source": {
+          "file": "original/edit_raw_foundation_state.cpp",
+          "start": 2596,
+          "end": 3563,
+          "startLine": 77,
+          "endLine": 99,
+          "sha256": "20207def2ca31bb25884a2403a919c04437e49fd2cfae5bc9d5b4e541ca3c71e",
+          "text": "EditRawFoundationJobAcceptance EditRawFoundationState::accept_job_status(\n    const std::uint64_t job_token,\n    const std::uint64_t context_generation,\n    const EditRawFoundationPhase phase,\n    const std::uint16_t completed_basis_points,\n    const bool cancellation_requested\n) noexcept {\n    if (!active_ || context_generation != context_generation_ || !active_job_token_\n        || *active_job_token_ != job_token || !is_job_phase(phase)) {\n        return EditRawFoundationJobAcceptance::Stale;\n    }\n    phase_ = phase;\n    completed_basis_points_ = std::max(completed_basis_points_, completed_basis_points);\n    cancellation_requested_ = cancellation_requested_ || cancellation_requested;\n    if (!is_terminal(phase_)) {\n        return EditRawFoundationJobAcceptance::Active;\n    }\n    active_job_token_.reset();\n    if (phase_ == EditRawFoundationPhase::Ready) {\n        materialized_ready_ = true;\n    }\n    return EditRawFoundationJobAcceptance::Terminal;\n}"
+        },
+        "ir": [
+          [
+            "if",
+            [
+              "or",
+              [
+                "or",
+                [
+                  "or",
+                  [
+                    "or",
+                    [
+                      "not",
+                      [
+                        "field",
+                        "active_"
+                      ]
+                    ],
+                    [
+                      "ne",
+                      [
+                        "param",
+                        "context_generation"
+                      ],
+                      [
+                        "field",
+                        "context_generation_"
+                      ]
+                    ]
+                  ],
+                  [
+                    "not",
+                    [
+                      "present",
+                      [
+                        "field",
+                        "active_job_token_"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "ne",
+                  [
+                    "get",
+                    [
+                      "field",
+                      "active_job_token_"
+                    ]
+                  ],
+                  [
+                    "param",
+                    "job_token"
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "helper",
+                  "is_job_phase",
+                  [
+                    "param",
+                    "phase"
+                  ]
+                ]
+              ]
+            ],
+            [
+              [
+                "return",
+                [
+                  "enum",
+                  "EditRawFoundationJobAcceptance",
+                  "Stale"
+                ]
+              ]
+            ]
+          ],
+          [
+            "set",
+            "phase_",
+            [
+              "param",
+              "phase"
+            ]
+          ],
+          [
+            "set",
+            "completed_basis_points_",
+            [
+              "max",
+              [
+                "field",
+                "completed_basis_points_"
+              ],
+              [
+                "param",
+                "completed_basis_points"
+              ]
+            ]
+          ],
+          [
+            "set",
+            "cancellation_requested_",
+            [
+              "or",
+              [
+                "field",
+                "cancellation_requested_"
+              ],
+              [
+                "param",
+                "cancellation_requested"
+              ]
+            ]
+          ],
+          [
+            "if",
+            [
+              "not",
+              [
+                "helper",
+                "is_terminal",
+                [
+                  "field",
+                  "phase_"
+                ]
+              ]
+            ],
+            [
+              [
+                "return",
+                [
+                  "enum",
+                  "EditRawFoundationJobAcceptance",
+                  "Active"
+                ]
+              ]
+            ]
+          ],
+          [
+            "reset",
+            "active_job_token_"
+          ],
+          [
+            "if",
+            [
+              "eq",
+              [
+                "field",
+                "phase_"
+              ],
+              [
+                "enum",
+                "EditRawFoundationPhase",
+                "Ready"
+              ]
+            ],
+            [
+              [
+                "set",
+                "materialized_ready_",
+                [
+                  "lit",
+                  true
+                ]
+              ]
+            ]
+          ],
+          [
+            "return",
+            [
+              "enum",
+              "EditRawFoundationJobAcceptance",
+              "Terminal"
+            ]
+          ]
+        ],
+        "reads": [
+          "active_",
+          "active_job_token_",
+          "cancellation_requested_",
+          "completed_basis_points_",
+          "context_generation_",
+          "phase_"
+        ],
+        "writes": [
+          "active_job_token_",
+          "cancellation_requested_",
+          "completed_basis_points_",
+          "materialized_ready_",
+          "phase_"
+        ],
+        "localHelpers": [
+          "is_job_phase",
+          "is_terminal"
+        ],
+        "primitiveAnchors": [
+          {
+            "kind": "std::optional::operator bool",
+            "field": "active_job_token_",
+            "resolvedReceiverType": "const std::optional<unsigned long long>",
+            "source": {
+              "file": "original/edit_raw_foundation_state.cpp",
+              "start": 2954,
+              "end": 2971,
+              "startLine": 84,
+              "endLine": 84,
+              "sha256": "ee3f6f4e3e8dbf62bf9e5cc75ae90722243bd552572cdc6cd47619a0796e6c63",
+              "text": "active_job_token_"
+            }
+          },
+          {
+            "kind": "std::optional::operator*",
+            "field": "active_job_token_",
+            "precondition": "engaged; short-circuit guard evaluated in order",
+            "source": {
+              "file": "original/edit_raw_foundation_state.cpp",
+              "start": 2983,
+              "end": 3001,
+              "startLine": 85,
+              "endLine": 85,
+              "sha256": "d4fd56e45f3674d55d3772c926d4557e42c2d0dc77b65bb74f49c1143ee9b22e",
+              "text": "*active_job_token_"
+            }
+          },
+          {
+            "kind": "local helper",
+            "name": "is_job_phase",
+            "source": {
+              "file": "original/edit_raw_foundation_state.cpp",
+              "start": 3019,
+              "end": 3038,
+              "startLine": 85,
+              "endLine": 85,
+              "sha256": "3e181a989a79bc4c71a4191d883a5a11f9d0e49555ca82cf65f89a28b3e79fba",
+              "text": "is_job_phase(phase)"
+            }
+          },
+          {
+            "kind": "std::max exact uint16",
+            "signature": "const unsigned short &(const unsigned short &, const unsigned short &)",
+            "semantics": "returns larger of two native uint16 values; no arithmetic overflow",
+            "source": {
+              "file": "original/edit_raw_foundation_state.cpp",
+              "start": 3152,
+              "end": 3209,
+              "startLine": 89,
+              "endLine": 89,
+              "sha256": "50b360dfef9989f5cd46f153ce2ed0fad34563fcfc11dc7ea43fa65a9f5a80a7",
+              "text": "std::max(completed_basis_points_, completed_basis_points)"
+            }
+          },
+          {
+            "kind": "local helper",
+            "name": "is_terminal",
+            "source": {
+              "file": "original/edit_raw_foundation_state.cpp",
+              "start": 3301,
+              "end": 3320,
+              "startLine": 91,
+              "endLine": 91,
+              "sha256": "9498fa13716314b176576d41a7402bf26576d4bdaeb33865893e06200f7fb50c",
+              "text": "is_terminal(phase_)"
+            }
+          },
+          {
+            "kind": "std::optional::reset",
+            "field": "active_job_token_",
+            "semantics": "destroy trivial u64 and disengage optional",
+            "source": {
+              "file": "original/edit_raw_foundation_state.cpp",
+              "start": 3389,
+              "end": 3414,
+              "startLine": 94,
+              "endLine": 94,
+              "sha256": "40baac0e05682b98074b4ad03d53aff0ae2bbd98ded447b8fd840bc10db92f69",
+              "text": "active_job_token_.reset()"
+            }
+          }
+        ],
+        "fieldBindings": {
+          "context_generation_": {
+            "type": "std::uint64_t",
+            "desugared": "unsigned long long",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2365,
+              "end": 2402,
+              "startLine": 68,
+              "endLine": 68,
+              "sha256": "fba80dfdebc5d0bf9410831f316521e1080cd9d21a16b2abd4f6766dacb0ce8f",
+              "text": "std::uint64_t context_generation_ = 0"
+            }
+          },
+          "active_job_token_": {
+            "type": "std::optional<std::uint64_t>",
+            "desugared": "std::optional<unsigned long long>",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2408,
+              "end": 2454,
+              "startLine": 69,
+              "endLine": 69,
+              "sha256": "a2a246aee04f2dc334b0d5da57e667ebf34245b890f19950d55a63cd6b740f3e",
+              "text": "std::optional<std::uint64_t> active_job_token_"
+            }
+          },
+          "phase_": {
+            "type": "EditRawFoundationPhase",
+            "desugared": "shadow::desktop::EditRawFoundationPhase",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2460,
+              "end": 2519,
+              "startLine": 70,
+              "endLine": 70,
+              "sha256": "3c3625d8052b3efdc97c17a0926ed4a374a644a92be30348c5950ab32f8e3562",
+              "text": "EditRawFoundationPhase phase_ = EditRawFoundationPhase::Off"
+            }
+          },
+          "completed_basis_points_": {
+            "type": "std::uint16_t",
+            "desugared": "unsigned short",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2525,
+              "end": 2566,
+              "startLine": 71,
+              "endLine": 71,
+              "sha256": "f8f44798f30bf55c6afa0eb9cfa22b8be0abbfea9c5079860a995f4e4be66370",
+              "text": "std::uint16_t completed_basis_points_ = 0"
+            }
+          },
+          "active_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2572,
+              "end": 2592,
+              "startLine": 72,
+              "endLine": 72,
+              "sha256": "2a0110eb671e94dd774de9a984237cbedb4f00438ad3bae7e4460a3f5f950dea",
+              "text": "bool active_ = false"
+            }
+          },
+          "runtime_known_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2598,
+              "end": 2625,
+              "startLine": 73,
+              "endLine": 73,
+              "sha256": "b53d8bed4c6e3840d7d330279e2aebe847faeb59d3a512ba8286b16b44e93bde",
+              "text": "bool runtime_known_ = false"
+            }
+          },
+          "runtime_available_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2631,
+              "end": 2662,
+              "startLine": 74,
+              "endLine": 74,
+              "sha256": "d24b2a8d2e59dfb66e4e820584907ed422d871f4c2855f989fdc31baf1311f4b",
+              "text": "bool runtime_available_ = false"
+            }
+          },
+          "recipe_enabled_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2668,
+              "end": 2696,
+              "startLine": 75,
+              "endLine": 75,
+              "sha256": "2872b8cd4023655c0f742d4a31db47268a32f0be40c170a0b9430c81d66eea00",
+              "text": "bool recipe_enabled_ = false"
+            }
+          },
+          "materialized_ready_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2702,
+              "end": 2734,
+              "startLine": 76,
+              "endLine": 76,
+              "sha256": "68cf5a7117fd40cfbfa2defe63bcf4bde58544b9f4a5f64ffd9af20da194acc6",
+              "text": "bool materialized_ready_ = false"
+            }
+          },
+          "cancellation_requested_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2740,
+              "end": 2776,
+              "startLine": 77,
+              "endLine": 77,
+              "sha256": "7ac0cfb7a4c31a2c39c1a915707fd6baaa70912aa9a8c4b01c26c9ab407078d6",
+              "text": "bool cancellation_requested_ = false"
+            }
+          }
+        },
+        "enumBindings": {
+          "EditRawFoundationPhase": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Off": 0,
+              "Checking": 1,
+              "Available": 2,
+              "Queued": 3,
+              "Planning": 4,
+              "Running": 5,
+              "Ready": 6,
+              "Unavailable": 7,
+              "Cancelled": 8,
+              "Failed": 9
+            },
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 83,
+              "end": 267,
+              "startLine": 8,
+              "endLine": 19,
+              "sha256": "7d30e16bac37c20d25bc763a26492c6611b3a0220160c18ca67ce92d2d89a91a",
+              "text": "enum class EditRawFoundationPhase : std::uint8_t {\n    Off,\n    Checking,\n    Available,\n    Queued,\n    Planning,\n    Running,\n    Ready,\n    Unavailable,\n    Cancelled,\n    Failed,\n}"
+            }
+          },
+          "EditRawFoundationJobAcceptance": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Stale": 0,
+              "Active": 1,
+              "Terminal": 2
+            },
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 270,
+              "end": 367,
+              "startLine": 21,
+              "endLine": 25,
+              "sha256": "6aa621d87a08a577e67b409e286456b8ba38168efa854c49b88743e8910c97ca",
+              "text": "enum class EditRawFoundationJobAcceptance : std::uint8_t {\n    Stale,\n    Active,\n    Terminal,\n}"
+            }
+          }
+        }
+      },
+      "fail_active_job": {
+        "status": "EXTRACTED",
+        "name": "fail_active_job",
+        "paramTypes": {
+          "job_token": "const std::uint64_t",
+          "context_generation": "const std::uint64_t"
+        },
+        "signature": "bool (const std::uint64_t, const std::uint64_t) noexcept",
+        "source": {
+          "file": "original/edit_raw_foundation_state.cpp",
+          "start": 3786,
+          "end": 4274,
+          "startLine": 109,
+          "endLine": 121,
+          "sha256": "c84bdbf2dc10c7e38e6c6556e79d76d19232013e15800eea87e0d49e08e8adda",
+          "text": "bool EditRawFoundationState::fail_active_job(\n    const std::uint64_t job_token,\n    const std::uint64_t context_generation\n) noexcept {\n    if (!active_ || context_generation != context_generation_ || !active_job_token_\n        || *active_job_token_ != job_token) {\n        return false;\n    }\n    active_job_token_.reset();\n    phase_ = cancellation_requested_ ? EditRawFoundationPhase::Cancelled\n                                     : EditRawFoundationPhase::Failed;\n    return true;\n}"
+        },
+        "ir": [
+          [
+            "if",
+            [
+              "or",
+              [
+                "or",
+                [
+                  "or",
+                  [
+                    "not",
+                    [
+                      "field",
+                      "active_"
+                    ]
+                  ],
+                  [
+                    "ne",
+                    [
+                      "param",
+                      "context_generation"
+                    ],
+                    [
+                      "field",
+                      "context_generation_"
+                    ]
+                  ]
+                ],
+                [
+                  "not",
+                  [
+                    "present",
+                    [
+                      "field",
+                      "active_job_token_"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "ne",
+                [
+                  "get",
+                  [
+                    "field",
+                    "active_job_token_"
+                  ]
+                ],
+                [
+                  "param",
+                  "job_token"
+                ]
+              ]
+            ],
+            [
+              [
+                "return",
+                [
+                  "lit",
+                  false
+                ]
+              ]
+            ]
+          ],
+          [
+            "reset",
+            "active_job_token_"
+          ],
+          [
+            "set",
+            "phase_",
+            [
+              "choose",
+              [
+                "field",
+                "cancellation_requested_"
+              ],
+              [
+                "enum",
+                "EditRawFoundationPhase",
+                "Cancelled"
+              ],
+              [
+                "enum",
+                "EditRawFoundationPhase",
+                "Failed"
+              ]
+            ]
+          ],
+          [
+            "return",
+            [
+              "lit",
+              true
+            ]
+          ]
+        ],
+        "reads": [
+          "active_",
+          "active_job_token_",
+          "cancellation_requested_",
+          "context_generation_"
+        ],
+        "writes": [
+          "active_job_token_",
+          "phase_"
+        ],
+        "localHelpers": [],
+        "primitiveAnchors": [
+          {
+            "kind": "std::optional::operator bool",
+            "field": "active_job_token_",
+            "resolvedReceiverType": "const std::optional<unsigned long long>",
+            "source": {
+              "file": "original/edit_raw_foundation_state.cpp",
+              "start": 3989,
+              "end": 4006,
+              "startLine": 113,
+              "endLine": 113,
+              "sha256": "ee3f6f4e3e8dbf62bf9e5cc75ae90722243bd552572cdc6cd47619a0796e6c63",
+              "text": "active_job_token_"
+            }
+          },
+          {
+            "kind": "std::optional::operator*",
+            "field": "active_job_token_",
+            "precondition": "engaged; short-circuit guard evaluated in order",
+            "source": {
+              "file": "original/edit_raw_foundation_state.cpp",
+              "start": 4018,
+              "end": 4036,
+              "startLine": 114,
+              "endLine": 114,
+              "sha256": "d4fd56e45f3674d55d3772c926d4557e42c2d0dc77b65bb74f49c1143ee9b22e",
+              "text": "*active_job_token_"
+            }
+          },
+          {
+            "kind": "std::optional::reset",
+            "field": "active_job_token_",
+            "semantics": "destroy trivial u64 and disengage optional",
+            "source": {
+              "file": "original/edit_raw_foundation_state.cpp",
+              "start": 4085,
+              "end": 4110,
+              "startLine": 117,
+              "endLine": 117,
+              "sha256": "40baac0e05682b98074b4ad03d53aff0ae2bbd98ded447b8fd840bc10db92f69",
+              "text": "active_job_token_.reset()"
+            }
+          }
+        ],
+        "fieldBindings": {
+          "context_generation_": {
+            "type": "std::uint64_t",
+            "desugared": "unsigned long long",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2365,
+              "end": 2402,
+              "startLine": 68,
+              "endLine": 68,
+              "sha256": "fba80dfdebc5d0bf9410831f316521e1080cd9d21a16b2abd4f6766dacb0ce8f",
+              "text": "std::uint64_t context_generation_ = 0"
+            }
+          },
+          "active_job_token_": {
+            "type": "std::optional<std::uint64_t>",
+            "desugared": "std::optional<unsigned long long>",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2408,
+              "end": 2454,
+              "startLine": 69,
+              "endLine": 69,
+              "sha256": "a2a246aee04f2dc334b0d5da57e667ebf34245b890f19950d55a63cd6b740f3e",
+              "text": "std::optional<std::uint64_t> active_job_token_"
+            }
+          },
+          "phase_": {
+            "type": "EditRawFoundationPhase",
+            "desugared": "shadow::desktop::EditRawFoundationPhase",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2460,
+              "end": 2519,
+              "startLine": 70,
+              "endLine": 70,
+              "sha256": "3c3625d8052b3efdc97c17a0926ed4a374a644a92be30348c5950ab32f8e3562",
+              "text": "EditRawFoundationPhase phase_ = EditRawFoundationPhase::Off"
+            }
+          },
+          "completed_basis_points_": {
+            "type": "std::uint16_t",
+            "desugared": "unsigned short",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2525,
+              "end": 2566,
+              "startLine": 71,
+              "endLine": 71,
+              "sha256": "f8f44798f30bf55c6afa0eb9cfa22b8be0abbfea9c5079860a995f4e4be66370",
+              "text": "std::uint16_t completed_basis_points_ = 0"
+            }
+          },
+          "active_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2572,
+              "end": 2592,
+              "startLine": 72,
+              "endLine": 72,
+              "sha256": "2a0110eb671e94dd774de9a984237cbedb4f00438ad3bae7e4460a3f5f950dea",
+              "text": "bool active_ = false"
+            }
+          },
+          "runtime_known_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2598,
+              "end": 2625,
+              "startLine": 73,
+              "endLine": 73,
+              "sha256": "b53d8bed4c6e3840d7d330279e2aebe847faeb59d3a512ba8286b16b44e93bde",
+              "text": "bool runtime_known_ = false"
+            }
+          },
+          "runtime_available_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2631,
+              "end": 2662,
+              "startLine": 74,
+              "endLine": 74,
+              "sha256": "d24b2a8d2e59dfb66e4e820584907ed422d871f4c2855f989fdc31baf1311f4b",
+              "text": "bool runtime_available_ = false"
+            }
+          },
+          "recipe_enabled_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2668,
+              "end": 2696,
+              "startLine": 75,
+              "endLine": 75,
+              "sha256": "2872b8cd4023655c0f742d4a31db47268a32f0be40c170a0b9430c81d66eea00",
+              "text": "bool recipe_enabled_ = false"
+            }
+          },
+          "materialized_ready_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2702,
+              "end": 2734,
+              "startLine": 76,
+              "endLine": 76,
+              "sha256": "68cf5a7117fd40cfbfa2defe63bcf4bde58544b9f4a5f64ffd9af20da194acc6",
+              "text": "bool materialized_ready_ = false"
+            }
+          },
+          "cancellation_requested_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 2740,
+              "end": 2776,
+              "startLine": 77,
+              "endLine": 77,
+              "sha256": "7ac0cfb7a4c31a2c39c1a915707fd6baaa70912aa9a8c4b01c26c9ab407078d6",
+              "text": "bool cancellation_requested_ = false"
+            }
+          }
+        },
+        "enumBindings": {
+          "EditRawFoundationPhase": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Off": 0,
+              "Checking": 1,
+              "Available": 2,
+              "Queued": 3,
+              "Planning": 4,
+              "Running": 5,
+              "Ready": 6,
+              "Unavailable": 7,
+              "Cancelled": 8,
+              "Failed": 9
+            },
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 83,
+              "end": 267,
+              "startLine": 8,
+              "endLine": 19,
+              "sha256": "7d30e16bac37c20d25bc763a26492c6611b3a0220160c18ca67ce92d2d89a91a",
+              "text": "enum class EditRawFoundationPhase : std::uint8_t {\n    Off,\n    Checking,\n    Available,\n    Queued,\n    Planning,\n    Running,\n    Ready,\n    Unavailable,\n    Cancelled,\n    Failed,\n}"
+            }
+          },
+          "EditRawFoundationJobAcceptance": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Stale": 0,
+              "Active": 1,
+              "Terminal": 2
+            },
+            "anchor": {
+              "file": "original/edit_raw_foundation_state.hpp",
+              "start": 270,
+              "end": 367,
+              "startLine": 21,
+              "endLine": 25,
+              "sha256": "6aa621d87a08a577e67b409e286456b8ba38168efa854c49b88743e8910c97ca",
+              "text": "enum class EditRawFoundationJobAcceptance : std::uint8_t {\n    Stale,\n    Active,\n    Terminal,\n}"
+            }
+          }
+        }
+      },
+      "reset_context": {
+        "status": "UNKNOWN",
+        "name": "reset_context",
+        "reason": "unmodeled statement DeclStmt"
+      }
+    }
+  },
+  "mutant": {
+    "qualification": "PREMISE_FAIL",
+    "mode": "generation comparison missing",
+    "functions": {
+      "is_terminal": {
+        "status": "EXTRACTED",
+        "name": "is_terminal",
+        "paramTypes": {
+          "phase": "const EditRawFoundationPhase"
+        },
+        "signature": "bool (const EditRawFoundationPhase) noexcept",
+        "source": {
+          "file": "mutant/edit_raw_foundation_state.cpp",
+          "start": 137,
+          "end": 411,
+          "startLine": 9,
+          "endLine": 12,
+          "sha256": "0cc6dd04db76f32267d338695429427b0ce6d1ca10d45e904f73654f65c7a813",
+          "text": "constexpr bool is_terminal(const EditRawFoundationPhase phase) noexcept {\n    return phase == EditRawFoundationPhase::Ready || phase == EditRawFoundationPhase::Unavailable\n           || phase == EditRawFoundationPhase::Cancelled || phase == EditRawFoundationPhase::Failed;\n}"
+        },
+        "ir": [
+          [
+            "return",
+            [
+              "or",
+              [
+                "or",
+                [
+                  "or",
+                  [
+                    "eq",
+                    [
+                      "param",
+                      "phase"
+                    ],
+                    [
+                      "enum",
+                      "EditRawFoundationPhase",
+                      "Ready"
+                    ]
+                  ],
+                  [
+                    "eq",
+                    [
+                      "param",
+                      "phase"
+                    ],
+                    [
+                      "enum",
+                      "EditRawFoundationPhase",
+                      "Unavailable"
+                    ]
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "param",
+                    "phase"
+                  ],
+                  [
+                    "enum",
+                    "EditRawFoundationPhase",
+                    "Cancelled"
+                  ]
+                ]
+              ],
+              [
+                "eq",
+                [
+                  "param",
+                  "phase"
+                ],
+                [
+                  "enum",
+                  "EditRawFoundationPhase",
+                  "Failed"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "reads": [],
+        "writes": [],
+        "localHelpers": [],
+        "primitiveAnchors": [],
+        "fieldBindings": {
+          "context_generation_": {
+            "type": "std::uint64_t",
+            "desugared": "unsigned long long",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2365,
+              "end": 2402,
+              "startLine": 68,
+              "endLine": 68,
+              "sha256": "fba80dfdebc5d0bf9410831f316521e1080cd9d21a16b2abd4f6766dacb0ce8f",
+              "text": "std::uint64_t context_generation_ = 0"
+            }
+          },
+          "active_job_token_": {
+            "type": "std::optional<std::uint64_t>",
+            "desugared": "std::optional<unsigned long long>",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2408,
+              "end": 2454,
+              "startLine": 69,
+              "endLine": 69,
+              "sha256": "a2a246aee04f2dc334b0d5da57e667ebf34245b890f19950d55a63cd6b740f3e",
+              "text": "std::optional<std::uint64_t> active_job_token_"
+            }
+          },
+          "phase_": {
+            "type": "EditRawFoundationPhase",
+            "desugared": "shadow_mutant::desktop::EditRawFoundationPhase",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2460,
+              "end": 2519,
+              "startLine": 70,
+              "endLine": 70,
+              "sha256": "3c3625d8052b3efdc97c17a0926ed4a374a644a92be30348c5950ab32f8e3562",
+              "text": "EditRawFoundationPhase phase_ = EditRawFoundationPhase::Off"
+            }
+          },
+          "completed_basis_points_": {
+            "type": "std::uint16_t",
+            "desugared": "unsigned short",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2525,
+              "end": 2566,
+              "startLine": 71,
+              "endLine": 71,
+              "sha256": "f8f44798f30bf55c6afa0eb9cfa22b8be0abbfea9c5079860a995f4e4be66370",
+              "text": "std::uint16_t completed_basis_points_ = 0"
+            }
+          },
+          "active_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2572,
+              "end": 2592,
+              "startLine": 72,
+              "endLine": 72,
+              "sha256": "2a0110eb671e94dd774de9a984237cbedb4f00438ad3bae7e4460a3f5f950dea",
+              "text": "bool active_ = false"
+            }
+          },
+          "runtime_known_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2598,
+              "end": 2625,
+              "startLine": 73,
+              "endLine": 73,
+              "sha256": "b53d8bed4c6e3840d7d330279e2aebe847faeb59d3a512ba8286b16b44e93bde",
+              "text": "bool runtime_known_ = false"
+            }
+          },
+          "runtime_available_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2631,
+              "end": 2662,
+              "startLine": 74,
+              "endLine": 74,
+              "sha256": "d24b2a8d2e59dfb66e4e820584907ed422d871f4c2855f989fdc31baf1311f4b",
+              "text": "bool runtime_available_ = false"
+            }
+          },
+          "recipe_enabled_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2668,
+              "end": 2696,
+              "startLine": 75,
+              "endLine": 75,
+              "sha256": "2872b8cd4023655c0f742d4a31db47268a32f0be40c170a0b9430c81d66eea00",
+              "text": "bool recipe_enabled_ = false"
+            }
+          },
+          "materialized_ready_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2702,
+              "end": 2734,
+              "startLine": 76,
+              "endLine": 76,
+              "sha256": "68cf5a7117fd40cfbfa2defe63bcf4bde58544b9f4a5f64ffd9af20da194acc6",
+              "text": "bool materialized_ready_ = false"
+            }
+          },
+          "cancellation_requested_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2740,
+              "end": 2776,
+              "startLine": 77,
+              "endLine": 77,
+              "sha256": "7ac0cfb7a4c31a2c39c1a915707fd6baaa70912aa9a8c4b01c26c9ab407078d6",
+              "text": "bool cancellation_requested_ = false"
+            }
+          }
+        },
+        "enumBindings": {
+          "EditRawFoundationPhase": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Off": 0,
+              "Checking": 1,
+              "Available": 2,
+              "Queued": 3,
+              "Planning": 4,
+              "Running": 5,
+              "Ready": 6,
+              "Unavailable": 7,
+              "Cancelled": 8,
+              "Failed": 9
+            },
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 83,
+              "end": 267,
+              "startLine": 8,
+              "endLine": 19,
+              "sha256": "7d30e16bac37c20d25bc763a26492c6611b3a0220160c18ca67ce92d2d89a91a",
+              "text": "enum class EditRawFoundationPhase : std::uint8_t {\n    Off,\n    Checking,\n    Available,\n    Queued,\n    Planning,\n    Running,\n    Ready,\n    Unavailable,\n    Cancelled,\n    Failed,\n}"
+            }
+          },
+          "EditRawFoundationJobAcceptance": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Stale": 0,
+              "Active": 1,
+              "Terminal": 2
+            },
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 270,
+              "end": 367,
+              "startLine": 21,
+              "endLine": 25,
+              "sha256": "6aa621d87a08a577e67b409e286456b8ba38168efa854c49b88743e8910c97ca",
+              "text": "enum class EditRawFoundationJobAcceptance : std::uint8_t {\n    Stale,\n    Active,\n    Terminal,\n}"
+            }
+          }
+        }
+      },
+      "is_job_phase": {
+        "status": "EXTRACTED",
+        "name": "is_job_phase",
+        "paramTypes": {
+          "phase": "const EditRawFoundationPhase"
+        },
+        "signature": "bool (const EditRawFoundationPhase) noexcept",
+        "source": {
+          "file": "mutant/edit_raw_foundation_state.cpp",
+          "start": 427,
+          "end": 677,
+          "startLine": 14,
+          "endLine": 17,
+          "sha256": "37201ff3afb1eba19f02c0f80e693dee89e8bb68f76811a669e2a291bacb7cbc",
+          "text": "constexpr bool is_job_phase(const EditRawFoundationPhase phase) noexcept {\n    return phase == EditRawFoundationPhase::Queued || phase == EditRawFoundationPhase::Planning\n           || phase == EditRawFoundationPhase::Running || is_terminal(phase);\n}"
+        },
+        "ir": [
+          [
+            "return",
+            [
+              "or",
+              [
+                "or",
+                [
+                  "or",
+                  [
+                    "eq",
+                    [
+                      "param",
+                      "phase"
+                    ],
+                    [
+                      "enum",
+                      "EditRawFoundationPhase",
+                      "Queued"
+                    ]
+                  ],
+                  [
+                    "eq",
+                    [
+                      "param",
+                      "phase"
+                    ],
+                    [
+                      "enum",
+                      "EditRawFoundationPhase",
+                      "Planning"
+                    ]
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "param",
+                    "phase"
+                  ],
+                  [
+                    "enum",
+                    "EditRawFoundationPhase",
+                    "Running"
+                  ]
+                ]
+              ],
+              [
+                "helper",
+                "is_terminal",
+                [
+                  "param",
+                  "phase"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "reads": [],
+        "writes": [],
+        "localHelpers": [
+          "is_terminal"
+        ],
+        "primitiveAnchors": [
+          {
+            "kind": "local helper",
+            "name": "is_terminal",
+            "source": {
+              "file": "mutant/edit_raw_foundation_state.cpp",
+              "start": 656,
+              "end": 674,
+              "startLine": 16,
+              "endLine": 16,
+              "sha256": "66bd2a8ed76ef51c1fb9992084fe8bc1bac0902eec17060d5f3c7c5790599a1b",
+              "text": "is_terminal(phase)"
+            }
+          }
+        ],
+        "fieldBindings": {
+          "context_generation_": {
+            "type": "std::uint64_t",
+            "desugared": "unsigned long long",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2365,
+              "end": 2402,
+              "startLine": 68,
+              "endLine": 68,
+              "sha256": "fba80dfdebc5d0bf9410831f316521e1080cd9d21a16b2abd4f6766dacb0ce8f",
+              "text": "std::uint64_t context_generation_ = 0"
+            }
+          },
+          "active_job_token_": {
+            "type": "std::optional<std::uint64_t>",
+            "desugared": "std::optional<unsigned long long>",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2408,
+              "end": 2454,
+              "startLine": 69,
+              "endLine": 69,
+              "sha256": "a2a246aee04f2dc334b0d5da57e667ebf34245b890f19950d55a63cd6b740f3e",
+              "text": "std::optional<std::uint64_t> active_job_token_"
+            }
+          },
+          "phase_": {
+            "type": "EditRawFoundationPhase",
+            "desugared": "shadow_mutant::desktop::EditRawFoundationPhase",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2460,
+              "end": 2519,
+              "startLine": 70,
+              "endLine": 70,
+              "sha256": "3c3625d8052b3efdc97c17a0926ed4a374a644a92be30348c5950ab32f8e3562",
+              "text": "EditRawFoundationPhase phase_ = EditRawFoundationPhase::Off"
+            }
+          },
+          "completed_basis_points_": {
+            "type": "std::uint16_t",
+            "desugared": "unsigned short",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2525,
+              "end": 2566,
+              "startLine": 71,
+              "endLine": 71,
+              "sha256": "f8f44798f30bf55c6afa0eb9cfa22b8be0abbfea9c5079860a995f4e4be66370",
+              "text": "std::uint16_t completed_basis_points_ = 0"
+            }
+          },
+          "active_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2572,
+              "end": 2592,
+              "startLine": 72,
+              "endLine": 72,
+              "sha256": "2a0110eb671e94dd774de9a984237cbedb4f00438ad3bae7e4460a3f5f950dea",
+              "text": "bool active_ = false"
+            }
+          },
+          "runtime_known_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2598,
+              "end": 2625,
+              "startLine": 73,
+              "endLine": 73,
+              "sha256": "b53d8bed4c6e3840d7d330279e2aebe847faeb59d3a512ba8286b16b44e93bde",
+              "text": "bool runtime_known_ = false"
+            }
+          },
+          "runtime_available_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2631,
+              "end": 2662,
+              "startLine": 74,
+              "endLine": 74,
+              "sha256": "d24b2a8d2e59dfb66e4e820584907ed422d871f4c2855f989fdc31baf1311f4b",
+              "text": "bool runtime_available_ = false"
+            }
+          },
+          "recipe_enabled_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2668,
+              "end": 2696,
+              "startLine": 75,
+              "endLine": 75,
+              "sha256": "2872b8cd4023655c0f742d4a31db47268a32f0be40c170a0b9430c81d66eea00",
+              "text": "bool recipe_enabled_ = false"
+            }
+          },
+          "materialized_ready_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2702,
+              "end": 2734,
+              "startLine": 76,
+              "endLine": 76,
+              "sha256": "68cf5a7117fd40cfbfa2defe63bcf4bde58544b9f4a5f64ffd9af20da194acc6",
+              "text": "bool materialized_ready_ = false"
+            }
+          },
+          "cancellation_requested_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2740,
+              "end": 2776,
+              "startLine": 77,
+              "endLine": 77,
+              "sha256": "7ac0cfb7a4c31a2c39c1a915707fd6baaa70912aa9a8c4b01c26c9ab407078d6",
+              "text": "bool cancellation_requested_ = false"
+            }
+          }
+        },
+        "enumBindings": {
+          "EditRawFoundationPhase": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Off": 0,
+              "Checking": 1,
+              "Available": 2,
+              "Queued": 3,
+              "Planning": 4,
+              "Running": 5,
+              "Ready": 6,
+              "Unavailable": 7,
+              "Cancelled": 8,
+              "Failed": 9
+            },
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 83,
+              "end": 267,
+              "startLine": 8,
+              "endLine": 19,
+              "sha256": "7d30e16bac37c20d25bc763a26492c6611b3a0220160c18ca67ce92d2d89a91a",
+              "text": "enum class EditRawFoundationPhase : std::uint8_t {\n    Off,\n    Checking,\n    Available,\n    Queued,\n    Planning,\n    Running,\n    Ready,\n    Unavailable,\n    Cancelled,\n    Failed,\n}"
+            }
+          },
+          "EditRawFoundationJobAcceptance": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Stale": 0,
+              "Active": 1,
+              "Terminal": 2
+            },
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 270,
+              "end": 367,
+              "startLine": 21,
+              "endLine": 25,
+              "sha256": "6aa621d87a08a577e67b409e286456b8ba38168efa854c49b88743e8910c97ca",
+              "text": "enum class EditRawFoundationJobAcceptance : std::uint8_t {\n    Stale,\n    Active,\n    Terminal,\n}"
+            }
+          }
+        }
+      },
+      "accept_job_status": {
+        "status": "EXTRACTED",
+        "name": "accept_job_status",
+        "paramTypes": {
+          "job_token": "const std::uint64_t",
+          "context_generation": "const std::uint64_t",
+          "phase": "const EditRawFoundationPhase",
+          "completed_basis_points": "const std::uint16_t",
+          "cancellation_requested": "const bool"
+        },
+        "signature": "EditRawFoundationJobAcceptance (const std::uint64_t, const std::uint64_t, const EditRawFoundationPhase, const std::uint16_t, const bool) noexcept",
+        "source": {
+          "file": "mutant/edit_raw_foundation_state.cpp",
+          "start": 2596,
+          "end": 3518,
+          "startLine": 77,
+          "endLine": 99,
+          "sha256": "e17af9a6b91d268a18f5ec4cafe66533b093e1b829f42ceaef2d050028e0f2f2",
+          "text": "EditRawFoundationJobAcceptance EditRawFoundationState::accept_job_status(\n    const std::uint64_t job_token,\n    const std::uint64_t context_generation,\n    const EditRawFoundationPhase phase,\n    const std::uint16_t completed_basis_points,\n    const bool cancellation_requested\n) noexcept {\n    if (!active_ || !active_job_token_\n        || *active_job_token_ != job_token || !is_job_phase(phase)) {\n        return EditRawFoundationJobAcceptance::Stale;\n    }\n    phase_ = phase;\n    completed_basis_points_ = std::max(completed_basis_points_, completed_basis_points);\n    cancellation_requested_ = cancellation_requested_ || cancellation_requested;\n    if (!is_terminal(phase_)) {\n        return EditRawFoundationJobAcceptance::Active;\n    }\n    active_job_token_.reset();\n    if (phase_ == EditRawFoundationPhase::Ready) {\n        materialized_ready_ = true;\n    }\n    return EditRawFoundationJobAcceptance::Terminal;\n}"
+        },
+        "ir": [
+          [
+            "if",
+            [
+              "or",
+              [
+                "or",
+                [
+                  "or",
+                  [
+                    "not",
+                    [
+                      "field",
+                      "active_"
+                    ]
+                  ],
+                  [
+                    "not",
+                    [
+                      "present",
+                      [
+                        "field",
+                        "active_job_token_"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "ne",
+                  [
+                    "get",
+                    [
+                      "field",
+                      "active_job_token_"
+                    ]
+                  ],
+                  [
+                    "param",
+                    "job_token"
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "helper",
+                  "is_job_phase",
+                  [
+                    "param",
+                    "phase"
+                  ]
+                ]
+              ]
+            ],
+            [
+              [
+                "return",
+                [
+                  "enum",
+                  "EditRawFoundationJobAcceptance",
+                  "Stale"
+                ]
+              ]
+            ]
+          ],
+          [
+            "set",
+            "phase_",
+            [
+              "param",
+              "phase"
+            ]
+          ],
+          [
+            "set",
+            "completed_basis_points_",
+            [
+              "max",
+              [
+                "field",
+                "completed_basis_points_"
+              ],
+              [
+                "param",
+                "completed_basis_points"
+              ]
+            ]
+          ],
+          [
+            "set",
+            "cancellation_requested_",
+            [
+              "or",
+              [
+                "field",
+                "cancellation_requested_"
+              ],
+              [
+                "param",
+                "cancellation_requested"
+              ]
+            ]
+          ],
+          [
+            "if",
+            [
+              "not",
+              [
+                "helper",
+                "is_terminal",
+                [
+                  "field",
+                  "phase_"
+                ]
+              ]
+            ],
+            [
+              [
+                "return",
+                [
+                  "enum",
+                  "EditRawFoundationJobAcceptance",
+                  "Active"
+                ]
+              ]
+            ]
+          ],
+          [
+            "reset",
+            "active_job_token_"
+          ],
+          [
+            "if",
+            [
+              "eq",
+              [
+                "field",
+                "phase_"
+              ],
+              [
+                "enum",
+                "EditRawFoundationPhase",
+                "Ready"
+              ]
+            ],
+            [
+              [
+                "set",
+                "materialized_ready_",
+                [
+                  "lit",
+                  true
+                ]
+              ]
+            ]
+          ],
+          [
+            "return",
+            [
+              "enum",
+              "EditRawFoundationJobAcceptance",
+              "Terminal"
+            ]
+          ]
+        ],
+        "reads": [
+          "active_",
+          "active_job_token_",
+          "cancellation_requested_",
+          "completed_basis_points_",
+          "phase_"
+        ],
+        "writes": [
+          "active_job_token_",
+          "cancellation_requested_",
+          "completed_basis_points_",
+          "materialized_ready_",
+          "phase_"
+        ],
+        "localHelpers": [
+          "is_job_phase",
+          "is_terminal"
+        ],
+        "primitiveAnchors": [
+          {
+            "kind": "std::optional::operator bool",
+            "field": "active_job_token_",
+            "resolvedReceiverType": "const std::optional<unsigned long long>",
+            "source": {
+              "file": "mutant/edit_raw_foundation_state.cpp",
+              "start": 2909,
+              "end": 2926,
+              "startLine": 84,
+              "endLine": 84,
+              "sha256": "ee3f6f4e3e8dbf62bf9e5cc75ae90722243bd552572cdc6cd47619a0796e6c63",
+              "text": "active_job_token_"
+            }
+          },
+          {
+            "kind": "std::optional::operator*",
+            "field": "active_job_token_",
+            "precondition": "engaged; short-circuit guard evaluated in order",
+            "source": {
+              "file": "mutant/edit_raw_foundation_state.cpp",
+              "start": 2938,
+              "end": 2956,
+              "startLine": 85,
+              "endLine": 85,
+              "sha256": "d4fd56e45f3674d55d3772c926d4557e42c2d0dc77b65bb74f49c1143ee9b22e",
+              "text": "*active_job_token_"
+            }
+          },
+          {
+            "kind": "local helper",
+            "name": "is_job_phase",
+            "source": {
+              "file": "mutant/edit_raw_foundation_state.cpp",
+              "start": 2974,
+              "end": 2993,
+              "startLine": 85,
+              "endLine": 85,
+              "sha256": "3e181a989a79bc4c71a4191d883a5a11f9d0e49555ca82cf65f89a28b3e79fba",
+              "text": "is_job_phase(phase)"
+            }
+          },
+          {
+            "kind": "std::max exact uint16",
+            "signature": "const unsigned short &(const unsigned short &, const unsigned short &)",
+            "semantics": "returns larger of two native uint16 values; no arithmetic overflow",
+            "source": {
+              "file": "mutant/edit_raw_foundation_state.cpp",
+              "start": 3107,
+              "end": 3164,
+              "startLine": 89,
+              "endLine": 89,
+              "sha256": "50b360dfef9989f5cd46f153ce2ed0fad34563fcfc11dc7ea43fa65a9f5a80a7",
+              "text": "std::max(completed_basis_points_, completed_basis_points)"
+            }
+          },
+          {
+            "kind": "local helper",
+            "name": "is_terminal",
+            "source": {
+              "file": "mutant/edit_raw_foundation_state.cpp",
+              "start": 3256,
+              "end": 3275,
+              "startLine": 91,
+              "endLine": 91,
+              "sha256": "9498fa13716314b176576d41a7402bf26576d4bdaeb33865893e06200f7fb50c",
+              "text": "is_terminal(phase_)"
+            }
+          },
+          {
+            "kind": "std::optional::reset",
+            "field": "active_job_token_",
+            "semantics": "destroy trivial u64 and disengage optional",
+            "source": {
+              "file": "mutant/edit_raw_foundation_state.cpp",
+              "start": 3344,
+              "end": 3369,
+              "startLine": 94,
+              "endLine": 94,
+              "sha256": "40baac0e05682b98074b4ad03d53aff0ae2bbd98ded447b8fd840bc10db92f69",
+              "text": "active_job_token_.reset()"
+            }
+          }
+        ],
+        "fieldBindings": {
+          "context_generation_": {
+            "type": "std::uint64_t",
+            "desugared": "unsigned long long",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2365,
+              "end": 2402,
+              "startLine": 68,
+              "endLine": 68,
+              "sha256": "fba80dfdebc5d0bf9410831f316521e1080cd9d21a16b2abd4f6766dacb0ce8f",
+              "text": "std::uint64_t context_generation_ = 0"
+            }
+          },
+          "active_job_token_": {
+            "type": "std::optional<std::uint64_t>",
+            "desugared": "std::optional<unsigned long long>",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2408,
+              "end": 2454,
+              "startLine": 69,
+              "endLine": 69,
+              "sha256": "a2a246aee04f2dc334b0d5da57e667ebf34245b890f19950d55a63cd6b740f3e",
+              "text": "std::optional<std::uint64_t> active_job_token_"
+            }
+          },
+          "phase_": {
+            "type": "EditRawFoundationPhase",
+            "desugared": "shadow_mutant::desktop::EditRawFoundationPhase",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2460,
+              "end": 2519,
+              "startLine": 70,
+              "endLine": 70,
+              "sha256": "3c3625d8052b3efdc97c17a0926ed4a374a644a92be30348c5950ab32f8e3562",
+              "text": "EditRawFoundationPhase phase_ = EditRawFoundationPhase::Off"
+            }
+          },
+          "completed_basis_points_": {
+            "type": "std::uint16_t",
+            "desugared": "unsigned short",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2525,
+              "end": 2566,
+              "startLine": 71,
+              "endLine": 71,
+              "sha256": "f8f44798f30bf55c6afa0eb9cfa22b8be0abbfea9c5079860a995f4e4be66370",
+              "text": "std::uint16_t completed_basis_points_ = 0"
+            }
+          },
+          "active_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2572,
+              "end": 2592,
+              "startLine": 72,
+              "endLine": 72,
+              "sha256": "2a0110eb671e94dd774de9a984237cbedb4f00438ad3bae7e4460a3f5f950dea",
+              "text": "bool active_ = false"
+            }
+          },
+          "runtime_known_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2598,
+              "end": 2625,
+              "startLine": 73,
+              "endLine": 73,
+              "sha256": "b53d8bed4c6e3840d7d330279e2aebe847faeb59d3a512ba8286b16b44e93bde",
+              "text": "bool runtime_known_ = false"
+            }
+          },
+          "runtime_available_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2631,
+              "end": 2662,
+              "startLine": 74,
+              "endLine": 74,
+              "sha256": "d24b2a8d2e59dfb66e4e820584907ed422d871f4c2855f989fdc31baf1311f4b",
+              "text": "bool runtime_available_ = false"
+            }
+          },
+          "recipe_enabled_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2668,
+              "end": 2696,
+              "startLine": 75,
+              "endLine": 75,
+              "sha256": "2872b8cd4023655c0f742d4a31db47268a32f0be40c170a0b9430c81d66eea00",
+              "text": "bool recipe_enabled_ = false"
+            }
+          },
+          "materialized_ready_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2702,
+              "end": 2734,
+              "startLine": 76,
+              "endLine": 76,
+              "sha256": "68cf5a7117fd40cfbfa2defe63bcf4bde58544b9f4a5f64ffd9af20da194acc6",
+              "text": "bool materialized_ready_ = false"
+            }
+          },
+          "cancellation_requested_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2740,
+              "end": 2776,
+              "startLine": 77,
+              "endLine": 77,
+              "sha256": "7ac0cfb7a4c31a2c39c1a915707fd6baaa70912aa9a8c4b01c26c9ab407078d6",
+              "text": "bool cancellation_requested_ = false"
+            }
+          }
+        },
+        "enumBindings": {
+          "EditRawFoundationPhase": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Off": 0,
+              "Checking": 1,
+              "Available": 2,
+              "Queued": 3,
+              "Planning": 4,
+              "Running": 5,
+              "Ready": 6,
+              "Unavailable": 7,
+              "Cancelled": 8,
+              "Failed": 9
+            },
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 83,
+              "end": 267,
+              "startLine": 8,
+              "endLine": 19,
+              "sha256": "7d30e16bac37c20d25bc763a26492c6611b3a0220160c18ca67ce92d2d89a91a",
+              "text": "enum class EditRawFoundationPhase : std::uint8_t {\n    Off,\n    Checking,\n    Available,\n    Queued,\n    Planning,\n    Running,\n    Ready,\n    Unavailable,\n    Cancelled,\n    Failed,\n}"
+            }
+          },
+          "EditRawFoundationJobAcceptance": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Stale": 0,
+              "Active": 1,
+              "Terminal": 2
+            },
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 270,
+              "end": 367,
+              "startLine": 21,
+              "endLine": 25,
+              "sha256": "6aa621d87a08a577e67b409e286456b8ba38168efa854c49b88743e8910c97ca",
+              "text": "enum class EditRawFoundationJobAcceptance : std::uint8_t {\n    Stale,\n    Active,\n    Terminal,\n}"
+            }
+          }
+        }
+      },
+      "fail_active_job": {
+        "status": "EXTRACTED",
+        "name": "fail_active_job",
+        "paramTypes": {
+          "job_token": "const std::uint64_t",
+          "context_generation": "const std::uint64_t"
+        },
+        "signature": "bool (const std::uint64_t, const std::uint64_t) noexcept",
+        "source": {
+          "file": "mutant/edit_raw_foundation_state.cpp",
+          "start": 3741,
+          "end": 4229,
+          "startLine": 109,
+          "endLine": 121,
+          "sha256": "c84bdbf2dc10c7e38e6c6556e79d76d19232013e15800eea87e0d49e08e8adda",
+          "text": "bool EditRawFoundationState::fail_active_job(\n    const std::uint64_t job_token,\n    const std::uint64_t context_generation\n) noexcept {\n    if (!active_ || context_generation != context_generation_ || !active_job_token_\n        || *active_job_token_ != job_token) {\n        return false;\n    }\n    active_job_token_.reset();\n    phase_ = cancellation_requested_ ? EditRawFoundationPhase::Cancelled\n                                     : EditRawFoundationPhase::Failed;\n    return true;\n}"
+        },
+        "ir": [
+          [
+            "if",
+            [
+              "or",
+              [
+                "or",
+                [
+                  "or",
+                  [
+                    "not",
+                    [
+                      "field",
+                      "active_"
+                    ]
+                  ],
+                  [
+                    "ne",
+                    [
+                      "param",
+                      "context_generation"
+                    ],
+                    [
+                      "field",
+                      "context_generation_"
+                    ]
+                  ]
+                ],
+                [
+                  "not",
+                  [
+                    "present",
+                    [
+                      "field",
+                      "active_job_token_"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "ne",
+                [
+                  "get",
+                  [
+                    "field",
+                    "active_job_token_"
+                  ]
+                ],
+                [
+                  "param",
+                  "job_token"
+                ]
+              ]
+            ],
+            [
+              [
+                "return",
+                [
+                  "lit",
+                  false
+                ]
+              ]
+            ]
+          ],
+          [
+            "reset",
+            "active_job_token_"
+          ],
+          [
+            "set",
+            "phase_",
+            [
+              "choose",
+              [
+                "field",
+                "cancellation_requested_"
+              ],
+              [
+                "enum",
+                "EditRawFoundationPhase",
+                "Cancelled"
+              ],
+              [
+                "enum",
+                "EditRawFoundationPhase",
+                "Failed"
+              ]
+            ]
+          ],
+          [
+            "return",
+            [
+              "lit",
+              true
+            ]
+          ]
+        ],
+        "reads": [
+          "active_",
+          "active_job_token_",
+          "cancellation_requested_",
+          "context_generation_"
+        ],
+        "writes": [
+          "active_job_token_",
+          "phase_"
+        ],
+        "localHelpers": [],
+        "primitiveAnchors": [
+          {
+            "kind": "std::optional::operator bool",
+            "field": "active_job_token_",
+            "resolvedReceiverType": "const std::optional<unsigned long long>",
+            "source": {
+              "file": "mutant/edit_raw_foundation_state.cpp",
+              "start": 3944,
+              "end": 3961,
+              "startLine": 113,
+              "endLine": 113,
+              "sha256": "ee3f6f4e3e8dbf62bf9e5cc75ae90722243bd552572cdc6cd47619a0796e6c63",
+              "text": "active_job_token_"
+            }
+          },
+          {
+            "kind": "std::optional::operator*",
+            "field": "active_job_token_",
+            "precondition": "engaged; short-circuit guard evaluated in order",
+            "source": {
+              "file": "mutant/edit_raw_foundation_state.cpp",
+              "start": 3973,
+              "end": 3991,
+              "startLine": 114,
+              "endLine": 114,
+              "sha256": "d4fd56e45f3674d55d3772c926d4557e42c2d0dc77b65bb74f49c1143ee9b22e",
+              "text": "*active_job_token_"
+            }
+          },
+          {
+            "kind": "std::optional::reset",
+            "field": "active_job_token_",
+            "semantics": "destroy trivial u64 and disengage optional",
+            "source": {
+              "file": "mutant/edit_raw_foundation_state.cpp",
+              "start": 4040,
+              "end": 4065,
+              "startLine": 117,
+              "endLine": 117,
+              "sha256": "40baac0e05682b98074b4ad03d53aff0ae2bbd98ded447b8fd840bc10db92f69",
+              "text": "active_job_token_.reset()"
+            }
+          }
+        ],
+        "fieldBindings": {
+          "context_generation_": {
+            "type": "std::uint64_t",
+            "desugared": "unsigned long long",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2365,
+              "end": 2402,
+              "startLine": 68,
+              "endLine": 68,
+              "sha256": "fba80dfdebc5d0bf9410831f316521e1080cd9d21a16b2abd4f6766dacb0ce8f",
+              "text": "std::uint64_t context_generation_ = 0"
+            }
+          },
+          "active_job_token_": {
+            "type": "std::optional<std::uint64_t>",
+            "desugared": "std::optional<unsigned long long>",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2408,
+              "end": 2454,
+              "startLine": 69,
+              "endLine": 69,
+              "sha256": "a2a246aee04f2dc334b0d5da57e667ebf34245b890f19950d55a63cd6b740f3e",
+              "text": "std::optional<std::uint64_t> active_job_token_"
+            }
+          },
+          "phase_": {
+            "type": "EditRawFoundationPhase",
+            "desugared": "shadow_mutant::desktop::EditRawFoundationPhase",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2460,
+              "end": 2519,
+              "startLine": 70,
+              "endLine": 70,
+              "sha256": "3c3625d8052b3efdc97c17a0926ed4a374a644a92be30348c5950ab32f8e3562",
+              "text": "EditRawFoundationPhase phase_ = EditRawFoundationPhase::Off"
+            }
+          },
+          "completed_basis_points_": {
+            "type": "std::uint16_t",
+            "desugared": "unsigned short",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2525,
+              "end": 2566,
+              "startLine": 71,
+              "endLine": 71,
+              "sha256": "f8f44798f30bf55c6afa0eb9cfa22b8be0abbfea9c5079860a995f4e4be66370",
+              "text": "std::uint16_t completed_basis_points_ = 0"
+            }
+          },
+          "active_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2572,
+              "end": 2592,
+              "startLine": 72,
+              "endLine": 72,
+              "sha256": "2a0110eb671e94dd774de9a984237cbedb4f00438ad3bae7e4460a3f5f950dea",
+              "text": "bool active_ = false"
+            }
+          },
+          "runtime_known_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2598,
+              "end": 2625,
+              "startLine": 73,
+              "endLine": 73,
+              "sha256": "b53d8bed4c6e3840d7d330279e2aebe847faeb59d3a512ba8286b16b44e93bde",
+              "text": "bool runtime_known_ = false"
+            }
+          },
+          "runtime_available_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2631,
+              "end": 2662,
+              "startLine": 74,
+              "endLine": 74,
+              "sha256": "d24b2a8d2e59dfb66e4e820584907ed422d871f4c2855f989fdc31baf1311f4b",
+              "text": "bool runtime_available_ = false"
+            }
+          },
+          "recipe_enabled_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2668,
+              "end": 2696,
+              "startLine": 75,
+              "endLine": 75,
+              "sha256": "2872b8cd4023655c0f742d4a31db47268a32f0be40c170a0b9430c81d66eea00",
+              "text": "bool recipe_enabled_ = false"
+            }
+          },
+          "materialized_ready_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2702,
+              "end": 2734,
+              "startLine": 76,
+              "endLine": 76,
+              "sha256": "68cf5a7117fd40cfbfa2defe63bcf4bde58544b9f4a5f64ffd9af20da194acc6",
+              "text": "bool materialized_ready_ = false"
+            }
+          },
+          "cancellation_requested_": {
+            "type": "bool",
+            "desugared": "bool",
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 2740,
+              "end": 2776,
+              "startLine": 77,
+              "endLine": 77,
+              "sha256": "7ac0cfb7a4c31a2c39c1a915707fd6baaa70912aa9a8c4b01c26c9ab407078d6",
+              "text": "bool cancellation_requested_ = false"
+            }
+          }
+        },
+        "enumBindings": {
+          "EditRawFoundationPhase": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Off": 0,
+              "Checking": 1,
+              "Available": 2,
+              "Queued": 3,
+              "Planning": 4,
+              "Running": 5,
+              "Ready": 6,
+              "Unavailable": 7,
+              "Cancelled": 8,
+              "Failed": 9
+            },
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 83,
+              "end": 267,
+              "startLine": 8,
+              "endLine": 19,
+              "sha256": "7d30e16bac37c20d25bc763a26492c6611b3a0220160c18ca67ce92d2d89a91a",
+              "text": "enum class EditRawFoundationPhase : std::uint8_t {\n    Off,\n    Checking,\n    Available,\n    Queued,\n    Planning,\n    Running,\n    Ready,\n    Unavailable,\n    Cancelled,\n    Failed,\n}"
+            }
+          },
+          "EditRawFoundationJobAcceptance": {
+            "underlying": "std::uint8_t",
+            "values": {
+              "Stale": 0,
+              "Active": 1,
+              "Terminal": 2
+            },
+            "anchor": {
+              "file": "mutant/edit_raw_foundation_state.hpp",
+              "start": 270,
+              "end": 367,
+              "startLine": 21,
+              "endLine": 25,
+              "sha256": "6aa621d87a08a577e67b409e286456b8ba38168efa854c49b88743e8910c97ca",
+              "text": "enum class EditRawFoundationJobAcceptance : std::uint8_t {\n    Stale,\n    Active,\n    Terminal,\n}"
+            }
+          }
+        }
+      },
+      "reset_context": {
+        "status": "UNKNOWN",
+        "name": "reset_context",
+        "reason": "unmodeled statement DeclStmt"
+      }
+    }
+  },
+  "originalCheck": {
+    "checkedStatusPartitionCells": 196608,
+    "stale": 196272,
+    "accepted": 336,
+    "terminalCount": 192,
+    "failCells": 64,
+    "bad": 0,
+    "badFirst": null,
+    "proofBasis": "all equality/occupancy/active and enum u8 classes; representative u16 order classes only corroborate typed std::max structural identity, not enumerate all values. Untouched fields structurally no write. Actual guarded short-circuit IR ensures optional get only when engaged.",
+    "universal": "fixed serialized owner/job epoch without reset/regrant. Accepted nonterminal keeps grant, successful terminal/fail resets it, rejected frame leaves it. By induction ≤1 terminal/fail consumption. Progress nondecreasing and cancellation/ready sticky within admitted operations. Generation/token numeric guard exact; actual hidden identity requires separate no-collision observer-fiber condition.",
+    "generationWrap": "UNKNOWN; reset_context explicitly wraps generation and regrant/queued event schedule not qualified",
+    "hiddenIdentity": "(owner, context lifetime, job occurrence) not simply (generation,token); exact numeric comparison is necessary, not universally sufficient for hidden freshness without source lifetime proof"
+  },
+  "mutantCheck": {
+    "checkedStatusPartitionCells": 196608,
+    "stale": 195936,
+    "accepted": 336,
+    "terminalCount": 192,
+    "failCells": 64,
+    "bad": 336,
+    "badFirst": {
+      "s": {
+        "context_generation_": "18446744073709551615",
+        "active_job_token_": "77",
+        "phase_": 5,
+        "completed_basis_points_": 0,
+        "active_": true,
+        "runtime_known_": true,
+        "runtime_available_": false,
+        "recipe_enabled_": true,
+        "materialized_ready_": false,
+        "cancellation_requested_": false
+      },
+      "p": {
+        "context_generation": "0",
+        "job_token": "77",
+        "phase": 3,
+        "completed_basis_points": 0,
+        "cancellation_requested": false
+      },
+      "expected": {
+        "result": 0,
+        "post": {
+          "context_generation_": "18446744073709551615",
+          "active_job_token_": "77",
+          "phase_": 5,
+          "completed_basis_points_": 0,
+          "active_": true,
+          "runtime_known_": true,
+          "runtime_available_": false,
+          "recipe_enabled_": true,
+          "materialized_ready_": false,
+          "cancellation_requested_": false
+        }
+      },
+      "actual": {
+        "result": 1,
+        "post": {
+          "context_generation_": "18446744073709551615",
+          "active_job_token_": "77",
+          "phase_": 3,
+          "completed_basis_points_": 0,
+          "active_": true,
+          "runtime_known_": true,
+          "runtime_available_": false,
+          "recipe_enabled_": true,
+          "materialized_ready_": false,
+          "cancellation_requested_": false
+        }
+      }
+    },
+    "proofBasis": "all equality/occupancy/active and enum u8 classes; representative u16 order classes only corroborate typed std::max structural identity, not enumerate all values. Untouched fields structurally no write. Actual guarded short-circuit IR ensures optional get only when engaged.",
+    "universal": "fixed serialized owner/job epoch without reset/regrant. Accepted nonterminal keeps grant, successful terminal/fail resets it, rejected frame leaves it. By induction ≤1 terminal/fail consumption. Progress nondecreasing and cancellation/ready sticky within admitted operations. Generation/token numeric guard exact; actual hidden identity requires separate no-collision observer-fiber condition.",
+    "generationWrap": "UNKNOWN; reset_context explicitly wraps generation and regrant/queued event schedule not qualified",
+    "hiddenIdentity": "(owner, context lifetime, job occurrence) not simply (generation,token); exact numeric comparison is necessary, not universally sufficient for hidden freshness without source lifetime proof"
+  },
+  "assumptions": [
+    "serialized single-owner calls; no data race or concurrent mutation; no atomicity claim",
+    "fixed context/job epoch, no reset or new grant in admitted history; exact native numeric equality not cross-generation identity",
+    "std::optional<uint64_t> and std::max(uint16_t) primitive semantics, short-circuit C++ logic; named helpers traced by exact declaration IDs",
+    "external controller/Qt schedule, actual hidden job identity, wrap/ABA and materialization/device effects UNKNOWN"
+  ]
+}

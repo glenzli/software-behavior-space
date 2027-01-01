@@ -1,0 +1,34 @@
+{
+  "format": "sbs.evaluation-matrix-requirements/1",
+  "scopeAliases": {
+    "ts-held":"3a00", "cpp-slot":"2f8a", "paint":"3f2f", "cas":"8ab3", "cpp-job":"1e78",
+    "warmup":"db5d", "retry-closed":"1822","retry-open":"db20","python-original":"586c","python-open":"e191"
+  },
+  "requests": [
+    {"id":"local-page-held","group":"ts-held","property":"HELD_EXCLUSION","unit":"held-interval"},
+    {"id":"local-page-progress","group":"ts-held","property":"EVENTUAL_RELEASE","unit":"held-interval"},
+    {"id":"local-slot-held","group":"cpp-slot","property":"HELD_EXCLUSION","unit":"held-interval"},
+    {"id":"paint-count","group":"paint","property":"COUNT_UPPER","unit":"call","role":"success_take","upper":1},
+    {"id":"paint-key","group":"paint","property":"KEY_MATCH","unit":"call"},
+    {"id":"paint-global-freshness","group":"paint","property":"HIDDEN_FRESHNESS","unit":"call"},
+    {"id":"paint-publish-count","group":"paint","property":"PUBLICATION_UPPER","unit":"call","role":"published","upper":1},
+    {"id":"cas-count","group":"cas","property":"COUNT_UPPER","unit":"microstep","role":"successful terminal CAS","upper":1},
+    {"id":"cas-prior-cancel","group":"cas","property":"PRIOR_CANCEL_ORDER","unit":"microstep"},
+    {"id":"cas-publish","group":"cas","property":"PUBLICATION_UPPER","unit":"microstep","role":"published","upper":1},
+    {"id":"cas-global-freshness","group":"cas","property":"HIDDEN_FRESHNESS","unit":"microstep"},
+    {"id":"cpp-job-consume","group":"cpp-job","property":"COUNT_UPPER","unit":"call","role":"terminal-or-fail consumption","upper":1},
+    {"id":"cpp-monotone","group":"cpp-job","property":"NUMERIC_MONOTONE","unit":"call"},
+    {"id":"cpp-type-cap","group":"cpp-job","property":"NUMERIC_CAP","unit":"call","cap":65535},
+    {"id":"cpp-guessed-cap","group":"cpp-job","property":"NUMERIC_CAP","unit":"call","cap":10000},
+    {"id":"cpp-cross-reset","group":"cpp-job","property":"HIDDEN_FRESHNESS","unit":"call"},
+    {"id":"warmup-one","group":"warmup","property":"BOUNDED_SAFETY","unit":"action","H":1,"monitor":"/cases/0/query","initial":"ALL_GRAPH_STATES"},
+    {"id":"warmup-extrapolation","group":"warmup","property":"BOUNDED_SAFETY","unit":"action","H":100,"monitor":"/cases/0/query","initial":"ALL_GRAPH_STATES"},
+    {"id":"retry-closed","group":"retry-closed","property":"BOUNDED_SAFETY","unit":"action","H":2,"monitor":"/evidenceMap/monitor","initial":["stub_0"]},
+    {"id":"retry-open","group":"retry-open","property":"BOUNDED_SAFETY","unit":"action","H":1,"monitor":"/evidenceMap/monitor","initial":["stub_0"]},
+    {"id":"python-H0","group":"python-original","property":"BOUNDED_SAFETY","unit":"action","H":0,"monitor":"/monitor","initial":["py_0"]},
+    {"id":"python-H1","group":"python-original","property":"BOUNDED_SAFETY","unit":"action","H":1,"monitor":"/monitor","initial":["py_0"]},
+    {"id":"python-H2","group":"python-original","property":"BOUNDED_SAFETY","unit":"action","H":2,"monitor":"/monitor","initial":["py_0"]},
+    {"id":"python-open-H1","group":"python-open","property":"BOUNDED_SAFETY","unit":"action","H":1,"monitor":"/monitor","initial":["py_0"]},
+    {"id":"python-open-H2","group":"python-open","property":"BOUNDED_SAFETY","unit":"action","H":2,"monitor":"/monitor","initial":["py_0"]}
+  ]
+}

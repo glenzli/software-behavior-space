@@ -1,0 +1,197 @@
+{
+  "paint/src-tauri/src/recovery.rs": {
+    "sha256": "eac2405df23cf1240ed5f7d0c7e4250ebf577c9db61b5a4e70816b5e736b356d",
+    "snippets": {
+      "commit": {
+        "line": 241,
+        "sha256": "4cc2d6adc1483a78a6e18a927400df2c1f84e3f0a7ebdb9a4017d816d310896d",
+        "text": "pub async fn commit_recovery_update(app: AppHandle, ticket: u32) -> Result<WriteReceipt, String> {\n    let path = draft_path(&app)?;\n    tauri::async_runtime::spawn_blocking(move || {\n        let update = take_session(&app.state::<Sessions>().writer, ticket)?;\n        update.commit(&path).map_err(|error| error.to_string())\n    })\n    .await\n    .map_err(|error| error.to_string())?\n}\n\n"
+      },
+      "reader": {
+        "line": 104,
+        "sha256": "3212884fcc030fa28201bc6740273356ed1707a20e5e5d8cfb1b4051415b514c",
+        "text": "pub async fn read_recovery_snapshot(app: AppHandle) -> Result<Option<ReadTicket>, String> {\n    let path = draft_path(&app)?;\n    tauri::async_runtime::spawn_blocking(move || {\n        let sessions = app.state::<Sessions>();\n        let mut slot = sessions.reader.lock().map_err(|error| error.to_string())?;\n        let Some(reader) = Reader::open(path.parent().ok_or(\"\u81ea\u52a8\u4fdd\u5b58\u4f4d\u7f6e\u65e0\u6548\u3002\")?)\n            .map_err(|error| error.to_string())?\n        else {\n            return Ok(None);\n        };\n        let ticket = sessions.next.fetch_add(1, Ordering::Relaxed);\n        let catalog = reader.catalog().clone();\n        *slot = Some((ticket, reader));\n        Ok(Some(ReadTicket { ticket, catalog }))\n    })\n    .await\n    .map_err(|error| error.to_string())?\n}\n\n"
+      },
+      "slots": {
+        "line": 29,
+        "sha256": "fab5459e74bae2c648e5b7a3bc631cb30a275e0c7feeb9f1293450e1014f79c5",
+        "text": "#[derive(Default)]\npub(super) struct Sessions {\n    next: AtomicU32,\n    reader: Mutex<Option<(u32, Reader)>>,\n    writer: Mutex<Option<(u32, Update)>>,\n}\n\n"
+      },
+      "start": {
+        "line": 180,
+        "sha256": "232d89f75e3d2fb08ee890c175cd9ecebcb09fb0c071a2c8bc72b7a9db671bdc",
+        "text": "pub async fn start_recovery_update(\n    app: AppHandle,\n    selected_id: String,\n    prefix_bytes: usize,\n    assets: Vec<Asset>,\n    sources: Vec<AssetSource>,\n) -> Result<WriteTicket, String> {\n    let path = draft_path(&app)?;\n    tauri::async_runtime::spawn_blocking(move || {\n        let sessions = app.state::<Sessions>();\n        let mut slot = sessions.writer.lock().map_err(|error| error.to_string())?;\n        let mut ranges = HashMap::new();\n        for source in sources {\n            if assets\n                .get(source.index)\n                .is_none_or(|asset| source.range.size != asset.size)\n                || ranges.insert(source.index, source.range).is_some()\n            {\n                return Err(\"\u81ea\u52a8\u4fdd\u5b58\u8d44\u6e90\u6765\u6e90\u65e0\u6548\u3002\".into());\n            }\n        }\n        let mut update = Update::start(\n            path.parent().ok_or(\"\u81ea\u52a8\u4fdd\u5b58\u4f4d\u7f6e\u65e0\u6548\u3002\")?,\n            Catalog {\n                selected_id,\n                assets,\n            },\n            prefix_bytes,\n        )\n        .map_err(|error| error.to_string())?;\n        let mut native_sources = HashMap::new();\n        for &index in update.missing() {\n            if let Some(range) = ranges.get(&index) {\n                native_sources.insert(index, read_stream::snapshot_range(&app, range)?);\n            }\n        }\n        update\n            .copy_sources(&native_sources)\n            .map_err(|error| error.to_string())?;\n        let ticket = sessions.next.fetch_add(1, Ordering::Relaxed);\n        let missing = update.missing().to_vec();\n        *slot = Some((ticket, update));\n        Ok(WriteTicket { ticket, missing })\n    })\n    .await\n    .map_err(|error| error.to_string())?\n}\n\n"
+      },
+      "take": {
+        "line": 136,
+        "sha256": "5d9a6e7e55ae5259273cfabcc8ed30b624587787f69cdafcc40af2771cb0e139",
+        "text": "fn take_session<T>(slot: &Mutex<Option<(u32, T)>>, ticket: u32) -> Result<T, String> {\n    let mut slot = slot.lock().map_err(|error| error.to_string())?;\n    if slot.as_ref().is_none_or(|(id, _)| *id != ticket) {\n        return Err(\"\u81ea\u52a8\u4fdd\u5b58\u4f1a\u8bdd\u5df2\u7ed3\u675f\u3002\".into());\n    }\n    Ok(slot.take().unwrap().1)\n}\n\n"
+      }
+    }
+  },
+  "paint/src-tauri/src/save_stream.rs": {
+    "sha256": "a146272439c19caa844e058af6a9390cf036070bb16017391993dc116c57b16d",
+    "snippets": {
+      "decode": {
+        "line": 143,
+        "sha256": "38b5d73e211d6f1557a8debbf856e10ef3737e93dae787c722e78c12fd2a6238",
+        "text": "pub(super) fn file_packet(request: Request<'_>) -> Result<(u32, Vec<u8>), String> {\n    let InvokeBody::Raw(packet) = request.body() else {\n        return Err(\"\u9700\u8981\u4e8c\u8fdb\u5236\u6587\u4ef6\u6570\u636e\u3002\".into());\n    };\n    if packet.len() <= 4 || packet.len() > 4 + MAX_CHUNK {\n        return Err(\"\u6587\u4ef6\u6570\u636e\u5206\u5757\u5927\u5c0f\u65e0\u6548\u3002\".into());\n    }\n    let id = u32::from_le_bytes(packet[..4].try_into().unwrap());\n    Ok((id, packet[4..].to_vec()))\n}\n\n"
+      }
+    }
+  },
+  "paint/src/editor/file-stream.ts": {
+    "sha256": "d348b1e607fc64b05e9705ccc56707434556c47a669c08dbf98305c98f0eccd8",
+    "snippets": {
+      "packet": {
+        "line": 91,
+        "sha256": "9f194e09bebb44a6b516aa6e94b27df2f9319155ab6b9c6e0ca88639be409817",
+        "text": "function filePacket(ticket: Pick<FileTicket, 'id'>) {\n  const header = new DataView(new ArrayBuffer(4));\n  header.setUint32(0, ticket.id, true);\n  return (chunk: BlobPart) => new Blob([header.buffer, chunk]).arrayBuffer();\n}\n\nexport async function appendFileChunks(ticket: Pick<FileTicket, 'id'>, blob: Blob, command: 'append_file_stream' | 'append_recovery_chunk') {\n  const packet = filePacket(ticket);\n  for (let offset = 0; offset < blob.size; offset += fileChunkBytes) {\n    await invoke(command, await packet(blob.slice(offset, offset + fileChunkBytes)));\n  }\n}\n\n"
+      }
+    }
+  },
+  "paint/src/editor/recovery.ts": {
+    "sha256": "edb48d091f792878a9d2f5cb677fe93daac8a01e3044b6621c759e389edcc091",
+    "snippets": {
+      "types": {
+        "line": 14,
+        "sha256": "9aec8aecd89c3791d0f0e7c51782c5473cb7d6adb1a5ab8b1183c06e9e0de6c9",
+        "text": "interface RecoveryAsset { id: string; size: number }\ninterface RecoveryReader { ticket: number; selectedId: string; assets: RecoveryAsset[] }\ninterface RecoveryWriter { ticket: number; missing: number[] }\n\n"
+      },
+      "write": {
+        "line": 80,
+        "sha256": "0102935da158b0debd91613a400bdf48b052ab2aececbf6ca1af175f102173e0",
+        "text": "async function writeRecovery(prefix: Blob, assets: FileAsset[], selectedId: string) {\n  const sources: { index: number; range: NativeFileRange }[] = [];\n  const entries = assets.map((asset, index) => {\n    const id = recoveryAssets.get(asset) ?? crypto.randomUUID().replaceAll('-', '');\n    recoveryAssets.set(asset, id);\n    const origin = assetOrigin(asset);\n    if (origin) {\n      const { fileId, offset, size } = origin;\n      sources.push({ index, range: { fileId, offset, size } });\n    }\n    return { id, size: asset.size };\n  });\n  const { ticket, missing } = await invoke<RecoveryWriter>('start_recovery_update', { selectedId, prefixBytes: prefix.size, assets: entries, sources });\n  try {\n    const parts = [prefix];\n    for (const index of missing) parts.push(await readFileAsset(assets[index]));\n    await appendFileChunks({ id: ticket }, new Blob(parts), 'append_recovery_chunk');\n    await invoke('commit_recovery_update', { ticket });\n  } catch (error) {\n    await invoke('cancel_recovery_update', { ticket }).catch(() => undefined);\n    throw error;\n  }\n}\n\n"
+      }
+    }
+  },
+  "shadow/apps/desktop/src/desktop_backend_edit.cpp": {
+    "sha256": "a844f85bfeae8a14514912ec13827531d51d797ef8528f7a85507c8809735f00",
+    "snippets": {
+      "begin": {
+        "line": 689,
+        "sha256": "629c6505c853566c09aa5bc6c1dca6d60296f1623f4698dd42d065421496ed4c",
+        "text": "std::uint64_t DesktopBackend::beginEditPreviewRequest() const noexcept {\n    return impl_->session->begin_basic_edit_preview();\n}\n\nbool DesktopBackend::cancelEditPreviewRequest(const std::uint64_t render_token) const noexcept {\n    return impl_->session->cancel_basic_edit_preview(render_token);\n}\n\n"
+      },
+      "wire": {
+        "line": 363,
+        "sha256": "626be2d7760fe0b04f8dd961d0c22e3d91863552971596ad0039e1aca8501cf8",
+        "text": "BackendEditedPreview DesktopBackend::renderEditPreview(\n    const QString& photo_id,\n    const QString& source_path,\n    const QString& base_commit_id,\n    const BackendGradeStack& grade_stack,\n    const std::uint64_t render_token,\n    const std::uint32_t max_edge,\n    const std::uint8_t jpeg_quality,\n    const EditPreviewPolicy policy,\n    const std::optional<EditMaskCoverageRequest> mask_coverage_request\n) const {\n    shadow::desktop::FfiEditPreviewRequest request;\n    std::string ffi_photo_id;\n    std::string ffi_source_path;\n    try {\n        request.base_commit_id = base_commit_id.toStdString();\n        request.settings = ffi_grade_stack(grade_stack);\n        request.render_token = render_token;\n        request.max_edge = max_edge;\n        request.jpeg_quality = jpeg_quality;\n        request.policy = ffi_edit_preview_policy(policy);\n        request.use_working_recipe = edit_preview_kind(policy) == EditPreviewKind::Current;\n        request.mask_coverage_requested = mask_coverage_request.has_value();\n        if (mask_coverage_request.has_value()\n            && mask_coverage_request->target_component_index < -1) {\n            throw std::invalid_argument(\"mask coverage component target is invalid\");\n        }\n        request.mask_coverage_target_layer_index =\n            mask_coverage_request.has_value() ? mask_coverage_request->target_layer_index : 0U;\n        request.mask_coverage_component_requested =\n            mask_coverage_request.has_value() && mask_coverage_request->target_component_index >= 0;\n        request.mask_coverage_target_component_index =\n            request.mask_coverage_component_requested\n                ? static_cast<std::uint32_t>(mask_coverage_request->target_component_index)\n                : 0U;\n        request.mask_selection_revision =\n            mask_coverage_request.has_value() ? mask_coverage_request->selection_revision : 0U;\n        ffi_photo_id = photo_id.toStdString();\n        ffi_source_path = source_path.toStdString();\n    } catch (...) {\n        const std::exception_ptr construction_error = std::current_exception();\n        try {\n            if (impl_->session->claim_basic_edit_preview_terminal(render_token)\n                == shadow::desktop::FfiEditPreviewTerminal::Cancelled) {\n                return {\n                    .terminal = EditPreviewTerminal::Cancelled,\n                };\n            }\n        } catch (...) {\n            // Preserve the actual request-construction failure. Registry\n            // diagnostics cannot make a malformed request more actionable.\n        }\n        std::rethrow_exception(construction_error);\n    }\n    auto owned_payload =\n        impl_->session->render_basic_edit_preview_owned(ffi_photo_id, ffi_source_path, request);\n    const auto& payload = owned_payload->projection();\n    if (payload.terminal == shadow::desktop::FfiEditPreviewTerminal::Cancelled) {\n        return {\n            .terminal = EditPreviewTerminal::Cancelled,\n        };\n    }\n    if (payload.terminal != shadow::desktop::FfiEditPreviewTerminal::Completed) {\n        throw std::runtime_error(\"edit preview returned an unknown terminal state\");\n    }\n"
+      }
+    }
+  },
+  "shadow/apps/desktop/src/edit_preview_contract.hpp": {
+    "sha256": "6838e1cf54a05c396ec044a948f6ead1ec4604b9a5c537905e8f2848867e4b7b",
+    "snippets": {
+      "accept": {
+        "line": 163,
+        "sha256": "734cbe4ca7c2d6d638cfa6b358ea4fa641ab78ca285e6e20d3a5e54a0fa56ab3",
+        "text": "[[nodiscard]] constexpr bool accepts_edit_preview(\n    const EditPreviewGeneration result,\n    const std::uint64_t current_photo,\n    const std::uint64_t current_revision,\n    const std::uint64_t current_before_revision = 0\n) noexcept {\n    if (result.photo != current_photo) {\n        return false;\n    }\n    return result.kind() == EditPreviewKind::NeutralBefore\n               ? result.before_revision == current_before_revision\n               : result.current_revision == current_revision;\n}\n\n// A completed current-preview frame can still improve visual feedback while a\n// newer Recipe revision is queued. It is safe to present only for the same\n// photo, and transient frames belong to the gesture that requested them.\n// Exact acceptance above still gates settled state and histogram publication.\n[[nodiscard]] constexpr bool can_present_edit_preview(\n    const EditPreviewGeneration result,\n    const std::uint64_t current_photo,\n    const std::uint64_t current_revision,\n    const std::uint64_t current_gesture = 0\n) noexcept {\n    if (result.kind() != EditPreviewKind::Current || result.photo != current_photo\n        || result.current_revision > current_revision) {\n        return false;\n    }\n    if (result.policy == EditPreviewPolicy::Interactive) {\n        return current_gesture != 0 && result.parameter_gesture == current_gesture;\n    }\n    return current_gesture == 0 || result.current_revision == current_revision;\n}\n\n"
+      },
+      "gen": {
+        "line": 104,
+        "sha256": "93d2570ad5ea0c6acbf8d3d03a27d965bb0c3a0c4e9ac47e005500bd0b9d8942",
+        "text": "struct EditPreviewGeneration final {\n    EditPreviewPolicy policy = EditPreviewPolicy::Settled;\n    std::uint64_t photo = 0;\n    std::uint64_t current_revision = 0;\n    /// Session-issued cancellation/publication terminal claim.\n    std::uint64_t render_token = 0;\n    /// Recipe mutation identity, intentionally independent from a preview\n    /// generation advanced only to request another selected-node coverage.\n    std::uint64_t recipe_revision = 0;\n    std::optional<EditMaskCoverageRequest> mask_coverage_request;\n    EditPreviewPresentationBinding presentation_binding;\n    /// Transient lifetime for adjacent samples of one parameter gesture.\n    std::uint64_t parameter_gesture = 0;\n    /// Framing/optics identity, independent from ordinary colour edits.\n    std::uint64_t before_revision = 0;\n\n    [[nodiscard]] constexpr EditPreviewKind kind() const noexcept {\n        return edit_preview_kind(policy);\n    }\n};\n\n"
+      },
+      "kind": {
+        "line": 60,
+        "sha256": "7d211acd0e8fc7615711cc59ba29170558bd25ce002cdacf63a7b2890c74fe8b",
+        "text": "[[nodiscard]] constexpr EditPreviewKind edit_preview_kind(const EditPreviewPolicy policy) noexcept {\n    return policy == EditPreviewPolicy::NeutralBefore ? EditPreviewKind::NeutralBefore\n                                                      : EditPreviewKind::Current;\n}\n\n"
+      },
+      "policies": {
+        "line": 9,
+        "sha256": "0abb9b206d11f4afd0edc18de0e42c4025a759e85452f70f82896ac4e8cee831",
+        "text": "enum class EditPreviewKind : std::uint8_t {\n    Current,\n    NeutralBefore,\n};\n\n// Rendering intent is explicit instead of inferred from proxy dimensions.\n// That keeps transient slider frames out of durable caches and lets the UI\n// treat missing analysis as an intentional low-latency contract.\nenum class EditPreviewPolicy : std::uint8_t {\n    Interactive,\n    NeighborWarmup,\n    Settled,\n    // A settled frame whose exact Recipe/source presentation must be durable\n    // before the worker returns. Used at Precision -> Library and background\n    // adjustment-application boundaries; normal settled frames remain\n    // non-blocking cache candidates.\n    PresentationCommit,\n    NeutralBefore,\n};\n\nenum class EditPreviewTerminal : std::uint8_t {\n    Completed,\n    Cancelled,\n    Failed,\n};\n\n"
+      }
+    }
+  },
+  "shadow/apps/desktop/src/edit_render_coordinator.cpp": {
+    "sha256": "caffaaf3fe6dadf5a0bca15da2fa096fce87eedfdd27ec5931d0e3e05ee1151e",
+    "snippets": {
+      "callback": {
+        "line": 87,
+        "sha256": "f657e055ea859ebad23bc2e96b5703fecd0647ef9fa69f26508fbd479e349091",
+        "text": "void EditController::finishPreviewTask() {\n    EditPreviewTaskResult result = preview_watcher_.result();\n    if (result.generation.policy == EditPreviewPolicy::Interactive) {\n        log_edit_preview_phase(\"worker-result\", result.generation.current_revision,\n                               result.generation.render_token);\n    }\n    if (result.generation.policy == EditPreviewPolicy::Settled) {\n        log_edit_performance_checkpoint(\n            \"settled-preview-task-finished\",\n            result.generation.photo,\n            result.generation.current_revision\n        );\n    }\n    const EditPreviewKind kind = result.generation.kind();\n    if (interactive_preview_timing_token_ == result.generation.render_token) {\n        qInfo().noquote()\n            << QStringLiteral(\"shadow.interactive-timing token=%1 component=desktop stage=task-finished elapsed_ms=%2 terminal=%3 accepted-candidate=%4\")\n                   .arg(result.generation.render_token)\n                   .arg(interactive_preview_timing_.elapsed())\n                   .arg(result.terminal == EditPreviewTerminal::Completed\n                            ? QStringLiteral(\"completed\")\n                            : QStringLiteral(\"cancelled\"))\n                   .arg(active_ && accepts_edit_preview(\n                       result.generation,\n                       photo_generation_,\n                       render_revision_,\n                       before_preview_state_.revision()\n                   ));\n        interactive_preview_timing_token_ = 0;\n    }\n    if (preview_render_token_ == result.generation.render_token) {\n        preview_render_token_ = 0;\n    }\n    setPreviewRunning(kind, false);\n    if (persistence_state_.closeAfterAutosave()) {\n        preview_queued_ = false;\n        before_requested_ = false;\n        detail_queued_ = false;\n        maybeFinishDeferredApplicationClose();\n        return;\n    }\n    if (result.terminal == EditPreviewTerminal::Cancelled) {\n        // Cancellation is a successful control-flow outcome. It must not\n        // publish pixels, histogram, optics receipts, settled revisions,\n        // errors, or trigger detail warmup. The latest queued snapshot starts\n        // as soon as this first-phase host cancellation reaches the worker\n        // boundary; native checkpoint cancellation is added separately.\n        if (preview_queued_) {\n            preview_queued_ = false;\n            preview_debounce_.start(0);\n        } else {\n            maybeStartBeforePreview();\n            maybeStartDetailRender();\n        }\n        maybeFinishDeferredApplicationClose();\n        return;\n    }\n    const bool accepted = active_ && accepts_edit_preview(\n        result.generation,\n        photo_generation_,\n        render_revision_,\n        before_preview_state_.revision()\n    );\n    const bool presentable_current = active_ && can_present_edit_preview(\n        result.generation,\n        photo_generation_,\n        render_revision_,\n        currentPreviewGesture()\n    );\n\n    if (kind == EditPreviewKind::Current && presentable_current) {\n        if (!result.error.isEmpty()) {\n            if (accepted) {\n                if (auto_geometry_controller_) {\n                    auto_geometry_controller_->handlePreviewFailed(\n                        result.generation.current_revision,\n                        result.error\n                    );\n                }\n                markHistogramFailed(EditPreviewKind::Current);\n                if (raw_development_unavailable(result.error)) {\n                    setStatusMessage(edit_message(QT_TRANSLATE_NOOP(\n                        \"EditController\",\n                        \"This RAW can be browsed from its embedded preview, but the active local decoder cannot parse it for Precision. Use a compatible local RAW provider or convert it to DNG.\"\n                    )));\n                } else {\n                    setStatusMessage(edit_message(\n                        QT_TRANSLATE_NOOP(\n                            \"EditController\",\n                            \"Preview render failed \u00b7 %1\"\n                        ),\n                        {result.error}\n                    ));\n                }\n            }\n        } else {\n            const QByteArray scope_bytes = accepted && result.preview.analysis.available\n                ? result.preview.bytes : QByteArray{};\n            if (accepted\n                && (result.generation.policy == EditPreviewPolicy::Settled\n                    || result.generation.policy == EditPreviewPolicy::PresentationCommit)\n                && result.preview.analysis.available) {\n                settled_render_revision_ = result.generation.current_revision;\n            }\n            const QSize dimensions(\n                static_cast<int>(result.preview.width),\n                static_cast<int>(result.preview.height)\n            );\n            if (level_zero_width_ != result.preview.level_zero_width\n                || level_zero_height_ != result.preview.level_zero_height) {\n                level_zero_width_ = result.preview.level_zero_width;\n                level_zero_height_ = result.preview.level_zero_height;\n                emit previewGeometryChanged();\n            }\n            preview_store_->publish(\n                EditPreviewSlot::Current,\n                std::move(result.preview.bytes),\n                dimensions,\n                static_cast<qsizetype>(result.preview.row_stride_bytes),\n                std::move(result.preview.display_zebra),\n                result.generation.current_revision,\n                std::move(result.preview.frame),\n                result.generation.presentation_binding\n            );\n            if (accepted && result.generation.policy == EditPreviewPolicy::Settled\n                && auto_geometry_controller_) {\n                auto_geometry_controller_->handlePreviewSettled(\n                    result.generation.current_revision\n                );\n            }\n            preview_source_ = QStringLiteral(\"image://shadow-edit/current?generation=%1\")\n                                  .arg(result.generation.current_revision);\n            if (result.generation.policy == EditPreviewPolicy::Interactive) {\n                // Let Qt consume this texture before a very fast producer can\n                // replace its URL. The next render still uses the latest draft.\n                last_published_preview_gesture_ = result.generation.parameter_gesture;\n                next_interactive_preview_.setRemainingTime(\n                    INTERACTIVE_FRAME_HOLD_MS, Qt::PreciseTimer\n                );\n                log_edit_preview_phase(\"frame-published\", result.generation.current_revision,\n                                       result.generation.render_token);\n            }\n"
+      },
+      "dispatch": {
+        "line": 385,
+        "sha256": "ddc93a0fadff383e10a9ee375f60de514a135f73a4adcf7b4960869fd9b6a013",
+        "text": "    preview_render_token_ = backend_->beginEditPreviewRequest();\n    if (interactive && interactive_timing_enabled()) {\n        interactive_preview_timing_.restart();\n        interactive_preview_timing_token_ = preview_render_token_;\n        qInfo().noquote()\n            << QStringLiteral(\"shadow.interactive-timing token=%1 component=desktop stage=task-dispatched\")\n                   .arg(preview_render_token_);\n    } else {\n        interactive_preview_timing_token_ = 0;\n    }\n    in_flight_preview_policy_ = policy;\n    in_flight_preview_gesture_ = interactive ? gesture : 0;\n    BackendGradeStack preview_stack = grade_stack_;\n    if (auto_geometry_controller_) {\n        (void)auto_geometry_controller_->applyPreviewOverride(preview_stack.geometry);\n    }\n    if (crop_tool_active_) {\n        preview_stack.geometry.crop_left = 0.0;\n        preview_stack.geometry.crop_top = 0.0;\n        preview_stack.geometry.crop_right = 1.0;\n        preview_stack.geometry.crop_bottom = 1.0;\n    }\n    EditPreviewGeneration generation{\n        .policy = policy,\n        .photo = photo_generation_,\n        .current_revision = render_revision_,\n        .render_token = preview_render_token_,\n        .recipe_revision = working_revision_,\n        .mask_coverage_request = currentMaskCoverageRequest(preview_stack),\n        .presentation_binding = interactive && preview_presentation_context_\n                                    ? preview_presentation_context_->snapshot()\n                                    : EditPreviewPresentationBinding{},\n        .parameter_gesture = in_flight_preview_gesture_,\n    };\n    if (generation.mask_coverage_request.has_value()) {\n        mask_coverage_refresh_pending_ = false;\n        preview_store_->expectMaskCoverage(\n            maskCoverageGeneration(generation)\n        );\n    }\n    setStatusMessage(edit_message(QT_TRANSLATE_NOOP(\n        \"EditController\", \"Rendering preview\u2026\")));\n    if (interactive)\n        log_edit_preview_phase(\"dispatched\", generation.current_revision, generation.render_token);\n    preview_watcher_.setFuture(QtConcurrent::run(\n        EditTaskRunner::renderPreview,\n        backend_,\n        photo_id_,\n        source_path_,\n        base_commit_id_,\n        std::move(preview_stack),\n        preview_render_token_,\n        max_edge,\n        jpeg_quality,\n        std::move(generation)\n    ));\n"
+      }
+    }
+  },
+  "shadow/apps/desktop/src/edit_task_runner.cpp": {
+    "sha256": "1389d31c86bbf8fcce69657c2b515fa4108b2e5978e9ef43cd946883ec79a5e9",
+    "snippets": {
+      "worker": {
+        "line": 215,
+        "sha256": "ce71cbc8392091696fca45efe01961b415f8d777ed0c7b07b01d90ddcd318967",
+        "text": "EditPreviewTaskResult renderPreview(\n    const std::shared_ptr<DesktopBackend>& backend,\n    const QString& photo_id,\n    const QString& source_path,\n    const QString& base_commit_id,\n    const BackendGradeStack grade_stack,\n    const std::uint64_t render_token,\n    const std::uint32_t max_edge,\n    const std::uint8_t jpeg_quality,\n    const EditPreviewGeneration generation\n) {\n    EditPreviewTaskResult result;\n    result.generation = generation;\n    if (generation.policy == EditPreviewPolicy::Interactive)\n        log_edit_preview_phase(\"worker-started\", generation.current_revision, render_token);\n    try {\n        result.preview = backend->renderEditPreview(\n            photo_id,\n            source_path,\n            base_commit_id,\n            grade_stack,\n            render_token,\n            max_edge,\n            jpeg_quality,\n            generation.policy,\n            generation.mask_coverage_request\n        );\n        result.terminal = result.preview.terminal;\n    } catch (const std::exception& error) {\n        result.error = QString::fromUtf8(error.what());\n        if (result.error.isEmpty()) {\n            result.error = QStringLiteral(\"edit preview failed without a diagnostic\");\n        }\n        result.terminal = EditPreviewTerminal::Failed;\n    }\n    if (generation.policy == EditPreviewPolicy::Interactive)\n        log_edit_preview_phase(\"worker-returned\", generation.current_revision, render_token);\n    return result;\n}\n\n"
+      }
+    }
+  },
+  "shadow/crates/shadow-desktop-bridge/src/edit_preview/service.rs": {
+    "sha256": "21a99513846dcba63363775f9d5c9cdb9ce6082a86ff45e8d98a0757fe6f063c",
+    "snippets": {
+      "err": {
+        "line": 774,
+        "sha256": "93268bfa310a8bd0f42370fe7458e17e301ef128201eef108fcf8aa9115dbd96",
+        "text": "        match render {\n            Ok(preview) => Ok(preview),\n            Err(error) => match self\n                .edit_preview_render_tokens\n                .claim_terminal(request.render_token)\n            {\n                Ok(PreviewTerminalClaim::Cancelled) => Ok(cancelled_owned_edited_preview()),\n                Ok(PreviewTerminalClaim::Completed)\n                | Err(PreviewRenderRegistryError::TerminalAlreadyClaimed) => Err(error),\n                Err(registry_error) => Err(error.context(preview_registry_error(\n                    &registry_error,\n                    request.render_token,\n                ))),\n            },\n        }\n    }\n\n"
+      },
+      "registry": {
+        "line": 791,
+        "sha256": "3897690134e65fa2f60fe0ccf9191968fe5b26c9c45e892b27138a997f101c39",
+        "text": "    pub(crate) fn begin_basic_edit_preview(&self) -> u64 {\n        self.edit_preview_render_tokens.begin().unwrap_or(0)\n    }\n\n    pub(crate) fn cancel_basic_edit_preview(&self, render_token: u64) -> bool {\n        self.edit_preview_render_tokens.cancel(render_token)\n    }\n\n    pub(crate) fn claim_basic_edit_preview_terminal(\n        &self,\n        render_token: u64,\n    ) -> AnyResult<ffi::FfiEditPreviewTerminal> {\n        match self\n            .edit_preview_render_tokens\n            .claim_terminal(render_token)\n            .map_err(|error| preview_registry_error(&error, render_token))?\n        {\n            PreviewTerminalClaim::Completed => Ok(ffi::FfiEditPreviewTerminal::Completed),\n            PreviewTerminalClaim::Cancelled => Ok(ffi::FfiEditPreviewTerminal::Cancelled),\n        }\n    }\n}\n\n"
+      },
+      "terminal": {
+        "line": 690,
+        "sha256": "3899059810dc6aaa42787ba4a431ba731e2878c673a5b1d9743c213721289833",
+        "text": "            // This remains the publication linearization point. Native\n            // checkpoints may have completed normally just before a host\n            // cancellation wins; the host outcome still suppresses payload\n            // inspection, durable caching, and UI publication below.\n            let terminal = self\n                .edit_preview_render_tokens\n                .claim_terminal(request.render_token)\n                .map_err(|error| preview_registry_error(&error, request.render_token))?;\n            if terminal == PreviewTerminalClaim::Cancelled {\n                return Ok(cancelled_owned_edited_preview());\n            }\n\n"
+      }
+    }
+  },
+  "shadow/crates/shadow-desktop-bridge/src/lib.rs": {
+    "sha256": "a022f7e0cc7c655b9f8954487d4436b1b9fbd437100205eec6be68c5af8d2ce7",
+    "snippets": {
+      "begin": {
+        "line": 3433,
+        "sha256": "e32a4007f77ecfacb3a06491dfc523e5957f0a98e058ddb0607aacfd6557e4c3",
+        "text": "        fn begin_basic_edit_preview(self: &DesktopSession) -> u64;\n        /// Returns true only when cancellation won the unique terminal claim\n        /// and the native cooperative stop signal was issued.\n        fn cancel_basic_edit_preview(self: &DesktopSession, render_token: u64) -> bool;\n"
+      },
+      "claim": {
+        "line": 3615,
+        "sha256": "21f26f03a8fd296e0a5b4703069390acd000a76f147e3361730910b8fc39a239",
+        "text": "        fn claim_basic_edit_preview_terminal(\n            self: &DesktopSession,\n            render_token: u64,\n        ) -> Result<FfiEditPreviewTerminal>;\n"
+      },
+      "ffi": {
+        "line": 1917,
+        "sha256": "829371f4f1ee4f9922fff75625251e2c7c24a4f93073be3f8482ee92d45a3a30",
+        "text": "    struct FfiEditPreviewRequest {\n        base_commit_id: String,\n        settings: FfiEditSettings,\n        /// Allocated before the worker is queued. Cancellation and completion\n        /// atomically compete for this token's unique terminal claim, and a\n        /// winning cancellation also signals native cooperative checkpoints.\n        render_token: u64,\n"
+      }
+    }
+  },
+  "shadow/crates/shadow-desktop-bridge/src/preview_render_registry.rs": {
+    "sha256": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+    "snippets": {
+      "begin": {
+        "line": 75,
+        "sha256": "29e2b529b20c6398c83bb0040bafd7e871ccbe04e4e9516ee96806f0d883a1eb",
+        "text": "    pub(crate) fn begin(&self) -> Result<u64, PreviewRenderRegistryError> {\n        let native_cancellation = EditPreviewCancellation::new()\n            .map_err(|error| PreviewRenderRegistryError::NativeCancellation(error.to_string()))?;\n        let token = loop {\n            let candidate = self\n                .next_token\n                .fetch_add(1, Ordering::SeqCst)\n                .wrapping_add(1);\n            if candidate != 0 {\n                break candidate;\n            }\n        };\n        let mut entries = self\n            .entries\n            .lock()\n            .map_err(|_| PreviewRenderRegistryError::Poisoned)?;\n        // Completed entries are no longer observable. Cancelled entries remain\n        // until their queued worker acknowledges cancellation, so a task that\n        // has not started yet cannot accidentally become an unknown failure.\n        entries.retain(|entry| entry.state.load(Ordering::Acquire) != TERMINAL_CLAIMED);\n        entries.push_back(PreviewRenderEntry {\n            token,\n            state: Arc::new(AtomicU8::new(ACTIVE)),\n            native_cancellation,\n            foundation_cancellation: CancellationToken::default(),\n        });\n        Ok(token)\n    }\n\n"
+      },
+      "claim": {
+        "line": 169,
+        "sha256": "d2c833fbfd9fc75cb1d59c1448c9d6c1324c80c21175ee3bdb1b6406da94c618",
+        "text": "    pub(crate) fn claim_terminal(\n        &self,\n        token: u64,\n    ) -> Result<PreviewTerminalClaim, PreviewRenderRegistryError> {\n        let state = self.state(token)?;\n        match state.compare_exchange(\n            ACTIVE,\n            TERMINAL_CLAIMED,\n            Ordering::AcqRel,\n            Ordering::Acquire,\n        ) {\n            Ok(ACTIVE) => Ok(PreviewTerminalClaim::Completed),\n            Err(CANCELLED) => match state.compare_exchange(\n                CANCELLED,\n                TERMINAL_CLAIMED,\n                Ordering::AcqRel,\n                Ordering::Acquire,\n            ) {\n                Ok(CANCELLED) => Ok(PreviewTerminalClaim::Cancelled),\n                Err(TERMINAL_CLAIMED) => Err(PreviewRenderRegistryError::TerminalAlreadyClaimed),\n                Ok(_) | Err(_) => {\n                    unreachable!(\"preview registry lifecycle states advance monotonically\")\n                }\n            },\n            Err(TERMINAL_CLAIMED) => Err(PreviewRenderRegistryError::TerminalAlreadyClaimed),\n            Ok(_) | Err(_) => {\n                unreachable!(\"preview registry stores only declared lifecycle states\")\n            }\n        }\n    }\n\n"
+      },
+      "lookup": {
+        "line": 200,
+        "sha256": "71b96a41deba7c27b17b3d73de9b09c07f04017c958ecc37c65fbcee198895f5",
+        "text": "    fn state(&self, token: u64) -> Result<Arc<AtomicU8>, PreviewRenderRegistryError> {\n        self.entry_handles(token).map(|(state, _, _)| state)\n    }\n\n    fn entry_handles(\n        &self,\n        token: u64,\n    ) -> Result<\n        (Arc<AtomicU8>, EditPreviewCancellation, CancellationToken),\n        PreviewRenderRegistryError,\n    > {\n        if token == 0 {\n            return Err(PreviewRenderRegistryError::UnknownToken);\n        }\n        let entries = self\n            .entries\n            .lock()\n            .map_err(|_| PreviewRenderRegistryError::Poisoned)?;\n        entries\n            .iter()\n            .find(|entry| entry.token == token)\n            .map(|entry| {\n                (\n                    Arc::clone(&entry.state),\n                    entry.native_cancellation.clone(),\n                    entry.foundation_cancellation.clone(),\n                )\n            })\n            .ok_or(PreviewRenderRegistryError::UnknownToken)\n    }\n}\n\n"
+      },
+      "types": {
+        "line": 21,
+        "sha256": "e1d8192e5f55978eb8c28d91d18d446eef4e0c97e2d987c179c885c46e86ec17",
+        "text": "const ACTIVE: u8 = 0;\nconst CANCELLED: u8 = 1;\nconst TERMINAL_CLAIMED: u8 = 2;\n\n#[derive(Debug, Clone, Copy, Eq, PartialEq)]\npub(crate) enum PreviewAdmission {\n    Active,\n    Cancelled,\n}\n\n#[derive(Debug, Clone, Copy, Eq, PartialEq)]\npub(crate) enum PreviewTerminalClaim {\n    Completed,\n    Cancelled,\n}\n\n#[derive(Debug, Clone, Eq, PartialEq)]\npub(crate) enum PreviewRenderRegistryError {\n    UnknownToken,\n    TerminalAlreadyClaimed,\n    Poisoned,\n    NativeCancellation(String),\n}\n\nstruct PreviewRenderEntry {\n    token: u64,\n    state: Arc<AtomicU8>,\n    native_cancellation: EditPreviewCancellation,\n    foundation_cancellation: CancellationToken,\n}\n\n"
+      }
+    }
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "format": "sbs.admitted-requirements/1",
+  "registry": "Driver28 externally accepted pinned map",
+  "nativeAuthority": {
+    "status": "VERIFIED_PINNED_NATIVE_ARCHIVE_NEW_RECORD_SCOPE",
+    "bundleSeal": "0e77ee130381d0ba5ad687a5c9b8c893488b79d5229e8cf639ef9941733c3d3a",
+    "programDigest": "94978d88c841145b25a3204776c4ecf6d9d5c25be279b9e718bbff3dad097513",
+    "source": "independent admission-time archived frontend checks recorded; pinned snapshot + native rule replay now, not live source/application qualification",
+    "revision": null
+  },
+  "requirements": [
+    {
+      "obligationRef": "b2647983b699f52e00bdd3f7eb8db56b238e4566337eaae214a2e94349e78437",
+      "scopeRef": "3a00c03a36c635cc4a431c424aece1242c7f6a78b9dda29e7c7b2c842ab4c12b",
+      "statement": {
+        "kind": "held-key-exclusion",
+        "subject": "same registered key on same local store while held",
+        "not": "permanent uniqueness or external effect"
+      },
+      "proofRef": "19c4a78d3ce9366f934834ff1abaadebb53a317f3e6338717ae1c43e8a727fc2",
+      "schema": "recognition-conditional-local-claim/1",
+      "group": "TS held-page local",
+      "supportArtifacts": [
+        "obligations",
+        "rec-contract",
+        "rec-replay",
+        "rec-study",
+        "rec-ts",
+        "rec-ts-source-check",
+        "recognize"
+      ],
+      "stale": [
+        "rec-study",
+        "rec-ts"
+      ]
+    },
+    {
+      "obligationRef": "96e6fef0a2ef893ea58bd349b83b031fc03bc728138a155bdd39a0cbc9fa8992",
+      "scopeRef": "3a00c03a36c635cc4a431c424aece1242c7f6a78b9dda29e7c7b2c842ab4c12b",
+      "statement": {
+        "kind": "eventual-release",
+        "subject": "same recognized local store",
+        "not": "inferred from registration"
+      },
+      "proofRef": "7e0195c9c6659bfd792e05b3c6383a5caba2230590c10c79add684be0c772e23",
+      "schema": "recognition-conditional-local-claim/1",
+      "group": "TS held-page local",
+      "supportArtifacts": [
+        "obligations",
+        "rec-contract",
+        "rec-replay",
+        "rec-study",
+        "rec-ts",
+        "rec-ts-source-check",
+        "recognize"
+      ],
+      "stale": [
+        "rec-study",
+        "rec-ts"
+      ]
+    },
+    {
+      "obligationRef": "aad17a76e554e4a3ba9c46718d3a3baeee19eb81992b393e1a81ed0ef2b57650",
+      "scopeRef": "2f8ac7dd181d8157519cca9121c9b089ebfd0cd7e2b6e26bd600c8baca1b35fc",
+      "statement": {
+        "kind": "held-key-exclusion",
+        "subject": "same declared coordinator one-slot",
+        "not": "caller assertion as runtime rejection"
+      },
+      "proofRef": "71f6030c00af43b40b84e70233c4a62dfa67930dd40879fa9cae3ca3764a3432",
+      "schema": "recognition-conditional-local-claim/1",
+      "group": "C++ coordinator slot local",
+      "supportArtifacts": [
+        "obligations",
+        "rec-contract",
+        "rec-qt",
+        "rec-qt-source-check",
+        "rec-replay",
+        "rec-study",
+        "recognize"
+      ],
+      "stale": [
+        "rec-study"
+      ]
+    },
+    {
+      "obligationRef": "d903b12d42a40b85848343f225a929ad329f8aaae5955024c0b434ddc9beec66",
+      "scopeRef": "3f2fe93f773de401ec1b0a78e05831bc26fe9a39b086577ea7fbc74f6dc3b2d8",
+      "statement": {
+        "kind": "event-count-upper",
+        "event": "successful take",
+        "upper": 1,
+        "subject": "same concrete mutex and slot, fixed epoch",
+        "horizon": "all finite admitted operation calls",
+        "not": "downstream commit/publication success"
+      },
+      "proofRef": "6f1c2bde4f4fba250fd99cc8e7e53470b0146b9790388a35db4871a4ffb4fd84",
+      "schema": "fixed-resource-epoch-count/1",
+      "group": "Paint Mutex Option take",
+      "supportArtifacts": [
+        "obligations",
+        "paint-ledger",
+        "paint-proof",
+        "paint-proof-check",
+        "paint-source",
+        "paint-source-check"
+      ],
+      "stale": []
+    },
+    {
+      "obligationRef": "468de9a4f4c47fead7f5fb00977f67e420d7b9268ae06eb2510c614392f3215f",
+      "scopeRef": "8ab35f2f682fd0277b3e08602039750fc409f65a8f14da6c90a836cb82ccf869",
+      "statement": {
+        "kind": "event-count-upper",
+        "event": "successful terminal CAS",
+        "upper": 1,
+        "subject": "same concrete atomic allocation, fixed lineage",
+        "horizon": "all finite admitted microsteps",
+        "not": "token-global identity or external publication"
+      },
+      "proofRef": "77b4dd7a4d527d849b19c764a796bbba7b1486be5151540be811d87034fe870c",
+      "schema": "fixed-resource-epoch-count/1",
+      "group": "Shadow atomic terminal claim",
+      "supportArtifacts": [
+        "cas-ledger",
+        "cas-proof",
+        "cas-proof-check",
+        "cas-source",
+        "cas-source-check",
+        "obligations"
+      ],
+      "stale": []
+    },
+    {
+      "obligationRef": "d11809ec749ed45468a39cef105fa76763af8e3b5d8094fe3fa55ef6dbca7cdb",
+      "scopeRef": "1e78c3d30bc6d5c086adb1a4294227557fd102ae7a85e0fa8d9534cf1b1d1985",
+      "statement": {
+        "kind": "event-count-upper",
+        "event": "accepted terminal status or successful fail consumption",
+        "upper": 1,
+        "subject": "same serialized controller object, context epoch and job grant",
+        "horizon": "all finite admitted serialized calls",
+        "not": "atomic/concurrent or downstream materialization"
+      },
+      "proofRef": "93f0f06d4b9bae9fe79dc07fef16d651dea2439033e0c1ab407d3190f63e57a3",
+      "schema": "fixed-resource-epoch-count/1",
+      "group": "Shadow serialized generation/job",
+      "supportArtifacts": [
+        "cpp-ledger",
+        "cpp-proof",
+        "cpp-proof-check",
+        "cpp-source",
+        "cpp-source-check",
+        "obligations"
+      ],
+      "stale": []
+    },
+    {
+      "obligationRef": "2c90caa645f048ea903da46b9be6d6174555c8c111f59be4dff13c6366e15f93",
+      "scopeRef": "db5daa6f0c0434c4dde615baac0a4f524587730fd38dd22a578d9d9e798832c9",
+      "statement": {
+        "kind": "exact-terminal-distance-pair",
+        "event": "declared contract failure or unknown evidence",
+        "scope": "one complete archived Boolean contract trace",
+        "horizons": [
+          1
+        ],
+        "not": "repeated runtime behavior"
+      },
+      "proofRef": "654fea71734570d6265f5cea0b292adcb55e819f1d80e5c6047ef5695ceadc8c",
+      "schema": "exact-terminal-distance-pair-in-declared-model/1",
+      "group": "Shadow compiled one-check",
+      "supportArtifacts": [
+        "obligations",
+        "warmup-proof",
+        "warmup-proof-check",
+        "warmup-source",
+        "warmup-source-check"
+      ],
+      "stale": []
+    },
+    {
+      "obligationRef": "5c51463aaaa53d37992ca44b63197d427f4ae1da8b4332f743d7935e35e3c37c",
+      "scopeRef": "182299788ebdc305f363da4844bce8d4bab0965f505eeb9a7420c0f60b84dbc9",
+      "statement": {
+        "kind": "exact-terminal-distance-pair",
+        "event": "this.setAutosaveFailure",
+        "scope": "qualified isolated retry stub graph",
+        "horizons": [
+          0,
+          1,
+          2,
+          4,
+          100
+        ],
+        "not": "production defect or recovery after event"
+      },
+      "proofRef": "add0a45be7d52d4458739ca9ece1179f27a203415e889cf3b1bc20a4e1e8b6ef",
+      "schema": "exact-terminal-distance-pair-in-declared-model/1",
+      "group": "Shadow closed retry stub",
+      "supportArtifacts": [
+        "obligations",
+        "retry-proof",
+        "retry-proof-check",
+        "retry-source",
+        "retry-source-check"
+      ],
+      "stale": []
+    },
+    {
+      "obligationRef": "d0421c09e49d1f3c762088114a4f6f657ef1f913439f021d2907e6d447e568f8",
+      "scopeRef": "db2008a935c288001bd58cce493ceefe9b680031750563f1911f2ffeea05ccf7",
+      "statement": {
+        "kind": "exact-terminal-distance-pair",
+        "event": "this.setAutosaveFailure",
+        "scope": "qualified isolated retry stub graph",
+        "horizons": [
+          0,
+          1,
+          2,
+          4,
+          100
+        ],
+        "not": "production defect or recovery after event"
+      },
+      "proofRef": "8a3fb8b1d691370f0df3fb1b0b73431c07e45c2920f400aed5441a8eb5dee269",
+      "schema": "exact-terminal-distance-pair-in-declared-model/1",
+      "group": "Shadow open success prefix",
+      "supportArtifacts": [
+        "obligations",
+        "retry-proof",
+        "retry-proof-check",
+        "retry-source",
+        "retry-source-check"
+      ],
+      "stale": []
+    },
+    {
+      "obligationRef": "85fda6143d269165799ada4d5fba34342bbf8e4a4ef1947808d26be1a3a4b97e",
+      "scopeRef": "586c057149c73b0daf2ad0674d94433fbf7d16b90f30ad750c46ffb131d51234",
+      "statement": {
+        "kind": "exact-terminal-distance-pair",
+        "event": "same-identity rejected after partial cache publication",
+        "scope": "qualified isolated Python worker graph",
+        "horizons": [
+          0,
+          1,
+          2,
+          4,
+          100
+        ],
+        "not": "actual external model failure frequency or concurrent atomicity"
+      },
+      "proofRef": "f08a39eab8b2d20e04084cbe2f391c7a3172de12dfe8f92e842edcefea7fc951",
+      "schema": "exact-terminal-distance-pair-in-declared-model/1",
+      "group": "Python partial cache original",
+      "supportArtifacts": [
+        "obligations",
+        "py-proof",
+        "py-proof-check",
+        "py-source",
+        "py-source-check"
+      ],
+      "stale": []
+    },
+    {
+      "obligationRef": "fe370468aeca54c24d2d25c9bef13880c5cb3851d50935b05c0a6a7ea760b8ae",
+      "scopeRef": "e19147f5c03f27dfdd83ddba17c3045742b641188a903af240c491476c1c6fca",
+      "statement": {
+        "kind": "exact-terminal-distance-pair",
+        "event": "same-identity rejected after partial cache publication",
+        "scope": "qualified isolated Python worker graph",
+        "horizons": [
+          0,
+          1,
+          2,
+          4,
+          100
+        ],
+        "not": "actual external model failure frequency or concurrent atomicity"
+      },
+      "proofRef": "4db03d68a37440a0ee328fd9df12bc8cda39518315fa5bdd650473c15ecda2a7",
+      "schema": "exact-terminal-distance-pair-in-declared-model/1",
+      "group": "Python open processor outcome",
+      "supportArtifacts": [
+        "obligations",
+        "py-proof",
+        "py-proof-check",
+        "py-source",
+        "py-source-check"
+      ],
+      "stale": []
+    },
+    {
+      "obligationRef": "bac386016630785b4f612951f879722171f8837e3de560e1726a11f024154432",
+      "scopeRef": "c88835bb5f322a1dcb84525cc42d56bbc9fbcc64e2dd219e62574c1d4f156cf6",
+      "statement": {
+        "kind": "held-key-exclusion",
+        "subject": "same registered key on same local store while held",
+        "not": "permanent uniqueness or external effect"
+      },
+      "proofRef": "49cffcc4c25a88e203feb3def916c36645c78f86eb9093b670c396615a337148",
+      "schema": "recognition-conditional-local-claim/1",
+      "group": "TS held-page local (new native archive)",
+      "supportArtifacts": [
+        "native-current-admission",
+        "native-current-bundle",
+        "native-current-checker",
+        "native-current-contract",
+        "native-current-program",
+        "native-current-ts",
+        "obligations",
+        "recognize"
+      ],
+      "stale": []
+    },
+    {
+      "obligationRef": "b57de1d9bf64de6bbdfb98b962925b678de35de96e758ce1cc9381e5413f1971",
+      "scopeRef": "c88835bb5f322a1dcb84525cc42d56bbc9fbcc64e2dd219e62574c1d4f156cf6",
+      "statement": {
+        "kind": "eventual-release",
+        "subject": "same recognized local store",
+        "not": "inferred from registration"
+      },
+      "proofRef": "ac987d4a81f3e95ccd98754cfd585cd69aef9c656a55c6771b3d686da564d8c1",
+      "schema": "recognition-conditional-local-claim/1",
+      "group": "TS held-page local (new native archive)",
+      "supportArtifacts": [
+        "native-current-admission",
+        "native-current-bundle",
+        "native-current-checker",
+        "native-current-contract",
+        "native-current-program",
+        "native-current-ts",
+        "obligations",
+        "recognize"
+      ],
+      "stale": []
+    },
+    {
+      "obligationRef": "8c4829694da33a0db36f8b346861f553a647467998bc39baaaa47c1399f80d64",
+      "scopeRef": "7258c84758dbfb5178f73c97e2bc53e7a695a8ae1da49d3c011811356a58181a",
+      "statement": {
+        "kind": "held-key-exclusion",
+        "subject": "same declared coordinator one-slot",
+        "not": "caller assertion as runtime rejection"
+      },
+      "proofRef": "8b3ac6b59a12d63b7c9c75badbb405e1fcbaeff849a5734cf8a2e3ff1b220125",
+      "schema": "recognition-conditional-local-claim/1",
+      "group": "C++ coordinator slot local (new native archive)",
+      "supportArtifacts": [
+        "native-current-admission",
+        "native-current-bundle",
+        "native-current-checker",
+        "native-current-contract",
+        "native-current-program",
+        "native-current-qt",
+        "obligations",
+        "recognize"
+      ],
+      "stale": []
+    }
+  ],
+  "observedOldPinDifferences": [
+    {
+      "artifact": "rec-study",
+      "expected": "522cdd2670cd5f2c898a7edc7637e42ab7b543638b3e6e662119de4e8b40a731",
+      "actual": "1a309be177ce92f737d56bb6603bbb3f39d116e6e03f1e11c1ceaed3d3af9c39"
+    },
+    {
+      "artifact": "rec-study-anchor",
+      "expected": "e51f4d1770af13d97ef6079628d02e1ec91e11b696c14bae2cc936b28e2dd1b5",
+      "actual": "473a843deba7bf45e6c99f96ab221912ce2f69d33d38963af9d868455d9f4318"
+    },
+    {
+      "artifact": "rec-ts",
+      "expected": "7f73d2c4611f993c638fee693af5a99b0ffff20abb24d43bb7e98f56619c597a",
+      "actual": "d84890c219044baeff2dbbdf964ae8ee1731d1e6678e55745f8a86890d3df0b3"
+    },
+    {
+      "artifact": "rec-ts-anchor",
+      "expected": "4c947399bcda5d4a1aac4d455455509ed4678749418ca6884199237749330ece",
+      "actual": "69542a04b699bc3ad6f166d9e3ce1993847b2718c2f1188c15b7f535ff46bf68"
+    }
+  ]
+}

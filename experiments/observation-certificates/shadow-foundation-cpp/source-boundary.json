@@ -1,0 +1,76 @@
+{
+  "spans": [
+    {
+      "path": "original/edit_raw_foundation_state.cpp",
+      "start": 9,
+      "end": 17,
+      "role": "pure enum helper guards",
+      "sha256": "22068a3ef1842e1ad95d18e88614b2506c21fa9049e2635bf532b037a497b109",
+      "exact_text": "[[nodiscard]] constexpr bool is_terminal(const EditRawFoundationPhase phase) noexcept {\n    return phase == EditRawFoundationPhase::Ready || phase == EditRawFoundationPhase::Unavailable\n           || phase == EditRawFoundationPhase::Cancelled || phase == EditRawFoundationPhase::Failed;\n}\n\n[[nodiscard]] constexpr bool is_job_phase(const EditRawFoundationPhase phase) noexcept {\n    return phase == EditRawFoundationPhase::Queued || phase == EditRawFoundationPhase::Planning\n           || phase == EditRawFoundationPhase::Running || is_terminal(phase);\n}\n"
+    },
+    {
+      "path": "original/edit_raw_foundation_state.cpp",
+      "start": 21,
+      "end": 37,
+      "role": "reset wraps and resets; unknown across epochs",
+      "sha256": "6c1e5625cef24bc61eb505ebb54ee96d1d0807e12e259c4dc06d7394269b435a",
+      "exact_text": "std::optional<std::uint64_t>\nEditRawFoundationState::reset_context(const bool active, const bool recipe_enabled) noexcept {\n    const auto cancelled_job = active_job_token_;\n    context_generation_ = context_generation_ == std::numeric_limits<std::uint64_t>::max()\n                              ? 1\n                              : context_generation_ + 1;\n    active_job_token_.reset();\n    phase_ = active ? EditRawFoundationPhase::Checking : EditRawFoundationPhase::Off;\n    completed_basis_points_ = 0;\n    active_ = active;\n    runtime_known_ = false;\n    runtime_available_ = false;\n    recipe_enabled_ = recipe_enabled;\n    materialized_ready_ = false;\n    cancellation_requested_ = false;\n    return cancelled_job;\n}\n"
+    },
+    {
+      "path": "original/edit_raw_foundation_state.cpp",
+      "start": 63,
+      "end": 75,
+      "role": "open job grant outside admitted action alphabet",
+      "sha256": "c4b32d4885efffc62a594fad1a2641d5438f9cac8aace6c2e86339167747e88a",
+      "exact_text": "bool EditRawFoundationState::begin_job(\n    const std::uint64_t job_token,\n    const std::uint64_t context_generation\n) noexcept {\n    if (job_token == 0 || context_generation != context_generation_ || !can_start_job()) {\n        return false;\n    }\n    active_job_token_ = job_token;\n    phase_ = EditRawFoundationPhase::Queued;\n    completed_basis_points_ = 0;\n    cancellation_requested_ = false;\n    return true;\n}\n"
+    },
+    {
+      "path": "original/edit_raw_foundation_state.cpp",
+      "start": 77,
+      "end": 99,
+      "role": "status accepted/stale frame",
+      "sha256": "cbf0bf9ae3c69815f07def4d4109831191e86a26807eecdef4192e91a9ba0467",
+      "exact_text": "EditRawFoundationJobAcceptance EditRawFoundationState::accept_job_status(\n    const std::uint64_t job_token,\n    const std::uint64_t context_generation,\n    const EditRawFoundationPhase phase,\n    const std::uint16_t completed_basis_points,\n    const bool cancellation_requested\n) noexcept {\n    if (!active_ || context_generation != context_generation_ || !active_job_token_\n        || *active_job_token_ != job_token || !is_job_phase(phase)) {\n        return EditRawFoundationJobAcceptance::Stale;\n    }\n    phase_ = phase;\n    completed_basis_points_ = std::max(completed_basis_points_, completed_basis_points);\n    cancellation_requested_ = cancellation_requested_ || cancellation_requested;\n    if (!is_terminal(phase_)) {\n        return EditRawFoundationJobAcceptance::Active;\n    }\n    active_job_token_.reset();\n    if (phase_ == EditRawFoundationPhase::Ready) {\n        materialized_ready_ = true;\n    }\n    return EditRawFoundationJobAcceptance::Terminal;\n}\n"
+    },
+    {
+      "path": "original/edit_raw_foundation_state.cpp",
+      "start": 101,
+      "end": 107,
+      "role": "request cancellation separate action",
+      "sha256": "3bebe7a86a4a948c54d634efd3c2157e6642bcf80b04da50a1b483c1d4619558",
+      "exact_text": "std::optional<std::uint64_t> EditRawFoundationState::request_cancellation() noexcept {\n    if (!active_job_token_) {\n        return std::nullopt;\n    }\n    cancellation_requested_ = true;\n    return active_job_token_;\n}\n"
+    },
+    {
+      "path": "original/edit_raw_foundation_state.cpp",
+      "start": 109,
+      "end": 121,
+      "role": "failure consume",
+      "sha256": "f3329b8b779f10bc9f6ce8687f040dbe057447099b4e927ff0e9965d9d70ea44",
+      "exact_text": "bool EditRawFoundationState::fail_active_job(\n    const std::uint64_t job_token,\n    const std::uint64_t context_generation\n) noexcept {\n    if (!active_ || context_generation != context_generation_ || !active_job_token_\n        || *active_job_token_ != job_token) {\n        return false;\n    }\n    active_job_token_.reset();\n    phase_ = cancellation_requested_ ? EditRawFoundationPhase::Cancelled\n                                     : EditRawFoundationPhase::Failed;\n    return true;\n}\n"
+    },
+    {
+      "path": "original/edit_raw_foundation_state.hpp",
+      "start": 8,
+      "end": 25,
+      "role": "fixed uint8 enum domains",
+      "sha256": "694fa25c2e093ccc85c4accca3ef2fc59adceb974a60d930ecd35fb7fa39e347",
+      "exact_text": "enum class EditRawFoundationPhase : std::uint8_t {\n    Off,\n    Checking,\n    Available,\n    Queued,\n    Planning,\n    Running,\n    Ready,\n    Unavailable,\n    Cancelled,\n    Failed,\n};\n\nenum class EditRawFoundationJobAcceptance : std::uint8_t {\n    Stale,\n    Active,\n    Terminal,\n};\n"
+    },
+    {
+      "path": "original/edit_raw_foundation_state.hpp",
+      "start": 31,
+      "end": 50,
+      "role": "owner and method signatures",
+      "sha256": "c0aa07380695f8b532263d9829e177b3a1b164520a24d0ff61f2cedd97e00d65",
+      "exact_text": "class EditRawFoundationState final {\n  public:\n    [[nodiscard]] std::optional<std::uint64_t>\n    reset_context(bool active, bool recipe_enabled) noexcept;\n\n    [[nodiscard]] std::uint64_t begin_probe() noexcept;\n    [[nodiscard]] bool complete_probe(std::uint64_t context_generation, bool available) noexcept;\n\n    [[nodiscard]] bool\n    begin_job(std::uint64_t job_token, std::uint64_t context_generation) noexcept;\n    [[nodiscard]] EditRawFoundationJobAcceptance accept_job_status(\n        std::uint64_t job_token,\n        std::uint64_t context_generation,\n        EditRawFoundationPhase phase,\n        std::uint16_t completed_basis_points,\n        bool cancellation_requested\n    ) noexcept;\n    [[nodiscard]] std::optional<std::uint64_t> request_cancellation() noexcept;\n    [[nodiscard]] bool\n    fail_active_job(std::uint64_t job_token, std::uint64_t context_generation) noexcept;\n"
+    },
+    {
+      "path": "original/edit_raw_foundation_state.hpp",
+      "start": 67,
+      "end": 78,
+      "role": "all private state fields",
+      "sha256": "4683b45920ea2b31ac34d665b938f6e394eec88328d378cca8ceb1015f71187e",
+      "exact_text": "  private:\n    std::uint64_t context_generation_ = 0;\n    std::optional<std::uint64_t> active_job_token_;\n    EditRawFoundationPhase phase_ = EditRawFoundationPhase::Off;\n    std::uint16_t completed_basis_points_ = 0;\n    bool active_ = false;\n    bool runtime_known_ = false;\n    bool runtime_available_ = false;\n    bool recipe_enabled_ = false;\n    bool materialized_ready_ = false;\n    bool cancellation_requested_ = false;\n};\n"
+    }
+  ]
+}
