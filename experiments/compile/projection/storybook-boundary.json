@@ -1,0 +1,101 @@
+{
+  "kind": "storybook-injected-clone-control",
+  "controlPlan": "a3f0c9af53c487f1660a52a31d6bb54a211d40c86c91d93877902ea3d867ea60",
+  "plan": "af4a3fd199beaa001d2dc2ea6f3ad05e8ef6f07fb39cb3b6618f13f9d71006ee",
+  "run": "720e960405644ed4f3b19af1fbf25464d714bf864e22066f521a0a1620fbf9e1",
+  "revision": "ab8371de04373479200c63fc0f8afbe9b9dcc34c",
+  "sources": [
+    {
+      "file": "app/src/project/history.ts",
+      "line": 55,
+      "sha256": "aafbf4a53cac688ce641afd496586c083b66680df117d29002250b2bcfcf3e98",
+      "blob": "a76d586be20d5c60a7f7e28d263c6198eda61bc5"
+    }
+  ],
+  "entry": "ProjectHistory.undo",
+  "cases": [
+    {
+      "initial": [
+        "A",
+        "B"
+      ],
+      "injectCloneFailure": false,
+      "before": {
+        "canUndo": true,
+        "canRedo": false
+      },
+      "undo": {
+        "kind": "returned",
+        "value": "A"
+      },
+      "afterUndo": {
+        "canUndo": false,
+        "canRedo": true
+      }
+    },
+    {
+      "initial": [
+        "X",
+        "B"
+      ],
+      "injectCloneFailure": false,
+      "before": {
+        "canUndo": true,
+        "canRedo": false
+      },
+      "undo": {
+        "kind": "returned",
+        "value": "X"
+      },
+      "afterUndo": {
+        "canUndo": false,
+        "canRedo": true
+      }
+    },
+    {
+      "initial": [
+        "A",
+        "B"
+      ],
+      "injectCloneFailure": true,
+      "before": {
+        "canUndo": true,
+        "canRedo": false
+      },
+      "undo": {
+        "kind": "raised",
+        "type": "Error",
+        "message": "synthetic-clone-rejected"
+      },
+      "afterUndo": {
+        "canUndo": false,
+        "canRedo": true
+      },
+      "redo": {
+        "kind": "returned",
+        "value": "B"
+      },
+      "afterRedo": {
+        "canUndo": true,
+        "canRedo": false
+      }
+    }
+  ],
+  "comparison": {
+    "sameVisibleBefore": true,
+    "sameValueReturned": false,
+    "sameEqualityPattern": true,
+    "patterns": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  }
+}

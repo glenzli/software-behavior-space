@@ -1,0 +1,222 @@
+{
+  "format": "sbs.prospective.frontier-evidence/1",
+  "plan": "762946dfde41c12ff2857a52040f9b898363871da32439084af10e88209a0f54",
+  "rows": [
+    {
+      "id": "app/src/utils/fonts.ts#getFontFamilyStack",
+      "index": 0,
+      "kind": "real",
+      "role": "matching-frontier",
+      "before": {
+        "kind": "returned",
+        "return": {
+          "kind": "string",
+          "value": "\"Yozai\", \"Noto Sans SC\", \"PingFang SC\", \"Helvetica Neue\", Arial, sans-serif"
+        },
+        "effects": []
+      },
+      "after": {
+        "kind": "returned",
+        "return": {
+          "kind": "string",
+          "value": "\"Yozai\", \"LXGW WenKai\", \"Noto Serif SC\", \"Songti SC\", serif"
+        },
+        "effects": []
+      }
+    },
+    {
+      "id": "app/src/utils/fonts.ts#getFontFamilyStack",
+      "index": 1,
+      "kind": "real",
+      "role": "matching-frontier",
+      "before": {
+        "kind": "returned",
+        "return": {
+          "kind": "string",
+          "value": "\"Xiaolai\", \"Noto Sans SC\", \"PingFang SC\", \"Helvetica Neue\", Arial, sans-serif"
+        },
+        "effects": []
+      },
+      "after": {
+        "kind": "returned",
+        "return": {
+          "kind": "string",
+          "value": "\"Xiaolai\", \"LXGW WenKai\", \"Noto Serif SC\", \"Songti SC\", serif"
+        },
+        "effects": []
+      }
+    },
+    {
+      "id": "insert-after-trim-default",
+      "index": 0,
+      "kind": "control",
+      "role": "matching-frontier",
+      "before": {
+        "kind": "returned",
+        "return": {
+          "kind": "string",
+          "value": "old"
+        },
+        "effects": []
+      },
+      "after": {
+        "kind": "returned",
+        "return": {
+          "kind": "string",
+          "value": "new"
+        },
+        "effects": []
+      }
+    },
+    {
+      "id": "remove-strict-equality",
+      "index": 0,
+      "kind": "control",
+      "role": "matching-frontier",
+      "before": {
+        "kind": "returned",
+        "return": {
+          "kind": "number",
+          "value": 1
+        },
+        "effects": []
+      },
+      "after": {
+        "kind": "returned",
+        "return": {
+          "kind": "number",
+          "value": 0
+        },
+        "effects": []
+      }
+    },
+    {
+      "id": "falsey-string-shortest-key-preimage",
+      "index": 0,
+      "kind": "control",
+      "role": "matching-frontier",
+      "before": {
+        "kind": "returned",
+        "return": {
+          "kind": "number",
+          "value": 0
+        },
+        "effects": []
+      },
+      "after": {
+        "kind": "returned",
+        "return": {
+          "kind": "number",
+          "value": 1
+        },
+        "effects": []
+      }
+    },
+    {
+      "id": "app/src/utils/fonts.ts#getFontFamilyStack",
+      "index": 2,
+      "kind": "real",
+      "role": "nonmatching-control",
+      "before": {
+        "kind": "returned",
+        "return": {
+          "kind": "string",
+          "value": "\" \", \"Noto Sans SC\", \"PingFang SC\", \"Helvetica Neue\", Arial, sans-serif"
+        },
+        "effects": []
+      },
+      "after": {
+        "kind": "returned",
+        "return": {
+          "kind": "string",
+          "value": "\" \", \"Noto Sans SC\", \"PingFang SC\", \"Helvetica Neue\", Arial, sans-serif"
+        },
+        "effects": []
+      }
+    },
+    {
+      "id": "insert-after-trim-default",
+      "index": 1,
+      "kind": "control",
+      "role": "nonmatching-control",
+      "before": {
+        "kind": "returned",
+        "return": {
+          "kind": "string",
+          "value": "old"
+        },
+        "effects": []
+      },
+      "after": {
+        "kind": "returned",
+        "return": {
+          "kind": "string",
+          "value": "old"
+        },
+        "effects": []
+      }
+    },
+    {
+      "id": "remove-strict-equality",
+      "index": 1,
+      "kind": "control",
+      "role": "nonmatching-control",
+      "before": {
+        "kind": "returned",
+        "return": {
+          "kind": "number",
+          "value": 0
+        },
+        "effects": []
+      },
+      "after": {
+        "kind": "returned",
+        "return": {
+          "kind": "number",
+          "value": 0
+        },
+        "effects": []
+      }
+    },
+    {
+      "id": "falsey-string-shortest-key-preimage",
+      "index": 1,
+      "kind": "control",
+      "role": "nonmatching-control",
+      "before": {
+        "kind": "returned",
+        "return": {
+          "kind": "number",
+          "value": 0
+        },
+        "effects": []
+      },
+      "after": {
+        "kind": "returned",
+        "return": {
+          "kind": "number",
+          "value": 0
+        },
+        "effects": []
+      }
+    }
+  ],
+  "preparationNs": 29967625,
+  "invocationNs": 6728000,
+  "compilations": 8,
+  "summary": {
+    "real": {
+      "paired": 3,
+      "changed": 2,
+      "predictionsMatched": 3,
+      "unavailable": 0
+    },
+    "control": {
+      "paired": 6,
+      "changed": 3,
+      "predictionsMatched": 6,
+      "unavailable": 0
+    }
+  },
+  "seal": "ab65560b75ede0192f81a43e0608753050754b8387a164bf4b343a51e0269847"
+}

@@ -1,0 +1,1525 @@
+{
+  "format": "sbs.shadow-comparison/1",
+  "revisions": {
+    "before": "a7edad8b9097d9f2e30fd0fe993d738239f03a11",
+    "after": "52aa1824b89c416f15a71337795b3bf52bbb1cbd"
+  },
+  "toolchain": {
+    "qt": "6.11.2",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "fixtures": [
+    {
+      "id": "single-ready",
+      "entries": [
+        {
+          "photoId": "a",
+          "representationId": "primary",
+          "visualSource": "image://fixture/a/primary"
+        }
+      ]
+    },
+    {
+      "id": "waiting-pair",
+      "entries": [
+        {
+          "photoId": "a",
+          "representationId": "primary",
+          "visualSource": "image://fixture/a/primary"
+        },
+        {
+          "photoId": "b",
+          "representationId": "primary",
+          "visualSource": ""
+        }
+      ],
+      "previewAnswers": [
+        {
+          "ask": [
+            "b",
+            "primary"
+          ],
+          "answer": {
+            "photoId": "b",
+            "representationId": "primary",
+            "visualSource": "image://fixture/b/primary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrong-preview-identity",
+      "entries": [
+        {
+          "photoId": "a",
+          "representationId": "primary",
+          "visualSource": "image://fixture/a/primary"
+        },
+        {
+          "photoId": "b",
+          "representationId": "primary",
+          "visualSource": ""
+        }
+      ],
+      "previewAnswers": [
+        {
+          "ask": [
+            "b",
+            "primary"
+          ],
+          "answer": {
+            "photoId": "c",
+            "representationId": "primary",
+            "visualSource": "image://fixture/c/primary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ready-pair",
+      "entries": [
+        {
+          "photoId": "a",
+          "representationId": "primary",
+          "visualSource": "image://fixture/a/primary"
+        },
+        {
+          "photoId": "b",
+          "representationId": "primary",
+          "visualSource": "image://fixture/b/primary"
+        }
+      ]
+    },
+    {
+      "id": "ready-pair-plus-waiting",
+      "entries": [
+        {
+          "photoId": "a",
+          "representationId": "primary",
+          "visualSource": "image://fixture/a/primary"
+        },
+        {
+          "photoId": "b",
+          "representationId": "primary",
+          "visualSource": "image://fixture/b/primary"
+        },
+        {
+          "photoId": "c",
+          "representationId": "primary",
+          "visualSource": ""
+        }
+      ]
+    },
+    {
+      "id": "three-ready",
+      "entries": [
+        {
+          "photoId": "a",
+          "representationId": "primary",
+          "visualSource": "image://fixture/a/primary"
+        },
+        {
+          "photoId": "b",
+          "representationId": "primary",
+          "visualSource": "image://fixture/b/primary"
+        },
+        {
+          "photoId": "c",
+          "representationId": "primary",
+          "visualSource": "image://fixture/c/primary"
+        }
+      ]
+    },
+    {
+      "id": "arena-guard",
+      "entries": [
+        {
+          "photoId": "a",
+          "representationId": "primary",
+          "visualSource": "image://fixture/a/primary"
+        },
+        {
+          "photoId": "b",
+          "representationId": "primary",
+          "visualSource": "image://fixture/b/primary"
+        }
+      ],
+      "arena": true
+    },
+    {
+      "id": "active-compare-guard",
+      "entries": [
+        {
+          "photoId": "a",
+          "representationId": "primary",
+          "visualSource": "image://fixture/a/primary"
+        },
+        {
+          "photoId": "b",
+          "representationId": "primary",
+          "visualSource": "image://fixture/b/primary"
+        }
+      ],
+      "repeat": true
+    },
+    {
+      "id": "duplicate-only",
+      "entries": [
+        {
+          "photoId": "a",
+          "representationId": "primary",
+          "visualSource": "image://fixture/a/primary"
+        },
+        {
+          "photoId": "a",
+          "representationId": "primary",
+          "visualSource": "image://fixture/a/primary"
+        }
+      ],
+      "duplicateInjection": true
+    },
+    {
+      "id": "duplicate-plus-waiting",
+      "entries": [
+        {
+          "photoId": "a",
+          "representationId": "primary",
+          "visualSource": "image://fixture/a/primary"
+        },
+        {
+          "photoId": "a",
+          "representationId": "primary",
+          "visualSource": "image://fixture/a/primary"
+        },
+        {
+          "photoId": "b",
+          "representationId": "primary",
+          "visualSource": ""
+        }
+      ],
+      "duplicateInjection": true
+    },
+    {
+      "id": "same-photo-distinct-representation",
+      "entries": [
+        {
+          "photoId": "a",
+          "representationId": "primary",
+          "visualSource": "image://fixture/a/primary"
+        },
+        {
+          "photoId": "a",
+          "representationId": "alternate",
+          "visualSource": ""
+        }
+      ]
+    },
+    {
+      "id": "invalid-waiting-identity",
+      "entries": [
+        {
+          "photoId": "a",
+          "representationId": "primary",
+          "visualSource": "image://fixture/a/primary"
+        },
+        {
+          "photoId": "b",
+          "representationId": "",
+          "visualSource": ""
+        }
+      ],
+      "duplicateInjection": true
+    }
+  ],
+  "captures": {
+    "before": {
+      "originals": {
+        "apps/desktop/qml/ReviewSelectionState.qml": "63d21490aa14311f926840a692af344c525884d6fcdbbb01c1fe7f48b8e8a0db",
+        "apps/desktop/qml/ReviewComparisonState.qml": "e42cfbbf0e64ac32d19b17ae711c4d01f945a31ecb48b6d4b37616e9a9b02548",
+        "apps/desktop/qml/ReviewWorkspace.qml": "64bee4f7c44f403d4c351465b6a8fd1d0f68048d68f6c16752332f4e967415e1",
+        "apps/desktop/tests/review_comparison_state_contract_test.cpp": "f2fb51d9f4a0aabe49584ff72de76499bdd8c8689f7aa8323c40a8bff480aa3a"
+      },
+      "projection": {
+        "compareSelectedPhotos": "becd086e850372e127fd4c9fbd08e27906f8038272b392984352b6f1bd1f7d0f",
+        "scaffold": "2305871b700589808facb93ab8dda5de1121e396bb08b56a41f3a7e4db198f0b"
+      },
+      "sourceTest": {
+        "path": "apps/desktop/tests/review_comparison_state_contract_test.cpp",
+        "result": "passed"
+      },
+      "records": [
+        {
+          "id": "single-ready",
+          "pre": {
+            "selectedPhotoCount": 1,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "unsupported"
+            }
+          },
+          "accepted": false,
+          "post": {
+            "compareMode": false,
+            "comparisonReady": false,
+            "groupCount": 0,
+            "panes": [
+              null,
+              null
+            ],
+            "group": []
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "waiting-pair",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "unsupported"
+            }
+          },
+          "accepted": false,
+          "post": {
+            "compareMode": false,
+            "comparisonReady": false,
+            "groupCount": 0,
+            "panes": [
+              null,
+              null
+            ],
+            "group": []
+          },
+          "repeat": null,
+          "refresh": {
+            "status": "unsupported"
+          }
+        },
+        {
+          "id": "wrong-preview-identity",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "unsupported"
+            }
+          },
+          "accepted": false,
+          "post": {
+            "compareMode": false,
+            "comparisonReady": false,
+            "groupCount": 0,
+            "panes": [
+              null,
+              null
+            ],
+            "group": []
+          },
+          "repeat": null,
+          "refresh": {
+            "status": "unsupported"
+          }
+        },
+        {
+          "id": "ready-pair",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "unsupported"
+            }
+          },
+          "accepted": true,
+          "post": {
+            "compareMode": true,
+            "comparisonReady": true,
+            "groupCount": 0,
+            "panes": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "group": []
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "ready-pair-plus-waiting",
+          "pre": {
+            "selectedPhotoCount": 3,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "unsupported"
+            }
+          },
+          "accepted": false,
+          "post": {
+            "compareMode": false,
+            "comparisonReady": false,
+            "groupCount": 0,
+            "panes": [
+              null,
+              null
+            ],
+            "group": []
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "three-ready",
+          "pre": {
+            "selectedPhotoCount": 3,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "c",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "unsupported"
+            }
+          },
+          "accepted": false,
+          "post": {
+            "compareMode": false,
+            "comparisonReady": false,
+            "groupCount": 0,
+            "panes": [
+              null,
+              null
+            ],
+            "group": []
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "arena-guard",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "unsupported"
+            }
+          },
+          "accepted": false,
+          "post": {
+            "compareMode": false,
+            "comparisonReady": false,
+            "groupCount": 0,
+            "panes": [
+              null,
+              null
+            ],
+            "group": []
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "active-compare-guard",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "unsupported"
+            }
+          },
+          "accepted": true,
+          "post": {
+            "compareMode": true,
+            "comparisonReady": true,
+            "groupCount": 0,
+            "panes": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "group": []
+          },
+          "repeat": {
+            "accepted": false,
+            "post": {
+              "compareMode": true,
+              "comparisonReady": true,
+              "groupCount": 0,
+              "panes": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "b",
+                  "representationId": "primary",
+                  "ready": true
+                }
+              ],
+              "group": []
+            }
+          },
+          "refresh": null
+        },
+        {
+          "id": "duplicate-only",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "unsupported"
+            }
+          },
+          "accepted": false,
+          "post": {
+            "compareMode": false,
+            "comparisonReady": false,
+            "groupCount": 0,
+            "panes": [
+              null,
+              null
+            ],
+            "group": []
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "duplicate-plus-waiting",
+          "pre": {
+            "selectedPhotoCount": 3,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "unsupported"
+            }
+          },
+          "accepted": false,
+          "post": {
+            "compareMode": false,
+            "comparisonReady": false,
+            "groupCount": 0,
+            "panes": [
+              null,
+              null
+            ],
+            "group": []
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "same-photo-distinct-representation",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "unsupported"
+            }
+          },
+          "accepted": false,
+          "post": {
+            "compareMode": false,
+            "comparisonReady": false,
+            "groupCount": 0,
+            "panes": [
+              null,
+              null
+            ],
+            "group": []
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "invalid-waiting-identity",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "unsupported"
+            }
+          },
+          "accepted": false,
+          "post": {
+            "compareMode": false,
+            "comparisonReady": false,
+            "groupCount": 0,
+            "panes": [
+              null,
+              null
+            ],
+            "group": []
+          },
+          "repeat": null,
+          "refresh": null
+        }
+      ]
+    },
+    "after": {
+      "originals": {
+        "apps/desktop/qml/ReviewSelectionState.qml": "27d2f3b001079f2eb3be88daa1ce5c752c8bc45226f33b8ad9e4cf53d30a55c1",
+        "apps/desktop/qml/ReviewComparisonState.qml": "1457cd47dec616a144bcdc6397284bfa1df2e0035820f2cfb1c0810c290d42a4",
+        "apps/desktop/qml/ReviewWorkspace.qml": "622e9bc45293cb8ba715a5a406550702b9cdf39bb023644496b20ceb4771cfff",
+        "apps/desktop/tests/review_comparison_state_contract_test.cpp": "f2fb51d9f4a0aabe49584ff72de76499bdd8c8689f7aa8323c40a8bff480aa3a"
+      },
+      "projection": {
+        "compareSelectedPhotos": "5bd2403be87c4e9b1b44faecd4420c3c37325c13055b446abf54bb2dc55ff128",
+        "scaffold": "a4ed8dd5c8f1831496bccfe17b60281a1734225b19f2b6d295d1912ac1e5b370"
+      },
+      "sourceTest": {
+        "path": "apps/desktop/tests/review_comparison_state_contract_test.cpp",
+        "result": "passed"
+      },
+      "records": [
+        {
+          "id": "single-ready",
+          "pre": {
+            "selectedPhotoCount": 1,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "observed",
+              "snapshots": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                }
+              ]
+            }
+          },
+          "accepted": false,
+          "post": {
+            "compareMode": false,
+            "comparisonReady": false,
+            "groupCount": 0,
+            "panes": [
+              null,
+              null
+            ],
+            "group": [],
+            "showingGroup": false
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "waiting-pair",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "observed",
+              "snapshots": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "b",
+                  "representationId": "primary",
+                  "ready": false
+                }
+              ]
+            }
+          },
+          "accepted": true,
+          "post": {
+            "compareMode": true,
+            "comparisonReady": false,
+            "groupCount": 2,
+            "panes": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": false
+              }
+            ],
+            "group": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": false
+              }
+            ],
+            "showingGroup": false
+          },
+          "repeat": null,
+          "refresh": {
+            "status": "observed",
+            "lookups": [
+              [
+                "b",
+                "primary",
+                0,
+                0
+              ]
+            ],
+            "post": {
+              "compareMode": true,
+              "comparisonReady": true,
+              "groupCount": 2,
+              "panes": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "b",
+                  "representationId": "primary",
+                  "ready": true
+                }
+              ],
+              "group": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "b",
+                  "representationId": "primary",
+                  "ready": true
+                }
+              ],
+              "showingGroup": false
+            }
+          }
+        },
+        {
+          "id": "wrong-preview-identity",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "observed",
+              "snapshots": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "b",
+                  "representationId": "primary",
+                  "ready": false
+                }
+              ]
+            }
+          },
+          "accepted": true,
+          "post": {
+            "compareMode": true,
+            "comparisonReady": false,
+            "groupCount": 2,
+            "panes": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": false
+              }
+            ],
+            "group": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": false
+              }
+            ],
+            "showingGroup": false
+          },
+          "repeat": null,
+          "refresh": {
+            "status": "observed",
+            "lookups": [
+              [
+                "b",
+                "primary",
+                0,
+                0
+              ]
+            ],
+            "post": {
+              "compareMode": true,
+              "comparisonReady": false,
+              "groupCount": 2,
+              "panes": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "b",
+                  "representationId": "primary",
+                  "ready": false
+                }
+              ],
+              "group": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "b",
+                  "representationId": "primary",
+                  "ready": false
+                }
+              ],
+              "showingGroup": false
+            }
+          }
+        },
+        {
+          "id": "ready-pair",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "observed",
+              "snapshots": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "b",
+                  "representationId": "primary",
+                  "ready": true
+                }
+              ]
+            }
+          },
+          "accepted": true,
+          "post": {
+            "compareMode": true,
+            "comparisonReady": true,
+            "groupCount": 2,
+            "panes": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "group": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "showingGroup": false
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "ready-pair-plus-waiting",
+          "pre": {
+            "selectedPhotoCount": 3,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "observed",
+              "snapshots": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "b",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "c",
+                  "representationId": "primary",
+                  "ready": false
+                }
+              ]
+            }
+          },
+          "accepted": true,
+          "post": {
+            "compareMode": true,
+            "comparisonReady": true,
+            "groupCount": 3,
+            "panes": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "group": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "c",
+                "representationId": "primary",
+                "ready": false
+              }
+            ],
+            "showingGroup": true
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "three-ready",
+          "pre": {
+            "selectedPhotoCount": 3,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "c",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "observed",
+              "snapshots": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "b",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "c",
+                  "representationId": "primary",
+                  "ready": true
+                }
+              ]
+            }
+          },
+          "accepted": true,
+          "post": {
+            "compareMode": true,
+            "comparisonReady": true,
+            "groupCount": 3,
+            "panes": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "group": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "c",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "showingGroup": true
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "arena-guard",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "observed",
+              "snapshots": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "b",
+                  "representationId": "primary",
+                  "ready": true
+                }
+              ]
+            }
+          },
+          "accepted": false,
+          "post": {
+            "compareMode": false,
+            "comparisonReady": false,
+            "groupCount": 0,
+            "panes": [
+              null,
+              null
+            ],
+            "group": [],
+            "showingGroup": false
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "active-compare-guard",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "observed",
+              "snapshots": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "b",
+                  "representationId": "primary",
+                  "ready": true
+                }
+              ]
+            }
+          },
+          "accepted": true,
+          "post": {
+            "compareMode": true,
+            "comparisonReady": true,
+            "groupCount": 2,
+            "panes": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "group": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "showingGroup": false
+          },
+          "repeat": {
+            "accepted": false,
+            "post": {
+              "compareMode": true,
+              "comparisonReady": true,
+              "groupCount": 2,
+              "panes": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "b",
+                  "representationId": "primary",
+                  "ready": true
+                }
+              ],
+              "group": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "b",
+                  "representationId": "primary",
+                  "ready": true
+                }
+              ],
+              "showingGroup": false
+            }
+          },
+          "refresh": null
+        },
+        {
+          "id": "duplicate-only",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "observed",
+              "snapshots": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                }
+              ]
+            }
+          },
+          "accepted": false,
+          "post": {
+            "compareMode": false,
+            "comparisonReady": false,
+            "groupCount": 0,
+            "panes": [
+              null,
+              null
+            ],
+            "group": [],
+            "showingGroup": false
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "duplicate-plus-waiting",
+          "pre": {
+            "selectedPhotoCount": 3,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "observed",
+              "snapshots": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "b",
+                  "representationId": "primary",
+                  "ready": false
+                }
+              ]
+            }
+          },
+          "accepted": true,
+          "post": {
+            "compareMode": true,
+            "comparisonReady": false,
+            "groupCount": 2,
+            "panes": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": false
+              }
+            ],
+            "group": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "b",
+                "representationId": "primary",
+                "ready": false
+              }
+            ],
+            "showingGroup": false
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "same-photo-distinct-representation",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "observed",
+              "snapshots": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                },
+                {
+                  "photoId": "a",
+                  "representationId": "alternate",
+                  "ready": false
+                }
+              ]
+            }
+          },
+          "accepted": true,
+          "post": {
+            "compareMode": true,
+            "comparisonReady": false,
+            "groupCount": 2,
+            "panes": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "a",
+                "representationId": "alternate",
+                "ready": false
+              }
+            ],
+            "group": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              },
+              {
+                "photoId": "a",
+                "representationId": "alternate",
+                "ready": false
+              }
+            ],
+            "showingGroup": false
+          },
+          "repeat": null,
+          "refresh": null
+        },
+        {
+          "id": "invalid-waiting-identity",
+          "pre": {
+            "selectedPhotoCount": 2,
+            "readyOnly": [
+              {
+                "photoId": "a",
+                "representationId": "primary",
+                "ready": true
+              }
+            ],
+            "includeWaiting": {
+              "status": "observed",
+              "snapshots": [
+                {
+                  "photoId": "a",
+                  "representationId": "primary",
+                  "ready": true
+                }
+              ]
+            }
+          },
+          "accepted": false,
+          "post": {
+            "compareMode": false,
+            "comparisonReady": false,
+            "groupCount": 0,
+            "panes": [
+              null,
+              null
+            ],
+            "group": [],
+            "showingGroup": false
+          },
+          "repeat": null,
+          "refresh": null
+        }
+      ]
+    }
+  }
+}

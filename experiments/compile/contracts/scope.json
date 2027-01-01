@@ -1,0 +1,103 @@
+{
+  "format": "sbs.compile-contract/1",
+  "params": [],
+  "result": "bool",
+  "requires": ["lit",true],
+  "ensures": [
+    {
+      "id": "allow_exactly",
+      "expr": [
+        "eq",
+        ["var","result"],
+        [
+          "and",
+          [
+            "and",
+            [
+              "and",
+              [
+                "and",
+                [
+                  "and",
+                  ["and",["var","pre.active"],["not",["var","pre.preview_running"]]],
+                  ["not",["var","pre.preview_scheduled"]]
+                ],
+                ["not",["var","pre.detail_running"]]
+              ],
+              ["not",["var","pre.detail_scheduled"]]
+            ],
+            ["not",["var","pre.warmup_running"]]
+          ],
+          ["not",["var","pre.scope_running"]]
+        ]
+      ]
+    }
+  ],
+  "state": [
+    {"name":"active","type":"bool"},
+    {"name":"state_task_running","type":"bool"},
+    {"name":"preview_running","type":"bool"},
+    {"name":"preview_scheduled","type":"bool"},
+    {"name":"detail_running","type":"bool"},
+    {"name":"detail_scheduled","type":"bool"},
+    {"name":"warmup_running","type":"bool"},
+    {"name":"scope_running","type":"bool"},
+    {"name":"scope_pending","type":"bool"}
+  ],
+  "observe": {
+    "coarse": {
+      "scope": [
+        "and",
+        [
+          "and",
+          [
+            "and",
+            [
+              "and",
+              [
+                "and",
+                ["and",["var","pre.active"],["not",["var","pre.preview_running"]]],
+                ["not",["var","pre.preview_scheduled"]]
+              ],
+              ["not",["var","pre.detail_running"]]
+            ],
+            ["not",["var","pre.detail_scheduled"]]
+          ],
+          ["not",["var","pre.warmup_running"]]
+        ],
+        ["not",["var","pre.scope_running"]]
+      ]
+    },
+    "fine": {
+      "warmup": [
+        "and",
+        [
+          "and",
+          [
+            "and",
+            [
+              "and",
+              [
+                "and",
+                [
+                  "and",
+                  [
+                    "and",
+                    ["and",["var","pre.active"],["not",["var","pre.preview_running"]]],
+                    ["not",["var","pre.preview_scheduled"]]
+                  ],
+                  ["not",["var","pre.detail_running"]]
+                ],
+                ["not",["var","pre.detail_scheduled"]]
+              ],
+              ["not",["var","pre.warmup_running"]]
+            ],
+            ["not",["var","pre.scope_running"]]
+          ],
+          ["not",["var","pre.state_task_running"]]
+        ],
+        ["not",["var","pre.scope_pending"]]
+      ]
+    }
+  }
+}

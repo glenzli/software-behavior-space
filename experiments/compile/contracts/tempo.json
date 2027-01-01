@@ -1,0 +1,17 @@
+{
+  "format": "sbs.compile-contract/1",
+  "params": [{"name":"value","type":"int","min":-1000000,"max":1000000}],
+  "result": "bool",
+  "requires": ["lit",true],
+  "ensures": [
+    {
+      "id": "bpm_valid",
+      "expr": [
+        "eq",
+        ["var","result"],
+        ["and",["ge",["var","value"],["lit",30]],["le",["var","value"],["lit",300]]]
+      ]
+    }
+  ],
+  "observe": {"coarse":{"usable":["var","result"]},"fine":{"first":["eq",["var","value"],["lit",30]]}}
+}

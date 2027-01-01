@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>这一次能省吗？ · 软件行为空间</title>
+  <style>/* PROSPECTIVE STYLE */</style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <div class="eyebrow"><strong>SBS</strong> 软件行为空间 <span>第十四期</span></div>
+      <h1>这一次能省吗？</h1>
+      <p>先看执行前的判断，再对照同一输入在新版上的独立运行结果。</p>
+    </header>
+    <noscript>此离线页面需要启用 JavaScript 才能浏览封存记录。</noscript>
+    <div class="layout">
+      <aside aria-label="筛选封存记录">
+        <fieldset>
+          <legend>个人项目</legend>
+          <div id="projects"></div>
+        </fieldset>
+        <label for="kind">样本</label>
+        <select id="kind">
+          <option value="real">真实版本</option>
+          <option value="control">人为对照</option>
+        </select>
+        <div class="distribution">
+          <div id="bar" aria-hidden="true"></div>
+          <div id="counts"></div>
+          <p id="summary"></p>
+        </div>
+        <label for="action">只看这些记录</label>
+        <select id="action">
+          <option value="all">全部</option>
+          <option value="reuse">沿用旧答</option>
+          <option value="evaluate">选择执行</option>
+          <option value="unknown">未定或缺失</option>
+          <option value="changed">全量核对发现变化</option>
+        </select>
+        <div class="note">图中按执行决定分组，每项是一个入口和一组输入。发现后未进入计划的函数不在此图中。</div>
+      </aside>
+      <article aria-labelledby="unit">
+        <div class="stepper">
+          <label for="cases">选择输入</label>
+          <div>
+            <span id="position"></span>
+            <button id="prev" type="button" aria-label="上一项">←</button>
+            <button id="next" type="button" aria-label="下一项">→</button>
+          </div>
+        </div>
+        <select id="cases"></select>
+        <h2 id="unit"></h2>
+        <p id="location"></p>
+        <section class="prior">
+          <h3>01　执行前的判断</h3>
+          <p id="decision"></p>
+          <details class="args" open>
+            <summary>本次输入</summary>
+            <pre id="input"></pre>
+          </details>
+        </section>
+        <section>
+          <h3>02　同一输入，三份记录</h3>
+          <div class="observations">
+            <section><h4>旧版原件</h4><pre id="old"></pre></section>
+            <section><h4>增量更新</h4><pre id="selected"></pre></section>
+            <section><h4>新版全量核对</h4><pre id="actual"></pre></section>
+          </div>
+          <p id="verdict" role="status" aria-live="polite"></p>
+        </section>
+        <details class="source">
+          <summary>追溯输入、源文件和判定依据</summary>
+          <pre id="detail"></pre>
+        </details>
+      </article>
+    </div>
+    <footer>
+      <div>仅展示封存范围内的隔离调用。一次相符只核实该次观察，版本差异也可能来自有意的设计调整。</div>
+      <div>计划摘要 <span id="seal"></span></div>
+    </footer>
+  </main>
+  <script id="study-data" type="application/json">PROSPECTIVE_DATA</script>
+  <script>/* PROSPECTIVE APP */</script>
+</body>
+</html>

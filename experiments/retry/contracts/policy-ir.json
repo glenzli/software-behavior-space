@@ -1,0 +1,30 @@
+{
+  "format": "sbs.retry-ir/1",
+  "state": [
+    {"name": "ownWrites", "type": "int", "min": 0, "max": 2},
+    {"name": "foreign", "type": "bool"}
+  ],
+  "operations": {
+    "retryExpected": {
+      "body": [
+        {"op": "emit", "event": "attempt"},
+        {"op": "if", "test": ["or", ["var", "foreign"], ["gt", ["var", "ownWrites"], ["lit", 0]]],
+          "then": [{"op": "return", "value": ["lit", "conflict"]}], "else": []},
+        {"op": "write", "target": "ownWrites", "expr": ["add", ["var", "ownWrites"], ["lit", 1]]},
+        {"op": "emit", "event": "commit"},
+        {"op": "return", "value": ["lit", "saved"]}
+      ]
+    },
+    "retarget": {
+      "body": [
+        {"op": "emit", "event": "attempt"},
+        {"op": "write", "target": "ownWrites", "expr": ["add", ["var", "ownWrites"], ["lit", 1]]},
+        {"op": "write", "target": "foreign", "expr": ["lit", false]},
+        {"op": "emit", "event": "commit"},
+        {"op": "return", "value": ["lit", "saved"]}
+      ]
+    },
+    "confirm": {"body": [{"op": "return", "value": ["lit", "saved"]}]},
+    "reportConflict": {"body": [{"op": "return", "value": ["lit", "conflict"]}]}
+  }
+}

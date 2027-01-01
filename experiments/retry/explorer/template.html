@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失败之后怎样继续？ · SBS</title>
+<style>/* RETRY_CSS */</style>
+<body>
+<main>
+  <header class="mast">
+    <a href="../../../README.md">SBS</a><span>第十六期</span>
+  </header>
+  <h1>失败之后怎样继续？</h1>
+  <p class="intro">改变观察或要求，查看哪些后续动作能同时满足仍有可能的起点。</p>
+  <nav aria-label="实验">
+    <button id="nav-history" aria-pressed="true">Storybook · 重试</button>
+    <button id="nav-policy" aria-pressed="false">Shadow · 处置策略</button>
+  </nav>
+  <section id="history">
+    <header class="section-heading">
+      <div><p class="context">Storybook 类的提取模型</p><h2>恢复到 B，末步撤销</h2></div>
+      <span class="bound">最多四步</span>
+    </header>
+    <p class="setup">历史为 A B C D。从 C 撤销到 B 时中断，游标可能仍在 C，也可能已经到了 B。</p>
+    <div class="controls">
+      <label>失败位置
+        <select id="checkpoint">
+          <option value="locationHidden">无法区分前后</option>
+          <option value="beforeMove">游标移动前</option>
+          <option value="afterMove">游标移动后</option>
+        </select>
+      </label>
+      <label>验收要求
+        <select id="profile">
+          <option value="pure">只核位置和返回的快照</option>
+          <option value="counted">还要求最多复制一次</option>
+        </select>
+      </label>
+    </div>
+    <p id="outcome" class="outcome" aria-live="polite"></p>
+    <div id="timeline">
+      <div class="timeline-title"><h3 id="trail-title"></h3><span id="step-label"></span></div>
+      <div class="timeline-controls">
+        <button id="prev" aria-label="上一步">←</button>
+        <div id="moves" aria-label="选择步骤"></div>
+        <button id="next" aria-label="下一步">→</button>
+      </div>
+      <div id="rows" class="rows"></div>
+    </div>
+    <div id="history-core"></div>
+  </section>
+  <section id="policy" hidden>
+    <header class="section-heading">
+      <div><p class="context">Shadow · 手工设计对照</p><h2>写入是否需要再发一次？</h2></div>
+    </header>
+    <p class="setup">保存返回失败时，可能尚未写入、本次已写入，或已有他人更新。遇到他人更新要保留并报告冲突，其余情况要确保本次只提交一次并确认。</p>
+    <fieldset class="switches">
+      <legend>观察与限制</legend>
+      <label><input type="checkbox" id="head"> 知道头是否变化</label>
+      <label><input type="checkbox" id="receipt"> 知道回执是否属于本次</label>
+      <label><input type="checkbox" id="strict"> 不发出陈旧请求</label>
+    </fieldset>
+    <p id="policy-result" class="outcome" aria-live="polite"></p>
+    <div id="groups" class="groups"></div>
+  </section>
+  <footer><a href="../report.md">实验报告</a><span>证据 <code id="seal"></code></span></footer>
+</main>
+<script type="application/json" id="retry-data">RETRY_DATA</script>
+<script>/* RETRY_APP */</script>
+</body>
+</html>

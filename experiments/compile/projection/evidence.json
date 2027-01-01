@@ -1,0 +1,1244 @@
+{
+  "seals": {
+    "plan": "af4a3fd199beaa001d2dc2ea6f3ad05e8ef6f07fb39cb3b6618f13f9d71006ee",
+    "run": "720e960405644ed4f3b19af1fbf25464d714bf864e22066f521a0a1620fbf9e1"
+  },
+  "scheduler": {
+    "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+    "display": {
+      "observed": [
+        "active",
+        "preview_running",
+        "preview_scheduled",
+        "detail_running",
+        "detail_scheduled",
+        "warmup_running",
+        "scope_running"
+      ],
+      "retained": [
+        "active",
+        "preview_running",
+        "preview_scheduled",
+        "detail_running",
+        "detail_scheduled",
+        "warmup_running",
+        "scope_running"
+      ],
+      "dropped": [
+        "state_task_running",
+        "scope_pending"
+      ],
+      "framed": [
+        "active",
+        "state_task_running",
+        "preview_running",
+        "preview_scheduled",
+        "detail_running",
+        "detail_scheduled",
+        "warmup_running",
+        "scope_running",
+        "scope_pending"
+      ],
+      "dependencies": [
+        {
+          "action": null,
+          "origin": "initial",
+          "state": [],
+          "params": []
+        },
+        {
+          "action": "shadow_scope",
+          "origin": "return",
+          "state": [
+            "active",
+            "preview_running",
+            "preview_scheduled",
+            "detail_running",
+            "detail_scheduled",
+            "warmup_running",
+            "scope_running"
+          ],
+          "params": []
+        },
+        {
+          "action": "shadow_scope",
+          "origin": "requires",
+          "state": [],
+          "params": []
+        }
+      ],
+      "counts": {
+        "theoreticalStates": "512",
+        "reducedStates": "128",
+        "actionVariants": "1",
+        "theoreticalCells": "512",
+        "reducedCells": "128"
+      },
+      "timing": {
+        "dependencyMs": 0.31383399999998574,
+        "finiteMs": 4.193250000000006
+      },
+      "status": "computed",
+      "classes": 128,
+      "refinements": 1,
+      "distinguish": {
+        "status": "no-distinction"
+      }
+    },
+    "combined": {
+      "observed": [
+        "active",
+        "preview_running",
+        "preview_scheduled",
+        "detail_running",
+        "detail_scheduled",
+        "warmup_running",
+        "scope_running"
+      ],
+      "retained": [
+        "active",
+        "state_task_running",
+        "preview_running",
+        "preview_scheduled",
+        "detail_running",
+        "detail_scheduled",
+        "warmup_running",
+        "scope_running",
+        "scope_pending"
+      ],
+      "dropped": [],
+      "framed": [
+        "active",
+        "state_task_running",
+        "preview_running",
+        "preview_scheduled",
+        "detail_running",
+        "detail_scheduled",
+        "warmup_running",
+        "scope_running",
+        "scope_pending"
+      ],
+      "dependencies": [
+        {
+          "action": null,
+          "origin": "initial",
+          "state": [],
+          "params": []
+        },
+        {
+          "action": "shadow_scope",
+          "origin": "return",
+          "state": [
+            "active",
+            "preview_running",
+            "preview_scheduled",
+            "detail_running",
+            "detail_scheduled",
+            "warmup_running",
+            "scope_running"
+          ],
+          "params": []
+        },
+        {
+          "action": "shadow_scope",
+          "origin": "requires",
+          "state": [],
+          "params": []
+        },
+        {
+          "action": "shadow_warmup",
+          "origin": "return",
+          "state": [
+            "active",
+            "preview_running",
+            "preview_scheduled",
+            "detail_running",
+            "detail_scheduled",
+            "warmup_running",
+            "scope_running",
+            "state_task_running",
+            "scope_pending"
+          ],
+          "params": []
+        },
+        {
+          "action": "shadow_warmup",
+          "origin": "requires",
+          "state": [],
+          "params": []
+        }
+      ],
+      "counts": {
+        "theoreticalStates": "512",
+        "reducedStates": "512",
+        "actionVariants": "2",
+        "theoreticalCells": "1024",
+        "reducedCells": "1024"
+      },
+      "timing": {
+        "dependencyMs": 0.138417000000004,
+        "finiteMs": 22.815917000000013
+      },
+      "status": "computed",
+      "classes": 129,
+      "refinements": 2,
+      "distinguish": {
+        "status": "distinguished",
+        "witness": {
+          "initial": {
+            "left": {
+              "active": true,
+              "state_task_running": false,
+              "preview_running": false,
+              "preview_scheduled": false,
+              "detail_running": false,
+              "detail_scheduled": false,
+              "warmup_running": false,
+              "scope_running": false,
+              "scope_pending": false
+            },
+            "right": {
+              "active": true,
+              "state_task_running": true,
+              "preview_running": false,
+              "preview_scheduled": false,
+              "detail_running": false,
+              "detail_scheduled": false,
+              "warmup_running": false,
+              "scope_running": false,
+              "scope_pending": true
+            }
+          },
+          "steps": [
+            {
+              "action": "shadow_warmup",
+              "args": {}
+            }
+          ],
+          "end": {
+            "left": {
+              "active": true,
+              "state_task_running": false,
+              "preview_running": false,
+              "preview_scheduled": false,
+              "detail_running": false,
+              "detail_scheduled": false,
+              "warmup_running": false,
+              "scope_running": false,
+              "scope_pending": false
+            },
+            "right": {
+              "active": true,
+              "state_task_running": true,
+              "preview_running": false,
+              "preview_scheduled": false,
+              "detail_running": false,
+              "detail_scheduled": false,
+              "warmup_running": false,
+              "scope_running": false,
+              "scope_pending": true
+            },
+            "outputs": [
+              {
+                "kind": "returned",
+                "result": true
+              },
+              {
+                "kind": "returned",
+                "result": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    "displayByReturn": {
+      "observed": [],
+      "retained": [
+        "active",
+        "preview_running",
+        "preview_scheduled",
+        "detail_running",
+        "detail_scheduled",
+        "warmup_running",
+        "scope_running"
+      ],
+      "dropped": [
+        "state_task_running",
+        "scope_pending"
+      ],
+      "framed": [
+        "active",
+        "state_task_running",
+        "preview_running",
+        "preview_scheduled",
+        "detail_running",
+        "detail_scheduled",
+        "warmup_running",
+        "scope_running",
+        "scope_pending"
+      ],
+      "dependencies": [
+        {
+          "action": null,
+          "origin": "initial",
+          "state": [],
+          "params": []
+        },
+        {
+          "action": "shadow_scope",
+          "origin": "return",
+          "state": [
+            "active",
+            "preview_running",
+            "preview_scheduled",
+            "detail_running",
+            "detail_scheduled",
+            "warmup_running",
+            "scope_running"
+          ],
+          "params": []
+        },
+        {
+          "action": "shadow_scope",
+          "origin": "requires",
+          "state": [],
+          "params": []
+        }
+      ],
+      "counts": {
+        "theoreticalStates": "512",
+        "reducedStates": "128",
+        "actionVariants": "1",
+        "theoreticalCells": "512",
+        "reducedCells": "128"
+      },
+      "timing": {
+        "dependencyMs": 0.09504200000000651,
+        "finiteMs": 2.2269159999999886
+      },
+      "status": "computed",
+      "classes": 2,
+      "refinements": 2,
+      "distinguish": {
+        "status": "distinguished",
+        "witness": {
+          "initial": {
+            "left": {
+              "active": true,
+              "preview_running": true,
+              "preview_scheduled": true,
+              "detail_running": true,
+              "detail_scheduled": true,
+              "warmup_running": true,
+              "scope_running": true
+            },
+            "right": {
+              "active": true,
+              "preview_running": false,
+              "preview_scheduled": false,
+              "detail_running": false,
+              "detail_scheduled": false,
+              "warmup_running": false,
+              "scope_running": false
+            }
+          },
+          "steps": [
+            {
+              "action": "shadow_scope",
+              "args": {}
+            }
+          ],
+          "end": {
+            "left": {
+              "active": true,
+              "preview_running": true,
+              "preview_scheduled": true,
+              "detail_running": true,
+              "detail_scheduled": true,
+              "warmup_running": true,
+              "scope_running": true
+            },
+            "right": {
+              "active": true,
+              "preview_running": false,
+              "preview_scheduled": false,
+              "detail_running": false,
+              "detail_scheduled": false,
+              "warmup_running": false,
+              "scope_running": false
+            },
+            "outputs": [
+              {
+                "kind": "returned",
+                "result": false
+              },
+              {
+                "kind": "returned",
+                "result": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "combinedByReturn": {
+      "observed": [],
+      "retained": [
+        "active",
+        "state_task_running",
+        "preview_running",
+        "preview_scheduled",
+        "detail_running",
+        "detail_scheduled",
+        "warmup_running",
+        "scope_running",
+        "scope_pending"
+      ],
+      "dropped": [],
+      "framed": [
+        "active",
+        "state_task_running",
+        "preview_running",
+        "preview_scheduled",
+        "detail_running",
+        "detail_scheduled",
+        "warmup_running",
+        "scope_running",
+        "scope_pending"
+      ],
+      "dependencies": [
+        {
+          "action": null,
+          "origin": "initial",
+          "state": [],
+          "params": []
+        },
+        {
+          "action": "shadow_scope",
+          "origin": "return",
+          "state": [
+            "active",
+            "preview_running",
+            "preview_scheduled",
+            "detail_running",
+            "detail_scheduled",
+            "warmup_running",
+            "scope_running"
+          ],
+          "params": []
+        },
+        {
+          "action": "shadow_scope",
+          "origin": "requires",
+          "state": [],
+          "params": []
+        },
+        {
+          "action": "shadow_warmup",
+          "origin": "return",
+          "state": [
+            "active",
+            "preview_running",
+            "preview_scheduled",
+            "detail_running",
+            "detail_scheduled",
+            "warmup_running",
+            "scope_running",
+            "state_task_running",
+            "scope_pending"
+          ],
+          "params": []
+        },
+        {
+          "action": "shadow_warmup",
+          "origin": "requires",
+          "state": [],
+          "params": []
+        }
+      ],
+      "counts": {
+        "theoreticalStates": "512",
+        "reducedStates": "512",
+        "actionVariants": "2",
+        "theoreticalCells": "1024",
+        "reducedCells": "1024"
+      },
+      "timing": {
+        "dependencyMs": 0.06695799999999963,
+        "finiteMs": 19.00966699999998
+      },
+      "status": "computed",
+      "classes": 3,
+      "refinements": 2,
+      "distinguish": {
+        "status": "distinguished",
+        "witness": {
+          "initial": {
+            "left": {
+              "active": true,
+              "state_task_running": true,
+              "preview_running": true,
+              "preview_scheduled": true,
+              "detail_running": true,
+              "detail_scheduled": true,
+              "warmup_running": true,
+              "scope_running": true,
+              "scope_pending": true
+            },
+            "right": {
+              "active": true,
+              "state_task_running": false,
+              "preview_running": false,
+              "preview_scheduled": false,
+              "detail_running": false,
+              "detail_scheduled": false,
+              "warmup_running": false,
+              "scope_running": false,
+              "scope_pending": false
+            }
+          },
+          "steps": [
+            {
+              "action": "shadow_scope",
+              "args": {}
+            }
+          ],
+          "end": {
+            "left": {
+              "active": true,
+              "state_task_running": true,
+              "preview_running": true,
+              "preview_scheduled": true,
+              "detail_running": true,
+              "detail_scheduled": true,
+              "warmup_running": true,
+              "scope_running": true,
+              "scope_pending": true
+            },
+            "right": {
+              "active": true,
+              "state_task_running": false,
+              "preview_running": false,
+              "preview_scheduled": false,
+              "detail_running": false,
+              "detail_scheduled": false,
+              "warmup_running": false,
+              "scope_running": false,
+              "scope_pending": false
+            },
+            "outputs": [
+              {
+                "kind": "returned",
+                "result": false
+              },
+              {
+                "kind": "returned",
+                "result": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "synthetic": {
+      "action": "synthetic_clear_pending",
+      "kind": "synthetic",
+      "projection": {
+        "observed": [],
+        "retained": [
+          "active",
+          "state_task_running",
+          "preview_running",
+          "preview_scheduled",
+          "detail_running",
+          "detail_scheduled",
+          "warmup_running",
+          "scope_running",
+          "scope_pending"
+        ],
+        "dropped": [],
+        "framed": [
+          "active",
+          "state_task_running",
+          "preview_running",
+          "preview_scheduled",
+          "detail_running",
+          "detail_scheduled",
+          "warmup_running",
+          "scope_running"
+        ],
+        "dependencies": [
+          {
+            "action": null,
+            "origin": "initial",
+            "state": [],
+            "params": []
+          },
+          {
+            "action": "shadow_scope",
+            "origin": "return",
+            "state": [
+              "active",
+              "preview_running",
+              "preview_scheduled",
+              "detail_running",
+              "detail_scheduled",
+              "warmup_running",
+              "scope_running"
+            ],
+            "params": []
+          },
+          {
+            "action": "shadow_scope",
+            "origin": "requires",
+            "state": [],
+            "params": []
+          },
+          {
+            "action": "shadow_warmup",
+            "origin": "return",
+            "state": [
+              "active",
+              "preview_running",
+              "preview_scheduled",
+              "detail_running",
+              "detail_scheduled",
+              "warmup_running",
+              "scope_running",
+              "state_task_running",
+              "scope_pending"
+            ],
+            "params": []
+          },
+          {
+            "action": "shadow_warmup",
+            "origin": "requires",
+            "state": [],
+            "params": []
+          },
+          {
+            "action": "synthetic_clear_pending",
+            "origin": "return",
+            "state": [],
+            "params": []
+          },
+          {
+            "action": "synthetic_clear_pending",
+            "origin": "requires",
+            "state": [],
+            "params": []
+          },
+          {
+            "action": "synthetic_clear_pending",
+            "origin": "post.scope_pending",
+            "state": [],
+            "params": []
+          }
+        ],
+        "counts": {
+          "theoreticalStates": "512",
+          "reducedStates": "512",
+          "actionVariants": "3",
+          "theoreticalCells": "1536",
+          "reducedCells": "1536"
+        },
+        "timing": {
+          "dependencyMs": 0.19691599999998743,
+          "finiteMs": 27.235333999999995
+        },
+        "status": "computed",
+        "classes": 4,
+        "refinements": 3,
+        "distinguish": {
+          "status": "distinguished",
+          "witness": {
+            "initial": {
+              "left": {
+                "active": true,
+                "state_task_running": true,
+                "preview_running": true,
+                "preview_scheduled": true,
+                "detail_running": true,
+                "detail_scheduled": true,
+                "warmup_running": true,
+                "scope_running": true,
+                "scope_pending": true
+              },
+              "right": {
+                "active": true,
+                "state_task_running": false,
+                "preview_running": false,
+                "preview_scheduled": false,
+                "detail_running": false,
+                "detail_scheduled": false,
+                "warmup_running": false,
+                "scope_running": false,
+                "scope_pending": false
+              }
+            },
+            "steps": [
+              {
+                "action": "shadow_scope",
+                "args": {}
+              }
+            ],
+            "end": {
+              "left": {
+                "active": true,
+                "state_task_running": true,
+                "preview_running": true,
+                "preview_scheduled": true,
+                "detail_running": true,
+                "detail_scheduled": true,
+                "warmup_running": true,
+                "scope_running": true,
+                "scope_pending": true
+              },
+              "right": {
+                "active": true,
+                "state_task_running": false,
+                "preview_running": false,
+                "preview_scheduled": false,
+                "detail_running": false,
+                "detail_scheduled": false,
+                "warmup_running": false,
+                "scope_running": false,
+                "scope_pending": false
+              },
+              "outputs": [
+                {
+                  "kind": "returned",
+                  "result": false
+                },
+                {
+                  "kind": "returned",
+                  "result": true
+                }
+              ]
+            }
+          }
+        }
+      },
+      "witness": [
+        {
+          "initial": {
+            "active": true,
+            "state_task_running": false,
+            "preview_running": false,
+            "preview_scheduled": false,
+            "detail_running": false,
+            "detail_scheduled": false,
+            "warmup_running": false,
+            "scope_running": false,
+            "scope_pending": true
+          },
+          "before": [
+            true,
+            false
+          ],
+          "afterClear": {
+            "active": true,
+            "state_task_running": false,
+            "preview_running": false,
+            "preview_scheduled": false,
+            "detail_running": false,
+            "detail_scheduled": false,
+            "warmup_running": false,
+            "scope_running": false,
+            "scope_pending": false
+          },
+          "subsequentWarmup": true
+        },
+        {
+          "initial": {
+            "active": true,
+            "state_task_running": true,
+            "preview_running": false,
+            "preview_scheduled": false,
+            "detail_running": false,
+            "detail_scheduled": false,
+            "warmup_running": false,
+            "scope_running": false,
+            "scope_pending": false
+          },
+          "before": [
+            true,
+            false
+          ],
+          "afterClear": {
+            "active": true,
+            "state_task_running": true,
+            "preview_running": false,
+            "preview_scheduled": false,
+            "detail_running": false,
+            "detail_scheduled": false,
+            "warmup_running": false,
+            "scope_running": false,
+            "scope_pending": false
+          },
+          "subsequentWarmup": false
+        }
+      ]
+    },
+    "actualWitness": {
+      "left": [
+        {
+          "action": "shadow_warmup",
+          "id": "once",
+          "input": {
+            "active": true,
+            "state_task_running": false,
+            "preview_running": false,
+            "preview_scheduled": false,
+            "detail_running": false,
+            "detail_scheduled": false,
+            "warmup_running": false,
+            "scope_running": false,
+            "scope_pending": false
+          },
+          "result": true,
+          "state": {
+            "active": true,
+            "state_task_running": false,
+            "preview_running": false,
+            "preview_scheduled": false,
+            "detail_running": false,
+            "detail_scheduled": false,
+            "warmup_running": false,
+            "scope_running": false,
+            "scope_pending": false
+          }
+        }
+      ],
+      "right": [
+        {
+          "action": "shadow_warmup",
+          "id": "once",
+          "input": {
+            "active": true,
+            "state_task_running": true,
+            "preview_running": false,
+            "preview_scheduled": false,
+            "detail_running": false,
+            "detail_scheduled": false,
+            "warmup_running": false,
+            "scope_running": false,
+            "scope_pending": true
+          },
+          "result": false,
+          "state": {
+            "active": true,
+            "state_task_running": true,
+            "preview_running": false,
+            "preview_scheduled": false,
+            "detail_running": false,
+            "detail_scheduled": false,
+            "warmup_running": false,
+            "scope_running": false,
+            "scope_pending": true
+          }
+        }
+      ]
+    }
+  },
+  "autosave": {
+    "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+    "projection": {
+      "observed": [],
+      "retained": [
+        "autosave_requested_"
+      ],
+      "dropped": [
+        "close_after_autosave_",
+        "close_photo_after_autosave_"
+      ],
+      "framed": [
+        "close_after_autosave_",
+        "close_photo_after_autosave_"
+      ],
+      "dependencies": [
+        {
+          "action": null,
+          "origin": "initial",
+          "state": [],
+          "params": []
+        },
+        {
+          "action": "shadow_request",
+          "origin": "return",
+          "state": [
+            "autosave_requested_"
+          ],
+          "params": []
+        },
+        {
+          "action": "shadow_request",
+          "origin": "requires",
+          "state": [],
+          "params": []
+        },
+        {
+          "action": "shadow_clear",
+          "origin": "return",
+          "state": [
+            "autosave_requested_"
+          ],
+          "params": []
+        },
+        {
+          "action": "shadow_clear",
+          "origin": "requires",
+          "state": [],
+          "params": []
+        },
+        {
+          "action": "shadow_request",
+          "origin": "post.autosave_requested_",
+          "state": [
+            "autosave_requested_"
+          ],
+          "params": []
+        },
+        {
+          "action": "shadow_clear",
+          "origin": "post.autosave_requested_",
+          "state": [
+            "autosave_requested_"
+          ],
+          "params": []
+        }
+      ],
+      "counts": {
+        "theoreticalStates": "8",
+        "reducedStates": "2",
+        "actionVariants": "2",
+        "theoreticalCells": "16",
+        "reducedCells": "4"
+      },
+      "timing": {
+        "dependencyMs": 0.10212500000000091,
+        "finiteMs": 0.08845800000000281
+      },
+      "status": "computed",
+      "classes": 2,
+      "refinements": 2,
+      "distinguish": {
+        "status": "distinguished",
+        "witness": {
+          "initial": {
+            "left": {
+              "autosave_requested_": false
+            },
+            "right": {
+              "autosave_requested_": true
+            }
+          },
+          "steps": [
+            {
+              "action": "shadow_request",
+              "args": {}
+            }
+          ],
+          "end": {
+            "left": {
+              "autosave_requested_": false
+            },
+            "right": {
+              "autosave_requested_": true
+            },
+            "outputs": [
+              {
+                "kind": "returned",
+                "result": true
+              },
+              {
+                "kind": "returned",
+                "result": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    "actualWitness": {
+      "left": [
+        {
+          "action": "shadow_request",
+          "id": "first",
+          "input": {
+            "autosave_requested_": false,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": false
+          },
+          "result": true,
+          "state": {
+            "autosave_requested_": true,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": false
+          }
+        }
+      ],
+      "right": [
+        {
+          "action": "shadow_request",
+          "id": "first",
+          "input": {
+            "autosave_requested_": true,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": false
+          },
+          "result": false,
+          "state": {
+            "autosave_requested_": true,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": false
+          }
+        }
+      ]
+    },
+    "stitchedRequestThenClear": [
+      {
+        "request": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": false,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": false
+          },
+          "result": true,
+          "state": {
+            "autosave_requested_": true,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": false
+          }
+        },
+        "clear": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": true,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": false
+          },
+          "result": true,
+          "state": {
+            "autosave_requested_": false,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": false
+          }
+        }
+      },
+      {
+        "request": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": false,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": true
+          },
+          "result": true,
+          "state": {
+            "autosave_requested_": true,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": true
+          }
+        },
+        "clear": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": true,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": true
+          },
+          "result": true,
+          "state": {
+            "autosave_requested_": false,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": true
+          }
+        }
+      },
+      {
+        "request": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": false,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": false
+          },
+          "result": true,
+          "state": {
+            "autosave_requested_": true,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": false
+          }
+        },
+        "clear": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": true,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": false
+          },
+          "result": true,
+          "state": {
+            "autosave_requested_": false,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": false
+          }
+        }
+      },
+      {
+        "request": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": false,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": true
+          },
+          "result": true,
+          "state": {
+            "autosave_requested_": true,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": true
+          }
+        },
+        "clear": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": true,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": true
+          },
+          "result": true,
+          "state": {
+            "autosave_requested_": false,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": true
+          }
+        }
+      },
+      {
+        "request": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": true,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": false
+          },
+          "result": false,
+          "state": {
+            "autosave_requested_": true,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": false
+          }
+        },
+        "clear": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": true,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": false
+          },
+          "result": true,
+          "state": {
+            "autosave_requested_": false,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": false
+          }
+        }
+      },
+      {
+        "request": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": true,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": true
+          },
+          "result": false,
+          "state": {
+            "autosave_requested_": true,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": true
+          }
+        },
+        "clear": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": true,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": true
+          },
+          "result": true,
+          "state": {
+            "autosave_requested_": false,
+            "close_after_autosave_": false,
+            "close_photo_after_autosave_": true
+          }
+        }
+      },
+      {
+        "request": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": true,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": false
+          },
+          "result": false,
+          "state": {
+            "autosave_requested_": true,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": false
+          }
+        },
+        "clear": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": true,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": false
+          },
+          "result": true,
+          "state": {
+            "autosave_requested_": false,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": false
+          }
+        }
+      },
+      {
+        "request": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": true,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": true
+          },
+          "result": false,
+          "state": {
+            "autosave_requested_": true,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": true
+          }
+        },
+        "clear": {
+          "id": "first",
+          "input": {
+            "autosave_requested_": true,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": true
+          },
+          "result": true,
+          "state": {
+            "autosave_requested_": false,
+            "close_after_autosave_": true,
+            "close_photo_after_autosave_": true
+          }
+        }
+      }
+    ],
+    "reconstruction": "separate-first-step-observations"
+  }
+}

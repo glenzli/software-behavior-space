@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>看见多少，才够做决定？</title>
+  <style>:root {
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #172d2b;
+  background: #f3f5ee;
+  line-height: 1.55;
+  font-synthesis: none;
+  --quiet: #4e625c;
+  --border: #d8e0d6;
+  --green: #225d53;
+  --green-pale: #e6f3eb;
+  --red: #853746;
+  --red-pale: #faebec;
+  --amber: #745217;
+  --amber-pale: #fff2d9;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, summary:focus-visible {
+  outline: 3px solid #176a60;
+  outline-offset: 3px;
+}
+.shell { width: min(1180px, 100% - 64px); margin: 0 auto 56px; }
+.intro { margin: 38px 0 32px; }
+.intro h1 {
+  font-family: "Songti SC", "Noto Serif CJK SC", "STSong", serif;
+  font-size: clamp(2.25rem, 5vw, 4.3rem);
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.intro p { margin: 12px 0 0; color: var(--quiet); font-size: 1rem; }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(178px, 0.28fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+legend, h3 { font-size: .8rem; font-weight: 700; color: var(--quiet); margin: 0 0 8px; padding: 0; }
+.controls {
+  background: #eaf0e5;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px 14px;
+}
+.segments { display: flex; align-items: stretch; gap: 4px; padding: 4px; border-radius: 10px; background: #e1eae1; }
+.segments button {
+  flex: 1;
+  color: #394f47;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  white-space: nowrap;
+  font-size: .78rem;
+  font-weight: 650;
+  min-height: 37px;
+  padding: 0 9px;
+}
+.segments button[aria-pressed="true"] { color: #fff; background: var(--green); }
+.segments button[aria-pressed="false"]:hover { background: #f0f5ee; }
+.scenario button { font-size: .87rem; }
+.requirement-block { margin-top: 21px; }
+.requirements { display: grid; gap: 5px; }
+.requirement {
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #263a32;
+  padding: 8px 10px;
+  min-height: 50px;
+}
+.requirement:hover { background: #f3f7f1; }
+.requirement[aria-pressed="true"] {
+  background: #fcfdf9;
+  border-color: #a5c3af;
+  box-shadow: inset 3px 0 0 var(--green);
+  color: #153e35;
+}
+.requirement b, .requirement small { display: block; }
+.requirement b { font-size: .83rem; font-weight: 700; }
+.requirement small { font-size: .72rem; color: var(--quiet); }
+.panel {
+  min-width: 0;
+  padding: 23px;
+  background: #fffefb;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 28px #274b2710;
+}
+.panel-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+h2 { font-size: 1.37rem; margin: 0; line-height: 1.3; }
+.scope { font-size: .84rem; color: var(--quiet); margin: 7px 0 0; max-width: 57ch; }
+.lens { flex: none; }
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 17px 0 22px;
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: var(--tone-bg);
+  color: var(--tone);
+  border: 1px solid var(--tone-line);
+}
+.tone-conflict { --tone-bg: var(--red-pale); --tone: var(--red); --tone-line: #eac9ce; }
+.tone-unknown { --tone-bg: var(--amber-pale); --tone: var(--amber); --tone-line: #ead8ad; }
+.tone-feasible { --tone-bg: var(--green-pale); --tone: var(--green); --tone-line: #c4dac9; }
+.verdict-mark { font-family: system-ui, sans-serif; font-size: 1.23rem; text-align: center; font-weight: 700; min-width: 18px; }
+.verdict b, .verdict small { display: block; }
+.verdict b { font-size: .92rem; }
+.verdict small { font-size: .78rem; margin-top: 1px; }
+.flow {
+  display: grid;
+  grid-template-columns: minmax(145px, .35fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.groups { display: grid; gap: 8px; }
+.group {
+  width: 100%;
+  background: #f5f7f1;
+  color: #243730;
+  border: 1px solid #dce4da;
+  border-radius: 10px;
+  min-height: 62px;
+  padding: 9px 10px;
+  text-align: left;
+}
+.group:hover { background: #eaf1e8; }
+.group[aria-pressed="true"] {
+  background: var(--green-pale);
+  border-color: #689384;
+  box-shadow: inset 3px 0 0 var(--green);
+}
+.group-title { display: block; font-size: .84rem; font-weight: 700; }
+.group-detail { font-size: .72rem; color: var(--quiet); display: block; margin-top: 4px; }
+.group[data-conflict="true"] .group-detail { color: var(--red); }
+.history-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  table-layout: fixed;
+}
+.history-table th, .history-table td { padding: 10px 11px; text-align: left; }
+.history-table th:first-child { width: 42%; }
+.history-table th:nth-child(2) { width: 25%; }
+.history-table th {
+  color: var(--quiet);
+  font-size: .72rem;
+  font-weight: 650;
+  background: #f3f6ef;
+}
+.history-table th:first-child { border-top-left-radius: 9px; }
+.history-table th:last-child { border-top-right-radius: 9px; }
+.history-table td { font-size: .79rem; border-top: 1px solid #e2e8df; overflow-wrap: anywhere; }
+.history-table tr[data-conflict="true"] td:first-child { box-shadow: inset 3px 0 0 #a65361; }
+.history-name { display: block; font-weight: 650; }
+.conflict-note { display: block; color: var(--red); font-size: .68rem; margin-top: 2px; }
+.action-set { display: flex; gap: 5px; flex-wrap: wrap; }
+.action {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: .72rem;
+  color: #265747;
+  background: #edf4eb;
+  font-weight: 650;
+}
+.common {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  padding: 9px 11px;
+  border: 1px solid var(--tone-line);
+  border-radius: 10px;
+  color: var(--tone);
+  background: var(--tone-bg);
+  margin-top: 10px;
+  font-size: .78rem;
+}
+.empty { font-weight: 750; }
+.provenance { border-top: 1px solid #e1e7dd; margin-top: 20px; padding-top: 11px; font-size: .75rem; color: var(--quiet); }
+.provenance summary { cursor: pointer; font-weight: 650; }
+.provenance dl { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 2px 8px; margin: 8px 0 0; }
+.provenance dd { margin: 0; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+@media (max-width: 950px) {
+  .panel-top { flex-direction: column; gap: 10px; }
+}
+@media (max-width: 710px) {
+  .shell { width: calc(100% - 28px); margin-bottom: 28px; }
+  .intro { margin: 24px 0 18px; }
+  .intro h1 { font-size: clamp(1.55rem, 7.9vw, 2.35rem); text-wrap: balance; }
+  .intro p { font-size: .86rem; margin-top: 8px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .controls, .panel { padding: 12px; border-radius: 13px; }
+  .requirement-block { margin-top: 12px; }
+  .requirements { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .requirement { min-height: 42px; padding: 5px 8px; }
+  .scope { font-size: .79rem; }
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .groups { grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); }
+  .group { min-height: 54px; }
+  .verdict { margin: 12px 0 17px; }
+  .history-table th, .history-table td { padding: 8px; }
+}
+</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro">
+      <h1>看见多少，才够做决定？</h1>
+      <p>把同样的观察放在一组，再找这一组所有历史都允许的反应。</p>
+    </header>
+    <noscript>此页面需要 JavaScript 才能切换要求和观察。</noscript>
+    <div class="layout">
+      <aside class="controls" aria-label="设置观察">
+        <fieldset>
+          <legend>情景</legend>
+          <div class="segments scenario">
+            <button type="button" data-case="paint" aria-pressed="true">Paint</button>
+            <button type="button" data-case="shadow" aria-pressed="false">Shadow</button>
+          </div>
+        </fieldset>
+        <fieldset class="requirement-block">
+          <legend>要求和观察</legend>
+          <div id="requirements" class="requirements"></div>
+        </fieldset>
+      </aside>
+      <article class="panel" id="policy-panel" aria-labelledby="requirement-title">
+        <div class="panel-top">
+          <div>
+            <h2 id="requirement-title"></h2>
+            <p class="scope" id="scope"></p>
+          </div>
+          <fieldset class="lens">
+            <legend>历史覆盖</legend>
+            <div class="segments">
+              <button type="button" data-mode="lower" aria-pressed="true">只掌握下界</button>
+              <button type="button" data-mode="sample" aria-pressed="false">仅限样本</button>
+            </div>
+          </fieldset>
+        </div>
+        <div id="verdict" class="verdict" aria-live="polite" aria-atomic="true"></div>
+        <div class="flow">
+          <section class="observation-side" aria-labelledby="observation-title">
+            <h3 id="observation-title">观察分组</h3>
+            <div id="groups" class="groups"></div>
+          </section>
+          <section class="history-side" aria-labelledby="history-title">
+            <h3 id="history-title">组内历史</h3>
+            <div id="histories"></div>
+            <div id="common" class="common" aria-live="polite"></div>
+          </section>
+        </div>
+        <details class="provenance">
+          <summary>追溯归档与要求</summary>
+          <dl id="provenance"></dl>
+        </details>
+      </article>
+    </div>
+  </main>
+  <script id="policy-data" type="application/json">{"schema":1,"requirements":[{"id":"paint.ack.exact","case":"paint","projection":"seen","scope":"首次保存，目录专属。只看提交返回成功与否，必须准确判断本次草稿能否读回。","evidenceId":"33dfb9663e52f1af7e311776a06371585100718cf547a265f21709709efaf91f","requirementId":"9322430964fe873c8abfc9d7121acf7493ea83d9fe6047eb6878d105bf8e5d96","histories":[{"id":"expanded-project:head-directory","truth":false,"observation":{"ok":false},"allow":["absent"]},{"id":"expanded-project:legacy-directory","truth":true,"observation":{"ok":false},"allow":["present"]},{"id":"expanded-project:success","truth":true,"observation":{"ok":true},"allow":["present"]}],"groups":[{"observation":{"ok":false},"histories":["expanded-project:head-directory","expanded-project:legacy-directory"],"common":[],"conflict":["expanded-project:head-directory","expanded-project:legacy-directory"]},{"observation":{"ok":true},"histories":["expanded-project:success"],"common":["present"],"conflict":[]}],"verdict":{"lower":"policy-impossible","sample":"policy-impossible"}},{"id":"paint.readback.exact","case":"paint","projection":"detail","scope":"首次保存，目录专属。允许独立读回本次草稿，再准确回答草稿是否存在。","evidenceId":"33dfb9663e52f1af7e311776a06371585100718cf547a265f21709709efaf91f","requirementId":"0c662b8db253a6f567f5d2a97e78b0b885e3f71dbfbb4d1d6533c87a43eadb62","histories":[{"id":"expanded-project:head-directory","truth":false,"observation":{"ok":false,"present":false},"allow":["absent"]},{"id":"expanded-project:legacy-directory","truth":true,"observation":{"ok":false,"present":true},"allow":["present"]},{"id":"expanded-project:success","truth":true,"observation":{"ok":true,"present":true},"allow":["present"]}],"groups":[{"observation":{"ok":false,"present":false},"histories":["expanded-project:head-directory"],"common":["absent"],"conflict":[]},{"observation":{"ok":false,"present":true},"histories":["expanded-project:legacy-directory"],"common":["present"],"conflict":[]},{"observation":{"ok":true,"present":true},"histories":["expanded-project:success"],"common":["present"],"conflict":[]}],"verdict":{"lower":"unknown","sample":"policy-feasible"}},{"id":"paint.ack.cleanup","case":"paint","projection":"seen","scope":"换文档前已消除障碍、目录专属且清理可安全重复。存在本次草稿必须请求清理，无草稿也允许发出清理请求。","evidenceId":"33dfb9663e52f1af7e311776a06371585100718cf547a265f21709709efaf91f","requirementId":"4909c8fba1811379a7168d760783c989b8ca842e0b032c9624f24718ad08c60d","histories":[{"id":"expanded-project:head-directory","truth":false,"observation":{"ok":false},"allow":["clear","skip"]},{"id":"expanded-project:legacy-directory","truth":true,"observation":{"ok":false},"allow":["clear"]},{"id":"expanded-project:success","truth":true,"observation":{"ok":true},"allow":["clear"]}],"groups":[{"observation":{"ok":false},"histories":["expanded-project:head-directory","expanded-project:legacy-directory"],"common":["clear"],"conflict":[]},{"observation":{"ok":true},"histories":["expanded-project:success"],"common":["clear"],"conflict":[]}],"verdict":{"lower":"unknown","sample":"policy-feasible"}},{"id":"paint.ack.minimal","case":"paint","projection":"seen","scope":"换文档前只看提交返回成功与否。存在本次草稿必须清理，无草稿禁止额外清理。","evidenceId":"33dfb9663e52f1af7e311776a06371585100718cf547a265f21709709efaf91f","requirementId":"1bdd5ed07f08486b532e649cdd370942a2fec6ae0125a113c9df396d08ad53ec","histories":[{"id":"expanded-project:head-directory","truth":false,"observation":{"ok":false},"allow":["skip"]},{"id":"expanded-project:legacy-directory","truth":true,"observation":{"ok":false},"allow":["clear"]},{"id":"expanded-project:success","truth":true,"observation":{"ok":true},"allow":["clear"]}],"groups":[{"observation":{"ok":false},"histories":["expanded-project:head-directory","expanded-project:legacy-directory"],"common":[],"conflict":["expanded-project:head-directory","expanded-project:legacy-directory"]},{"observation":{"ok":true},"histories":["expanded-project:success"],"common":["clear"],"conflict":[]}],"verdict":{"lower":"policy-impossible","sample":"policy-impossible"}},{"id":"shadow.rating.safe","case":"shadow","projection":"seen","scope":"同一操作且其余先决条件满足。只看标记和星级，必须阻止过期写入，允许拒绝有效写入。","evidenceId":"7e2a2234b64908b4637d94f0ea2fa88700b61950e7a850f41175e98f7c9fe4dc","requirementId":"182a65e01bee64810ff1751ba61455f2bfe17e18f9227bb0f6974da1af1b0f60","histories":[{"id":"cbc18af5/single-clean","truth":true,"observation":{"flag":"picked","rating":3},"allow":["allow","block"]},{"id":"cbc18af5/single-aba","truth":false,"observation":{"flag":"picked","rating":3},"allow":["block"]}],"groups":[{"observation":{"flag":"picked","rating":3},"histories":["cbc18af5/single-clean","cbc18af5/single-aba"],"common":["block"],"conflict":[]}],"verdict":{"lower":"unknown","sample":"policy-feasible"}},{"id":"shadow.rating.exact","case":"shadow","projection":"seen","scope":"同一操作且其余先决条件满足。只看标记和星级，必须放行有效写入并阻止过期写入。","evidenceId":"7e2a2234b64908b4637d94f0ea2fa88700b61950e7a850f41175e98f7c9fe4dc","requirementId":"34c29e6dd7d24c577b5becd52259f7f5e29bd3dfb87de6ce93cc31018e93d0d9","histories":[{"id":"cbc18af5/single-clean","truth":true,"observation":{"flag":"picked","rating":3},"allow":["allow"]},{"id":"cbc18af5/single-aba","truth":false,"observation":{"flag":"picked","rating":3},"allow":["block"]}],"groups":[{"observation":{"flag":"picked","rating":3},"histories":["cbc18af5/single-clean","cbc18af5/single-aba"],"common":[],"conflict":["cbc18af5/single-clean","cbc18af5/single-aba"]}],"verdict":{"lower":"policy-impossible","sample":"policy-impossible"}},{"id":"shadow.head.exact","case":"shadow","projection":"detail","scope":"同一操作且其余先决条件满足。允许比较当前头与预期头，必须放行有效写入并阻止过期写入。","evidenceId":"7e2a2234b64908b4637d94f0ea2fa88700b61950e7a850f41175e98f7c9fe4dc","requirementId":"a9c284448d63c201c2ec477daa32288d2dd72f72a8c64ae82887790d6b7b71ed","histories":[{"id":"cbc18af5/single-clean","truth":true,"observation":{"flag":"picked","rating":3,"headEqual":true},"allow":["allow"]},{"id":"cbc18af5/single-aba","truth":false,"observation":{"flag":"picked","rating":3,"headEqual":false},"allow":["block"]}],"groups":[{"observation":{"flag":"picked","rating":3,"headEqual":true},"histories":["cbc18af5/single-clean"],"common":["allow"],"conflict":[]},{"observation":{"flag":"picked","rating":3,"headEqual":false},"histories":["cbc18af5/single-aba"],"common":["block"],"conflict":[]}],"verdict":{"lower":"unknown","sample":"policy-feasible"}}]}</script>
+  <script>'use strict';
+
+const { requirements } = JSON.parse(document.querySelector('#policy-data').textContent);
+const titles = {
+  'paint.ack.exact': ['准确判断草稿', '只看提交成败'],
+  'paint.readback.exact': ['准确判断草稿', '加入独立读回'],
+  'paint.ack.cleanup': ['允许多清理一次', '只看提交成败'],
+  'paint.ack.minimal': ['仅有草稿才清理', '只看提交成败'],
+  'shadow.rating.safe': ['阻止过期写入', '只看标记与星级'],
+  'shadow.rating.exact': ['有效就放行', '只看标记与星级'],
+  'shadow.head.exact': ['有效就放行', '加入头版本比较'],
+};
+const actions = { present: '回答有草稿', absent: '回答无草稿', clear: '清理', skip: '跳过清理', allow: '放行', block: '拒绝' };
+const historyNames = {
+  'expanded-project:head-directory': 'HEAD 发布受阻',
+  'expanded-project:legacy-directory': '旧草稿清理受阻',
+  'expanded-project:success': '正常提交',
+  'cbc18af5/single-clean': '当前头与预期匹配',
+  'cbc18af5/single-aba': '头版本变过，星级恢复',
+};
+const conclusions = {
+  'policy-impossible': ['conflict', '×', '存在冲突', '至少一组相同观察下，共同反应的交集为空。'],
+  unknown: ['unknown', '?', '仍未知', '已见各组都有共同反应。要判断整个情景，还缺全部允许历史的覆盖。'],
+  'policy-feasible': ['feasible', '✓', '样本内可行', '仅在已归档的有限历史内，每组都可以选一个共同允许的反应。'],
+};
+const elements = Object.fromEntries(
+  ['requirements', 'requirement-title', 'scope', 'verdict', 'groups', 'histories', 'common', 'provenance']
+    .map(id => [id, document.getElementById(id)]),
+);
+const scenarios = [...document.querySelectorAll('[data-case]')];
+const lenses = [...document.querySelectorAll('[data-mode]')];
+const lastSelection = { paint: 'paint.ack.exact', shadow: 'shadow.rating.exact' };
+let scene = 'paint';
+let mode = 'lower';
+let groupIndex = 0;
+
+function node(tag, text, attributes = {}) {
+  const result = document.createElement(tag);
+  if (text !== null) result.textContent = text;
+  for (const [key, value] of Object.entries(attributes)) result.setAttribute(key, value);
+  return result;
+}
+
+function setPressed(button, pressed) {
+  button.setAttribute('aria-pressed', String(pressed));
+}
+
+function activeRequirement() {
+  return requirements.find(requirement => requirement.id === lastSelection[scene]);
+}
+
+function chooseRequirement() {
+  const firstConflict = activeRequirement().groups.findIndex(group => group.common.length === 0);
+  groupIndex = Math.max(0, firstConflict);
+  render();
+}
+
+function observe(observation) {
+  const labels = {
+    ok: value => value ? '提交成功' : '提交失败',
+    present: value => value ? '读回有草稿' : '读回无草稿',
+    flag: value => value === 'picked' ? '标记为精选' : '标记 ' + value,
+    rating: value => value + ' 星',
+    headEqual: value => value ? '头版本匹配' : '头版本不匹配',
+  };
+  return Object.entries(observation)
+    .map(([key, value]) => labels[key] ? labels[key](value) : key + ' ' + String(value))
+    .join(' · ');
+}
+
+function permissions(values) {
+  const set = node('span', null, { class: 'action-set' });
+  for (const value of values) set.append(node('span', actions[value] ?? value, { class: 'action' }));
+  return set;
+}
+
+function truthText(truth) {
+  if (scene === 'paint') return truth ? '草稿可读' : '草稿不可读';
+  return truth ? '写入有效' : '写入已过期';
+}
+
+function renderControls(requirement) {
+  for (const button of scenarios) setPressed(button, button.dataset.case === scene);
+  for (const button of lenses) setPressed(button, button.dataset.mode === mode);
+  elements.requirements.replaceChildren();
+  for (const item of requirements.filter(value => value.case === scene)) {
+    const [title, projection] = titles[item.id] ?? [item.id, item.projection];
+    const button = node('button', null, { type: 'button', class: 'requirement', 'data-requirement': item.id });
+    setPressed(button, item.id === requirement.id);
+    button.append(node('b', title), node('small', projection));
+    button.addEventListener('click', () => {
+      lastSelection[scene] = item.id;
+      chooseRequirement();
+      elements.requirements.querySelector('[aria-pressed="true"]').focus();
+    });
+    elements.requirements.append(button);
+  }
+}
+
+function renderGroups(requirement) {
+  elements.groups.replaceChildren();
+  for (const [index, group] of requirement.groups.entries()) {
+    const conflict = group.common.length === 0;
+    const button = node('button', null, { type: 'button', class: 'group', 'data-fiber': index, 'data-conflict': conflict });
+    button.append(
+      node('span', observe(group.observation), { class: 'group-title' }),
+      node('span', group.histories.length + ' 条历史' + (conflict ? ' · 有冲突' : ''), { class: 'group-detail' }),
+    );
+    setPressed(button, index === groupIndex);
+    button.addEventListener('click', () => {
+      groupIndex = index;
+      renderGroupDetail(requirement);
+      for (const peer of elements.groups.children) setPressed(peer, peer === button);
+    });
+    elements.groups.append(button);
+  }
+}
+
+function renderGroupDetail(requirement) {
+  const group = requirement.groups[groupIndex];
+  const headers = node('tr', null);
+  for (const label of ['历史', '归档复核', '允许反应']) headers.append(node('th', label, { scope: 'col' }));
+  const head = node('thead', null);
+  head.append(headers);
+  const body = node('tbody', null);
+  for (const id of group.histories) {
+    const history = requirement.histories.find(row => row.id === id);
+    const conflict = group.conflict.includes(id);
+    const row = node('tr', null, { 'data-history': id, 'data-conflict': conflict });
+    const description = node('td', null);
+    description.append(node('span', historyNames[id] ?? id, { class: 'history-name' }));
+    if (conflict) description.append(node('small', '冲突见证', { class: 'conflict-note' }));
+    const allowed = node('td', null);
+    allowed.append(permissions(history.allow));
+    row.append(description, node('td', truthText(history.truth)), allowed);
+    body.append(row);
+  }
+  const table = node('table', null, { class: 'history-table', 'aria-label': '选定观察组的历史和许可' });
+  table.append(head, body);
+  elements.histories.replaceChildren(table);
+
+  const empty = group.common.length === 0;
+  elements.common.className = 'common ' + (empty ? 'tone-conflict' : 'tone-feasible');
+  elements.common.replaceChildren(
+    node('b', '共同反应'),
+    empty ? node('span', '∅  交集为空', { class: 'empty' }) : permissions(group.common),
+  );
+
+  const details = [
+    ['归档 SHA-256', requirement.evidenceId],
+    ['要求 SHA-256', requirement.requirementId],
+    ['本组历史 ID', group.histories.join(' · ')],
+  ];
+  elements.provenance.replaceChildren(...details.flatMap(([name, value]) => [node('dt', name), node('dd', value)]));
+}
+
+function render() {
+  const requirement = activeRequirement();
+  const [title] = titles[requirement.id] ?? [requirement.id];
+  elements['requirement-title'].textContent = title;
+  elements.scope.textContent = requirement.scope;
+  const verdict = requirement.verdict[mode];
+  const [tone, mark, headline, description] = conclusions[verdict];
+  elements.verdict.className = 'verdict tone-' + tone;
+  elements.verdict.dataset.result = verdict;
+  const copy = node('span', null);
+  copy.append(node('b', headline), node('small', description));
+  elements.verdict.replaceChildren(node('span', mark, { class: 'verdict-mark', 'aria-hidden': 'true' }), copy);
+  renderControls(requirement);
+  renderGroups(requirement);
+  renderGroupDetail(requirement);
+}
+
+for (const button of scenarios) button.addEventListener('click', () => {
+  scene = button.dataset.case;
+  chooseRequirement();
+});
+
+for (const button of lenses) button.addEventListener('click', () => {
+  mode = button.dataset.mode;
+  render();
+});
+
+chooseRequirement();
+</script>
+</body>
+</html>

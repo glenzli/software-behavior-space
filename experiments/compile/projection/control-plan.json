@@ -1,0 +1,30 @@
+{
+  "format": "sbs.compile-isolated-controls/1",
+  "python": {
+    "case": "shadow_orientation",
+    "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+    "file": "tools/raw-highlight-oracle/research_dng.py",
+    "sourceSha256": "19cfee436df2a68f8acf497e06f0a4ef5c43dc02ed84ab346c9505a0386d3ed4",
+    "entry": "_orientation",
+    "records": [
+      {"input":{"libraw_orientation":1},"observation":{"kind":"raised","type":"ValueError","message":"unsupported LibRaw orientation: 1"}},
+      {"input":{"libraw_orientation":2},"observation":{"kind":"raised","type":"ValueError","message":"unsupported LibRaw orientation: 2"}}
+    ]
+  },
+  "storybook": {
+    "case": "storybook_undo",
+    "revision": "ab8371de04373479200c63fc0f8afbe9b9dcc34c",
+    "file": "app/src/project/history.ts",
+    "sourceSha256": "aafbf4a53cac688ce641afd496586c083b66680df117d29002250b2bcfcf3e98",
+    "entry": "ProjectHistory.undo",
+    "records": [
+      {"initial":["A","B"],"injectCloneFailure":false,"before":{"canUndo":true,"canRedo":false},
+        "undo":{"kind":"returned","value":"A"},"afterUndo":{"canUndo":false,"canRedo":true}},
+      {"initial":["X","B"],"injectCloneFailure":false,"before":{"canUndo":true,"canRedo":false},
+        "undo":{"kind":"returned","value":"X"},"afterUndo":{"canUndo":false,"canRedo":true}},
+      {"initial":["A","B"],"injectCloneFailure":true,"before":{"canUndo":true,"canRedo":false},
+        "undo":{"kind":"raised","type":"Error","message":"synthetic-clone-rejected"},"afterUndo":{"canUndo":false,"canRedo":true},
+        "redo":{"kind":"returned","value":"B"},"afterRedo":{"canUndo":true,"canRedo":false}}
+    ]
+  }
+}

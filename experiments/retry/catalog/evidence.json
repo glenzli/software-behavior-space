@@ -1,0 +1,805 @@
+{
+  "format": "sbs.retry-catalog-evidence/1",
+  "plan": "e2669a02479f77d545d28b3fc703fa34a2a7e683be4e8d3bb23b852b39991ee3",
+  "rows": [
+    {
+      "version": "rebase",
+      "scenario": "normal",
+      "first": {
+        "status": "return",
+        "value": "a",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": null
+    },
+    {
+      "version": "rebase",
+      "scenario": "precommit",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "precommit-abort",
+        "state": {
+          "head": "e",
+          "ownA": false,
+          "ownB": false,
+          "external": false,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      },
+      "between": null,
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": false,
+          "ownB": true,
+          "external": false,
+          "parentA": "none",
+          "parentB": "e"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "e"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "rebase",
+      "scenario": "receipt",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "receipt-rejected",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": true,
+          "ownB": true,
+          "external": false,
+          "parentA": "e",
+          "parentB": "a"
+        },
+        "attempted": [
+          "e",
+          "a"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "a"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "rebase",
+      "scenario": "loss",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "response-lost",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": true,
+          "ownB": true,
+          "external": false,
+          "parentA": "e",
+          "parentB": "a"
+        },
+        "attempted": [
+          "e",
+          "a"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "a"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "rebase",
+      "scenario": "concurrent",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "precommit-abort",
+        "state": {
+          "head": "e",
+          "ownA": false,
+          "ownB": false,
+          "external": false,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      },
+      "between": {
+        "status": "return",
+        "value": "x",
+        "state": {
+          "head": "x",
+          "ownA": false,
+          "ownB": false,
+          "external": true,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [],
+        "events": [
+          {
+            "event": "external-commit",
+            "values": [
+              "x"
+            ]
+          }
+        ]
+      },
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": false,
+          "ownB": true,
+          "external": true,
+          "parentA": "none",
+          "parentB": "x"
+        },
+        "attempted": [
+          "e",
+          "x"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "x"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "strict",
+      "scenario": "normal",
+      "first": {
+        "status": "return",
+        "value": "a",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": null
+    },
+    {
+      "version": "strict",
+      "scenario": "precommit",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "precommit-abort",
+        "state": {
+          "head": "e",
+          "ownA": false,
+          "ownB": false,
+          "external": false,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      },
+      "between": null,
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": false,
+          "ownB": true,
+          "external": false,
+          "parentA": "none",
+          "parentB": "e"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "e"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "strict",
+      "scenario": "receipt",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "receipt-rejected",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": {
+        "status": "fail",
+        "value": null,
+        "reason": "cas-conflict",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      }
+    },
+    {
+      "version": "strict",
+      "scenario": "loss",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "response-lost",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": {
+        "status": "fail",
+        "value": null,
+        "reason": "cas-conflict",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      }
+    },
+    {
+      "version": "strict",
+      "scenario": "concurrent",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "precommit-abort",
+        "state": {
+          "head": "e",
+          "ownA": false,
+          "ownB": false,
+          "external": false,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      },
+      "between": {
+        "status": "return",
+        "value": "x",
+        "state": {
+          "head": "x",
+          "ownA": false,
+          "ownB": false,
+          "external": true,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [],
+        "events": [
+          {
+            "event": "external-commit",
+            "values": [
+              "x"
+            ]
+          }
+        ]
+      },
+      "retry": {
+        "status": "fail",
+        "value": null,
+        "reason": "cas-conflict",
+        "state": {
+          "head": "x",
+          "ownA": false,
+          "ownB": false,
+          "external": true,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      }
+    },
+    {
+      "version": "prepare",
+      "scenario": "normal",
+      "first": {
+        "status": "return",
+        "value": "a",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": null
+    },
+    {
+      "version": "prepare",
+      "scenario": "precommit",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "precommit-abort",
+        "state": {
+          "head": "e",
+          "ownA": false,
+          "ownB": false,
+          "external": false,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      },
+      "between": null,
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": false,
+          "ownB": true,
+          "external": false,
+          "parentA": "none",
+          "parentB": "e"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "e"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "prepare",
+      "scenario": "receipt",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "receipt-rejected",
+        "state": {
+          "head": "e",
+          "ownA": false,
+          "ownB": false,
+          "external": false,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [],
+        "events": []
+      },
+      "between": null,
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": false,
+          "ownB": true,
+          "external": false,
+          "parentA": "none",
+          "parentB": "e"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "e"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "prepare",
+      "scenario": "loss",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "response-lost",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": {
+        "status": "fail",
+        "value": null,
+        "reason": "cas-conflict",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      }
+    },
+    {
+      "version": "prepare",
+      "scenario": "concurrent",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "precommit-abort",
+        "state": {
+          "head": "e",
+          "ownA": false,
+          "ownB": false,
+          "external": false,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      },
+      "between": {
+        "status": "return",
+        "value": "x",
+        "state": {
+          "head": "x",
+          "ownA": false,
+          "ownB": false,
+          "external": true,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [],
+        "events": [
+          {
+            "event": "external-commit",
+            "values": [
+              "x"
+            ]
+          }
+        ]
+      },
+      "retry": {
+        "status": "fail",
+        "value": null,
+        "reason": "cas-conflict",
+        "state": {
+          "head": "x",
+          "ownA": false,
+          "ownB": false,
+          "external": true,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      }
+    },
+    {
+      "version": "prepare",
+      "scenario": "aba",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "response-lost",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": {
+        "status": "return",
+        "value": "e",
+        "state": {
+          "head": "e",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [],
+        "events": [
+          {
+            "event": "working-ref-reset",
+            "values": [
+              "e"
+            ]
+          }
+        ]
+      },
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": true,
+          "ownB": true,
+          "external": false,
+          "parentA": "e",
+          "parentB": "e"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "e"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "timing": {
+    "buildMs": 222.428292,
+    "nativeMs": 624.512542
+  },
+  "summary": {
+    "cases": 16,
+    "comparedFrames": 33,
+    "restoredHead": {
+      "head": "b",
+      "ownA": true,
+      "ownB": true,
+      "external": false,
+      "parentA": "e",
+      "parentB": "e"
+    }
+  },
+  "seal": "4ca7584acc5bf60c67c7b530037c702ee0dc87d8ed78471863746d2cfa1807df"
+}

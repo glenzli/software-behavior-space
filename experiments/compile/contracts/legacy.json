@@ -1,0 +1,47 @@
+{
+  "format": "sbs.compile-contract/1",
+  "params": [
+    {
+      "name": "tool",
+      "type": "string",
+      "values": [
+        "move",
+        "transform",
+        "select",
+        "lasso",
+        "subject",
+        "mask",
+        "crop",
+        "brush",
+        "erase",
+        "clone",
+        "heal",
+        "repair",
+        "sample",
+        "hand",
+        "text",
+        "path",
+        "fill",
+        "wand",
+        "range"
+      ]
+    }
+  ],
+  "result": "bool",
+  "requires": ["lit",true],
+  "ensures": [
+    {
+      "id": "selection",
+      "expr": [
+        "eq",
+        ["var","result"],
+        [
+          "or",
+          ["or",["eq",["var","tool"],["lit","select"]],["eq",["var","tool"],["lit","lasso"]]],
+          ["eq",["var","tool"],["lit","mask"]]
+        ]
+      ]
+    }
+  ],
+  "observe": {"coarse":{"selected":["var","result"]},"fine":{"tool":["var","tool"]}}
+}

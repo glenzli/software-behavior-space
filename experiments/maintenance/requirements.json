@@ -1,0 +1,88 @@
+[
+  {
+    "id": "paint.ack.exact",
+    "case": "paint",
+    "observe": "seen",
+    "allowTrue": [
+      "present"
+    ],
+    "allowFalse": [
+      "absent"
+    ],
+    "scope": "首次保存，目录专属。只看提交返回成功与否，必须准确判断本次草稿能否读回。"
+  },
+  {
+    "id": "paint.readback.exact",
+    "case": "paint",
+    "observe": "detail",
+    "allowTrue": [
+      "present"
+    ],
+    "allowFalse": [
+      "absent"
+    ],
+    "scope": "首次保存，目录专属。允许独立读回本次草稿，再准确回答草稿是否存在。"
+  },
+  {
+    "id": "paint.ack.cleanup",
+    "case": "paint",
+    "observe": "seen",
+    "allowTrue": [
+      "clear"
+    ],
+    "allowFalse": [
+      "skip",
+      "clear"
+    ],
+    "scope": "换文档前已消除障碍、目录专属且清理可安全重复。存在本次草稿必须请求清理，无草稿也允许发出清理请求。"
+  },
+  {
+    "id": "paint.ack.minimal",
+    "case": "paint",
+    "observe": "seen",
+    "allowTrue": [
+      "clear"
+    ],
+    "allowFalse": [
+      "skip"
+    ],
+    "scope": "换文档前只看提交返回成功与否。存在本次草稿必须清理，无草稿禁止额外清理。"
+  },
+  {
+    "id": "shadow.rating.safe",
+    "case": "shadow",
+    "observe": "seen",
+    "allowTrue": [
+      "allow",
+      "block"
+    ],
+    "allowFalse": [
+      "block"
+    ],
+    "scope": "同一操作且其余先决条件满足。只看标记和星级，必须阻止过期写入，允许拒绝有效写入。"
+  },
+  {
+    "id": "shadow.rating.exact",
+    "case": "shadow",
+    "observe": "seen",
+    "allowTrue": [
+      "allow"
+    ],
+    "allowFalse": [
+      "block"
+    ],
+    "scope": "同一操作且其余先决条件满足。只看标记和星级，必须放行有效写入并阻止过期写入。"
+  },
+  {
+    "id": "shadow.head.exact",
+    "case": "shadow",
+    "observe": "detail",
+    "allowTrue": [
+      "allow"
+    ],
+    "allowFalse": [
+      "block"
+    ],
+    "scope": "同一操作且其余先决条件满足。允许比较当前头与预期头，必须放行有效写入并阻止过期写入。"
+  }
+]

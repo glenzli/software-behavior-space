@@ -1,0 +1,16 @@
+state autosave_requested_ bool
+state close_after_autosave_ bool
+state close_photo_after_autosave_ bool
+result bool
+requires true
+step first ()
+step again ()
+ensure first_changes_iff_needed step.first == !pre.autosave_requested_
+ensure second_coalesces !result
+ensure latch post.autosave_requested_ == true
+invariant transition result == !pre.autosave_requested_ && post.autosave_requested_ == true
+invariant preserve_close_after_autosave_ pre.close_after_autosave_ == post.close_after_autosave_
+invariant preserve_close_photo_after_autosave_ pre.close_photo_after_autosave_ == post.close_photo_after_autosave_
+coarse after post.autosave_requested_
+fine first step.first
+fine last result

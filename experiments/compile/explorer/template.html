@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>哪一位不能丢？ · SBS 软件行为空间</title>
+  <style>/* SBS_STYLE */</style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="folio"><b>SBS</b> 软件行为空间 <span>第十五期</span> Shadow</p>
+      <h1>哪一位不能丢？</h1>
+      <p>选择几个字段给程序状态分组。试着改变要回答的问题，看看哪些原本能合并的状态必须分开。</p>
+    </header>
+    <noscript>这个离线实验需要开启 JavaScript。</noscript>
+    <div class="workbench">
+      <aside>
+        <fieldset class="modes">
+          <legend>要预测哪些结果</legend>
+          <label><input type="radio" name="mode" value="scope"><span>仅显示分析能否启动</span></label>
+          <label><input type="radio" name="mode" value="both" checked><span>再加上空闲预热</span></label>
+        </fieldset>
+        <fieldset class="fields">
+          <legend>分组时保留的字段</legend>
+          <div class="tools"><button id="reset" type="button">恢复七位</button><button id="keepAll" type="button">全部保留</button></div>
+          <label><input type="checkbox" data-field="active" checked><span class="fieldName">编辑器活动中</span></label>
+          <label><input type="checkbox" data-field="preview_running" checked><span class="fieldName">预览正在渲染</span></label>
+          <label><input type="checkbox" data-field="preview_scheduled" checked><span class="fieldName">预览已经排队</span></label>
+          <label><input type="checkbox" data-field="detail_running" checked><span class="fieldName">细节正在渲染</span></label>
+          <label><input type="checkbox" data-field="detail_scheduled" checked><span class="fieldName">细节已经排队</span></label>
+          <label><input type="checkbox" data-field="warmup_running" checked><span class="fieldName">空闲预热进行中</span></label>
+          <label><input type="checkbox" data-field="scope_running" checked><span class="fieldName">显示分析进行中</span></label>
+          <label><input type="checkbox" data-field="scope_pending"><span class="fieldName">还有分析在等候</span></label>
+          <label><input type="checkbox" data-field="state_task_running"><span class="fieldName">状态任务进行中</span></label>
+          <button id="minimize" type="button">找出所有必要字段</button>
+        </fieldset>
+      </aside>
+      <article>
+        <div class="heading"><h2>九个开关，512 种输入</h2><span>两项原件判断</span></div>
+        <div class="stats">
+          <div><strong id="fields">—</strong>保留字段</div>
+          <div><strong id="groups">—</strong>分组</div>
+          <div><strong id="conflicts">—</strong>答案冲突的组</div>
+          <div><strong id="classes">—</strong>不同答案</div>
+        </div>
+        <section aria-live="polite" id="verdict">
+          <p id="summary">正在核对封存的观察。</p>
+        </section>
+        <section id="pair" hidden>
+          <h3>同一组里的两个状态</h3>
+          <table>
+            <thead><tr><th scope="col">字段与结果</th><th scope="col">状态 A</th><th scope="col">状态 B</th></tr></thead>
+            <tbody id="witness"></tbody>
+          </table>
+        </section>
+        <section class="how">
+          <h3>怎样读这个结果</h3>
+          <p>勾选的每个字段都相同，就把两个输入分进同一组。组内只要有两个不同答案，这次合并就不成立。切换到只问显示分析，再观察同一组选项。</p>
+          <p>“必要字段”限制为直接保留原开关。允许用逻辑表达式重新编码时，可能只用几个答案就足够。若下一步还会更新开关，必须再检查后继状态。</p>
+        </section>
+      </article>
+    </div>
+    <footer>
+      <p>取自 Shadow 的 <code>admitsDisplayScope</code> 与 <code>admitsIdleDetailWarmup</code>，覆盖输入结构的全部布尔赋值。应用实际能到达哪些赋值仍需调度与时序证据。</p>
+      <p>原件运行前的计划摘要 <code id="seal"></code></p>
+    </footer>
+  </main>
+  <script>/* SBS_DATA */</script>
+  <script>/* SBS_APP */</script>
+</body>
+</html>

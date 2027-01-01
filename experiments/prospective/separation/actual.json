@@ -1,0 +1,479 @@
+{
+  "format": "sbs.separation-actual/1",
+  "phase": "post-audit",
+  "costs": "unit costs for independent resettable observation projections, not timings",
+  "provenance": {
+    "plan": "df043660434e4e691659a0b297461d56c07d4b363a10b7857e80fa2ec31ebe24",
+    "audit": "6f10c55433d1b0d108cc4da3a53255626e2bdee3ceed75fb4d1fbc0c19c160b2",
+    "refinementSource": [
+      {
+        "revision": "2367804e784a80edeac43ef3fb7063e9ec1e43a1",
+        "printSha256": "942320fd0373fab7b227d3424d273be0b550720be63881b17336c0d7ea92c893",
+        "mainSha256": "98a16d050c7d0e752a55d334c1d3e8287f4e3ff571c89364cd640ddde81eaf40"
+      },
+      {
+        "revision": "bfdcdf914f69473b860e6779c2a73344c19c6219",
+        "printSha256": "09ac0121df17f8f1159a3bab21bc991ed671de777d31457f65a96be513fc7118",
+        "mainSha256": "00d5b83c8758af591b45aab750b4cc7b54a4c93c77795ddc070e7c76058c8fd3"
+      }
+    ]
+  },
+  "samples": {
+    "samePublication": {
+      "instance": {
+        "tests": [
+          {
+            "id": "result-code",
+            "cost": 1
+          },
+          {
+            "id": "staging-directory",
+            "cost": 1
+          }
+        ],
+        "worlds": [
+          {
+            "id": "deck/ProjectStage/publish",
+            "answer": true,
+            "observations": {
+              "result-code": "ok",
+              "staging-directory": "empty"
+            },
+            "provenance": {
+              "row": "deck/ProjectStage/publish",
+              "revision": "bfdcdf914f69473b860e6779c2a73344c19c6219",
+              "kind": "real",
+              "evidence": "main-audit"
+            }
+          },
+          {
+            "id": "deck/ProjectStage/drop-no-cleanup",
+            "answer": false,
+            "observations": {
+              "result-code": "ok",
+              "staging-directory": "residual"
+            },
+            "provenance": {
+              "row": "deck/ProjectStage/drop-no-cleanup",
+              "revision": "bfdcdf914f69473b860e6779c2a73344c19c6219",
+              "kind": "control",
+              "evidence": "main-audit"
+            }
+          }
+        ]
+      },
+      "fixed": {
+        "status": "optimal",
+        "checks": [
+          "staging-directory"
+        ],
+        "cost": 1,
+        "comparedPairs": 1,
+        "coverage": [
+          {
+            "worlds": [
+              "deck/ProjectStage/drop-no-cleanup",
+              "deck/ProjectStage/publish"
+            ],
+            "by": "staging-directory"
+          }
+        ],
+        "visited": 4
+      },
+      "adaptive": {
+        "status": "optimal",
+        "worstCost": 1,
+        "tree": {
+          "kind": "test",
+          "test": "staging-directory",
+          "testCost": 1,
+          "cost": 1,
+          "branches": [
+            {
+              "observed": "empty",
+              "next": {
+                "kind": "answer",
+                "cost": 0,
+                "answer": true,
+                "worlds": [
+                  "deck/ProjectStage/publish"
+                ]
+              }
+            },
+            {
+              "observed": "residual",
+              "next": {
+                "kind": "answer",
+                "cost": 0,
+                "answer": false,
+                "worlds": [
+                  "deck/ProjectStage/drop-no-cleanup"
+                ]
+              }
+            }
+          ]
+        },
+        "visited": 3
+      }
+    },
+    "returnOnly": {
+      "instance": {
+        "tests": [
+          {
+            "id": "result-code",
+            "cost": 1
+          }
+        ],
+        "worlds": [
+          {
+            "id": "deck/ProjectStage/publish",
+            "answer": true,
+            "observations": {
+              "result-code": "ok"
+            },
+            "provenance": {
+              "row": "deck/ProjectStage/publish",
+              "revision": "bfdcdf914f69473b860e6779c2a73344c19c6219",
+              "kind": "real",
+              "evidence": "main-audit"
+            }
+          },
+          {
+            "id": "deck/ProjectStage/drop-no-cleanup",
+            "answer": false,
+            "observations": {
+              "result-code": "ok"
+            },
+            "provenance": {
+              "row": "deck/ProjectStage/drop-no-cleanup",
+              "revision": "bfdcdf914f69473b860e6779c2a73344c19c6219",
+              "kind": "control",
+              "evidence": "main-audit"
+            }
+          }
+        ]
+      },
+      "fixed": {
+        "status": "indistinguishable",
+        "witness": {
+          "worlds": [
+            "deck/ProjectStage/drop-no-cleanup",
+            "deck/ProjectStage/publish"
+          ],
+          "answers": [
+            false,
+            true
+          ],
+          "commonObservations": {
+            "result-code": "ok"
+          }
+        }
+      },
+      "adaptive": {
+        "status": "indistinguishable",
+        "witness": {
+          "worlds": [
+            "deck/ProjectStage/drop-no-cleanup",
+            "deck/ProjectStage/publish"
+          ],
+          "answers": [
+            false,
+            true
+          ],
+          "commonObservations": {
+            "result-code": "ok"
+          }
+        }
+      }
+    },
+    "scriptedConflict": {
+      "instance": {
+        "tests": [
+          {
+            "id": "result-code",
+            "cost": 1
+          },
+          {
+            "id": "staging-directory",
+            "cost": 1
+          }
+        ],
+        "worlds": [
+          {
+            "id": "deck/ProjectStage/publish",
+            "answer": true,
+            "observations": {
+              "result-code": "ok",
+              "staging-directory": "empty"
+            },
+            "provenance": {
+              "row": "deck/ProjectStage/publish",
+              "revision": "bfdcdf914f69473b860e6779c2a73344c19c6219",
+              "kind": "real",
+              "evidence": "main-audit"
+            }
+          },
+          {
+            "id": "deck/ProjectStage/drop-no-cleanup",
+            "answer": false,
+            "observations": {
+              "result-code": "ok",
+              "staging-directory": "residual"
+            },
+            "provenance": {
+              "row": "deck/ProjectStage/drop-no-cleanup",
+              "revision": "bfdcdf914f69473b860e6779c2a73344c19c6219",
+              "kind": "control",
+              "evidence": "main-audit"
+            }
+          },
+          {
+            "id": "deck/ProjectStage/conflict-after-new",
+            "answer": false,
+            "observations": {
+              "result-code": "operation_failed",
+              "staging-directory": "empty"
+            },
+            "provenance": {
+              "row": "deck/ProjectStage/conflict-after-new",
+              "revision": "bfdcdf914f69473b860e6779c2a73344c19c6219",
+              "kind": "real",
+              "evidence": "main-audit"
+            }
+          }
+        ]
+      },
+      "fixed": {
+        "status": "optimal",
+        "checks": [
+          "result-code",
+          "staging-directory"
+        ],
+        "cost": 2,
+        "comparedPairs": 2,
+        "coverage": [
+          {
+            "worlds": [
+              "deck/ProjectStage/conflict-after-new",
+              "deck/ProjectStage/publish"
+            ],
+            "by": "result-code"
+          },
+          {
+            "worlds": [
+              "deck/ProjectStage/drop-no-cleanup",
+              "deck/ProjectStage/publish"
+            ],
+            "by": "staging-directory"
+          }
+        ],
+        "visited": 5
+      },
+      "adaptive": {
+        "status": "optimal",
+        "worstCost": 2,
+        "tree": {
+          "kind": "test",
+          "test": "result-code",
+          "testCost": 1,
+          "cost": 2,
+          "branches": [
+            {
+              "observed": "ok",
+              "next": {
+                "kind": "test",
+                "test": "staging-directory",
+                "testCost": 1,
+                "cost": 1,
+                "branches": [
+                  {
+                    "observed": "empty",
+                    "next": {
+                      "kind": "answer",
+                      "cost": 0,
+                      "answer": true,
+                      "worlds": [
+                        "deck/ProjectStage/publish"
+                      ]
+                    }
+                  },
+                  {
+                    "observed": "residual",
+                    "next": {
+                      "kind": "answer",
+                      "cost": 0,
+                      "answer": false,
+                      "worlds": [
+                        "deck/ProjectStage/drop-no-cleanup"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "observed": "operation_failed",
+              "next": {
+                "kind": "answer",
+                "cost": 0,
+                "answer": false,
+                "worlds": [
+                  "deck/ProjectStage/conflict-after-new"
+                ]
+              }
+            }
+          ]
+        },
+        "visited": 6
+      },
+      "budgetOneCanDecide": false
+    },
+    "pageCases": {
+      "instance": {
+        "tests": [
+          {
+            "id": "compound-cap-outcome",
+            "cost": 1
+          },
+          {
+            "id": "local-select-outcome",
+            "cost": 1
+          }
+        ],
+        "worlds": [
+          {
+            "id": "legacy-local-cap",
+            "answer": false,
+            "observations": {
+              "compound-cap-outcome": {
+                "status": "error",
+                "code": "print_pages",
+                "message": "card_print.page_limit: too many copies or pages"
+              },
+              "local-select-outcome": {
+                "status": "error",
+                "code": "print_pages",
+                "message": "card_print.page_limit: too many copies or pages"
+              }
+            },
+            "provenance": {
+              "row": "c1-257/local",
+              "revision": "2367804e784a80edeac43ef3fb7063e9ec1e43a1",
+              "kind": "real",
+              "evidence": "post-audit-refinement"
+            }
+          },
+          {
+            "id": "guard-moved-up",
+            "answer": true,
+            "observations": {
+              "compound-cap-outcome": {
+                "status": "error",
+                "code": "print_pages",
+                "message": "card_print.page_limit: too many copies or pages"
+              },
+              "local-select-outcome": {
+                "status": "ok",
+                "value": {
+                  "count": 257,
+                  "first": [
+                    [
+                      "pear",
+                      1
+                    ]
+                  ],
+                  "last": [
+                    [
+                      "pear",
+                      257
+                    ]
+                  ]
+                }
+              }
+            },
+            "provenance": {
+              "row": "c1-257/local+targetTail",
+              "revision": "bfdcdf914f69473b860e6779c2a73344c19c6219",
+              "kind": "isolated-real-source-tail",
+              "evidence": "post-audit-refinement"
+            }
+          }
+        ]
+      },
+      "fixed": {
+        "status": "optimal",
+        "checks": [
+          "local-select-outcome"
+        ],
+        "cost": 1,
+        "comparedPairs": 1,
+        "coverage": [
+          {
+            "worlds": [
+              "guard-moved-up",
+              "legacy-local-cap"
+            ],
+            "by": "local-select-outcome"
+          }
+        ],
+        "visited": 4
+      },
+      "adaptive": {
+        "status": "optimal",
+        "worstCost": 1,
+        "tree": {
+          "kind": "test",
+          "test": "local-select-outcome",
+          "testCost": 1,
+          "cost": 1,
+          "branches": [
+            {
+              "observed": {
+                "status": "error",
+                "code": "print_pages",
+                "message": "card_print.page_limit: too many copies or pages"
+              },
+              "next": {
+                "kind": "answer",
+                "cost": 0,
+                "answer": false,
+                "worlds": [
+                  "legacy-local-cap"
+                ]
+              }
+            },
+            {
+              "observed": {
+                "status": "ok",
+                "value": {
+                  "count": 257,
+                  "first": [
+                    [
+                      "pear",
+                      1
+                    ]
+                  ],
+                  "last": [
+                    [
+                      "pear",
+                      257
+                    ]
+                  ]
+                }
+              },
+              "next": {
+                "kind": "answer",
+                "cost": 0,
+                "answer": true,
+                "worlds": [
+                  "guard-moved-up"
+                ]
+              }
+            }
+          ]
+        },
+        "visited": 3
+      }
+    }
+  }
+}

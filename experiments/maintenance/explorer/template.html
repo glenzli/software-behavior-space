@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>看见多少，才够做决定？</title>
+  <style>/* EXPLORER STYLE */</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro">
+      <h1>看见多少，才够做决定？</h1>
+      <p>把同样的观察放在一组，再找这一组所有历史都允许的反应。</p>
+    </header>
+    <noscript>此页面需要 JavaScript 才能切换要求和观察。</noscript>
+    <div class="layout">
+      <aside class="controls" aria-label="设置观察">
+        <fieldset>
+          <legend>情景</legend>
+          <div class="segments scenario">
+            <button type="button" data-case="paint" aria-pressed="true">Paint</button>
+            <button type="button" data-case="shadow" aria-pressed="false">Shadow</button>
+          </div>
+        </fieldset>
+        <fieldset class="requirement-block">
+          <legend>要求和观察</legend>
+          <div id="requirements" class="requirements"></div>
+        </fieldset>
+      </aside>
+      <article class="panel" id="policy-panel" aria-labelledby="requirement-title">
+        <div class="panel-top">
+          <div>
+            <h2 id="requirement-title"></h2>
+            <p class="scope" id="scope"></p>
+          </div>
+          <fieldset class="lens">
+            <legend>历史覆盖</legend>
+            <div class="segments">
+              <button type="button" data-mode="lower" aria-pressed="true">只掌握下界</button>
+              <button type="button" data-mode="sample" aria-pressed="false">仅限样本</button>
+            </div>
+          </fieldset>
+        </div>
+        <div id="verdict" class="verdict" aria-live="polite" aria-atomic="true"></div>
+        <div class="flow">
+          <section class="observation-side" aria-labelledby="observation-title">
+            <h3 id="observation-title">观察分组</h3>
+            <div id="groups" class="groups"></div>
+          </section>
+          <section class="history-side" aria-labelledby="history-title">
+            <h3 id="history-title">组内历史</h3>
+            <div id="histories"></div>
+            <div id="common" class="common" aria-live="polite"></div>
+          </section>
+        </div>
+        <details class="provenance">
+          <summary>追溯归档与要求</summary>
+          <dl id="provenance"></dl>
+        </details>
+      </article>
+    </div>
+  </main>
+  <script id="policy-data" type="application/json">EXPLORER_POLICY_DATA</script>
+  <script>/* EXPLORER APP */</script>
+</body>
+</html>

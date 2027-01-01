@@ -1,0 +1,444 @@
+{
+  "format": "sbs.storybook-saturation-evidence/1",
+  "plan": "4f67b907d273b5829f79818396a05a354ee93c00db3a68d9ab0aeb6d0d58b2b1",
+  "rows": [
+    {
+      "strategy": "baseline",
+      "initialIndex": 2,
+      "profile": "pure",
+      "output": "B",
+      "cursor": 1,
+      "cloneValues": [],
+      "trail": [
+        {
+          "op": "undo",
+          "before": 2,
+          "after": 1,
+          "result": "B",
+          "cloneValues": []
+        }
+      ]
+    },
+    {
+      "strategy": "direct",
+      "initialIndex": 1,
+      "profile": "pure",
+      "output": "A",
+      "cursor": 0,
+      "cloneValues": [],
+      "trail": [
+        {
+          "op": "undo",
+          "before": 1,
+          "after": 0,
+          "result": "A",
+          "cloneValues": []
+        }
+      ]
+    },
+    {
+      "strategy": "direct",
+      "initialIndex": 2,
+      "profile": "pure",
+      "output": "B",
+      "cursor": 1,
+      "cloneValues": [],
+      "trail": [
+        {
+          "op": "undo",
+          "before": 2,
+          "after": 1,
+          "result": "B",
+          "cloneValues": []
+        }
+      ]
+    },
+    {
+      "strategy": "pair",
+      "initialIndex": 1,
+      "profile": "pure",
+      "output": "B",
+      "cursor": 1,
+      "cloneValues": [],
+      "trail": [
+        {
+          "op": "redo",
+          "before": 1,
+          "after": 2,
+          "result": "C",
+          "cloneValues": []
+        },
+        {
+          "op": "undo",
+          "before": 2,
+          "after": 1,
+          "result": "B",
+          "cloneValues": []
+        }
+      ]
+    },
+    {
+      "strategy": "pair",
+      "initialIndex": 2,
+      "profile": "pure",
+      "output": "C",
+      "cursor": 2,
+      "cloneValues": [],
+      "trail": [
+        {
+          "op": "redo",
+          "before": 2,
+          "after": 3,
+          "result": "D",
+          "cloneValues": []
+        },
+        {
+          "op": "undo",
+          "before": 3,
+          "after": 2,
+          "result": "C",
+          "cloneValues": []
+        }
+      ]
+    },
+    {
+      "strategy": "saturate",
+      "initialIndex": 1,
+      "profile": "pure",
+      "output": "B",
+      "cursor": 1,
+      "cloneValues": [],
+      "trail": [
+        {
+          "op": "redo",
+          "before": 1,
+          "after": 2,
+          "result": "C",
+          "cloneValues": []
+        },
+        {
+          "op": "redo",
+          "before": 2,
+          "after": 3,
+          "result": "D",
+          "cloneValues": []
+        },
+        {
+          "op": "undo",
+          "before": 3,
+          "after": 2,
+          "result": "C",
+          "cloneValues": []
+        },
+        {
+          "op": "undo",
+          "before": 2,
+          "after": 1,
+          "result": "B",
+          "cloneValues": []
+        }
+      ]
+    },
+    {
+      "strategy": "saturate",
+      "initialIndex": 2,
+      "profile": "pure",
+      "output": "B",
+      "cursor": 1,
+      "cloneValues": [],
+      "trail": [
+        {
+          "op": "redo",
+          "before": 2,
+          "after": 3,
+          "result": "D",
+          "cloneValues": []
+        },
+        {
+          "op": "redo",
+          "before": 3,
+          "after": 3,
+          "result": null,
+          "cloneValues": []
+        },
+        {
+          "op": "undo",
+          "before": 3,
+          "after": 2,
+          "result": "C",
+          "cloneValues": []
+        },
+        {
+          "op": "undo",
+          "before": 2,
+          "after": 1,
+          "result": "B",
+          "cloneValues": []
+        }
+      ]
+    },
+    {
+      "strategy": "baseline",
+      "initialIndex": 2,
+      "profile": "counted",
+      "output": "B",
+      "cursor": 1,
+      "cloneValues": [
+        "B"
+      ],
+      "trail": [
+        {
+          "op": "undo",
+          "before": 2,
+          "after": 1,
+          "result": "B",
+          "cloneValues": [
+            "B"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "direct",
+      "initialIndex": 1,
+      "profile": "counted",
+      "output": "A",
+      "cursor": 0,
+      "cloneValues": [
+        "A"
+      ],
+      "trail": [
+        {
+          "op": "undo",
+          "before": 1,
+          "after": 0,
+          "result": "A",
+          "cloneValues": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "direct",
+      "initialIndex": 2,
+      "profile": "counted",
+      "output": "B",
+      "cursor": 1,
+      "cloneValues": [
+        "B"
+      ],
+      "trail": [
+        {
+          "op": "undo",
+          "before": 2,
+          "after": 1,
+          "result": "B",
+          "cloneValues": [
+            "B"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "pair",
+      "initialIndex": 1,
+      "profile": "counted",
+      "output": "B",
+      "cursor": 1,
+      "cloneValues": [
+        "C",
+        "B"
+      ],
+      "trail": [
+        {
+          "op": "redo",
+          "before": 1,
+          "after": 2,
+          "result": "C",
+          "cloneValues": [
+            "C"
+          ]
+        },
+        {
+          "op": "undo",
+          "before": 2,
+          "after": 1,
+          "result": "B",
+          "cloneValues": [
+            "B"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "pair",
+      "initialIndex": 2,
+      "profile": "counted",
+      "output": "C",
+      "cursor": 2,
+      "cloneValues": [
+        "D",
+        "C"
+      ],
+      "trail": [
+        {
+          "op": "redo",
+          "before": 2,
+          "after": 3,
+          "result": "D",
+          "cloneValues": [
+            "D"
+          ]
+        },
+        {
+          "op": "undo",
+          "before": 3,
+          "after": 2,
+          "result": "C",
+          "cloneValues": [
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "saturate",
+      "initialIndex": 1,
+      "profile": "counted",
+      "output": "B",
+      "cursor": 1,
+      "cloneValues": [
+        "C",
+        "D",
+        "C",
+        "B"
+      ],
+      "trail": [
+        {
+          "op": "redo",
+          "before": 1,
+          "after": 2,
+          "result": "C",
+          "cloneValues": [
+            "C"
+          ]
+        },
+        {
+          "op": "redo",
+          "before": 2,
+          "after": 3,
+          "result": "D",
+          "cloneValues": [
+            "D"
+          ]
+        },
+        {
+          "op": "undo",
+          "before": 3,
+          "after": 2,
+          "result": "C",
+          "cloneValues": [
+            "C"
+          ]
+        },
+        {
+          "op": "undo",
+          "before": 2,
+          "after": 1,
+          "result": "B",
+          "cloneValues": [
+            "B"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "saturate",
+      "initialIndex": 2,
+      "profile": "counted",
+      "output": "B",
+      "cursor": 1,
+      "cloneValues": [
+        "D",
+        "C",
+        "B"
+      ],
+      "trail": [
+        {
+          "op": "redo",
+          "before": 2,
+          "after": 3,
+          "result": "D",
+          "cloneValues": [
+            "D"
+          ]
+        },
+        {
+          "op": "redo",
+          "before": 3,
+          "after": 3,
+          "result": null,
+          "cloneValues": []
+        },
+        {
+          "op": "undo",
+          "before": 3,
+          "after": 2,
+          "result": "C",
+          "cloneValues": [
+            "C"
+          ]
+        },
+        {
+          "op": "undo",
+          "before": 2,
+          "after": 1,
+          "result": "B",
+          "cloneValues": [
+            "B"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "output": "B",
+      "cursor": 1,
+      "clones": 1
+    },
+    "saturate": [
+      {
+        "from": 1,
+        "profile": "pure",
+        "output": "B",
+        "cursor": 1,
+        "clones": 0
+      },
+      {
+        "from": 2,
+        "profile": "pure",
+        "output": "B",
+        "cursor": 1,
+        "clones": 0
+      },
+      {
+        "from": 1,
+        "profile": "counted",
+        "output": "B",
+        "cursor": 1,
+        "clones": 4
+      },
+      {
+        "from": 2,
+        "profile": "counted",
+        "output": "B",
+        "cursor": 1,
+        "clones": 3
+      }
+    ],
+    "otherStrategiesDifferAtSomeStart": true
+  },
+  "seal": "c77420864ea39c3f0f9bb99b6a7ea18e285c677be6bfdddfc979e30ba103941f"
+}

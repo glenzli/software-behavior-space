@@ -1,0 +1,1762 @@
+[
+  {
+    "n": 353,
+    "fits": {
+      "fixed": {
+        "model": {
+          "kind": "table",
+          "initial": 0,
+          "rows": [
+            {
+              "access": "",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "A": 1,
+                "a": 2,
+                "B": 3,
+                "b": 4,
+                "X": 5,
+                "x": 5
+              }
+            },
+            {
+              "access": "A",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 6,
+                "A": 1,
+                "B": 1,
+                "X": 1
+              }
+            },
+            {
+              "access": "a",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 6,
+                "a": 2,
+                "b": 4,
+                "x": 2
+              }
+            },
+            {
+              "access": "B",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 7,
+                "A": 3,
+                "B": 3,
+                "X": 3
+              }
+            },
+            {
+              "access": "b",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 7,
+                "a": 2,
+                "b": 4,
+                "x": 4
+              }
+            },
+            {
+              "access": "X",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 0,
+                "A": 1,
+                "B": 3,
+                "X": 5,
+                "a": 2,
+                "b": 4,
+                "x": 5
+              }
+            },
+            {
+              "access": "A!",
+              "output": [
+                false,
+                true,
+                "A"
+              ],
+              "edges": {
+                "A": 1,
+                "B": 3,
+                "X": 5,
+                "a": 2,
+                "b": 4,
+                "x": 5
+              }
+            },
+            {
+              "access": "B!",
+              "output": [
+                false,
+                true,
+                "B"
+              ],
+              "edges": {
+                "A": 1,
+                "B": 3,
+                "X": 5,
+                "a": 2,
+                "b": 4,
+                "x": 5
+              }
+            }
+          ],
+          "missing": [
+            "Aa",
+            "Ab",
+            "Ax",
+            "aA",
+            "aB",
+            "aX",
+            "Ba",
+            "Bb",
+            "Bx",
+            "bA",
+            "bB",
+            "bX"
+          ],
+          "probes": [
+            "!"
+          ],
+          "steps": [
+            {
+              "states": 5,
+              "conflicts": 2,
+              "first": "A",
+              "second": "B",
+              "probe": "!"
+            }
+          ]
+        },
+        "train": 96,
+        "held": {
+          "total": 13608,
+          "unknown": 10368,
+          "wrong": 0,
+          "example": null
+        }
+      },
+      "patched": {
+        "model": {
+          "kind": "table",
+          "initial": 0,
+          "rows": [
+            {
+              "access": "",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "A": 1,
+                "a": 2,
+                "B": 3,
+                "b": 4,
+                "X": 5,
+                "x": 5
+              }
+            },
+            {
+              "access": "A",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 6,
+                "A": 1,
+                "B": 1,
+                "X": 1,
+                "a": 2,
+                "b": 2,
+                "x": 2
+              }
+            },
+            {
+              "access": "a",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 6,
+                "a": 2,
+                "b": 4,
+                "x": 2,
+                "A": 1,
+                "B": 3,
+                "X": 2
+              }
+            },
+            {
+              "access": "B",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 7,
+                "A": 3,
+                "B": 3,
+                "X": 3,
+                "a": 4,
+                "b": 4,
+                "x": 4
+              }
+            },
+            {
+              "access": "b",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 7,
+                "a": 2,
+                "b": 4,
+                "x": 4,
+                "A": 1,
+                "B": 3,
+                "X": 4
+              }
+            },
+            {
+              "access": "X",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 0,
+                "A": 1,
+                "B": 3,
+                "X": 5,
+                "a": 2,
+                "b": 4,
+                "x": 5
+              }
+            },
+            {
+              "access": "A!",
+              "output": [
+                false,
+                true,
+                "A"
+              ],
+              "edges": {
+                "A": 1,
+                "B": 3,
+                "X": 5,
+                "a": 2,
+                "b": 4,
+                "x": 5
+              }
+            },
+            {
+              "access": "B!",
+              "output": [
+                false,
+                true,
+                "B"
+              ],
+              "edges": {
+                "A": 1,
+                "B": 3,
+                "X": 5,
+                "a": 2,
+                "b": 4,
+                "x": 5
+              }
+            }
+          ],
+          "missing": [],
+          "probes": [
+            "!"
+          ],
+          "steps": [
+            {
+              "states": 5,
+              "conflicts": 2,
+              "first": "A",
+              "second": "B",
+              "probe": "!"
+            }
+          ]
+        },
+        "rounds": [
+          {
+            "words": [
+              "A!",
+              "a!",
+              "B!",
+              "b!",
+              "X!",
+              "x!",
+              "AA!",
+              "AB!",
+              "AX!",
+              "aa!",
+              "ab!",
+              "ax!",
+              "BA!",
+              "BB!",
+              "BX!",
+              "ba!",
+              "bb!",
+              "bx!",
+              "XA!",
+              "XB!",
+              "XX!",
+              "xa!",
+              "xb!",
+              "xx!",
+              "AAA!",
+              "AAB!",
+              "AAX!",
+              "ABA!",
+              "ABB!",
+              "ABX!",
+              "AXA!",
+              "AXB!",
+              "AXX!",
+              "A!A!",
+              "A!B!",
+              "A!X!",
+              "aaa!",
+              "aab!",
+              "aax!",
+              "aba!",
+              "abb!",
+              "abx!",
+              "axa!",
+              "axb!",
+              "axx!",
+              "a!a!",
+              "a!b!",
+              "a!x!",
+              "BAA!",
+              "BAB!",
+              "BAX!",
+              "BBA!",
+              "BBB!",
+              "BBX!",
+              "BXA!",
+              "BXB!",
+              "BXX!",
+              "B!A!",
+              "B!B!",
+              "B!X!",
+              "baa!",
+              "bab!",
+              "bax!",
+              "bba!",
+              "bbb!",
+              "bbx!",
+              "bxa!",
+              "bxb!",
+              "bxx!",
+              "b!a!",
+              "b!b!",
+              "b!x!",
+              "XAA!",
+              "XAB!",
+              "XAX!",
+              "XBA!",
+              "XBB!",
+              "XBX!",
+              "XXA!",
+              "XXB!",
+              "XXX!",
+              "X!A!",
+              "X!B!",
+              "X!X!",
+              "xaa!",
+              "xab!",
+              "xax!",
+              "xba!",
+              "xbb!",
+              "xbx!",
+              "xxa!",
+              "xxb!",
+              "xxx!",
+              "x!a!",
+              "x!b!",
+              "x!x!"
+            ],
+            "missing": 12
+          },
+          {
+            "words": [
+              "Aa!",
+              "Ab!",
+              "Ax!",
+              "aA!",
+              "aB!",
+              "aX!",
+              "Ba!",
+              "Bb!",
+              "Bx!",
+              "bA!",
+              "bB!",
+              "bX!"
+            ],
+            "missing": 0
+          }
+        ],
+        "train": 108,
+        "held": {
+          "total": 13608,
+          "unknown": 0,
+          "wrong": 0,
+          "example": null
+        }
+      },
+      "active": {
+        "model": {
+          "kind": "table",
+          "initial": 0,
+          "rows": [
+            {
+              "access": "",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "A": 1,
+                "a": 2,
+                "B": 3,
+                "b": 4,
+                "X": 5,
+                "x": 5
+              }
+            },
+            {
+              "access": "A",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 6,
+                "A": 1,
+                "a": 2,
+                "B": 1,
+                "b": 2,
+                "X": 1,
+                "x": 2
+              }
+            },
+            {
+              "access": "a",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 6,
+                "A": 1,
+                "a": 2,
+                "B": 3,
+                "b": 4,
+                "X": 2,
+                "x": 2
+              }
+            },
+            {
+              "access": "B",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 7,
+                "A": 3,
+                "a": 4,
+                "B": 3,
+                "b": 4,
+                "X": 3,
+                "x": 4
+              }
+            },
+            {
+              "access": "b",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 7,
+                "A": 1,
+                "a": 2,
+                "B": 3,
+                "b": 4,
+                "X": 4,
+                "x": 4
+              }
+            },
+            {
+              "access": "X",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 0,
+                "A": 1,
+                "a": 2,
+                "B": 3,
+                "b": 4,
+                "X": 5,
+                "x": 5
+              }
+            },
+            {
+              "access": "A!",
+              "output": [
+                false,
+                true,
+                "A"
+              ],
+              "edges": {
+                "A": 1,
+                "a": 2,
+                "B": 3,
+                "b": 4,
+                "X": 5,
+                "x": 5
+              }
+            },
+            {
+              "access": "B!",
+              "output": [
+                false,
+                true,
+                "B"
+              ],
+              "edges": {
+                "A": 1,
+                "a": 2,
+                "B": 3,
+                "b": 4,
+                "X": 5,
+                "x": 5
+              }
+            }
+          ],
+          "missing": [],
+          "probes": [
+            "!"
+          ],
+          "steps": [
+            {
+              "states": 5,
+              "conflicts": 2,
+              "first": "A",
+              "second": "B",
+              "probe": "!"
+            }
+          ]
+        },
+        "rounds": [
+          {
+            "words": [
+              "A!",
+              "a!",
+              "B!",
+              "b!",
+              "X!",
+              "x!"
+            ],
+            "missing": 42
+          },
+          {
+            "words": [
+              "AA!",
+              "Aa!",
+              "AB!",
+              "Ab!",
+              "AX!",
+              "Ax!",
+              "aA!",
+              "aa!",
+              "aB!",
+              "ab!",
+              "aX!",
+              "ax!",
+              "BA!",
+              "Ba!",
+              "BB!",
+              "Bb!",
+              "BX!",
+              "Bx!",
+              "bA!",
+              "ba!",
+              "bB!",
+              "bb!",
+              "bX!",
+              "bx!",
+              "XA!",
+              "Xa!",
+              "XB!",
+              "Xb!",
+              "XX!",
+              "Xx!",
+              "A!A!",
+              "A!a!",
+              "A!B!",
+              "A!b!",
+              "A!X!",
+              "A!x!",
+              "B!A!",
+              "B!a!",
+              "B!B!",
+              "B!b!",
+              "B!X!",
+              "B!x!"
+            ],
+            "missing": 0
+          }
+        ],
+        "train": 48,
+        "held": {
+          "total": 13608,
+          "unknown": 0,
+          "wrong": 0,
+          "example": null
+        }
+      },
+      "all": {
+        "model": {
+          "kind": "table",
+          "initial": 0,
+          "rows": [
+            {
+              "access": "",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "A": 1,
+                "a": 2,
+                "B": 3,
+                "b": 4,
+                "X": 5,
+                "x": 5
+              }
+            },
+            {
+              "access": "A",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 6,
+                "A": 1,
+                "a": 2,
+                "B": 1,
+                "b": 2,
+                "X": 1,
+                "x": 2
+              }
+            },
+            {
+              "access": "a",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 6,
+                "A": 1,
+                "a": 2,
+                "B": 3,
+                "b": 4,
+                "X": 2,
+                "x": 2
+              }
+            },
+            {
+              "access": "B",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 7,
+                "A": 3,
+                "a": 4,
+                "B": 3,
+                "b": 4,
+                "X": 3,
+                "x": 4
+              }
+            },
+            {
+              "access": "b",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 7,
+                "A": 1,
+                "a": 2,
+                "B": 3,
+                "b": 4,
+                "X": 4,
+                "x": 4
+              }
+            },
+            {
+              "access": "X",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 0,
+                "A": 1,
+                "a": 2,
+                "B": 3,
+                "b": 4,
+                "X": 5,
+                "x": 5
+              }
+            },
+            {
+              "access": "A!",
+              "output": [
+                false,
+                true,
+                "A"
+              ],
+              "edges": {
+                "A": 1,
+                "a": 2,
+                "B": 3,
+                "b": 4,
+                "X": 5,
+                "x": 5
+              }
+            },
+            {
+              "access": "B!",
+              "output": [
+                false,
+                true,
+                "B"
+              ],
+              "edges": {
+                "A": 1,
+                "a": 2,
+                "B": 3,
+                "b": 4,
+                "X": 5,
+                "x": 5
+              }
+            }
+          ],
+          "missing": [],
+          "probes": [
+            "!"
+          ],
+          "steps": [
+            {
+              "states": 5,
+              "conflicts": 2,
+              "first": "A",
+              "second": "B",
+              "probe": "!"
+            }
+          ]
+        },
+        "train": 294,
+        "held": {
+          "total": 13608,
+          "unknown": 0,
+          "wrong": 0,
+          "example": null
+        }
+      }
+    },
+    "counts": [
+      {
+        "total": 6,
+        "failed": 0,
+        "words": 3,
+        "always": 3,
+        "sometimes": 0,
+        "never": 0,
+        "onlyMixed": []
+      },
+      {
+        "total": 42,
+        "failed": 12,
+        "words": 12,
+        "always": 8,
+        "sometimes": 2,
+        "never": 2,
+        "onlyMixed": []
+      },
+      {
+        "total": 288,
+        "failed": 104,
+        "words": 45,
+        "always": 23,
+        "sometimes": 12,
+        "never": 10,
+        "onlyMixed": [
+          "ABA!",
+          "BAB!"
+        ]
+      },
+      {
+        "total": 1980,
+        "failed": 824,
+        "words": 171,
+        "always": 65,
+        "sometimes": 60,
+        "never": 46,
+        "onlyMixed": [
+          "AABA!",
+          "ABAA!",
+          "ABA!",
+          "ABBA!",
+          "ABXA!",
+          "AXBA!",
+          "BAAB!",
+          "BABB!",
+          "BAB!",
+          "BAXB!",
+          "BBAB!",
+          "BXAB!",
+          "XABA!",
+          "XBAB!"
+        ]
+      },
+      {
+        "total": 13608,
+        "failed": 6152,
+        "words": 648,
+        "always": 186,
+        "sometimes": 264,
+        "never": 198,
+        "onlyMixed": [
+          "AAABA!",
+          "AABAA!",
+          "AABA!",
+          "AABBA!",
+          "AABXA!",
+          "AAXBA!",
+          "ABAAA!",
+          "ABAA!",
+          "ABABA!",
+          "ABAXA!",
+          "ABA!A!",
+          "ABA!B!",
+          "ABA!X!",
+          "ABBAA!",
+          "ABBA!",
+          "ABBBA!",
+          "ABBXA!",
+          "ABXAA!",
+          "ABXA!",
+          "ABXBA!",
+          "ABXXA!",
+          "AXABA!",
+          "AXBAA!",
+          "AXBA!",
+          "AXBBA!",
+          "AXBXA!",
+          "AXXBA!",
+          "A!ABA!",
+          "A!BAB!",
+          "BAAAB!",
+          "BAABB!",
+          "BAAB!",
+          "BAAXB!",
+          "BABAB!",
+          "BABBB!",
+          "BABB!",
+          "BABXB!",
+          "BAB!A!",
+          "BAB!B!",
+          "BAB!X!",
+          "BAXAB!",
+          "BAXBB!",
+          "BAXB!",
+          "BAXXB!",
+          "BBAAB!",
+          "BBABB!",
+          "BBAB!",
+          "BBAXB!",
+          "BBBAB!",
+          "BBXAB!",
+          "BXAAB!",
+          "BXABB!",
+          "BXAB!",
+          "BXAXB!",
+          "BXBAB!",
+          "BXXAB!",
+          "B!ABA!",
+          "B!BAB!",
+          "XAABA!",
+          "XABAA!",
+          "XABA!",
+          "XABBA!",
+          "XABXA!",
+          "XAXBA!",
+          "XBAAB!",
+          "XBABB!",
+          "XBAB!",
+          "XBAXB!",
+          "XBBAB!",
+          "XBXAB!",
+          "XXABA!",
+          "XXBAB!",
+          "X!ABA!",
+          "X!BAB!"
+        ]
+      }
+    ]
+  },
+  {
+    "n": 493,
+    "fits": {
+      "fixed": {
+        "model": {
+          "kind": "table",
+          "initial": 0,
+          "rows": [
+            {
+              "access": "",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 3,
+                "x": 3
+              }
+            },
+            {
+              "access": "A",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 4,
+                "A": 1,
+                "B": 2,
+                "X": 6,
+                "a": 1,
+                "b": 2,
+                "x": 6
+              }
+            },
+            {
+              "access": "B",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 5,
+                "A": 1,
+                "B": 2,
+                "X": 6,
+                "a": 1,
+                "b": 2,
+                "x": 6
+              }
+            },
+            {
+              "access": "X",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 0,
+                "A": 1,
+                "B": 2,
+                "X": 3,
+                "a": 1,
+                "b": 2,
+                "x": 3
+              }
+            },
+            {
+              "access": "A!",
+              "output": [
+                false,
+                true,
+                "A"
+              ],
+              "edges": {
+                "A": 1,
+                "B": 2,
+                "X": 3,
+                "a": 1,
+                "b": 2,
+                "x": 3
+              }
+            },
+            {
+              "access": "B!",
+              "output": [
+                false,
+                true,
+                "B"
+              ],
+              "edges": {
+                "A": 1,
+                "B": 2,
+                "X": 3,
+                "a": 1,
+                "b": 2,
+                "x": 3
+              }
+            },
+            {
+              "access": "AX",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 0,
+                "A": 1,
+                "B": 2,
+                "X": 6,
+                "a": 1,
+                "b": 2,
+                "x": 6
+              }
+            }
+          ],
+          "missing": [],
+          "probes": [
+            "!"
+          ],
+          "steps": [
+            {
+              "states": 5,
+              "conflicts": 1,
+              "first": "A",
+              "second": "B",
+              "probe": "!"
+            }
+          ]
+        },
+        "train": 96,
+        "held": {
+          "total": 13608,
+          "unknown": 0,
+          "wrong": 0,
+          "example": null
+        }
+      },
+      "patched": {
+        "model": {
+          "kind": "table",
+          "initial": 0,
+          "rows": [
+            {
+              "access": "",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 3,
+                "x": 3
+              }
+            },
+            {
+              "access": "A",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 4,
+                "A": 1,
+                "B": 2,
+                "X": 6,
+                "a": 1,
+                "b": 2,
+                "x": 6
+              }
+            },
+            {
+              "access": "B",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 5,
+                "A": 1,
+                "B": 2,
+                "X": 6,
+                "a": 1,
+                "b": 2,
+                "x": 6
+              }
+            },
+            {
+              "access": "X",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 0,
+                "A": 1,
+                "B": 2,
+                "X": 3,
+                "a": 1,
+                "b": 2,
+                "x": 3
+              }
+            },
+            {
+              "access": "A!",
+              "output": [
+                false,
+                true,
+                "A"
+              ],
+              "edges": {
+                "A": 1,
+                "B": 2,
+                "X": 3,
+                "a": 1,
+                "b": 2,
+                "x": 3
+              }
+            },
+            {
+              "access": "B!",
+              "output": [
+                false,
+                true,
+                "B"
+              ],
+              "edges": {
+                "A": 1,
+                "B": 2,
+                "X": 3,
+                "a": 1,
+                "b": 2,
+                "x": 3
+              }
+            },
+            {
+              "access": "AX",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 0,
+                "A": 1,
+                "B": 2,
+                "X": 6,
+                "a": 1,
+                "b": 2,
+                "x": 6
+              }
+            }
+          ],
+          "missing": [],
+          "probes": [
+            "!"
+          ],
+          "steps": [
+            {
+              "states": 5,
+              "conflicts": 1,
+              "first": "A",
+              "second": "B",
+              "probe": "!"
+            }
+          ]
+        },
+        "rounds": [
+          {
+            "words": [
+              "A!",
+              "a!",
+              "B!",
+              "b!",
+              "X!",
+              "x!",
+              "AA!",
+              "AB!",
+              "AX!",
+              "aa!",
+              "ab!",
+              "ax!",
+              "BA!",
+              "BB!",
+              "BX!",
+              "ba!",
+              "bb!",
+              "bx!",
+              "XA!",
+              "XB!",
+              "XX!",
+              "xa!",
+              "xb!",
+              "xx!",
+              "AAA!",
+              "AAB!",
+              "AAX!",
+              "ABA!",
+              "ABB!",
+              "ABX!",
+              "AXA!",
+              "AXB!",
+              "AXX!",
+              "A!A!",
+              "A!B!",
+              "A!X!",
+              "aaa!",
+              "aab!",
+              "aax!",
+              "aba!",
+              "abb!",
+              "abx!",
+              "axa!",
+              "axb!",
+              "axx!",
+              "a!a!",
+              "a!b!",
+              "a!x!",
+              "BAA!",
+              "BAB!",
+              "BAX!",
+              "BBA!",
+              "BBB!",
+              "BBX!",
+              "BXA!",
+              "BXB!",
+              "BXX!",
+              "B!A!",
+              "B!B!",
+              "B!X!",
+              "baa!",
+              "bab!",
+              "bax!",
+              "bba!",
+              "bbb!",
+              "bbx!",
+              "bxa!",
+              "bxb!",
+              "bxx!",
+              "b!a!",
+              "b!b!",
+              "b!x!",
+              "XAA!",
+              "XAB!",
+              "XAX!",
+              "XBA!",
+              "XBB!",
+              "XBX!",
+              "XXA!",
+              "XXB!",
+              "XXX!",
+              "X!A!",
+              "X!B!",
+              "X!X!",
+              "xaa!",
+              "xab!",
+              "xax!",
+              "xba!",
+              "xbb!",
+              "xbx!",
+              "xxa!",
+              "xxb!",
+              "xxx!",
+              "x!a!",
+              "x!b!",
+              "x!x!"
+            ],
+            "missing": 0
+          }
+        ],
+        "train": 96,
+        "held": {
+          "total": 13608,
+          "unknown": 0,
+          "wrong": 0,
+          "example": null
+        }
+      },
+      "active": {
+        "model": {
+          "kind": "table",
+          "initial": 0,
+          "rows": [
+            {
+              "access": "",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 3,
+                "x": 3
+              }
+            },
+            {
+              "access": "A",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 4,
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 6,
+                "x": 6
+              }
+            },
+            {
+              "access": "B",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 5,
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 6,
+                "x": 6
+              }
+            },
+            {
+              "access": "X",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 0,
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 3,
+                "x": 3
+              }
+            },
+            {
+              "access": "A!",
+              "output": [
+                false,
+                true,
+                "A"
+              ],
+              "edges": {
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 3,
+                "x": 3
+              }
+            },
+            {
+              "access": "B!",
+              "output": [
+                false,
+                true,
+                "B"
+              ],
+              "edges": {
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 3,
+                "x": 3
+              }
+            },
+            {
+              "access": "AX",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 0,
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 6,
+                "x": 6
+              }
+            }
+          ],
+          "missing": [],
+          "probes": [
+            "!"
+          ],
+          "steps": [
+            {
+              "states": 5,
+              "conflicts": 1,
+              "first": "A",
+              "second": "B",
+              "probe": "!"
+            }
+          ]
+        },
+        "rounds": [
+          {
+            "words": [
+              "A!",
+              "a!",
+              "B!",
+              "b!",
+              "X!",
+              "x!"
+            ],
+            "missing": 30
+          },
+          {
+            "words": [
+              "AA!",
+              "Aa!",
+              "AB!",
+              "Ab!",
+              "AX!",
+              "Ax!",
+              "BA!",
+              "Ba!",
+              "BB!",
+              "Bb!",
+              "BX!",
+              "Bx!",
+              "XA!",
+              "Xa!",
+              "XB!",
+              "Xb!",
+              "XX!",
+              "Xx!",
+              "A!A!",
+              "A!a!",
+              "A!B!",
+              "A!b!",
+              "A!X!",
+              "A!x!",
+              "B!A!",
+              "B!a!",
+              "B!B!",
+              "B!b!",
+              "B!X!",
+              "B!x!"
+            ],
+            "missing": 6
+          },
+          {
+            "words": [
+              "AXA!",
+              "AXa!",
+              "AXB!",
+              "AXb!",
+              "AXX!",
+              "AXx!"
+            ],
+            "missing": 0
+          }
+        ],
+        "train": 42,
+        "held": {
+          "total": 13608,
+          "unknown": 0,
+          "wrong": 0,
+          "example": null
+        }
+      },
+      "all": {
+        "model": {
+          "kind": "table",
+          "initial": 0,
+          "rows": [
+            {
+              "access": "",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 3,
+                "x": 3
+              }
+            },
+            {
+              "access": "A",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 4,
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 6,
+                "x": 6
+              }
+            },
+            {
+              "access": "B",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 5,
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 6,
+                "x": 6
+              }
+            },
+            {
+              "access": "X",
+              "output": [
+                false,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 0,
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 3,
+                "x": 3
+              }
+            },
+            {
+              "access": "A!",
+              "output": [
+                false,
+                true,
+                "A"
+              ],
+              "edges": {
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 3,
+                "x": 3
+              }
+            },
+            {
+              "access": "B!",
+              "output": [
+                false,
+                true,
+                "B"
+              ],
+              "edges": {
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 3,
+                "x": 3
+              }
+            },
+            {
+              "access": "AX",
+              "output": [
+                true,
+                false,
+                ""
+              ],
+              "edges": {
+                "!": 0,
+                "A": 1,
+                "a": 1,
+                "B": 2,
+                "b": 2,
+                "X": 6,
+                "x": 6
+              }
+            }
+          ],
+          "missing": [],
+          "probes": [
+            "!"
+          ],
+          "steps": [
+            {
+              "states": 5,
+              "conflicts": 1,
+              "first": "A",
+              "second": "B",
+              "probe": "!"
+            }
+          ]
+        },
+        "train": 294,
+        "held": {
+          "total": 13608,
+          "unknown": 0,
+          "wrong": 0,
+          "example": null
+        }
+      }
+    },
+    "counts": [
+      {
+        "total": 6,
+        "failed": 0,
+        "words": 3,
+        "always": 3,
+        "sometimes": 0,
+        "never": 0,
+        "onlyMixed": []
+      },
+      {
+        "total": 42,
+        "failed": 0,
+        "words": 12,
+        "always": 12,
+        "sometimes": 0,
+        "never": 0,
+        "onlyMixed": []
+      },
+      {
+        "total": 288,
+        "failed": 0,
+        "words": 45,
+        "always": 45,
+        "sometimes": 0,
+        "never": 0,
+        "onlyMixed": []
+      },
+      {
+        "total": 1980,
+        "failed": 0,
+        "words": 171,
+        "always": 171,
+        "sometimes": 0,
+        "never": 0,
+        "onlyMixed": []
+      },
+      {
+        "total": 13608,
+        "failed": 0,
+        "words": 648,
+        "always": 648,
+        "sometimes": 0,
+        "never": 0,
+        "onlyMixed": []
+      }
+    ]
+  }
+]

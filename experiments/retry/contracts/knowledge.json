@@ -1,0 +1,7 @@
+{
+  "observations": [
+    {"id": "headMoved", "expr": ["or", ["var", "foreign"], ["gt", ["var", "ownWrites"], ["lit", 0]]]},
+    {"id": "matchedReceipt", "expr": ["gt", ["var", "ownWrites"], ["lit", 0]]}
+  ],
+  "extra": {"id": "noStaleAttempt", "expr": ["or", ["and", ["not", ["var", "pre.foreign"]], ["eq", ["var", "pre.ownWrites"], ["lit", 0]]], ["eq", ["var", "count.attempt"], ["lit", 0]]]}
+}

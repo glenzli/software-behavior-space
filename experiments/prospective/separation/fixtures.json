@@ -1,0 +1,19 @@
+{
+  "publication": {
+    "tests": [{ "id": "code", "cost": 1 }, { "id": "staging", "cost": 1 }],
+    "worlds": [
+      { "id": "failed", "answer": false, "observations": { "code": "error", "staging": "empty" } },
+      { "id": "published-clean", "answer": true, "observations": { "code": "ok", "staging": "empty" } },
+      { "id": "published-residual", "answer": false, "observations": { "code": "ok", "staging": "residual" } }
+    ]
+  },
+  "conditional": {
+    "tests": [{ "id": "group", "cost": 1 }, { "id": "check-a", "cost": 1 }, { "id": "check-b", "cost": 1 }],
+    "worlds": [
+      { "id": "a0", "answer": "a0", "observations": { "group": "a", "check-a": false, "check-b": false } },
+      { "id": "a1", "answer": "a1", "observations": { "group": "a", "check-a": true, "check-b": false } },
+      { "id": "b0", "answer": "b0", "observations": { "group": "b", "check-a": false, "check-b": false } },
+      { "id": "b1", "answer": "b1", "observations": { "group": "b", "check-a": false, "check-b": true } }
+    ]
+  }
+}

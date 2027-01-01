@@ -1,0 +1,241 @@
+{
+  "format": "sbs.storybook-saturation-plan/1",
+  "main": "ba4ce7c061c98ee72920b6be35847052349fa13d8286cdd2a4cc8e9d6b4c4f92",
+  "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+  "source": {
+    "file": "app/src/project/history.ts",
+    "sha256": "aafbf4a53cac688ce641afd496586c083b66680df117d29002250b2bcfcf3e98",
+    "blob": "a76d586be20d5c60a7f7e28d263c6198eda61bc5"
+  },
+  "scriptSha256": "62931cb75294b516f33fd1aea83a9996a2e0e691f7b93ec266abbf2bdc9b4829",
+  "contractSha256": "8992cefcc48a7bc719222c1e173c2823da97ec34a83eda36df28a34ae5a2b820",
+  "entries": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "cases": [
+    {
+      "strategy": "baseline",
+      "initialIndex": 2,
+      "actions": [
+        "undo"
+      ],
+      "expected": {
+        "output": "B",
+        "cursor": 1,
+        "cloneValues": []
+      },
+      "profile": "pure"
+    },
+    {
+      "strategy": "direct",
+      "initialIndex": 1,
+      "actions": [
+        "undo"
+      ],
+      "expected": {
+        "output": "A",
+        "cursor": 0,
+        "cloneValues": []
+      },
+      "profile": "pure"
+    },
+    {
+      "strategy": "direct",
+      "initialIndex": 2,
+      "actions": [
+        "undo"
+      ],
+      "expected": {
+        "output": "B",
+        "cursor": 1,
+        "cloneValues": []
+      },
+      "profile": "pure"
+    },
+    {
+      "strategy": "pair",
+      "initialIndex": 1,
+      "actions": [
+        "redo",
+        "undo"
+      ],
+      "expected": {
+        "output": "B",
+        "cursor": 1,
+        "cloneValues": []
+      },
+      "profile": "pure"
+    },
+    {
+      "strategy": "pair",
+      "initialIndex": 2,
+      "actions": [
+        "redo",
+        "undo"
+      ],
+      "expected": {
+        "output": "C",
+        "cursor": 2,
+        "cloneValues": []
+      },
+      "profile": "pure"
+    },
+    {
+      "strategy": "saturate",
+      "initialIndex": 1,
+      "actions": [
+        "redo",
+        "redo",
+        "undo",
+        "undo"
+      ],
+      "expected": {
+        "output": "B",
+        "cursor": 1,
+        "cloneValues": []
+      },
+      "profile": "pure"
+    },
+    {
+      "strategy": "saturate",
+      "initialIndex": 2,
+      "actions": [
+        "redo",
+        "redo",
+        "undo",
+        "undo"
+      ],
+      "expected": {
+        "output": "B",
+        "cursor": 1,
+        "cloneValues": []
+      },
+      "profile": "pure"
+    },
+    {
+      "strategy": "baseline",
+      "initialIndex": 2,
+      "actions": [
+        "undo"
+      ],
+      "expected": {
+        "output": "B",
+        "cursor": 1,
+        "cloneValues": [
+          "B"
+        ]
+      },
+      "profile": "counted"
+    },
+    {
+      "strategy": "direct",
+      "initialIndex": 1,
+      "actions": [
+        "undo"
+      ],
+      "expected": {
+        "output": "A",
+        "cursor": 0,
+        "cloneValues": [
+          "A"
+        ]
+      },
+      "profile": "counted"
+    },
+    {
+      "strategy": "direct",
+      "initialIndex": 2,
+      "actions": [
+        "undo"
+      ],
+      "expected": {
+        "output": "B",
+        "cursor": 1,
+        "cloneValues": [
+          "B"
+        ]
+      },
+      "profile": "counted"
+    },
+    {
+      "strategy": "pair",
+      "initialIndex": 1,
+      "actions": [
+        "redo",
+        "undo"
+      ],
+      "expected": {
+        "output": "B",
+        "cursor": 1,
+        "cloneValues": [
+          "C",
+          "B"
+        ]
+      },
+      "profile": "counted"
+    },
+    {
+      "strategy": "pair",
+      "initialIndex": 2,
+      "actions": [
+        "redo",
+        "undo"
+      ],
+      "expected": {
+        "output": "C",
+        "cursor": 2,
+        "cloneValues": [
+          "D",
+          "C"
+        ]
+      },
+      "profile": "counted"
+    },
+    {
+      "strategy": "saturate",
+      "initialIndex": 1,
+      "actions": [
+        "redo",
+        "redo",
+        "undo",
+        "undo"
+      ],
+      "expected": {
+        "output": "B",
+        "cursor": 1,
+        "cloneValues": [
+          "C",
+          "D",
+          "C",
+          "B"
+        ]
+      },
+      "profile": "counted"
+    },
+    {
+      "strategy": "saturate",
+      "initialIndex": 2,
+      "actions": [
+        "redo",
+        "redo",
+        "undo",
+        "undo"
+      ],
+      "expected": {
+        "output": "B",
+        "cursor": 1,
+        "cloneValues": [
+          "D",
+          "C",
+          "B"
+        ]
+      },
+      "profile": "counted"
+    }
+  ],
+  "scope": "manual legal starting cursors; no concurrent actions; counted profile logs the projected clone arguments",
+  "seal": "4f67b907d273b5829f79818396a05a354ee93c00db3a68d9ab0aeb6d0d58b2b1"
+}

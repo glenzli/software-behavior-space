@@ -1,0 +1,16 @@
+{
+  "format": "sbs.compile-contract/1",
+  "params": [{"name":"value","type":"int","min":29,"max":31}],
+  "result": "bool",
+  "requires": ["and",["lt",["var","value"],["lit",30]],["ge",["var","value"],["lit",30]]],
+  "ensures": [
+    {
+      "id": "check",
+      "expr": [
+        "eq",
+        ["var","result"],
+        ["and",["ge",["var","value"],["lit",30]],["le",["var","value"],["lit",300]]]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "format": "sbs.frame-experiment/1",
+  "rhythm": {
+    "source": {
+      "revision": "9483e6be8068c418273ae5a27abfb9c343f49894",
+      "moduleSha256": "5a3ea5a000928633b3d869c694b16c31695d6d6870c3d8ef4af014a6795af8ab",
+      "evidenceSha256": "de2ae571da266f4cbf48b58d98aaccfaf244b75d20427f5539d498766082616b"
+    },
+    "original": {
+      "pattern": "plain-array-group-copy/1",
+      "compiler": "6.0.3",
+      "path": "src/music/passageVersions.ts",
+      "sourceSha256": "5a3ea5a000928633b3d869c694b16c31695d6d6870c3d8ef4af014a6795af8ab",
+      "advanceCondition": "parameter",
+      "lines": {
+        "function": 106,
+        "groupLookup": 108,
+        "matchLookup": 109,
+        "earlyReturn": 110,
+        "existingGroup": 111,
+        "workingId": 112,
+        "candidatePool": 113,
+        "insert": 115
+      },
+      "conditionRange": [
+        6103,
+        6124
+      ]
+    },
+    "mutant": {
+      "pattern": "plain-array-group-copy/1",
+      "compiler": "6.0.3",
+      "path": "src/music/passageVersions.ts",
+      "sourceSha256": "df9dc71623fa5f76b13517cfdceb7effcd17120f84c018b23b14db0a17434c2b",
+      "advanceCondition": "always",
+      "lines": {
+        "function": 106,
+        "groupLookup": 108,
+        "matchLookup": 109,
+        "earlyReturn": 110,
+        "existingGroup": 111,
+        "workingId": 112,
+        "candidatePool": 113,
+        "insert": 115
+      },
+      "conditionRange": [
+        6103,
+        6107
+      ]
+    },
+    "native": {
+      "hold": {
+        "workingChange": false,
+        "poolChange": true,
+        "evidence": "20b5ac97bbdd6494fa6e3ee0a499f48b317430cf17f47d6c650fb04227b9af8c"
+      },
+      "noNewCandidate": {
+        "workingChange": false,
+        "poolChange": false,
+        "evidence": "ad55f7815ec48bb6fe762f27eba7c4aa71abc34a8cedbb614c1e7258c85d135d"
+      },
+      "advance": {
+        "workingChange": true,
+        "poolChange": true,
+        "evidence": "d694377c03b86c15a77b4b4b20fc5271b85307269b7004111e360a199ec03b90"
+      },
+      "forcedAdvance": {
+        "workingChange": true,
+        "poolChange": true,
+        "evidence": "bb47b0124f34a9ca5194603c8bbfd54f5ac995ece76abf266ae26d7be275d5ee"
+      },
+      "capture": "跨仓归档的原件和受控变体执行"
+    }
+  },
+  "shadow": {
+    "actions": {
+      "original": {
+        "format": "sbs.effect/1",
+        "action": "captureAutosaveSnapshot",
+        "atoms": [],
+        "guard": true,
+        "mayWrites": [
+          {
+            "fields": [
+              "@autosave_snapshot_revision_"
+            ],
+            "when": true
+          }
+        ],
+        "unresolved": [],
+        "source": {
+          "scope": "Shadow 的归档 Clang 降级 IR，已建模的 C++ 对象字段和串行调用",
+          "domain": "shadow:store:cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+          "evidence": [
+            "behavior:cbc18af56eeef1a584e92fabc4081fe6d8af2423:apps/desktop/src/edit_persistence_state.cpp:4712dd479ae7aa906cf6e0fdeed379d8d2e439914ab19afd4cd6f12421ade781",
+            "behavior:store:cba28756f1dbcacc28bf42a1bbeadbb79eab215dee8aa6af16895955843b6b4a"
+          ],
+          "assumptions": [
+            "已降级 IR 的操作与字段效应覆盖所选 C++ 方法"
+          ]
+        },
+        "coverage": "complete-in-domain"
+      },
+      "mutant": {
+        "format": "sbs.effect/1",
+        "action": "captureAutosaveSnapshot",
+        "atoms": [
+          "revisionIsZero"
+        ],
+        "guard": true,
+        "mayWrites": [
+          {
+            "fields": [
+              "@autosave_snapshot_revision_"
+            ],
+            "when": {
+              "any": [
+                {
+                  "atom": "revisionIsZero"
+                },
+                {
+                  "not": {
+                    "atom": "revisionIsZero"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "fields": [
+              "@close_photo_after_autosave_"
+            ],
+            "when": {
+              "atom": "revisionIsZero"
+            }
+          }
+        ],
+        "unresolved": [],
+        "source": {
+          "scope": "Shadow 的归档 Clang 降级 IR，已建模的 C++ 对象字段和串行调用（受控变体）",
+          "domain": "shadow:store:variant:11744a75790626bc6c2b3e71061fb7488ff4fe90ea048b88cce72bae445afb29",
+          "evidence": [
+            "behavior:payload-change:11744a75790626bc6c2b3e71061fb7488ff4fe90ea048b88cce72bae445afb29",
+            "behavior:store-mutant:69844a2cd7eafdd1df85f5a616f8c8fb6f4ee66ebb0a847fdc99065c053d3758"
+          ],
+          "assumptions": [
+            "已降级 IR 的操作与字段效应覆盖所选 C++ 方法"
+          ]
+        },
+        "coverage": "complete-in-domain"
+      },
+      "getter": {
+        "format": "sbs.effect/1",
+        "action": "hasDeferredCompletionAction",
+        "atoms": [],
+        "guard": true,
+        "mayWrites": [],
+        "unresolved": [],
+        "source": {
+          "scope": "Shadow 的归档 Clang 降级 IR，已建模的 C++ 对象字段和串行调用",
+          "domain": "shadow:store:cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+          "evidence": [
+            "behavior:cbc18af56eeef1a584e92fabc4081fe6d8af2423:apps/desktop/src/edit_persistence_state.cpp:4712dd479ae7aa906cf6e0fdeed379d8d2e439914ab19afd4cd6f12421ade781",
+            "behavior:store:cba28756f1dbcacc28bf42a1bbeadbb79eab215dee8aa6af16895955843b6b4a"
+          ],
+          "assumptions": [
+            "已降级 IR 的操作与字段效应覆盖所选 C++ 方法"
+          ]
+        },
+        "coverage": "complete-in-domain"
+      }
+    },
+    "observations": {
+      "deferred": {
+        "format": "sbs.observation/1",
+        "id": "hasDeferredCompletionAction",
+        "dependencies": [
+          "@close_after_autosave_",
+          "@close_photo_after_autosave_",
+          "@pending_photo_open_",
+          "@pending_version_load_commit_id_",
+          "@pending_version_save_name_"
+        ],
+        "source": {
+          "scope": "Shadow 的归档 Clang 降级 IR，已建模的 C++ 对象字段和串行调用",
+          "domain": "shadow:store:cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+          "evidence": [
+            "behavior:cbc18af56eeef1a584e92fabc4081fe6d8af2423:apps/desktop/src/edit_persistence_state.cpp:4712dd479ae7aa906cf6e0fdeed379d8d2e439914ab19afd4cd6f12421ade781",
+            "behavior:store:cba28756f1dbcacc28bf42a1bbeadbb79eab215dee8aa6af16895955843b6b4a"
+          ],
+          "assumptions": [
+            "已降级 IR 的操作与字段效应覆盖所选 C++ 方法"
+          ]
+        },
+        "coverage": "complete-in-domain"
+      },
+      "deferredMutant": {
+        "format": "sbs.observation/1",
+        "id": "hasDeferredCompletionAction",
+        "dependencies": [
+          "@close_after_autosave_",
+          "@close_photo_after_autosave_",
+          "@pending_photo_open_",
+          "@pending_version_load_commit_id_",
+          "@pending_version_save_name_"
+        ],
+        "source": {
+          "scope": "Shadow 的归档 Clang 降级 IR，已建模的 C++ 对象字段和串行调用（受控变体）",
+          "domain": "shadow:store:variant:11744a75790626bc6c2b3e71061fb7488ff4fe90ea048b88cce72bae445afb29",
+          "evidence": [
+            "behavior:payload-change:11744a75790626bc6c2b3e71061fb7488ff4fe90ea048b88cce72bae445afb29",
+            "behavior:store-mutant:69844a2cd7eafdd1df85f5a616f8c8fb6f4ee66ebb0a847fdc99065c053d3758"
+          ],
+          "assumptions": [
+            "已降级 IR 的操作与字段效应覆盖所选 C++ 方法"
+          ]
+        },
+        "coverage": "complete-in-domain"
+      },
+      "revision": {
+        "format": "sbs.observation/1",
+        "id": "autosaveSnapshotRevision",
+        "dependencies": [
+          "@autosave_snapshot_revision_"
+        ],
+        "source": {
+          "scope": "Shadow 的归档 Clang 降级 IR，已建模的 C++ 对象字段和串行调用",
+          "domain": "shadow:store:cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+          "evidence": [
+            "behavior:cbc18af56eeef1a584e92fabc4081fe6d8af2423:apps/desktop/src/edit_persistence_state.cpp:4712dd479ae7aa906cf6e0fdeed379d8d2e439914ab19afd4cd6f12421ade781",
+            "behavior:store:cba28756f1dbcacc28bf42a1bbeadbb79eab215dee8aa6af16895955843b6b4a"
+          ],
+          "assumptions": [
+            "已降级 IR 的操作与字段效应覆盖所选 C++ 方法"
+          ]
+        },
+        "coverage": "complete-in-domain"
+      }
+    },
+    "native": {
+      "hit": {
+        "inputClass": "zero",
+        "word": "Z",
+        "original": false,
+        "mutant": true,
+        "record": "57007fac466b564b4e8245d269bf2e945314d388274ca4557fe6670a3c260c1a"
+      },
+      "miss": {
+        "inputClass": "nonzero",
+        "word": "Z",
+        "original": false,
+        "mutant": false,
+        "record": "df48652ab4339f7b6d165119da5087d23bf51aaf0ec664f043ee50ff5cd8979a"
+      }
+    }
+  }
+}

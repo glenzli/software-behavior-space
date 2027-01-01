@@ -1,0 +1,2367 @@
+{
+  "format": "sbs.retry.shadow.evidence/1",
+  "plan": "ad5d7e3a28c3409a22c7f66a76e192a1ef7908e34c839ee3bafe9875b6d2ebd6",
+  "qt": [
+    {
+      "scenario": "normal",
+      "event": "idle",
+      "callback": 0,
+      "running": false,
+      "futureRunning": false,
+      "kind": "Open"
+    },
+    {
+      "scenario": "normal",
+      "event": "started",
+      "callback": 0,
+      "running": true,
+      "futureRunning": true,
+      "kind": "Autosave"
+    },
+    {
+      "scenario": "normal",
+      "event": "finished",
+      "callback": 1,
+      "running": true,
+      "futureRunning": false,
+      "kind": "Autosave"
+    },
+    {
+      "scenario": "normal",
+      "event": "returned",
+      "callback": 1,
+      "running": false,
+      "futureRunning": false,
+      "kind": "Open",
+      "result": {
+        "error": false,
+        "kind": "Autosave",
+        "generation": 42
+      }
+    },
+    {
+      "scenario": "normal",
+      "event": "closed-window",
+      "callback": 1,
+      "running": false,
+      "futureRunning": false,
+      "kind": "Open"
+    },
+    {
+      "scenario": "returned-error",
+      "event": "idle",
+      "callback": 0,
+      "running": false,
+      "futureRunning": false,
+      "kind": "Open"
+    },
+    {
+      "scenario": "returned-error",
+      "event": "started",
+      "callback": 0,
+      "running": true,
+      "futureRunning": true,
+      "kind": "Autosave"
+    },
+    {
+      "scenario": "returned-error",
+      "event": "finished",
+      "callback": 1,
+      "running": true,
+      "futureRunning": false,
+      "kind": "Autosave"
+    },
+    {
+      "scenario": "returned-error",
+      "event": "returned",
+      "callback": 1,
+      "running": false,
+      "futureRunning": false,
+      "kind": "Open",
+      "result": {
+        "error": true,
+        "kind": "Autosave",
+        "generation": 42
+      }
+    },
+    {
+      "scenario": "returned-error",
+      "event": "started-follow-up",
+      "callback": 1,
+      "running": true,
+      "futureRunning": true,
+      "kind": "Autosave"
+    },
+    {
+      "scenario": "returned-error",
+      "event": "finished",
+      "callback": 2,
+      "running": true,
+      "futureRunning": false,
+      "kind": "Autosave"
+    },
+    {
+      "scenario": "returned-error",
+      "event": "returned",
+      "callback": 2,
+      "running": false,
+      "futureRunning": false,
+      "kind": "Open",
+      "result": {
+        "error": false,
+        "kind": "Autosave",
+        "generation": 42
+      }
+    },
+    {
+      "scenario": "returned-error",
+      "event": "closed-window",
+      "callback": 2,
+      "running": false,
+      "futureRunning": false,
+      "kind": "Open"
+    },
+    {
+      "scenario": "future-exception",
+      "event": "idle",
+      "callback": 0,
+      "running": false,
+      "futureRunning": false,
+      "kind": "Open"
+    },
+    {
+      "scenario": "future-exception",
+      "event": "started",
+      "callback": 0,
+      "running": true,
+      "futureRunning": true,
+      "kind": "Autosave"
+    },
+    {
+      "scenario": "future-exception",
+      "event": "finished",
+      "callback": 1,
+      "running": true,
+      "futureRunning": false,
+      "kind": "Autosave"
+    },
+    {
+      "scenario": "future-exception",
+      "event": "caught-injected",
+      "callback": 1,
+      "running": true,
+      "futureRunning": false,
+      "kind": "Autosave"
+    },
+    {
+      "scenario": "future-exception",
+      "event": "closed-window",
+      "callback": 1,
+      "running": true,
+      "futureRunning": false,
+      "kind": "Autosave"
+    },
+    {
+      "scenario": "deferred-consumption",
+      "event": "idle",
+      "callback": 0,
+      "running": false,
+      "futureRunning": false,
+      "kind": "Open"
+    },
+    {
+      "scenario": "deferred-consumption",
+      "event": "started",
+      "callback": 0,
+      "running": true,
+      "futureRunning": true,
+      "kind": "Autosave"
+    },
+    {
+      "scenario": "deferred-consumption",
+      "event": "finished",
+      "callback": 1,
+      "running": true,
+      "futureRunning": false,
+      "kind": "Autosave"
+    },
+    {
+      "scenario": "deferred-consumption",
+      "event": "before-late-consume",
+      "callback": 1,
+      "running": true,
+      "futureRunning": false,
+      "kind": "Autosave"
+    },
+    {
+      "scenario": "deferred-consumption",
+      "event": "returned-late",
+      "callback": 1,
+      "running": false,
+      "futureRunning": false,
+      "kind": "Open",
+      "result": {
+        "error": false,
+        "kind": "Autosave",
+        "generation": 42
+      }
+    },
+    {
+      "scenario": "deferred-consumption",
+      "event": "closed-window",
+      "callback": 1,
+      "running": false,
+      "futureRunning": false,
+      "kind": "Open"
+    }
+  ],
+  "controller": [
+    {
+      "id": "retry_0",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_1",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_2",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_3",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_4",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_5",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_6",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_7",
+      "action": "retryAutosave",
+      "effects": [
+        "this.persistence_state_.stopAutosaveDebounce",
+        "this.clearAutosaveFailure",
+        "this.history_.finishGesture",
+        "this.historyChanged",
+        "this.persistence_state_.captureAutosaveSnapshot",
+        "this.autosavePendingChanged",
+        "edit_message",
+        "this.setStatusMessage",
+        "QtConcurrent.run",
+        "this.startStateTask"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": false,
+        "snapshotRevision": 9,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_8",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_9",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_10",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_11",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_12",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_13",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_14",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_15",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_16",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_17",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_18",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_19",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_20",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_21",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_22",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_23",
+      "action": "retryAutosave",
+      "effects": [
+        "this.persistence_state_.stopAutosaveDebounce"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": false,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_24",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_25",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_26",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_27",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_28",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_29",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_30",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_31",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_32",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_33",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_34",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_35",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_36",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_37",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_38",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_39",
+      "action": "retryAutosave",
+      "effects": [
+        "this.persistence_state_.stopAutosaveDebounce",
+        "this.clearAutosaveFailure",
+        "this.history_.finishGesture",
+        "this.historyChanged",
+        "this.persistence_state_.captureAutosaveSnapshot",
+        "this.autosavePendingChanged",
+        "edit_message",
+        "this.setStatusMessage",
+        "QtConcurrent.run",
+        "this.startStateTask"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": false,
+        "snapshotRevision": 9,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_40",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_41",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_42",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_43",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_44",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_45",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_46",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_47",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_48",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_49",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_50",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_51",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_52",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_53",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_54",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_55",
+      "action": "retryAutosave",
+      "effects": [
+        "this.persistence_state_.stopAutosaveDebounce"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": false,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_56",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_57",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_58",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_59",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_60",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_61",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_62",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_63",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_64",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_65",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_66",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_67",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_68",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_69",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_70",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_71",
+      "action": "retryAutosave",
+      "effects": [
+        "this.persistence_state_.stopAutosaveDebounce",
+        "this.clearAutosaveFailure",
+        "this.history_.finishGesture",
+        "this.historyChanged",
+        "this.persistence_state_.captureAutosaveSnapshot",
+        "this.autosavePendingChanged",
+        "edit_message",
+        "this.setStatusMessage",
+        "QtConcurrent.run",
+        "this.startStateTask"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": false,
+        "snapshotRevision": 9,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_72",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_73",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_74",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_75",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_76",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_77",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_78",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_79",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_80",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_81",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_82",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_83",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_84",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_85",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_86",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_87",
+      "action": "retryAutosave",
+      "effects": [
+        "this.persistence_state_.stopAutosaveDebounce"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": false,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_88",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_89",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_90",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_91",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_92",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_93",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_94",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_95",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_96",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_97",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_98",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_99",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_100",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_101",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_102",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_103",
+      "action": "retryAutosave",
+      "effects": [
+        "this.persistence_state_.stopAutosaveDebounce"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": false,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_104",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_105",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_106",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_107",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_108",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_109",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_110",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_111",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_112",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_113",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_114",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_115",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_116",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_117",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_118",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_119",
+      "action": "retryAutosave",
+      "effects": [
+        "this.persistence_state_.stopAutosaveDebounce"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": false,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_120",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_121",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_122",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_123",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_124",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_125",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_126",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "retry_127",
+      "action": "retryAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "error_newer_debounced",
+      "action": "finishAutosaveError",
+      "effects": [
+        "this.completeStateTask",
+        "edit_message",
+        "this.setStatusMessage",
+        "this.persistence_state_.scheduleAutosave",
+        "this.autosavePendingChanged"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "error_newer_deferred",
+      "action": "finishAutosaveError",
+      "effects": [
+        "this.completeStateTask",
+        "edit_message",
+        "this.setStatusMessage",
+        "this.persistence_state_.stopAutosaveDebounce",
+        "this.clearAutosaveFailure",
+        "this.history_.finishGesture",
+        "this.historyChanged",
+        "this.persistence_state_.captureAutosaveSnapshot",
+        "this.autosavePendingChanged",
+        "edit_message",
+        "this.setStatusMessage",
+        "QtConcurrent.run",
+        "this.startStateTask"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": true,
+        "debounce": false,
+        "snapshotRevision": 9,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "error_newer_deferred_reserved",
+      "action": "finishAutosaveError",
+      "effects": [
+        "this.completeStateTask",
+        "edit_message",
+        "this.setStatusMessage",
+        "this.persistence_state_.stopAutosaveDebounce"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": true,
+        "debounce": false,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "error_newer_stroke",
+      "action": "finishAutosaveError",
+      "effects": [
+        "this.completeStateTask",
+        "edit_message",
+        "this.setStatusMessage"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "error_same_snapshot",
+      "action": "finishAutosaveError",
+      "effects": [
+        "this.completeStateTask",
+        "this.persistence_state_.clearPendingVersionActions",
+        "edit_message",
+        "this.setAutosaveFailure",
+        "this.setStatusMessage",
+        "this.persistence_state_.clearPhotoClose",
+        "this.persistence_state_.stopAutosaveDebounce",
+        "this.autosavePendingChanged",
+        "this.maybeStartBeforePreview",
+        "this.maybeStartDetailRender"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": false,
+        "snapshotRevision": 8,
+        "stickyFailure": true
+      }
+    },
+    {
+      "id": "error_stale_generation",
+      "action": "finishAutosaveError",
+      "effects": [
+        "this.completeStateTask",
+        "this.persistence_state_.clearPendingVersionActions",
+        "this.stateBusyChanged",
+        "this.maybeFinishDeferredApplicationClose"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "error_draft_clean",
+      "action": "finishAutosaveError",
+      "effects": [
+        "this.completeStateTask",
+        "this.persistence_state_.clearPendingVersionActions",
+        "edit_message",
+        "this.setAutosaveFailure",
+        "this.setStatusMessage",
+        "this.persistence_state_.clearPhotoClose",
+        "this.persistence_state_.stopAutosaveDebounce",
+        "this.autosavePendingChanged",
+        "this.maybeStartBeforePreview",
+        "this.maybeStartDetailRender"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": false,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": false,
+        "snapshotRevision": 8,
+        "stickyFailure": true
+      }
+    },
+    {
+      "id": "error_no_request",
+      "action": "finishAutosaveError",
+      "effects": [
+        "this.completeStateTask",
+        "this.persistence_state_.clearPendingVersionActions",
+        "edit_message",
+        "this.setAutosaveFailure",
+        "this.setStatusMessage",
+        "this.persistence_state_.clearPhotoClose",
+        "this.persistence_state_.stopAutosaveDebounce",
+        "this.autosavePendingChanged",
+        "this.maybeStartBeforePreview",
+        "this.maybeStartDetailRender"
+      ],
+      "observed": {
+        "requested": false,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": false,
+        "snapshotRevision": 8,
+        "stickyFailure": true
+      }
+    },
+    {
+      "id": "error_inactive",
+      "action": "finishAutosaveError",
+      "effects": [
+        "this.completeStateTask",
+        "this.persistence_state_.clearPendingVersionActions",
+        "edit_message",
+        "this.setAutosaveFailure",
+        "this.setStatusMessage",
+        "this.persistence_state_.clearPhotoClose",
+        "this.persistence_state_.stopAutosaveDebounce",
+        "this.autosavePendingChanged",
+        "this.maybeStartBeforePreview",
+        "this.maybeStartDetailRender"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": false,
+        "snapshotRevision": 8,
+        "stickyFailure": true
+      }
+    },
+    {
+      "id": "error_terminal_deferred",
+      "action": "finishAutosaveError",
+      "effects": [
+        "this.completeStateTask",
+        "this.persistence_state_.clearPendingVersionActions",
+        "this.stateBusyChanged",
+        "edit_message",
+        "this.setAutosaveFailure",
+        "this.setStatusMessage",
+        "this.persistence_state_.cancelApplicationClose",
+        "this.closeSaveFailed",
+        "this.photoSwitchSaveFailed",
+        "this.persistence_state_.clearPhotoClose",
+        "this.persistence_state_.stopAutosaveDebounce",
+        "this.autosavePendingChanged",
+        "this.preview_debounce_.start",
+        "this.maybeStartBeforePreview",
+        "this.maybeStartDetailRender"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": false,
+        "snapshotRevision": 8,
+        "stickyFailure": true
+      }
+    },
+    {
+      "id": "start_reserved",
+      "action": "startAutosave",
+      "effects": [
+        "this.persistence_state_.stopAutosaveDebounce"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": false,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "schedule_reserved",
+      "action": "scheduleAutosave",
+      "effects": [],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "start_running",
+      "action": "startAutosave",
+      "effects": [
+        "this.persistence_state_.stopAutosaveDebounce"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": false,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    },
+    {
+      "id": "schedule_ready",
+      "action": "scheduleAutosave",
+      "effects": [
+        "this.persistence_state_.scheduleAutosave",
+        "this.autosavePendingChanged"
+      ],
+      "observed": {
+        "requested": true,
+        "dirty": true,
+        "pendingVersions": false,
+        "closeAfter": false,
+        "debounce": true,
+        "snapshotRevision": 8,
+        "stickyFailure": false
+      }
+    }
+  ],
+  "repositoryTest": {
+    "file": "apps/desktop/tests/edit_persistence_task_coordinator_test.cpp",
+    "exit": 0
+  },
+  "timing": {
+    "stageMs": 1263.349,
+    "compileSlotMs": 1290.645,
+    "compileQtMs": 1309.466,
+    "compileTestMs": 1364.808,
+    "compileControlMs": 1455.307,
+    "runQtMs": 3327.076,
+    "runControllerMs": 830.733,
+    "runOriginalTestMs": 334.151
+  },
+  "seal": "7d6459f66d4184e404574b631bba443e60f626aceff471fd58da58bd265cd74a"
+}

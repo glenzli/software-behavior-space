@@ -1,0 +1,277 @@
+{
+  "format": "sbs.retry.shadow.worker.plan/1",
+  "parent": "ad5d7e3a28c3409a22c7f66a76e192a1ef7908e34c839ee3bafe9875b6d2ebd6",
+  "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+  "scope": "原 worker 字节切片和真实 QString。后端、输入内容与返回数据结构是隔离替身，持久提交未知。",
+  "source": {
+    "file": "apps/desktop/src/edit_task_runner.cpp",
+    "blob": "d6ba2454f83008b19f90c96de6734f8933867204",
+    "sha256": "8f3071bb0a74c84abba6d0e5cb52f81c411c37bc80b07b237cdb23a386aa7b20"
+  },
+  "binding": {
+    "start": 6619,
+    "end": 7456,
+    "sha256": "62e85c61a51395716baa5e89edd5653490673f23158c4471607ac752ee1969a8"
+  },
+  "worker": {
+    "catch": {
+      "call": "backend.autosaveWorkingEdit",
+      "tryAt": {
+        "file": "apps/desktop/src/edit_task_runner.cpp",
+        "line": 180
+      },
+      "caught": "const std::exception &",
+      "catchAt": {
+        "file": "apps/desktop/src/edit_task_runner.cpp",
+        "line": 189
+      },
+      "assignment": "QString.fromUtf8",
+      "assignmentAt": {
+        "file": "apps/desktop/src/edit_task_runner.cpp",
+        "line": 190
+      },
+      "returnedAt": {
+        "file": "apps/desktop/src/edit_task_runner.cpp",
+        "line": 192
+      }
+    },
+    "model": {
+      "format": "sbs.retry-ir/1",
+      "state": [],
+      "operations": {
+        "autosaveState": {
+          "params": [
+            {
+              "name": "faultType",
+              "type": "string",
+              "values": [
+                "stdException",
+                "other"
+              ]
+            },
+            {
+              "name": "nonemptyMessage",
+              "type": "bool"
+            }
+          ],
+          "body": [
+            {
+              "op": "call",
+              "name": "backend.autosaveWorkingEdit",
+              "args": [],
+              "ok": [],
+              "fail": [
+                {
+                  "op": "if",
+                  "test": [
+                    "eq",
+                    [
+                      "var",
+                      "faultType"
+                    ],
+                    [
+                      "lit",
+                      "stdException"
+                    ]
+                  ],
+                  "then": [
+                    {
+                      "op": "call",
+                      "name": "QString.fromUtf8",
+                      "args": [],
+                      "ok": [],
+                      "fail": [
+                        {
+                          "op": "throw",
+                          "reason": "exception at QString.fromUtf8",
+                          "at": {
+                            "file": "apps/desktop/src/edit_task_runner.cpp",
+                            "line": 190
+                          }
+                        }
+                      ],
+                      "at": {
+                        "file": "apps/desktop/src/edit_task_runner.cpp",
+                        "line": 190
+                      }
+                    },
+                    {
+                      "op": "emit",
+                      "event": "returnedWorkerErrorField",
+                      "values": [],
+                      "at": {
+                        "file": "apps/desktop/src/edit_task_runner.cpp",
+                        "line": 190
+                      }
+                    },
+                    {
+                      "op": "if",
+                      "test": [
+                        "var",
+                        "nonemptyMessage"
+                      ],
+                      "at": {
+                        "file": "apps/desktop/src/edit_task_runner.cpp",
+                        "line": 192
+                      },
+                      "then": [
+                        {
+                          "op": "fail",
+                          "reason": "已捕获异常并返回非空错误字段",
+                          "at": {
+                            "file": "apps/desktop/src/edit_task_runner.cpp",
+                            "line": 192
+                          }
+                        }
+                      ],
+                      "else": [
+                        {
+                          "op": "return",
+                          "at": {
+                            "file": "apps/desktop/src/edit_task_runner.cpp",
+                            "line": 192
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "throw",
+                      "reason": "此 catch 不接住其它类型",
+                      "at": {
+                        "file": "apps/desktop/src/edit_task_runner.cpp",
+                        "line": 189
+                      }
+                    }
+                  ],
+                  "at": {
+                    "file": "apps/desktop/src/edit_task_runner.cpp",
+                    "line": 189
+                  }
+                }
+              ],
+              "at": {
+                "file": "apps/desktop/src/edit_task_runner.cpp",
+                "line": 181
+              }
+            },
+            {
+              "op": "return",
+              "at": {
+                "file": "apps/desktop/src/edit_task_runner.cpp",
+                "line": 192
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "fixtures": [
+    {
+      "id": "normal",
+      "backend": "ok",
+      "type": "other",
+      "nonempty": false
+    },
+    {
+      "id": "std-message",
+      "backend": "fail",
+      "type": "stdException",
+      "nonempty": true
+    },
+    {
+      "id": "std-empty",
+      "backend": "fail",
+      "type": "stdException",
+      "nonempty": false
+    },
+    {
+      "id": "foreign",
+      "backend": "fail",
+      "type": "other",
+      "nonempty": false
+    }
+  ],
+  "expected": [
+    {
+      "modelExit": "return",
+      "observed": {
+        "id": "normal",
+        "exit": "return",
+        "calls": 1,
+        "errorEmpty": true,
+        "fixtureMessage": false,
+        "stateMarker": 17,
+        "generation": 51,
+        "autosave": true
+      }
+    },
+    {
+      "modelExit": "fail",
+      "observed": {
+        "id": "std-message",
+        "exit": "return",
+        "calls": 1,
+        "errorEmpty": false,
+        "fixtureMessage": true,
+        "stateMarker": 0,
+        "generation": 51,
+        "autosave": true
+      }
+    },
+    {
+      "modelExit": "return",
+      "observed": {
+        "id": "std-empty",
+        "exit": "return",
+        "calls": 1,
+        "errorEmpty": true,
+        "fixtureMessage": false,
+        "stateMarker": 0,
+        "generation": 51,
+        "autosave": true
+      }
+    },
+    {
+      "modelExit": "throw",
+      "observed": {
+        "id": "foreign",
+        "exit": "foreign-exception",
+        "calls": 1
+      }
+    }
+  ],
+  "program": {
+    "experiments/retry/shadow/worker/cli.mjs": "561dc6c4b2d7e56f3a2a8676f8d885b434775f005841198a36c6e66d6c804b1e",
+    "experiments/retry/shadow/worker/probe.cpp": "68b78586a868a8387434260c9fb8b3c5b444ec1d383a1d41ad329b1f4d9de790",
+    "experiments/retry/shadow/host.mjs": "3d9929fc629019fd9b676f522d481a7541f679622704fe572725fc377df62f80",
+    "experiments/compile/cpp/host.mjs": "47a0cf5435e9b8f7eb474410018bc4c3822ed0a5d36231746329d97f939cb8aa",
+    "src/behavior/clang.mjs": "26e1435561826182f87e775df3a12d7f891b2bf4ec9d0ab2707ec5763bdd1f86",
+    "src/retry/ir.mjs": "bcb9a5b478283e31185ce48a1078ccf750f30a590dfa863b3f833c1b5ac71de3",
+    "src/compile/ir.mjs": "88579aa37087e1ddd178ef6465496ffebe90e9cfb517ac8fd57b8c456d7624b6",
+    "src/transfer/challenge.mjs": "106f3ec7da43b766a65e3ff928ec9668c5abbb781c5648454cc2914920229719"
+  },
+  "environment": {
+    "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "qt": {
+      "Qt6Core": "6.11.2",
+      "Qt6Concurrent": "6.11.2",
+      "Qt6Gui": "6.11.2",
+      "Qt6Quick": "6.11.2",
+      "Qt6Qml": "6.11.2"
+    },
+    "args": "ad4f6c597d761579e693bf80f039a05ad163ebf641bef15fe220ac2e87422269",
+    "libs": "a072876e736854e568ed594def65ac485ea284f9cd7b1455de3f3ba88ae4cf5d",
+    "node": "24.13.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "qtForceAsserts": true
+  },
+  "timing": {
+    "sourceAstMs": 1888.653,
+    "syntaxMs": 664.318
+  },
+  "seal": "d59bd7b6b4080ea82d26f85df924f339f5b5bc716dc2bfb30f88cda2371c2f13"
+}

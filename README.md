@@ -4,7 +4,15 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
-- **[第九期 · Shadow 选择变了，为什么要补测对决](experiments/propagation/report.md)**
+- **[第十六期 · 操作失败，能直接再来一次吗](experiments/retry/report.md)** · [交互页 · 失败之后怎样继续](experiments/retry/explorer/index.html) · [重试条件、同构和恢复长度证明](docs/retry.md) · [可改动的验收约束](experiments/retry/contracts/)
+- **[第十五期 · 从存储状态到行为判断](experiments/compile/report.md)** · [交互页 · 哪一位不能丢](experiments/compile/explorer/index.html) · [约束编译、动作关系与取商](docs/compilation.md)
+- **[第十四期 · 在运行新版之前选测试](experiments/prospective/report.md)** · [逐项对照 · 这一次能省吗](experiments/prospective/explorer/index.html) · [跳过执行的条件与最小测试集](docs/prospective.md)
+- **[第十三期 · 旧证明能沿用到哪里](experiments/maintenance/report.md)** · [交互页 · 看见多少才够做决定](experiments/maintenance/explorer/index.html) · [数学条件](docs/maintenance.md)
+- **[第十二期 · 一个动作的哪些细节可以不看](experiments/transfer/report.md)** · [通用定理与保真条件](docs/transfer.md) · [从实际记录判断约束](experiments/transfer/laws.md)
+- **[第十一期 · 哪些动作参数不能再忽略](experiments/behavior/report.md)** · [投影与复用定理](experiments/behavior/Quotient.lean) · [回调证明](experiments/behavior/Replay.lean)
+- **[第十期 · 同样提交 A、B、A，什么时候一定显示错](experiments/async/report.md)** · [离线交互验收台](experiments/async/explorer/index.html#orders)
+- [状态取决于视角，结论取决于商](docs/quotients.md) · [从动作组合到可复核的判定](docs/action-constraints.md)
+- [第九期 · Shadow 选择变了，为什么要补测对决](experiments/propagation/report.md)
 - [第八期 · Shadow 连续 100 次更新，模型什么时候会过期](experiments/rolling/report.md)
 - [第七期 · Shadow 选片盲测，旧规则失效与测试成本](experiments/blind/report.md)
 - [第六期 · 从 Paint 到 Shadow，失败以后能不能重试](experiments/shadow/report.md)
@@ -20,7 +28,97 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [Paint 实验协议](experiments/paint/protocol.md)
 - [代码导航](SKELETON.md)
 
-**工作约定**　所有实验、适配器和报告留在本目录。只读加载同机 Paint 源码和 Shadow 的固定 Git 对象。样本使用空白文档、合成图像和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+**工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 出错之后，怎样决定下一步
+
+从 Storybook 撤销和 Shadow 异步保存的[失败路径](experiments/retry/report.md)出发，追到失败前真正写过的位置、已经发出的事件和仍待完成的回调。把一次成功与失败后再试的两条历史交给同一份验收条件。还能反过来问，给定眼下看得见的信息，有没有一个所有可能起点都能接受的处置。
+
+```sh
+node experiments/retry/check.mjs
+node experiments/retry/cli.mjs conflict experiments/retry/contracts/policy-ir.json experiments/retry/contracts/policy.json
+```
+
+第二条命令使用[三个可能的保存后态](experiments/retry/contracts/README.md)。它比较四种候选策略，在没有共同方案时给出冲突条件和逐项删除的见证。能否获得区分这些后态所需的回执，必须另查实现。
+
+## 需求和源码怎样对上
+
+从[同一组调度状态](experiments/compile/explorer/index.html)出发，试着只预测一个动作能否启动，再加上另一个动作。原先忽略的字段可能已经决定了第二个答案。
+
+第十五期把[人写的约束](experiments/compile/contracts/request.json)和[从实现提取的状态变换](docs/compilation.md)分开编译。两边在有类型的参数、状态、返回和观察上对齐。工具可以发现前提没有对象、要求彼此矛盾、实现偏离某条后件，以及当前还缺哪一类证据。能处理的语义范围见[四组语言的实验](experiments/compile/report.md)。
+
+```sh
+node experiments/compile/check.mjs
+node experiments/compile/views/ask.mjs shadow_request experiments/compile/views/request.sbs.txt
+node experiments/compile/views/ask.mjs paint_expanded experiments/compile/contracts/legacy.json
+node experiments/compile/contract-text.mjs experiments/compile/views/request.sbs.txt --check experiments/compile/contracts/request.json
+node experiments/compile/cli.mjs contract experiments/compile/contracts/contradiction.json
+```
+
+第一条离线复验已存证据。两条 `ask` 命令分别问“连续请求两次需要记住什么”和“Paint 的新实现还能不能满足旧约定”。可以改写[两次请求](experiments/compile/views/request.sbs.txt)的副本再查询。最后两条单独检查文本与 JSON 的等价性和一对互斥要求。运行条件和从源码重采的方法见[报告](experiments/compile/report.md)。
+
+## 给两版源码，能自动决定跑什么吗
+
+第十四期把问题限定为同一输入的返回与声明效果是否保持。工具读取固定 Git 对象，发现候选、提取依赖与条件、保存旧见证，再决定哪些可以沿用、哪些需要重新计算、哪些必须补证或暂时答不了。可执行的是支持范围内的隔离调用。在发布和清理这样的场景中，返回成功还不足以判断最终的目录内容。
+
+```sh
+npm run sbs -- prospective list
+npm run verify:prospective
+node experiments/prospective/check.mjs
+```
+
+[第十四期报告](experiments/prospective/report.md)给出单仓库自动运行和分阶段复验的命令。主试验少跑 231/512 次受支持的真实调用，但静态准备时间超过批次省下的时间。可以在[对照页](experiments/prospective/explorer/index.html)查每项判断。[追加的字体函数](experiments/prospective/challenge/index.html)把旧输入全部重跑也看不到变化。发现这个遗漏后，[条件提取器](experiments/prospective/frontier/notes.md)从新增分支自动找出两个新输入，两版原件在这两项上都给出了不同结果。
+
+## 怎么判断一个状态能不能省掉
+
+Shadow 里照片的标记和星级没变，可能一直没动，也可能被改过又恢复。若只要求“拒绝过期请求”，全部拒绝就能做到。再加上“其余条件满足时，必须放行有效请求”，只看这两个字段就无解。SBS 用两条实际历史给出反例，再加入持久化的事件序号检验能否分开。Paint 的草稿失败和 Storybook 的异步重试提供了另外两种约束。
+
+```sh
+npm run sbs -- maintain list
+npm run sbs -- maintain explain shadow
+npm run sbs -- maintain policy
+npm run verify:maintenance
+```
+
+先看[第十三期报告](experiments/maintenance/report.md)中的实际反例和成本。`explain` 比较逐版全量计算、按文件重算、按语义重算和按实际读取的前提重算。`policy` 把七种不同要求作用到同一批历史上，分别报告只掌握已见样本和显式限制在这些样本时的答案。
+
+## 哪些异常可以直接求出来
+
+给定起始条件，执行 n 个合法动作，软件能到达哪些状态？哪些输入会使某项承诺必然失效？SBS 用外部契约定义这些问题，从受控执行学习行为表，合并对当前问题等价的状态，再把求出的反例交回真实软件核对。每个结论注明动作边界、观察和环境范围。
+
+在 Paint 中，两条历史都显示“正在计算，还没有预览”。第一次后台回复是否应该发布，取决于有没有排队的请求。若再等一次回复，还需要知道排队请求的参数。第十二期把 Paint、Shadow、Rhythm、Storybook、Wave 和 Vox 的固定版本接入同一套查询。可以看反例、导出有出处的行为记录、给记录施加独立的验收要求，或检查哪些结论仍缺证据。
+
+```sh
+npm run sbs -- transfer list
+npm run sbs -- transfer explain paint
+npm run sbs -- transfer ir rhythm
+npm run sbs -- transfer law ir rhythm - <<'JSON'
+{"op":"eq","path":["value",0,1],"value":"select-distinct"}
+JSON
+npm run verify:transfer
+```
+
+第四条命令问“再次选择该内容，一定返回这次传入的编号吗”。已有候选会复用先前编号。结果列出两条支持记录和一条反例。这个要求是用来挑战实现的假设。归档复验只需 Node.js 24 或更新版本。重新提取原件、复查 Lean 以及查看开放问题见[复验步骤](experiments/transfer/report.md)。
+
+在 Shadow 的持久化组件上，可以把“恰好三步后，一定还有待办吗”交给从源码提取的模型。每步允许清掉加载、取走照片请求、撤销关闭应用中的任意一种。反推得到的条件是起初有待保存版本或待关闭照片。改变可选动作，答案会随之改变。第十一期把有证明的关系、有限模型计算、原件观测及未知条件分别记录。
+
+```sh
+npm run sbs -- behavior store 3 BTa
+npm run sbs -- behavior diff
+npm run sbs -- behavior mask
+npm run verify:behavior
+```
+
+在 Shadow 第 353 版，连续提交 A、B、A，最后统一处理回调。每次都放行后台和每次都保持，最终都显示 A。只要第一次放行、第二次保持，第三次无论怎么选都会显示 B。这条条件可以从表中反推出。换到第 493 版，八种时序都显示 A。
+
+```sh
+npm run sbs -- interleave 353 'ABA!'
+npm run sbs -- quotient 353 3 '0110*'
+npm run sbs -- prove
+npm run sbs -- async 352 AFX
+```
+
+第一条核对八次原件执行，第二条直接求受限条件下的所有可能结果，第三条复核逻辑证书，第四条显示一次错误恢复。下载项目后直接用浏览器打开 [index.html](experiments/async/explorer/index.html#orders)，可更换动作、控制器、时序和观察，不需要启动服务。
 
 ## 改了选择，哪里还需要复查
 
@@ -120,12 +218,19 @@ npm run replay -- background start edit ok --fault=ack-current
 
 ## 复验
 
-本机使用 Node 24。模型及证据检查仅使用 Node 内置模块。组件回放默认加载相邻的 `../paint` 工作树及其现有 `node_modules`，可用 `PAINT_ROOT` 指定另一份可信的 Paint 仓库。历史试验还需要该仓库中的两个 Git 对象。没有在本项目安装 npm 依赖的步骤。
+本机使用 Node 24。第十二期和第十三期的离线检查只用 Node 内置模块，第十一期另用 Python 3 复核。早期 Paint 组件回放默认加载相邻的 `../paint` 工作树及其现有 `node_modules`，可用 `PAINT_ROOT` 指定另一份可信的 Paint 仓库。跨项目复采用 `SBS_REPO_ROOT` 指定各仓库的共同父目录。无需为本项目安装 npm 依赖。
 
 | 命令 | 用途 |
 |---|---|
 | `npm run model` | 不加载 Paint，输出小模型、规模变化、反例和增量对照 |
 | `npm test` | 独立穷举核对签名、证据失效和组件测试 |
+| `npm run verify:prospective` | 离线核对第十四期预先封存的选择、执行记录和独立审计。原件复采与证明检查见[第十四期报告](experiments/prospective/report.md) |
+| `npm run verify:maintenance` | 离线核对第十三期版本轨迹、条件策略和证书。原件复采、成本对照和重新检查 Lean 见[第十三期报告](experiments/maintenance/report.md) |
+| `npm run verify:transfer` | 离线核对第十二期六个适配器、反例、条件写入和规则应用。复采与重新检查 Lean 的命令见[第十二期报告](experiments/transfer/report.md) |
+| `npm run verify:behavior` | 离线重算第十一期的控制流、有限模型、证据和投影。加 `-- --source` 重提取固定源文件，加 `-- --lean` 重检证明 |
+| `npm run verify:async` | 复核[第十期](experiments/async/report.md)异步恢复、局部更新、外部验收和证明。加 `-- --source` 核对提交，加 `-- --live` 编译五版控制器重新采集 |
+| `npm run verify:actions` | 复算动作表、组合计数、同构代表和交互页数据。加 `-- --live` 重跑原生计时及代表 |
+| `npm run verify:mixed` | 复算黑盒主动查询、混合时序、取商映射和异常条件。加 `-- --live` 重新在线选路并全查 |
 | `npm run verify:propagation` | 离线核对[第九期](experiments/propagation/report.md)的检查点、依赖传播、失效清单与同版合并。加 `-- --source` 核对来源，加 `-- --live` 重跑六组、独立全查及三轮补充实验 |
 | `npm run verify:rolling` | 离线还原[第八期](experiments/rolling/report.md)的 100 轮增量、模型与成本。加 `-- --source` 核对来源，加 `-- --live` 编译并重放主组和补充组 |
 | `npm run verify:blind` | 离线核对[第七期](experiments/blind/report.md)的冻结记录、规则、套件和裁判。加 `-- --source` 核对 Git 来源及补链，加 `-- --live` 重跑 52 个目标 |
@@ -134,7 +239,7 @@ npm run replay -- background start edit ok --fault=ack-current
 | `npm run contrast:observation` | 查看实测的像素反例、合并边界、编辑上限和补测对照 |
 | `npm run verify:observation` | 离线复算[第五期证据](experiments/paint/observation/evidence/manifest.json)。加 `-- --historical` 重采两份提交，加 `-- --live` 再核对工作树 |
 | `npm run observe` | 用 Paint 已安装的 TypeScript 和本地 Python Playwright 的离线 Chromium 运行 WebGL2 实验，写入新的 `runs/observation-*`。[环境与协议](experiments/paint/observation/protocol.md) |
-| `npm run sbs` | 默认查看 Paint 蒙版的五条暂定承诺。加 `-- --help` 列出 Paint 与 Shadow 的查询方式 |
+| `npm run sbs` | 默认查看 Paint 蒙版的五条暂定承诺。加 `-- --help` 列出各期查询入口 |
 | `npm run discover` | 读取五个固定提交和当前工作树，用 Paint 已安装的 TypeScript 编译受控组件，结果另存到新的 `runs/discovery-*` |
 | `npm run verify:discovery` | 离线重算[第四期存档](experiments/paint/discovery/evidence/manifest.json)。加 `-- --historical` 重采五个提交，加 `-- --live` 还核对工作树 |
 | `npm run experiment` | 重跑三套设计、计时和故障对照，每次写到新的 `runs/paint-*` 目录 |

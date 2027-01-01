@@ -1,0 +1,42 @@
+{
+  "format": "sbs.compile-contract/1",
+  "params": [],
+  "result": "bool",
+  "requires": ["lit",true],
+  "ensures": [
+    {
+      "id": "first_changes_iff_needed",
+      "expr": ["eq",["var","step.first"],["var","pre.autosave_requested_"]]
+    },
+    {"id":"second_coalesces","expr":["not",["var","result"]]},
+    {"id":"latch","expr":["eq",["var","post.autosave_requested_"],["lit",false]]}
+  ],
+  "state": [
+    {"name":"autosave_requested_","type":"bool"},
+    {"name":"close_after_autosave_","type":"bool"},
+    {"name":"close_photo_after_autosave_","type":"bool"}
+  ],
+  "steps": [{"id":"first","args":{}},{"id":"again","args":{}}],
+  "invariants": [
+    {
+      "id": "transition",
+      "expr": [
+        "and",
+        ["eq",["var","result"],["var","pre.autosave_requested_"]],
+        ["eq",["var","post.autosave_requested_"],["lit",false]]
+      ]
+    },
+    {
+      "id": "preserve_close_after_autosave_",
+      "expr": ["eq",["var","pre.close_after_autosave_"],["var","post.close_after_autosave_"]]
+    },
+    {
+      "id": "preserve_close_photo_after_autosave_",
+      "expr": ["eq",["var","pre.close_photo_after_autosave_"],["var","post.close_photo_after_autosave_"]]
+    }
+  ],
+  "observe": {
+    "coarse": {"after":["var","post.autosave_requested_"]},
+    "fine": {"first":["var","step.first"],"last":["var","result"]}
+  }
+}

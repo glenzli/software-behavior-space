@@ -1,0 +1,1427 @@
+{
+  "format": "sbs.storybook/1",
+  "revisions": {
+    "before": "a727e1289e886d6b09d2d1368a101c156bff1986",
+    "after": "9e3353d39418f1577248dfe74d986099ebd4e16f"
+  },
+  "originals": {
+    "before": {
+      "app/src-tauri/src/recent_projects.rs": "373bc5197edf05819cb4647b747e21322b8af6b25af6ebd1d397132379e021c7",
+      "app/src-tauri/src/app_instance.rs": "c0961a7cb8f3200da120cd5cbaec2cbde1c9b00214e530379430e14ae93eae74",
+      "app/src-tauri/src/instance_lock.rs": "ed6bd450adfe6f390970ac6545eb338339cd0a614fbd0d8e160e87fc501b7f5e",
+      "app/src-tauri/src/storyboard_jobs.rs": "56eec095299870753982ce3a08e8fb80f839504ed60f1874142fd2c968fd62be",
+      "app/src-tauri/Cargo.lock": "2bf01d2c4a5177d5c7186bcfc032c25676e5b368ad890f0dea56042537ff3cc5"
+    },
+    "after": {
+      "app/src-tauri/src/recent_projects.rs": "4089ce72ac7526179a2a59008288f93711faf69cfd30fec3b9128b2249fbe3e6",
+      "app/src-tauri/src/app_instance.rs": "c0961a7cb8f3200da120cd5cbaec2cbde1c9b00214e530379430e14ae93eae74",
+      "app/src-tauri/src/instance_lock.rs": "ed6bd450adfe6f390970ac6545eb338339cd0a614fbd0d8e160e87fc501b7f5e",
+      "app/src-tauri/src/storyboard_jobs.rs": "56eec095299870753982ce3a08e8fb80f839504ed60f1874142fd2c968fd62be",
+      "app/src-tauri/Cargo.lock": "2bf01d2c4a5177d5c7186bcfc032c25676e5b368ad890f0dea56042537ff3cc5"
+    }
+  },
+  "projection": {
+    "lib.rs": "07da713cd7926c471e443732a67d5abec39695312a76dafd06c2fd89a3c580ec",
+    "before.rs": "4b7a7d74366abab8b546e74b7b71e92f54114b0fa574be17c9aee8021638dadb",
+    "after.rs": "ae75bf57a6a3c4e03d6e9bb5e9e1ee6ac6a111998f7a4210af3ccb9a7dd5eae6",
+    "app_instance.rs": "900e7f5e3e43a017fdd31194db9f902bc73c3e3909ad9db912673d107677fb07",
+    "instance_lock.rs": "0532687f691397a7ac8daad4de27921b3a0ad242dc3aa4cef97c117763136f23",
+    "storyboard_jobs.rs": "f58d8e8411c708a37823717d56422a353124d9a63be47a8bc499873021a5e92d"
+  },
+  "cargoLock": "20c78e6f9f9451daf0a93da410727b03b47c329dc25e8815c1977d55fa7cb934",
+  "command": [
+    "cargo",
+    "test",
+    "--lib",
+    "--offline",
+    "-j",
+    "1",
+    "--",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "toolchain": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+  },
+  "nativeTests": [
+    "after::tests::concurrent_recent_updates_preserve_other_books_and_settings",
+    "after::tests::remembers_an_opened_alias_without_resolving_other_recent_paths",
+    "before::tests::concurrent_recent_updates_preserve_other_books_and_settings",
+    "instance_lock::tests::lease_conflicts_and_releases_without_removing_the_inode",
+    "instance_lock::tests::lock_refuses_a_symlink"
+  ],
+  "fixtures": [
+    {
+      "id": "mixed",
+      "files": [
+        "book.scproj"
+      ],
+      "aliases": {
+        "alias.scproj": "book.scproj"
+      },
+      "initial": {
+        "theme": "fixture-theme",
+        "detail": {
+          "levels": [
+            1,
+            3
+          ]
+        },
+        "recentProjects": [
+          {
+            "path": "alias.scproj",
+            "name": "Historical alias",
+            "lastOpened": 1
+          },
+          {
+            "path": "missing.scproj",
+            "name": "Missing book",
+            "lastOpened": 2
+          },
+          {
+            "path": "book.scproj",
+            "name": "Historical target",
+            "lastOpened": 3
+          }
+        ]
+      },
+      "actions": [
+        {
+          "op": "remember",
+          "path": "book.scproj",
+          "name": "Open target",
+          "lastOpened": 4
+        },
+        {
+          "op": "remember",
+          "path": "alias.scproj",
+          "name": "Open alias",
+          "lastOpened": 5
+        },
+        {
+          "op": "forget",
+          "path": "alias.scproj"
+        },
+        {
+          "op": "forget",
+          "path": "book.scproj"
+        }
+      ]
+    },
+    {
+      "id": "book-history",
+      "files": [
+        "book.scproj"
+      ],
+      "aliases": {
+        "alias.scproj": "book.scproj"
+      },
+      "initial": {
+        "theme": "fixture-theme",
+        "detail": {
+          "levels": [
+            1,
+            3
+          ]
+        },
+        "recentProjects": [
+          {
+            "path": "book.scproj",
+            "name": "Same book",
+            "lastOpened": 1
+          }
+        ]
+      },
+      "actions": [
+        {
+          "op": "forget",
+          "path": "book.scproj"
+        }
+      ]
+    },
+    {
+      "id": "alias-history",
+      "files": [
+        "book.scproj"
+      ],
+      "aliases": {
+        "alias.scproj": "book.scproj"
+      },
+      "initial": {
+        "theme": "fixture-theme",
+        "detail": {
+          "levels": [
+            1,
+            3
+          ]
+        },
+        "recentProjects": [
+          {
+            "path": "alias.scproj",
+            "name": "Same book",
+            "lastOpened": 1
+          }
+        ]
+      },
+      "actions": [
+        {
+          "op": "forget",
+          "path": "book.scproj"
+        }
+      ]
+    },
+    {
+      "id": "capacity-and-fallback",
+      "files": [],
+      "aliases": {},
+      "initial": {
+        "theme": "fixture-theme",
+        "detail": {
+          "levels": [
+            1,
+            3
+          ]
+        },
+        "recentProjects": [
+          {
+            "path": "item-0.scproj",
+            "name": "Item 0",
+            "lastOpened": 0
+          },
+          {
+            "path": "item-1.scproj",
+            "name": "Item 1",
+            "lastOpened": 1
+          },
+          {
+            "path": "item-2.scproj",
+            "name": "Item 2",
+            "lastOpened": 2
+          },
+          {
+            "path": "item-3.scproj",
+            "name": "Item 3",
+            "lastOpened": 3
+          },
+          {
+            "path": "item-4.scproj",
+            "name": "Item 4",
+            "lastOpened": 4
+          },
+          {
+            "path": "item-5.scproj",
+            "name": "Item 5",
+            "lastOpened": 5
+          },
+          {
+            "path": "item-6.scproj",
+            "name": "Item 6",
+            "lastOpened": 6
+          },
+          {
+            "path": "item-7.scproj",
+            "name": "Item 7",
+            "lastOpened": 7
+          },
+          {
+            "path": "item-8.scproj",
+            "name": "Item 8",
+            "lastOpened": 8
+          },
+          {
+            "path": "item-9.scproj",
+            "name": "Item 9",
+            "lastOpened": 9
+          },
+          {
+            "path": "item-10.scproj",
+            "name": "Item 10",
+            "lastOpened": 10
+          }
+        ]
+      },
+      "actions": [
+        {
+          "op": "remember",
+          "path": "missing.scproj",
+          "name": "Fallback",
+          "lastOpened": 12
+        },
+        {
+          "op": "remember",
+          "path": "missing.scproj",
+          "name": "Again",
+          "lastOpened": 13
+        }
+      ]
+    }
+  ],
+  "records": {
+    "before": [
+      {
+        "fixture": "mixed",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [
+            {
+              "lastOpened": 4,
+              "name": "Open target",
+              "path": "book.scproj"
+            },
+            {
+              "lastOpened": 2,
+              "name": "Missing book",
+              "path": "missing.scproj"
+            }
+          ],
+          "theme": "fixture-theme"
+        },
+        "returned": [
+          {
+            "lastOpened": 4,
+            "name": "Open target",
+            "path": "book.scproj"
+          },
+          {
+            "lastOpened": 2,
+            "name": "Missing book",
+            "path": "missing.scproj"
+          }
+        ],
+        "step": 0,
+        "trace": [
+          {
+            "kind": "resolve",
+            "path": "book.scproj"
+          },
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          },
+          {
+            "kind": "resolve",
+            "path": "alias.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "book.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "book.scproj"
+          }
+        ]
+      },
+      {
+        "fixture": "mixed",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [
+            {
+              "lastOpened": 5,
+              "name": "Open alias",
+              "path": "book.scproj"
+            },
+            {
+              "lastOpened": 2,
+              "name": "Missing book",
+              "path": "missing.scproj"
+            }
+          ],
+          "theme": "fixture-theme"
+        },
+        "returned": [
+          {
+            "lastOpened": 5,
+            "name": "Open alias",
+            "path": "book.scproj"
+          },
+          {
+            "lastOpened": 2,
+            "name": "Missing book",
+            "path": "missing.scproj"
+          }
+        ],
+        "step": 1,
+        "trace": [
+          {
+            "kind": "resolve",
+            "path": "alias.scproj"
+          },
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "book.scproj"
+          }
+        ]
+      },
+      {
+        "fixture": "mixed",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [
+            {
+              "lastOpened": 2,
+              "name": "Missing book",
+              "path": "missing.scproj"
+            }
+          ],
+          "theme": "fixture-theme"
+        },
+        "returned": [
+          {
+            "lastOpened": 2,
+            "name": "Missing book",
+            "path": "missing.scproj"
+          }
+        ],
+        "step": 2,
+        "trace": [
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          },
+          {
+            "kind": "resolve",
+            "path": "book.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "alias.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "alias.scproj"
+          }
+        ]
+      },
+      {
+        "fixture": "mixed",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [
+            {
+              "lastOpened": 2,
+              "name": "Missing book",
+              "path": "missing.scproj"
+            }
+          ],
+          "theme": "fixture-theme"
+        },
+        "returned": [
+          {
+            "lastOpened": 2,
+            "name": "Missing book",
+            "path": "missing.scproj"
+          }
+        ],
+        "step": 3,
+        "trace": [
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "book.scproj"
+          }
+        ]
+      },
+      {
+        "fixture": "book-history",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [],
+          "theme": "fixture-theme"
+        },
+        "returned": [],
+        "step": 0,
+        "trace": [
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          }
+        ]
+      },
+      {
+        "fixture": "alias-history",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [],
+          "theme": "fixture-theme"
+        },
+        "returned": [],
+        "step": 0,
+        "trace": [
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          },
+          {
+            "kind": "resolve",
+            "path": "alias.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "book.scproj"
+          }
+        ]
+      },
+      {
+        "fixture": "capacity-and-fallback",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [
+            {
+              "lastOpened": 12,
+              "name": "Fallback",
+              "path": "missing.scproj"
+            },
+            {
+              "lastOpened": 0,
+              "name": "Item 0",
+              "path": "item-0.scproj"
+            },
+            {
+              "lastOpened": 1,
+              "name": "Item 1",
+              "path": "item-1.scproj"
+            },
+            {
+              "lastOpened": 2,
+              "name": "Item 2",
+              "path": "item-2.scproj"
+            },
+            {
+              "lastOpened": 3,
+              "name": "Item 3",
+              "path": "item-3.scproj"
+            },
+            {
+              "lastOpened": 4,
+              "name": "Item 4",
+              "path": "item-4.scproj"
+            },
+            {
+              "lastOpened": 5,
+              "name": "Item 5",
+              "path": "item-5.scproj"
+            },
+            {
+              "lastOpened": 6,
+              "name": "Item 6",
+              "path": "item-6.scproj"
+            },
+            {
+              "lastOpened": 7,
+              "name": "Item 7",
+              "path": "item-7.scproj"
+            },
+            {
+              "lastOpened": 8,
+              "name": "Item 8",
+              "path": "item-8.scproj"
+            }
+          ],
+          "theme": "fixture-theme"
+        },
+        "returned": [
+          {
+            "lastOpened": 12,
+            "name": "Fallback",
+            "path": "missing.scproj"
+          },
+          {
+            "lastOpened": 0,
+            "name": "Item 0",
+            "path": "item-0.scproj"
+          },
+          {
+            "lastOpened": 1,
+            "name": "Item 1",
+            "path": "item-1.scproj"
+          },
+          {
+            "lastOpened": 2,
+            "name": "Item 2",
+            "path": "item-2.scproj"
+          },
+          {
+            "lastOpened": 3,
+            "name": "Item 3",
+            "path": "item-3.scproj"
+          },
+          {
+            "lastOpened": 4,
+            "name": "Item 4",
+            "path": "item-4.scproj"
+          },
+          {
+            "lastOpened": 5,
+            "name": "Item 5",
+            "path": "item-5.scproj"
+          },
+          {
+            "lastOpened": 6,
+            "name": "Item 6",
+            "path": "item-6.scproj"
+          },
+          {
+            "lastOpened": 7,
+            "name": "Item 7",
+            "path": "item-7.scproj"
+          },
+          {
+            "lastOpened": 8,
+            "name": "Item 8",
+            "path": "item-8.scproj"
+          }
+        ],
+        "step": 0,
+        "trace": [
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-0.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-1.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-2.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-3.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-4.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-5.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-6.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-7.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-8.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-9.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-10.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          }
+        ]
+      },
+      {
+        "fixture": "capacity-and-fallback",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [
+            {
+              "lastOpened": 13,
+              "name": "Again",
+              "path": "missing.scproj"
+            },
+            {
+              "lastOpened": 0,
+              "name": "Item 0",
+              "path": "item-0.scproj"
+            },
+            {
+              "lastOpened": 1,
+              "name": "Item 1",
+              "path": "item-1.scproj"
+            },
+            {
+              "lastOpened": 2,
+              "name": "Item 2",
+              "path": "item-2.scproj"
+            },
+            {
+              "lastOpened": 3,
+              "name": "Item 3",
+              "path": "item-3.scproj"
+            },
+            {
+              "lastOpened": 4,
+              "name": "Item 4",
+              "path": "item-4.scproj"
+            },
+            {
+              "lastOpened": 5,
+              "name": "Item 5",
+              "path": "item-5.scproj"
+            },
+            {
+              "lastOpened": 6,
+              "name": "Item 6",
+              "path": "item-6.scproj"
+            },
+            {
+              "lastOpened": 7,
+              "name": "Item 7",
+              "path": "item-7.scproj"
+            },
+            {
+              "lastOpened": 8,
+              "name": "Item 8",
+              "path": "item-8.scproj"
+            }
+          ],
+          "theme": "fixture-theme"
+        },
+        "returned": [
+          {
+            "lastOpened": 13,
+            "name": "Again",
+            "path": "missing.scproj"
+          },
+          {
+            "lastOpened": 0,
+            "name": "Item 0",
+            "path": "item-0.scproj"
+          },
+          {
+            "lastOpened": 1,
+            "name": "Item 1",
+            "path": "item-1.scproj"
+          },
+          {
+            "lastOpened": 2,
+            "name": "Item 2",
+            "path": "item-2.scproj"
+          },
+          {
+            "lastOpened": 3,
+            "name": "Item 3",
+            "path": "item-3.scproj"
+          },
+          {
+            "lastOpened": 4,
+            "name": "Item 4",
+            "path": "item-4.scproj"
+          },
+          {
+            "lastOpened": 5,
+            "name": "Item 5",
+            "path": "item-5.scproj"
+          },
+          {
+            "lastOpened": 6,
+            "name": "Item 6",
+            "path": "item-6.scproj"
+          },
+          {
+            "lastOpened": 7,
+            "name": "Item 7",
+            "path": "item-7.scproj"
+          },
+          {
+            "lastOpened": 8,
+            "name": "Item 8",
+            "path": "item-8.scproj"
+          }
+        ],
+        "step": 1,
+        "trace": [
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-0.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-1.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-2.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-3.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-4.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-5.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-6.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-7.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "item-8.scproj"
+          },
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          }
+        ]
+      }
+    ],
+    "after": [
+      {
+        "fixture": "mixed",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [
+            {
+              "lastOpened": 4,
+              "name": "Open target",
+              "path": "book.scproj"
+            },
+            {
+              "lastOpened": 1,
+              "name": "Historical alias",
+              "path": "alias.scproj"
+            },
+            {
+              "lastOpened": 2,
+              "name": "Missing book",
+              "path": "missing.scproj"
+            }
+          ],
+          "theme": "fixture-theme"
+        },
+        "returned": [
+          {
+            "lastOpened": 4,
+            "name": "Open target",
+            "path": "book.scproj"
+          },
+          {
+            "lastOpened": 1,
+            "name": "Historical alias",
+            "path": "alias.scproj"
+          },
+          {
+            "lastOpened": 2,
+            "name": "Missing book",
+            "path": "missing.scproj"
+          }
+        ],
+        "step": 0,
+        "trace": [
+          {
+            "kind": "resolve",
+            "path": "book.scproj"
+          },
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          }
+        ]
+      },
+      {
+        "fixture": "mixed",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [
+            {
+              "lastOpened": 5,
+              "name": "Open alias",
+              "path": "book.scproj"
+            },
+            {
+              "lastOpened": 2,
+              "name": "Missing book",
+              "path": "missing.scproj"
+            }
+          ],
+          "theme": "fixture-theme"
+        },
+        "returned": [
+          {
+            "lastOpened": 5,
+            "name": "Open alias",
+            "path": "book.scproj"
+          },
+          {
+            "lastOpened": 2,
+            "name": "Missing book",
+            "path": "missing.scproj"
+          }
+        ],
+        "step": 1,
+        "trace": [
+          {
+            "kind": "resolve",
+            "path": "alias.scproj"
+          },
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          }
+        ]
+      },
+      {
+        "fixture": "mixed",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [
+            {
+              "lastOpened": 5,
+              "name": "Open alias",
+              "path": "book.scproj"
+            },
+            {
+              "lastOpened": 2,
+              "name": "Missing book",
+              "path": "missing.scproj"
+            }
+          ],
+          "theme": "fixture-theme"
+        },
+        "returned": [
+          {
+            "lastOpened": 5,
+            "name": "Open alias",
+            "path": "book.scproj"
+          },
+          {
+            "lastOpened": 2,
+            "name": "Missing book",
+            "path": "missing.scproj"
+          }
+        ],
+        "step": 2,
+        "trace": [
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          }
+        ]
+      },
+      {
+        "fixture": "mixed",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [
+            {
+              "lastOpened": 2,
+              "name": "Missing book",
+              "path": "missing.scproj"
+            }
+          ],
+          "theme": "fixture-theme"
+        },
+        "returned": [
+          {
+            "lastOpened": 2,
+            "name": "Missing book",
+            "path": "missing.scproj"
+          }
+        ],
+        "step": 3,
+        "trace": [
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          }
+        ]
+      },
+      {
+        "fixture": "book-history",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [],
+          "theme": "fixture-theme"
+        },
+        "returned": [],
+        "step": 0,
+        "trace": [
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          }
+        ]
+      },
+      {
+        "fixture": "alias-history",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [
+            {
+              "lastOpened": 1,
+              "name": "Same book",
+              "path": "alias.scproj"
+            }
+          ],
+          "theme": "fixture-theme"
+        },
+        "returned": [
+          {
+            "lastOpened": 1,
+            "name": "Same book",
+            "path": "alias.scproj"
+          }
+        ],
+        "step": 0,
+        "trace": [
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          }
+        ]
+      },
+      {
+        "fixture": "capacity-and-fallback",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [
+            {
+              "lastOpened": 12,
+              "name": "Fallback",
+              "path": "missing.scproj"
+            },
+            {
+              "lastOpened": 0,
+              "name": "Item 0",
+              "path": "item-0.scproj"
+            },
+            {
+              "lastOpened": 1,
+              "name": "Item 1",
+              "path": "item-1.scproj"
+            },
+            {
+              "lastOpened": 2,
+              "name": "Item 2",
+              "path": "item-2.scproj"
+            },
+            {
+              "lastOpened": 3,
+              "name": "Item 3",
+              "path": "item-3.scproj"
+            },
+            {
+              "lastOpened": 4,
+              "name": "Item 4",
+              "path": "item-4.scproj"
+            },
+            {
+              "lastOpened": 5,
+              "name": "Item 5",
+              "path": "item-5.scproj"
+            },
+            {
+              "lastOpened": 6,
+              "name": "Item 6",
+              "path": "item-6.scproj"
+            },
+            {
+              "lastOpened": 7,
+              "name": "Item 7",
+              "path": "item-7.scproj"
+            },
+            {
+              "lastOpened": 8,
+              "name": "Item 8",
+              "path": "item-8.scproj"
+            }
+          ],
+          "theme": "fixture-theme"
+        },
+        "returned": [
+          {
+            "lastOpened": 12,
+            "name": "Fallback",
+            "path": "missing.scproj"
+          },
+          {
+            "lastOpened": 0,
+            "name": "Item 0",
+            "path": "item-0.scproj"
+          },
+          {
+            "lastOpened": 1,
+            "name": "Item 1",
+            "path": "item-1.scproj"
+          },
+          {
+            "lastOpened": 2,
+            "name": "Item 2",
+            "path": "item-2.scproj"
+          },
+          {
+            "lastOpened": 3,
+            "name": "Item 3",
+            "path": "item-3.scproj"
+          },
+          {
+            "lastOpened": 4,
+            "name": "Item 4",
+            "path": "item-4.scproj"
+          },
+          {
+            "lastOpened": 5,
+            "name": "Item 5",
+            "path": "item-5.scproj"
+          },
+          {
+            "lastOpened": 6,
+            "name": "Item 6",
+            "path": "item-6.scproj"
+          },
+          {
+            "lastOpened": 7,
+            "name": "Item 7",
+            "path": "item-7.scproj"
+          },
+          {
+            "lastOpened": 8,
+            "name": "Item 8",
+            "path": "item-8.scproj"
+          }
+        ],
+        "step": 0,
+        "trace": [
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          }
+        ]
+      },
+      {
+        "fixture": "capacity-and-fallback",
+        "persisted": {
+          "detail": {
+            "levels": [
+              1,
+              3
+            ]
+          },
+          "recentProjects": [
+            {
+              "lastOpened": 13,
+              "name": "Again",
+              "path": "missing.scproj"
+            },
+            {
+              "lastOpened": 0,
+              "name": "Item 0",
+              "path": "item-0.scproj"
+            },
+            {
+              "lastOpened": 1,
+              "name": "Item 1",
+              "path": "item-1.scproj"
+            },
+            {
+              "lastOpened": 2,
+              "name": "Item 2",
+              "path": "item-2.scproj"
+            },
+            {
+              "lastOpened": 3,
+              "name": "Item 3",
+              "path": "item-3.scproj"
+            },
+            {
+              "lastOpened": 4,
+              "name": "Item 4",
+              "path": "item-4.scproj"
+            },
+            {
+              "lastOpened": 5,
+              "name": "Item 5",
+              "path": "item-5.scproj"
+            },
+            {
+              "lastOpened": 6,
+              "name": "Item 6",
+              "path": "item-6.scproj"
+            },
+            {
+              "lastOpened": 7,
+              "name": "Item 7",
+              "path": "item-7.scproj"
+            },
+            {
+              "lastOpened": 8,
+              "name": "Item 8",
+              "path": "item-8.scproj"
+            }
+          ],
+          "theme": "fixture-theme"
+        },
+        "returned": [
+          {
+            "lastOpened": 13,
+            "name": "Again",
+            "path": "missing.scproj"
+          },
+          {
+            "lastOpened": 0,
+            "name": "Item 0",
+            "path": "item-0.scproj"
+          },
+          {
+            "lastOpened": 1,
+            "name": "Item 1",
+            "path": "item-1.scproj"
+          },
+          {
+            "lastOpened": 2,
+            "name": "Item 2",
+            "path": "item-2.scproj"
+          },
+          {
+            "lastOpened": 3,
+            "name": "Item 3",
+            "path": "item-3.scproj"
+          },
+          {
+            "lastOpened": 4,
+            "name": "Item 4",
+            "path": "item-4.scproj"
+          },
+          {
+            "lastOpened": 5,
+            "name": "Item 5",
+            "path": "item-5.scproj"
+          },
+          {
+            "lastOpened": 6,
+            "name": "Item 6",
+            "path": "item-6.scproj"
+          },
+          {
+            "lastOpened": 7,
+            "name": "Item 7",
+            "path": "item-7.scproj"
+          },
+          {
+            "lastOpened": 8,
+            "name": "Item 8",
+            "path": "item-8.scproj"
+          }
+        ],
+        "step": 1,
+        "trace": [
+          {
+            "kind": "resolve",
+            "path": "missing.scproj"
+          },
+          {
+            "kind": "lock",
+            "path": "settings.json.lock"
+          }
+        ]
+      }
+    ]
+  }
+}

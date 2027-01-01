@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>软件行为空间 · Shadow 行为验收</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="33" height="33" viewBox="0 0 34 34" aria-hidden="true">
+          <path
+            d="M4,26 C16,26 12,8 22,8 H28 M4,8 C16,8 12,26 22,26 H28"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+          />
+          <circle cx="28" cy="8" r="4" />
+          <circle cx="28" cy="26" r="4" />
+          <circle cx="4" cy="26" r="3" />
+          <circle cx="4" cy="8" r="3" /></svg
+        ><b>SBS</b><span>软件行为空间</span>
+      </div>
+      <nav aria-label="研究视图">
+        <button id="toSym" aria-pressed="true">动作与同构</button
+        ><button id="toCheck" aria-pressed="false">设计与验收</button>
+        <button id="toOrders" aria-pressed="false">时序与反例</button>
+      </nav>
+    </header>
+    <main>
+      <section id="sym">
+        <div class="intro">
+          <div class="overline">SHADOW　 /　语义搜索　 ·　05 步组合</div>
+          <h1>换掉查询对象，行为还一样吗？</h1>
+          <p>改变任一步的对象，或改变验收关心的结果。下方两条历史都来自真实控制器的执行记录。</p>
+        </div>
+        <div class="controls">
+          <label
+            >验收时观察<select id="detail">
+              <option value="0">只看结果属于哪次查询</option>
+              <option value="1">同时看结果是否为空</option>
+            </select></label
+          >
+          <label
+            >控制器<select id="version5">
+              <option value="493">第 493 版</option>
+              <option value="353">第 353 版</option>
+            </select></label
+          >
+          <label
+            >任务时序<select id="timing5">
+              <option value="held">保持运行，等到服务窗口</option>
+              <option value="returned">先完成后台，暂不投递</option>
+            </select></label
+          >
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>动作组合</h2>
+            <button id="reset5" class="plain">还原示例</button>
+          </div>
+          <div class="sequence" id="sequence"></div>
+          <div id="relations" aria-live="polite"></div>
+        </div>
+        <div class="panel compare">
+          <div class="panel-head">
+            <h2>同一批 12,000 条真实流程</h2>
+            <span class="sub" id="orbitcaption"></span>
+          </div>
+          <div id="reduction"></div>
+          <p class="sub">
+            每种组合经过两种时序。重复出现的字母指同一个查询。A、B、C 有匹配，D
+            没有匹配。等待动作只在提交或清空之后可用。
+          </p>
+        </div>
+      </section>
+      <section id="contract" hidden>
+        <div class="intro">
+          <div class="overline">SHADOW　 /　语义搜索　 ·　外部契约</div>
+          <h1>先规定结果，再对照实现。</h1>
+          <p>同一段操作可以有不同的产品承诺。黑盒验收只读取公开结果，实现对照解释内部从哪一步开始分叉。</p>
+        </div>
+        <div class="controls">
+          <label
+            >重复提交的约束<select id="policy">
+              <option value="latest">以最后一次为准</option>
+              <option value="first">保留最初一次</option>
+              <option value="both">同时强制两种结果</option>
+              <option value="missing">没有规定</option>
+            </select></label
+          >
+          <label>版本<select id="version"></select></label>
+          <label
+            >任务时序<select id="timing">
+              <option value="held">保持运行，等到服务窗口</option>
+              <option value="returned">先完成后台，暂不投递</option>
+            </select></label
+          >
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>组合验收</h2>
+            <div class="chips">
+              <button id="black" aria-pressed="false">只看黑盒</button
+              ><button id="white" aria-pressed="true">对照实现</button>
+            </div>
+          </div>
+          <div class="choose" id="choices">
+            <button data-word="AB!">A → B → 等待</button><button data-word="ABA!">A → B → A → 等待</button
+            ><button data-word="AX!">A → 清空 → 等待</button
+            ><select id="words" aria-label="全部操作组合"></select>
+          </div>
+          <div id="trace" aria-live="polite"></div>
+          <div id="micro"></div>
+        </div>
+        <div class="panel" id="overview"></div>
+      </section>
+      <section id="orders" hidden>
+        <div class="intro">
+          <div class="overline">SHADOW　 /　语义搜索　 ·　约束求解</div>
+          <h1>两个极端都通过，中间呢？</h1>
+          <p>设定三次操作，每一步可以先放行后台，也可以暂时保持。最后统一投递回调，验收最新一次请求。</p>
+        </div>
+        <div class="controls">
+          <label>操作序列<select id="mixedWord"></select></label>
+          <label
+            >控制器<select id="mixedVersion">
+              <option value="353">第 353 版</option>
+              <option value="493">第 493 版</option>
+            </select></label
+          >
+          <label
+            >约束中包含的公开读数<select id="scope">
+              <option value="strong">完成状态、结果及查询名</option>
+              <option value="weak">暂时去掉查询名</option>
+            </select></label
+          >
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2 id="mixCaption" aria-live="polite"></h2>
+            <button class="plain" id="unlock">放开全部时序</button>
+          </div>
+          <div id="locks" class="locks"></div>
+          <table class="timings">
+            <thead>
+              <tr>
+                <th>第一步</th>
+                <th>第二步</th>
+                <th>第三步</th>
+                <th>实测</th>
+                <th>逻辑判定</th>
+              </tr>
+            </thead>
+            <tbody id="mixRows"></tbody>
+          </table>
+          <p id="explain" aria-live="polite"></p>
+        </div>
+        <div class="panel">
+          <h2>黑盒如何学会预测</h2>
+          <p id="mixLearning"></p>
+        </div>
+      </section>
+      <footer>
+        离线实测　·　Shadow 历史 QML 后端控制器　/　真实 Qt 线程与事件，固定排名服务夹具。<br />通过结论限当前观察与工作负载。界面中的等待是固定服务窗口，不表示真实时间保证。
+      </footer>
+    </main>
+  </body>
+</html>

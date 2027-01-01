@@ -1,0 +1,110 @@
+{
+  "kind": "proved",
+  "target": "Replay.lean / extracted + allocate",
+  "claims": [
+    "one_step",
+    "invariant",
+    "no_replay",
+    "later",
+    "fresh",
+    "barrier_sound",
+    "accepted_iff",
+    "allocation",
+    "supply_bound",
+    "session_no_replay"
+  ],
+  "premises": [
+    "empty points",
+    "allow_empty",
+    "serialized transitions",
+    "no new issue of the watched pair while idle for no_replay",
+    "strict generation headroom for barrier_sound",
+    "one linearized counter in issue order with no reset for session_no_replay"
+  ],
+  "toolchain": "+leanprover/lean4:v4.37.1",
+  "sha256": "d9b3c94f402a6fafd8c73be4786c72e9bb0357765adb016b8a04a780207ec913",
+  "generated": "af49cd3bc185acddb85b46fa08868f60f702d2ec4cee87cb62fee925e08fce53",
+  "allocator": "2724493389f44aa813153e164f69ba47a545a840ca14255b44ef823a58ca2796",
+  "projection": {
+    "sha256": "9cbbf3659a0d185c5a8f7cecb30bf3cd94d33d800274c0f9628414980aeb44a4",
+    "claims": [
+      "path_projection",
+      "can_projection",
+      "must_projection",
+      "reuse"
+    ],
+    "premises": [
+      "deterministic partial actions",
+      "exact step projection including illegality",
+      "surjective action map",
+      "postcondition factors through the state map"
+    ]
+  },
+  "negative": {
+    "mutation": "55b26728ba674e93778d9b111ea29894f3195a4bdd8d03eda2798fe1933623e5",
+    "one_step": "rejected",
+    "wrongIssuer": "978445cda3b1f20b01e2a956fa9e2a0692aa35518290efd3c6ff8fc5eb0dfe5a",
+    "allocation": "rejected"
+  },
+  "axioms": {
+    "one_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "no_replay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "later": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "fresh": [
+      "propext",
+      "Classical.choice"
+    ],
+    "barrier_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "accepted_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "supply_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "session_no_replay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "path_projection": [],
+    "can_projection": [
+      "propext"
+    ],
+    "must_projection": [
+      "propext"
+    ],
+    "reuse": [
+      "propext"
+    ]
+  }
+}

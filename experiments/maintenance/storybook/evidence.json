@@ -1,0 +1,2769 @@
+{
+  "format": "sbs.storybook-maintenance/1",
+  "typescript": "6.0.3",
+  "fixtures": [
+    {
+      "id": "more-than-three-run",
+      "mode": "exact",
+      "initial": "R0",
+      "steps": [
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R1"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R2"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R3"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R4"
+        },
+        {
+          "return": "synthetic-result"
+        }
+      ]
+    },
+    {
+      "id": "more-than-three-prepare",
+      "mode": "exact",
+      "initial": "R0",
+      "steps": [
+        {
+          "prepareError": "STALE_PROJECT_STATE",
+          "next": "R1"
+        },
+        {
+          "prepareError": "STALE_PROJECT_STATE",
+          "next": "R2"
+        },
+        {
+          "prepareError": "STALE_PROJECT_STATE",
+          "next": "R3"
+        },
+        {
+          "prepareError": "STALE_PROJECT_STATE",
+          "next": "R4"
+        },
+        {
+          "return": "synthetic-result"
+        }
+      ]
+    },
+    {
+      "id": "stall-run",
+      "mode": "exact",
+      "initial": "R0",
+      "steps": [
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        }
+      ]
+    },
+    {
+      "id": "stall-prepare",
+      "mode": "exact",
+      "initial": "R0",
+      "steps": [
+        {
+          "prepareError": "STALE_PROJECT_STATE"
+        },
+        {
+          "prepareError": "STALE_PROJECT_STATE"
+        },
+        {
+          "prepareError": "STALE_PROJECT_STATE"
+        }
+      ]
+    },
+    {
+      "id": "repeat-then-reread-moves",
+      "mode": "exact",
+      "initial": "R0",
+      "steps": [
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R1"
+        },
+        {
+          "return": "synthetic-result"
+        }
+      ]
+    },
+    {
+      "id": "non-stale-run",
+      "mode": "exact",
+      "initial": "R0",
+      "steps": [
+        {
+          "runError": "SYNTHETIC_ERROR"
+        },
+        {
+          "return": "synthetic-result"
+        }
+      ]
+    },
+    {
+      "id": "non-stale-prepare",
+      "mode": "exact",
+      "initial": "R0",
+      "steps": [
+        {
+          "prepareError": "SYNTHETIC_ERROR"
+        },
+        {
+          "return": "synthetic-result"
+        }
+      ]
+    },
+    {
+      "id": "exact-detects-fresh-mismatch",
+      "mode": "exact",
+      "initial": "R0",
+      "steps": [
+        {
+          "fresh": "R1"
+        },
+        {
+          "return": "synthetic-result"
+        }
+      ]
+    },
+    {
+      "id": "latest-fresh-attempt-identity",
+      "mode": "latest",
+      "initial": "R0",
+      "steps": [
+        {
+          "fresh": "R1",
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R2"
+        },
+        {
+          "fresh": "R1",
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "return": "synthetic-result"
+        }
+      ]
+    },
+    {
+      "id": "staircase-0",
+      "mode": "exact",
+      "initial": "R0",
+      "steps": [
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        }
+      ]
+    },
+    {
+      "id": "staircase-1",
+      "mode": "exact",
+      "initial": "R0",
+      "steps": [
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R1"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        }
+      ]
+    },
+    {
+      "id": "staircase-2",
+      "mode": "exact",
+      "initial": "R0",
+      "steps": [
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R1"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R2"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        }
+      ]
+    },
+    {
+      "id": "staircase-3",
+      "mode": "exact",
+      "initial": "R0",
+      "steps": [
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R1"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R2"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R3"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        }
+      ]
+    },
+    {
+      "id": "staircase-4",
+      "mode": "exact",
+      "initial": "R0",
+      "steps": [
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R1"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R2"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R3"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R4"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        }
+      ]
+    },
+    {
+      "id": "staircase-5",
+      "mode": "exact",
+      "initial": "R0",
+      "steps": [
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R1"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R2"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R3"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R4"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R5"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        }
+      ]
+    },
+    {
+      "id": "staircase-6",
+      "mode": "exact",
+      "initial": "R0",
+      "steps": [
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R1"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R2"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R3"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R4"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R5"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE",
+          "next": "R6"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        },
+        {
+          "runError": "STALE_PROJECT_STATE"
+        }
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "revision": "2573feed405ddf2a64268d3e763d83d8ebccff4b",
+      "fileHash": "fdaa8bf84c4377b1ac8a61c38afdea266354ed75d5fb2d14a145fb7aae4486c3",
+      "helperHash": "d0ae5bb671394b4f7beafe2f2a8fb704d82b9057e78c4fea74f6482246b35d16",
+      "facts": {
+        "hasAttemptCap": {
+          "value": true,
+          "line": 510,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "requiresSameRejected": {
+          "value": false,
+          "line": 521,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "requiresSameReread": {
+          "value": false,
+          "line": 521,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "rejectsNonStale": {
+          "value": true,
+          "line": 521,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "hasExactFreshGuard": {
+          "value": true,
+          "line": 518,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "recordsFreshAttempt": {
+          "value": false,
+          "line": 519,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "clientTransferAdmissionGuard": {
+          "value": false,
+          "line": 296,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "outer"
+        }
+      },
+      "compiled": "691e52bf2e7ca631b925e0d9a93aee98119d0b8c228a2ec03cbde72a4d7460b6",
+      "outputs": [
+        {
+          "id": "more-than-three-run",
+          "reads": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2"
+          ],
+          "prepares": [
+            "R0",
+            "R1",
+            "R2"
+          ],
+          "runs": [
+            "R0",
+            "R1",
+            "R2"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "more-than-three-prepare",
+          "reads": [
+            "R0",
+            "R1",
+            "R2"
+          ],
+          "prepares": [
+            "R0",
+            "R1",
+            "R2"
+          ],
+          "runs": [],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "stall-run",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "stall-prepare",
+          "reads": [
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "runs": [],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "repeat-then-reread-moves",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "return",
+            "value": "synthetic-result"
+          }
+        },
+        {
+          "id": "non-stale-run",
+          "reads": [
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0"
+          ],
+          "runs": [
+            "R0"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "SYNTHETIC_ERROR"
+          }
+        },
+        {
+          "id": "non-stale-prepare",
+          "reads": [
+            "R0"
+          ],
+          "prepares": [
+            "R0"
+          ],
+          "runs": [],
+          "outcome": {
+            "kind": "throw",
+            "value": "SYNTHETIC_ERROR"
+          }
+        },
+        {
+          "id": "exact-detects-fresh-mismatch",
+          "reads": [
+            "R0",
+            "R1",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R1"
+          ],
+          "runs": [
+            "R1"
+          ],
+          "outcome": {
+            "kind": "return",
+            "value": "synthetic-result"
+          }
+        },
+        {
+          "id": "latest-fresh-attempt-identity",
+          "reads": [
+            "R0",
+            "R1",
+            "R2",
+            "R1",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            null,
+            null,
+            null
+          ],
+          "runs": [
+            "R1",
+            "R1",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "return",
+            "value": "synthetic-result"
+          }
+        },
+        {
+          "id": "staircase-0",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-1",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-2",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-3",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-4",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-5",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-6",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        }
+      ]
+    },
+    {
+      "revision": "a4fc6adcb320452d37883a39f4bc307095432613",
+      "fileHash": "8b630e595e573b42cc19b583ad8098578bc44a2ff3495a4274812c5575919ef7",
+      "helperHash": "ebddc64d31c9c39d9553cbe27962aeffe7524b4a785931239b411c796c086ba2",
+      "facts": {
+        "hasAttemptCap": {
+          "value": false,
+          "line": 512,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "requiresSameRejected": {
+          "value": true,
+          "line": 527,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "requiresSameReread": {
+          "value": true,
+          "line": 527,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "rejectsNonStale": {
+          "value": true,
+          "line": 525,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "hasExactFreshGuard": {
+          "value": true,
+          "line": 521,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "recordsFreshAttempt": {
+          "value": true,
+          "line": 522,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "clientTransferAdmissionGuard": {
+          "value": false,
+          "line": 296,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "outer"
+        }
+      },
+      "compiled": "d01fac70a8ebe60c82e8bb914597f05fb79c18d32e40e516ac993ce3f45c25fb",
+      "outputs": [
+        {
+          "id": "more-than-three-run",
+          "reads": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4"
+          ],
+          "prepares": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "runs": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "outcome": {
+            "kind": "return",
+            "value": "synthetic-result"
+          }
+        },
+        {
+          "id": "more-than-three-prepare",
+          "reads": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R4"
+          ],
+          "prepares": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "runs": [
+            "R4"
+          ],
+          "outcome": {
+            "kind": "return",
+            "value": "synthetic-result"
+          }
+        },
+        {
+          "id": "stall-run",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0",
+            "R0"
+          ],
+          "runs": [
+            "R0",
+            "R0"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "stall-prepare",
+          "reads": [
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0",
+            "R0"
+          ],
+          "runs": [],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "repeat-then-reread-moves",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "return",
+            "value": "synthetic-result"
+          }
+        },
+        {
+          "id": "non-stale-run",
+          "reads": [
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0"
+          ],
+          "runs": [
+            "R0"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "SYNTHETIC_ERROR"
+          }
+        },
+        {
+          "id": "non-stale-prepare",
+          "reads": [
+            "R0"
+          ],
+          "prepares": [
+            "R0"
+          ],
+          "runs": [],
+          "outcome": {
+            "kind": "throw",
+            "value": "SYNTHETIC_ERROR"
+          }
+        },
+        {
+          "id": "exact-detects-fresh-mismatch",
+          "reads": [
+            "R0",
+            "R1",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R1"
+          ],
+          "runs": [
+            "R1"
+          ],
+          "outcome": {
+            "kind": "return",
+            "value": "synthetic-result"
+          }
+        },
+        {
+          "id": "latest-fresh-attempt-identity",
+          "reads": [
+            "R0",
+            "R1",
+            "R2",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            null,
+            null
+          ],
+          "runs": [
+            "R1",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-0",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0",
+            "R0"
+          ],
+          "runs": [
+            "R0",
+            "R0"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-1",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-2",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-3",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R3"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-4",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R4"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-5",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R5",
+            "R5",
+            "R5",
+            "R5",
+            "R5",
+            "R5"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R5",
+            "R5"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R5",
+            "R5"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-6",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R5",
+            "R5",
+            "R5",
+            "R5",
+            "R5",
+            "R6",
+            "R6",
+            "R6",
+            "R6",
+            "R6",
+            "R6"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R5",
+            "R5",
+            "R6",
+            "R6"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R5",
+            "R5",
+            "R6",
+            "R6"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        }
+      ]
+    },
+    {
+      "revision": "90b1343e167b96ff1c4eb91e334d61fb61659d9e",
+      "fileHash": "c9d93aa7c5fb32ca10fa59034d977f6964ad77ceee0ac772d58ddc5994fa1e50",
+      "helperHash": "ebddc64d31c9c39d9553cbe27962aeffe7524b4a785931239b411c796c086ba2",
+      "facts": {
+        "hasAttemptCap": {
+          "value": false,
+          "line": 532,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "requiresSameRejected": {
+          "value": true,
+          "line": 547,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "requiresSameReread": {
+          "value": true,
+          "line": 547,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "rejectsNonStale": {
+          "value": true,
+          "line": 545,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "hasExactFreshGuard": {
+          "value": true,
+          "line": 541,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "recordsFreshAttempt": {
+          "value": true,
+          "line": 542,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "clientTransferAdmissionGuard": {
+          "value": true,
+          "line": 323,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "outer"
+        }
+      },
+      "compiled": "d01fac70a8ebe60c82e8bb914597f05fb79c18d32e40e516ac993ce3f45c25fb",
+      "outputs": [
+        {
+          "id": "more-than-three-run",
+          "reads": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4"
+          ],
+          "prepares": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "runs": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "outcome": {
+            "kind": "return",
+            "value": "synthetic-result"
+          }
+        },
+        {
+          "id": "more-than-three-prepare",
+          "reads": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R4"
+          ],
+          "prepares": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "runs": [
+            "R4"
+          ],
+          "outcome": {
+            "kind": "return",
+            "value": "synthetic-result"
+          }
+        },
+        {
+          "id": "stall-run",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0",
+            "R0"
+          ],
+          "runs": [
+            "R0",
+            "R0"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "stall-prepare",
+          "reads": [
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0",
+            "R0"
+          ],
+          "runs": [],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "repeat-then-reread-moves",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "return",
+            "value": "synthetic-result"
+          }
+        },
+        {
+          "id": "non-stale-run",
+          "reads": [
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0"
+          ],
+          "runs": [
+            "R0"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "SYNTHETIC_ERROR"
+          }
+        },
+        {
+          "id": "non-stale-prepare",
+          "reads": [
+            "R0"
+          ],
+          "prepares": [
+            "R0"
+          ],
+          "runs": [],
+          "outcome": {
+            "kind": "throw",
+            "value": "SYNTHETIC_ERROR"
+          }
+        },
+        {
+          "id": "exact-detects-fresh-mismatch",
+          "reads": [
+            "R0",
+            "R1",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R1"
+          ],
+          "runs": [
+            "R1"
+          ],
+          "outcome": {
+            "kind": "return",
+            "value": "synthetic-result"
+          }
+        },
+        {
+          "id": "latest-fresh-attempt-identity",
+          "reads": [
+            "R0",
+            "R1",
+            "R2",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            null,
+            null
+          ],
+          "runs": [
+            "R1",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-0",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0",
+            "R0"
+          ],
+          "runs": [
+            "R0",
+            "R0"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-1",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-2",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-3",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R3"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-4",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R4"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-5",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R5",
+            "R5",
+            "R5",
+            "R5",
+            "R5",
+            "R5"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R5",
+            "R5"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R5",
+            "R5"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-6",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R5",
+            "R5",
+            "R5",
+            "R5",
+            "R5",
+            "R6",
+            "R6",
+            "R6",
+            "R6",
+            "R6",
+            "R6"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R5",
+            "R5",
+            "R6",
+            "R6"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R5",
+            "R5",
+            "R6",
+            "R6"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        }
+      ]
+    },
+    {
+      "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+      "fileHash": "c9d93aa7c5fb32ca10fa59034d977f6964ad77ceee0ac772d58ddc5994fa1e50",
+      "helperHash": "ebddc64d31c9c39d9553cbe27962aeffe7524b4a785931239b411c796c086ba2",
+      "facts": {
+        "hasAttemptCap": {
+          "value": false,
+          "line": 532,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "requiresSameRejected": {
+          "value": true,
+          "line": 547,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "requiresSameReread": {
+          "value": true,
+          "line": 547,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "rejectsNonStale": {
+          "value": true,
+          "line": 545,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "hasExactFreshGuard": {
+          "value": true,
+          "line": 541,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "recordsFreshAttempt": {
+          "value": true,
+          "line": 542,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "helper"
+        },
+        "clientTransferAdmissionGuard": {
+          "value": true,
+          "line": 323,
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "scope": "outer"
+        }
+      },
+      "compiled": "d01fac70a8ebe60c82e8bb914597f05fb79c18d32e40e516ac993ce3f45c25fb",
+      "outputs": [
+        {
+          "id": "more-than-three-run",
+          "reads": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4"
+          ],
+          "prepares": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "runs": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "outcome": {
+            "kind": "return",
+            "value": "synthetic-result"
+          }
+        },
+        {
+          "id": "more-than-three-prepare",
+          "reads": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R4"
+          ],
+          "prepares": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "runs": [
+            "R4"
+          ],
+          "outcome": {
+            "kind": "return",
+            "value": "synthetic-result"
+          }
+        },
+        {
+          "id": "stall-run",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0",
+            "R0"
+          ],
+          "runs": [
+            "R0",
+            "R0"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "stall-prepare",
+          "reads": [
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0",
+            "R0"
+          ],
+          "runs": [],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "repeat-then-reread-moves",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "return",
+            "value": "synthetic-result"
+          }
+        },
+        {
+          "id": "non-stale-run",
+          "reads": [
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0"
+          ],
+          "runs": [
+            "R0"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "SYNTHETIC_ERROR"
+          }
+        },
+        {
+          "id": "non-stale-prepare",
+          "reads": [
+            "R0"
+          ],
+          "prepares": [
+            "R0"
+          ],
+          "runs": [],
+          "outcome": {
+            "kind": "throw",
+            "value": "SYNTHETIC_ERROR"
+          }
+        },
+        {
+          "id": "exact-detects-fresh-mismatch",
+          "reads": [
+            "R0",
+            "R1",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R1"
+          ],
+          "runs": [
+            "R1"
+          ],
+          "outcome": {
+            "kind": "return",
+            "value": "synthetic-result"
+          }
+        },
+        {
+          "id": "latest-fresh-attempt-identity",
+          "reads": [
+            "R0",
+            "R1",
+            "R2",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            null,
+            null
+          ],
+          "runs": [
+            "R1",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-0",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R0"
+          ],
+          "prepares": [
+            "R0",
+            "R0"
+          ],
+          "runs": [
+            "R0",
+            "R0"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-1",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-2",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-3",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R3"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-4",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R4"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-5",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R5",
+            "R5",
+            "R5",
+            "R5",
+            "R5",
+            "R5"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R5",
+            "R5"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R5",
+            "R5"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        },
+        {
+          "id": "staircase-6",
+          "reads": [
+            "R0",
+            "R0",
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R4",
+            "R5",
+            "R5",
+            "R5",
+            "R5",
+            "R5",
+            "R6",
+            "R6",
+            "R6",
+            "R6",
+            "R6",
+            "R6"
+          ],
+          "prepares": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R5",
+            "R5",
+            "R6",
+            "R6"
+          ],
+          "runs": [
+            "R0",
+            "R0",
+            "R1",
+            "R1",
+            "R2",
+            "R2",
+            "R3",
+            "R3",
+            "R4",
+            "R4",
+            "R5",
+            "R5",
+            "R6",
+            "R6"
+          ],
+          "outcome": {
+            "kind": "throw",
+            "value": "STALE_PROJECT_STATE"
+          }
+        }
+      ]
+    }
+  ],
+  "control": {
+    "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+    "fileHash": "d9f949fc4e92d40202dfc46bc24ffbda484cf044cdff0588733f0ea140963d54",
+    "helperHash": "8dcc3d4ccfb61cf576091ffa1dbc70bf9f6a7a63d6b532be86136a84695222ea",
+    "facts": {
+      "hasAttemptCap": {
+        "value": false,
+        "line": 532,
+        "file": "app/src/components/studio/useIllustrationQueue.ts",
+        "scope": "helper"
+      },
+      "requiresSameRejected": {
+        "value": true,
+        "line": 547,
+        "file": "app/src/components/studio/useIllustrationQueue.ts",
+        "scope": "helper"
+      },
+      "requiresSameReread": {
+        "value": false,
+        "line": 547,
+        "file": "app/src/components/studio/useIllustrationQueue.ts",
+        "scope": "helper"
+      },
+      "rejectsNonStale": {
+        "value": true,
+        "line": 545,
+        "file": "app/src/components/studio/useIllustrationQueue.ts",
+        "scope": "helper"
+      },
+      "hasExactFreshGuard": {
+        "value": true,
+        "line": 541,
+        "file": "app/src/components/studio/useIllustrationQueue.ts",
+        "scope": "helper"
+      },
+      "recordsFreshAttempt": {
+        "value": true,
+        "line": 542,
+        "file": "app/src/components/studio/useIllustrationQueue.ts",
+        "scope": "helper"
+      },
+      "clientTransferAdmissionGuard": {
+        "value": true,
+        "line": 323,
+        "file": "app/src/components/studio/useIllustrationQueue.ts",
+        "scope": "outer"
+      }
+    },
+    "compiled": "ab72a7171c7414a744a6d4fa078fe99ce6b712ab7d6f90b6158d88968f834ad5",
+    "outputs": [
+      {
+        "id": "repeat-then-reread-moves",
+        "reads": [
+          "R0",
+          "R0",
+          "R0",
+          "R0"
+        ],
+        "prepares": [
+          "R0",
+          "R0"
+        ],
+        "runs": [
+          "R0",
+          "R0"
+        ],
+        "outcome": {
+          "kind": "throw",
+          "value": "STALE_PROJECT_STATE"
+        }
+      },
+      {
+        "id": "staircase-0",
+        "reads": [
+          "R0",
+          "R0",
+          "R0",
+          "R0"
+        ],
+        "prepares": [
+          "R0",
+          "R0"
+        ],
+        "runs": [
+          "R0",
+          "R0"
+        ],
+        "outcome": {
+          "kind": "throw",
+          "value": "STALE_PROJECT_STATE"
+        }
+      },
+      {
+        "id": "staircase-1",
+        "reads": [
+          "R0",
+          "R0",
+          "R0",
+          "R0"
+        ],
+        "prepares": [
+          "R0",
+          "R0"
+        ],
+        "runs": [
+          "R0",
+          "R0"
+        ],
+        "outcome": {
+          "kind": "throw",
+          "value": "STALE_PROJECT_STATE"
+        }
+      },
+      {
+        "id": "staircase-2",
+        "reads": [
+          "R0",
+          "R0",
+          "R0",
+          "R0"
+        ],
+        "prepares": [
+          "R0",
+          "R0"
+        ],
+        "runs": [
+          "R0",
+          "R0"
+        ],
+        "outcome": {
+          "kind": "throw",
+          "value": "STALE_PROJECT_STATE"
+        }
+      }
+    ]
+  },
+  "upstream": {
+    "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+    "path": "app/src/components/studio/useIllustrationQueueRecovery.test.ts",
+    "sha256": "9ae5ac87b0a9f3752a854897b7d773a1c05e73a2ca5b4592142ce58f579fe18e",
+    "tests": [
+      {
+        "title": "keeps retrying stale admission when parallel saves arrive at admission",
+        "status": "passed"
+      },
+      {
+        "title": "keeps retrying stale admission when parallel saves arrive during synchronization",
+        "status": "passed"
+      },
+      {
+        "title": "stops retrying artwork admission when the revision stalls",
+        "status": "passed"
+      }
+    ],
+    "mode": "mocked-node"
+  }
+}

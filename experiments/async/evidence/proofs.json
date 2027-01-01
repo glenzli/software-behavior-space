@@ -1,0 +1,574 @@
+{
+  "clash": {
+    "policy": "both",
+    "script": "AB",
+    "diagnosis": "design-conflict",
+    "base": {
+      "kind": "unsat",
+      "core": [
+        "1.submit",
+        "2.replace",
+        "2.keep"
+      ],
+      "reachable": [
+        [
+          "idle"
+        ],
+        [
+          "wait.A"
+        ],
+        []
+      ],
+      "deletions": [
+        {
+          "id": "1.submit",
+          "witness": [
+            "idle",
+            "idle",
+            "idle"
+          ]
+        },
+        {
+          "id": "2.replace",
+          "witness": [
+            "idle",
+            "wait.A",
+            "wait.A"
+          ]
+        },
+        {
+          "id": "2.keep",
+          "witness": [
+            "idle",
+            "wait.A",
+            "wait.B"
+          ]
+        }
+      ]
+    },
+    "observed": {
+      "kind": "unsat",
+      "core": [
+        "1.submit",
+        "2.replace",
+        "2.keep"
+      ],
+      "reachable": [
+        [
+          "idle"
+        ],
+        [
+          "wait.A"
+        ],
+        []
+      ],
+      "deletions": [
+        {
+          "id": "1.submit",
+          "witness": [
+            "idle",
+            "idle",
+            "idle"
+          ]
+        },
+        {
+          "id": "2.replace",
+          "witness": [
+            "idle",
+            "wait.A",
+            "wait.A"
+          ]
+        },
+        {
+          "id": "2.keep",
+          "witness": [
+            "idle",
+            "wait.A",
+            "wait.B"
+          ]
+        }
+      ]
+    }
+  },
+  "weaker": {
+    "policy": "latest",
+    "script": "AB!",
+    "diagnosis": "compatible",
+    "base": {
+      "kind": "sat",
+      "witness": [
+        "idle",
+        "wait.A",
+        "wait.B",
+        "show.B"
+      ]
+    },
+    "observed": {
+      "kind": "sat",
+      "witness": [
+        "idle",
+        "wait.A",
+        "wait.B",
+        "show.B"
+      ]
+    }
+  },
+  "restored": {
+    "policy": "latest",
+    "script": "AB!",
+    "diagnosis": "incompatible",
+    "base": {
+      "kind": "sat",
+      "witness": [
+        "idle",
+        "wait.A",
+        "wait.B",
+        "show.B"
+      ]
+    },
+    "observed": {
+      "kind": "unsat",
+      "core": [
+        "2.submit",
+        "2.replace",
+        "3.complete",
+        "3.observed.query"
+      ],
+      "reachable": [
+        [
+          "idle"
+        ],
+        [
+          "idle",
+          "clearing",
+          "wait.A",
+          "show.A",
+          "wait.B",
+          "show.B",
+          "wait.C",
+          "show.C",
+          "wait.D",
+          "show.D"
+        ],
+        [
+          "wait.B"
+        ],
+        []
+      ],
+      "deletions": [
+        {
+          "id": "2.submit",
+          "witness": [
+            "idle",
+            "idle",
+            "wait.A",
+            "show.A"
+          ]
+        },
+        {
+          "id": "2.replace",
+          "witness": [
+            "idle",
+            "wait.A",
+            "wait.A",
+            "show.A"
+          ]
+        },
+        {
+          "id": "3.complete",
+          "witness": [
+            "idle",
+            "idle",
+            "wait.B",
+            "show.A"
+          ]
+        },
+        {
+          "id": "3.observed.query",
+          "witness": [
+            "idle",
+            "idle",
+            "wait.B",
+            "show.B"
+          ]
+        }
+      ]
+    }
+  },
+  "source": {
+    "script": "AB!",
+    "schedule": "held",
+    "samples": [
+      {
+        "busy": false,
+        "results": false,
+        "query": ""
+      },
+      {
+        "busy": true,
+        "results": false,
+        "query": ""
+      },
+      {
+        "busy": true,
+        "results": false,
+        "query": ""
+      },
+      {
+        "busy": false,
+        "results": true,
+        "query": "A"
+      }
+    ]
+  },
+  "versions": {
+    "352": {
+      "certificate": {
+        "kind": "counterexample",
+        "schedule": "held",
+        "script": "AB!"
+      },
+      "timing": 96,
+      "hidden": 32
+    },
+    "353": {
+      "certificate": {
+        "kind": "counterexample",
+        "schedule": "held",
+        "script": "AB!"
+      },
+      "timing": 96,
+      "hidden": 32
+    },
+    "493": {
+      "certificate": {
+        "kind": "invariant",
+        "pairs": [
+          [
+            "held",
+            "idle",
+            "idle"
+          ],
+          [
+            "returned",
+            "idle",
+            "idle"
+          ],
+          [
+            "held",
+            "wait.A",
+            "wait.A"
+          ],
+          [
+            "held",
+            "wait.B",
+            "wait.B"
+          ],
+          [
+            "held",
+            "wait.C",
+            "wait.C"
+          ],
+          [
+            "held",
+            "wait.D",
+            "wait.D"
+          ],
+          [
+            "held",
+            "clearing",
+            "clearing"
+          ],
+          [
+            "returned",
+            "wait.A",
+            "wait.A"
+          ],
+          [
+            "returned",
+            "wait.B",
+            "wait.B"
+          ],
+          [
+            "returned",
+            "wait.C",
+            "wait.C"
+          ],
+          [
+            "returned",
+            "wait.D",
+            "wait.D"
+          ],
+          [
+            "returned",
+            "clearing",
+            "clearing"
+          ],
+          [
+            "held",
+            "show.A",
+            "show.A"
+          ],
+          [
+            "held",
+            "show.B",
+            "show.B"
+          ],
+          [
+            "held",
+            "show.C",
+            "show.C"
+          ],
+          [
+            "held",
+            "show.D",
+            "show.D"
+          ],
+          [
+            "returned",
+            "show.A",
+            "show.A"
+          ],
+          [
+            "returned",
+            "show.B",
+            "show.B"
+          ],
+          [
+            "returned",
+            "show.C",
+            "show.C"
+          ],
+          [
+            "returned",
+            "show.D",
+            "show.D"
+          ]
+        ],
+        "tests": 110
+      },
+      "timing": 0,
+      "hidden": 0
+    },
+    "559": {
+      "certificate": {
+        "kind": "invariant",
+        "pairs": [
+          [
+            "held",
+            "idle",
+            "idle"
+          ],
+          [
+            "returned",
+            "idle",
+            "idle"
+          ],
+          [
+            "held",
+            "wait.A",
+            "wait.A"
+          ],
+          [
+            "held",
+            "wait.B",
+            "wait.B"
+          ],
+          [
+            "held",
+            "wait.C",
+            "wait.C"
+          ],
+          [
+            "held",
+            "wait.D",
+            "wait.D"
+          ],
+          [
+            "held",
+            "clearing",
+            "clearing"
+          ],
+          [
+            "returned",
+            "wait.A",
+            "wait.A"
+          ],
+          [
+            "returned",
+            "wait.B",
+            "wait.B"
+          ],
+          [
+            "returned",
+            "wait.C",
+            "wait.C"
+          ],
+          [
+            "returned",
+            "wait.D",
+            "wait.D"
+          ],
+          [
+            "returned",
+            "clearing",
+            "clearing"
+          ],
+          [
+            "held",
+            "show.A",
+            "show.A"
+          ],
+          [
+            "held",
+            "show.B",
+            "show.B"
+          ],
+          [
+            "held",
+            "show.C",
+            "show.C"
+          ],
+          [
+            "held",
+            "show.D",
+            "show.D"
+          ],
+          [
+            "returned",
+            "show.A",
+            "show.A"
+          ],
+          [
+            "returned",
+            "show.B",
+            "show.B"
+          ],
+          [
+            "returned",
+            "show.C",
+            "show.C"
+          ],
+          [
+            "returned",
+            "show.D",
+            "show.D"
+          ]
+        ],
+        "tests": 110
+      },
+      "timing": 0,
+      "hidden": 0
+    },
+    "651": {
+      "certificate": {
+        "kind": "invariant",
+        "pairs": [
+          [
+            "held",
+            "idle",
+            "idle"
+          ],
+          [
+            "returned",
+            "idle",
+            "idle"
+          ],
+          [
+            "held",
+            "wait.A",
+            "wait.A"
+          ],
+          [
+            "held",
+            "wait.B",
+            "wait.B"
+          ],
+          [
+            "held",
+            "wait.C",
+            "wait.C"
+          ],
+          [
+            "held",
+            "wait.D",
+            "wait.D"
+          ],
+          [
+            "held",
+            "clearing",
+            "clearing"
+          ],
+          [
+            "returned",
+            "wait.A",
+            "wait.A"
+          ],
+          [
+            "returned",
+            "wait.B",
+            "wait.B"
+          ],
+          [
+            "returned",
+            "wait.C",
+            "wait.C"
+          ],
+          [
+            "returned",
+            "wait.D",
+            "wait.D"
+          ],
+          [
+            "returned",
+            "clearing",
+            "clearing"
+          ],
+          [
+            "held",
+            "show.A",
+            "show.A"
+          ],
+          [
+            "held",
+            "show.B",
+            "show.B"
+          ],
+          [
+            "held",
+            "show.C",
+            "show.C"
+          ],
+          [
+            "held",
+            "show.D",
+            "show.D"
+          ],
+          [
+            "returned",
+            "show.A",
+            "show.A"
+          ],
+          [
+            "returned",
+            "show.B",
+            "show.B"
+          ],
+          [
+            "returned",
+            "show.C",
+            "show.C"
+          ],
+          [
+            "returned",
+            "show.D",
+            "show.D"
+          ]
+        ],
+        "tests": 110
+      },
+      "timing": 0,
+      "hidden": 0
+    }
+  }
+}

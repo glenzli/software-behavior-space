@@ -1,0 +1,2667 @@
+{
+  "format": "sbs.retry-catalog-plan/1",
+  "extraction": {
+    "versions": {
+      "rebase": {
+        "shape": "rebase",
+        "order": [
+          "prepare",
+          "commit",
+          "readback"
+        ],
+        "hasRebase": true,
+        "bound": 8,
+        "boundLine": 720,
+        "prepare": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "line": 551
+        },
+        "commit": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "line": 554
+        },
+        "mismatch": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "line": 560
+        },
+        "retarget": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "line": 572
+        },
+        "readback": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "line": 582
+        },
+        "entry": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "line": 442
+        },
+        "source": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "revision": "552e5dcbad5be8a3a7a49df831443e82a7e11814",
+          "blob": "00cfd2c9bd799adb817cff442b42f9356dce48ba",
+          "sha256": "c8023205d339c36be1aad29f5354d064c621009e86f3c5da23966c762e5df2bc"
+        },
+        "catalog": {
+          "file": "crates/shadow-catalog/src/recipe.rs",
+          "revision": "552e5dcbad5be8a3a7a49df831443e82a7e11814",
+          "blob": "1e0d178949e3f54131c6900ed80690601fd535f6",
+          "sha256": "6bf07b7240951f4632a27f75563f1e274b03a00a0a386ae2274f25859f0e5a20"
+        }
+      },
+      "strict": {
+        "shape": "strict",
+        "order": [
+          "prepare",
+          "commit",
+          "readback"
+        ],
+        "hasRebase": false,
+        "prepare": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "line": 492
+        },
+        "commit": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "line": 525
+        },
+        "readback": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "line": 526
+        },
+        "entry": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "line": 440
+        },
+        "source": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "revision": "3e85289ca69ce948787da2349b33685f1e4731e7",
+          "blob": "9e0b1fa593c49f6d46ba4cd82d640bc0e3f75570",
+          "sha256": "66a4dc398c349717c718fc786628b88b28be6a8ca539a909aa6f89e2015e6ec2"
+        },
+        "catalog": {
+          "file": "crates/shadow-catalog/src/recipe.rs",
+          "revision": "3e85289ca69ce948787da2349b33685f1e4731e7",
+          "blob": "1e0d178949e3f54131c6900ed80690601fd535f6",
+          "sha256": "6bf07b7240951f4632a27f75563f1e274b03a00a0a386ae2274f25859f0e5a20"
+        }
+      },
+      "prepare": {
+        "shape": "prepare",
+        "order": [
+          "prepare",
+          "ack",
+          "commit"
+        ],
+        "hasRebase": false,
+        "prepare": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "line": 452
+        },
+        "ack": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "line": 463
+        },
+        "commit": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "line": 465
+        },
+        "return": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "line": 466
+        },
+        "entry": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "line": 442
+        },
+        "source": {
+          "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+          "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+          "blob": "a5271ab463e3f4bb7a615a9c04093d00891d3377",
+          "sha256": "70e32b10eada762181f216eedbd73a29f9bdf147719f6f8a1fc2c6a2d200a251"
+        },
+        "catalog": {
+          "file": "crates/shadow-catalog/src/recipe.rs",
+          "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+          "blob": "4a1f22b2abf1a3e39e698144f671b7a2f6fda85e",
+          "sha256": "c6e79eed73743ac48a9b552d4789986281364489080f0f461789181258b6baf1"
+        }
+      }
+    },
+    "schema": {
+      "file": "crates/shadow-catalog/src/schema.rs",
+      "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+      "blob": "9f5c54aa0c0ec447d801066752d4f05c9b6ab62b",
+      "sha256": "dfb7111de8e68d357f57d8f07e343f6fabbaa52303d70252d5a4addc52c42dfb"
+    },
+    "negative": {
+      "id": "unknown-after-commit",
+      "sourceSha256": "532aedbbd85a25c535cdf1916a39d4608f9c47ce23ffad37cea608899a65d471",
+      "result": "unsupported"
+    },
+    "anchors": {
+      "ensure_ref_expectation": {
+        "file": "crates/shadow-catalog/src/recipe.rs",
+        "line": 535
+      },
+      "upsert_ref": {
+        "file": "crates/shadow-catalog/src/recipe.rs",
+        "line": 566
+      },
+      "ensure_commit_owner": {
+        "file": "crates/shadow-catalog/src/recipe.rs",
+        "line": 513
+      },
+      "commit_recipe_in_transaction": {
+        "file": "crates/shadow-catalog/src/recipe.rs",
+        "line": 332
+      },
+      "commit_recipe_for_variant": {
+        "file": "crates/shadow-catalog/src/recipe.rs",
+        "line": 128
+      },
+      "set_recipe_ref": {
+        "file": "crates/shadow-catalog/src/recipe.rs",
+        "line": 272
+      }
+    },
+    "tables": {
+      "recipe_commits": {
+        "file": "crates/shadow-catalog/src/schema.rs",
+        "line": 226,
+        "sha256": "0632bbe5def221dc86db75a458e284e783db5c6418dafd6cc764de0771d46ac5"
+      },
+      "recipe_commit_parents": {
+        "file": "crates/shadow-catalog/src/schema.rs",
+        "line": 242,
+        "sha256": "b37ef969a1556210b046b844e2bb3d62d246c2f22274342941c9491447481b75"
+      },
+      "recipe_refs": {
+        "file": "crates/shadow-catalog/src/schema.rs",
+        "line": 255,
+        "sha256": "2d462ee7ea1909a1354169482ee9dbdaceba577fd3a8c7feadb3681da073b44c"
+      }
+    },
+    "inserts": {
+      "recipe_commits": {
+        "file": "crates/shadow-catalog/src/recipe.rs",
+        "line": 359,
+        "sha256": "10c91e51f3f222e0999ea54840fcac7a0566274d1066f99a064bed5895b1af04"
+      },
+      "recipe_commit_parents": {
+        "file": "crates/shadow-catalog/src/recipe.rs",
+        "line": 376,
+        "sha256": "9e808adeccb9ef8b29e16f0262a2a7b339ae4b752eef5f35175aa1ae2f1812aa"
+      }
+    },
+    "nativeHelpers": {
+      "ensure_ref_expectation": "405dce3fdb9b3812821bac479595e5e37d86d69244c9c55c3e378fb79250df85",
+      "upsert_ref": "df12b02d2b3bd59b6891cd8058748561ac980f92dcc6fe89954989c817c1dfb0",
+      "ensure_commit_owner": "c189dae64a9978c70f268542a7eb847a84591c6d665a7d3971256d85734116e1"
+    }
+  },
+  "ir": {
+    "rebase": {
+      "format": "sbs.retry-ir/1",
+      "state": [
+        {
+          "name": "head",
+          "type": "string",
+          "values": [
+            "e",
+            "a",
+            "b",
+            "x"
+          ]
+        },
+        {
+          "name": "ownA",
+          "type": "bool"
+        },
+        {
+          "name": "ownB",
+          "type": "bool"
+        },
+        {
+          "name": "external",
+          "type": "bool"
+        },
+        {
+          "name": "parentA",
+          "type": "string",
+          "values": [
+            "none",
+            "e",
+            "a",
+            "x"
+          ]
+        },
+        {
+          "name": "parentB",
+          "type": "string",
+          "values": [
+            "none",
+            "e",
+            "a",
+            "x"
+          ]
+        }
+      ],
+      "operations": {
+        "autosave": {
+          "params": [
+            {
+              "name": "candidate",
+              "type": "string",
+              "values": [
+                "a",
+                "b"
+              ]
+            },
+            {
+              "name": "expected",
+              "type": "string",
+              "values": [
+                "e"
+              ]
+            }
+          ],
+          "body": [
+            {
+              "op": "call",
+              "name": "prepare",
+              "args": [
+                [
+                  "var",
+                  "expected"
+                ]
+              ],
+              "ok": [],
+              "fail": [
+                {
+                  "op": "fail",
+                  "reason": "prepare-rejected",
+                  "at": {
+                    "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                    "line": 551
+                  }
+                }
+              ],
+              "at": {
+                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                "line": 551
+              }
+            },
+            {
+              "op": "call",
+              "name": "cas",
+              "args": [
+                [
+                  "var",
+                  "expected"
+                ]
+              ],
+              "ok": [
+                {
+                  "op": "if",
+                  "test": [
+                    "eq",
+                    [
+                      "var",
+                      "head"
+                    ],
+                    [
+                      "var",
+                      "expected"
+                    ]
+                  ],
+                  "then": [
+                    {
+                      "op": "call",
+                      "name": "transaction",
+                      "args": [
+                        [
+                          "var",
+                          "expected"
+                        ],
+                        [
+                          "var",
+                          "candidate"
+                        ]
+                      ],
+                      "ok": [
+                        {
+                          "op": "if",
+                          "test": [
+                            "eq",
+                            [
+                              "var",
+                              "candidate"
+                            ],
+                            [
+                              "lit",
+                              "a"
+                            ]
+                          ],
+                          "then": [
+                            {
+                              "op": "write",
+                              "target": "ownA",
+                              "expr": [
+                                "lit",
+                                true
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 554
+                              }
+                            },
+                            {
+                              "op": "write",
+                              "target": "parentA",
+                              "expr": [
+                                "var",
+                                "expected"
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 554
+                              }
+                            },
+                            {
+                              "op": "write",
+                              "target": "head",
+                              "expr": [
+                                "var",
+                                "candidate"
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 554
+                              }
+                            },
+                            {
+                              "op": "emit",
+                              "event": "own-commit",
+                              "values": [
+                                [
+                                  "lit",
+                                  "a"
+                                ],
+                                [
+                                  "var",
+                                  "expected"
+                                ]
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 554
+                              }
+                            }
+                          ],
+                          "else": [
+                            {
+                              "op": "write",
+                              "target": "ownB",
+                              "expr": [
+                                "lit",
+                                true
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 554
+                              }
+                            },
+                            {
+                              "op": "write",
+                              "target": "parentB",
+                              "expr": [
+                                "var",
+                                "expected"
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 554
+                              }
+                            },
+                            {
+                              "op": "write",
+                              "target": "head",
+                              "expr": [
+                                "var",
+                                "candidate"
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 554
+                              }
+                            },
+                            {
+                              "op": "emit",
+                              "event": "own-commit",
+                              "values": [
+                                [
+                                  "lit",
+                                  "b"
+                                ],
+                                [
+                                  "var",
+                                  "expected"
+                                ]
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 554
+                              }
+                            }
+                          ],
+                          "at": {
+                            "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                            "line": 554
+                          }
+                        }
+                      ],
+                      "fail": [
+                        {
+                          "op": "fail",
+                          "reason": "precommit-abort",
+                          "at": {
+                            "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                            "line": 554
+                          }
+                        }
+                      ],
+                      "at": {
+                        "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                        "line": 554
+                      }
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "let",
+                      "target": "rebound",
+                      "expr": [
+                        "var",
+                        "head"
+                      ],
+                      "at": {
+                        "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                        "line": 572
+                      }
+                    },
+                    {
+                      "op": "call",
+                      "name": "readRebase",
+                      "args": [
+                        [
+                          "var",
+                          "rebound"
+                        ]
+                      ],
+                      "ok": [
+                        {
+                          "op": "call",
+                          "name": "prepare",
+                          "args": [
+                            [
+                              "var",
+                              "rebound"
+                            ]
+                          ],
+                          "ok": [
+                            {
+                              "op": "call",
+                              "name": "cas",
+                              "args": [
+                                [
+                                  "var",
+                                  "rebound"
+                                ]
+                              ],
+                              "ok": [
+                                {
+                                  "op": "if",
+                                  "test": [
+                                    "eq",
+                                    [
+                                      "var",
+                                      "head"
+                                    ],
+                                    [
+                                      "var",
+                                      "rebound"
+                                    ]
+                                  ],
+                                  "then": [
+                                    {
+                                      "op": "call",
+                                      "name": "transaction",
+                                      "args": [
+                                        [
+                                          "var",
+                                          "rebound"
+                                        ],
+                                        [
+                                          "var",
+                                          "candidate"
+                                        ]
+                                      ],
+                                      "ok": [
+                                        {
+                                          "op": "if",
+                                          "test": [
+                                            "eq",
+                                            [
+                                              "var",
+                                              "candidate"
+                                            ],
+                                            [
+                                              "lit",
+                                              "a"
+                                            ]
+                                          ],
+                                          "then": [
+                                            {
+                                              "op": "write",
+                                              "target": "ownA",
+                                              "expr": [
+                                                "lit",
+                                                true
+                                              ],
+                                              "at": {
+                                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                                "line": 554
+                                              }
+                                            },
+                                            {
+                                              "op": "write",
+                                              "target": "parentA",
+                                              "expr": [
+                                                "var",
+                                                "rebound"
+                                              ],
+                                              "at": {
+                                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                                "line": 554
+                                              }
+                                            },
+                                            {
+                                              "op": "write",
+                                              "target": "head",
+                                              "expr": [
+                                                "var",
+                                                "candidate"
+                                              ],
+                                              "at": {
+                                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                                "line": 554
+                                              }
+                                            },
+                                            {
+                                              "op": "emit",
+                                              "event": "own-commit",
+                                              "values": [
+                                                [
+                                                  "lit",
+                                                  "a"
+                                                ],
+                                                [
+                                                  "var",
+                                                  "rebound"
+                                                ]
+                                              ],
+                                              "at": {
+                                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                                "line": 554
+                                              }
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "op": "write",
+                                              "target": "ownB",
+                                              "expr": [
+                                                "lit",
+                                                true
+                                              ],
+                                              "at": {
+                                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                                "line": 554
+                                              }
+                                            },
+                                            {
+                                              "op": "write",
+                                              "target": "parentB",
+                                              "expr": [
+                                                "var",
+                                                "rebound"
+                                              ],
+                                              "at": {
+                                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                                "line": 554
+                                              }
+                                            },
+                                            {
+                                              "op": "write",
+                                              "target": "head",
+                                              "expr": [
+                                                "var",
+                                                "candidate"
+                                              ],
+                                              "at": {
+                                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                                "line": 554
+                                              }
+                                            },
+                                            {
+                                              "op": "emit",
+                                              "event": "own-commit",
+                                              "values": [
+                                                [
+                                                  "lit",
+                                                  "b"
+                                                ],
+                                                [
+                                                  "var",
+                                                  "rebound"
+                                                ]
+                                              ],
+                                              "at": {
+                                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                                "line": 554
+                                              }
+                                            }
+                                          ],
+                                          "at": {
+                                            "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                            "line": 554
+                                          }
+                                        }
+                                      ],
+                                      "fail": [
+                                        {
+                                          "op": "fail",
+                                          "reason": "precommit-abort",
+                                          "at": {
+                                            "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                            "line": 554
+                                          }
+                                        }
+                                      ],
+                                      "at": {
+                                        "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                        "line": 554
+                                      }
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "op": "fail",
+                                      "reason": "second-cas-conflict-outside-isolation",
+                                      "at": {
+                                        "file": "crates/shadow-catalog/src/recipe.rs",
+                                        "line": 535
+                                      }
+                                    }
+                                  ],
+                                  "at": {
+                                    "file": "crates/shadow-catalog/src/recipe.rs",
+                                    "line": 535
+                                  }
+                                }
+                              ],
+                              "fail": [
+                                {
+                                  "op": "fail",
+                                  "reason": "cas-query-fault",
+                                  "at": {
+                                    "file": "crates/shadow-catalog/src/recipe.rs",
+                                    "line": 535
+                                  }
+                                }
+                              ],
+                              "at": {
+                                "file": "crates/shadow-catalog/src/recipe.rs",
+                                "line": 535
+                              }
+                            }
+                          ],
+                          "fail": [
+                            {
+                              "op": "fail",
+                              "reason": "prepare-rejected",
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 551
+                              }
+                            }
+                          ],
+                          "at": {
+                            "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                            "line": 551
+                          }
+                        }
+                      ],
+                      "fail": [
+                        {
+                          "op": "fail",
+                          "reason": "rebase-read-rejected",
+                          "at": {
+                            "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                            "line": 560
+                          }
+                        }
+                      ],
+                      "at": {
+                        "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                        "line": 560
+                      }
+                    }
+                  ],
+                  "at": {
+                    "file": "crates/shadow-catalog/src/recipe.rs",
+                    "line": 535
+                  }
+                }
+              ],
+              "fail": [
+                {
+                  "op": "fail",
+                  "reason": "cas-query-fault",
+                  "at": {
+                    "file": "crates/shadow-catalog/src/recipe.rs",
+                    "line": 535
+                  }
+                }
+              ],
+              "at": {
+                "file": "crates/shadow-catalog/src/recipe.rs",
+                "line": 535
+              }
+            },
+            {
+              "op": "call",
+              "name": "readback",
+              "args": [
+                [
+                  "var",
+                  "candidate"
+                ]
+              ],
+              "ok": [],
+              "fail": [
+                {
+                  "op": "fail",
+                  "reason": "receipt-rejected",
+                  "at": {
+                    "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                    "line": 582
+                  }
+                }
+              ],
+              "at": {
+                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                "line": 582
+              }
+            },
+            {
+              "op": "call",
+              "name": "transport",
+              "args": [],
+              "ok": [],
+              "fail": [
+                {
+                  "op": "fail",
+                  "reason": "response-lost",
+                  "at": {
+                    "file": "experiments/retry/catalog/probe.rs",
+                    "line": 1
+                  }
+                }
+              ],
+              "at": {
+                "file": "experiments/retry/catalog/probe.rs",
+                "line": 1
+              }
+            },
+            {
+              "op": "return",
+              "value": [
+                "var",
+                "candidate"
+              ],
+              "at": {
+                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                "line": 582
+              }
+            }
+          ]
+        },
+        "externalCommit": {
+          "body": [
+            {
+              "op": "write",
+              "target": "external",
+              "expr": [
+                "lit",
+                true
+              ],
+              "at": {
+                "file": "experiments/retry/catalog/probe.rs",
+                "line": 1
+              }
+            },
+            {
+              "op": "write",
+              "target": "head",
+              "expr": [
+                "lit",
+                "x"
+              ],
+              "at": {
+                "file": "experiments/retry/catalog/probe.rs",
+                "line": 1
+              }
+            },
+            {
+              "op": "emit",
+              "event": "external-commit",
+              "values": [
+                [
+                  "lit",
+                  "x"
+                ]
+              ],
+              "at": {
+                "file": "experiments/retry/catalog/probe.rs",
+                "line": 1
+              }
+            },
+            {
+              "op": "return",
+              "value": [
+                "lit",
+                "x"
+              ],
+              "at": {
+                "file": "experiments/retry/catalog/probe.rs",
+                "line": 1
+              }
+            }
+          ]
+        },
+        "rewind": {
+          "body": [
+            {
+              "op": "write",
+              "target": "head",
+              "expr": [
+                "lit",
+                "e"
+              ],
+              "at": {
+                "file": "crates/shadow-catalog/src/recipe.rs",
+                "line": 272
+              }
+            },
+            {
+              "op": "emit",
+              "event": "working-ref-reset",
+              "values": [
+                [
+                  "lit",
+                  "e"
+                ]
+              ],
+              "at": {
+                "file": "crates/shadow-catalog/src/recipe.rs",
+                "line": 272
+              }
+            },
+            {
+              "op": "return",
+              "value": [
+                "lit",
+                "e"
+              ],
+              "at": {
+                "file": "crates/shadow-catalog/src/recipe.rs",
+                "line": 272
+              }
+            }
+          ]
+        }
+      }
+    },
+    "strict": {
+      "format": "sbs.retry-ir/1",
+      "state": [
+        {
+          "name": "head",
+          "type": "string",
+          "values": [
+            "e",
+            "a",
+            "b",
+            "x"
+          ]
+        },
+        {
+          "name": "ownA",
+          "type": "bool"
+        },
+        {
+          "name": "ownB",
+          "type": "bool"
+        },
+        {
+          "name": "external",
+          "type": "bool"
+        },
+        {
+          "name": "parentA",
+          "type": "string",
+          "values": [
+            "none",
+            "e",
+            "a",
+            "x"
+          ]
+        },
+        {
+          "name": "parentB",
+          "type": "string",
+          "values": [
+            "none",
+            "e",
+            "a",
+            "x"
+          ]
+        }
+      ],
+      "operations": {
+        "autosave": {
+          "params": [
+            {
+              "name": "candidate",
+              "type": "string",
+              "values": [
+                "a",
+                "b"
+              ]
+            },
+            {
+              "name": "expected",
+              "type": "string",
+              "values": [
+                "e"
+              ]
+            }
+          ],
+          "body": [
+            {
+              "op": "call",
+              "name": "prepare",
+              "args": [
+                [
+                  "var",
+                  "expected"
+                ]
+              ],
+              "ok": [],
+              "fail": [
+                {
+                  "op": "fail",
+                  "reason": "prepare-rejected",
+                  "at": {
+                    "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                    "line": 492
+                  }
+                }
+              ],
+              "at": {
+                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                "line": 492
+              }
+            },
+            {
+              "op": "call",
+              "name": "cas",
+              "args": [
+                [
+                  "var",
+                  "expected"
+                ]
+              ],
+              "ok": [
+                {
+                  "op": "if",
+                  "test": [
+                    "eq",
+                    [
+                      "var",
+                      "head"
+                    ],
+                    [
+                      "var",
+                      "expected"
+                    ]
+                  ],
+                  "then": [
+                    {
+                      "op": "call",
+                      "name": "transaction",
+                      "args": [
+                        [
+                          "var",
+                          "expected"
+                        ],
+                        [
+                          "var",
+                          "candidate"
+                        ]
+                      ],
+                      "ok": [
+                        {
+                          "op": "if",
+                          "test": [
+                            "eq",
+                            [
+                              "var",
+                              "candidate"
+                            ],
+                            [
+                              "lit",
+                              "a"
+                            ]
+                          ],
+                          "then": [
+                            {
+                              "op": "write",
+                              "target": "ownA",
+                              "expr": [
+                                "lit",
+                                true
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 525
+                              }
+                            },
+                            {
+                              "op": "write",
+                              "target": "parentA",
+                              "expr": [
+                                "var",
+                                "expected"
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 525
+                              }
+                            },
+                            {
+                              "op": "write",
+                              "target": "head",
+                              "expr": [
+                                "var",
+                                "candidate"
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 525
+                              }
+                            },
+                            {
+                              "op": "emit",
+                              "event": "own-commit",
+                              "values": [
+                                [
+                                  "lit",
+                                  "a"
+                                ],
+                                [
+                                  "var",
+                                  "expected"
+                                ]
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 525
+                              }
+                            }
+                          ],
+                          "else": [
+                            {
+                              "op": "write",
+                              "target": "ownB",
+                              "expr": [
+                                "lit",
+                                true
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 525
+                              }
+                            },
+                            {
+                              "op": "write",
+                              "target": "parentB",
+                              "expr": [
+                                "var",
+                                "expected"
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 525
+                              }
+                            },
+                            {
+                              "op": "write",
+                              "target": "head",
+                              "expr": [
+                                "var",
+                                "candidate"
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 525
+                              }
+                            },
+                            {
+                              "op": "emit",
+                              "event": "own-commit",
+                              "values": [
+                                [
+                                  "lit",
+                                  "b"
+                                ],
+                                [
+                                  "var",
+                                  "expected"
+                                ]
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 525
+                              }
+                            }
+                          ],
+                          "at": {
+                            "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                            "line": 525
+                          }
+                        }
+                      ],
+                      "fail": [
+                        {
+                          "op": "fail",
+                          "reason": "precommit-abort",
+                          "at": {
+                            "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                            "line": 525
+                          }
+                        }
+                      ],
+                      "at": {
+                        "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                        "line": 525
+                      }
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "fail",
+                      "reason": "cas-conflict",
+                      "at": {
+                        "file": "crates/shadow-catalog/src/recipe.rs",
+                        "line": 535
+                      }
+                    }
+                  ],
+                  "at": {
+                    "file": "crates/shadow-catalog/src/recipe.rs",
+                    "line": 535
+                  }
+                }
+              ],
+              "fail": [
+                {
+                  "op": "fail",
+                  "reason": "cas-query-fault",
+                  "at": {
+                    "file": "crates/shadow-catalog/src/recipe.rs",
+                    "line": 535
+                  }
+                }
+              ],
+              "at": {
+                "file": "crates/shadow-catalog/src/recipe.rs",
+                "line": 535
+              }
+            },
+            {
+              "op": "call",
+              "name": "readback",
+              "args": [
+                [
+                  "var",
+                  "candidate"
+                ]
+              ],
+              "ok": [],
+              "fail": [
+                {
+                  "op": "fail",
+                  "reason": "receipt-rejected",
+                  "at": {
+                    "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                    "line": 526
+                  }
+                }
+              ],
+              "at": {
+                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                "line": 526
+              }
+            },
+            {
+              "op": "call",
+              "name": "transport",
+              "args": [],
+              "ok": [],
+              "fail": [
+                {
+                  "op": "fail",
+                  "reason": "response-lost",
+                  "at": {
+                    "file": "experiments/retry/catalog/probe.rs",
+                    "line": 1
+                  }
+                }
+              ],
+              "at": {
+                "file": "experiments/retry/catalog/probe.rs",
+                "line": 1
+              }
+            },
+            {
+              "op": "return",
+              "value": [
+                "var",
+                "candidate"
+              ],
+              "at": {
+                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                "line": 526
+              }
+            }
+          ]
+        },
+        "externalCommit": {
+          "body": [
+            {
+              "op": "write",
+              "target": "external",
+              "expr": [
+                "lit",
+                true
+              ],
+              "at": {
+                "file": "experiments/retry/catalog/probe.rs",
+                "line": 1
+              }
+            },
+            {
+              "op": "write",
+              "target": "head",
+              "expr": [
+                "lit",
+                "x"
+              ],
+              "at": {
+                "file": "experiments/retry/catalog/probe.rs",
+                "line": 1
+              }
+            },
+            {
+              "op": "emit",
+              "event": "external-commit",
+              "values": [
+                [
+                  "lit",
+                  "x"
+                ]
+              ],
+              "at": {
+                "file": "experiments/retry/catalog/probe.rs",
+                "line": 1
+              }
+            },
+            {
+              "op": "return",
+              "value": [
+                "lit",
+                "x"
+              ],
+              "at": {
+                "file": "experiments/retry/catalog/probe.rs",
+                "line": 1
+              }
+            }
+          ]
+        },
+        "rewind": {
+          "body": [
+            {
+              "op": "write",
+              "target": "head",
+              "expr": [
+                "lit",
+                "e"
+              ],
+              "at": {
+                "file": "crates/shadow-catalog/src/recipe.rs",
+                "line": 272
+              }
+            },
+            {
+              "op": "emit",
+              "event": "working-ref-reset",
+              "values": [
+                [
+                  "lit",
+                  "e"
+                ]
+              ],
+              "at": {
+                "file": "crates/shadow-catalog/src/recipe.rs",
+                "line": 272
+              }
+            },
+            {
+              "op": "return",
+              "value": [
+                "lit",
+                "e"
+              ],
+              "at": {
+                "file": "crates/shadow-catalog/src/recipe.rs",
+                "line": 272
+              }
+            }
+          ]
+        }
+      }
+    },
+    "prepare": {
+      "format": "sbs.retry-ir/1",
+      "state": [
+        {
+          "name": "head",
+          "type": "string",
+          "values": [
+            "e",
+            "a",
+            "b",
+            "x"
+          ]
+        },
+        {
+          "name": "ownA",
+          "type": "bool"
+        },
+        {
+          "name": "ownB",
+          "type": "bool"
+        },
+        {
+          "name": "external",
+          "type": "bool"
+        },
+        {
+          "name": "parentA",
+          "type": "string",
+          "values": [
+            "none",
+            "e",
+            "a",
+            "x"
+          ]
+        },
+        {
+          "name": "parentB",
+          "type": "string",
+          "values": [
+            "none",
+            "e",
+            "a",
+            "x"
+          ]
+        }
+      ],
+      "operations": {
+        "autosave": {
+          "params": [
+            {
+              "name": "candidate",
+              "type": "string",
+              "values": [
+                "a",
+                "b"
+              ]
+            },
+            {
+              "name": "expected",
+              "type": "string",
+              "values": [
+                "e"
+              ]
+            }
+          ],
+          "body": [
+            {
+              "op": "call",
+              "name": "prepare",
+              "args": [
+                [
+                  "var",
+                  "expected"
+                ]
+              ],
+              "ok": [],
+              "fail": [
+                {
+                  "op": "fail",
+                  "reason": "prepare-rejected",
+                  "at": {
+                    "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                    "line": 452
+                  }
+                }
+              ],
+              "at": {
+                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                "line": 452
+              }
+            },
+            {
+              "op": "call",
+              "name": "ack",
+              "args": [
+                [
+                  "var",
+                  "candidate"
+                ]
+              ],
+              "ok": [],
+              "fail": [
+                {
+                  "op": "fail",
+                  "reason": "receipt-rejected",
+                  "at": {
+                    "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                    "line": 463
+                  }
+                }
+              ],
+              "at": {
+                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                "line": 463
+              }
+            },
+            {
+              "op": "call",
+              "name": "cas",
+              "args": [
+                [
+                  "var",
+                  "expected"
+                ]
+              ],
+              "ok": [
+                {
+                  "op": "if",
+                  "test": [
+                    "eq",
+                    [
+                      "var",
+                      "head"
+                    ],
+                    [
+                      "var",
+                      "expected"
+                    ]
+                  ],
+                  "then": [
+                    {
+                      "op": "call",
+                      "name": "transaction",
+                      "args": [
+                        [
+                          "var",
+                          "expected"
+                        ],
+                        [
+                          "var",
+                          "candidate"
+                        ]
+                      ],
+                      "ok": [
+                        {
+                          "op": "if",
+                          "test": [
+                            "eq",
+                            [
+                              "var",
+                              "candidate"
+                            ],
+                            [
+                              "lit",
+                              "a"
+                            ]
+                          ],
+                          "then": [
+                            {
+                              "op": "write",
+                              "target": "ownA",
+                              "expr": [
+                                "lit",
+                                true
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 465
+                              }
+                            },
+                            {
+                              "op": "write",
+                              "target": "parentA",
+                              "expr": [
+                                "var",
+                                "expected"
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 465
+                              }
+                            },
+                            {
+                              "op": "write",
+                              "target": "head",
+                              "expr": [
+                                "var",
+                                "candidate"
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 465
+                              }
+                            },
+                            {
+                              "op": "emit",
+                              "event": "own-commit",
+                              "values": [
+                                [
+                                  "lit",
+                                  "a"
+                                ],
+                                [
+                                  "var",
+                                  "expected"
+                                ]
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 465
+                              }
+                            }
+                          ],
+                          "else": [
+                            {
+                              "op": "write",
+                              "target": "ownB",
+                              "expr": [
+                                "lit",
+                                true
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 465
+                              }
+                            },
+                            {
+                              "op": "write",
+                              "target": "parentB",
+                              "expr": [
+                                "var",
+                                "expected"
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 465
+                              }
+                            },
+                            {
+                              "op": "write",
+                              "target": "head",
+                              "expr": [
+                                "var",
+                                "candidate"
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 465
+                              }
+                            },
+                            {
+                              "op": "emit",
+                              "event": "own-commit",
+                              "values": [
+                                [
+                                  "lit",
+                                  "b"
+                                ],
+                                [
+                                  "var",
+                                  "expected"
+                                ]
+                              ],
+                              "at": {
+                                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                                "line": 465
+                              }
+                            }
+                          ],
+                          "at": {
+                            "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                            "line": 465
+                          }
+                        }
+                      ],
+                      "fail": [
+                        {
+                          "op": "fail",
+                          "reason": "precommit-abort",
+                          "at": {
+                            "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                            "line": 465
+                          }
+                        }
+                      ],
+                      "at": {
+                        "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                        "line": 465
+                      }
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "fail",
+                      "reason": "cas-conflict",
+                      "at": {
+                        "file": "crates/shadow-catalog/src/recipe.rs",
+                        "line": 535
+                      }
+                    }
+                  ],
+                  "at": {
+                    "file": "crates/shadow-catalog/src/recipe.rs",
+                    "line": 535
+                  }
+                }
+              ],
+              "fail": [
+                {
+                  "op": "fail",
+                  "reason": "cas-query-fault",
+                  "at": {
+                    "file": "crates/shadow-catalog/src/recipe.rs",
+                    "line": 535
+                  }
+                }
+              ],
+              "at": {
+                "file": "crates/shadow-catalog/src/recipe.rs",
+                "line": 535
+              }
+            },
+            {
+              "op": "call",
+              "name": "transport",
+              "args": [],
+              "ok": [],
+              "fail": [
+                {
+                  "op": "fail",
+                  "reason": "response-lost",
+                  "at": {
+                    "file": "experiments/retry/catalog/probe.rs",
+                    "line": 1
+                  }
+                }
+              ],
+              "at": {
+                "file": "experiments/retry/catalog/probe.rs",
+                "line": 1
+              }
+            },
+            {
+              "op": "return",
+              "value": [
+                "var",
+                "candidate"
+              ],
+              "at": {
+                "file": "crates/shadow-desktop-bridge/src/session_edit_history.rs",
+                "line": 466
+              }
+            }
+          ]
+        },
+        "externalCommit": {
+          "body": [
+            {
+              "op": "write",
+              "target": "external",
+              "expr": [
+                "lit",
+                true
+              ],
+              "at": {
+                "file": "experiments/retry/catalog/probe.rs",
+                "line": 1
+              }
+            },
+            {
+              "op": "write",
+              "target": "head",
+              "expr": [
+                "lit",
+                "x"
+              ],
+              "at": {
+                "file": "experiments/retry/catalog/probe.rs",
+                "line": 1
+              }
+            },
+            {
+              "op": "emit",
+              "event": "external-commit",
+              "values": [
+                [
+                  "lit",
+                  "x"
+                ]
+              ],
+              "at": {
+                "file": "experiments/retry/catalog/probe.rs",
+                "line": 1
+              }
+            },
+            {
+              "op": "return",
+              "value": [
+                "lit",
+                "x"
+              ],
+              "at": {
+                "file": "experiments/retry/catalog/probe.rs",
+                "line": 1
+              }
+            }
+          ]
+        },
+        "rewind": {
+          "body": [
+            {
+              "op": "write",
+              "target": "head",
+              "expr": [
+                "lit",
+                "e"
+              ],
+              "at": {
+                "file": "crates/shadow-catalog/src/recipe.rs",
+                "line": 272
+              }
+            },
+            {
+              "op": "emit",
+              "event": "working-ref-reset",
+              "values": [
+                [
+                  "lit",
+                  "e"
+                ]
+              ],
+              "at": {
+                "file": "crates/shadow-catalog/src/recipe.rs",
+                "line": 272
+              }
+            },
+            {
+              "op": "return",
+              "value": [
+                "lit",
+                "e"
+              ],
+              "at": {
+                "file": "crates/shadow-catalog/src/recipe.rs",
+                "line": 272
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "version": "rebase",
+      "scenario": "normal",
+      "first": {
+        "status": "return",
+        "value": "a",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": null
+    },
+    {
+      "version": "rebase",
+      "scenario": "precommit",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "precommit-abort",
+        "state": {
+          "head": "e",
+          "ownA": false,
+          "ownB": false,
+          "external": false,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      },
+      "between": null,
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": false,
+          "ownB": true,
+          "external": false,
+          "parentA": "none",
+          "parentB": "e"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "e"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "rebase",
+      "scenario": "receipt",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "receipt-rejected",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": true,
+          "ownB": true,
+          "external": false,
+          "parentA": "e",
+          "parentB": "a"
+        },
+        "attempted": [
+          "e",
+          "a"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "a"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "rebase",
+      "scenario": "loss",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "response-lost",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": true,
+          "ownB": true,
+          "external": false,
+          "parentA": "e",
+          "parentB": "a"
+        },
+        "attempted": [
+          "e",
+          "a"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "a"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "rebase",
+      "scenario": "concurrent",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "precommit-abort",
+        "state": {
+          "head": "e",
+          "ownA": false,
+          "ownB": false,
+          "external": false,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      },
+      "between": {
+        "status": "return",
+        "value": "x",
+        "state": {
+          "head": "x",
+          "ownA": false,
+          "ownB": false,
+          "external": true,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [],
+        "events": [
+          {
+            "event": "external-commit",
+            "values": [
+              "x"
+            ]
+          }
+        ]
+      },
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": false,
+          "ownB": true,
+          "external": true,
+          "parentA": "none",
+          "parentB": "x"
+        },
+        "attempted": [
+          "e",
+          "x"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "x"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "strict",
+      "scenario": "normal",
+      "first": {
+        "status": "return",
+        "value": "a",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": null
+    },
+    {
+      "version": "strict",
+      "scenario": "precommit",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "precommit-abort",
+        "state": {
+          "head": "e",
+          "ownA": false,
+          "ownB": false,
+          "external": false,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      },
+      "between": null,
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": false,
+          "ownB": true,
+          "external": false,
+          "parentA": "none",
+          "parentB": "e"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "e"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "strict",
+      "scenario": "receipt",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "receipt-rejected",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": {
+        "status": "fail",
+        "value": null,
+        "reason": "cas-conflict",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      }
+    },
+    {
+      "version": "strict",
+      "scenario": "loss",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "response-lost",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": {
+        "status": "fail",
+        "value": null,
+        "reason": "cas-conflict",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      }
+    },
+    {
+      "version": "strict",
+      "scenario": "concurrent",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "precommit-abort",
+        "state": {
+          "head": "e",
+          "ownA": false,
+          "ownB": false,
+          "external": false,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      },
+      "between": {
+        "status": "return",
+        "value": "x",
+        "state": {
+          "head": "x",
+          "ownA": false,
+          "ownB": false,
+          "external": true,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [],
+        "events": [
+          {
+            "event": "external-commit",
+            "values": [
+              "x"
+            ]
+          }
+        ]
+      },
+      "retry": {
+        "status": "fail",
+        "value": null,
+        "reason": "cas-conflict",
+        "state": {
+          "head": "x",
+          "ownA": false,
+          "ownB": false,
+          "external": true,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      }
+    },
+    {
+      "version": "prepare",
+      "scenario": "normal",
+      "first": {
+        "status": "return",
+        "value": "a",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": null
+    },
+    {
+      "version": "prepare",
+      "scenario": "precommit",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "precommit-abort",
+        "state": {
+          "head": "e",
+          "ownA": false,
+          "ownB": false,
+          "external": false,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      },
+      "between": null,
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": false,
+          "ownB": true,
+          "external": false,
+          "parentA": "none",
+          "parentB": "e"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "e"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "prepare",
+      "scenario": "receipt",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "receipt-rejected",
+        "state": {
+          "head": "e",
+          "ownA": false,
+          "ownB": false,
+          "external": false,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [],
+        "events": []
+      },
+      "between": null,
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": false,
+          "ownB": true,
+          "external": false,
+          "parentA": "none",
+          "parentB": "e"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "e"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "prepare",
+      "scenario": "loss",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "response-lost",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": null,
+      "retry": {
+        "status": "fail",
+        "value": null,
+        "reason": "cas-conflict",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      }
+    },
+    {
+      "version": "prepare",
+      "scenario": "concurrent",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "precommit-abort",
+        "state": {
+          "head": "e",
+          "ownA": false,
+          "ownB": false,
+          "external": false,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      },
+      "between": {
+        "status": "return",
+        "value": "x",
+        "state": {
+          "head": "x",
+          "ownA": false,
+          "ownB": false,
+          "external": true,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [],
+        "events": [
+          {
+            "event": "external-commit",
+            "values": [
+              "x"
+            ]
+          }
+        ]
+      },
+      "retry": {
+        "status": "fail",
+        "value": null,
+        "reason": "cas-conflict",
+        "state": {
+          "head": "x",
+          "ownA": false,
+          "ownB": false,
+          "external": true,
+          "parentA": "none",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": []
+      }
+    },
+    {
+      "version": "prepare",
+      "scenario": "aba",
+      "first": {
+        "status": "fail",
+        "value": null,
+        "reason": "response-lost",
+        "state": {
+          "head": "a",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "a",
+              "e"
+            ]
+          }
+        ]
+      },
+      "between": {
+        "status": "return",
+        "value": "e",
+        "state": {
+          "head": "e",
+          "ownA": true,
+          "ownB": false,
+          "external": false,
+          "parentA": "e",
+          "parentB": "none"
+        },
+        "attempted": [],
+        "events": [
+          {
+            "event": "working-ref-reset",
+            "values": [
+              "e"
+            ]
+          }
+        ]
+      },
+      "retry": {
+        "status": "return",
+        "value": "b",
+        "state": {
+          "head": "b",
+          "ownA": true,
+          "ownB": true,
+          "external": false,
+          "parentA": "e",
+          "parentB": "e"
+        },
+        "attempted": [
+          "e"
+        ],
+        "events": [
+          {
+            "event": "own-commit",
+            "values": [
+              "b",
+              "e"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "program": {
+    "experiments/retry/catalog/extract.mjs": "066ab6dd27bb8a4f1087a67d836a2a09bd37251748753f84b8556855ace101dc",
+    "experiments/retry/catalog/model.mjs": "65b91fdf42c296f8ed265439f7d3c71418a6788988a1c6f73ad0215c179efada",
+    "experiments/retry/catalog/probe.rs": "07c53a7868cee901609cff2488642aa54c264746a5b2c4ebd8bb1449f7ac0954",
+    "experiments/retry/catalog/cli.mjs": "b0ed76d3467da7a0c3a4e65705765cadd1ffd02d00d5ac58be10a5e2947c26ad",
+    "experiments/retry/protocol.md": "79a2a4530ffd526d2a249c62052fbeb0effa1ea7912c91eada7d3cc109a3bf60",
+    "src/retry/ir.mjs": "bcb9a5b478283e31185ce48a1078ccf750f30a590dfa863b3f833c1b5ac71de3",
+    "src/compile/ir.mjs": "88579aa37087e1ddd178ef6465496ffebe90e9cfb517ac8fd57b8c456d7624b6",
+    "src/transfer/challenge.mjs": "106f3ec7da43b766a65e3ff928ec9668c5abbb781c5648454cc2914920229719",
+    "experiments/compile/rust/parser.mjs": "60417558894cd2ee3da76c22f8c286b12c43a374924e6306a5d2cf7f7ff62ee6"
+  },
+  "tool": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cachedBinding": "runs/maintenance/core/shadow-TtOnBC/target/debug/deps/librusqlite-d9430c5c69198595.rlib",
+    "cachedBindingSha256": "9c3fc10eab22f9c3d3b02b066a77da2d24d93c4afa1d278fa5ef4f05cedf2e01"
+  },
+  "limits": {
+    "sql": "production helpers, composite foreign keys and commit/parent SQL",
+    "bridge": "modeled outer preparation, DTO readback or acknowledgement and reply loss",
+    "conflict": "one external commit between invocations, no writes during a retry transaction",
+    "rewind": "working reference move via same-photo owner verification and production upsert, variant bookkeeping omitted"
+  },
+  "seal": "e2669a02479f77d545d28b3fc703fa34a2a7e683be4e8d3bb23b852b39991ee3"
+}

@@ -1,0 +1,196 @@
+{
+  "format": "sbs.compile-cohort/1",
+  "budget": {
+    "cells": 4096,
+    "native": 512
+  },
+  "cases": [
+    {
+      "id": "paint_common",
+      "frontend": "ts",
+      "repo": "paint",
+      "file": "src/ui/tools.ts",
+      "entry": "isSelectionTool",
+      "contract": "contracts/common.json",
+      "revisions": [
+        "ddbf9b51413aa562acc8ea641924c58222533c31",
+        "06ae83d1283433fae8de13225d15435922063dde",
+        "6f740969ae0c6188e6845a9d62995f7890981669"
+      ]
+    },
+    {
+      "id": "paint_expanded",
+      "frontend": "ts",
+      "repo": "paint",
+      "file": "src/ui/tools.ts",
+      "entry": "isSelectionTool",
+      "contract": "contracts/expanded.json",
+      "revisions": [
+        "6f740969ae0c6188e6845a9d62995f7890981669"
+      ]
+    },
+    {
+      "id": "paint_legacy",
+      "frontend": "ts",
+      "repo": "paint",
+      "file": "src/ui/tools.ts",
+      "entry": "isSelectionTool",
+      "contract": "contracts/legacy.json",
+      "revisions": [
+        "6f740969ae0c6188e6845a9d62995f7890981669"
+      ]
+    },
+    {
+      "id": "rhythm_tempo",
+      "frontend": "ts",
+      "repo": "rhythm",
+      "file": "src/music/score.ts",
+      "entry": "validBpm",
+      "contract": "contracts/tempo.json",
+      "revisions": [
+        "538c528563b00f60e1c5b3eccb862d698bcb3be9",
+        "86c7744dcb4d6bcbffa48cb544fb8b85420e9320",
+        "9483e6be8068c418273ae5a27abfb9c343f49894"
+      ]
+    },
+    {
+      "id": "rhythm_contradiction",
+      "frontend": "ts",
+      "repo": "rhythm",
+      "file": "src/music/score.ts",
+      "entry": "validBpm",
+      "contract": "contracts/contradiction.json",
+      "revisions": [
+        "9483e6be8068c418273ae5a27abfb9c343f49894"
+      ]
+    },
+    {
+      "id": "rhythm_empty",
+      "frontend": "ts",
+      "repo": "rhythm",
+      "file": "src/music/score.ts",
+      "entry": "validBpm",
+      "contract": "contracts/empty.json",
+      "revisions": [
+        "9483e6be8068c418273ae5a27abfb9c343f49894"
+      ]
+    },
+    {
+      "id": "storybook_undo",
+      "frontend": "ts",
+      "repo": "storybook-co-editor",
+      "file": "app/src/project/history.ts",
+      "entry": "ProjectHistory.undo",
+      "contract": "contracts/unsupported.json",
+      "revisions": [
+        "ab8371de04373479200c63fc0f8afbe9b9dcc34c"
+      ]
+    },
+    {
+      "id": "shadow_orientation",
+      "frontend": "python",
+      "repo": "shadow",
+      "file": "tools/raw-highlight-oracle/research_dng.py",
+      "entry": "_orientation",
+      "contract": "contracts/orientation.json",
+      "revisions": [
+        "6232c171f9ee9dab50e516818dd6dc29cb443d4e",
+        "c33fab2e1f13284a61bf7a33a447cb48bd8b94ed",
+        "cbc18af56eeef1a584e92fabc4081fe6d8af2423"
+      ]
+    },
+    {
+      "id": "shadow_matrix",
+      "frontend": "python",
+      "repo": "shadow",
+      "file": "tools/raw-highlight-oracle/research_dng.py",
+      "entry": "_camera_matrix",
+      "contract": "contracts/unsupported.json",
+      "revisions": [
+        "cbc18af56eeef1a584e92fabc4081fe6d8af2423"
+      ]
+    },
+    {
+      "id": "wave_dynamics",
+      "frontend": "rust",
+      "repo": "wave",
+      "file": "crates/echo-domain/src/assembly/mix.rs",
+      "entry": "valid_dynamics_times",
+      "contract": "contracts/dynamics.json",
+      "revisions": [
+        "1d6b02d29d1cfff947f31f27033982409da79c60",
+        "7470c95013554eaf202593146d7ecd137afd751f",
+        "dc8ce2d21b9d07ee9fd3201e2408cf1530971442",
+        "cf34e65de3b8ca73e1b163ba144320520d5403f5"
+      ]
+    },
+    {
+      "id": "wave_chain",
+      "frontend": "rust",
+      "repo": "wave",
+      "file": "crates/echo-domain/src/assembly/mix.rs",
+      "entry": "valid_chain",
+      "contract": "contracts/unsupported.json",
+      "revisions": [
+        "cf34e65de3b8ca73e1b163ba144320520d5403f5"
+      ]
+    },
+    {
+      "id": "shadow_scope",
+      "frontend": "cpp",
+      "repo": "shadow",
+      "file": "apps/desktop/src/edit_work_scheduler.cpp",
+      "entry": "admitsDisplayScope",
+      "contract": "contracts/scope.json",
+      "revisions": [
+        "cbc18af56eeef1a584e92fabc4081fe6d8af2423"
+      ]
+    },
+    {
+      "id": "shadow_warmup",
+      "frontend": "cpp",
+      "repo": "shadow",
+      "file": "apps/desktop/src/edit_work_scheduler.cpp",
+      "entry": "admitsIdleDetailWarmup",
+      "contract": "contracts/warmup.json",
+      "revisions": [
+        "cbc18af56eeef1a584e92fabc4081fe6d8af2423"
+      ]
+    },
+    {
+      "id": "shadow_request",
+      "frontend": "cpp",
+      "repo": "shadow",
+      "file": "apps/desktop/src/edit_persistence_state.cpp",
+      "entry": "requestAutosave",
+      "contract": "contracts/request.json",
+      "revisions": [
+        "39ff9258913f4d67db7fa48a7c3e7d1fa96a7f20",
+        "72df1d44d365c20650662dee24ca1808c1812960",
+        "cbc18af56eeef1a584e92fabc4081fe6d8af2423"
+      ]
+    },
+    {
+      "id": "shadow_clear",
+      "frontend": "cpp",
+      "repo": "shadow",
+      "file": "apps/desktop/src/edit_persistence_state.cpp",
+      "entry": "clearAutosaveRequest",
+      "contract": "contracts/clear.json",
+      "revisions": [
+        "cbc18af56eeef1a584e92fabc4081fe6d8af2423"
+      ]
+    },
+    {
+      "id": "shadow_timer",
+      "frontend": "cpp",
+      "repo": "shadow",
+      "file": "apps/desktop/src/edit_persistence_state.cpp",
+      "entry": "scheduleAutosave",
+      "contract": "contracts/unsupported.json",
+      "revisions": [
+        "cbc18af56eeef1a584e92fabc4081fe6d8af2423"
+      ]
+    }
+  ]
+}

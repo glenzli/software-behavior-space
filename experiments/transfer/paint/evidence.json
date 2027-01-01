@@ -1,0 +1,1918 @@
+{
+  "schema": 1,
+  "before": {
+    "revision": "a506f02e9821d3d6960dc80af7e7ce793c15f715",
+    "hookEntry": "",
+    "status": "unsupported"
+  },
+  "after": {
+    "revision": "6f740969ae0c6188e6845a9d62995f7890981669",
+    "files": {
+      "src/ui/useImageSelection.ts": {
+        "sha256": "3162b02ed634563d774bd50e4c7b24d505c2353a262e6f3f2ff4465af5dbdccf"
+      },
+      "src/editor/image-selection.worker.ts": {
+        "sha256": "323ba2fb8b84e537d0ac3624d5b56ebd8005b3abb45af438cbf8084a881792da"
+      },
+      "src/editor/geometry.ts": {
+        "sha256": "52f0cb30a751dcbff05d702f8651060833f93302cd877d83f6c93c8eb43e4769"
+      },
+      "package.json": {
+        "sha256": "9da2b1f34a2c4247aa8a4c34bf844bdf6d7799374c425b9235483e5ded50f21d"
+      }
+    },
+    "ast": {
+      "hooks": {
+        "cancel": "b33dbe94948f8d387b61d4e4b9b2f37eb8877ab596a5df446751c243f3e208d9",
+        "valid": "39af4e550a9ce161972dc3b32d1c37e45ba8f1c03f80ad671bd5b0ed0366472f",
+        "fail": "d43cc361bde6d65b83c96cad22612fb80850021340a14e91cc6f8712ad072f93",
+        "dispatch": "011cbe710ceb2383c38eb373035c50a3864b0faa30fea288e06d1d4130ccfd47",
+        "request": "ff8951b669b3a98c208f69afb51a4ed59523cc61a66613d4f95ff2bfeb93e14c",
+        "start": "72ef820d554ceb8991e729f7ac0ca1a40fab8b4ec6571fd6a40004c14347b9ae",
+        "pick": "e493ee367f0fa83f186f2c9f173c29f5b7868129894aa21db667735e1cb012e0",
+        "changeRange": "447e134feebd0460721900887ec6931d46415a07984e53fee6aabab18d5c5e71",
+        "beginRefine": "728fda6529597479e3d503fe8e4560dd0c8dc2f3dbbad56eb26e5968f3988ee8",
+        "changeRefine": "bcbe90ec384759ed936b37660bbf72c721c8d3b48aee6a6f236a595a0cc044e6",
+        "apply": "9cc7239558e2c4cdf45499af9153478b926490fbbc94bcd4d4a0dd4da1199959"
+      },
+      "guards": [
+        "session.current !== job",
+        "!valid(job)",
+        "job.queued",
+        "'error' in data"
+      ],
+      "clampSha256": "cc379e4fdc5a7cb32c8c0b7c900e7ffe638709d5a43d70649750722465334688"
+    },
+    "packageTest": null
+  },
+  "compiler": "6.0.3",
+  "inputs": {
+    "plans": {
+      "direct": [
+        "pick",
+        "deliver:0",
+        "apply"
+      ],
+      "queued": [
+        "pick",
+        "change:8",
+        "deliver:0",
+        "deliver:0",
+        "apply"
+      ],
+      "overwritten": [
+        "pick",
+        "change:8",
+        "change:75",
+        "deliver:0",
+        "deliver:0",
+        "apply"
+      ],
+      "transportCancel": [
+        "pick",
+        "cancel",
+        "deliver:0"
+      ],
+      "injectedCancel": [
+        "pick",
+        "cancel",
+        "inject:0"
+      ],
+      "replaced": [
+        "pick",
+        "cancel",
+        "pick",
+        "inject:0",
+        "deliver:1",
+        "apply"
+      ],
+      "invalidated": [
+        "pick",
+        "invalidate-and-deliver:0"
+      ],
+      "earlyApply": [
+        "pick",
+        "apply",
+        "deliver:0"
+      ]
+    },
+    "pixels": [
+      0,
+      0,
+      0,
+      255,
+      20,
+      20,
+      20,
+      255,
+      70,
+      70,
+      70,
+      255
+    ],
+    "frame": {
+      "x": 0,
+      "y": 0,
+      "width": 3,
+      "height": 1
+    }
+  },
+  "runs": {
+    "direct": [
+      {
+        "action": "pick",
+        "transport": null,
+        "before": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "deliver:0",
+        "transport": "delivered",
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": false,
+          "preview": {
+            "alpha": [
+              255,
+              255,
+              0
+            ]
+          },
+          "operation": "range",
+          "error": "",
+          "color": "#000000",
+          "session": 0,
+          "running": false,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "apply",
+        "transport": null,
+        "before": {
+          "working": false,
+          "preview": {
+            "alpha": [
+              255,
+              255,
+              0
+            ]
+          },
+          "operation": "range",
+          "error": "",
+          "color": "#000000",
+          "session": 0,
+          "running": false,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [
+            {
+              "alpha": [
+                255,
+                255,
+                0
+              ]
+            }
+          ],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        }
+      }
+    ],
+    "queued": [
+      {
+        "action": "pick",
+        "transport": null,
+        "before": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "change:8",
+        "transport": null,
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": 8,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "deliver:0",
+        "transport": "delivered",
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": 8,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "deliver:0",
+        "transport": "delivered",
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": false,
+          "preview": {
+            "alpha": [
+              255,
+              0
+            ]
+          },
+          "operation": "range",
+          "error": "",
+          "color": "#000000",
+          "session": 0,
+          "running": false,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "apply",
+        "transport": null,
+        "before": {
+          "working": false,
+          "preview": {
+            "alpha": [
+              255,
+              0
+            ]
+          },
+          "operation": "range",
+          "error": "",
+          "color": "#000000",
+          "session": 0,
+          "running": false,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [
+            {
+              "alpha": [
+                255,
+                0
+              ]
+            }
+          ],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        }
+      }
+    ],
+    "overwritten": [
+      {
+        "action": "pick",
+        "transport": null,
+        "before": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "change:8",
+        "transport": null,
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": 8,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "change:75",
+        "transport": null,
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": 8,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": 75,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "deliver:0",
+        "transport": "delivered",
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": 75,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              0,
+              75
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "deliver:0",
+        "transport": "delivered",
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              0,
+              75
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": false,
+          "preview": {
+            "alpha": [
+              255,
+              255,
+              255
+            ]
+          },
+          "operation": "range",
+          "error": "",
+          "color": "#000000",
+          "session": 0,
+          "running": false,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              0,
+              75
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "apply",
+        "transport": null,
+        "before": {
+          "working": false,
+          "preview": {
+            "alpha": [
+              255,
+              255,
+              255
+            ]
+          },
+          "operation": "range",
+          "error": "",
+          "color": "#000000",
+          "session": 0,
+          "running": false,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              0,
+              75
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [
+            {
+              "alpha": [
+                255,
+                255,
+                255
+              ]
+            }
+          ],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              0,
+              75
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        }
+      }
+    ],
+    "transportCancel": [
+      {
+        "action": "pick",
+        "transport": null,
+        "before": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "cancel",
+        "transport": null,
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        }
+      },
+      {
+        "action": "deliver:0",
+        "transport": "dropped-by-transport",
+        "before": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        },
+        "after": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        }
+      }
+    ],
+    "injectedCancel": [
+      {
+        "action": "pick",
+        "transport": null,
+        "before": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "cancel",
+        "transport": null,
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        }
+      },
+      {
+        "action": "inject:0",
+        "transport": "injected-callback",
+        "before": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        },
+        "after": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        }
+      }
+    ],
+    "replaced": [
+      {
+        "action": "pick",
+        "transport": null,
+        "before": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "cancel",
+        "transport": null,
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        }
+      },
+      {
+        "action": "pick",
+        "transport": null,
+        "before": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 1,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              1,
+              "source"
+            ],
+            [
+              1,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        }
+      },
+      {
+        "action": "inject:0",
+        "transport": "injected-callback",
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 1,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              1,
+              "source"
+            ],
+            [
+              1,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 1,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              1,
+              "source"
+            ],
+            [
+              1,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        }
+      },
+      {
+        "action": "deliver:1",
+        "transport": "delivered",
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 1,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              1,
+              "source"
+            ],
+            [
+              1,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        },
+        "after": {
+          "working": false,
+          "preview": {
+            "alpha": [
+              255,
+              255,
+              0
+            ]
+          },
+          "operation": "range",
+          "error": "",
+          "color": "#000000",
+          "session": 1,
+          "running": false,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              1,
+              "source"
+            ],
+            [
+              1,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        }
+      },
+      {
+        "action": "apply",
+        "transport": null,
+        "before": {
+          "working": false,
+          "preview": {
+            "alpha": [
+              255,
+              255,
+              0
+            ]
+          },
+          "operation": "range",
+          "error": "",
+          "color": "#000000",
+          "session": 1,
+          "running": false,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              1,
+              "source"
+            ],
+            [
+              1,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        },
+        "after": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [
+            {
+              "alpha": [
+                255,
+                255,
+                0
+              ]
+            }
+          ],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              1,
+              "source"
+            ],
+            [
+              1,
+              22
+            ]
+          ],
+          "terminated": [
+            0,
+            1
+          ]
+        }
+      }
+    ],
+    "invalidated": [
+      {
+        "action": "pick",
+        "transport": null,
+        "before": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "invalidate-and-deliver:0",
+        "transport": "delivered",
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": [
+            0
+          ]
+        }
+      }
+    ],
+    "earlyApply": [
+      {
+        "action": "pick",
+        "transport": null,
+        "before": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "apply",
+        "transport": null,
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "deliver:0",
+        "transport": "delivered",
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": false,
+          "preview": {
+            "alpha": [
+              255,
+              255,
+              0
+            ]
+          },
+          "operation": "range",
+          "error": "",
+          "color": "#000000",
+          "session": 0,
+          "running": false,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      }
+    ]
+  },
+  "negative": {
+    "edit": "skip-queued-message-guard",
+    "run": [
+      {
+        "action": "pick",
+        "transport": null,
+        "before": {
+          "working": false,
+          "preview": "unset",
+          "operation": null,
+          "error": "",
+          "color": "",
+          "session": null,
+          "running": null,
+          "queued": null,
+          "selected": [],
+          "posts": [],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "change:8",
+        "transport": null,
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": null,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": 8,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      },
+      {
+        "action": "deliver:0",
+        "transport": "delivered",
+        "before": {
+          "working": true,
+          "preview": "unset",
+          "operation": "range",
+          "error": "",
+          "color": "",
+          "session": 0,
+          "running": true,
+          "queued": 8,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        },
+        "after": {
+          "working": false,
+          "preview": {
+            "alpha": [
+              255,
+              255,
+              0
+            ]
+          },
+          "operation": "range",
+          "error": "",
+          "color": "#000000",
+          "session": 0,
+          "running": false,
+          "queued": 8,
+          "selected": [],
+          "posts": [
+            [
+              0,
+              "source"
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "terminated": []
+        }
+      }
+    ]
+  }
+}

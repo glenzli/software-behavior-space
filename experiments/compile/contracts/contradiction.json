@@ -1,0 +1,13 @@
+{
+  "format": "sbs.compile-contract/1",
+  "params": [{"name":"value","type":"int","min":29,"max":31}],
+  "result": "bool",
+  "requires": ["lit",true],
+  "ensures": [
+    {"id":"admit_30","expr":["or",["not",["eq",["var","value"],["lit",30]]],["var","result"]]},
+    {
+      "id": "reject_through_30",
+      "expr": ["or",["gt",["var","value"],["lit",30]],["not",["var","result"]]]
+    }
+  ]
+}

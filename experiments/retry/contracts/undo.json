@@ -1,0 +1,15 @@
+{
+  "format": "sbs.retry-contract/1",
+  "id": "undoAfterCloneFailure",
+  "initial": [
+    {"id":"distinct","state":{"length":3,"index":2,"entry_0":"A","entry_1":"B","entry_2":"C","entry_3":""}},
+    {"id":"sameLabel","state":{"length":3,"index":2,"entry_0":"A","entry_1":"A","entry_2":"B","entry_3":""}},
+    {"id":"leftEdge","state":{"length":2,"index":1,"entry_0":"A","entry_1":"B","entry_2":"","entry_3":""}}
+  ],
+  "requires": ["gt",["var","index"],["lit",0]],
+  "expectFailure": "throw",
+  "failure": [{"op":"undo","input":{"cloneEmits":false},"calls":{"clone":"fail"}}],
+  "retry": [{"op":"undo","input":{"cloneEmits":false},"calls":{"clone":"ok"}}],
+  "baseline": [{"op":"undo","input":{"cloneEmits":false},"calls":{"clone":"ok"}}],
+  "observe": {"state":["index"],"events":"ordered","returns":"last","pending":"require-empty"}
+}

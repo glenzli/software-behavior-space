@@ -1,0 +1,36 @@
+{
+  "format": "sbs.compile-contract/1",
+  "params": [
+    {"name":"threshold","type":"int","min":-32768,"max":32767},
+    {"name":"attack","type":"int","min":0,"max":65535},
+    {"name":"release","type":"int","min":0,"max":65535}
+  ],
+  "result": "bool",
+  "requires": ["lit",true],
+  "ensures": [
+    {
+      "id": "legal_dynamics",
+      "expr": [
+        "eq",
+        ["var","result"],
+        [
+          "and",
+          [
+            "and",
+            ["and",["ge",["var","threshold"],["lit",-6000]],["le",["var","threshold"],["lit",0]]],
+            ["and",["ge",["var","attack"],["lit",1]],["le",["var","attack"],["lit",200]]]
+          ],
+          ["and",["ge",["var","release"],["lit",20]],["le",["var","release"],["lit",2000]]]
+        ]
+      ]
+    }
+  ],
+  "observe": {
+    "coarse": {"valid":["var","result"]},
+    "fine": {
+      "threshold": ["and",["ge",["var","threshold"],["lit",-6000]],["le",["var","threshold"],["lit",0]]],
+      "attack": ["and",["ge",["var","attack"],["lit",1]],["le",["var","attack"],["lit",200]]],
+      "release": ["and",["ge",["var","release"],["lit",20]],["le",["var","release"],["lit",2000]]]
+    }
+  }
+}

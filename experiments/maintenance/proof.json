@@ -1,0 +1,83 @@
+{
+  "command": [
+    "lean",
+    "+leanprover/lean4:v4.37.1",
+    "-j1"
+  ],
+  "sources": [
+    {
+      "file": "Incremental.lean",
+      "sha256": "2577b7b2b250e1117c609deef5b96e6aaa9fa347673ce984abb1ce7cdbfbb9ba",
+      "claims": {
+        "SBS.Maintenance.read_agreement_reuses": [],
+        "SBS.Maintenance.trace_bindings": [],
+        "SBS.Maintenance.equal_trace_implies_agreement": [],
+        "SBS.Maintenance.equal_output_can_lose_trace": [],
+        "SBS.Maintenance.refresh_eq_cold_on_new_domain": []
+      },
+      "controls": [
+        {
+          "id": "MissingAgreement",
+          "sha256": "8856fff9b2db59da7633685e36b276bd800c58f79b999653154bd6acbb5cfd4b",
+          "verdict": "rejected-type-error"
+        }
+      ]
+    },
+    {
+      "file": "Policy.lean",
+      "sha256": "fd73acdbdd6684779231598c402d8358c0774066b40fc183378ff2daaba47eac",
+      "claims": {
+        "SBS.Maintenance.policy_fiber_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SBS.Maintenance.refined_policy": [],
+        "SBS.Maintenance.incompatible_histories": []
+      },
+      "controls": [
+        {
+          "id": "MissingDisjointness",
+          "sha256": "8b063052ad5baa2038ed386fabb4a08b265828b596a986d2c4a20e72169d412b",
+          "verdict": "rejected-type-error"
+        }
+      ]
+    },
+    {
+      "file": "RetryBound.lean",
+      "sha256": "e8ee5d1b9f8ec92f1e8ff84c104b7afe2a4ab6dbcef5e471f20c6f1ecce43119",
+      "claims": {
+        "SBS.Maintenance.covered_attempts_le_counts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SBS.Maintenance.retry_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "controls": []
+    },
+    {
+      "file": "Coarsest.lean",
+      "sha256": "28b064761bf1aeea484326d09fc4cdbc728b4b4bef63d20a380de94565d61e26",
+      "claims": {
+        "SBS.Maintenance.Coarsest.connected_equivalence": [],
+        "SBS.Maintenance.Coarsest.feasible_le_connected": [],
+        "SBS.Maintenance.Coarsest.coarsest_is_connected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SBS.Maintenance.Coarsest.coarsest_feasible_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "controls": []
+    }
+  ]
+}

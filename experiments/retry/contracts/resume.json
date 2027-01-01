@@ -1,0 +1,24 @@
+{
+  "initial": [
+    {"id":"afterMove","state":{"length":4,"index":1,"entry_0":"A","entry_1":"B","entry_2":"C","entry_3":"D"}},
+    {"id":"beforeMove","state":{"length":4,"index":2,"entry_0":"A","entry_1":"B","entry_2":"C","entry_3":"D"}}
+  ],
+  "groups": [
+    {"id":"afterMove","starts":["afterMove"]},
+    {"id":"beforeMove","starts":["beforeMove"]},
+    {"id":"locationHidden","starts":["afterMove","beforeMove"]}
+  ],
+  "events": ["clone-observed"],
+  "clauses": [
+    {"id":"returned","expr":["eq",["var","exit"],["lit","return"]]},
+    {"id":"oncePosition","expr":["eq",["var","post.index"],["lit",1]]},
+    {"id":"boundedEffects","expr":["le",["var","count.clone-observed"],["lit",1]]}
+  ],
+  "alphabet": ["undo","redo"],
+  "last": "undo",
+  "maxLength": 4,
+  "profiles": [
+    {"id":"pure","input":{"cloneEmits":false},"calls":{"clone":"ok"}},
+    {"id":"counted","input":{"cloneEmits":true},"calls":{"clone":"ok"}}
+  ]
+}

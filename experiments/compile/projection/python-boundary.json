@@ -1,0 +1,44 @@
+{
+  "kind": "python-exception-control",
+  "controlPlan": "a3f0c9af53c487f1660a52a31d6bb54a211d40c86c91d93877902ea3d867ea60",
+  "plan": "af4a3fd199beaa001d2dc2ea6f3ad05e8ef6f07fb39cb3b6618f13f9d71006ee",
+  "run": "720e960405644ed4f3b19af1fbf25464d714bf864e22066f521a0a1620fbf9e1",
+  "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+  "source": [
+    {
+      "file": "tools/raw-highlight-oracle/research_dng.py",
+      "line": 159,
+      "sha256": "19cfee436df2a68f8acf497e06f0a4ef5c43dc02ed84ab346c9505a0386d3ed4",
+      "blob": "0a36933f26ce6b66207f1d9ac692ab0f48568c5c"
+    }
+  ],
+  "entry": "_orientation",
+  "admitted": [
+    0,
+    3,
+    5,
+    6
+  ],
+  "cases": [
+    {
+      "input": {
+        "libraw_orientation": 1
+      },
+      "observation": {
+        "kind": "raised",
+        "type": "ValueError",
+        "message": "unsupported LibRaw orientation: 1"
+      }
+    },
+    {
+      "input": {
+        "libraw_orientation": 2
+      },
+      "observation": {
+        "kind": "raised",
+        "type": "ValueError",
+        "message": "unsupported LibRaw orientation: 2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5106 @@
+{
+  "format": "sbs.maintenance-measurements/1",
+  "scope": "同一 Node.js 求值器在固定修订的封存模型上运行，21 组本地成对测量。原件捕获、提取和独立冷验费用单列。",
+  "timingMeaning": "每组时差是复用用时减去同组无复用用时，纳秒。独立冷算工作单列。原始成对样本保留。",
+  "cases": {
+    "paint": {
+      "archiveSha256": "f0eaf9a1c4854ea02cee26b3d45fa6783b8f0e63322296cc6aa82b370e9150eb",
+      "interpreter": {
+        "semantic": "sbs.kleene-short-circuit/1",
+        "sha256": "4fbaab0929b82359cc82f50917c78913fe5502dea2a82879b05c389d65d41716"
+      },
+      "runtime": {
+        "node": "v24.13.0",
+        "platform": "darwin",
+        "arch": "arm64"
+      },
+      "initial": {
+        "revision": "5e8371efb8578fd25fe5046e98595584be7698a8",
+        "work": {
+          "cold": {
+            "evaluated": 103,
+            "expressionVisits": 527,
+            "evaluatedReads": 55
+          },
+          "file": {
+            "evaluated": 103,
+            "reused": 0,
+            "added": 103,
+            "retired": 0,
+            "expressionVisits": 527,
+            "evaluatedReads": 55,
+            "queryChecks": 0,
+            "factChecks": 0,
+            "fileChecks": 0,
+            "certificateFactLookups": 0,
+            "sourceBindings": 55,
+            "wholeBlocks": 0,
+            "wholeBlockRows": 0,
+            "retainedSourceRows": 0,
+            "sourceReboundRows": 0,
+            "sourceChecks": 0,
+            "invalidated": {
+              "new-cell": 103
+            }
+          },
+          "static": {
+            "evaluated": 103,
+            "reused": 0,
+            "added": 103,
+            "retired": 0,
+            "expressionVisits": 527,
+            "evaluatedReads": 55,
+            "queryChecks": 0,
+            "factChecks": 0,
+            "fileChecks": 0,
+            "certificateFactLookups": 0,
+            "sourceBindings": 55,
+            "wholeBlocks": 0,
+            "wholeBlockRows": 0,
+            "retainedSourceRows": 0,
+            "sourceReboundRows": 0,
+            "sourceChecks": 0,
+            "invalidated": {
+              "new-cell": 103
+            }
+          },
+          "dynamic": {
+            "evaluated": 103,
+            "reused": 0,
+            "added": 103,
+            "retired": 0,
+            "expressionVisits": 527,
+            "evaluatedReads": 55,
+            "queryChecks": 0,
+            "factChecks": 0,
+            "fileChecks": 0,
+            "certificateFactLookups": 0,
+            "sourceBindings": 55,
+            "wholeBlocks": 0,
+            "wholeBlockRows": 0,
+            "retainedSourceRows": 0,
+            "sourceReboundRows": 0,
+            "sourceChecks": 0,
+            "invalidated": {
+              "new-cell": 103
+            }
+          },
+          "blocks": {
+            "evaluated": 103,
+            "reused": 0,
+            "added": 103,
+            "retired": 0,
+            "expressionVisits": 527,
+            "evaluatedReads": 55,
+            "queryChecks": 0,
+            "factChecks": 0,
+            "fileChecks": 0,
+            "certificateFactLookups": 0,
+            "sourceBindings": 55,
+            "wholeBlocks": 0,
+            "wholeBlockRows": 0,
+            "retainedSourceRows": 0,
+            "sourceReboundRows": 0,
+            "sourceChecks": 0,
+            "invalidated": {
+              "new-cell": 103
+            }
+          }
+        },
+        "claimVerdicts": {
+          "superseded-encode-blocked": "nonempty-model-pass",
+          "gesture-change-blocked": "nonempty-model-pass",
+          "stop-before-write-blocked": "nonempty-model-pass",
+          "replace-before-write-blocked": "nonempty-model-pass",
+          "plan-only-key-difference": "model-counterexample",
+          "replace-awaits-existing-write": "nonempty-model-pass",
+          "flush-joins-existing-write": "nonempty-model-pass",
+          "stop-does-not-cancel-backend": "nonempty-model-pass",
+          "error-does-not-advance-has-draft": "nonempty-model-pass"
+        }
+      },
+      "transitions": [
+        {
+          "transition": {
+            "from": "5e8371efb8578fd25fe5046e98595584be7698a8",
+            "to": "06ae83d1283433fae8de13225d15435922063dde",
+            "type": "semantic-change",
+            "files": [
+              "src-tauri/src/recovery.rs",
+              "src/editor/document.ts",
+              "src/editor/file-stream.ts",
+              "src/editor/layers.ts",
+              "src/editor/project.ts",
+              "src/editor/recovery.ts",
+              "src/editor/wide-color.ts"
+            ],
+            "facts": [
+              "checksGesture",
+              "checksSnapshot",
+              "revisionIncludesPlan",
+              "ticketFailureRequestsCancel"
+            ],
+            "claims": [
+              "ticket-error-requests-cancel"
+            ]
+          },
+          "claimVerdicts": {
+            "superseded-encode-blocked": "model-counterexample",
+            "gesture-change-blocked": "model-counterexample",
+            "stop-before-write-blocked": "nonempty-model-pass",
+            "replace-before-write-blocked": "nonempty-model-pass",
+            "plan-only-key-difference": "nonempty-model-pass",
+            "replace-awaits-existing-write": "nonempty-model-pass",
+            "flush-joins-existing-write": "nonempty-model-pass",
+            "stop-does-not-cancel-backend": "nonempty-model-pass",
+            "error-does-not-advance-has-draft": "nonempty-model-pass",
+            "ticket-error-requests-cancel": "nonempty-model-pass"
+          },
+          "work": {
+            "cold": {
+              "evaluated": 105,
+              "expressionVisits": 536,
+              "evaluatedReads": 58
+            },
+            "file": {
+              "evaluated": 105,
+              "reused": 0,
+              "added": 2,
+              "retired": 0,
+              "expressionVisits": 536,
+              "evaluatedReads": 58,
+              "queryChecks": 9,
+              "factChecks": 0,
+              "fileChecks": 9,
+              "certificateFactLookups": 0,
+              "sourceBindings": 58,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "file-changed": 103,
+                "new-cell": 2
+              }
+            },
+            "static": {
+              "evaluated": 98,
+              "reused": 7,
+              "added": 2,
+              "retired": 0,
+              "expressionVisits": 521,
+              "evaluatedReads": 54,
+              "queryChecks": 9,
+              "factChecks": 13,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 58,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "static-fact-changed": 96,
+                "new-cell": 2
+              }
+            },
+            "dynamic": {
+              "evaluated": 6,
+              "reused": 99,
+              "added": 2,
+              "retired": 0,
+              "expressionVisits": 110,
+              "evaluatedReads": 18,
+              "queryChecks": 9,
+              "factChecks": 10,
+              "fileChecks": 0,
+              "certificateFactLookups": 54,
+              "sourceBindings": 58,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "read-fact-changed": 4,
+                "new-cell": 2
+              }
+            },
+            "blocks": {
+              "evaluated": 6,
+              "reused": 99,
+              "added": 2,
+              "retired": 0,
+              "expressionVisits": 110,
+              "evaluatedReads": 18,
+              "queryChecks": 9,
+              "factChecks": 19,
+              "fileChecks": 0,
+              "certificateFactLookups": 50,
+              "sourceBindings": 58,
+              "wholeBlocks": 4,
+              "wholeBlockRows": 7,
+              "retainedSourceRows": 3,
+              "sourceReboundRows": 4,
+              "sourceChecks": 4,
+              "invalidated": {
+                "read-fact-changed": 4,
+                "new-cell": 2
+              }
+            }
+          },
+          "conclusions": {
+            "retainedCells": 103,
+            "changedCells": 4,
+            "changedClaims": [
+              "superseded-encode-blocked",
+              "gesture-change-blocked",
+              "plan-only-key-difference"
+            ],
+            "verdictChanges": [
+              {
+                "id": "superseded-encode-blocked",
+                "previous": "nonempty-model-pass",
+                "next": "model-counterexample"
+              },
+              {
+                "id": "gesture-change-blocked",
+                "previous": "nonempty-model-pass",
+                "next": "model-counterexample"
+              },
+              {
+                "id": "plan-only-key-difference",
+                "previous": "model-counterexample",
+                "next": "nonempty-model-pass"
+              }
+            ]
+          },
+          "timing": {
+            "transition": {
+              "from": "5e8371efb8578fd25fe5046e98595584be7698a8",
+              "to": "06ae83d1283433fae8de13225d15435922063dde",
+              "type": "semantic-change",
+              "files": [
+                "src-tauri/src/recovery.rs",
+                "src/editor/document.ts",
+                "src/editor/file-stream.ts",
+                "src/editor/layers.ts",
+                "src/editor/project.ts",
+                "src/editor/recovery.ts",
+                "src/editor/wide-color.ts"
+              ],
+              "facts": [
+                "checksGesture",
+                "checksSnapshot",
+                "revisionIncludesPlan",
+                "ticketFailureRequestsCancel"
+              ],
+              "claims": [
+                "ticket-error-requests-cancel"
+              ]
+            },
+            "pairs": 21,
+            "warmups": 6,
+            "unit": "nanoseconds",
+            "timed": [
+              "新模型计算与结果/证书索引构造",
+              "带复用时检查查询、依赖和来源，必要时重新绑定证书来源"
+            ],
+            "untimed": [
+              "源码提取及模型校验和预索引",
+              "上一版证书独立整版重放及整查询索引准备",
+              "最终同冷算证书逐单元比较"
+            ],
+            "order": "动态与整查询复用各自和无复用成对比较，每组交替先后",
+            "quantileMethod": "对排序样本取四分位最近名次",
+            "comparisons": {
+              "dynamic": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 218917,
+                    "median": 221167,
+                    "q3": 231375
+                  },
+                  "reuse": {
+                    "q1": 210542,
+                    "median": 218333,
+                    "q3": 224500
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -8999,
+                    "median": -5000,
+                    "q3": 916
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    273875,
+                    278667,
+                    229500,
+                    221167,
+                    228334,
+                    446375,
+                    231375,
+                    220708,
+                    219167,
+                    218583,
+                    219541,
+                    218083,
+                    228250,
+                    218417,
+                    218042,
+                    223875,
+                    287000,
+                    218917,
+                    218333,
+                    236458,
+                    219209
+                  ],
+                  "reuse": [
+                    500583,
+                    294750,
+                    224500,
+                    220250,
+                    223291,
+                    221333,
+                    243541,
+                    237459,
+                    220083,
+                    216250,
+                    210542,
+                    280167,
+                    210459,
+                    218333,
+                    210000,
+                    213791,
+                    216500,
+                    210500,
+                    210500,
+                    209709,
+                    215208
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 105,
+                    "reused": 0,
+                    "added": 105,
+                    "retired": 0,
+                    "expressionVisits": 536,
+                    "evaluatedReads": 58,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 58,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 105
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 6,
+                    "reused": 99,
+                    "added": 2,
+                    "retired": 0,
+                    "expressionVisits": 110,
+                    "evaluatedReads": 18,
+                    "queryChecks": 9,
+                    "factChecks": 10,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 54,
+                    "sourceBindings": 58,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "read-fact-changed": 4,
+                      "new-cell": 2
+                    }
+                  }
+                }
+              },
+              "blocks": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 198917,
+                    "median": 201209,
+                    "q3": 213875
+                  },
+                  "reuse": {
+                    "q1": 206041,
+                    "median": 210500,
+                    "q3": 249792
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": 5791,
+                    "median": 10625,
+                    "q3": 14833
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    243917,
+                    237125,
+                    235792,
+                    213500,
+                    293833,
+                    213875,
+                    194667,
+                    194125,
+                    200083,
+                    277000,
+                    205625,
+                    199709,
+                    193250,
+                    193375,
+                    196834,
+                    202083,
+                    201209,
+                    199625,
+                    199416,
+                    202667,
+                    198917
+                  ],
+                  "reuse": [
+                    257917,
+                    247750,
+                    250541,
+                    267750,
+                    219666,
+                    249792,
+                    210750,
+                    204375,
+                    209333,
+                    206041,
+                    210500,
+                    208250,
+                    205583,
+                    208208,
+                    203333,
+                    275125,
+                    205541,
+                    211208,
+                    203834,
+                    208458,
+                    273333
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 105,
+                    "reused": 0,
+                    "added": 105,
+                    "retired": 0,
+                    "expressionVisits": 536,
+                    "evaluatedReads": 58,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 58,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 105
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 6,
+                    "reused": 99,
+                    "added": 2,
+                    "retired": 0,
+                    "expressionVisits": 110,
+                    "evaluatedReads": 18,
+                    "queryChecks": 9,
+                    "factChecks": 19,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 50,
+                    "sourceBindings": 58,
+                    "wholeBlocks": 4,
+                    "wholeBlockRows": 7,
+                    "retainedSourceRows": 3,
+                    "sourceReboundRows": 4,
+                    "sourceChecks": 4,
+                    "invalidated": {
+                      "read-fact-changed": 4,
+                      "new-cell": 2
+                    }
+                  }
+                }
+              }
+            },
+            "verificationWork": {
+              "importCold": {
+                "evaluated": 103,
+                "expressionVisits": 527,
+                "evaluatedReads": 55
+              },
+              "independentNext": {
+                "evaluated": 105,
+                "expressionVisits": 536,
+                "evaluatedReads": 58
+              }
+            }
+          },
+          "dynamicByDomain": {
+            "inside": {
+              "total": 25,
+              "evaluated": 5,
+              "reused": 20
+            },
+            "outside": {
+              "total": 80,
+              "evaluated": 1,
+              "reused": 79
+            },
+            "unknownDomain": {
+              "total": 0,
+              "evaluated": 0,
+              "reused": 0
+            },
+            "evaluatedReasons": {
+              "newCells": 2,
+              "changedExistingOutcome": 4,
+              "unchangedExistingOutcome": 0
+            }
+          }
+        },
+        {
+          "transition": {
+            "from": "06ae83d1283433fae8de13225d15435922063dde",
+            "to": "f86ac000e416ca26ff2d3c266ad241173ad2a9f0",
+            "type": "semantic-change",
+            "files": [
+              "src-tauri/src/recovery.rs",
+              "src-tauri/src/recovery_store.rs",
+              "src/editor/file-stream.ts",
+              "src/editor/project.ts",
+              "src/editor/recovery.ts"
+            ],
+            "facts": [
+              "forwardsNativeSources",
+              "headBeforeLegacyCleanup",
+              "publishBeforeLegacyCleanup"
+            ],
+            "claims": [
+              "legacy-cleanup-error-precludes-head",
+              "native-range-forwarding-available"
+            ]
+          },
+          "claimVerdicts": {
+            "superseded-encode-blocked": "model-counterexample",
+            "gesture-change-blocked": "model-counterexample",
+            "stop-before-write-blocked": "nonempty-model-pass",
+            "replace-before-write-blocked": "nonempty-model-pass",
+            "plan-only-key-difference": "nonempty-model-pass",
+            "replace-awaits-existing-write": "nonempty-model-pass",
+            "flush-joins-existing-write": "nonempty-model-pass",
+            "stop-does-not-cancel-backend": "nonempty-model-pass",
+            "error-does-not-advance-has-draft": "nonempty-model-pass",
+            "ticket-error-requests-cancel": "nonempty-model-pass",
+            "native-range-forwarding-available": "model-counterexample",
+            "legacy-cleanup-error-precludes-head": "model-counterexample"
+          },
+          "work": {
+            "cold": {
+              "evaluated": 111,
+              "expressionVisits": 553,
+              "evaluatedReads": 60
+            },
+            "file": {
+              "evaluated": 111,
+              "reused": 0,
+              "added": 6,
+              "retired": 0,
+              "expressionVisits": 553,
+              "evaluatedReads": 60,
+              "queryChecks": 10,
+              "factChecks": 0,
+              "fileChecks": 10,
+              "certificateFactLookups": 0,
+              "sourceBindings": 60,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "file-changed": 105,
+                "new-cell": 6
+              }
+            },
+            "static": {
+              "evaluated": 6,
+              "reused": 105,
+              "added": 6,
+              "retired": 0,
+              "expressionVisits": 17,
+              "evaluatedReads": 2,
+              "queryChecks": 10,
+              "factChecks": 27,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 60,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "new-cell": 6
+              }
+            },
+            "dynamic": {
+              "evaluated": 6,
+              "reused": 105,
+              "added": 6,
+              "retired": 0,
+              "expressionVisits": 17,
+              "evaluatedReads": 2,
+              "queryChecks": 10,
+              "factChecks": 12,
+              "fileChecks": 0,
+              "certificateFactLookups": 58,
+              "sourceBindings": 60,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "new-cell": 6
+              }
+            },
+            "blocks": {
+              "evaluated": 6,
+              "reused": 105,
+              "added": 6,
+              "retired": 0,
+              "expressionVisits": 17,
+              "evaluatedReads": 2,
+              "queryChecks": 10,
+              "factChecks": 27,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 60,
+              "wholeBlocks": 10,
+              "wholeBlockRows": 105,
+              "retainedSourceRows": 80,
+              "sourceReboundRows": 25,
+              "sourceChecks": 22,
+              "invalidated": {
+                "new-cell": 6
+              }
+            }
+          },
+          "conclusions": {
+            "retainedCells": 105,
+            "changedCells": 0,
+            "changedClaims": [],
+            "verdictChanges": []
+          },
+          "timing": {
+            "transition": {
+              "from": "06ae83d1283433fae8de13225d15435922063dde",
+              "to": "f86ac000e416ca26ff2d3c266ad241173ad2a9f0",
+              "type": "semantic-change",
+              "files": [
+                "src-tauri/src/recovery.rs",
+                "src-tauri/src/recovery_store.rs",
+                "src/editor/file-stream.ts",
+                "src/editor/project.ts",
+                "src/editor/recovery.ts"
+              ],
+              "facts": [
+                "forwardsNativeSources",
+                "headBeforeLegacyCleanup",
+                "publishBeforeLegacyCleanup"
+              ],
+              "claims": [
+                "legacy-cleanup-error-precludes-head",
+                "native-range-forwarding-available"
+              ]
+            },
+            "pairs": 21,
+            "warmups": 6,
+            "unit": "nanoseconds",
+            "timed": [
+              "新模型计算与结果/证书索引构造",
+              "带复用时检查查询、依赖和来源，必要时重新绑定证书来源"
+            ],
+            "untimed": [
+              "源码提取及模型校验和预索引",
+              "上一版证书独立整版重放及整查询索引准备",
+              "最终同冷算证书逐单元比较"
+            ],
+            "order": "动态与整查询复用各自和无复用成对比较，每组交替先后",
+            "quantileMethod": "对排序样本取四分位最近名次",
+            "comparisons": {
+              "dynamic": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 198166,
+                    "median": 201042,
+                    "q3": 211084
+                  },
+                  "reuse": {
+                    "q1": 196375,
+                    "median": 198625,
+                    "q3": 205042
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -8459,
+                    "median": -2333,
+                    "q3": 3833
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    211084,
+                    212875,
+                    205708,
+                    212250,
+                    207875,
+                    198583,
+                    201708,
+                    204834,
+                    281792,
+                    200958,
+                    194792,
+                    201042,
+                    200584,
+                    273708,
+                    195750,
+                    198166,
+                    200541,
+                    195750,
+                    196375,
+                    245250,
+                    195125
+                  ],
+                  "reuse": [
+                    209084,
+                    203375,
+                    431375,
+                    209917,
+                    205916,
+                    251708,
+                    195625,
+                    196375,
+                    198917,
+                    198292,
+                    198625,
+                    192500,
+                    196666,
+                    192792,
+                    203166,
+                    198125,
+                    205042,
+                    198542,
+                    193459,
+                    192708,
+                    199458
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 111,
+                    "reused": 0,
+                    "added": 111,
+                    "retired": 0,
+                    "expressionVisits": 553,
+                    "evaluatedReads": 60,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 60,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 111
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 6,
+                    "reused": 105,
+                    "added": 6,
+                    "retired": 0,
+                    "expressionVisits": 17,
+                    "evaluatedReads": 2,
+                    "queryChecks": 10,
+                    "factChecks": 12,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 58,
+                    "sourceBindings": 60,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 6
+                    }
+                  }
+                }
+              },
+              "blocks": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 200208,
+                    "median": 203625,
+                    "q3": 216959
+                  },
+                  "reuse": {
+                    "q1": 34917,
+                    "median": 36791,
+                    "q3": 41250
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -175375,
+                    "median": -167625,
+                    "q3": -164166
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    202292,
+                    203333,
+                    194541,
+                    219292,
+                    199667,
+                    200208,
+                    218083,
+                    200583,
+                    320000,
+                    207833,
+                    216959,
+                    209708,
+                    206250,
+                    217250,
+                    216625,
+                    203625,
+                    280917,
+                    200417,
+                    194583,
+                    199667,
+                    199292
+                  ],
+                  "reuse": [
+                    44583,
+                    37292,
+                    36709,
+                    35083,
+                    35708,
+                    34917,
+                    37292,
+                    36417,
+                    45542,
+                    39500,
+                    50750,
+                    43125,
+                    43833,
+                    37083,
+                    41250,
+                    28875,
+                    28292,
+                    26375,
+                    26958,
+                    26500,
+                    36791
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 111,
+                    "reused": 0,
+                    "added": 111,
+                    "retired": 0,
+                    "expressionVisits": 553,
+                    "evaluatedReads": 60,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 60,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 111
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 6,
+                    "reused": 105,
+                    "added": 6,
+                    "retired": 0,
+                    "expressionVisits": 17,
+                    "evaluatedReads": 2,
+                    "queryChecks": 10,
+                    "factChecks": 27,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 60,
+                    "wholeBlocks": 10,
+                    "wholeBlockRows": 105,
+                    "retainedSourceRows": 80,
+                    "sourceReboundRows": 25,
+                    "sourceChecks": 22,
+                    "invalidated": {
+                      "new-cell": 6
+                    }
+                  }
+                }
+              }
+            },
+            "verificationWork": {
+              "importCold": {
+                "evaluated": 105,
+                "expressionVisits": 536,
+                "evaluatedReads": 58
+              },
+              "independentNext": {
+                "evaluated": 111,
+                "expressionVisits": 553,
+                "evaluatedReads": 60
+              }
+            }
+          },
+          "dynamicByDomain": {
+            "inside": {
+              "total": 27,
+              "evaluated": 2,
+              "reused": 25
+            },
+            "outside": {
+              "total": 84,
+              "evaluated": 4,
+              "reused": 80
+            },
+            "unknownDomain": {
+              "total": 0,
+              "evaluated": 0,
+              "reused": 0
+            },
+            "evaluatedReasons": {
+              "newCells": 6,
+              "changedExistingOutcome": 0,
+              "unchangedExistingOutcome": 0
+            }
+          }
+        },
+        {
+          "transition": {
+            "from": "f86ac000e416ca26ff2d3c266ad241173ad2a9f0",
+            "to": "6a4ffab63d853b3ba2aaebca32dd211c2b344641",
+            "type": "semantic-change",
+            "files": [
+              "src-tauri/src/recovery.rs",
+              "src-tauri/src/recovery_store.rs",
+              "src/editor/file-stream.ts",
+              "src/editor/project.ts",
+              "src/editor/recovery.ts",
+              "src/editor/wide-color.ts"
+            ],
+            "facts": [
+              "forwardsNativeSources"
+            ],
+            "claims": []
+          },
+          "claimVerdicts": {
+            "superseded-encode-blocked": "model-counterexample",
+            "gesture-change-blocked": "model-counterexample",
+            "stop-before-write-blocked": "nonempty-model-pass",
+            "replace-before-write-blocked": "nonempty-model-pass",
+            "plan-only-key-difference": "nonempty-model-pass",
+            "replace-awaits-existing-write": "nonempty-model-pass",
+            "flush-joins-existing-write": "nonempty-model-pass",
+            "stop-does-not-cancel-backend": "nonempty-model-pass",
+            "error-does-not-advance-has-draft": "nonempty-model-pass",
+            "ticket-error-requests-cancel": "nonempty-model-pass",
+            "native-range-forwarding-available": "nonempty-model-pass",
+            "legacy-cleanup-error-precludes-head": "model-counterexample"
+          },
+          "work": {
+            "cold": {
+              "evaluated": 111,
+              "expressionVisits": 553,
+              "evaluatedReads": 60
+            },
+            "file": {
+              "evaluated": 111,
+              "reused": 0,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 553,
+              "evaluatedReads": 60,
+              "queryChecks": 12,
+              "factChecks": 0,
+              "fileChecks": 12,
+              "certificateFactLookups": 0,
+              "sourceBindings": 60,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "file-changed": 111
+              }
+            },
+            "static": {
+              "evaluated": 2,
+              "reused": 109,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 4,
+              "evaluatedReads": 1,
+              "queryChecks": 12,
+              "factChecks": 29,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 60,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "static-fact-changed": 2
+              }
+            },
+            "dynamic": {
+              "evaluated": 1,
+              "reused": 110,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 3,
+              "evaluatedReads": 1,
+              "queryChecks": 12,
+              "factChecks": 14,
+              "fileChecks": 0,
+              "certificateFactLookups": 60,
+              "sourceBindings": 60,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "read-fact-changed": 1
+              }
+            },
+            "blocks": {
+              "evaluated": 1,
+              "reused": 110,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 3,
+              "evaluatedReads": 1,
+              "queryChecks": 12,
+              "factChecks": 30,
+              "fileChecks": 0,
+              "certificateFactLookups": 1,
+              "sourceBindings": 60,
+              "wholeBlocks": 11,
+              "wholeBlockRows": 109,
+              "retainedSourceRows": 83,
+              "sourceReboundRows": 26,
+              "sourceChecks": 23,
+              "invalidated": {
+                "read-fact-changed": 1
+              }
+            }
+          },
+          "conclusions": {
+            "retainedCells": 111,
+            "changedCells": 1,
+            "changedClaims": [
+              "native-range-forwarding-available"
+            ],
+            "verdictChanges": [
+              {
+                "id": "native-range-forwarding-available",
+                "previous": "model-counterexample",
+                "next": "nonempty-model-pass"
+              }
+            ]
+          },
+          "timing": {
+            "transition": {
+              "from": "f86ac000e416ca26ff2d3c266ad241173ad2a9f0",
+              "to": "6a4ffab63d853b3ba2aaebca32dd211c2b344641",
+              "type": "semantic-change",
+              "files": [
+                "src-tauri/src/recovery.rs",
+                "src-tauri/src/recovery_store.rs",
+                "src/editor/file-stream.ts",
+                "src/editor/project.ts",
+                "src/editor/recovery.ts",
+                "src/editor/wide-color.ts"
+              ],
+              "facts": [
+                "forwardsNativeSources"
+              ],
+              "claims": []
+            },
+            "pairs": 21,
+            "warmups": 6,
+            "unit": "nanoseconds",
+            "timed": [
+              "新模型计算与结果/证书索引构造",
+              "带复用时检查查询、依赖和来源，必要时重新绑定证书来源"
+            ],
+            "untimed": [
+              "源码提取及模型校验和预索引",
+              "上一版证书独立整版重放及整查询索引准备",
+              "最终同冷算证书逐单元比较"
+            ],
+            "order": "动态与整查询复用各自和无复用成对比较，每组交替先后",
+            "quantileMethod": "对排序样本取四分位最近名次",
+            "comparisons": {
+              "dynamic": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 194791,
+                    "median": 197417,
+                    "q3": 201416
+                  },
+                  "reuse": {
+                    "q1": 192500,
+                    "median": 196666,
+                    "q3": 207333
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -2792,
+                    "median": -1167,
+                    "q3": 7375
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    204125,
+                    198875,
+                    199958,
+                    202208,
+                    210417,
+                    201416,
+                    195000,
+                    194667,
+                    193750,
+                    198750,
+                    194459,
+                    203958,
+                    199125,
+                    210375,
+                    197417,
+                    195334,
+                    194708,
+                    194916,
+                    194791,
+                    195042,
+                    194375
+                  ],
+                  "reuse": [
+                    217916,
+                    199958,
+                    207333,
+                    207292,
+                    219833,
+                    272209,
+                    195292,
+                    191458,
+                    192583,
+                    191167,
+                    192125,
+                    249375,
+                    197875,
+                    196666,
+                    194292,
+                    192542,
+                    254083,
+                    192500,
+                    192417,
+                    192250,
+                    197875
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 111,
+                    "reused": 0,
+                    "added": 111,
+                    "retired": 0,
+                    "expressionVisits": 553,
+                    "evaluatedReads": 60,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 60,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 111
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 1,
+                    "reused": 110,
+                    "added": 0,
+                    "retired": 0,
+                    "expressionVisits": 3,
+                    "evaluatedReads": 1,
+                    "queryChecks": 12,
+                    "factChecks": 14,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 60,
+                    "sourceBindings": 60,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "read-fact-changed": 1
+                    }
+                  }
+                }
+              },
+              "blocks": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 194583,
+                    "median": 199833,
+                    "q3": 204333
+                  },
+                  "reuse": {
+                    "q1": 23208,
+                    "median": 23708,
+                    "q3": 26708
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -178542,
+                    "median": -174374,
+                    "q3": -171041
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    199875,
+                    202667,
+                    205917,
+                    199833,
+                    301917,
+                    204333,
+                    204750,
+                    197333,
+                    204459,
+                    201667,
+                    202625,
+                    194167,
+                    256750,
+                    194208,
+                    194084,
+                    194583,
+                    194584,
+                    194750,
+                    193584,
+                    195125,
+                    194000
+                  ],
+                  "reuse": [
+                    24125,
+                    23208,
+                    23708,
+                    28792,
+                    26708,
+                    28541,
+                    29208,
+                    22959,
+                    23708,
+                    23125,
+                    24458,
+                    28458,
+                    31666,
+                    23083,
+                    23375,
+                    23209,
+                    25791,
+                    22875,
+                    23625,
+                    22708,
+                    23459
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 111,
+                    "reused": 0,
+                    "added": 111,
+                    "retired": 0,
+                    "expressionVisits": 553,
+                    "evaluatedReads": 60,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 60,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 111
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 1,
+                    "reused": 110,
+                    "added": 0,
+                    "retired": 0,
+                    "expressionVisits": 3,
+                    "evaluatedReads": 1,
+                    "queryChecks": 12,
+                    "factChecks": 30,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 1,
+                    "sourceBindings": 60,
+                    "wholeBlocks": 11,
+                    "wholeBlockRows": 109,
+                    "retainedSourceRows": 83,
+                    "sourceReboundRows": 26,
+                    "sourceChecks": 23,
+                    "invalidated": {
+                      "read-fact-changed": 1
+                    }
+                  }
+                }
+              }
+            },
+            "verificationWork": {
+              "importCold": {
+                "evaluated": 111,
+                "expressionVisits": 553,
+                "evaluatedReads": 60
+              },
+              "independentNext": {
+                "evaluated": 111,
+                "expressionVisits": 553,
+                "evaluatedReads": 60
+              }
+            }
+          },
+          "dynamicByDomain": {
+            "inside": {
+              "total": 27,
+              "evaluated": 1,
+              "reused": 26
+            },
+            "outside": {
+              "total": 84,
+              "evaluated": 0,
+              "reused": 84
+            },
+            "unknownDomain": {
+              "total": 0,
+              "evaluated": 0,
+              "reused": 0
+            },
+            "evaluatedReasons": {
+              "newCells": 0,
+              "changedExistingOutcome": 1,
+              "unchangedExistingOutcome": 0
+            }
+          }
+        },
+        {
+          "transition": {
+            "from": "6a4ffab63d853b3ba2aaebca32dd211c2b344641",
+            "to": "6f740969ae0c6188e6845a9d62995f7890981669",
+            "type": "no-semantic-change",
+            "files": [
+              "src/editor/document.ts",
+              "src/editor/layers.ts",
+              "src/editor/path.ts",
+              "src/editor/project.ts"
+            ],
+            "facts": [],
+            "claims": []
+          },
+          "claimVerdicts": {
+            "superseded-encode-blocked": "model-counterexample",
+            "gesture-change-blocked": "model-counterexample",
+            "stop-before-write-blocked": "nonempty-model-pass",
+            "replace-before-write-blocked": "nonempty-model-pass",
+            "plan-only-key-difference": "nonempty-model-pass",
+            "replace-awaits-existing-write": "nonempty-model-pass",
+            "flush-joins-existing-write": "nonempty-model-pass",
+            "stop-does-not-cancel-backend": "nonempty-model-pass",
+            "error-does-not-advance-has-draft": "nonempty-model-pass",
+            "ticket-error-requests-cancel": "nonempty-model-pass",
+            "native-range-forwarding-available": "nonempty-model-pass",
+            "legacy-cleanup-error-precludes-head": "model-counterexample"
+          },
+          "work": {
+            "cold": {
+              "evaluated": 111,
+              "expressionVisits": 553,
+              "evaluatedReads": 60
+            },
+            "file": {
+              "evaluated": 0,
+              "reused": 111,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 0,
+              "evaluatedReads": 0,
+              "queryChecks": 12,
+              "factChecks": 29,
+              "fileChecks": 12,
+              "certificateFactLookups": 0,
+              "sourceBindings": 60,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {}
+            },
+            "static": {
+              "evaluated": 0,
+              "reused": 111,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 0,
+              "evaluatedReads": 0,
+              "queryChecks": 12,
+              "factChecks": 29,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 60,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {}
+            },
+            "dynamic": {
+              "evaluated": 0,
+              "reused": 111,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 0,
+              "evaluatedReads": 0,
+              "queryChecks": 12,
+              "factChecks": 14,
+              "fileChecks": 0,
+              "certificateFactLookups": 60,
+              "sourceBindings": 60,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {}
+            },
+            "blocks": {
+              "evaluated": 0,
+              "reused": 111,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 0,
+              "evaluatedReads": 0,
+              "queryChecks": 12,
+              "factChecks": 29,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 0,
+              "wholeBlocks": 12,
+              "wholeBlockRows": 111,
+              "retainedSourceRows": 111,
+              "sourceReboundRows": 0,
+              "sourceChecks": 24,
+              "invalidated": {}
+            }
+          },
+          "conclusions": {
+            "retainedCells": 111,
+            "changedCells": 0,
+            "changedClaims": [],
+            "verdictChanges": []
+          },
+          "timing": {
+            "transition": {
+              "from": "6a4ffab63d853b3ba2aaebca32dd211c2b344641",
+              "to": "6f740969ae0c6188e6845a9d62995f7890981669",
+              "type": "no-semantic-change",
+              "files": [
+                "src/editor/document.ts",
+                "src/editor/layers.ts",
+                "src/editor/path.ts",
+                "src/editor/project.ts"
+              ],
+              "facts": [],
+              "claims": []
+            },
+            "pairs": 21,
+            "warmups": 6,
+            "unit": "nanoseconds",
+            "timed": [
+              "新模型计算与结果/证书索引构造",
+              "带复用时检查查询、依赖和来源，必要时重新绑定证书来源"
+            ],
+            "untimed": [
+              "源码提取及模型校验和预索引",
+              "上一版证书独立整版重放及整查询索引准备",
+              "最终同冷算证书逐单元比较"
+            ],
+            "order": "动态与整查询复用各自和无复用成对比较，每组交替先后",
+            "quantileMethod": "对排序样本取四分位最近名次",
+            "comparisons": {
+              "dynamic": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 200417,
+                    "median": 204917,
+                    "q3": 210833
+                  },
+                  "reuse": {
+                    "q1": 197167,
+                    "median": 202750,
+                    "q3": 207875
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -9125,
+                    "median": -3209,
+                    "q3": -1500
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    201167,
+                    203041,
+                    205375,
+                    200208,
+                    194333,
+                    210833,
+                    204917,
+                    203750,
+                    204333,
+                    200417,
+                    199167,
+                    200166,
+                    199916,
+                    206625,
+                    573083,
+                    212541,
+                    206791,
+                    211875,
+                    205958,
+                    218041,
+                    251666
+                  ],
+                  "reuse": [
+                    196417,
+                    193375,
+                    196541,
+                    336459,
+                    196875,
+                    197250,
+                    202666,
+                    202250,
+                    271334,
+                    197208,
+                    197167,
+                    196875,
+                    207375,
+                    203666,
+                    208208,
+                    204000,
+                    203959,
+                    202750,
+                    209084,
+                    207875,
+                    236458
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 111,
+                    "reused": 0,
+                    "added": 111,
+                    "retired": 0,
+                    "expressionVisits": 553,
+                    "evaluatedReads": 60,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 60,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 111
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 0,
+                    "reused": 111,
+                    "added": 0,
+                    "retired": 0,
+                    "expressionVisits": 0,
+                    "evaluatedReads": 0,
+                    "queryChecks": 12,
+                    "factChecks": 14,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 60,
+                    "sourceBindings": 60,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {}
+                  }
+                }
+              },
+              "blocks": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 204834,
+                    "median": 227917,
+                    "q3": 238917
+                  },
+                  "reuse": {
+                    "q1": 18583,
+                    "median": 20666,
+                    "q3": 22417
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -217042,
+                    "median": -203084,
+                    "q3": -183167
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    238917,
+                    348500,
+                    200667,
+                    201500,
+                    200459,
+                    200792,
+                    208708,
+                    222583,
+                    219916,
+                    200917,
+                    204834,
+                    230458,
+                    290166,
+                    238042,
+                    231750,
+                    309583,
+                    241750,
+                    227917,
+                    225333,
+                    233000,
+                    384500
+                  ],
+                  "reuse": [
+                    21875,
+                    20208,
+                    22417,
+                    19250,
+                    18583,
+                    17625,
+                    20209,
+                    19875,
+                    20666,
+                    18541,
+                    25125,
+                    21958,
+                    26208,
+                    21792,
+                    28666,
+                    20708,
+                    22916,
+                    18458,
+                    30792,
+                    18291,
+                    16417
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 111,
+                    "reused": 0,
+                    "added": 111,
+                    "retired": 0,
+                    "expressionVisits": 553,
+                    "evaluatedReads": 60,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 60,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 111
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 0,
+                    "reused": 111,
+                    "added": 0,
+                    "retired": 0,
+                    "expressionVisits": 0,
+                    "evaluatedReads": 0,
+                    "queryChecks": 12,
+                    "factChecks": 29,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 0,
+                    "wholeBlocks": 12,
+                    "wholeBlockRows": 111,
+                    "retainedSourceRows": 111,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 24,
+                    "invalidated": {}
+                  }
+                }
+              }
+            },
+            "verificationWork": {
+              "importCold": {
+                "evaluated": 111,
+                "expressionVisits": 553,
+                "evaluatedReads": 60
+              },
+              "independentNext": {
+                "evaluated": 111,
+                "expressionVisits": 553,
+                "evaluatedReads": 60
+              }
+            }
+          },
+          "dynamicByDomain": {
+            "inside": {
+              "total": 27,
+              "evaluated": 0,
+              "reused": 27
+            },
+            "outside": {
+              "total": 84,
+              "evaluated": 0,
+              "reused": 84
+            },
+            "unknownDomain": {
+              "total": 0,
+              "evaluated": 0,
+              "reused": 0
+            },
+            "evaluatedReasons": {
+              "newCells": 0,
+              "changedExistingOutcome": 0,
+              "unchangedExistingOutcome": 0
+            }
+          }
+        }
+      ],
+      "controls": [
+        {
+          "id": "drop-snapshot",
+          "revision": "5e8371efb8578fd25fe5046e98595584be7698a8",
+          "claimVerdicts": {
+            "superseded-encode-blocked": "model-counterexample",
+            "gesture-change-blocked": "nonempty-model-pass",
+            "stop-before-write-blocked": "nonempty-model-pass",
+            "replace-before-write-blocked": "nonempty-model-pass",
+            "plan-only-key-difference": "model-counterexample",
+            "replace-awaits-existing-write": "nonempty-model-pass",
+            "flush-joins-existing-write": "nonempty-model-pass",
+            "stop-does-not-cancel-backend": "nonempty-model-pass",
+            "error-does-not-advance-has-draft": "nonempty-model-pass"
+          }
+        },
+        {
+          "id": "drop-plan",
+          "revision": "06ae83d1283433fae8de13225d15435922063dde",
+          "claimVerdicts": {
+            "superseded-encode-blocked": "model-counterexample",
+            "gesture-change-blocked": "model-counterexample",
+            "stop-before-write-blocked": "nonempty-model-pass",
+            "replace-before-write-blocked": "nonempty-model-pass",
+            "plan-only-key-difference": "model-counterexample",
+            "replace-awaits-existing-write": "nonempty-model-pass",
+            "flush-joins-existing-write": "nonempty-model-pass",
+            "stop-does-not-cancel-backend": "nonempty-model-pass",
+            "error-does-not-advance-has-draft": "nonempty-model-pass",
+            "ticket-error-requests-cancel": "nonempty-model-pass"
+          }
+        },
+        {
+          "id": "opaque-guard",
+          "revision": "5e8371efb8578fd25fe5046e98595584be7698a8",
+          "claimVerdicts": {
+            "superseded-encode-blocked": "unknown",
+            "gesture-change-blocked": "unknown",
+            "stop-before-write-blocked": "unknown",
+            "replace-before-write-blocked": "unknown",
+            "plan-only-key-difference": "model-counterexample",
+            "replace-awaits-existing-write": "nonempty-model-pass",
+            "flush-joins-existing-write": "nonempty-model-pass",
+            "stop-does-not-cancel-backend": "nonempty-model-pass",
+            "error-does-not-advance-has-draft": "nonempty-model-pass"
+          }
+        }
+      ]
+    },
+    "shadow": {
+      "archiveSha256": "c4b5cadf3f7a8158d3231b1d4cfa32124badf670f2b8a57e3ec8c57e0d3a6bcc",
+      "interpreter": {
+        "semantic": "sbs.kleene-short-circuit/1",
+        "sha256": "4fbaab0929b82359cc82f50917c78913fe5502dea2a82879b05c389d65d41716"
+      },
+      "runtime": {
+        "node": "v24.13.0",
+        "platform": "darwin",
+        "arch": "arm64"
+      },
+      "initial": {
+        "revision": "72df1d44d365c20650662dee24ca1808c1812960",
+        "work": {
+          "cold": {
+            "evaluated": 32,
+            "expressionVisits": 142,
+            "evaluatedReads": 15
+          },
+          "file": {
+            "evaluated": 32,
+            "reused": 0,
+            "added": 32,
+            "retired": 0,
+            "expressionVisits": 142,
+            "evaluatedReads": 15,
+            "queryChecks": 0,
+            "factChecks": 0,
+            "fileChecks": 0,
+            "certificateFactLookups": 0,
+            "sourceBindings": 15,
+            "wholeBlocks": 0,
+            "wholeBlockRows": 0,
+            "retainedSourceRows": 0,
+            "sourceReboundRows": 0,
+            "sourceChecks": 0,
+            "invalidated": {
+              "new-cell": 32
+            }
+          },
+          "static": {
+            "evaluated": 32,
+            "reused": 0,
+            "added": 32,
+            "retired": 0,
+            "expressionVisits": 142,
+            "evaluatedReads": 15,
+            "queryChecks": 0,
+            "factChecks": 0,
+            "fileChecks": 0,
+            "certificateFactLookups": 0,
+            "sourceBindings": 15,
+            "wholeBlocks": 0,
+            "wholeBlockRows": 0,
+            "retainedSourceRows": 0,
+            "sourceReboundRows": 0,
+            "sourceChecks": 0,
+            "invalidated": {
+              "new-cell": 32
+            }
+          },
+          "dynamic": {
+            "evaluated": 32,
+            "reused": 0,
+            "added": 32,
+            "retired": 0,
+            "expressionVisits": 142,
+            "evaluatedReads": 15,
+            "queryChecks": 0,
+            "factChecks": 0,
+            "fileChecks": 0,
+            "certificateFactLookups": 0,
+            "sourceBindings": 15,
+            "wholeBlocks": 0,
+            "wholeBlockRows": 0,
+            "retainedSourceRows": 0,
+            "sourceReboundRows": 0,
+            "sourceChecks": 0,
+            "invalidated": {
+              "new-cell": 32
+            }
+          },
+          "blocks": {
+            "evaluated": 32,
+            "reused": 0,
+            "added": 32,
+            "retired": 0,
+            "expressionVisits": 142,
+            "evaluatedReads": 15,
+            "queryChecks": 0,
+            "factChecks": 0,
+            "fileChecks": 0,
+            "certificateFactLookups": 0,
+            "sourceBindings": 15,
+            "wholeBlocks": 0,
+            "wholeBlockRows": 0,
+            "retainedSourceRows": 0,
+            "sourceReboundRows": 0,
+            "sourceChecks": 0,
+            "invalidated": {
+              "new-cell": 32
+            }
+          }
+        },
+        "claimVerdicts": {
+          "stale-head-rejected": "nonempty-model-pass",
+          "before-state-mismatch-rejected": "nonempty-model-pass",
+          "single-immediate-commit-on-success": "nonempty-model-pass"
+        }
+      },
+      "transitions": [
+        {
+          "transition": {
+            "from": "72df1d44d365c20650662dee24ca1808c1812960",
+            "to": "b4a1f37b82f1c9cae6a5b590cae5cf1b9cf7e0e8",
+            "type": "semantic-change",
+            "files": [
+              "apps/desktop/src/codex_photo_assistant.cpp",
+              "crates/shadow-catalog/src/decision.rs",
+              "crates/shadow-catalog/src/decision/tests.rs",
+              "crates/shadow-catalog/src/library/collections.rs"
+            ],
+            "facts": [
+              "applyAbortBeforeCommit",
+              "applyImmediate",
+              "applyShared",
+              "clientChecksOutdatedMark",
+              "membershipWrite"
+            ],
+            "claims": [
+              "client-stale-mark-blocked",
+              "late-apply-conflict-preserves-staged-effects"
+            ]
+          },
+          "claimVerdicts": {
+            "stale-head-rejected": "nonempty-model-pass",
+            "before-state-mismatch-rejected": "nonempty-model-pass",
+            "single-immediate-commit-on-success": "nonempty-model-pass",
+            "late-apply-conflict-preserves-staged-effects": "nonempty-model-pass",
+            "client-stale-mark-blocked": "model-counterexample"
+          },
+          "work": {
+            "cold": {
+              "evaluated": 52,
+              "expressionVisits": 276,
+              "evaluatedReads": 36
+            },
+            "file": {
+              "evaluated": 52,
+              "reused": 0,
+              "added": 20,
+              "retired": 0,
+              "expressionVisits": 276,
+              "evaluatedReads": 36,
+              "queryChecks": 3,
+              "factChecks": 0,
+              "fileChecks": 3,
+              "certificateFactLookups": 0,
+              "sourceBindings": 36,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "file-changed": 32,
+                "new-cell": 20
+              }
+            },
+            "static": {
+              "evaluated": 20,
+              "reused": 32,
+              "added": 20,
+              "retired": 0,
+              "expressionVisits": 134,
+              "evaluatedReads": 21,
+              "queryChecks": 3,
+              "factChecks": 11,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 36,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "new-cell": 20
+              }
+            },
+            "dynamic": {
+              "evaluated": 20,
+              "reused": 32,
+              "added": 20,
+              "retired": 0,
+              "expressionVisits": 134,
+              "evaluatedReads": 21,
+              "queryChecks": 3,
+              "factChecks": 5,
+              "fileChecks": 0,
+              "certificateFactLookups": 15,
+              "sourceBindings": 36,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "new-cell": 20
+              }
+            },
+            "blocks": {
+              "evaluated": 20,
+              "reused": 32,
+              "added": 20,
+              "retired": 0,
+              "expressionVisits": 134,
+              "evaluatedReads": 21,
+              "queryChecks": 3,
+              "factChecks": 11,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 36,
+              "wholeBlocks": 3,
+              "wholeBlockRows": 32,
+              "retainedSourceRows": 25,
+              "sourceReboundRows": 7,
+              "sourceChecks": 7,
+              "invalidated": {
+                "new-cell": 20
+              }
+            }
+          },
+          "conclusions": {
+            "retainedCells": 32,
+            "changedCells": 0,
+            "changedClaims": [],
+            "verdictChanges": []
+          },
+          "timing": {
+            "transition": {
+              "from": "72df1d44d365c20650662dee24ca1808c1812960",
+              "to": "b4a1f37b82f1c9cae6a5b590cae5cf1b9cf7e0e8",
+              "type": "semantic-change",
+              "files": [
+                "apps/desktop/src/codex_photo_assistant.cpp",
+                "crates/shadow-catalog/src/decision.rs",
+                "crates/shadow-catalog/src/decision/tests.rs",
+                "crates/shadow-catalog/src/library/collections.rs"
+              ],
+              "facts": [
+                "applyAbortBeforeCommit",
+                "applyImmediate",
+                "applyShared",
+                "clientChecksOutdatedMark",
+                "membershipWrite"
+              ],
+              "claims": [
+                "client-stale-mark-blocked",
+                "late-apply-conflict-preserves-staged-effects"
+              ]
+            },
+            "pairs": 21,
+            "warmups": 6,
+            "unit": "nanoseconds",
+            "timed": [
+              "新模型计算与结果/证书索引构造",
+              "带复用时检查查询、依赖和来源，必要时重新绑定证书来源"
+            ],
+            "untimed": [
+              "源码提取及模型校验和预索引",
+              "上一版证书独立整版重放及整查询索引准备",
+              "最终同冷算证书逐单元比较"
+            ],
+            "order": "动态与整查询复用各自和无复用成对比较，每组交替先后",
+            "quantileMethod": "对排序样本取四分位最近名次",
+            "comparisons": {
+              "dynamic": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 109166,
+                    "median": 111875,
+                    "q3": 120667
+                  },
+                  "reuse": {
+                    "q1": 109084,
+                    "median": 115917,
+                    "q3": 121083
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -4083,
+                    "median": 292,
+                    "q3": 6042
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    131459,
+                    134042,
+                    121334,
+                    115208,
+                    179625,
+                    115333,
+                    120667,
+                    116250,
+                    116833,
+                    107458,
+                    109250,
+                    110250,
+                    109459,
+                    111875,
+                    167750,
+                    109166,
+                    111083,
+                    106500,
+                    106958,
+                    106375,
+                    105750
+                  ],
+                  "reuse": [
+                    128125,
+                    129500,
+                    115208,
+                    115917,
+                    114250,
+                    119584,
+                    117500,
+                    122792,
+                    117125,
+                    198959,
+                    115292,
+                    116542,
+                    121083,
+                    110083,
+                    104166,
+                    109084,
+                    103250,
+                    108250,
+                    102875,
+                    149250,
+                    108667
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 52,
+                    "reused": 0,
+                    "added": 52,
+                    "retired": 0,
+                    "expressionVisits": 276,
+                    "evaluatedReads": 36,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 36,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 52
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 20,
+                    "reused": 32,
+                    "added": 20,
+                    "retired": 0,
+                    "expressionVisits": 134,
+                    "evaluatedReads": 21,
+                    "queryChecks": 3,
+                    "factChecks": 5,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 15,
+                    "sourceBindings": 36,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 20
+                    }
+                  }
+                }
+              },
+              "blocks": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 105583,
+                    "median": 108375,
+                    "q3": 113792
+                  },
+                  "reuse": {
+                    "q1": 67000,
+                    "median": 67375,
+                    "q3": 72625
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -45543,
+                    "median": -40084,
+                    "q3": -37917
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    140542,
+                    127041,
+                    108042,
+                    185542,
+                    105000,
+                    105583,
+                    104792,
+                    105042,
+                    105625,
+                    110750,
+                    113584,
+                    105000,
+                    107041,
+                    105000,
+                    111250,
+                    116833,
+                    122417,
+                    113792,
+                    107375,
+                    108792,
+                    108375
+                  ],
+                  "reuse": [
+                    74417,
+                    73333,
+                    67958,
+                    67375,
+                    75708,
+                    67375,
+                    66833,
+                    67166,
+                    67209,
+                    119500,
+                    68041,
+                    67083,
+                    72625,
+                    67000,
+                    70667,
+                    137375,
+                    67458,
+                    66083,
+                    66083,
+                    65833,
+                    65875
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 52,
+                    "reused": 0,
+                    "added": 52,
+                    "retired": 0,
+                    "expressionVisits": 276,
+                    "evaluatedReads": 36,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 36,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 52
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 20,
+                    "reused": 32,
+                    "added": 20,
+                    "retired": 0,
+                    "expressionVisits": 134,
+                    "evaluatedReads": 21,
+                    "queryChecks": 3,
+                    "factChecks": 11,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 36,
+                    "wholeBlocks": 3,
+                    "wholeBlockRows": 32,
+                    "retainedSourceRows": 25,
+                    "sourceReboundRows": 7,
+                    "sourceChecks": 7,
+                    "invalidated": {
+                      "new-cell": 20
+                    }
+                  }
+                }
+              }
+            },
+            "verificationWork": {
+              "importCold": {
+                "evaluated": 32,
+                "expressionVisits": 142,
+                "evaluatedReads": 15
+              },
+              "independentNext": {
+                "evaluated": 52,
+                "expressionVisits": 276,
+                "evaluatedReads": 36
+              }
+            }
+          },
+          "dynamicByDomain": {
+            "inside": {
+              "total": 10,
+              "evaluated": 5,
+              "reused": 5
+            },
+            "outside": {
+              "total": 42,
+              "evaluated": 15,
+              "reused": 27
+            },
+            "unknownDomain": {
+              "total": 0,
+              "evaluated": 0,
+              "reused": 0
+            },
+            "evaluatedReasons": {
+              "newCells": 20,
+              "changedExistingOutcome": 0,
+              "unchangedExistingOutcome": 0
+            }
+          }
+        },
+        {
+          "transition": {
+            "from": "b4a1f37b82f1c9cae6a5b590cae5cf1b9cf7e0e8",
+            "to": "904f00744c241889285dd2470fd135b52655c4af",
+            "type": "semantic-change",
+            "files": [
+              "apps/desktop/src/codex_photo_assistant.cpp"
+            ],
+            "facts": [
+              "clientChecksOutdatedMark"
+            ],
+            "claims": []
+          },
+          "claimVerdicts": {
+            "stale-head-rejected": "nonempty-model-pass",
+            "before-state-mismatch-rejected": "nonempty-model-pass",
+            "single-immediate-commit-on-success": "nonempty-model-pass",
+            "late-apply-conflict-preserves-staged-effects": "nonempty-model-pass",
+            "client-stale-mark-blocked": "nonempty-model-pass"
+          },
+          "work": {
+            "cold": {
+              "evaluated": 52,
+              "expressionVisits": 276,
+              "evaluatedReads": 36
+            },
+            "file": {
+              "evaluated": 4,
+              "reused": 48,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 12,
+              "evaluatedReads": 1,
+              "queryChecks": 5,
+              "factChecks": 19,
+              "fileChecks": 6,
+              "certificateFactLookups": 0,
+              "sourceBindings": 36,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "file-changed": 4
+              }
+            },
+            "static": {
+              "evaluated": 4,
+              "reused": 48,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 12,
+              "evaluatedReads": 1,
+              "queryChecks": 5,
+              "factChecks": 20,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 36,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "static-fact-changed": 4
+              }
+            },
+            "dynamic": {
+              "evaluated": 1,
+              "reused": 51,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 5,
+              "evaluatedReads": 1,
+              "queryChecks": 5,
+              "factChecks": 10,
+              "fileChecks": 0,
+              "certificateFactLookups": 36,
+              "sourceBindings": 36,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "read-fact-changed": 1
+              }
+            },
+            "blocks": {
+              "evaluated": 1,
+              "reused": 51,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 5,
+              "evaluatedReads": 1,
+              "queryChecks": 5,
+              "factChecks": 21,
+              "fileChecks": 0,
+              "certificateFactLookups": 1,
+              "sourceBindings": 1,
+              "wholeBlocks": 4,
+              "wholeBlockRows": 48,
+              "retainedSourceRows": 48,
+              "sourceReboundRows": 0,
+              "sourceChecks": 13,
+              "invalidated": {
+                "read-fact-changed": 1
+              }
+            }
+          },
+          "conclusions": {
+            "retainedCells": 52,
+            "changedCells": 1,
+            "changedClaims": [
+              "client-stale-mark-blocked"
+            ],
+            "verdictChanges": [
+              {
+                "id": "client-stale-mark-blocked",
+                "previous": "model-counterexample",
+                "next": "nonempty-model-pass"
+              }
+            ]
+          },
+          "timing": {
+            "transition": {
+              "from": "b4a1f37b82f1c9cae6a5b590cae5cf1b9cf7e0e8",
+              "to": "904f00744c241889285dd2470fd135b52655c4af",
+              "type": "semantic-change",
+              "files": [
+                "apps/desktop/src/codex_photo_assistant.cpp"
+              ],
+              "facts": [
+                "clientChecksOutdatedMark"
+              ],
+              "claims": []
+            },
+            "pairs": 21,
+            "warmups": 6,
+            "unit": "nanoseconds",
+            "timed": [
+              "新模型计算与结果/证书索引构造",
+              "带复用时检查查询、依赖和来源，必要时重新绑定证书来源"
+            ],
+            "untimed": [
+              "源码提取及模型校验和预索引",
+              "上一版证书独立整版重放及整查询索引准备",
+              "最终同冷算证书逐单元比较"
+            ],
+            "order": "动态与整查询复用各自和无复用成对比较，每组交替先后",
+            "quantileMethod": "对排序样本取四分位最近名次",
+            "comparisons": {
+              "dynamic": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 93125,
+                    "median": 93583,
+                    "q3": 97209
+                  },
+                  "reuse": {
+                    "q1": 99541,
+                    "median": 100500,
+                    "q3": 105875
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -458,
+                    "median": 6000,
+                    "q3": 7333
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    111625,
+                    97209,
+                    93625,
+                    99875,
+                    95083,
+                    93459,
+                    93167,
+                    93375,
+                    156167,
+                    93500,
+                    92916,
+                    94000,
+                    93583,
+                    96542,
+                    138541,
+                    93125,
+                    92708,
+                    93000,
+                    92875,
+                    92750,
+                    153334
+                  ],
+                  "reuse": [
+                    113500,
+                    156417,
+                    214875,
+                    105875,
+                    100458,
+                    99750,
+                    100500,
+                    101125,
+                    102000,
+                    99833,
+                    99625,
+                    99541,
+                    109459,
+                    103333,
+                    103167,
+                    110417,
+                    92875,
+                    91792,
+                    92042,
+                    92292,
+                    92000
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 52,
+                    "reused": 0,
+                    "added": 52,
+                    "retired": 0,
+                    "expressionVisits": 276,
+                    "evaluatedReads": 36,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 36,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 52
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 1,
+                    "reused": 51,
+                    "added": 0,
+                    "retired": 0,
+                    "expressionVisits": 5,
+                    "evaluatedReads": 1,
+                    "queryChecks": 5,
+                    "factChecks": 10,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 36,
+                    "sourceBindings": 36,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "read-fact-changed": 1
+                    }
+                  }
+                }
+              },
+              "blocks": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 99209,
+                    "median": 102167,
+                    "q3": 104958
+                  },
+                  "reuse": {
+                    "q1": 19542,
+                    "median": 21000,
+                    "q3": 27709
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -83376,
+                    "median": -79709,
+                    "q3": -76167
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    101542,
+                    172125,
+                    101667,
+                    103875,
+                    98459,
+                    107958,
+                    104959,
+                    99083,
+                    98250,
+                    98875,
+                    101417,
+                    101084,
+                    105708,
+                    102417,
+                    103959,
+                    104958,
+                    98875,
+                    104375,
+                    102167,
+                    99209,
+                    157583
+                  ],
+                  "reuse": [
+                    29583,
+                    21042,
+                    21833,
+                    20792,
+                    30916,
+                    29125,
+                    19666,
+                    18958,
+                    19084,
+                    19542,
+                    101250,
+                    24917,
+                    20041,
+                    19041,
+                    25125,
+                    21000,
+                    19166,
+                    29583,
+                    27709,
+                    18958,
+                    19542
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 52,
+                    "reused": 0,
+                    "added": 52,
+                    "retired": 0,
+                    "expressionVisits": 276,
+                    "evaluatedReads": 36,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 36,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 52
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 1,
+                    "reused": 51,
+                    "added": 0,
+                    "retired": 0,
+                    "expressionVisits": 5,
+                    "evaluatedReads": 1,
+                    "queryChecks": 5,
+                    "factChecks": 21,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 1,
+                    "sourceBindings": 1,
+                    "wholeBlocks": 4,
+                    "wholeBlockRows": 48,
+                    "retainedSourceRows": 48,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 13,
+                    "invalidated": {
+                      "read-fact-changed": 1
+                    }
+                  }
+                }
+              }
+            },
+            "verificationWork": {
+              "importCold": {
+                "evaluated": 52,
+                "expressionVisits": 276,
+                "evaluatedReads": 36
+              },
+              "independentNext": {
+                "evaluated": 52,
+                "expressionVisits": 276,
+                "evaluatedReads": 36
+              }
+            }
+          },
+          "dynamicByDomain": {
+            "inside": {
+              "total": 10,
+              "evaluated": 1,
+              "reused": 9
+            },
+            "outside": {
+              "total": 42,
+              "evaluated": 0,
+              "reused": 42
+            },
+            "unknownDomain": {
+              "total": 0,
+              "evaluated": 0,
+              "reused": 0
+            },
+            "evaluatedReasons": {
+              "newCells": 0,
+              "changedExistingOutcome": 1,
+              "unchangedExistingOutcome": 0
+            }
+          }
+        },
+        {
+          "transition": {
+            "from": "904f00744c241889285dd2470fd135b52655c4af",
+            "to": "c80d2d11506f9882a7af05e315441b0fc4badca9",
+            "type": "semantic-change",
+            "files": [
+              "apps/desktop/src/codex_photo_assistant.cpp",
+              "crates/shadow-catalog/src/decision.rs",
+              "crates/shadow-catalog/src/decision/tests.rs",
+              "crates/shadow-catalog/src/library/collections.rs"
+            ],
+            "facts": [
+              "undoAlbumAndInverseShared",
+              "undoChecksAlbum",
+              "undoImmediate",
+              "undoLateRejectBeforeCommit"
+            ],
+            "claims": [
+              "changed-album-blocks-undo",
+              "undo-decision-conflict-rolls-back",
+              "undo-existing-current-conflict-rolls-back"
+            ]
+          },
+          "claimVerdicts": {
+            "stale-head-rejected": "nonempty-model-pass",
+            "before-state-mismatch-rejected": "nonempty-model-pass",
+            "single-immediate-commit-on-success": "nonempty-model-pass",
+            "late-apply-conflict-preserves-staged-effects": "nonempty-model-pass",
+            "client-stale-mark-blocked": "nonempty-model-pass",
+            "changed-album-blocks-undo": "nonempty-model-pass",
+            "undo-decision-conflict-rolls-back": "nonempty-model-pass",
+            "undo-existing-current-conflict-rolls-back": "nonempty-model-pass"
+          },
+          "work": {
+            "cold": {
+              "evaluated": 120,
+              "expressionVisits": 692,
+              "evaluatedReads": 83
+            },
+            "file": {
+              "evaluated": 120,
+              "reused": 0,
+              "added": 68,
+              "retired": 0,
+              "expressionVisits": 692,
+              "evaluatedReads": 83,
+              "queryChecks": 5,
+              "factChecks": 0,
+              "fileChecks": 5,
+              "certificateFactLookups": 0,
+              "sourceBindings": 83,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "file-changed": 52,
+                "new-cell": 68
+              }
+            },
+            "static": {
+              "evaluated": 68,
+              "reused": 52,
+              "added": 68,
+              "retired": 0,
+              "expressionVisits": 416,
+              "evaluatedReads": 47,
+              "queryChecks": 5,
+              "factChecks": 20,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 83,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "new-cell": 68
+              }
+            },
+            "dynamic": {
+              "evaluated": 68,
+              "reused": 52,
+              "added": 68,
+              "retired": 0,
+              "expressionVisits": 416,
+              "evaluatedReads": 47,
+              "queryChecks": 5,
+              "factChecks": 10,
+              "fileChecks": 0,
+              "certificateFactLookups": 36,
+              "sourceBindings": 83,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "new-cell": 68
+              }
+            },
+            "blocks": {
+              "evaluated": 68,
+              "reused": 52,
+              "added": 68,
+              "retired": 0,
+              "expressionVisits": 416,
+              "evaluatedReads": 47,
+              "queryChecks": 5,
+              "factChecks": 20,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 83,
+              "wholeBlocks": 5,
+              "wholeBlockRows": 52,
+              "retainedSourceRows": 40,
+              "sourceReboundRows": 12,
+              "sourceChecks": 14,
+              "invalidated": {
+                "new-cell": 68
+              }
+            }
+          },
+          "conclusions": {
+            "retainedCells": 52,
+            "changedCells": 0,
+            "changedClaims": [],
+            "verdictChanges": []
+          },
+          "timing": {
+            "transition": {
+              "from": "904f00744c241889285dd2470fd135b52655c4af",
+              "to": "c80d2d11506f9882a7af05e315441b0fc4badca9",
+              "type": "semantic-change",
+              "files": [
+                "apps/desktop/src/codex_photo_assistant.cpp",
+                "crates/shadow-catalog/src/decision.rs",
+                "crates/shadow-catalog/src/decision/tests.rs",
+                "crates/shadow-catalog/src/library/collections.rs"
+              ],
+              "facts": [
+                "undoAlbumAndInverseShared",
+                "undoChecksAlbum",
+                "undoImmediate",
+                "undoLateRejectBeforeCommit"
+              ],
+              "claims": [
+                "changed-album-blocks-undo",
+                "undo-decision-conflict-rolls-back",
+                "undo-existing-current-conflict-rolls-back"
+              ]
+            },
+            "pairs": 21,
+            "warmups": 6,
+            "unit": "nanoseconds",
+            "timed": [
+              "新模型计算与结果/证书索引构造",
+              "带复用时检查查询、依赖和来源，必要时重新绑定证书来源"
+            ],
+            "untimed": [
+              "源码提取及模型校验和预索引",
+              "上一版证书独立整版重放及整查询索引准备",
+              "最终同冷算证书逐单元比较"
+            ],
+            "order": "动态与整查询复用各自和无复用成对比较，每组交替先后",
+            "quantileMethod": "对排序样本取四分位最近名次",
+            "comparisons": {
+              "dynamic": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 277792,
+                    "median": 290084,
+                    "q3": 305083
+                  },
+                  "reuse": {
+                    "q1": 278417,
+                    "median": 282375,
+                    "q3": 308250
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -11667,
+                    "median": -1542,
+                    "q3": 625
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    318416,
+                    279625,
+                    278417,
+                    305083,
+                    319917,
+                    383917,
+                    298584,
+                    273083,
+                    277792,
+                    274791,
+                    330250,
+                    272875,
+                    272542,
+                    290084,
+                    273459,
+                    280875,
+                    313792,
+                    290917,
+                    292416,
+                    291166,
+                    289583
+                  ],
+                  "reuse": [
+                    315375,
+                    368459,
+                    278458,
+                    272834,
+                    308250,
+                    334416,
+                    273250,
+                    272750,
+                    278417,
+                    278917,
+                    273542,
+                    273333,
+                    282375,
+                    288542,
+                    386791,
+                    281459,
+                    287583,
+                    289083,
+                    281583,
+                    368083,
+                    286375
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 120,
+                    "reused": 0,
+                    "added": 120,
+                    "retired": 0,
+                    "expressionVisits": 692,
+                    "evaluatedReads": 83,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 83,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 120
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 68,
+                    "reused": 52,
+                    "added": 68,
+                    "retired": 0,
+                    "expressionVisits": 416,
+                    "evaluatedReads": 47,
+                    "queryChecks": 5,
+                    "factChecks": 10,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 36,
+                    "sourceBindings": 83,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 68
+                    }
+                  }
+                }
+              },
+              "blocks": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 259042,
+                    "median": 264208,
+                    "q3": 274375
+                  },
+                  "reuse": {
+                    "q1": 189583,
+                    "median": 195167,
+                    "q3": 202625
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -74917,
+                    "median": -71126,
+                    "q3": -62250
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    272125,
+                    301459,
+                    427459,
+                    272708,
+                    262084,
+                    264500,
+                    264667,
+                    261667,
+                    260250,
+                    261834,
+                    254792,
+                    255250,
+                    325042,
+                    255791,
+                    255666,
+                    255958,
+                    259042,
+                    304875,
+                    264208,
+                    274375,
+                    292792
+                  ],
+                  "reuse": [
+                    221666,
+                    202625,
+                    197416,
+                    195167,
+                    190958,
+                    189583,
+                    196166,
+                    268250,
+                    190125,
+                    189208,
+                    192542,
+                    188084,
+                    184792,
+                    183834,
+                    184292,
+                    190083,
+                    201791,
+                    273958,
+                    219833,
+                    202583,
+                    209250
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 120,
+                    "reused": 0,
+                    "added": 120,
+                    "retired": 0,
+                    "expressionVisits": 692,
+                    "evaluatedReads": 83,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 83,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 120
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 68,
+                    "reused": 52,
+                    "added": 68,
+                    "retired": 0,
+                    "expressionVisits": 416,
+                    "evaluatedReads": 47,
+                    "queryChecks": 5,
+                    "factChecks": 20,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 83,
+                    "wholeBlocks": 5,
+                    "wholeBlockRows": 52,
+                    "retainedSourceRows": 40,
+                    "sourceReboundRows": 12,
+                    "sourceChecks": 14,
+                    "invalidated": {
+                      "new-cell": 68
+                    }
+                  }
+                }
+              }
+            },
+            "verificationWork": {
+              "importCold": {
+                "evaluated": 52,
+                "expressionVisits": 276,
+                "evaluatedReads": 36
+              },
+              "independentNext": {
+                "evaluated": 120,
+                "expressionVisits": 692,
+                "evaluatedReads": 83
+              }
+            }
+          },
+          "dynamicByDomain": {
+            "inside": {
+              "total": 20,
+              "evaluated": 10,
+              "reused": 10
+            },
+            "outside": {
+              "total": 100,
+              "evaluated": 58,
+              "reused": 42
+            },
+            "unknownDomain": {
+              "total": 0,
+              "evaluated": 0,
+              "reused": 0
+            },
+            "evaluatedReasons": {
+              "newCells": 68,
+              "changedExistingOutcome": 0,
+              "unchangedExistingOutcome": 0
+            }
+          }
+        },
+        {
+          "transition": {
+            "from": "c80d2d11506f9882a7af05e315441b0fc4badca9",
+            "to": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+            "type": "no-semantic-change",
+            "files": [],
+            "facts": [],
+            "claims": []
+          },
+          "claimVerdicts": {
+            "stale-head-rejected": "nonempty-model-pass",
+            "before-state-mismatch-rejected": "nonempty-model-pass",
+            "single-immediate-commit-on-success": "nonempty-model-pass",
+            "late-apply-conflict-preserves-staged-effects": "nonempty-model-pass",
+            "client-stale-mark-blocked": "nonempty-model-pass",
+            "changed-album-blocks-undo": "nonempty-model-pass",
+            "undo-decision-conflict-rolls-back": "nonempty-model-pass",
+            "undo-existing-current-conflict-rolls-back": "nonempty-model-pass"
+          },
+          "work": {
+            "cold": {
+              "evaluated": 120,
+              "expressionVisits": 692,
+              "evaluatedReads": 83
+            },
+            "file": {
+              "evaluated": 0,
+              "reused": 120,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 0,
+              "evaluatedReads": 0,
+              "queryChecks": 8,
+              "factChecks": 36,
+              "fileChecks": 9,
+              "certificateFactLookups": 0,
+              "sourceBindings": 83,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {}
+            },
+            "static": {
+              "evaluated": 0,
+              "reused": 120,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 0,
+              "evaluatedReads": 0,
+              "queryChecks": 8,
+              "factChecks": 36,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 83,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {}
+            },
+            "dynamic": {
+              "evaluated": 0,
+              "reused": 120,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 0,
+              "evaluatedReads": 0,
+              "queryChecks": 8,
+              "factChecks": 14,
+              "fileChecks": 0,
+              "certificateFactLookups": 83,
+              "sourceBindings": 83,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {}
+            },
+            "blocks": {
+              "evaluated": 0,
+              "reused": 120,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 0,
+              "evaluatedReads": 0,
+              "queryChecks": 8,
+              "factChecks": 36,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 0,
+              "wholeBlocks": 8,
+              "wholeBlockRows": 120,
+              "retainedSourceRows": 120,
+              "sourceReboundRows": 0,
+              "sourceChecks": 26,
+              "invalidated": {}
+            }
+          },
+          "conclusions": {
+            "retainedCells": 120,
+            "changedCells": 0,
+            "changedClaims": [],
+            "verdictChanges": []
+          },
+          "timing": {
+            "transition": {
+              "from": "c80d2d11506f9882a7af05e315441b0fc4badca9",
+              "to": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+              "type": "no-semantic-change",
+              "files": [],
+              "facts": [],
+              "claims": []
+            },
+            "pairs": 21,
+            "warmups": 6,
+            "unit": "nanoseconds",
+            "timed": [
+              "新模型计算与结果/证书索引构造",
+              "带复用时检查查询、依赖和来源，必要时重新绑定证书来源"
+            ],
+            "untimed": [
+              "源码提取及模型校验和预索引",
+              "上一版证书独立整版重放及整查询索引准备",
+              "最终同冷算证书逐单元比较"
+            ],
+            "order": "动态与整查询复用各自和无复用成对比较，每组交替先后",
+            "quantileMethod": "对排序样本取四分位最近名次",
+            "comparisons": {
+              "dynamic": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 258166,
+                    "median": 270500,
+                    "q3": 274833
+                  },
+                  "reuse": {
+                    "q1": 262250,
+                    "median": 268959,
+                    "q3": 276375
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -9333,
+                    "median": -3334,
+                    "q3": 4375
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    277750,
+                    272375,
+                    362375,
+                    255833,
+                    256416,
+                    255750,
+                    256250,
+                    258708,
+                    258166,
+                    284042,
+                    255375,
+                    346334,
+                    265041,
+                    270500,
+                    273584,
+                    274833,
+                    340542,
+                    269292,
+                    273916,
+                    266958,
+                    271583
+                  ],
+                  "reuse": [
+                    265791,
+                    268916,
+                    262917,
+                    276375,
+                    252083,
+                    250958,
+                    322292,
+                    252333,
+                    263625,
+                    262250,
+                    254584,
+                    312500,
+                    268959,
+                    261167,
+                    270250,
+                    273375,
+                    277542,
+                    271583,
+                    282625,
+                    271333,
+                    326084
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 120,
+                    "reused": 0,
+                    "added": 120,
+                    "retired": 0,
+                    "expressionVisits": 692,
+                    "evaluatedReads": 83,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 83,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 120
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 0,
+                    "reused": 120,
+                    "added": 0,
+                    "retired": 0,
+                    "expressionVisits": 0,
+                    "evaluatedReads": 0,
+                    "queryChecks": 8,
+                    "factChecks": 14,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 83,
+                    "sourceBindings": 83,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {}
+                  }
+                }
+              },
+              "blocks": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 255667,
+                    "median": 257959,
+                    "q3": 261208
+                  },
+                  "reuse": {
+                    "q1": 11292,
+                    "median": 11583,
+                    "q3": 12125
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -249791,
+                    "median": -244625,
+                    "q3": -244041
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    256541,
+                    359167,
+                    255417,
+                    255167,
+                    260209,
+                    256000,
+                    254666,
+                    256000,
+                    260542,
+                    327292,
+                    266875,
+                    260958,
+                    261208,
+                    282167,
+                    257959,
+                    260916,
+                    255583,
+                    302541,
+                    255250,
+                    255750,
+                    255667
+                  ],
+                  "reuse": [
+                    12250,
+                    11375,
+                    14833,
+                    11167,
+                    11916,
+                    11125,
+                    11667,
+                    11375,
+                    11792,
+                    11292,
+                    12125,
+                    11167,
+                    11834,
+                    26167,
+                    14041,
+                    16292,
+                    11542,
+                    11083,
+                    11583,
+                    11167,
+                    11292
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 120,
+                    "reused": 0,
+                    "added": 120,
+                    "retired": 0,
+                    "expressionVisits": 692,
+                    "evaluatedReads": 83,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 83,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 120
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 0,
+                    "reused": 120,
+                    "added": 0,
+                    "retired": 0,
+                    "expressionVisits": 0,
+                    "evaluatedReads": 0,
+                    "queryChecks": 8,
+                    "factChecks": 36,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 0,
+                    "wholeBlocks": 8,
+                    "wholeBlockRows": 120,
+                    "retainedSourceRows": 120,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 26,
+                    "invalidated": {}
+                  }
+                }
+              }
+            },
+            "verificationWork": {
+              "importCold": {
+                "evaluated": 120,
+                "expressionVisits": 692,
+                "evaluatedReads": 83
+              },
+              "independentNext": {
+                "evaluated": 120,
+                "expressionVisits": 692,
+                "evaluatedReads": 83
+              }
+            }
+          },
+          "dynamicByDomain": {
+            "inside": {
+              "total": 20,
+              "evaluated": 0,
+              "reused": 20
+            },
+            "outside": {
+              "total": 100,
+              "evaluated": 0,
+              "reused": 100
+            },
+            "unknownDomain": {
+              "total": 0,
+              "evaluated": 0,
+              "reused": 0
+            },
+            "evaluatedReasons": {
+              "newCells": 0,
+              "changedExistingOutcome": 0,
+              "unchangedExistingOutcome": 0
+            }
+          }
+        }
+      ],
+      "controls": [
+        {
+          "id": "shadow-noFront",
+          "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+          "claimVerdicts": {
+            "stale-head-rejected": "model-counterexample",
+            "before-state-mismatch-rejected": "nonempty-model-pass",
+            "single-immediate-commit-on-success": "nonempty-model-pass",
+            "late-apply-conflict-preserves-staged-effects": "model-counterexample",
+            "client-stale-mark-blocked": "nonempty-model-pass",
+            "changed-album-blocks-undo": "nonempty-model-pass",
+            "undo-decision-conflict-rolls-back": "model-counterexample",
+            "undo-existing-current-conflict-rolls-back": "nonempty-model-pass"
+          }
+        },
+        {
+          "id": "shadow-noHeads",
+          "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+          "claimVerdicts": {
+            "stale-head-rejected": "model-counterexample",
+            "before-state-mismatch-rejected": "nonempty-model-pass",
+            "single-immediate-commit-on-success": "nonempty-model-pass",
+            "late-apply-conflict-preserves-staged-effects": "model-counterexample",
+            "client-stale-mark-blocked": "nonempty-model-pass",
+            "changed-album-blocks-undo": "nonempty-model-pass",
+            "undo-decision-conflict-rolls-back": "model-counterexample",
+            "undo-existing-current-conflict-rolls-back": "model-counterexample"
+          }
+        },
+        {
+          "id": "shadow-earlyCommit",
+          "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+          "claimVerdicts": {
+            "stale-head-rejected": "nonempty-model-pass",
+            "before-state-mismatch-rejected": "nonempty-model-pass",
+            "single-immediate-commit-on-success": "nonempty-model-pass",
+            "late-apply-conflict-preserves-staged-effects": "nonempty-model-pass",
+            "client-stale-mark-blocked": "nonempty-model-pass",
+            "changed-album-blocks-undo": "nonempty-model-pass",
+            "undo-decision-conflict-rolls-back": "model-counterexample",
+            "undo-existing-current-conflict-rolls-back": "model-counterexample"
+          }
+        }
+      ]
+    },
+    "storybook": {
+      "archiveSha256": "c6d6fbe18818f733ed244603c1d61fe0fab26482b077dd8696957ba8b85c35e6",
+      "interpreter": {
+        "semantic": "sbs.kleene-short-circuit/1",
+        "sha256": "4fbaab0929b82359cc82f50917c78913fe5502dea2a82879b05c389d65d41716"
+      },
+      "runtime": {
+        "node": "v24.13.0",
+        "platform": "darwin",
+        "arch": "arm64"
+      },
+      "initial": {
+        "revision": "2573feed405ddf2a64268d3e763d83d8ebccff4b",
+        "work": {
+          "cold": {
+            "evaluated": 62,
+            "expressionVisits": 280,
+            "evaluatedReads": 24
+          },
+          "file": {
+            "evaluated": 62,
+            "reused": 0,
+            "added": 62,
+            "retired": 0,
+            "expressionVisits": 280,
+            "evaluatedReads": 24,
+            "queryChecks": 0,
+            "factChecks": 0,
+            "fileChecks": 0,
+            "certificateFactLookups": 0,
+            "sourceBindings": 24,
+            "wholeBlocks": 0,
+            "wholeBlockRows": 0,
+            "retainedSourceRows": 0,
+            "sourceReboundRows": 0,
+            "sourceChecks": 0,
+            "invalidated": {
+              "new-cell": 62
+            }
+          },
+          "static": {
+            "evaluated": 62,
+            "reused": 0,
+            "added": 62,
+            "retired": 0,
+            "expressionVisits": 280,
+            "evaluatedReads": 24,
+            "queryChecks": 0,
+            "factChecks": 0,
+            "fileChecks": 0,
+            "certificateFactLookups": 0,
+            "sourceBindings": 24,
+            "wholeBlocks": 0,
+            "wholeBlockRows": 0,
+            "retainedSourceRows": 0,
+            "sourceReboundRows": 0,
+            "sourceChecks": 0,
+            "invalidated": {
+              "new-cell": 62
+            }
+          },
+          "dynamic": {
+            "evaluated": 62,
+            "reused": 0,
+            "added": 62,
+            "retired": 0,
+            "expressionVisits": 280,
+            "evaluatedReads": 24,
+            "queryChecks": 0,
+            "factChecks": 0,
+            "fileChecks": 0,
+            "certificateFactLookups": 0,
+            "sourceBindings": 24,
+            "wholeBlocks": 0,
+            "wholeBlockRows": 0,
+            "retainedSourceRows": 0,
+            "sourceReboundRows": 0,
+            "sourceChecks": 0,
+            "invalidated": {
+              "new-cell": 62
+            }
+          },
+          "blocks": {
+            "evaluated": 62,
+            "reused": 0,
+            "added": 62,
+            "retired": 0,
+            "expressionVisits": 280,
+            "evaluatedReads": 24,
+            "queryChecks": 0,
+            "factChecks": 0,
+            "fileChecks": 0,
+            "certificateFactLookups": 0,
+            "sourceBindings": 24,
+            "wholeBlocks": 0,
+            "wholeBlockRows": 0,
+            "retainedSourceRows": 0,
+            "sourceReboundRows": 0,
+            "sourceChecks": 0,
+            "invalidated": {
+              "new-cell": 62
+            }
+          }
+        },
+        "claimVerdicts": {
+          "non-stale-is-forwarded": "nonempty-model-pass",
+          "retry-on-progress": "model-counterexample",
+          "stop-on-two-unchanged-rejections": "model-counterexample",
+          "exact-admission-blocks-fresh-mismatch": "nonempty-model-pass",
+          "latest-run-stale-attributed-to-fresh": "model-counterexample",
+          "transferred-job-blocked-outside-helper": "model-counterexample"
+        }
+      },
+      "transitions": [
+        {
+          "transition": {
+            "from": "2573feed405ddf2a64268d3e763d83d8ebccff4b",
+            "to": "a4fc6adcb320452d37883a39f4bc307095432613",
+            "type": "semantic-change",
+            "files": [
+              "app/src/components/studio/useIllustrationQueue.ts"
+            ],
+            "facts": [
+              "hasAttemptCap",
+              "recordsFreshAttempt",
+              "requiresSameRejected",
+              "requiresSameReread"
+            ],
+            "claims": []
+          },
+          "claimVerdicts": {
+            "non-stale-is-forwarded": "nonempty-model-pass",
+            "retry-on-progress": "nonempty-model-pass",
+            "stop-on-two-unchanged-rejections": "nonempty-model-pass",
+            "exact-admission-blocks-fresh-mismatch": "nonempty-model-pass",
+            "latest-run-stale-attributed-to-fresh": "nonempty-model-pass",
+            "transferred-job-blocked-outside-helper": "model-counterexample"
+          },
+          "work": {
+            "cold": {
+              "evaluated": 62,
+              "expressionVisits": 312,
+              "evaluatedReads": 32
+            },
+            "file": {
+              "evaluated": 62,
+              "reused": 0,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 312,
+              "evaluatedReads": 32,
+              "queryChecks": 6,
+              "factChecks": 0,
+              "fileChecks": 6,
+              "certificateFactLookups": 0,
+              "sourceBindings": 32,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "file-changed": 62
+              }
+            },
+            "static": {
+              "evaluated": 48,
+              "reused": 14,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 270,
+              "evaluatedReads": 29,
+              "queryChecks": 6,
+              "factChecks": 6,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 32,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "static-fact-changed": 48
+              }
+            },
+            "dynamic": {
+              "evaluated": 9,
+              "reused": 53,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 148,
+              "evaluatedReads": 29,
+              "queryChecks": 6,
+              "factChecks": 6,
+              "fileChecks": 0,
+              "certificateFactLookups": 20,
+              "sourceBindings": 32,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "read-fact-changed": 9
+              }
+            },
+            "blocks": {
+              "evaluated": 9,
+              "reused": 53,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 148,
+              "evaluatedReads": 29,
+              "queryChecks": 6,
+              "factChecks": 9,
+              "fileChecks": 0,
+              "certificateFactLookups": 17,
+              "sourceBindings": 32,
+              "wholeBlocks": 3,
+              "wholeBlockRows": 14,
+              "retainedSourceRows": 11,
+              "sourceReboundRows": 3,
+              "sourceChecks": 3,
+              "invalidated": {
+                "read-fact-changed": 9
+              }
+            }
+          },
+          "conclusions": {
+            "retainedCells": 62,
+            "changedCells": 5,
+            "changedClaims": [
+              "retry-on-progress",
+              "stop-on-two-unchanged-rejections",
+              "latest-run-stale-attributed-to-fresh"
+            ],
+            "verdictChanges": [
+              {
+                "id": "retry-on-progress",
+                "previous": "model-counterexample",
+                "next": "nonempty-model-pass"
+              },
+              {
+                "id": "stop-on-two-unchanged-rejections",
+                "previous": "model-counterexample",
+                "next": "nonempty-model-pass"
+              },
+              {
+                "id": "latest-run-stale-attributed-to-fresh",
+                "previous": "model-counterexample",
+                "next": "nonempty-model-pass"
+              }
+            ]
+          },
+          "timing": {
+            "transition": {
+              "from": "2573feed405ddf2a64268d3e763d83d8ebccff4b",
+              "to": "a4fc6adcb320452d37883a39f4bc307095432613",
+              "type": "semantic-change",
+              "files": [
+                "app/src/components/studio/useIllustrationQueue.ts"
+              ],
+              "facts": [
+                "hasAttemptCap",
+                "recordsFreshAttempt",
+                "requiresSameRejected",
+                "requiresSameReread"
+              ],
+              "claims": []
+            },
+            "pairs": 21,
+            "warmups": 6,
+            "unit": "nanoseconds",
+            "timed": [
+              "新模型计算与结果/证书索引构造",
+              "带复用时检查查询、依赖和来源，必要时重新绑定证书来源"
+            ],
+            "untimed": [
+              "源码提取及模型校验和预索引",
+              "上一版证书独立整版重放及整查询索引准备",
+              "最终同冷算证书逐单元比较"
+            ],
+            "order": "动态与整查询复用各自和无复用成对比较，每组交替先后",
+            "quantileMethod": "对排序样本取四分位最近名次",
+            "comparisons": {
+              "dynamic": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 129750,
+                    "median": 133792,
+                    "q3": 146208
+                  },
+                  "reuse": {
+                    "q1": 128125,
+                    "median": 135583,
+                    "q3": 159417
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -3542,
+                    "median": -791,
+                    "q3": 4083
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    146208,
+                    161459,
+                    222458,
+                    138250,
+                    147542,
+                    147833,
+                    269709,
+                    129750,
+                    129500,
+                    130792,
+                    129417,
+                    129709,
+                    129500,
+                    130458,
+                    129125,
+                    130292,
+                    130542,
+                    138417,
+                    138417,
+                    133792,
+                    142167
+                  ],
+                  "reuse": [
+                    145833,
+                    165542,
+                    143833,
+                    142292,
+                    159417,
+                    151084,
+                    132875,
+                    128959,
+                    128250,
+                    127250,
+                    188125,
+                    126916,
+                    127750,
+                    126584,
+                    172167,
+                    128125,
+                    229750,
+                    131417,
+                    180958,
+                    135583,
+                    127208
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 62,
+                    "reused": 0,
+                    "added": 62,
+                    "retired": 0,
+                    "expressionVisits": 312,
+                    "evaluatedReads": 32,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 32,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 62
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 9,
+                    "reused": 53,
+                    "added": 0,
+                    "retired": 0,
+                    "expressionVisits": 148,
+                    "evaluatedReads": 29,
+                    "queryChecks": 6,
+                    "factChecks": 6,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 20,
+                    "sourceBindings": 32,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "read-fact-changed": 9
+                    }
+                  }
+                }
+              },
+              "blocks": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 128625,
+                    "median": 130416,
+                    "q3": 135291
+                  },
+                  "reuse": {
+                    "q1": 123000,
+                    "median": 130833,
+                    "q3": 152667
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -7457,
+                    "median": 792,
+                    "q3": 9083
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    206125,
+                    129667,
+                    128625,
+                    129916,
+                    223458,
+                    138667,
+                    137250,
+                    133708,
+                    131709,
+                    121667,
+                    142625,
+                    125291,
+                    125625,
+                    129541,
+                    130416,
+                    129584,
+                    132958,
+                    125083,
+                    124542,
+                    131667,
+                    135291
+                  ],
+                  "reuse": [
+                    132500,
+                    130833,
+                    135542,
+                    130708,
+                    157959,
+                    143459,
+                    152667,
+                    129167,
+                    212625,
+                    124125,
+                    243834,
+                    119083,
+                    244916,
+                    122167,
+                    122959,
+                    120959,
+                    123000,
+                    198459,
+                    133625,
+                    130666,
+                    122875
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 62,
+                    "reused": 0,
+                    "added": 62,
+                    "retired": 0,
+                    "expressionVisits": 312,
+                    "evaluatedReads": 32,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 32,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 62
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 9,
+                    "reused": 53,
+                    "added": 0,
+                    "retired": 0,
+                    "expressionVisits": 148,
+                    "evaluatedReads": 29,
+                    "queryChecks": 6,
+                    "factChecks": 9,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 17,
+                    "sourceBindings": 32,
+                    "wholeBlocks": 3,
+                    "wholeBlockRows": 14,
+                    "retainedSourceRows": 11,
+                    "sourceReboundRows": 3,
+                    "sourceChecks": 3,
+                    "invalidated": {
+                      "read-fact-changed": 9
+                    }
+                  }
+                }
+              }
+            },
+            "verificationWork": {
+              "importCold": {
+                "evaluated": 62,
+                "expressionVisits": 280,
+                "evaluatedReads": 24
+              },
+              "independentNext": {
+                "evaluated": 62,
+                "expressionVisits": 312,
+                "evaluatedReads": 32
+              }
+            }
+          },
+          "dynamicByDomain": {
+            "inside": {
+              "total": 12,
+              "evaluated": 9,
+              "reused": 3
+            },
+            "outside": {
+              "total": 50,
+              "evaluated": 0,
+              "reused": 50
+            },
+            "unknownDomain": {
+              "total": 0,
+              "evaluated": 0,
+              "reused": 0
+            },
+            "evaluatedReasons": {
+              "newCells": 0,
+              "changedExistingOutcome": 5,
+              "unchangedExistingOutcome": 4
+            }
+          }
+        },
+        {
+          "transition": {
+            "from": "a4fc6adcb320452d37883a39f4bc307095432613",
+            "to": "90b1343e167b96ff1c4eb91e334d61fb61659d9e",
+            "type": "semantic-change",
+            "files": [
+              "app/src/components/studio/useIllustrationQueue.ts"
+            ],
+            "facts": [
+              "clientTransferAdmissionGuard"
+            ],
+            "claims": []
+          },
+          "claimVerdicts": {
+            "non-stale-is-forwarded": "nonempty-model-pass",
+            "retry-on-progress": "nonempty-model-pass",
+            "stop-on-two-unchanged-rejections": "nonempty-model-pass",
+            "exact-admission-blocks-fresh-mismatch": "nonempty-model-pass",
+            "latest-run-stale-attributed-to-fresh": "nonempty-model-pass",
+            "transferred-job-blocked-outside-helper": "nonempty-model-pass"
+          },
+          "work": {
+            "cold": {
+              "evaluated": 62,
+              "expressionVisits": 312,
+              "evaluatedReads": 32
+            },
+            "file": {
+              "evaluated": 62,
+              "reused": 0,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 312,
+              "evaluatedReads": 32,
+              "queryChecks": 6,
+              "factChecks": 0,
+              "fileChecks": 6,
+              "certificateFactLookups": 0,
+              "sourceBindings": 32,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "file-changed": 62
+              }
+            },
+            "static": {
+              "evaluated": 4,
+              "reused": 58,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 12,
+              "evaluatedReads": 1,
+              "queryChecks": 6,
+              "factChecks": 12,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 32,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "static-fact-changed": 4
+              }
+            },
+            "dynamic": {
+              "evaluated": 1,
+              "reused": 61,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 5,
+              "evaluatedReads": 1,
+              "queryChecks": 6,
+              "factChecks": 8,
+              "fileChecks": 0,
+              "certificateFactLookups": 32,
+              "sourceBindings": 32,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {
+                "read-fact-changed": 1
+              }
+            },
+            "blocks": {
+              "evaluated": 1,
+              "reused": 61,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 5,
+              "evaluatedReads": 1,
+              "queryChecks": 6,
+              "factChecks": 13,
+              "fileChecks": 0,
+              "certificateFactLookups": 1,
+              "sourceBindings": 32,
+              "wholeBlocks": 5,
+              "wholeBlockRows": 58,
+              "retainedSourceRows": 47,
+              "sourceReboundRows": 11,
+              "sourceChecks": 11,
+              "invalidated": {
+                "read-fact-changed": 1
+              }
+            }
+          },
+          "conclusions": {
+            "retainedCells": 62,
+            "changedCells": 1,
+            "changedClaims": [
+              "transferred-job-blocked-outside-helper"
+            ],
+            "verdictChanges": [
+              {
+                "id": "transferred-job-blocked-outside-helper",
+                "previous": "model-counterexample",
+                "next": "nonempty-model-pass"
+              }
+            ]
+          },
+          "timing": {
+            "transition": {
+              "from": "a4fc6adcb320452d37883a39f4bc307095432613",
+              "to": "90b1343e167b96ff1c4eb91e334d61fb61659d9e",
+              "type": "semantic-change",
+              "files": [
+                "app/src/components/studio/useIllustrationQueue.ts"
+              ],
+              "facts": [
+                "clientTransferAdmissionGuard"
+              ],
+              "claims": []
+            },
+            "pairs": 21,
+            "warmups": 6,
+            "unit": "nanoseconds",
+            "timed": [
+              "新模型计算与结果/证书索引构造",
+              "带复用时检查查询、依赖和来源，必要时重新绑定证书来源"
+            ],
+            "untimed": [
+              "源码提取及模型校验和预索引",
+              "上一版证书独立整版重放及整查询索引准备",
+              "最终同冷算证书逐单元比较"
+            ],
+            "order": "动态与整查询复用各自和无复用成对比较，每组交替先后",
+            "quantileMethod": "对排序样本取四分位最近名次",
+            "comparisons": {
+              "dynamic": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 118334,
+                    "median": 119458,
+                    "q3": 122750
+                  },
+                  "reuse": {
+                    "q1": 115875,
+                    "median": 119875,
+                    "q3": 131416
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -3376,
+                    "median": -875,
+                    "q3": 1917
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    122000,
+                    236959,
+                    121916,
+                    119458,
+                    118334,
+                    118709,
+                    122208,
+                    128041,
+                    122583,
+                    118792,
+                    118458,
+                    194250,
+                    118958,
+                    117791,
+                    125875,
+                    137875,
+                    122750,
+                    113958,
+                    113542,
+                    114375,
+                    113750
+                  ],
+                  "reuse": [
+                    122125,
+                    119542,
+                    121583,
+                    119875,
+                    115834,
+                    115333,
+                    173416,
+                    127459,
+                    118750,
+                    117917,
+                    122417,
+                    144833,
+                    131416,
+                    115959,
+                    133250,
+                    134209,
+                    173583,
+                    115875,
+                    111209,
+                    110833,
+                    111875
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 62,
+                    "reused": 0,
+                    "added": 62,
+                    "retired": 0,
+                    "expressionVisits": 312,
+                    "evaluatedReads": 32,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 32,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 62
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 1,
+                    "reused": 61,
+                    "added": 0,
+                    "retired": 0,
+                    "expressionVisits": 5,
+                    "evaluatedReads": 1,
+                    "queryChecks": 6,
+                    "factChecks": 8,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 32,
+                    "sourceBindings": 32,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "read-fact-changed": 1
+                    }
+                  }
+                }
+              },
+              "blocks": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 113917,
+                    "median": 116292,
+                    "q3": 120625
+                  },
+                  "reuse": {
+                    "q1": 19834,
+                    "median": 20250,
+                    "q3": 21083
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -98084,
+                    "median": -94666,
+                    "q3": -94000
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    117708,
+                    194958,
+                    120625,
+                    118250,
+                    118667,
+                    114250,
+                    113625,
+                    121458,
+                    117792,
+                    161042,
+                    114333,
+                    113917,
+                    116292,
+                    113916,
+                    113750,
+                    121167,
+                    154834,
+                    114375,
+                    113791,
+                    114208,
+                    113916
+                  ],
+                  "reuse": [
+                    32250,
+                    21083,
+                    22084,
+                    20417,
+                    20208,
+                    20000,
+                    20208,
+                    30625,
+                    20833,
+                    19708,
+                    20333,
+                    19750,
+                    20250,
+                    19584,
+                    23750,
+                    23083,
+                    20416,
+                    19583,
+                    19917,
+                    19542,
+                    19834
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 62,
+                    "reused": 0,
+                    "added": 62,
+                    "retired": 0,
+                    "expressionVisits": 312,
+                    "evaluatedReads": 32,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 32,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 62
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 1,
+                    "reused": 61,
+                    "added": 0,
+                    "retired": 0,
+                    "expressionVisits": 5,
+                    "evaluatedReads": 1,
+                    "queryChecks": 6,
+                    "factChecks": 13,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 1,
+                    "sourceBindings": 32,
+                    "wholeBlocks": 5,
+                    "wholeBlockRows": 58,
+                    "retainedSourceRows": 47,
+                    "sourceReboundRows": 11,
+                    "sourceChecks": 11,
+                    "invalidated": {
+                      "read-fact-changed": 1
+                    }
+                  }
+                }
+              }
+            },
+            "verificationWork": {
+              "importCold": {
+                "evaluated": 62,
+                "expressionVisits": 312,
+                "evaluatedReads": 32
+              },
+              "independentNext": {
+                "evaluated": 62,
+                "expressionVisits": 312,
+                "evaluatedReads": 32
+              }
+            }
+          },
+          "dynamicByDomain": {
+            "inside": {
+              "total": 12,
+              "evaluated": 1,
+              "reused": 11
+            },
+            "outside": {
+              "total": 50,
+              "evaluated": 0,
+              "reused": 50
+            },
+            "unknownDomain": {
+              "total": 0,
+              "evaluated": 0,
+              "reused": 0
+            },
+            "evaluatedReasons": {
+              "newCells": 0,
+              "changedExistingOutcome": 1,
+              "unchangedExistingOutcome": 0
+            }
+          }
+        },
+        {
+          "transition": {
+            "from": "90b1343e167b96ff1c4eb91e334d61fb61659d9e",
+            "to": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+            "type": "no-semantic-change",
+            "files": [],
+            "facts": [],
+            "claims": []
+          },
+          "claimVerdicts": {
+            "non-stale-is-forwarded": "nonempty-model-pass",
+            "retry-on-progress": "nonempty-model-pass",
+            "stop-on-two-unchanged-rejections": "nonempty-model-pass",
+            "exact-admission-blocks-fresh-mismatch": "nonempty-model-pass",
+            "latest-run-stale-attributed-to-fresh": "nonempty-model-pass",
+            "transferred-job-blocked-outside-helper": "nonempty-model-pass"
+          },
+          "work": {
+            "cold": {
+              "evaluated": 62,
+              "expressionVisits": 312,
+              "evaluatedReads": 32
+            },
+            "file": {
+              "evaluated": 0,
+              "reused": 62,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 0,
+              "evaluatedReads": 0,
+              "queryChecks": 6,
+              "factChecks": 12,
+              "fileChecks": 6,
+              "certificateFactLookups": 0,
+              "sourceBindings": 32,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {}
+            },
+            "static": {
+              "evaluated": 0,
+              "reused": 62,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 0,
+              "evaluatedReads": 0,
+              "queryChecks": 6,
+              "factChecks": 12,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 32,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {}
+            },
+            "dynamic": {
+              "evaluated": 0,
+              "reused": 62,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 0,
+              "evaluatedReads": 0,
+              "queryChecks": 6,
+              "factChecks": 8,
+              "fileChecks": 0,
+              "certificateFactLookups": 32,
+              "sourceBindings": 32,
+              "wholeBlocks": 0,
+              "wholeBlockRows": 0,
+              "retainedSourceRows": 0,
+              "sourceReboundRows": 0,
+              "sourceChecks": 0,
+              "invalidated": {}
+            },
+            "blocks": {
+              "evaluated": 0,
+              "reused": 62,
+              "added": 0,
+              "retired": 0,
+              "expressionVisits": 0,
+              "evaluatedReads": 0,
+              "queryChecks": 6,
+              "factChecks": 12,
+              "fileChecks": 0,
+              "certificateFactLookups": 0,
+              "sourceBindings": 0,
+              "wholeBlocks": 6,
+              "wholeBlockRows": 62,
+              "retainedSourceRows": 62,
+              "sourceReboundRows": 0,
+              "sourceChecks": 12,
+              "invalidated": {}
+            }
+          },
+          "conclusions": {
+            "retainedCells": 62,
+            "changedCells": 0,
+            "changedClaims": [],
+            "verdictChanges": []
+          },
+          "timing": {
+            "transition": {
+              "from": "90b1343e167b96ff1c4eb91e334d61fb61659d9e",
+              "to": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+              "type": "no-semantic-change",
+              "files": [],
+              "facts": [],
+              "claims": []
+            },
+            "pairs": 21,
+            "warmups": 6,
+            "unit": "nanoseconds",
+            "timed": [
+              "新模型计算与结果/证书索引构造",
+              "带复用时检查查询、依赖和来源，必要时重新绑定证书来源"
+            ],
+            "untimed": [
+              "源码提取及模型校验和预索引",
+              "上一版证书独立整版重放及整查询索引准备",
+              "最终同冷算证书逐单元比较"
+            ],
+            "order": "动态与整查询复用各自和无复用成对比较，每组交替先后",
+            "quantileMethod": "对排序样本取四分位最近名次",
+            "comparisons": {
+              "dynamic": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 118708,
+                    "median": 130666,
+                    "q3": 135208
+                  },
+                  "reuse": {
+                    "q1": 115250,
+                    "median": 127875,
+                    "q3": 133083
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -6875,
+                    "median": -3250,
+                    "q3": -2168
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    114084,
+                    116292,
+                    113584,
+                    126583,
+                    162916,
+                    130666,
+                    135208,
+                    137791,
+                    130834,
+                    118708,
+                    117667,
+                    129916,
+                    123167,
+                    140208,
+                    136959,
+                    131667,
+                    132125,
+                    138416,
+                    131166,
+                    119917,
+                    113917
+                  ],
+                  "reuse": [
+                    111916,
+                    112417,
+                    111291,
+                    110917,
+                    134667,
+                    127208,
+                    133083,
+                    128250,
+                    183625,
+                    115458,
+                    115250,
+                    115375,
+                    119542,
+                    139083,
+                    133750,
+                    129459,
+                    128458,
+                    129750,
+                    177750,
+                    113042,
+                    127875
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 62,
+                    "reused": 0,
+                    "added": 62,
+                    "retired": 0,
+                    "expressionVisits": 312,
+                    "evaluatedReads": 32,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 32,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 62
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 0,
+                    "reused": 62,
+                    "added": 0,
+                    "retired": 0,
+                    "expressionVisits": 0,
+                    "evaluatedReads": 0,
+                    "queryChecks": 6,
+                    "factChecks": 8,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 32,
+                    "sourceBindings": 32,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {}
+                  }
+                }
+              },
+              "blocks": {
+                "intervals": {
+                  "noReuse": {
+                    "q1": 117917,
+                    "median": 120041,
+                    "q3": 120584
+                  },
+                  "reuse": {
+                    "q1": 9041,
+                    "median": 9250,
+                    "q3": 9333
+                  },
+                  "pairedReuseMinusNoReuse": {
+                    "q1": -111251,
+                    "median": -110541,
+                    "q3": -108834
+                  }
+                },
+                "samples": {
+                  "noReuse": [
+                    119667,
+                    120042,
+                    121042,
+                    121750,
+                    119292,
+                    120750,
+                    208000,
+                    120167,
+                    118000,
+                    118250,
+                    117375,
+                    117917,
+                    120584,
+                    120292,
+                    117292,
+                    117792,
+                    120167,
+                    117584,
+                    120041,
+                    138958,
+                    117792
+                  ],
+                  "reuse": [
+                    9292,
+                    9041,
+                    9708,
+                    9333,
+                    9542,
+                    9292,
+                    10250,
+                    9041,
+                    9333,
+                    9000,
+                    9250,
+                    8833,
+                    9333,
+                    9208,
+                    9209,
+                    8958,
+                    9250,
+                    8958,
+                    9500,
+                    9042,
+                    9459
+                  ]
+                },
+                "work": {
+                  "noReuse": {
+                    "evaluated": 62,
+                    "reused": 0,
+                    "added": 62,
+                    "retired": 0,
+                    "expressionVisits": 312,
+                    "evaluatedReads": 32,
+                    "queryChecks": 0,
+                    "factChecks": 0,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 32,
+                    "wholeBlocks": 0,
+                    "wholeBlockRows": 0,
+                    "retainedSourceRows": 0,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 0,
+                    "invalidated": {
+                      "new-cell": 62
+                    }
+                  },
+                  "reuse": {
+                    "evaluated": 0,
+                    "reused": 62,
+                    "added": 0,
+                    "retired": 0,
+                    "expressionVisits": 0,
+                    "evaluatedReads": 0,
+                    "queryChecks": 6,
+                    "factChecks": 12,
+                    "fileChecks": 0,
+                    "certificateFactLookups": 0,
+                    "sourceBindings": 0,
+                    "wholeBlocks": 6,
+                    "wholeBlockRows": 62,
+                    "retainedSourceRows": 62,
+                    "sourceReboundRows": 0,
+                    "sourceChecks": 12,
+                    "invalidated": {}
+                  }
+                }
+              }
+            },
+            "verificationWork": {
+              "importCold": {
+                "evaluated": 62,
+                "expressionVisits": 312,
+                "evaluatedReads": 32
+              },
+              "independentNext": {
+                "evaluated": 62,
+                "expressionVisits": 312,
+                "evaluatedReads": 32
+              }
+            }
+          },
+          "dynamicByDomain": {
+            "inside": {
+              "total": 12,
+              "evaluated": 0,
+              "reused": 12
+            },
+            "outside": {
+              "total": 50,
+              "evaluated": 0,
+              "reused": 50
+            },
+            "unknownDomain": {
+              "total": 0,
+              "evaluated": 0,
+              "reused": 0
+            },
+            "evaluatedReasons": {
+              "newCells": 0,
+              "changedExistingOutcome": 0,
+              "unchangedExistingOutcome": 0
+            }
+          }
+        }
+      ],
+      "controls": [
+        {
+          "id": "storybook-remove-reread",
+          "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+          "claimVerdicts": {
+            "non-stale-is-forwarded": "nonempty-model-pass",
+            "retry-on-progress": "model-counterexample",
+            "stop-on-two-unchanged-rejections": "nonempty-model-pass",
+            "exact-admission-blocks-fresh-mismatch": "nonempty-model-pass",
+            "latest-run-stale-attributed-to-fresh": "nonempty-model-pass",
+            "transferred-job-blocked-outside-helper": "nonempty-model-pass"
+          }
+        }
+      ]
+    }
+  },
+  "domainBreakdown": {
+    "basis": "新模型 when 的三种结果；逐格复用由同一输入、查询指纹和顺序读取键值轨迹独立回算，再核对已测计数。",
+    "allTransitions": {
+      "inside": {
+        "total": 202,
+        "evaluated": 34,
+        "reused": 168
+      },
+      "outside": {
+        "total": 766,
+        "evaluated": 78,
+        "reused": 688
+      },
+      "unknownDomain": {
+        "total": 0,
+        "evaluated": 0,
+        "reused": 0
+      },
+      "evaluatedReasons": {
+        "newCells": 96,
+        "changedExistingOutcome": 12,
+        "unchangedExistingOutcome": 4
+      }
+    },
+    "withoutZeroSemanticChanges": {
+      "inside": {
+        "total": 143,
+        "evaluated": 34,
+        "reused": 109
+      },
+      "outside": {
+        "total": 532,
+        "evaluated": 78,
+        "reused": 454
+      },
+      "unknownDomain": {
+        "total": 0,
+        "evaluated": 0,
+        "reused": 0
+      },
+      "evaluatedReasons": {
+        "newCells": 96,
+        "changedExistingOutcome": 12,
+        "unchangedExistingOutcome": 4
+      }
+    }
+  }
+}

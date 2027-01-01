@@ -1,0 +1,464 @@
+{
+  "kind": "synthetic-fresh-local-journal",
+  "sourceSha256": "aaa8b461538d99d7637e05f292800067cbd4f12ba2fa258585c6246a569323aa",
+  "event": {
+    "kind": "fresh-local-journal-append",
+    "when": [
+      "var",
+      "dirty"
+    ],
+    "value": [
+      "var",
+      "draft"
+    ],
+    "line": 4
+  },
+  "ir": {
+    "params": [],
+    "state": [
+      {
+        "name": "draft",
+        "type": "bool"
+      },
+      {
+        "name": "dirty",
+        "type": "bool"
+      },
+      {
+        "name": "parity",
+        "type": "bool"
+      }
+    ],
+    "result": "string",
+    "expr": [
+      "if",
+      [
+        "var",
+        "dirty"
+      ],
+      [
+        "if",
+        [
+          "var",
+          "draft"
+        ],
+        [
+          "lit",
+          "OK1"
+        ],
+        [
+          "lit",
+          "OK0"
+        ]
+      ],
+      [
+        "lit",
+        "OK∅"
+      ]
+    ],
+    "updates": {
+      "dirty": [
+        "lit",
+        false
+      ],
+      "parity": [
+        "not",
+        [
+          "var",
+          "parity"
+        ]
+      ]
+    },
+    "effects": []
+  },
+  "rows": [
+    {
+      "initial": {
+        "draft": false,
+        "dirty": false,
+        "parity": false
+      },
+      "result": "OK",
+      "state": {
+        "draft": false,
+        "dirty": false,
+        "parity": true
+      },
+      "journal": []
+    },
+    {
+      "initial": {
+        "draft": false,
+        "dirty": false,
+        "parity": true
+      },
+      "result": "OK",
+      "state": {
+        "draft": false,
+        "dirty": false,
+        "parity": false
+      },
+      "journal": []
+    },
+    {
+      "initial": {
+        "draft": false,
+        "dirty": true,
+        "parity": false
+      },
+      "result": "OK",
+      "state": {
+        "draft": false,
+        "dirty": false,
+        "parity": true
+      },
+      "journal": [
+        false
+      ]
+    },
+    {
+      "initial": {
+        "draft": false,
+        "dirty": true,
+        "parity": true
+      },
+      "result": "OK",
+      "state": {
+        "draft": false,
+        "dirty": false,
+        "parity": false
+      },
+      "journal": [
+        false
+      ]
+    },
+    {
+      "initial": {
+        "draft": true,
+        "dirty": false,
+        "parity": false
+      },
+      "result": "OK",
+      "state": {
+        "draft": true,
+        "dirty": false,
+        "parity": true
+      },
+      "journal": []
+    },
+    {
+      "initial": {
+        "draft": true,
+        "dirty": false,
+        "parity": true
+      },
+      "result": "OK",
+      "state": {
+        "draft": true,
+        "dirty": false,
+        "parity": false
+      },
+      "journal": []
+    },
+    {
+      "initial": {
+        "draft": true,
+        "dirty": true,
+        "parity": false
+      },
+      "result": "OK",
+      "state": {
+        "draft": true,
+        "dirty": false,
+        "parity": true
+      },
+      "journal": [
+        true
+      ]
+    },
+    {
+      "initial": {
+        "draft": true,
+        "dirty": true,
+        "parity": true
+      },
+      "result": "OK",
+      "state": {
+        "draft": true,
+        "dirty": false,
+        "parity": false
+      },
+      "journal": [
+        true
+      ]
+    }
+  ],
+  "verdict": "holds-in-model",
+  "ignoreLog": {
+    "observed": [
+      "draft"
+    ],
+    "retained": [
+      "draft"
+    ],
+    "dropped": [
+      "dirty",
+      "parity"
+    ],
+    "framed": [
+      "draft"
+    ],
+    "dependencies": [
+      {
+        "action": null,
+        "origin": "initial",
+        "state": [],
+        "params": []
+      },
+      {
+        "action": "flush",
+        "origin": "return",
+        "state": [],
+        "params": []
+      },
+      {
+        "action": "flush",
+        "origin": "requires",
+        "state": [],
+        "params": []
+      }
+    ],
+    "counts": {
+      "theoreticalStates": "8",
+      "reducedStates": "2",
+      "actionVariants": "1",
+      "theoreticalCells": "8",
+      "reducedCells": "2"
+    },
+    "status": "computed",
+    "classes": 2,
+    "refinements": 1,
+    "distinguish": {
+      "status": "no-distinction"
+    }
+  },
+  "withLog": {
+    "observed": [
+      "draft"
+    ],
+    "retained": [
+      "draft",
+      "dirty"
+    ],
+    "dropped": [
+      "parity"
+    ],
+    "framed": [
+      "draft"
+    ],
+    "dependencies": [
+      {
+        "action": null,
+        "origin": "initial",
+        "state": [],
+        "params": []
+      },
+      {
+        "action": "flush",
+        "origin": "return",
+        "state": [
+          "dirty",
+          "draft"
+        ],
+        "params": []
+      },
+      {
+        "action": "flush",
+        "origin": "requires",
+        "state": [],
+        "params": []
+      },
+      {
+        "action": "flush",
+        "origin": "post.dirty",
+        "state": [],
+        "params": []
+      }
+    ],
+    "counts": {
+      "theoreticalStates": "8",
+      "reducedStates": "4",
+      "actionVariants": "1",
+      "theoreticalCells": "8",
+      "reducedCells": "4"
+    },
+    "status": "computed",
+    "classes": 4,
+    "refinements": 2,
+    "distinguish": {
+      "status": "distinguished",
+      "witness": {
+        "initial": {
+          "left": {
+            "draft": false,
+            "dirty": false
+          },
+          "right": {
+            "draft": false,
+            "dirty": true
+          }
+        },
+        "steps": [
+          {
+            "action": "flush",
+            "args": {}
+          }
+        ],
+        "end": {
+          "left": {
+            "draft": false,
+            "dirty": false
+          },
+          "right": {
+            "draft": false,
+            "dirty": true
+          },
+          "outputs": [
+            {
+              "kind": "returned",
+              "result": "OK∅"
+            },
+            {
+              "kind": "returned",
+              "result": "OK0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "witness": {
+    "left": {
+      "initial": {
+        "draft": false,
+        "dirty": false,
+        "parity": false
+      },
+      "result": "OK",
+      "state": {
+        "draft": false,
+        "dirty": false,
+        "parity": true
+      },
+      "journal": []
+    },
+    "right": {
+      "initial": {
+        "draft": false,
+        "dirty": true,
+        "parity": false
+      },
+      "result": "OK",
+      "state": {
+        "draft": false,
+        "dirty": false,
+        "parity": true
+      },
+      "journal": [
+        false
+      ]
+    }
+  },
+  "controls": [
+    {
+      "id": "omit-append",
+      "verdict": "model-counterexample",
+      "counterexample": {
+        "input": {
+          "draft": false,
+          "dirty": true,
+          "parity": false
+        },
+        "obligations": [
+          {
+            "id": "response_and_log",
+            "value": false
+          },
+          {
+            "id": "keep_draft",
+            "value": true
+          },
+          {
+            "id": "clear_dirty",
+            "value": true
+          },
+          {
+            "id": "toggle_parity",
+            "value": true
+          }
+        ],
+        "trace": [
+          {
+            "id": "once",
+            "input": {
+              "draft": false,
+              "dirty": true,
+              "parity": false
+            },
+            "result": "OK∅",
+            "state": {
+              "draft": false,
+              "dirty": false,
+              "parity": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-guard",
+      "verdict": "model-counterexample",
+      "counterexample": {
+        "input": {
+          "draft": false,
+          "dirty": true,
+          "parity": false
+        },
+        "obligations": [
+          {
+            "id": "response_and_log",
+            "value": false
+          },
+          {
+            "id": "keep_draft",
+            "value": true
+          },
+          {
+            "id": "clear_dirty",
+            "value": true
+          },
+          {
+            "id": "toggle_parity",
+            "value": true
+          }
+        ],
+        "trace": [
+          {
+            "id": "once",
+            "input": {
+              "draft": false,
+              "dirty": true,
+              "parity": false
+            },
+            "result": "OK∅",
+            "state": {
+              "draft": false,
+              "dirty": false,
+              "parity": true
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

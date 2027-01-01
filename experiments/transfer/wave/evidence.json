@@ -1,0 +1,2278 @@
+{
+  "id": "wave",
+  "format": 1,
+  "probeSha256": "694bb6a8573ec0e99fadc60418d5c9660751ea3c439a75fdaa57dc846d4a855f",
+  "toolchain": [
+    "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "Target: arm64-apple-darwin27.0.0"
+  ],
+  "inputs": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "headerBytes": 44,
+    "cases": {
+      "complete16": {
+        "bits": 16,
+        "samples": [
+          [
+            0,
+            1
+          ],
+          [
+            -1,
+            -32768
+          ],
+          [
+            32767,
+            0
+          ],
+          [
+            16384,
+            -16384
+          ],
+          [
+            -17,
+            37
+          ],
+          [
+            256,
+            -257
+          ],
+          [
+            513,
+            -1023
+          ],
+          [
+            -31,
+            63
+          ]
+        ],
+        "actions": [
+          [
+            "write",
+            0,
+            76
+          ],
+          [
+            "open"
+          ],
+          [
+            "read",
+            3
+          ],
+          [
+            "read",
+            0
+          ],
+          [
+            "read",
+            6
+          ],
+          [
+            "seek",
+            7
+          ],
+          [
+            "read",
+            6
+          ],
+          [
+            "read",
+            2
+          ],
+          [
+            "seek",
+            99
+          ],
+          [
+            "read",
+            2
+          ]
+        ]
+      },
+      "complete24": {
+        "bits": 24,
+        "samples": [
+          [
+            0,
+            1
+          ],
+          [
+            -1,
+            -8388608
+          ],
+          [
+            8388607,
+            0
+          ],
+          [
+            4194304,
+            -4194304
+          ],
+          [
+            -17,
+            37
+          ],
+          [
+            256,
+            -257
+          ],
+          [
+            513,
+            -1023
+          ],
+          [
+            -31,
+            63
+          ]
+        ],
+        "actions": [
+          [
+            "write",
+            0,
+            92
+          ],
+          [
+            "open"
+          ],
+          [
+            "read",
+            3
+          ],
+          [
+            "read",
+            0
+          ],
+          [
+            "read",
+            6
+          ],
+          [
+            "seek",
+            7
+          ],
+          [
+            "read",
+            6
+          ],
+          [
+            "read",
+            2
+          ],
+          [
+            "seek",
+            99
+          ],
+          [
+            "read",
+            2
+          ]
+        ]
+      },
+      "unsupported": {
+        "bits": 32,
+        "samples": [
+          [
+            0,
+            1
+          ],
+          [
+            -1,
+            -8388608
+          ],
+          [
+            8388607,
+            0
+          ],
+          [
+            4194304,
+            -4194304
+          ],
+          [
+            -17,
+            37
+          ],
+          [
+            256,
+            -257
+          ],
+          [
+            513,
+            -1023
+          ],
+          [
+            -31,
+            63
+          ]
+        ],
+        "actions": [
+          [
+            "write",
+            0,
+            92
+          ],
+          [
+            "open"
+          ]
+        ]
+      },
+      "truncated24": {
+        "bits": 24,
+        "samples": [
+          [
+            0,
+            1
+          ],
+          [
+            -1,
+            -8388608
+          ],
+          [
+            8388607,
+            0
+          ],
+          [
+            4194304,
+            -4194304
+          ],
+          [
+            -17,
+            37
+          ],
+          [
+            256,
+            -257
+          ],
+          [
+            513,
+            -1023
+          ],
+          [
+            -31,
+            63
+          ]
+        ],
+        "actions": [
+          [
+            "write",
+            0,
+            50
+          ],
+          [
+            "open"
+          ]
+        ]
+      },
+      "progressive24": {
+        "bits": 24,
+        "samples": [
+          [
+            0,
+            1
+          ],
+          [
+            -1,
+            -8388608
+          ],
+          [
+            8388607,
+            0
+          ],
+          [
+            4194304,
+            -4194304
+          ],
+          [
+            -17,
+            37
+          ],
+          [
+            256,
+            -257
+          ],
+          [
+            513,
+            -1023
+          ],
+          [
+            -31,
+            63
+          ]
+        ],
+        "progressive": true,
+        "actions": [
+          [
+            "retain",
+            4,
+            2
+          ],
+          [
+            "write",
+            0,
+            56
+          ],
+          [
+            "publish-prefix",
+            56
+          ],
+          [
+            "write",
+            68,
+            86
+          ],
+          [
+            "publish-window",
+            68,
+            86
+          ],
+          [
+            "open"
+          ],
+          [
+            "read",
+            2
+          ],
+          [
+            "seek",
+            4
+          ],
+          [
+            "read",
+            2
+          ],
+          [
+            "read",
+            4
+          ],
+          [
+            "begin-read",
+            2,
+            "extend-at-gate"
+          ],
+          [
+            "write",
+            86,
+            92
+          ],
+          [
+            "publish-window",
+            68,
+            92
+          ],
+          [
+            "read",
+            2,
+            "extend-at-gate"
+          ],
+          [
+            "seek",
+            2
+          ],
+          [
+            "read",
+            2,
+            "cancel-at-gate"
+          ],
+          [
+            "write",
+            56,
+            68
+          ],
+          [
+            "publish-prefix",
+            68
+          ],
+          [
+            "read",
+            2,
+            "cancel-at-gate"
+          ],
+          [
+            "finish"
+          ],
+          [
+            "seek",
+            6
+          ],
+          [
+            "read",
+            4
+          ]
+        ]
+      },
+      "overpublished24": {
+        "bits": 24,
+        "samples": [
+          [
+            0,
+            1
+          ],
+          [
+            -1,
+            -8388608
+          ],
+          [
+            8388607,
+            0
+          ],
+          [
+            4194304,
+            -4194304
+          ],
+          [
+            -17,
+            37
+          ],
+          [
+            256,
+            -257
+          ],
+          [
+            513,
+            -1023
+          ],
+          [
+            -31,
+            63
+          ]
+        ],
+        "progressive": true,
+        "producerPromiseViolated": true,
+        "actions": [
+          [
+            "write",
+            0,
+            50
+          ],
+          [
+            "publish-prefix",
+            56
+          ],
+          [
+            "open"
+          ],
+          [
+            "read",
+            4
+          ],
+          [
+            "read",
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "variants": {
+    "before": {
+      "revision": "e3c33d32acf3e8392be09b76870940ce3c91268d",
+      "manifest": {
+        "cpp/echo-audio/src/prepared_pcm_reader.cpp": "ec754a54079a6874280fb8c9ce240293349bf1707a1a544d28ef415e49621e10",
+        "cpp/echo-audio/src/prepared_pcm_reader.hpp": "4ab8b4ff5b717101438be5a4800e45c2c9829a5f048906bff03a5d3110ee94ff",
+        "cpp/echo-audio/include/echo/audio/prepared_pcm_source.hpp": "2141925c1fbe6e5005692669fd6e330fa5a6a28f006f1af3dcfe654f1c7566a7",
+        "cpp/echo-audio/include/echo/audio/offline_render.hpp": "10a56142214b2128b9a269263fbae5d47bef878af0411f75518c3bd63b759ad0",
+        "cpp/echo-audio/src/offline_render.cpp": "346bc0380126e46fc30c73820ab19a5e3cc3059147062b2d3ff6b7780a638ebf",
+        "cpp/echo-audio/tests/assembly_playback_test.cpp": "50a0a51a5b0822b7b3acdafe80480e65a136543dae710b6ee88187c94f2dc347"
+      },
+      "upstreamTest": {
+        "path": "cpp/echo-audio/tests/assembly_playback_test.cpp",
+        "function": "growing_pcm",
+        "line": 543,
+        "blockEquality": 681,
+        "retainedCount": 684,
+        "fileCount": null,
+        "hole": 698,
+        "execution": "read-only"
+      },
+      "dependencies": [
+        "include/echo/audio/offline_render.hpp",
+        "include/echo/audio/prepared_pcm_source.hpp",
+        "src/prepared_pcm_reader.cpp",
+        "src/prepared_pcm_reader.hpp"
+      ],
+      "command": [
+        "-std=c++20",
+        "-O0",
+        "-pthread",
+        "-Iinclude",
+        "-Isrc",
+        "src/prepared_pcm_reader.cpp",
+        "src/offline_render.cpp",
+        "probe.cpp",
+        "-o",
+        "probe"
+      ],
+      "trace": [
+        {
+          "case": "complete16",
+          "op": "write",
+          "begin": 0,
+          "end": 76
+        },
+        {
+          "case": "complete16",
+          "op": "open",
+          "progressive": false,
+          "result": "ok"
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 3,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            0,
+            1
+          ],
+          "sampleBits": [
+            0,
+            939524096
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 0,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 6,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 3,
+          "samples": [
+            -1,
+            -32768,
+            32767,
+            0,
+            16384,
+            -16384
+          ],
+          "sampleBits": [
+            3087007744,
+            3212836864,
+            1065352704,
+            0,
+            1056964608,
+            3204448256
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "complete16",
+          "op": "seek",
+          "frame": 7
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 6,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            -31,
+            63
+          ],
+          "sampleBits": [
+            3128426496,
+            989593600
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "complete16",
+          "op": "seek",
+          "frame": 99
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "complete24",
+          "op": "write",
+          "begin": 0,
+          "end": 92
+        },
+        {
+          "case": "complete24",
+          "op": "open",
+          "progressive": false,
+          "result": "ok"
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 3,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            0,
+            1
+          ],
+          "sampleBits": [
+            0,
+            872415232
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 0,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 6,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 3,
+          "samples": [
+            -1,
+            -8388608,
+            8388607,
+            0,
+            4194304,
+            -4194304
+          ],
+          "sampleBits": [
+            3019898880,
+            3212836864,
+            1065353214,
+            0,
+            1056964608,
+            3204448256
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "complete24",
+          "op": "seek",
+          "frame": 7
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 6,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            -31,
+            63
+          ],
+          "sampleBits": [
+            3061317632,
+            922484736
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "complete24",
+          "op": "seek",
+          "frame": 99
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "unsupported",
+          "op": "write",
+          "begin": 0,
+          "end": 92
+        },
+        {
+          "case": "unsupported",
+          "op": "open",
+          "progressive": false,
+          "result": "fallback"
+        },
+        {
+          "case": "truncated24",
+          "op": "write",
+          "begin": 0,
+          "end": 50
+        },
+        {
+          "case": "truncated24",
+          "op": "open",
+          "progressive": false,
+          "result": "truncated"
+        },
+        {
+          "case": "progressive24",
+          "op": "retain",
+          "firstFrame": 4,
+          "frameCount": 2
+        },
+        {
+          "case": "progressive24",
+          "op": "write",
+          "begin": 0,
+          "end": 56
+        },
+        {
+          "case": "progressive24",
+          "op": "publish-prefix",
+          "end": 56
+        },
+        {
+          "case": "progressive24",
+          "op": "write",
+          "begin": 68,
+          "end": 86
+        },
+        {
+          "case": "progressive24",
+          "op": "publish-window",
+          "begin": 68,
+          "end": 86
+        },
+        {
+          "case": "progressive24",
+          "op": "open",
+          "progressive": true,
+          "result": "ok"
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            0,
+            1
+          ],
+          "sampleBits": [
+            0,
+            872415232
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "progressive24",
+          "op": "seek",
+          "frame": 4
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            -17,
+            37
+          ],
+          "sampleBits": [
+            3053977600,
+            915668992
+          ],
+          "tailIntact": true,
+          "retainedBytes": 6,
+          "fileBytes": null
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 4,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 2,
+          "samples": [
+            256,
+            -257,
+            513,
+            -1023
+          ],
+          "sampleBits": [
+            939524096,
+            3087040512,
+            947929088,
+            3103768576
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "progressive24",
+          "op": "begin-read",
+          "capacitySamples": 2,
+          "mode": "extend-at-gate"
+        },
+        {
+          "case": "progressive24",
+          "op": "write",
+          "begin": 86,
+          "end": 92
+        },
+        {
+          "case": "progressive24",
+          "op": "publish-window",
+          "begin": 68,
+          "end": 92
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "extend-at-gate",
+          "gateEntered": true,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            -31,
+            63
+          ],
+          "sampleBits": [
+            3061317632,
+            922484736
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "progressive24",
+          "op": "seek",
+          "frame": 2
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "cancel-at-gate",
+          "gateEntered": true,
+          "result": "cancelled",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "progressive24",
+          "op": "write",
+          "begin": 56,
+          "end": 68
+        },
+        {
+          "case": "progressive24",
+          "op": "publish-prefix",
+          "end": 68
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "cancel-at-gate",
+          "gateEntered": true,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            8388607,
+            0
+          ],
+          "sampleBits": [
+            1065353214,
+            0
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "progressive24",
+          "op": "finish"
+        },
+        {
+          "case": "progressive24",
+          "op": "seek",
+          "frame": 6
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 4,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 2,
+          "samples": [
+            513,
+            -1023,
+            -31,
+            63
+          ],
+          "sampleBits": [
+            947929088,
+            3103768576,
+            3061317632,
+            922484736
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "overpublished24",
+          "op": "write",
+          "begin": 0,
+          "end": 50
+        },
+        {
+          "case": "overpublished24",
+          "op": "publish-prefix",
+          "end": 56
+        },
+        {
+          "case": "overpublished24",
+          "op": "open",
+          "progressive": true,
+          "result": "ok"
+        },
+        {
+          "case": "overpublished24",
+          "op": "read",
+          "capacitySamples": 4,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "short-read",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        },
+        {
+          "case": "overpublished24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            0,
+            1
+          ],
+          "sampleBits": [
+            0,
+            872415232
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": null
+        }
+      ]
+    },
+    "after": {
+      "revision": "dc8ce2d21b9d07ee9fd3201e2408cf1530971442",
+      "manifest": {
+        "cpp/echo-audio/src/prepared_pcm_reader.cpp": "d116103d18b85c88f7341f5d9a2e10946657b990f4f6f39fa18f8a22a9e02065",
+        "cpp/echo-audio/src/prepared_pcm_reader.hpp": "2948ac2000faa3627676e232a4e55164b41d09865f0a46663dd5c3246b4b96e4",
+        "cpp/echo-audio/include/echo/audio/prepared_pcm_source.hpp": "2141925c1fbe6e5005692669fd6e330fa5a6a28f006f1af3dcfe654f1c7566a7",
+        "cpp/echo-audio/include/echo/audio/offline_render.hpp": "98e2da3f7a27f7e0a89c1b8f6736ea2b98bb3c1c237e7da1c7075bd62003a8fa",
+        "cpp/echo-audio/src/offline_render.cpp": "346bc0380126e46fc30c73820ab19a5e3cc3059147062b2d3ff6b7780a638ebf",
+        "cpp/echo-audio/tests/assembly_playback_test.cpp": "02c4902d4f12618a243547b25754dcc8ef3db0994f72fa87c02b0c0b78b06163"
+      },
+      "upstreamTest": {
+        "path": "cpp/echo-audio/tests/assembly_playback_test.cpp",
+        "function": "growing_pcm",
+        "line": 543,
+        "blockEquality": 681,
+        "retainedCount": 684,
+        "fileCount": 685,
+        "hole": 699,
+        "execution": "read-only"
+      },
+      "dependencies": [
+        "include/echo/audio/offline_render.hpp",
+        "include/echo/audio/prepared_pcm_source.hpp",
+        "src/prepared_pcm_reader.cpp",
+        "src/prepared_pcm_reader.hpp"
+      ],
+      "command": [
+        "-std=c++20",
+        "-O0",
+        "-pthread",
+        "-Iinclude",
+        "-Isrc",
+        "src/prepared_pcm_reader.cpp",
+        "src/offline_render.cpp",
+        "probe.cpp",
+        "-o",
+        "probe"
+      ],
+      "trace": [
+        {
+          "case": "complete16",
+          "op": "write",
+          "begin": 0,
+          "end": 76
+        },
+        {
+          "case": "complete16",
+          "op": "open",
+          "progressive": false,
+          "result": "ok"
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 3,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            0,
+            1
+          ],
+          "sampleBits": [
+            0,
+            939524096
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 4
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 0,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 0
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 6,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 3,
+          "samples": [
+            -1,
+            -32768,
+            32767,
+            0,
+            16384,
+            -16384
+          ],
+          "sampleBits": [
+            3087007744,
+            3212836864,
+            1065352704,
+            0,
+            1056964608,
+            3204448256
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 12
+        },
+        {
+          "case": "complete16",
+          "op": "seek",
+          "frame": 7
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 6,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            -31,
+            63
+          ],
+          "sampleBits": [
+            3128426496,
+            989593600
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 4
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 0
+        },
+        {
+          "case": "complete16",
+          "op": "seek",
+          "frame": 99
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 0
+        },
+        {
+          "case": "complete24",
+          "op": "write",
+          "begin": 0,
+          "end": 92
+        },
+        {
+          "case": "complete24",
+          "op": "open",
+          "progressive": false,
+          "result": "ok"
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 3,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            0,
+            1
+          ],
+          "sampleBits": [
+            0,
+            872415232
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 6
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 0,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 0
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 6,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 3,
+          "samples": [
+            -1,
+            -8388608,
+            8388607,
+            0,
+            4194304,
+            -4194304
+          ],
+          "sampleBits": [
+            3019898880,
+            3212836864,
+            1065353214,
+            0,
+            1056964608,
+            3204448256
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 18
+        },
+        {
+          "case": "complete24",
+          "op": "seek",
+          "frame": 7
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 6,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            -31,
+            63
+          ],
+          "sampleBits": [
+            3061317632,
+            922484736
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 6
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 0
+        },
+        {
+          "case": "complete24",
+          "op": "seek",
+          "frame": 99
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 0
+        },
+        {
+          "case": "unsupported",
+          "op": "write",
+          "begin": 0,
+          "end": 92
+        },
+        {
+          "case": "unsupported",
+          "op": "open",
+          "progressive": false,
+          "result": "fallback"
+        },
+        {
+          "case": "truncated24",
+          "op": "write",
+          "begin": 0,
+          "end": 50
+        },
+        {
+          "case": "truncated24",
+          "op": "open",
+          "progressive": false,
+          "result": "truncated"
+        },
+        {
+          "case": "progressive24",
+          "op": "retain",
+          "firstFrame": 4,
+          "frameCount": 2
+        },
+        {
+          "case": "progressive24",
+          "op": "write",
+          "begin": 0,
+          "end": 56
+        },
+        {
+          "case": "progressive24",
+          "op": "publish-prefix",
+          "end": 56
+        },
+        {
+          "case": "progressive24",
+          "op": "write",
+          "begin": 68,
+          "end": 86
+        },
+        {
+          "case": "progressive24",
+          "op": "publish-window",
+          "begin": 68,
+          "end": 86
+        },
+        {
+          "case": "progressive24",
+          "op": "open",
+          "progressive": true,
+          "result": "ok"
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            0,
+            1
+          ],
+          "sampleBits": [
+            0,
+            872415232
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 6
+        },
+        {
+          "case": "progressive24",
+          "op": "seek",
+          "frame": 4
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            -17,
+            37
+          ],
+          "sampleBits": [
+            3053977600,
+            915668992
+          ],
+          "tailIntact": true,
+          "retainedBytes": 6,
+          "fileBytes": 0
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 4,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 2,
+          "samples": [
+            256,
+            -257,
+            513,
+            -1023
+          ],
+          "sampleBits": [
+            939524096,
+            3087040512,
+            947929088,
+            3103768576
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 12
+        },
+        {
+          "case": "progressive24",
+          "op": "begin-read",
+          "capacitySamples": 2,
+          "mode": "extend-at-gate"
+        },
+        {
+          "case": "progressive24",
+          "op": "write",
+          "begin": 86,
+          "end": 92
+        },
+        {
+          "case": "progressive24",
+          "op": "publish-window",
+          "begin": 68,
+          "end": 92
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "extend-at-gate",
+          "gateEntered": true,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            -31,
+            63
+          ],
+          "sampleBits": [
+            3061317632,
+            922484736
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 6
+        },
+        {
+          "case": "progressive24",
+          "op": "seek",
+          "frame": 2
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "cancel-at-gate",
+          "gateEntered": true,
+          "result": "cancelled",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 0
+        },
+        {
+          "case": "progressive24",
+          "op": "write",
+          "begin": 56,
+          "end": 68
+        },
+        {
+          "case": "progressive24",
+          "op": "publish-prefix",
+          "end": 68
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "cancel-at-gate",
+          "gateEntered": true,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            8388607,
+            0
+          ],
+          "sampleBits": [
+            1065353214,
+            0
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 6
+        },
+        {
+          "case": "progressive24",
+          "op": "finish"
+        },
+        {
+          "case": "progressive24",
+          "op": "seek",
+          "frame": 6
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 4,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 2,
+          "samples": [
+            513,
+            -1023,
+            -31,
+            63
+          ],
+          "sampleBits": [
+            947929088,
+            3103768576,
+            3061317632,
+            922484736
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 12
+        },
+        {
+          "case": "overpublished24",
+          "op": "write",
+          "begin": 0,
+          "end": 50
+        },
+        {
+          "case": "overpublished24",
+          "op": "publish-prefix",
+          "end": 56
+        },
+        {
+          "case": "overpublished24",
+          "op": "open",
+          "progressive": true,
+          "result": "ok"
+        },
+        {
+          "case": "overpublished24",
+          "op": "read",
+          "capacitySamples": 4,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "short-read",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 12
+        },
+        {
+          "case": "overpublished24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            0,
+            1
+          ],
+          "sampleBits": [
+            0,
+            872415232
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 6
+        }
+      ]
+    },
+    "negative": {
+      "revision": "dc8ce2d21b9d07ee9fd3201e2408cf1530971442",
+      "controlledInjection": {
+        "file": "cpp/echo-audio/src/prepared_pcm_reader.cpp",
+        "before": "end <= available_bytes_ || (begin >= window_begin_ && end <= window_end_)",
+        "after": "end <= available_bytes_ || end <= window_end_",
+        "upstreamSha256": "d116103d18b85c88f7341f5d9a2e10946657b990f4f6f39fa18f8a22a9e02065",
+        "changedSha256": "a3f8d58dd57d86cf3f3548fc1af9b55cf892bc4397b653aea3b6684dba89695b"
+      },
+      "dependencies": [
+        "include/echo/audio/offline_render.hpp",
+        "include/echo/audio/prepared_pcm_source.hpp",
+        "src/prepared_pcm_reader.cpp",
+        "src/prepared_pcm_reader.hpp"
+      ],
+      "command": [
+        "-std=c++20",
+        "-O0",
+        "-pthread",
+        "-Iinclude",
+        "-Isrc",
+        "src/prepared_pcm_reader.cpp",
+        "src/offline_render.cpp",
+        "probe.cpp",
+        "-o",
+        "probe"
+      ],
+      "trace": [
+        {
+          "case": "complete16",
+          "op": "write",
+          "begin": 0,
+          "end": 76
+        },
+        {
+          "case": "complete16",
+          "op": "open",
+          "progressive": false,
+          "result": "ok"
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 3,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            0,
+            1
+          ],
+          "sampleBits": [
+            0,
+            939524096
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 4
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 0,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 0
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 6,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 3,
+          "samples": [
+            -1,
+            -32768,
+            32767,
+            0,
+            16384,
+            -16384
+          ],
+          "sampleBits": [
+            3087007744,
+            3212836864,
+            1065352704,
+            0,
+            1056964608,
+            3204448256
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 12
+        },
+        {
+          "case": "complete16",
+          "op": "seek",
+          "frame": 7
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 6,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            -31,
+            63
+          ],
+          "sampleBits": [
+            3128426496,
+            989593600
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 4
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 0
+        },
+        {
+          "case": "complete16",
+          "op": "seek",
+          "frame": 99
+        },
+        {
+          "case": "complete16",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 0
+        },
+        {
+          "case": "complete24",
+          "op": "write",
+          "begin": 0,
+          "end": 92
+        },
+        {
+          "case": "complete24",
+          "op": "open",
+          "progressive": false,
+          "result": "ok"
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 3,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            0,
+            1
+          ],
+          "sampleBits": [
+            0,
+            872415232
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 6
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 0,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 0
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 6,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 3,
+          "samples": [
+            -1,
+            -8388608,
+            8388607,
+            0,
+            4194304,
+            -4194304
+          ],
+          "sampleBits": [
+            3019898880,
+            3212836864,
+            1065353214,
+            0,
+            1056964608,
+            3204448256
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 18
+        },
+        {
+          "case": "complete24",
+          "op": "seek",
+          "frame": 7
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 6,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            -31,
+            63
+          ],
+          "sampleBits": [
+            3061317632,
+            922484736
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 6
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 0
+        },
+        {
+          "case": "complete24",
+          "op": "seek",
+          "frame": 99
+        },
+        {
+          "case": "complete24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 0
+        },
+        {
+          "case": "unsupported",
+          "op": "write",
+          "begin": 0,
+          "end": 92
+        },
+        {
+          "case": "unsupported",
+          "op": "open",
+          "progressive": false,
+          "result": "fallback"
+        },
+        {
+          "case": "truncated24",
+          "op": "write",
+          "begin": 0,
+          "end": 50
+        },
+        {
+          "case": "truncated24",
+          "op": "open",
+          "progressive": false,
+          "result": "truncated"
+        },
+        {
+          "case": "progressive24",
+          "op": "retain",
+          "firstFrame": 4,
+          "frameCount": 2
+        },
+        {
+          "case": "progressive24",
+          "op": "write",
+          "begin": 0,
+          "end": 56
+        },
+        {
+          "case": "progressive24",
+          "op": "publish-prefix",
+          "end": 56
+        },
+        {
+          "case": "progressive24",
+          "op": "write",
+          "begin": 68,
+          "end": 86
+        },
+        {
+          "case": "progressive24",
+          "op": "publish-window",
+          "begin": 68,
+          "end": 86
+        },
+        {
+          "case": "progressive24",
+          "op": "open",
+          "progressive": true,
+          "result": "ok"
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            0,
+            1
+          ],
+          "sampleBits": [
+            0,
+            872415232
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 6
+        },
+        {
+          "case": "progressive24",
+          "op": "seek",
+          "frame": 4
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            -17,
+            37
+          ],
+          "sampleBits": [
+            3053977600,
+            915668992
+          ],
+          "tailIntact": true,
+          "retainedBytes": 6,
+          "fileBytes": 0
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 4,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 2,
+          "samples": [
+            256,
+            -257,
+            513,
+            -1023
+          ],
+          "sampleBits": [
+            939524096,
+            3087040512,
+            947929088,
+            3103768576
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 12
+        },
+        {
+          "case": "progressive24",
+          "op": "begin-read",
+          "capacitySamples": 2,
+          "mode": "extend-at-gate"
+        },
+        {
+          "case": "progressive24",
+          "op": "write",
+          "begin": 86,
+          "end": 92
+        },
+        {
+          "case": "progressive24",
+          "op": "publish-window",
+          "begin": 68,
+          "end": 92
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "extend-at-gate",
+          "gateEntered": true,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            -31,
+            63
+          ],
+          "sampleBits": [
+            3061317632,
+            922484736
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 6
+        },
+        {
+          "case": "progressive24",
+          "op": "seek",
+          "frame": 2
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "cancel-at-gate",
+          "gateEntered": true,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            0,
+            0
+          ],
+          "sampleBits": [
+            0,
+            0
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 6
+        },
+        {
+          "case": "progressive24",
+          "op": "write",
+          "begin": 56,
+          "end": 68
+        },
+        {
+          "case": "progressive24",
+          "op": "publish-prefix",
+          "end": 68
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "cancel-at-gate",
+          "gateEntered": true,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            4194304,
+            -4194304
+          ],
+          "sampleBits": [
+            1056964608,
+            3204448256
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 6
+        },
+        {
+          "case": "progressive24",
+          "op": "finish"
+        },
+        {
+          "case": "progressive24",
+          "op": "seek",
+          "frame": 6
+        },
+        {
+          "case": "progressive24",
+          "op": "read",
+          "capacitySamples": 4,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 2,
+          "samples": [
+            513,
+            -1023,
+            -31,
+            63
+          ],
+          "sampleBits": [
+            947929088,
+            3103768576,
+            3061317632,
+            922484736
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 12
+        },
+        {
+          "case": "overpublished24",
+          "op": "write",
+          "begin": 0,
+          "end": 50
+        },
+        {
+          "case": "overpublished24",
+          "op": "publish-prefix",
+          "end": 56
+        },
+        {
+          "case": "overpublished24",
+          "op": "open",
+          "progressive": true,
+          "result": "ok"
+        },
+        {
+          "case": "overpublished24",
+          "op": "read",
+          "capacitySamples": 4,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "short-read",
+          "frames": 0,
+          "samples": [],
+          "sampleBits": [],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 12
+        },
+        {
+          "case": "overpublished24",
+          "op": "read",
+          "capacitySamples": 2,
+          "mode": "direct",
+          "gateEntered": false,
+          "result": "ok",
+          "frames": 1,
+          "samples": [
+            0,
+            1
+          ],
+          "sampleBits": [
+            0,
+            872415232
+          ],
+          "tailIntact": true,
+          "retainedBytes": 0,
+          "fileBytes": 6
+        }
+      ]
+    }
+  }
+}

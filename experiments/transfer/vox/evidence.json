@@ -1,0 +1,375 @@
+{
+  "format": "sbs.vox-wave-budget/1",
+  "endpoints": {
+    "vox": {
+      "repo": "vox",
+      "revision": "f63f1a7c02ccee3af76c7d80e51dd7807ddec9b0"
+    },
+    "wave": {
+      "repo": "wave",
+      "revision": "cf34e65de3b8ca73e1b163ba144320520d5403f5"
+    }
+  },
+  "originals": {
+    "vox": {
+      "crates/vox-core/src/project/dubbing.rs": "28c48112633ccf21167c9ac23c91f0046dc3dec9f8782dc07d3024e7af9d509a",
+      "crates/vox-core/src/project/dubbing/tests.rs": "021c4492f854836aa9e888d9aea696db2cf0dda6b28f6592f16a466526b329c6",
+      "crates/vox-core/src/domain/audio.rs": "50103fa062ddd4c4980423b2f34934dde6a70ea1b032685b2b821c5544023e19",
+      "crates/vox-core/src/audio.rs": "4ddeb09d4ebbbd043cfb897ad112071dd7d5a74391884fecb03c4036f492798e"
+    },
+    "wave": {
+      "crates/echo-desktop-bridge/src/vox_dubbing/protocol.rs": "d26a40f2d9ee7fc8f2d27a79f8362eac703efc98168ba34ef1d2550e291ad18d",
+      "crates/echo-desktop-bridge/src/vox_dubbing/tests.rs": "839f7458ba752e7dee5c1356a77ad295477a8c5661e77c5fff93fbb6b497d142",
+      "crates/echo-domain/src/assembly/dubbing.rs": "b3ed6c469de6c55c9bd217631ff51737ace7dd5378faf48b86b9feb84f03d975",
+      "crates/echo-domain/src/assembly.rs": "73a3ba467a92a42c63dc9992e407cd6d6f33e8be66849ff185a84c9d115e5355"
+    }
+  },
+  "projectedSource": "8b290afdffba13f928dfe6fcd34852608da2cf4eb926fc670e6d00615381452f",
+  "mir": {
+    "sha256": "83608b5098797990c4c703b6275d1e4a083a6cd0a53fe4c20c2edb1bc0de99b0",
+    "checks": {
+      "vox": {
+        "checkedMultiply": true,
+        "checkedSubtract": true,
+        "saturatingSubtract": false,
+        "strictGreater": true
+      },
+      "wave": {
+        "checkedMultiply": true,
+        "checkedSubtract": false,
+        "saturatingSubtract": true,
+        "strictGreater": true
+      }
+    }
+  },
+  "command": [
+    "rustc",
+    "--edition=2021",
+    "-C",
+    "overflow-checks=yes",
+    "-C",
+    "codegen-units=1",
+    "--emit=link,mir",
+    "--out-dir",
+    ".",
+    "budget.rs"
+  ],
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "fixtures": [
+    {
+      "id": "vox-one-under",
+      "frames": 5999,
+      "rate": 24000,
+      "start": 1000,
+      "end": 1250,
+      "mode": "Replace"
+    },
+    {
+      "id": "vox-exact",
+      "frames": 6000,
+      "rate": 24000,
+      "start": 1000,
+      "end": 1250,
+      "mode": "Replace"
+    },
+    {
+      "id": "vox-upstream-over",
+      "frames": 6001,
+      "rate": 24000,
+      "start": 1000,
+      "end": 1250,
+      "mode": "Replace"
+    },
+    {
+      "id": "vox-display-last-over",
+      "frames": 6011,
+      "rate": 24000,
+      "start": 1000,
+      "end": 1250,
+      "mode": "Replace"
+    },
+    {
+      "id": "vox-display-first-long",
+      "frames": 6012,
+      "rate": 24000,
+      "start": 1000,
+      "end": 1250,
+      "mode": "Replace"
+    },
+    {
+      "id": "wave-exact",
+      "frames": 24000,
+      "rate": 24000,
+      "start": 1000,
+      "end": 2000,
+      "mode": "Replace"
+    },
+    {
+      "id": "wave-upstream-over",
+      "frames": 24001,
+      "rate": 24000,
+      "start": 1000,
+      "end": 2000,
+      "mode": "Replace"
+    },
+    {
+      "id": "nondivisible-fit",
+      "frames": 749,
+      "rate": 44100,
+      "start": 1000,
+      "end": 1017,
+      "mode": "Replace"
+    },
+    {
+      "id": "nondivisible-over",
+      "frames": 750,
+      "rate": 44100,
+      "start": 1000,
+      "end": 1017,
+      "mode": "Replace"
+    },
+    {
+      "id": "strictly-short-display",
+      "frames": 5900,
+      "rate": 24000,
+      "start": 1000,
+      "end": 1250,
+      "mode": "Replace"
+    },
+    {
+      "id": "overlay-budget-bypass",
+      "frames": 6001,
+      "rate": 24000,
+      "start": 1000,
+      "end": 1250,
+      "mode": "Overlay"
+    },
+    {
+      "id": "insert-budget-bypass",
+      "frames": 24001,
+      "rate": 24000,
+      "start": 1000,
+      "end": 1000,
+      "mode": "Insert"
+    },
+    {
+      "id": "arithmetic-envelope",
+      "frames": 67108864,
+      "rate": 384000,
+      "start": 0,
+      "end": 14400000,
+      "mode": "Replace"
+    },
+    {
+      "id": "zero-range-replace-slice",
+      "frames": 1,
+      "rate": 8000,
+      "start": 1000,
+      "end": 1000,
+      "mode": "Replace"
+    },
+    {
+      "id": "frame-floor",
+      "frames": 1,
+      "rate": 384000,
+      "start": 0,
+      "end": 1,
+      "mode": "Replace"
+    },
+    {
+      "id": "outside-order",
+      "frames": 6000,
+      "rate": 24000,
+      "start": 1250,
+      "end": 1000,
+      "mode": "Replace"
+    }
+  ],
+  "records": [
+    {
+      "id": "vox-one-under",
+      "status": "observed",
+      "vox": "OK",
+      "wave": "OK",
+      "voxDisplay": 250,
+      "waveDisplay": 250,
+      "roundedAccepted": true
+    },
+    {
+      "id": "vox-exact",
+      "status": "observed",
+      "vox": "OK",
+      "wave": "OK",
+      "voxDisplay": 250,
+      "waveDisplay": 250,
+      "roundedAccepted": true
+    },
+    {
+      "id": "vox-upstream-over",
+      "status": "observed",
+      "vox": "dubbing_over_budget",
+      "wave": "Vox voice is longer than the replacement range; shorten or regenerate it",
+      "voxDisplay": 250,
+      "waveDisplay": 250,
+      "roundedAccepted": true
+    },
+    {
+      "id": "vox-display-last-over",
+      "status": "observed",
+      "vox": "dubbing_over_budget",
+      "wave": "Vox voice is longer than the replacement range; shorten or regenerate it",
+      "voxDisplay": 250,
+      "waveDisplay": 250,
+      "roundedAccepted": true
+    },
+    {
+      "id": "vox-display-first-long",
+      "status": "observed",
+      "vox": "dubbing_over_budget",
+      "wave": "Vox voice is longer than the replacement range; shorten or regenerate it",
+      "voxDisplay": 251,
+      "waveDisplay": 251,
+      "roundedAccepted": false
+    },
+    {
+      "id": "wave-exact",
+      "status": "observed",
+      "vox": "OK",
+      "wave": "OK",
+      "voxDisplay": 1000,
+      "waveDisplay": 1000,
+      "roundedAccepted": true
+    },
+    {
+      "id": "wave-upstream-over",
+      "status": "observed",
+      "vox": "dubbing_over_budget",
+      "wave": "Vox voice is longer than the replacement range; shorten or regenerate it",
+      "voxDisplay": 1000,
+      "waveDisplay": 1000,
+      "roundedAccepted": true
+    },
+    {
+      "id": "nondivisible-fit",
+      "status": "observed",
+      "vox": "OK",
+      "wave": "OK",
+      "voxDisplay": 17,
+      "waveDisplay": 17,
+      "roundedAccepted": true
+    },
+    {
+      "id": "nondivisible-over",
+      "status": "observed",
+      "vox": "dubbing_over_budget",
+      "wave": "Vox voice is longer than the replacement range; shorten or regenerate it",
+      "voxDisplay": 17,
+      "waveDisplay": 17,
+      "roundedAccepted": true
+    },
+    {
+      "id": "strictly-short-display",
+      "status": "observed",
+      "vox": "OK",
+      "wave": "OK",
+      "voxDisplay": 246,
+      "waveDisplay": 246,
+      "roundedAccepted": true
+    },
+    {
+      "id": "overlay-budget-bypass",
+      "status": "observed",
+      "vox": "OK",
+      "wave": "OK",
+      "voxDisplay": 250,
+      "waveDisplay": 250,
+      "roundedAccepted": true
+    },
+    {
+      "id": "insert-budget-bypass",
+      "status": "observed",
+      "vox": "OK",
+      "wave": "OK",
+      "voxDisplay": 1000,
+      "waveDisplay": 1000,
+      "roundedAccepted": true
+    },
+    {
+      "id": "arithmetic-envelope",
+      "status": "observed",
+      "vox": "OK",
+      "wave": "OK",
+      "voxDisplay": 174763,
+      "waveDisplay": 174763,
+      "roundedAccepted": true
+    },
+    {
+      "id": "zero-range-replace-slice",
+      "status": "observed",
+      "vox": "dubbing_over_budget",
+      "wave": "Vox voice is longer than the replacement range; shorten or regenerate it",
+      "voxDisplay": 1,
+      "waveDisplay": 1,
+      "roundedAccepted": false
+    },
+    {
+      "id": "frame-floor",
+      "status": "observed",
+      "vox": "OK",
+      "wave": "OK",
+      "voxDisplay": 1,
+      "waveDisplay": 1,
+      "roundedAccepted": true
+    },
+    {
+      "id": "outside-order",
+      "status": "unknown",
+      "reason": "ordered-range"
+    }
+  ],
+  "normalizedForms": {
+    "vox": {
+      "gate": "Replace",
+      "rejectComparison": ">",
+      "productBits": 128,
+      "subtract": "ordered-u64"
+    },
+    "wave": {
+      "gate": "Replace",
+      "rejectComparison": ">",
+      "productBits": 64,
+      "subtract": "saturating-u64"
+    }
+  },
+  "certificate": {
+    "domain": {
+      "timelineMax": 14400000,
+      "rateMin": 8000,
+      "rateMax": 384000,
+      "pcmByteMax": 134217728,
+      "pcmBytesPerFrameMin": 2,
+      "frameMin": 1,
+      "frameMax": 67108864
+    },
+    "terms": [
+      "frames * 1000",
+      "(end - start) * rate"
+    ],
+    "lhsMax": "67108864000",
+    "rhsMax": "5529600000000",
+    "roundingNumeratorMax": "67109056000",
+    "u64Max": "18446744073709551615",
+    "acceptance": "mode != Replace || lhs <= rhs",
+    "rejection": "mode == Replace && lhs > rhs"
+  },
+  "leanProof": {
+    "checkedWith": "Lean 4.37.1",
+    "checkCommand": [
+      "lean",
+      "-j",
+      "1",
+      "experiments/transfer/vox/Budget.lean"
+    ],
+    "sha256": "6c4995779b284d131f7c065f07056febe404ffd056f093a4f48b3ef15aea7197"
+  }
+}

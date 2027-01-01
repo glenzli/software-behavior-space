@@ -1,0 +1,28 @@
+{
+  "format": "sbs.compile-contract/1",
+  "params": [{"name":"libraw_orientation","type":"int","values":[0,3,5,6]}],
+  "result": "int",
+  "requires": ["lit",true],
+  "ensures": [
+    {
+      "id": "tag_for_0",
+      "expr": ["or",["not",["eq",["var","libraw_orientation"],["lit",0]]],["eq",["var","result"],["lit",1]]]
+    },
+    {
+      "id": "tag_for_3",
+      "expr": ["or",["not",["eq",["var","libraw_orientation"],["lit",3]]],["eq",["var","result"],["lit",3]]]
+    },
+    {
+      "id": "tag_for_5",
+      "expr": ["or",["not",["eq",["var","libraw_orientation"],["lit",5]]],["eq",["var","result"],["lit",8]]]
+    },
+    {
+      "id": "tag_for_6",
+      "expr": ["or",["not",["eq",["var","libraw_orientation"],["lit",6]]],["eq",["var","result"],["lit",6]]]
+    }
+  ],
+  "observe": {
+    "coarse": {"quarter_turn":["or",["eq",["var","result"],["lit",6]],["eq",["var","result"],["lit",8]]]},
+    "fine": {"orientation":["var","result"]}
+  }
+}

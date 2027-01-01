@@ -1,0 +1,90 @@
+{
+  "format": "sbs.retry.shadow.cross.evidence/1",
+  "plan": "855c8053ecd2df9d44c726231eabfb62151c9f86eee578881b4f2bd631feb801",
+  "rows": [
+    {
+      "id": "std-empty",
+      "errorEmpty": true,
+      "photoMatches": false,
+      "pathMatches": false,
+      "accepted": false,
+      "needsFollowUp": false,
+      "dirty": true,
+      "requested": true,
+      "backendCalls": 1,
+      "targetWrites": 0,
+      "statuses": [
+        "mismatch",
+        "saved"
+      ]
+    },
+    {
+      "id": "std-message",
+      "errorEmpty": false,
+      "photoMatches": false,
+      "pathMatches": false,
+      "accepted": false,
+      "needsFollowUp": false,
+      "dirty": true,
+      "requested": true,
+      "backendCalls": 1,
+      "targetWrites": 0,
+      "statuses": [
+        "returned-error"
+      ]
+    },
+    {
+      "id": "wrong-photo",
+      "errorEmpty": true,
+      "photoMatches": false,
+      "pathMatches": true,
+      "accepted": false,
+      "needsFollowUp": false,
+      "dirty": true,
+      "requested": true,
+      "backendCalls": 1,
+      "targetWrites": 0,
+      "statuses": [
+        "mismatch",
+        "saved"
+      ]
+    },
+    {
+      "id": "wrong-path",
+      "errorEmpty": true,
+      "photoMatches": true,
+      "pathMatches": false,
+      "accepted": false,
+      "needsFollowUp": false,
+      "dirty": true,
+      "requested": true,
+      "backendCalls": 1,
+      "targetWrites": 0,
+      "statuses": [
+        "mismatch",
+        "saved"
+      ]
+    },
+    {
+      "id": "exact",
+      "errorEmpty": true,
+      "photoMatches": true,
+      "pathMatches": true,
+      "accepted": true,
+      "needsFollowUp": false,
+      "dirty": false,
+      "requested": false,
+      "backendCalls": 1,
+      "targetWrites": 1,
+      "statuses": [
+        "saved"
+      ]
+    }
+  ],
+  "timing": {
+    "stageMs": 1234.197,
+    "compileMs": 781.175,
+    "runMs": 1783.276
+  },
+  "seal": "48c90e2ba918dae38f585c0f2736792f77424440a3f65beed4f3e276079fd355"
+}

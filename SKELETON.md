@@ -66,4 +66,65 @@
 - [自动失效清单](experiments/propagation/changes.mjs)和[候选来源](experiments/propagation/lineage.mjs)只需所选策略的记录。[复算](experiments/propagation/replay.mjs)、[评分](experiments/propagation/score.mjs)、[清单核对](experiments/propagation/coverage.mjs)及[汇总](experiments/propagation/study.mjs)另读裁判。[同版合并](experiments/propagation/reuse.mjs)有独立的[复测](experiments/propagation/bench.mjs)和[代表核验](experiments/propagation/verify-reuse.mjs)。
 - [查询](experiments/propagation/show.mjs)、[验证器](experiments/propagation/verify.mjs)、[漏依赖负对照](test/propagation.test.mjs)及[报告](experiments/propagation/report.md)区分推断和实测。
 
+## 动作契约、取商和异步执行
+
+- [动作关系](docs/action-constraints.md)与[取商](docs/quotients.md)规定证明对象。[有限契约](src/contracts/finite.mjs)、[合成](src/contracts/relations.mjs)、[证书复核](src/contracts/check-proof.mjs)只处理给定的谓词。应用的[设计选择](experiments/async/contract.mjs)和[约束翻译](experiments/async/logic.mjs)另行维护。
+- [黑盒学习](src/contracts/continuations.mjs)、[商映射](src/contracts/quotient.mjs)、[前置条件](src/contracts/conditions.mjs)、[决策图](src/contracts/decision.mjs)与[对象重命名](src/contracts/symmetry.mjs)保持通用。Shadow 的[时序查询](experiments/async/mixed-study.mjs)、[求解](experiments/async/quotients.mjs)、[独立归纳核对](experiments/async/check-law.mjs)各自声明输入范围。
+- [协议](experiments/async/protocol.md)、[值成员](experiments/async/source.mjs)、[原生探针](experiments/async/probe.cpp)、[恢复挑战](experiments/async/challenge.mjs)、[更新](experiments/async/update.mjs)和[分轮采集](experiments/async/capture.mjs)维护异步证据。修改已封存的模块会使历史指纹失效。
+- [公开验收](experiments/async/public.mjs)与[实现投影](experiments/async/bridge.mjs)分开。[动作表](experiments/async/operators.mjs)、[计时比较](experiments/async/benchmark.mjs)和[交互数据](experiments/async/explorer/build.mjs)使用固定证据。[测试](test/async.test.mjs)、[契约测试](test/contracts.test.mjs)及[取商测试](test/quotients.test.mjs)对应[第十期报告](experiments/async/report.md)。
+
 新增应用时先提供独立设计、动作适配器、观测与可复位夹具，再决定是否修改通用模块。应用的保存或恢复策略不进入通用图算法。
+
+## 源码、行为关系与证明
+
+- [Clang 子集](src/behavior/clang.mjs)与[Rust 分配器 MIR](src/behavior/rust-mir.mjs)都输出[同一套指令、控制流和读写摘要](src/behavior/ir.mjs)。未知和协议拒绝分开返回。
+- [参数消去与局部重算](src/behavior/erasure.mjs)、[区分后续与起点条件](src/behavior/difference.mjs)、[关系幂](src/behavior/powers.mjs)和[集合迭代](src/behavior/orbit.mjs)作用于模型。[上近似](src/behavior/cover.mjs)与[证书复核](src/behavior/check-cover.mjs)分开。
+- [Shadow 源码与采集](experiments/behavior/native.mjs)、[编译对照](experiments/behavior/compile.mjs)、[动作](experiments/behavior/actions.mjs)、[参数签名](experiments/behavior/partition.mjs)和[查询](experiments/behavior/query.mjs)承担具体类型、环境与观测选择。
+- [投影定理](experiments/behavior/Quotient.lean)独立于应用。[掩码证明](experiments/behavior/Replay.lean)含两段[生成定义](experiments/behavior/emit-lean.mjs)。[归档](experiments/behavior/archive.mjs)、[独立审计](experiments/behavior/audit.py)、[测试](test/behavior.test.mjs)与[第十一期报告](experiments/behavior/report.md)说明如何复验。
+
+## 行为中间语言与可复用的结论
+
+- [第十二期报告](experiments/transfer/report.md)、[数学条件](docs/transfer.md)和[接入约定](experiments/transfer/protocol.md)分别解释实际证据、保真方向和样本边界。[入口](experiments/transfer/cli.mjs)通过[登记表](experiments/transfer/registry.mjs)加载适配器，[采集与验证](experiments/transfer/run.mjs)处理固定证据和独立复采。
+- [关系和反例](src/transfer/challenge.mjs)负责观察记录、同一后续的分叉、最少字段搜索和证书复算。[条件写入](src/transfer/frame.mjs)与[结果和约束](src/transfer/laws.mjs)接收明确前提。应用实例分别放在[作用提取](experiments/transfer/frame.mjs)和[规则应用](experiments/transfer/laws.mjs)。
+- 每个适配器目录独立保存采集、归档、复算和边界说明。见 [Rhythm](experiments/transfer/rhythm/notes.md)、[Storybook](experiments/transfer/storybook/notes.md)、[Wave](experiments/transfer/wave/notes.md)、[Paint](experiments/transfer/paint/notes.md)、[Shadow](experiments/transfer/shadow/notes.md) 与 [Vox 和 Wave](experiments/transfer/vox/notes.md)。
+- [通用定理](experiments/transfer/Laws.lean)、[首个匹配](experiments/transfer/rhythm/FirstMatch.lean)和[精确预算](experiments/transfer/vox/Budget.lean)各自注明可外推的对象。[关系测试](test/transfer.test.mjs)、[观察保持测试](test/transfer-frame.test.mjs)、[定理匹配测试](test/transfer-laws.test.mjs)与各项目的 `test.mjs` 由 `npm run verify:transfer` 一起执行。
+
+## 版本变化、策略与证明前提
+
+- [第十三期报告](experiments/maintenance/report.md)、[数学推导](docs/maintenance.md)和[协议](experiments/maintenance/protocol.md)给出实际问题、一般命题及样本边界。[入口](experiments/maintenance/cli.mjs)通过[登记表](experiments/maintenance/registry.mjs)调用[采集与复验](experiments/maintenance/core.mjs)。
+- [表达式及来源](src/maintenance/ir.mjs)检查合法性和静态依赖。[两个解释器](src/maintenance/evaluate.mjs)计算结论与读取轨迹。[增量计算](src/maintenance/maintain.mjs)比较文件、静态语义、逐单元读取与整条约束复用，提供外部证书重放。[基准入口](experiments/maintenance/bench.mjs)只计已准备的模型。
+- [策略查询](src/maintenance/policy.mjs)求共同动作、冲突历史和最粗划分。[七个要求](experiments/maintenance/requirements.json)经[投影](experiments/maintenance/policy.mjs)作用于 [Paint](experiments/maintenance/paint/notes.md) 和 [Shadow](experiments/maintenance/shadow/notes.md)。[Storybook](experiments/maintenance/storybook/notes.md) 单独检验尝试次数。
+- [离线交互页](experiments/maintenance/explorer/index.html)从相同的七次查询[生成并检查](experiments/maintenance/explorer/build.mjs)。[测量记录](experiments/maintenance/measurements.json)单列原始成对样本和确定性工作量。
+- [可达集合](src/maintenance/reach.mjs)和[图对照](experiments/maintenance/reach.mjs)沿用第十一期归档。[读取保持](experiments/maintenance/Incremental.lean)、[策略条件](experiments/maintenance/Policy.lean)、[最粗可行划分](experiments/maintenance/Coarsest.lean)、[次数界](experiments/maintenance/RetryBound.lean)由[声明核对](experiments/maintenance/proof.mjs)分别验证。
+
+## 先封存选择，再运行原件
+
+- [第十四期报告](experiments/prospective/report.md)、[观察与最小补测条件](docs/prospective.md)、[预注册协议](experiments/prospective/protocol.md)和[四个固定版本对](experiments/prospective/cohort.json)解释问什么、选什么以及取证顺序。
+- [命令入口](experiments/prospective/cli.mjs)、[运行编排](experiments/prospective/core.mjs)和[程序身份](experiments/prospective/registry.mjs)负责固定版本、隔离工作目录和阶段封存。[计划](src/prospective/plan.mjs)只接受适配器给出的描述和基线。[复验](src/prospective/records.mjs)重建清单、执行判断、失效依赖和审计统计。
+- TypeScript [发现和受限语法](experiments/prospective/typescript/frontend.mjs)、[求值](experiments/prospective/typescript/evaluate.mjs)、[输入](experiments/prospective/typescript/inputs.mjs)与[原件执行](experiments/prospective/typescript/adapter.mjs)分开。Deck 由[固定源切片](experiments/prospective/deck/source.mjs)、[边界与路径](experiments/prospective/deck/semantics.mjs)、[夹具](experiments/prospective/deck/fixtures.mjs)与[执行器](experiments/prospective/deck/run.mjs)单独接入。
+- [一般命题](experiments/prospective/Prospective.lean)与[原件对照页](experiments/prospective/explorer/index.html)回答不同问题。前者检查适用条件下的数学结论，后者查看一条输入是否有实际观察支持。
+- [主试验](experiments/prospective/evidence/plan.json)与[小预算试验](experiments/prospective/supplement/plan.json)各自保存程序、计划、选跑和审计。用[计量入口](experiments/prospective/measure.mjs)复算，或用[查看器生成器](experiments/prospective/explorer/build.mjs)核对页面与归档。
+- [历史选择器](experiments/prospective/challenge/select.mjs)只按闭包变更挑选版本。[补测命令](experiments/prospective/frontier/cli.mjs)读取这份计划的旧输入，由[条件差异](experiments/prospective/frontier/guards.mjs)推导新输入，对应[未命中保持定理](experiments/prospective/frontier/Guards.lean)。它独立于原计划与审计，见[适用范围](experiments/prospective/frontier/notes.md)。
+- [Rust 加细](experiments/prospective/refinement/run.mjs)补测实际字段与页数判断的边界，对应[移动检查的证明](experiments/prospective/GuardMove.lean)。[有限求解器](experiments/prospective/separation/solve.mjs)只在给定的相容世界中求成本最小的区分检查。
+- [离线复验](experiments/prospective/check.mjs)与[负对照](experiments/prospective/check.test.mjs)核对上述证据及引用。[三版本合成回归](test/prospective-rebinding.test.mjs)通过第十三期维护器核对回答保持、读集变化和下一版失效的顺序。
+
+## 约束和源码编译
+
+- [第十五期报告](experiments/compile/report.md)、[操作语义和保真条件](docs/compilation.md)、[协议](experiments/compile/protocol.md)与[固定入口和版本](experiments/compile/cohort.json)分开保存。入口用[独立命令](experiments/compile/cli.mjs)，避免改变第十四期已经绑定的程序身份。
+- [契约](src/compile/constraints.mjs)检查变量作用域和域包含关系。[行为表达式与后态更新](src/compile/ir.mjs)定义可求值的语义。[义务判定](src/compile/obligations.mjs)区分设计冲突、实现反例和未知。[增量前提](src/compile/incremental.mjs)分开处理来源与判定的复用。
+- [TS](experiments/compile/ts/adapter.mjs)、[Python](experiments/compile/python/adapter.mjs)、[Rust](experiments/compile/rust/adapter.mjs) 和 [C++](experiments/compile/cpp/adapter.mjs) 各自解析源码和运行原件。业务数值留在[独立需求文件](experiments/compile/contracts/)。
+- [状态依赖与划分](experiments/compile/projection/analyze.mjs)操作同一状态模式的动作集。[归档对应](experiments/compile/projection/archives.mjs)负责将状态和反例路径接回原件记录。[交互页](experiments/compile/explorer/index.html)可以更换观察目标与保留字段。
+
+- [人可读的声明](experiments/compile/contract-text.mjs)编译到相同的契约 AST。[离线查询](experiments/compile/views/ask.mjs)用本地新约束查询已归档的关系和原件轨迹。[观察义务](experiments/compile/views/analyze.mjs)对声明域检查同一观察能否唯一确定全部返回或各条验收结果，并给出最小增补。
+- [主批](experiments/compile/evidence/plan.json)、[首批恢复核对](experiments/compile/recovery-compare.mjs)、[对象续行](experiments/compile/continuation/notes.md)、[合成草稿](experiments/compile/projection/flush/check.mjs)、[独立异常和历史对照](experiments/compile/projection/control-plan.json)与[离线复验](experiments/compile/check.mjs)分别保留证据。
+
+## 失败路径和恢复约束
+
+- [第十六期](experiments/retry/report.md)沿[实验协议](experiments/retry/protocol.md)比较一次成功、失败后直接重试与显式恢复。看[一般证明](docs/retry.md)时区分任意有限后续、有限表的求解及原件实测。
+- [有序 IR](src/retry/ir.mjs)复用第十五期的类型和表达式，记录中断前的写入、调用、事件和在途义务。[两路契约](src/retry/contract.mjs)核对前提、退出、动作身份及观察。外调没有结果时保留未知。
+- [闭包细分](src/retry/refine.mjs)、[改名交换](src/retry/rename.mjs)、[有限冲突核](src/retry/conflict.mjs)不引用业务类。[求解实验](experiments/retry/laws.mjs)才定义动作集、候选策略与模型来源，使用[验收声明](experiments/retry/contracts/README.md)，生成[可复算结果](experiments/retry/evidence/laws.json)。
+- [Storybook 前端](experiments/retry/storybook/frontend.mjs)和[调用点](experiments/retry/storybook/context.mjs)从类型语法树恢复复制调用前后的顺序。[原类运行](experiments/retry/storybook/native.mjs)与[恢复补测](experiments/retry/storybook/saturation.mjs)分开保留。
+- [Shadow 语法](experiments/retry/shadow/extract.mjs)、[转移](experiments/retry/shadow/model.mjs)和[受控环境](experiments/retry/shadow/fixtures.mjs)分开。真实 Qt 协调器与控制器切片使用不同驱动，未覆盖的订阅者不能由桩推断。
+- [工作线程对照](experiments/retry/shadow/worker/cli.mjs)检查异常经过字符串转换后还保留了什么。[目录库提取](experiments/retry/catalog/extract.mjs)定位 Rust 中的提交和回执顺序，[版本模型](experiments/retry/catalog/model.mjs)给出重试关系。
+- [跨层补测](experiments/retry/shadow/cross/cli.mjs)跟进空错误消息分支，把工作线程返回值、回执是否被接受和控制器发布的状态消息逐条对应，保留[五条轨迹](experiments/retry/shadow/cross/evidence.json)。
+- [独立命令](experiments/retry/cli.mjs)读取模型和声明。[离线复验](experiments/retry/check.mjs)核对存档、判定和反例，[单测](test/retry.test.mjs)覆盖缺失前提、未配对回调与错误复用。[交互页生成器](experiments/retry/explorer/build.mjs)从复算后的证据生成[本地页面](experiments/retry/explorer/index.html)。

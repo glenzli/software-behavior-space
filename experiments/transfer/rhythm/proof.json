@@ -1,0 +1,103 @@
+{
+  "lean": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "command": [
+    "lean",
+    "+leanprover/lean4:v4.37.1",
+    "-j1",
+    "experiments/transfer/rhythm/FirstMatch.lean"
+  ],
+  "sha256": "d975d65cd86dc48a8e5f92a39182335fd68ef8d00fc951a9e96475c3a38b5998",
+  "axioms": [
+    "'SBS.Transfer.FirstMatch.view_step' depends on axioms: [propext, Quot.sound]",
+    "'SBS.Transfer.FirstMatch.observations_eq' depends on axioms: [propext, Quot.sound]",
+    "'SBS.Transfer.FirstMatch.view_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SBS.Transfer.FirstMatch.last_match_insufficient' does not depend on any axioms"
+  ],
+  "control": {
+    "revision": "9483e6be8068c418273ae5a27abfb9c343f49894",
+    "sourceSha256": "5a3ea5a000928633b3d869c694b16c31695d6d6870c3d8ef4af014a6795af8ab",
+    "edit": "versions.find → versions.findLast",
+    "actions": [
+      {
+        "id": "hold-baseline",
+        "scope": "main",
+        "fixture": "empty",
+        "mode": "hold"
+      },
+      {
+        "id": "promote-empty-new-id",
+        "scope": "main",
+        "fixture": "empty",
+        "mode": "default"
+      }
+    ],
+    "original": {
+      "before": [
+        [
+          "main",
+          null,
+          [
+            [
+              "base-main",
+              "empty"
+            ],
+            [
+              "hold-baseline",
+              "empty"
+            ]
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "main",
+          "base-main",
+          [
+            [
+              "base-main",
+              "empty"
+            ],
+            [
+              "hold-baseline",
+              "empty"
+            ]
+          ]
+        ]
+      ]
+    },
+    "changed": {
+      "before": [
+        [
+          "main",
+          null,
+          [
+            [
+              "base-main",
+              "empty"
+            ],
+            [
+              "hold-baseline",
+              "empty"
+            ]
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "main",
+          "hold-baseline",
+          [
+            [
+              "base-main",
+              "empty"
+            ],
+            [
+              "hold-baseline",
+              "empty"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "initial": [
+    {"id": "unwritten", "state": {"ownWrites": 0, "foreign": false}},
+    {"id": "published", "state": {"ownWrites": 1, "foreign": false}},
+    {"id": "superseded", "state": {"ownWrites": 0, "foreign": true}}
+  ],
+  "alternatives": [
+    {"id": "retryExpected", "steps": [{"op": "retryExpected"}]},
+    {"id": "retarget", "steps": [{"op": "retarget"}]},
+    {"id": "confirm", "steps": [{"op": "confirm"}]},
+    {"id": "reportConflict", "steps": [{"op": "reportConflict"}]}
+  ],
+  "groups": [
+    {"id": "errorOnly", "starts": ["unwritten", "published", "superseded"]},
+    {"id": "headMoved", "starts": ["published", "superseded"]},
+    {"id": "noMatchedReceipt", "starts": ["unwritten", "superseded"]},
+    {"id": "unwritten", "starts": ["unwritten"]},
+    {"id": "published", "starts": ["published"]},
+    {"id": "superseded", "starts": ["superseded"]}
+  ],
+  "result": "string",
+  "events": ["attempt", "commit"],
+  "clauses": [
+    {"id": "receipt", "expr": ["eq", ["var", "result"], ["if", ["var", "pre.foreign"], ["lit", "conflict"], ["lit", "saved"]]]},
+    {"id": "publishOnce", "expr": ["eq", ["var", "post.ownWrites"], ["if", ["var", "pre.foreign"], ["lit", 0], ["lit", 1]]]},
+    {"id": "preserve", "expr": ["eq", ["var", "post.foreign"], ["var", "pre.foreign"]]}
+  ]
+}

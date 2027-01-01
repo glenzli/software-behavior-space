@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "plan": "52606abe11fe744b43f1275a2f8df937ea3d24f394a2c9fd64c8ddef193bfc1a",
+  "audit": "854b76f0792dcc724ccc88bd2095709aff1842e3c16f9363a59afd31ab4b77d9",
+  "compiler": {
+    "version": "6.0.3",
+    "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+  },
+  "unit": "app/src/utils/fonts.ts#getFontFamilyStack",
+  "revisions": {
+    "before": "33b385b6b61f9fa11cc3469123d1c0d0b3e0e29b",
+    "after": "e5088174c35ed32100e73cad6b660fcf7330acd7"
+  },
+  "fullModules": {
+    "before": {
+      "sha256": "0b3be6a5b8db35af8e8e5e4efa3b1bca16772574a9546a76f073e90540398a7a",
+      "outputSha256": "fb252c9638a0a5e5227416b2ce9b7dc621cc1ac0027c6cce4ce403355ddd8eea",
+      "entryLine": 27,
+      "entries": [
+        {
+          "kind": "type-only import",
+          "line": 1
+        },
+        {
+          "kind": "literal",
+          "binding": "BUNDLED_FONT_FAMILIES",
+          "line": 3
+        },
+        {
+          "kind": "literal",
+          "binding": "BUILT_IN_FONT_OPTIONS",
+          "line": 13
+        },
+        {
+          "kind": "function creation",
+          "binding": "quoteFontFamily",
+          "line": 25
+        },
+        {
+          "kind": "native Set of literal strings",
+          "binding": "PUBLICATION_TEXT_FAMILIES",
+          "line": 69
+        }
+      ]
+    },
+    "after": {
+      "sha256": "35e904dd1f1f6f530387ee02e0ed563f2416b4f8009854dbcc4ca3b58dc094fa",
+      "outputSha256": "77ea5b2be51a678883ec66bec889ad888e1b5394c8a3856f336bd32e419e93a3",
+      "entryLine": 31,
+      "entries": [
+        {
+          "kind": "type-only import",
+          "line": 1
+        },
+        {
+          "kind": "literal",
+          "binding": "BUNDLED_FONT_FAMILIES",
+          "line": 3
+        },
+        {
+          "kind": "literal",
+          "binding": "BUILT_IN_FONT_OPTIONS",
+          "line": 15
+        },
+        {
+          "kind": "function creation",
+          "binding": "quoteFontFamily",
+          "line": 29
+        },
+        {
+          "kind": "native Set of literal strings",
+          "binding": "PUBLICATION_TEXT_FAMILIES",
+          "line": 81
+        },
+        {
+          "kind": "literal",
+          "binding": "DEFAULT_FONT_WEIGHT",
+          "line": 98
+        },
+        {
+          "kind": "literal",
+          "binding": "BUNDLED_FONT_WEIGHTS",
+          "line": 100
+        }
+      ]
+    }
+  },
+  "counts": {
+    "inputs": 12,
+    "originalInvocations": 24,
+    "selected": 7,
+    "reused": 5,
+    "changed": 0
+  },
+  "checks": [
+    {
+      "id": "ts-919b4eea64bf46479b1116120949",
+      "input": {
+        "args": [
+          {
+            "kind": "undefined"
+          }
+        ]
+      },
+      "action": "reuse",
+      "before": "\"Noto Serif SC\", \"Songti SC\", Georgia, serif",
+      "after": "\"Noto Serif SC\", \"Songti SC\", Georgia, serif",
+      "same": true,
+      "targetSelected": false,
+      "matchesOriginalAudit": true
+    },
+    {
+      "id": "ts-81daa676a0516f8f938d88f2481c",
+      "input": {
+        "args": [
+          {
+            "kind": "string",
+            "value": "sans"
+          }
+        ]
+      },
+      "action": "reuse",
+      "before": "\"Noto Sans SC\", \"PingFang SC\", \"Helvetica Neue\", Arial, sans-serif",
+      "after": "\"Noto Sans SC\", \"PingFang SC\", \"Helvetica Neue\", Arial, sans-serif",
+      "same": true,
+      "targetSelected": false,
+      "matchesOriginalAudit": true
+    },
+    {
+      "id": "ts-c8748d0579945ae00a2f099c5124",
+      "input": {
+        "args": [
+          {
+            "kind": "string",
+            "value": "serif"
+          }
+        ]
+      },
+      "action": "reuse",
+      "before": "\"Noto Serif SC\", \"Songti SC\", Georgia, serif",
+      "after": "\"Noto Serif SC\", \"Songti SC\", Georgia, serif",
+      "same": true,
+      "targetSelected": false,
+      "matchesOriginalAudit": true
+    },
+    {
+      "id": "ts-9dc804a41e335b6271ca7174755c",
+      "input": {
+        "args": [
+          {
+            "kind": "string",
+            "value": "LXGW WenKai"
+          }
+        ]
+      },
+      "action": "reuse",
+      "before": "\"LXGW WenKai\", \"Noto Serif SC\", \"Songti SC\", serif",
+      "after": "\"LXGW WenKai\", \"Noto Serif SC\", \"Songti SC\", serif",
+      "same": true,
+      "targetSelected": false,
+      "matchesOriginalAudit": true
+    },
+    {
+      "id": "ts-205f44c955a49c191b46bf9a3e0c",
+      "input": {
+        "args": [
+          {
+            "kind": "string",
+            "value": "Smiley Sans"
+          }
+        ]
+      },
+      "action": "evaluate",
+      "before": "\"Smiley Sans\", \"Noto Sans SC\", \"PingFang SC\", sans-serif",
+      "after": "\"Smiley Sans\", \"Noto Sans SC\", \"PingFang SC\", sans-serif",
+      "same": true,
+      "targetSelected": true,
+      "matchesOriginalAudit": true
+    },
+    {
+      "id": "ts-474a138383a61c67f24e46a42ca1",
+      "input": {
+        "args": [
+          {
+            "kind": "string",
+            "value": "ZCOOL QingKe HuangYou"
+          }
+        ]
+      },
+      "action": "evaluate",
+      "before": "\"ZCOOL QingKe HuangYou\", \"Noto Sans SC\", \"PingFang SC\", sans-serif",
+      "after": "\"ZCOOL QingKe HuangYou\", \"Noto Sans SC\", \"PingFang SC\", sans-serif",
+      "same": true,
+      "targetSelected": true,
+      "matchesOriginalAudit": true
+    },
+    {
+      "id": "ts-d845a82acceb13d119715f50b7fc",
+      "input": {
+        "args": [
+          {
+            "kind": "string",
+            "value": "ZCOOL XiaoWei"
+          }
+        ]
+      },
+      "action": "evaluate",
+      "before": "\"ZCOOL XiaoWei\", \"Noto Serif SC\", \"Songti SC\", serif",
+      "after": "\"ZCOOL XiaoWei\", \"Noto Serif SC\", \"Songti SC\", serif",
+      "same": true,
+      "targetSelected": true,
+      "matchesOriginalAudit": true
+    },
+    {
+      "id": "ts-2f4bf434cc079388d1667a525a35",
+      "input": {
+        "args": [
+          {
+            "kind": "string",
+            "value": "ZCOOL KuaiLe"
+          }
+        ]
+      },
+      "action": "evaluate",
+      "before": "\"ZCOOL KuaiLe\", \"Noto Sans SC\", \"PingFang SC\", sans-serif",
+      "after": "\"ZCOOL KuaiLe\", \"Noto Sans SC\", \"PingFang SC\", sans-serif",
+      "same": true,
+      "targetSelected": true,
+      "matchesOriginalAudit": true
+    },
+    {
+      "id": "ts-3bac29cd19e6b74e4610f8c1b455",
+      "input": {
+        "args": [
+          {
+            "kind": "string",
+            "value": "Noto Serif SC"
+          }
+        ]
+      },
+      "action": "evaluate",
+      "before": "\"Noto Serif SC\", \"Songti SC\", Georgia, serif",
+      "after": "\"Noto Serif SC\", \"Songti SC\", Georgia, serif",
+      "same": true,
+      "targetSelected": true,
+      "matchesOriginalAudit": true
+    },
+    {
+      "id": "ts-3987d76a99f1866e2c3dd4a9dcb9",
+      "input": {
+        "args": [
+          {
+            "kind": "string",
+            "value": "Noto Sans SC"
+          }
+        ]
+      },
+      "action": "evaluate",
+      "before": "\"Noto Sans SC\", \"PingFang SC\", \"Helvetica Neue\", Arial, sans-serif",
+      "after": "\"Noto Sans SC\", \"PingFang SC\", \"Helvetica Neue\", Arial, sans-serif",
+      "same": true,
+      "targetSelected": true,
+      "matchesOriginalAudit": true
+    },
+    {
+      "id": "ts-52947b37f244e1a46297c9355d94",
+      "input": {
+        "args": [
+          {
+            "kind": "string",
+            "value": ""
+          }
+        ]
+      },
+      "action": "reuse",
+      "before": "\"Noto Serif SC\", \"Songti SC\", Georgia, serif",
+      "after": "\"Noto Serif SC\", \"Songti SC\", Georgia, serif",
+      "same": true,
+      "targetSelected": false,
+      "matchesOriginalAudit": true
+    },
+    {
+      "id": "ts-54e0f58c46cfbf2a3d3f56e55c7c",
+      "input": {
+        "args": [
+          {
+            "kind": "string",
+            "value": "a\"b"
+          }
+        ]
+      },
+      "action": "evaluate",
+      "before": "\"a\\\"b\", \"Noto Sans SC\", \"PingFang SC\", \"Helvetica Neue\", Arial, sans-serif",
+      "after": "\"a\\\"b\", \"Noto Sans SC\", \"PingFang SC\", \"Helvetica Neue\", Arial, sans-serif",
+      "same": true,
+      "targetSelected": true,
+      "matchesOriginalAudit": true
+    }
+  ]
+}

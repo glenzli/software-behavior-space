@@ -1,0 +1,6191 @@
+{
+  "format": "sbs.retry-laws/1",
+  "plan": "ba4ce7c061c98ee72920b6be35847052349fa13d8286cdd2a4cc8e9d6b4c4f92",
+  "policy": {
+    "format": "sbs.retry-policy-laws/1",
+    "basis": "designed-policy-model",
+    "query": {
+      "format": "sbs.retry-conflict/1",
+      "ir": "507839a4496e4d7bd078935df9e9d5a89f6d6cd2c982e9ab79520675ee6bc7a4",
+      "query": "a0f5b72d1d00ec334896717f55c517ef3e789b63c73c883ee040f4b51557b8c0",
+      "groups": [
+        {
+          "id": "errorOnly",
+          "starts": [
+            "unwritten",
+            "published",
+            "superseded"
+          ],
+          "status": "conflict",
+          "possible": [],
+          "minimum": {
+            "status": "minimum",
+            "size": 2,
+            "cores": [
+              {
+                "items": [
+                  {
+                    "start": "published",
+                    "clause": "receipt"
+                  },
+                  {
+                    "start": "superseded",
+                    "clause": "receipt"
+                  }
+                ],
+                "deletion": [
+                  {
+                    "removed": {
+                      "start": "published",
+                      "clause": "receipt"
+                    },
+                    "witness": "retryExpected"
+                  },
+                  {
+                    "removed": {
+                      "start": "superseded",
+                      "clause": "receipt"
+                    },
+                    "witness": "retarget"
+                  }
+                ]
+              }
+            ],
+            "checked": 45
+          }
+        },
+        {
+          "id": "headMoved",
+          "starts": [
+            "published",
+            "superseded"
+          ],
+          "status": "conflict",
+          "possible": [],
+          "minimum": {
+            "status": "minimum",
+            "size": 2,
+            "cores": [
+              {
+                "items": [
+                  {
+                    "start": "published",
+                    "clause": "receipt"
+                  },
+                  {
+                    "start": "superseded",
+                    "clause": "receipt"
+                  }
+                ],
+                "deletion": [
+                  {
+                    "removed": {
+                      "start": "published",
+                      "clause": "receipt"
+                    },
+                    "witness": "retryExpected"
+                  },
+                  {
+                    "removed": {
+                      "start": "superseded",
+                      "clause": "receipt"
+                    },
+                    "witness": "retarget"
+                  }
+                ]
+              }
+            ],
+            "checked": 21
+          }
+        },
+        {
+          "id": "noMatchedReceipt",
+          "starts": [
+            "unwritten",
+            "superseded"
+          ],
+          "status": "feasible",
+          "possible": [
+            "retryExpected"
+          ]
+        },
+        {
+          "id": "unwritten",
+          "starts": [
+            "unwritten"
+          ],
+          "status": "feasible",
+          "possible": [
+            "retryExpected",
+            "retarget"
+          ]
+        },
+        {
+          "id": "published",
+          "starts": [
+            "published"
+          ],
+          "status": "feasible",
+          "possible": [
+            "confirm"
+          ]
+        },
+        {
+          "id": "superseded",
+          "starts": [
+            "superseded"
+          ],
+          "status": "feasible",
+          "possible": [
+            "retryExpected",
+            "reportConflict"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "id": "unwritten",
+          "state": {
+            "ownWrites": 0,
+            "foreign": false
+          },
+          "available": [
+            {
+              "id": "retryExpected",
+              "exit": {
+                "kind": "return",
+                "result": "saved"
+              },
+              "state": {
+                "ownWrites": 1,
+                "foreign": false
+              },
+              "pending": [],
+              "events": [
+                {
+                  "event": "attempt",
+                  "values": []
+                },
+                {
+                  "event": "commit",
+                  "values": []
+                }
+              ],
+              "truth": {
+                "receipt": true,
+                "publishOnce": true,
+                "preserve": true
+              }
+            },
+            {
+              "id": "retarget",
+              "exit": {
+                "kind": "return",
+                "result": "saved"
+              },
+              "state": {
+                "ownWrites": 1,
+                "foreign": false
+              },
+              "pending": [],
+              "events": [
+                {
+                  "event": "attempt",
+                  "values": []
+                },
+                {
+                  "event": "commit",
+                  "values": []
+                }
+              ],
+              "truth": {
+                "receipt": true,
+                "publishOnce": true,
+                "preserve": true
+              }
+            },
+            {
+              "id": "confirm",
+              "exit": {
+                "kind": "return",
+                "result": "saved"
+              },
+              "state": {
+                "ownWrites": 0,
+                "foreign": false
+              },
+              "pending": [],
+              "events": [],
+              "truth": {
+                "receipt": true,
+                "publishOnce": false,
+                "preserve": true
+              }
+            },
+            {
+              "id": "reportConflict",
+              "exit": {
+                "kind": "return",
+                "result": "conflict"
+              },
+              "state": {
+                "ownWrites": 0,
+                "foreign": false
+              },
+              "pending": [],
+              "events": [],
+              "truth": {
+                "receipt": false,
+                "publishOnce": false,
+                "preserve": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "published",
+          "state": {
+            "ownWrites": 1,
+            "foreign": false
+          },
+          "available": [
+            {
+              "id": "retryExpected",
+              "exit": {
+                "kind": "return",
+                "result": "conflict"
+              },
+              "state": {
+                "ownWrites": 1,
+                "foreign": false
+              },
+              "pending": [],
+              "events": [
+                {
+                  "event": "attempt",
+                  "values": []
+                }
+              ],
+              "truth": {
+                "receipt": false,
+                "publishOnce": true,
+                "preserve": true
+              }
+            },
+            {
+              "id": "retarget",
+              "exit": {
+                "kind": "return",
+                "result": "saved"
+              },
+              "state": {
+                "ownWrites": 2,
+                "foreign": false
+              },
+              "pending": [],
+              "events": [
+                {
+                  "event": "attempt",
+                  "values": []
+                },
+                {
+                  "event": "commit",
+                  "values": []
+                }
+              ],
+              "truth": {
+                "receipt": true,
+                "publishOnce": false,
+                "preserve": true
+              }
+            },
+            {
+              "id": "confirm",
+              "exit": {
+                "kind": "return",
+                "result": "saved"
+              },
+              "state": {
+                "ownWrites": 1,
+                "foreign": false
+              },
+              "pending": [],
+              "events": [],
+              "truth": {
+                "receipt": true,
+                "publishOnce": true,
+                "preserve": true
+              }
+            },
+            {
+              "id": "reportConflict",
+              "exit": {
+                "kind": "return",
+                "result": "conflict"
+              },
+              "state": {
+                "ownWrites": 1,
+                "foreign": false
+              },
+              "pending": [],
+              "events": [],
+              "truth": {
+                "receipt": false,
+                "publishOnce": true,
+                "preserve": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "superseded",
+          "state": {
+            "ownWrites": 0,
+            "foreign": true
+          },
+          "available": [
+            {
+              "id": "retryExpected",
+              "exit": {
+                "kind": "return",
+                "result": "conflict"
+              },
+              "state": {
+                "ownWrites": 0,
+                "foreign": true
+              },
+              "pending": [],
+              "events": [
+                {
+                  "event": "attempt",
+                  "values": []
+                }
+              ],
+              "truth": {
+                "receipt": true,
+                "publishOnce": true,
+                "preserve": true
+              }
+            },
+            {
+              "id": "retarget",
+              "exit": {
+                "kind": "return",
+                "result": "saved"
+              },
+              "state": {
+                "ownWrites": 1,
+                "foreign": false
+              },
+              "pending": [],
+              "events": [
+                {
+                  "event": "attempt",
+                  "values": []
+                },
+                {
+                  "event": "commit",
+                  "values": []
+                }
+              ],
+              "truth": {
+                "receipt": false,
+                "publishOnce": false,
+                "preserve": false
+              }
+            },
+            {
+              "id": "confirm",
+              "exit": {
+                "kind": "return",
+                "result": "saved"
+              },
+              "state": {
+                "ownWrites": 0,
+                "foreign": true
+              },
+              "pending": [],
+              "events": [],
+              "truth": {
+                "receipt": false,
+                "publishOnce": true,
+                "preserve": true
+              }
+            },
+            {
+              "id": "reportConflict",
+              "exit": {
+                "kind": "return",
+                "result": "conflict"
+              },
+              "state": {
+                "ownWrites": 0,
+                "foreign": true
+              },
+              "pending": [],
+              "events": [],
+              "truth": {
+                "receipt": true,
+                "publishOnce": true,
+                "preserve": true
+              }
+            }
+          ]
+        }
+      ],
+      "seal": "52e7fad40047616459b819163630e9d0903b511b95cfc73ab9fc9aca3be4243f"
+    },
+    "profiles": [
+      {
+        "clauses": [
+          "receipt",
+          "publishOnce",
+          "preserve"
+        ],
+        "combinations": [
+          {
+            "observations": [],
+            "groups": [
+              {
+                "id": "group_1",
+                "starts": [
+                  "unwritten",
+                  "published",
+                  "superseded"
+                ],
+                "status": "conflict",
+                "possible": [],
+                "minimum": {
+                  "status": "minimum",
+                  "size": 2,
+                  "cores": [
+                    {
+                      "items": [
+                        {
+                          "start": "published",
+                          "clause": "receipt"
+                        },
+                        {
+                          "start": "superseded",
+                          "clause": "receipt"
+                        }
+                      ],
+                      "deletion": [
+                        {
+                          "removed": {
+                            "start": "published",
+                            "clause": "receipt"
+                          },
+                          "witness": "retryExpected"
+                        },
+                        {
+                          "removed": {
+                            "start": "superseded",
+                            "clause": "receipt"
+                          },
+                          "witness": "retarget"
+                        }
+                      ]
+                    }
+                  ],
+                  "checked": 45
+                }
+              }
+            ],
+            "seal": "1c06335c8a7a7126bdaa553190c8caf98fbf2eeebc6a89f770f9cef6392554af"
+          },
+          {
+            "observations": [
+              "headMoved"
+            ],
+            "groups": [
+              {
+                "id": "group_1",
+                "starts": [
+                  "unwritten"
+                ],
+                "status": "feasible",
+                "possible": [
+                  "retryExpected",
+                  "retarget"
+                ]
+              },
+              {
+                "id": "group_2",
+                "starts": [
+                  "published",
+                  "superseded"
+                ],
+                "status": "conflict",
+                "possible": [],
+                "minimum": {
+                  "status": "minimum",
+                  "size": 2,
+                  "cores": [
+                    {
+                      "items": [
+                        {
+                          "start": "published",
+                          "clause": "receipt"
+                        },
+                        {
+                          "start": "superseded",
+                          "clause": "receipt"
+                        }
+                      ],
+                      "deletion": [
+                        {
+                          "removed": {
+                            "start": "published",
+                            "clause": "receipt"
+                          },
+                          "witness": "retryExpected"
+                        },
+                        {
+                          "removed": {
+                            "start": "superseded",
+                            "clause": "receipt"
+                          },
+                          "witness": "retarget"
+                        }
+                      ]
+                    }
+                  ],
+                  "checked": 21
+                }
+              }
+            ],
+            "seal": "d6c330a0a8af5b3eb94bf86aeafc9bae15f09df314bfa2aaed5147ec61e30966"
+          },
+          {
+            "observations": [
+              "matchedReceipt"
+            ],
+            "groups": [
+              {
+                "id": "group_1",
+                "starts": [
+                  "unwritten",
+                  "superseded"
+                ],
+                "status": "feasible",
+                "possible": [
+                  "retryExpected"
+                ]
+              },
+              {
+                "id": "group_2",
+                "starts": [
+                  "published"
+                ],
+                "status": "feasible",
+                "possible": [
+                  "confirm"
+                ]
+              }
+            ],
+            "seal": "21ed86fcbebabad3f08b067a17143044432b6662d0166498c3254db9f2660782"
+          },
+          {
+            "observations": [
+              "headMoved",
+              "matchedReceipt"
+            ],
+            "groups": [
+              {
+                "id": "group_1",
+                "starts": [
+                  "unwritten"
+                ],
+                "status": "feasible",
+                "possible": [
+                  "retryExpected",
+                  "retarget"
+                ]
+              },
+              {
+                "id": "group_2",
+                "starts": [
+                  "published"
+                ],
+                "status": "feasible",
+                "possible": [
+                  "confirm"
+                ]
+              },
+              {
+                "id": "group_3",
+                "starts": [
+                  "superseded"
+                ],
+                "status": "feasible",
+                "possible": [
+                  "retryExpected",
+                  "reportConflict"
+                ]
+              }
+            ],
+            "seal": "a070397f12eb3b2213e00369aa449276f689b5aa23f7fb0bc35719f73c33be1b"
+          }
+        ],
+        "minimum": [
+          [
+            "matchedReceipt"
+          ]
+        ]
+      },
+      {
+        "clauses": [
+          "receipt",
+          "publishOnce",
+          "preserve",
+          "noStaleAttempt"
+        ],
+        "combinations": [
+          {
+            "observations": [],
+            "groups": [
+              {
+                "id": "group_1",
+                "starts": [
+                  "unwritten",
+                  "published",
+                  "superseded"
+                ],
+                "status": "conflict",
+                "possible": [],
+                "minimum": {
+                  "status": "minimum",
+                  "size": 2,
+                  "cores": [
+                    {
+                      "items": [
+                        {
+                          "start": "unwritten",
+                          "clause": "publishOnce"
+                        },
+                        {
+                          "start": "published",
+                          "clause": "noStaleAttempt"
+                        }
+                      ],
+                      "deletion": [
+                        {
+                          "removed": {
+                            "start": "unwritten",
+                            "clause": "publishOnce"
+                          },
+                          "witness": "confirm"
+                        },
+                        {
+                          "removed": {
+                            "start": "published",
+                            "clause": "noStaleAttempt"
+                          },
+                          "witness": "retryExpected"
+                        }
+                      ]
+                    },
+                    {
+                      "items": [
+                        {
+                          "start": "unwritten",
+                          "clause": "publishOnce"
+                        },
+                        {
+                          "start": "superseded",
+                          "clause": "noStaleAttempt"
+                        }
+                      ],
+                      "deletion": [
+                        {
+                          "removed": {
+                            "start": "unwritten",
+                            "clause": "publishOnce"
+                          },
+                          "witness": "confirm"
+                        },
+                        {
+                          "removed": {
+                            "start": "superseded",
+                            "clause": "noStaleAttempt"
+                          },
+                          "witness": "retryExpected"
+                        }
+                      ]
+                    },
+                    {
+                      "items": [
+                        {
+                          "start": "published",
+                          "clause": "receipt"
+                        },
+                        {
+                          "start": "superseded",
+                          "clause": "receipt"
+                        }
+                      ],
+                      "deletion": [
+                        {
+                          "removed": {
+                            "start": "published",
+                            "clause": "receipt"
+                          },
+                          "witness": "retryExpected"
+                        },
+                        {
+                          "removed": {
+                            "start": "superseded",
+                            "clause": "receipt"
+                          },
+                          "witness": "retarget"
+                        }
+                      ]
+                    }
+                  ],
+                  "checked": 78
+                }
+              }
+            ],
+            "seal": "fa78a36882281b9f7558c9dbbc339b2de391cab3dd78192fc224ac2c48a75478"
+          },
+          {
+            "observations": [
+              "headMoved"
+            ],
+            "groups": [
+              {
+                "id": "group_1",
+                "starts": [
+                  "unwritten"
+                ],
+                "status": "feasible",
+                "possible": [
+                  "retryExpected",
+                  "retarget"
+                ]
+              },
+              {
+                "id": "group_2",
+                "starts": [
+                  "published",
+                  "superseded"
+                ],
+                "status": "conflict",
+                "possible": [],
+                "minimum": {
+                  "status": "minimum",
+                  "size": 2,
+                  "cores": [
+                    {
+                      "items": [
+                        {
+                          "start": "published",
+                          "clause": "receipt"
+                        },
+                        {
+                          "start": "superseded",
+                          "clause": "receipt"
+                        }
+                      ],
+                      "deletion": [
+                        {
+                          "removed": {
+                            "start": "published",
+                            "clause": "receipt"
+                          },
+                          "witness": "retryExpected"
+                        },
+                        {
+                          "removed": {
+                            "start": "superseded",
+                            "clause": "receipt"
+                          },
+                          "witness": "retarget"
+                        }
+                      ]
+                    }
+                  ],
+                  "checked": 36
+                }
+              }
+            ],
+            "seal": "92ffed157fb7d2a33af7d19a96a2fb1d934d41f14632d1122d66e8ad767b2a6e"
+          },
+          {
+            "observations": [
+              "matchedReceipt"
+            ],
+            "groups": [
+              {
+                "id": "group_1",
+                "starts": [
+                  "unwritten",
+                  "superseded"
+                ],
+                "status": "conflict",
+                "possible": [],
+                "minimum": {
+                  "status": "minimum",
+                  "size": 2,
+                  "cores": [
+                    {
+                      "items": [
+                        {
+                          "start": "unwritten",
+                          "clause": "publishOnce"
+                        },
+                        {
+                          "start": "superseded",
+                          "clause": "noStaleAttempt"
+                        }
+                      ],
+                      "deletion": [
+                        {
+                          "removed": {
+                            "start": "unwritten",
+                            "clause": "publishOnce"
+                          },
+                          "witness": "confirm"
+                        },
+                        {
+                          "removed": {
+                            "start": "superseded",
+                            "clause": "noStaleAttempt"
+                          },
+                          "witness": "retryExpected"
+                        }
+                      ]
+                    }
+                  ],
+                  "checked": 36
+                }
+              },
+              {
+                "id": "group_2",
+                "starts": [
+                  "published"
+                ],
+                "status": "feasible",
+                "possible": [
+                  "confirm"
+                ]
+              }
+            ],
+            "seal": "584f4fcf58e01361e7f0488d0618644140a4cccc2c080afd3cfa9a0b4b9e41b7"
+          },
+          {
+            "observations": [
+              "headMoved",
+              "matchedReceipt"
+            ],
+            "groups": [
+              {
+                "id": "group_1",
+                "starts": [
+                  "unwritten"
+                ],
+                "status": "feasible",
+                "possible": [
+                  "retryExpected",
+                  "retarget"
+                ]
+              },
+              {
+                "id": "group_2",
+                "starts": [
+                  "published"
+                ],
+                "status": "feasible",
+                "possible": [
+                  "confirm"
+                ]
+              },
+              {
+                "id": "group_3",
+                "starts": [
+                  "superseded"
+                ],
+                "status": "feasible",
+                "possible": [
+                  "reportConflict"
+                ]
+              }
+            ],
+            "seal": "17263c295f589cbf70d472e4fe3ef38a2913e30244fd1b93d4f962e08750b7be"
+          }
+        ],
+        "minimum": [
+          [
+            "headMoved",
+            "matchedReceipt"
+          ]
+        ]
+      }
+    ],
+    "seal": "b809b7621d85569b60b9e26fabe71c6ea19f51b83066bab0978521f995a17132"
+  },
+  "resume": {
+    "format": "sbs.retry-resume-laws/1",
+    "basis": "extracted-storybook-class",
+    "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+    "sources": [
+      {
+        "file": "app/src/project/history.ts",
+        "sha256": "aafbf4a53cac688ce641afd496586c083b66680df117d29002250b2bcfcf3e98",
+        "blob": "a76d586be20d5c60a7f7e28d263c6198eda61bc5"
+      },
+      {
+        "file": "app/src/ProjectContext.tsx",
+        "sha256": "ce0c7a85b101595e16e3e0637555ba54bdd923e7d9cff647951ba0d2c394d6a5",
+        "blob": "ec5ca578726e030dc4b4e80b85341c42615d5141"
+      },
+      {
+        "file": "app/src/project/history.test.ts",
+        "sha256": "15b92b099c828b8ab7fef72679b260d6afeadc7532bc54eb27a491dfb8cb4bf6",
+        "blob": "e5568905268ee7cb0aa2295d6f241c8469627ba8"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "pure",
+        "inspected": 15,
+        "groups": [
+          {
+            "id": "afterMove",
+            "starts": [
+              "afterMove"
+            ],
+            "status": "feasible",
+            "possible": [
+              "seq_3",
+              "seq_11",
+              "seq_13",
+              "seq_14"
+            ],
+            "shortest": 2,
+            "witnesses": [
+              {
+                "id": "seq_3",
+                "moves": [
+                  "redo",
+                  "undo"
+                ],
+                "observations": [
+                  {
+                    "start": "afterMove",
+                    "exit": "return",
+                    "result": "B",
+                    "index": 1,
+                    "events": 0
+                  }
+                ],
+                "traces": [
+                  {
+                    "start": "afterMove",
+                    "initial": 1,
+                    "steps": [
+                      {
+                        "op": "redo",
+                        "index": 2,
+                        "result": "C",
+                        "events": 0,
+                        "clones": 1
+                      },
+                      {
+                        "op": "undo",
+                        "index": 1,
+                        "result": "B",
+                        "events": 0,
+                        "clones": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "beforeMove",
+            "starts": [
+              "beforeMove"
+            ],
+            "status": "feasible",
+            "possible": [
+              "seq_1",
+              "seq_5",
+              "seq_6",
+              "seq_14"
+            ],
+            "shortest": 1,
+            "witnesses": [
+              {
+                "id": "seq_1",
+                "moves": [
+                  "undo"
+                ],
+                "observations": [
+                  {
+                    "start": "beforeMove",
+                    "exit": "return",
+                    "result": "B",
+                    "index": 1,
+                    "events": 0
+                  }
+                ],
+                "traces": [
+                  {
+                    "start": "beforeMove",
+                    "initial": 2,
+                    "steps": [
+                      {
+                        "op": "undo",
+                        "index": 1,
+                        "result": "B",
+                        "events": 0,
+                        "clones": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "locationHidden",
+            "starts": [
+              "afterMove",
+              "beforeMove"
+            ],
+            "status": "feasible",
+            "possible": [
+              "seq_14"
+            ],
+            "shortest": 4,
+            "witnesses": [
+              {
+                "id": "seq_14",
+                "moves": [
+                  "redo",
+                  "redo",
+                  "undo",
+                  "undo"
+                ],
+                "observations": [
+                  {
+                    "start": "afterMove",
+                    "exit": "return",
+                    "result": "B",
+                    "index": 1,
+                    "events": 0
+                  },
+                  {
+                    "start": "beforeMove",
+                    "exit": "return",
+                    "result": "B",
+                    "index": 1,
+                    "events": 0
+                  }
+                ],
+                "traces": [
+                  {
+                    "start": "afterMove",
+                    "initial": 1,
+                    "steps": [
+                      {
+                        "op": "redo",
+                        "index": 2,
+                        "result": "C",
+                        "events": 0,
+                        "clones": 1
+                      },
+                      {
+                        "op": "redo",
+                        "index": 3,
+                        "result": "D",
+                        "events": 0,
+                        "clones": 1
+                      },
+                      {
+                        "op": "undo",
+                        "index": 2,
+                        "result": "C",
+                        "events": 0,
+                        "clones": 1
+                      },
+                      {
+                        "op": "undo",
+                        "index": 1,
+                        "result": "B",
+                        "events": 0,
+                        "clones": 1
+                      }
+                    ]
+                  },
+                  {
+                    "start": "beforeMove",
+                    "initial": 2,
+                    "steps": [
+                      {
+                        "op": "redo",
+                        "index": 3,
+                        "result": "D",
+                        "events": 0,
+                        "clones": 1
+                      },
+                      {
+                        "op": "redo",
+                        "index": 3,
+                        "result": null,
+                        "events": 0,
+                        "clones": 0
+                      },
+                      {
+                        "op": "undo",
+                        "index": 2,
+                        "result": "C",
+                        "events": 0,
+                        "clones": 1
+                      },
+                      {
+                        "op": "undo",
+                        "index": 1,
+                        "result": "B",
+                        "events": 0,
+                        "clones": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "result": {
+          "format": "sbs.retry-conflict/1",
+          "ir": "3bd8138bd71f02dd5df1b493684f55611549b35cbe1787bdfeff17e846af8e54",
+          "query": "61ebffb3017016e564ab2830130bc7e6d8f66e3aadfb96df6681ab8fec60c007",
+          "groups": [
+            {
+              "id": "afterMove",
+              "starts": [
+                "afterMove"
+              ],
+              "status": "feasible",
+              "possible": [
+                "seq_3",
+                "seq_11",
+                "seq_13",
+                "seq_14"
+              ]
+            },
+            {
+              "id": "beforeMove",
+              "starts": [
+                "beforeMove"
+              ],
+              "status": "feasible",
+              "possible": [
+                "seq_1",
+                "seq_5",
+                "seq_6",
+                "seq_14"
+              ]
+            },
+            {
+              "id": "locationHidden",
+              "starts": [
+                "afterMove",
+                "beforeMove"
+              ],
+              "status": "feasible",
+              "possible": [
+                "seq_14"
+              ]
+            }
+          ],
+          "table": [
+            {
+              "id": "afterMove",
+              "state": {
+                "length": 4,
+                "index": 1,
+                "entry_0": "A",
+                "entry_1": "B",
+                "entry_2": "C",
+                "entry_3": "D"
+              },
+              "available": [
+                {
+                  "id": "seq_1",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_2",
+                  "exit": {
+                    "kind": "return",
+                    "result": null,
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 56
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_3",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true
+                  }
+                },
+                {
+                  "id": "seq_4",
+                  "exit": {
+                    "kind": "return",
+                    "result": null,
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 56
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_5",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_6",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_7",
+                  "exit": {
+                    "kind": "return",
+                    "result": "C",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 2,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_8",
+                  "exit": {
+                    "kind": "return",
+                    "result": null,
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 56
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_9",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_10",
+                  "exit": {
+                    "kind": "return",
+                    "result": null,
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 56
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_11",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true
+                  }
+                },
+                {
+                  "id": "seq_12",
+                  "exit": {
+                    "kind": "return",
+                    "result": null,
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 56
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_13",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true
+                  }
+                },
+                {
+                  "id": "seq_14",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true
+                  }
+                },
+                {
+                  "id": "seq_15",
+                  "exit": {
+                    "kind": "return",
+                    "result": "C",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 2,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                }
+              ]
+            },
+            {
+              "id": "beforeMove",
+              "state": {
+                "length": 4,
+                "index": 2,
+                "entry_0": "A",
+                "entry_1": "B",
+                "entry_2": "C",
+                "entry_3": "D"
+              },
+              "available": [
+                {
+                  "id": "seq_1",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true
+                  }
+                },
+                {
+                  "id": "seq_2",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_3",
+                  "exit": {
+                    "kind": "return",
+                    "result": "C",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 2,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_4",
+                  "exit": {
+                    "kind": "return",
+                    "result": null,
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 56
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_5",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true
+                  }
+                },
+                {
+                  "id": "seq_6",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true
+                  }
+                },
+                {
+                  "id": "seq_7",
+                  "exit": {
+                    "kind": "return",
+                    "result": "C",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 2,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_8",
+                  "exit": {
+                    "kind": "return",
+                    "result": null,
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 56
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_9",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_10",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_11",
+                  "exit": {
+                    "kind": "return",
+                    "result": "C",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 2,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_12",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_13",
+                  "exit": {
+                    "kind": "return",
+                    "result": "C",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 2,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                },
+                {
+                  "id": "seq_14",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true
+                  }
+                },
+                {
+                  "id": "seq_15",
+                  "exit": {
+                    "kind": "return",
+                    "result": "C",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 2,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false
+                  }
+                }
+              ]
+            }
+          ],
+          "seal": "966d277dd2686d2a147e0b34f07a2993c0ecfdc275522151fd6489aaa0202eb7"
+        }
+      },
+      {
+        "id": "counted",
+        "inspected": 15,
+        "groups": [
+          {
+            "id": "afterMove",
+            "starts": [
+              "afterMove"
+            ],
+            "status": "conflict",
+            "possible": [],
+            "minimum": {
+              "status": "minimum",
+              "size": 2,
+              "cores": [
+                {
+                  "items": [
+                    {
+                      "start": "afterMove",
+                      "clause": "oncePosition"
+                    },
+                    {
+                      "start": "afterMove",
+                      "clause": "boundedEffects"
+                    }
+                  ],
+                  "deletion": [
+                    {
+                      "removed": {
+                        "start": "afterMove",
+                        "clause": "oncePosition"
+                      },
+                      "witness": "seq_1"
+                    },
+                    {
+                      "removed": {
+                        "start": "afterMove",
+                        "clause": "boundedEffects"
+                      },
+                      "witness": "seq_3"
+                    }
+                  ]
+                }
+              ],
+              "checked": 6
+            },
+            "shortest": null,
+            "witnesses": [],
+            "reference": {
+              "moves": [
+                "redo",
+                "undo"
+              ],
+              "traces": [
+                {
+                  "start": "afterMove",
+                  "initial": 1,
+                  "steps": [
+                    {
+                      "op": "redo",
+                      "index": 2,
+                      "result": "C",
+                      "events": 1,
+                      "clones": 1
+                    },
+                    {
+                      "op": "undo",
+                      "index": 1,
+                      "result": "B",
+                      "events": 1,
+                      "clones": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "beforeMove",
+            "starts": [
+              "beforeMove"
+            ],
+            "status": "feasible",
+            "possible": [
+              "seq_1"
+            ],
+            "shortest": 1,
+            "witnesses": [
+              {
+                "id": "seq_1",
+                "moves": [
+                  "undo"
+                ],
+                "observations": [
+                  {
+                    "start": "beforeMove",
+                    "exit": "return",
+                    "result": "B",
+                    "index": 1,
+                    "events": 1
+                  }
+                ],
+                "traces": [
+                  {
+                    "start": "beforeMove",
+                    "initial": 2,
+                    "steps": [
+                      {
+                        "op": "undo",
+                        "index": 1,
+                        "result": "B",
+                        "events": 1,
+                        "clones": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "locationHidden",
+            "starts": [
+              "afterMove",
+              "beforeMove"
+            ],
+            "status": "conflict",
+            "possible": [],
+            "minimum": {
+              "status": "minimum",
+              "size": 2,
+              "cores": [
+                {
+                  "items": [
+                    {
+                      "start": "afterMove",
+                      "clause": "oncePosition"
+                    },
+                    {
+                      "start": "afterMove",
+                      "clause": "boundedEffects"
+                    }
+                  ],
+                  "deletion": [
+                    {
+                      "removed": {
+                        "start": "afterMove",
+                        "clause": "oncePosition"
+                      },
+                      "witness": "seq_1"
+                    },
+                    {
+                      "removed": {
+                        "start": "afterMove",
+                        "clause": "boundedEffects"
+                      },
+                      "witness": "seq_3"
+                    }
+                  ]
+                },
+                {
+                  "items": [
+                    {
+                      "start": "afterMove",
+                      "clause": "oncePosition"
+                    },
+                    {
+                      "start": "beforeMove",
+                      "clause": "boundedEffects"
+                    }
+                  ],
+                  "deletion": [
+                    {
+                      "removed": {
+                        "start": "afterMove",
+                        "clause": "oncePosition"
+                      },
+                      "witness": "seq_1"
+                    },
+                    {
+                      "removed": {
+                        "start": "beforeMove",
+                        "clause": "boundedEffects"
+                      },
+                      "witness": "seq_3"
+                    }
+                  ]
+                }
+              ],
+              "checked": 21
+            },
+            "shortest": null,
+            "witnesses": [],
+            "reference": {
+              "moves": [
+                "redo",
+                "redo",
+                "undo",
+                "undo"
+              ],
+              "traces": [
+                {
+                  "start": "afterMove",
+                  "initial": 1,
+                  "steps": [
+                    {
+                      "op": "redo",
+                      "index": 2,
+                      "result": "C",
+                      "events": 1,
+                      "clones": 1
+                    },
+                    {
+                      "op": "redo",
+                      "index": 3,
+                      "result": "D",
+                      "events": 1,
+                      "clones": 1
+                    },
+                    {
+                      "op": "undo",
+                      "index": 2,
+                      "result": "C",
+                      "events": 1,
+                      "clones": 1
+                    },
+                    {
+                      "op": "undo",
+                      "index": 1,
+                      "result": "B",
+                      "events": 1,
+                      "clones": 1
+                    }
+                  ]
+                },
+                {
+                  "start": "beforeMove",
+                  "initial": 2,
+                  "steps": [
+                    {
+                      "op": "redo",
+                      "index": 3,
+                      "result": "D",
+                      "events": 1,
+                      "clones": 1
+                    },
+                    {
+                      "op": "redo",
+                      "index": 3,
+                      "result": null,
+                      "events": 0,
+                      "clones": 0
+                    },
+                    {
+                      "op": "undo",
+                      "index": 2,
+                      "result": "C",
+                      "events": 1,
+                      "clones": 1
+                    },
+                    {
+                      "op": "undo",
+                      "index": 1,
+                      "result": "B",
+                      "events": 1,
+                      "clones": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "result": {
+          "format": "sbs.retry-conflict/1",
+          "ir": "3bd8138bd71f02dd5df1b493684f55611549b35cbe1787bdfeff17e846af8e54",
+          "query": "6fe1ab1036ee27fba5cdd5c10812c2b57ff54dc4aa0acf0c92af52d14235564c",
+          "groups": [
+            {
+              "id": "afterMove",
+              "starts": [
+                "afterMove"
+              ],
+              "status": "conflict",
+              "possible": [],
+              "minimum": {
+                "status": "minimum",
+                "size": 2,
+                "cores": [
+                  {
+                    "items": [
+                      {
+                        "start": "afterMove",
+                        "clause": "oncePosition"
+                      },
+                      {
+                        "start": "afterMove",
+                        "clause": "boundedEffects"
+                      }
+                    ],
+                    "deletion": [
+                      {
+                        "removed": {
+                          "start": "afterMove",
+                          "clause": "oncePosition"
+                        },
+                        "witness": "seq_1"
+                      },
+                      {
+                        "removed": {
+                          "start": "afterMove",
+                          "clause": "boundedEffects"
+                        },
+                        "witness": "seq_3"
+                      }
+                    ]
+                  }
+                ],
+                "checked": 6
+              }
+            },
+            {
+              "id": "beforeMove",
+              "starts": [
+                "beforeMove"
+              ],
+              "status": "feasible",
+              "possible": [
+                "seq_1"
+              ]
+            },
+            {
+              "id": "locationHidden",
+              "starts": [
+                "afterMove",
+                "beforeMove"
+              ],
+              "status": "conflict",
+              "possible": [],
+              "minimum": {
+                "status": "minimum",
+                "size": 2,
+                "cores": [
+                  {
+                    "items": [
+                      {
+                        "start": "afterMove",
+                        "clause": "oncePosition"
+                      },
+                      {
+                        "start": "afterMove",
+                        "clause": "boundedEffects"
+                      }
+                    ],
+                    "deletion": [
+                      {
+                        "removed": {
+                          "start": "afterMove",
+                          "clause": "oncePosition"
+                        },
+                        "witness": "seq_1"
+                      },
+                      {
+                        "removed": {
+                          "start": "afterMove",
+                          "clause": "boundedEffects"
+                        },
+                        "witness": "seq_3"
+                      }
+                    ]
+                  },
+                  {
+                    "items": [
+                      {
+                        "start": "afterMove",
+                        "clause": "oncePosition"
+                      },
+                      {
+                        "start": "beforeMove",
+                        "clause": "boundedEffects"
+                      }
+                    ],
+                    "deletion": [
+                      {
+                        "removed": {
+                          "start": "afterMove",
+                          "clause": "oncePosition"
+                        },
+                        "witness": "seq_1"
+                      },
+                      {
+                        "removed": {
+                          "start": "beforeMove",
+                          "clause": "boundedEffects"
+                        },
+                        "witness": "seq_3"
+                      }
+                    ]
+                  }
+                ],
+                "checked": 21
+              }
+            }
+          ],
+          "table": [
+            {
+              "id": "afterMove",
+              "state": {
+                "length": 4,
+                "index": 1,
+                "entry_0": "A",
+                "entry_1": "B",
+                "entry_2": "C",
+                "entry_3": "D"
+              },
+              "available": [
+                {
+                  "id": "seq_1",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": true
+                  }
+                },
+                {
+                  "id": "seq_2",
+                  "exit": {
+                    "kind": "return",
+                    "result": null,
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 56
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": true
+                  }
+                },
+                {
+                  "id": "seq_3",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_4",
+                  "exit": {
+                    "kind": "return",
+                    "result": null,
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 56
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": true
+                  }
+                },
+                {
+                  "id": "seq_5",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_6",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_7",
+                  "exit": {
+                    "kind": "return",
+                    "result": "C",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 2,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "D"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_8",
+                  "exit": {
+                    "kind": "return",
+                    "result": null,
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 56
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": true
+                  }
+                },
+                {
+                  "id": "seq_9",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_10",
+                  "exit": {
+                    "kind": "return",
+                    "result": null,
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 56
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_11",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_12",
+                  "exit": {
+                    "kind": "return",
+                    "result": null,
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 56
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_13",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_14",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "D"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_15",
+                  "exit": {
+                    "kind": "return",
+                    "result": "C",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 2,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "D"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                }
+              ]
+            },
+            {
+              "id": "beforeMove",
+              "state": {
+                "length": 4,
+                "index": 2,
+                "entry_0": "A",
+                "entry_1": "B",
+                "entry_2": "C",
+                "entry_3": "D"
+              },
+              "available": [
+                {
+                  "id": "seq_1",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true,
+                    "boundedEffects": true
+                  }
+                },
+                {
+                  "id": "seq_2",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_3",
+                  "exit": {
+                    "kind": "return",
+                    "result": "C",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 2,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "D"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_4",
+                  "exit": {
+                    "kind": "return",
+                    "result": null,
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 56
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_5",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_6",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "D"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_7",
+                  "exit": {
+                    "kind": "return",
+                    "result": "C",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 2,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "D"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_8",
+                  "exit": {
+                    "kind": "return",
+                    "result": null,
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 56
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_9",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_10",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_11",
+                  "exit": {
+                    "kind": "return",
+                    "result": "C",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 2,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "D"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_12",
+                  "exit": {
+                    "kind": "return",
+                    "result": "A",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 0,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "D"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_13",
+                  "exit": {
+                    "kind": "return",
+                    "result": "C",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 2,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "D"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "D"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_14",
+                  "exit": {
+                    "kind": "return",
+                    "result": "B",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 1,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "D"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": true,
+                    "boundedEffects": false
+                  }
+                },
+                {
+                  "id": "seq_15",
+                  "exit": {
+                    "kind": "return",
+                    "result": "C",
+                    "at": {
+                      "file": "app/src/project/history.ts",
+                      "line": 58
+                    }
+                  },
+                  "state": {
+                    "length": 4,
+                    "index": 2,
+                    "entry_0": "A",
+                    "entry_1": "B",
+                    "entry_2": "C",
+                    "entry_3": "D"
+                  },
+                  "pending": [],
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "D"
+                      ]
+                    },
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "C"
+                      ]
+                    }
+                  ],
+                  "truth": {
+                    "returned": true,
+                    "oncePosition": false,
+                    "boundedEffects": false
+                  }
+                }
+              ]
+            }
+          ],
+          "seal": "e0eb7700638cdd1c3e3b63a2891eb913f4699c0d652aadf830a34058c7c1db41"
+        }
+      }
+    ],
+    "seal": "d69a8784f6a3f43a03292ac8cebfb9f907b8a4a9d31c91ffeabd3901f88c8df3"
+  },
+  "history": {
+    "format": "sbs.retry-history-laws/1",
+    "basis": "extracted-storybook-class",
+    "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+    "sources": [
+      {
+        "file": "app/src/project/history.ts",
+        "sha256": "aafbf4a53cac688ce641afd496586c083b66680df117d29002250b2bcfcf3e98",
+        "blob": "a76d586be20d5c60a7f7e28d263c6198eda61bc5"
+      },
+      {
+        "file": "app/src/ProjectContext.tsx",
+        "sha256": "ce0c7a85b101595e16e3e0637555ba54bdd923e7d9cff647951ba0d2c394d6a5",
+        "blob": "ec5ca578726e030dc4b4e80b85341c42615d5141"
+      },
+      {
+        "file": "app/src/project/history.test.ts",
+        "sha256": "15b92b099c828b8ab7fef72679b260d6afeadc7532bc54eb27a491dfb8cb4bf6",
+        "blob": "e5568905268ee7cb0aa2295d6f241c8469627ba8"
+      }
+    ],
+    "refine": {
+      "movement": {
+        "format": "sbs.retry-refinement/1",
+        "ir": "3bd8138bd71f02dd5df1b493684f55611549b35cbe1787bdfeff17e846af8e54",
+        "query": "aafab896aa4d555a91e131cd7e9d69fcd384bb9a7b1dab3792ce8f0ed96f0180",
+        "status": "closed",
+        "states": 24,
+        "transitions": 96,
+        "missing": 0,
+        "unknown": [],
+        "count": 3,
+        "classes": {
+          "i0_AAA": 0,
+          "i0_AAB": 0,
+          "i0_ABA": 0,
+          "i0_ABB": 0,
+          "i0_BAA": 0,
+          "i0_BAB": 0,
+          "i0_BBA": 0,
+          "i0_BBB": 0,
+          "i1_AAA": 1,
+          "i1_AAB": 1,
+          "i1_ABA": 1,
+          "i1_ABB": 1,
+          "i1_BAA": 1,
+          "i1_BAB": 1,
+          "i1_BBA": 1,
+          "i1_BBB": 1,
+          "i2_AAA": 2,
+          "i2_AAB": 2,
+          "i2_ABA": 2,
+          "i2_ABB": 2,
+          "i2_BAA": 2,
+          "i2_BAB": 2,
+          "i2_BBA": 2,
+          "i2_BBB": 2
+        },
+        "rounds": 2,
+        "requested": [],
+        "coordinates": [
+          {
+            "field": "length",
+            "status": "no-varying-pair"
+          },
+          {
+            "field": "index",
+            "status": "needed",
+            "pair": [
+              "i0_AAA",
+              "i1_AAA"
+            ],
+            "witness": {
+              "status": "distinguished",
+              "word": [
+                "undo_ok"
+              ],
+              "endpoints": [
+                "i0_AAA",
+                "i1_AAA"
+              ],
+              "outputs": [
+                {
+                  "exit": "return",
+                  "result": false,
+                  "events": [],
+                  "pending": []
+                },
+                {
+                  "exit": "return",
+                  "result": true,
+                  "events": [],
+                  "pending": []
+                }
+              ],
+              "scope": "closed-model",
+              "maxDepth": 24
+            }
+          },
+          {
+            "field": "entry_0",
+            "status": "dispensable-in-this-model"
+          },
+          {
+            "field": "entry_1",
+            "status": "dispensable-in-this-model"
+          },
+          {
+            "field": "entry_2",
+            "status": "dispensable-in-this-model"
+          },
+          {
+            "field": "entry_3",
+            "status": "no-varying-pair"
+          }
+        ],
+        "seal": "8da402ff3123c436e0b7267bbab1e85a5248274502428526b99384149d47ffdd"
+      },
+      "backwards": {
+        "format": "sbs.retry-refinement/1",
+        "ir": "3bd8138bd71f02dd5df1b493684f55611549b35cbe1787bdfeff17e846af8e54",
+        "query": "a0fbf2092480b41fe3a75c0f562334c467caa8c06237a4fd8405fea3bc066bb6",
+        "status": "closed",
+        "states": 24,
+        "transitions": 48,
+        "missing": 0,
+        "unknown": [],
+        "count": 7,
+        "classes": {
+          "i0_AAA": 0,
+          "i0_AAB": 0,
+          "i0_ABA": 0,
+          "i0_ABB": 0,
+          "i0_BAA": 0,
+          "i0_BAB": 0,
+          "i0_BBA": 0,
+          "i0_BBB": 0,
+          "i1_AAA": 1,
+          "i1_AAB": 1,
+          "i1_ABA": 1,
+          "i1_ABB": 1,
+          "i1_BAA": 2,
+          "i1_BAB": 2,
+          "i1_BBA": 2,
+          "i1_BBB": 2,
+          "i2_AAA": 3,
+          "i2_AAB": 3,
+          "i2_ABA": 4,
+          "i2_ABB": 4,
+          "i2_BAA": 5,
+          "i2_BAB": 5,
+          "i2_BBA": 6,
+          "i2_BBB": 6
+        },
+        "rounds": 3,
+        "requested": [
+          {
+            "pair": [
+              "i2_AAA",
+              "i2_BAA"
+            ],
+            "status": "distinguished",
+            "word": [
+              "undo_ok",
+              "undo_ok"
+            ],
+            "endpoints": [
+              "i1_AAA",
+              "i1_BAA"
+            ],
+            "outputs": [
+              {
+                "exit": "return",
+                "result": "A",
+                "events": [],
+                "pending": []
+              },
+              {
+                "exit": "return",
+                "result": "B",
+                "events": [],
+                "pending": []
+              }
+            ],
+            "scope": "closed-model",
+            "maxDepth": 24
+          }
+        ],
+        "coordinates": [
+          {
+            "field": "length",
+            "status": "no-varying-pair"
+          },
+          {
+            "field": "index",
+            "status": "needed",
+            "pair": [
+              "i0_AAA",
+              "i1_AAA"
+            ],
+            "witness": {
+              "status": "distinguished",
+              "word": [
+                "undo_ok"
+              ],
+              "endpoints": [
+                "i0_AAA",
+                "i1_AAA"
+              ],
+              "outputs": [
+                {
+                  "exit": "return",
+                  "result": null,
+                  "events": [],
+                  "pending": []
+                },
+                {
+                  "exit": "return",
+                  "result": "A",
+                  "events": [],
+                  "pending": []
+                }
+              ],
+              "scope": "closed-model",
+              "maxDepth": 24
+            }
+          },
+          {
+            "field": "entry_0",
+            "status": "needed",
+            "pair": [
+              "i1_AAA",
+              "i1_BAA"
+            ],
+            "witness": {
+              "status": "distinguished",
+              "word": [
+                "undo_ok"
+              ],
+              "endpoints": [
+                "i1_AAA",
+                "i1_BAA"
+              ],
+              "outputs": [
+                {
+                  "exit": "return",
+                  "result": "A",
+                  "events": [],
+                  "pending": []
+                },
+                {
+                  "exit": "return",
+                  "result": "B",
+                  "events": [],
+                  "pending": []
+                }
+              ],
+              "scope": "closed-model",
+              "maxDepth": 24
+            }
+          },
+          {
+            "field": "entry_1",
+            "status": "needed",
+            "pair": [
+              "i2_AAA",
+              "i2_ABA"
+            ],
+            "witness": {
+              "status": "distinguished",
+              "word": [
+                "undo_ok"
+              ],
+              "endpoints": [
+                "i2_AAA",
+                "i2_ABA"
+              ],
+              "outputs": [
+                {
+                  "exit": "return",
+                  "result": "A",
+                  "events": [],
+                  "pending": []
+                },
+                {
+                  "exit": "return",
+                  "result": "B",
+                  "events": [],
+                  "pending": []
+                }
+              ],
+              "scope": "closed-model",
+              "maxDepth": 24
+            }
+          },
+          {
+            "field": "entry_2",
+            "status": "dispensable-in-this-model"
+          },
+          {
+            "field": "entry_3",
+            "status": "no-varying-pair"
+          }
+        ],
+        "seal": "84dc700f8626918f8f67346a273d1f8b5a6435696cc7b4fb6444026ed8aa4f51"
+      },
+      "both": {
+        "format": "sbs.retry-refinement/1",
+        "ir": "3bd8138bd71f02dd5df1b493684f55611549b35cbe1787bdfeff17e846af8e54",
+        "query": "16b4111592b739cc1d42be90c6fd0c144e8bb5f896c42b8ad12aa6fb84f3b03f",
+        "status": "closed",
+        "states": 24,
+        "transitions": 96,
+        "missing": 0,
+        "unknown": [],
+        "count": 24,
+        "classes": {
+          "i0_AAA": 0,
+          "i0_AAB": 1,
+          "i0_ABA": 2,
+          "i0_ABB": 3,
+          "i0_BAA": 4,
+          "i0_BAB": 5,
+          "i0_BBA": 6,
+          "i0_BBB": 7,
+          "i1_AAA": 8,
+          "i1_AAB": 9,
+          "i1_ABA": 10,
+          "i1_ABB": 11,
+          "i1_BAA": 12,
+          "i1_BAB": 13,
+          "i1_BBA": 14,
+          "i1_BBB": 15,
+          "i2_AAA": 16,
+          "i2_AAB": 17,
+          "i2_ABA": 18,
+          "i2_ABB": 19,
+          "i2_BAA": 20,
+          "i2_BAB": 21,
+          "i2_BBA": 22,
+          "i2_BBB": 23
+        },
+        "rounds": 3,
+        "requested": [],
+        "coordinates": [
+          {
+            "field": "length",
+            "status": "no-varying-pair"
+          },
+          {
+            "field": "index",
+            "status": "needed",
+            "pair": [
+              "i0_AAA",
+              "i1_AAA"
+            ],
+            "witness": {
+              "status": "distinguished",
+              "word": [
+                "undo_ok"
+              ],
+              "endpoints": [
+                "i0_AAA",
+                "i1_AAA"
+              ],
+              "outputs": [
+                {
+                  "exit": "return",
+                  "result": null,
+                  "events": [],
+                  "pending": []
+                },
+                {
+                  "exit": "return",
+                  "result": "A",
+                  "events": [],
+                  "pending": []
+                }
+              ],
+              "scope": "closed-model",
+              "maxDepth": 24
+            }
+          },
+          {
+            "field": "entry_0",
+            "status": "needed",
+            "pair": [
+              "i0_AAA",
+              "i0_BAA"
+            ],
+            "witness": {
+              "status": "distinguished",
+              "word": [
+                "redo_ok",
+                "undo_ok"
+              ],
+              "endpoints": [
+                "i1_AAA",
+                "i1_BAA"
+              ],
+              "outputs": [
+                {
+                  "exit": "return",
+                  "result": "A",
+                  "events": [],
+                  "pending": []
+                },
+                {
+                  "exit": "return",
+                  "result": "B",
+                  "events": [],
+                  "pending": []
+                }
+              ],
+              "scope": "closed-model",
+              "maxDepth": 24
+            }
+          },
+          {
+            "field": "entry_1",
+            "status": "needed",
+            "pair": [
+              "i0_AAA",
+              "i0_ABA"
+            ],
+            "witness": {
+              "status": "distinguished",
+              "word": [
+                "redo_ok"
+              ],
+              "endpoints": [
+                "i0_AAA",
+                "i0_ABA"
+              ],
+              "outputs": [
+                {
+                  "exit": "return",
+                  "result": "A",
+                  "events": [],
+                  "pending": []
+                },
+                {
+                  "exit": "return",
+                  "result": "B",
+                  "events": [],
+                  "pending": []
+                }
+              ],
+              "scope": "closed-model",
+              "maxDepth": 24
+            }
+          },
+          {
+            "field": "entry_2",
+            "status": "needed",
+            "pair": [
+              "i0_AAA",
+              "i0_AAB"
+            ],
+            "witness": {
+              "status": "distinguished",
+              "word": [
+                "redo_ok",
+                "redo_ok"
+              ],
+              "endpoints": [
+                "i1_AAA",
+                "i1_AAB"
+              ],
+              "outputs": [
+                {
+                  "exit": "return",
+                  "result": "A",
+                  "events": [],
+                  "pending": []
+                },
+                {
+                  "exit": "return",
+                  "result": "B",
+                  "events": [],
+                  "pending": []
+                }
+              ],
+              "scope": "closed-model",
+              "maxDepth": 24
+            }
+          },
+          {
+            "field": "entry_3",
+            "status": "no-varying-pair"
+          }
+        ],
+        "seal": "f4400302019466fa2a25c0a6919f395e8b8d5271dd980c7eb7527a9226eaacd0"
+      },
+      "visibleEvents": {
+        "format": "sbs.retry-refinement/1",
+        "ir": "3bd8138bd71f02dd5df1b493684f55611549b35cbe1787bdfeff17e846af8e54",
+        "query": "7358cb99073153ae678fec2fdde7b660aefc8d5ebdbf511e6161c033e11e9ac9",
+        "status": "closed",
+        "states": 24,
+        "transitions": 96,
+        "missing": 0,
+        "unknown": [],
+        "count": 24,
+        "classes": {
+          "i0_AAA": 0,
+          "i0_AAB": 1,
+          "i0_ABA": 2,
+          "i0_ABB": 3,
+          "i0_BAA": 4,
+          "i0_BAB": 5,
+          "i0_BBA": 6,
+          "i0_BBB": 7,
+          "i1_AAA": 8,
+          "i1_AAB": 9,
+          "i1_ABA": 10,
+          "i1_ABB": 11,
+          "i1_BAA": 12,
+          "i1_BAB": 13,
+          "i1_BBA": 14,
+          "i1_BBB": 15,
+          "i2_AAA": 16,
+          "i2_AAB": 17,
+          "i2_ABA": 18,
+          "i2_ABB": 19,
+          "i2_BAA": 20,
+          "i2_BAB": 21,
+          "i2_BBA": 22,
+          "i2_BBB": 23
+        },
+        "rounds": 3,
+        "requested": [],
+        "coordinates": [
+          {
+            "field": "length",
+            "status": "no-varying-pair"
+          },
+          {
+            "field": "index",
+            "status": "needed",
+            "pair": [
+              "i0_AAA",
+              "i1_AAA"
+            ],
+            "witness": {
+              "status": "distinguished",
+              "word": [
+                "undo_ok"
+              ],
+              "endpoints": [
+                "i0_AAA",
+                "i1_AAA"
+              ],
+              "outputs": [
+                {
+                  "exit": "return",
+                  "result": false,
+                  "events": [],
+                  "pending": []
+                },
+                {
+                  "exit": "return",
+                  "result": true,
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "pending": []
+                }
+              ],
+              "scope": "closed-model",
+              "maxDepth": 24
+            }
+          },
+          {
+            "field": "entry_0",
+            "status": "needed",
+            "pair": [
+              "i0_AAA",
+              "i0_BAA"
+            ],
+            "witness": {
+              "status": "distinguished",
+              "word": [
+                "redo_ok",
+                "undo_ok"
+              ],
+              "endpoints": [
+                "i1_AAA",
+                "i1_BAA"
+              ],
+              "outputs": [
+                {
+                  "exit": "return",
+                  "result": true,
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "pending": []
+                },
+                {
+                  "exit": "return",
+                  "result": true,
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    }
+                  ],
+                  "pending": []
+                }
+              ],
+              "scope": "closed-model",
+              "maxDepth": 24
+            }
+          },
+          {
+            "field": "entry_1",
+            "status": "needed",
+            "pair": [
+              "i0_AAA",
+              "i0_ABA"
+            ],
+            "witness": {
+              "status": "distinguished",
+              "word": [
+                "redo_ok"
+              ],
+              "endpoints": [
+                "i0_AAA",
+                "i0_ABA"
+              ],
+              "outputs": [
+                {
+                  "exit": "return",
+                  "result": true,
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "pending": []
+                },
+                {
+                  "exit": "return",
+                  "result": true,
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    }
+                  ],
+                  "pending": []
+                }
+              ],
+              "scope": "closed-model",
+              "maxDepth": 24
+            }
+          },
+          {
+            "field": "entry_2",
+            "status": "needed",
+            "pair": [
+              "i0_AAA",
+              "i0_AAB"
+            ],
+            "witness": {
+              "status": "distinguished",
+              "word": [
+                "redo_ok",
+                "redo_ok"
+              ],
+              "endpoints": [
+                "i1_AAA",
+                "i1_AAB"
+              ],
+              "outputs": [
+                {
+                  "exit": "return",
+                  "result": true,
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "A"
+                      ]
+                    }
+                  ],
+                  "pending": []
+                },
+                {
+                  "exit": "return",
+                  "result": true,
+                  "events": [
+                    {
+                      "event": "clone-observed",
+                      "values": [
+                        "B"
+                      ]
+                    }
+                  ],
+                  "pending": []
+                }
+              ],
+              "scope": "closed-model",
+              "maxDepth": 24
+            }
+          },
+          {
+            "field": "entry_3",
+            "status": "no-varying-pair"
+          }
+        ],
+        "seal": "7e38c3b2343636677b26c55e954ef193e536b8101a6c91178f6bcd246e97a23d"
+      },
+      "missing": {
+        "format": "sbs.retry-refinement/1",
+        "ir": "3bd8138bd71f02dd5df1b493684f55611549b35cbe1787bdfeff17e846af8e54",
+        "query": "cd5282df79ce415a9af80e156b39423dbe59b16cf3083ca4390632105c0d2e7c",
+        "status": "unknown",
+        "states": 23,
+        "transitions": 92,
+        "missing": 2,
+        "unknown": [
+          {
+            "start": "i1_AAA",
+            "action": "undo_ok",
+            "reason": "后继未在提交的有限域"
+          },
+          {
+            "start": "i1_AAA",
+            "action": "undo_fail",
+            "reason": "后继未在提交的有限域"
+          }
+        ],
+        "count": null,
+        "classes": null,
+        "rounds": null,
+        "requested": [
+          {
+            "pair": [
+              "i2_AAA",
+              "i2_BAA"
+            ],
+            "status": "unknown",
+            "scope": "known-edges",
+            "maxDepth": 23
+          }
+        ],
+        "coordinates": [
+          {
+            "field": "length",
+            "status": "no-varying-pair"
+          },
+          {
+            "field": "index",
+            "status": "unknown"
+          },
+          {
+            "field": "entry_0",
+            "status": "unknown"
+          },
+          {
+            "field": "entry_1",
+            "status": "unknown"
+          },
+          {
+            "field": "entry_2",
+            "status": "unknown"
+          },
+          {
+            "field": "entry_3",
+            "status": "no-varying-pair"
+          }
+        ],
+        "seal": "7c7c0eab12ec941b55b9a2c95ed63a8f3472f906bba5f517f5fe8ad58d440944"
+      }
+    },
+    "rename": {
+      "original": {
+        "format": "sbs.retry-renaming/1",
+        "ir": "3bd8138bd71f02dd5df1b493684f55611549b35cbe1787bdfeff17e846af8e54",
+        "query": "69b7e492158e96965d4bf4cb62a498005d752a2bd8c8725b4edb94f532dcb48e",
+        "status": "commutes-in-closed-model",
+        "states": 24,
+        "actions": 4,
+        "bijections": 2,
+        "checked": 192,
+        "unknown": 0,
+        "witness": null,
+        "firstMissing": null,
+        "canonicalCount": 12,
+        "canonicalForms": {
+          "i0_AAA": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i0_AAB": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i0_ABA": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i0_ABB": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i0_BAA": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i0_BAB": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i0_BBA": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i0_BBB": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i1_AAA": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i1_AAB": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i1_ABA": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i1_ABB": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i1_BAA": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i1_BAB": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i1_BBA": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i1_BBB": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i2_AAA": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i2_AAB": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i2_ABA": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i2_ABB": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i2_BAA": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i2_BAB": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i2_BBA": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i2_BBB": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          }
+        },
+        "seal": "a57aac0c86996fc039a43e2181549deb38e5e3a9cf93b91d9a9ed0c8610d1aca"
+      },
+      "missing": {
+        "format": "sbs.retry-renaming/1",
+        "ir": "3bd8138bd71f02dd5df1b493684f55611549b35cbe1787bdfeff17e846af8e54",
+        "query": "120cd2ffa0acd784122baca29544ddf3c7978c82d8c7c3f63f4b704dccacd71c",
+        "status": "unknown",
+        "states": 23,
+        "actions": 4,
+        "bijections": 2,
+        "checked": 174,
+        "unknown": 10,
+        "witness": null,
+        "firstMissing": {
+          "start": "i1_AAA",
+          "action": "undo_ok",
+          "permutation": {
+            "from": [
+              "A",
+              "B"
+            ],
+            "to": [
+              "A",
+              "B"
+            ]
+          },
+          "reason": "置换任一侧后继未登记"
+        },
+        "canonicalCount": 12,
+        "canonicalForms": {
+          "i0_AAB": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i0_ABA": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i0_ABB": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i0_BAA": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i0_BAB": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i0_BBA": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i0_BBB": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i1_AAA": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i1_AAB": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i1_ABA": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i1_ABB": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i1_BAA": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i1_BAB": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i1_BBA": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i1_BBB": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i2_AAA": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i2_AAB": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i2_ABA": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i2_ABB": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i2_BAA": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i2_BAB": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i2_BBA": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i2_BBB": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          }
+        },
+        "seal": "eea846a66c3a26d4035451297ab018ec9f5089d7a375615601c6780081460d34"
+      },
+      "nameSensitive": {
+        "format": "sbs.retry-renaming/1",
+        "ir": "9170508a6fd0d26c3a320e4c09bcfdc2aeb09f33a0e2f6342c255ceadbce350b",
+        "query": "69b7e492158e96965d4bf4cb62a498005d752a2bd8c8725b4edb94f532dcb48e",
+        "status": "counterexample",
+        "states": 24,
+        "actions": 4,
+        "bijections": 2,
+        "checked": 192,
+        "unknown": 0,
+        "witness": {
+          "start": "i0_AAA",
+          "action": "undo_ok",
+          "renamedStart": "i0_BBB",
+          "renamedAction": "undo_ok",
+          "permutation": {
+            "from": [
+              "A",
+              "B"
+            ],
+            "to": [
+              "B",
+              "A"
+            ]
+          },
+          "expected": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": "B",
+              "entry_1": "B",
+              "entry_2": "B"
+            },
+            "pending": [],
+            "exit": {
+              "kind": "return",
+              "result": null
+            },
+            "events": [
+              {
+                "event": "name-special",
+                "values": []
+              }
+            ]
+          },
+          "actual": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": "B",
+              "entry_1": "B",
+              "entry_2": "B"
+            },
+            "pending": [],
+            "exit": {
+              "kind": "return",
+              "result": null
+            },
+            "events": []
+          }
+        },
+        "firstMissing": null,
+        "canonicalCount": 12,
+        "canonicalForms": {
+          "i0_AAA": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i0_AAB": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i0_ABA": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i0_ABB": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i0_BAA": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i0_BAB": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i0_BBA": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i0_BBB": {
+            "state": {
+              "length": 3,
+              "index": 0,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i1_AAA": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i1_AAB": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i1_ABA": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i1_ABB": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i1_BAA": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i1_BAB": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i1_BBA": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i1_BBB": {
+            "state": {
+              "length": 3,
+              "index": 1,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i2_AAA": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i2_AAB": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i2_ABA": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i2_ABB": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i2_BAA": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i2_BAB": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 1
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          },
+          "i2_BBA": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 1
+              }
+            },
+            "pending": []
+          },
+          "i2_BBB": {
+            "state": {
+              "length": 3,
+              "index": 2,
+              "entry_3": "",
+              "entry_0": {
+                "atom": 0
+              },
+              "entry_1": {
+                "atom": 0
+              },
+              "entry_2": {
+                "atom": 0
+              }
+            },
+            "pending": []
+          }
+        },
+        "seal": "6731de6c3603e316ff4ec6854468c458d12c1674a8adac395f615cda19d3282f"
+      }
+    },
+    "saturation": {
+      "cases": 25,
+      "matches": 25,
+      "results": [
+        {
+          "length": 2,
+          "left": 0,
+          "right": 1,
+          "target": 0,
+          "path": [
+            "redo",
+            "undo"
+          ],
+          "formula": 2,
+          "agrees": true
+        },
+        {
+          "length": 3,
+          "left": 0,
+          "right": 1,
+          "target": 0,
+          "path": [
+            "undo",
+            "redo",
+            "undo"
+          ],
+          "formula": 3,
+          "agrees": true
+        },
+        {
+          "length": 3,
+          "left": 0,
+          "right": 1,
+          "target": 1,
+          "path": [
+            "redo",
+            "redo",
+            "undo"
+          ],
+          "formula": 3,
+          "agrees": true
+        },
+        {
+          "length": 3,
+          "left": 0,
+          "right": 2,
+          "target": 0,
+          "path": [
+            "undo",
+            "undo",
+            "redo",
+            "undo"
+          ],
+          "formula": 4,
+          "agrees": true
+        },
+        {
+          "length": 3,
+          "left": 0,
+          "right": 2,
+          "target": 1,
+          "path": [
+            "redo",
+            "redo",
+            "undo"
+          ],
+          "formula": 3,
+          "agrees": true
+        },
+        {
+          "length": 3,
+          "left": 1,
+          "right": 2,
+          "target": 0,
+          "path": [
+            "redo",
+            "undo",
+            "undo"
+          ],
+          "formula": 3,
+          "agrees": true
+        },
+        {
+          "length": 3,
+          "left": 1,
+          "right": 2,
+          "target": 1,
+          "path": [
+            "redo",
+            "undo"
+          ],
+          "formula": 2,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 0,
+          "right": 1,
+          "target": 0,
+          "path": [
+            "undo",
+            "redo",
+            "undo"
+          ],
+          "formula": 3,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 0,
+          "right": 1,
+          "target": 1,
+          "path": [
+            "undo",
+            "redo",
+            "redo",
+            "undo"
+          ],
+          "formula": 4,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 0,
+          "right": 1,
+          "target": 2,
+          "path": [
+            "redo",
+            "redo",
+            "redo",
+            "undo"
+          ],
+          "formula": 4,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 0,
+          "right": 2,
+          "target": 0,
+          "path": [
+            "undo",
+            "undo",
+            "redo",
+            "undo"
+          ],
+          "formula": 4,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 0,
+          "right": 2,
+          "target": 1,
+          "path": [
+            "undo",
+            "undo",
+            "redo",
+            "redo",
+            "undo"
+          ],
+          "formula": 5,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 0,
+          "right": 2,
+          "target": 2,
+          "path": [
+            "redo",
+            "redo",
+            "redo",
+            "undo"
+          ],
+          "formula": 4,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 0,
+          "right": 3,
+          "target": 0,
+          "path": [
+            "undo",
+            "undo",
+            "undo",
+            "redo",
+            "undo"
+          ],
+          "formula": 5,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 0,
+          "right": 3,
+          "target": 1,
+          "path": [
+            "redo",
+            "redo",
+            "redo",
+            "undo",
+            "undo"
+          ],
+          "formula": 5,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 0,
+          "right": 3,
+          "target": 2,
+          "path": [
+            "redo",
+            "redo",
+            "redo",
+            "undo"
+          ],
+          "formula": 4,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 1,
+          "right": 2,
+          "target": 0,
+          "path": [
+            "undo",
+            "undo",
+            "redo",
+            "undo"
+          ],
+          "formula": 4,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 1,
+          "right": 2,
+          "target": 1,
+          "path": [
+            "redo",
+            "redo",
+            "undo",
+            "undo"
+          ],
+          "formula": 4,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 1,
+          "right": 2,
+          "target": 2,
+          "path": [
+            "redo",
+            "redo",
+            "undo"
+          ],
+          "formula": 3,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 1,
+          "right": 3,
+          "target": 0,
+          "path": [
+            "undo",
+            "undo",
+            "undo",
+            "redo",
+            "undo"
+          ],
+          "formula": 5,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 1,
+          "right": 3,
+          "target": 1,
+          "path": [
+            "redo",
+            "redo",
+            "undo",
+            "undo"
+          ],
+          "formula": 4,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 1,
+          "right": 3,
+          "target": 2,
+          "path": [
+            "redo",
+            "redo",
+            "undo"
+          ],
+          "formula": 3,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 2,
+          "right": 3,
+          "target": 0,
+          "path": [
+            "redo",
+            "undo",
+            "undo",
+            "undo"
+          ],
+          "formula": 4,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 2,
+          "right": 3,
+          "target": 1,
+          "path": [
+            "redo",
+            "undo",
+            "undo"
+          ],
+          "formula": 3,
+          "agrees": true
+        },
+        {
+          "length": 4,
+          "left": 2,
+          "right": 3,
+          "target": 2,
+          "path": [
+            "redo",
+            "undo"
+          ],
+          "formula": 2,
+          "agrees": true
+        }
+      ]
+    },
+    "seal": "5c1635896128f85968f6708b38a56599a11459b4ae6352bc8ef5d90fb23de4a9"
+  },
+  "seal": "541e0898a1156a6d8783cc6cea98a76d29c6dcb96f87f4bd1253d1d51f5ec23d"
+}

@@ -1,0 +1,17 @@
+{
+  "invocation": [
+    "lean",
+    "+leanprover/lean4:v4.37.1",
+    "-j1"
+  ],
+  "file": "GuardMove.lean",
+  "sha256": "dce9615e0460e65984e8cd0d531771a6cbee475551e6b1a3854cb993131ca15f",
+  "claims": {
+    "SBS.Prospective.GuardMove.move_pure_guard": [],
+    "SBS.Prospective.GuardMove.move_guard_across_middle": [
+      "propext"
+    ],
+    "SBS.Prospective.GuardMove.logging_before_reject_is_observable": []
+  },
+  "boundary": "纯生成与相同拒绝错误；若中间操作提前发生，保留通过或拒绝分类且被拒侧必须无可见轨迹。日志反例表明缺少后者时可有差异。"
+}

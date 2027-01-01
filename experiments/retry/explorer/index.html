@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失败之后怎样继续？ · SBS</title>
+<style>:root {
+  color-scheme: light;
+  --ink: #252820;
+  --muted: #586050;
+  --paper: #faf9f1;
+  --white: #fffef9;
+  --line: #d9dbca;
+  --green: #264b3d;
+  --pale: #e5eee6;
+  --rust: #8b381f;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, select { font: inherit; }
+[hidden] { display: none !important; }
+main { width: min(960px, 100% - 48px); margin: 0 auto; }
+.mast { display: flex; align-items: center; gap: 13px; padding: 24px 0 16px; border-bottom: 1px solid var(--line); }
+.mast a { font-weight: 800; letter-spacing: .1em; text-decoration: none; }
+.mast span, .context, .bound, footer, #step-label { color: var(--muted); font-size: .85rem; }
+a { color: var(--green); }
+h1 { margin: 35px 0 10px; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; letter-spacing: -.05em; }
+.intro { color: var(--muted); margin: 0 0 26px; line-height: 1.6; }
+nav { display: flex; gap: 8px; margin-bottom: 12px; }
+button, select {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--white);
+  color: var(--ink);
+  min-height: 42px;
+  padding: 8px 13px;
+}
+button { cursor: pointer; }
+button[aria-pressed=true] { background: var(--green); color: white; border-color: var(--green); }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid #ae5b25; outline-offset: 3px; }
+section { background: var(--white); border: 1px solid var(--line); padding: clamp(16px, 3vw, 29px); border-radius: 13px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; padding-bottom: 20px; }
+.context { margin: 0 0 4px; }
+.setup { margin: 0 0 17px; color: var(--muted); line-height: 1.55; }
+h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); margin: 0; }
+.bound { white-space: nowrap; }
+.controls, .switches { display: flex; flex-wrap: wrap; gap: 14px; }
+.controls label { display: grid; gap: 6px; font-size: .88rem; color: var(--muted); }
+.outcome { border-left: 4px solid var(--green); background: var(--pale); padding: 12px 15px; margin: 19px 0; line-height: 1.55; }
+.outcome[data-status=conflict] { border-color: var(--rust); background: #f6eae3; }
+h3 { font-size: 1rem; margin: 0; }
+.timeline-title, .timeline-controls { display: flex; gap: 9px; align-items: center; justify-content: space-between; margin: 12px 0; }
+#moves { flex: 1; display: flex; gap: 6px; overflow-x: auto; padding: 3px; }
+#moves button { white-space: nowrap; }
+.rows, .groups { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.row, .group { border: 1px solid var(--line); border-radius: 8px; padding: 13px; min-width: 0; }
+.cells { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0; }
+.cell { display: grid; place-items: center; min-height: 43px; border-radius: 6px; background: var(--paper); font: 700 1.2rem ui-monospace, monospace; }
+.cell[aria-current=true] { background: var(--green); color: white; text-decoration: underline; }
+.row p, .group p, .group li, #history-core { margin: 7px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+.switches { border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+.switches label { display: flex; align-items: center; gap: 5px; min-height: 30px; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--green); }
+footer { display: flex; justify-content: space-between; gap: 8px; padding: 20px 0 30px; }
+@media (max-width: 640px) {
+  main { width: calc(100% - 24px); }
+  .rows, .groups { grid-template-columns: 1fr; }
+  .controls label { flex: 1 1 180px; }
+}
+</style>
+<body>
+<main>
+  <header class="mast">
+    <a href="../../../README.md">SBS</a><span>第十六期</span>
+  </header>
+  <h1>失败之后怎样继续？</h1>
+  <p class="intro">改变观察或要求，查看哪些后续动作能同时满足仍有可能的起点。</p>
+  <nav aria-label="实验">
+    <button id="nav-history" aria-pressed="true">Storybook · 重试</button>
+    <button id="nav-policy" aria-pressed="false">Shadow · 处置策略</button>
+  </nav>
+  <section id="history">
+    <header class="section-heading">
+      <div><p class="context">Storybook 类的提取模型</p><h2>恢复到 B，末步撤销</h2></div>
+      <span class="bound">最多四步</span>
+    </header>
+    <p class="setup">历史为 A B C D。从 C 撤销到 B 时中断，游标可能仍在 C，也可能已经到了 B。</p>
+    <div class="controls">
+      <label>失败位置
+        <select id="checkpoint">
+          <option value="locationHidden">无法区分前后</option>
+          <option value="beforeMove">游标移动前</option>
+          <option value="afterMove">游标移动后</option>
+        </select>
+      </label>
+      <label>验收要求
+        <select id="profile">
+          <option value="pure">只核位置和返回的快照</option>
+          <option value="counted">还要求最多复制一次</option>
+        </select>
+      </label>
+    </div>
+    <p id="outcome" class="outcome" aria-live="polite"></p>
+    <div id="timeline">
+      <div class="timeline-title"><h3 id="trail-title"></h3><span id="step-label"></span></div>
+      <div class="timeline-controls">
+        <button id="prev" aria-label="上一步">←</button>
+        <div id="moves" aria-label="选择步骤"></div>
+        <button id="next" aria-label="下一步">→</button>
+      </div>
+      <div id="rows" class="rows"></div>
+    </div>
+    <div id="history-core"></div>
+  </section>
+  <section id="policy" hidden>
+    <header class="section-heading">
+      <div><p class="context">Shadow · 手工设计对照</p><h2>写入是否需要再发一次？</h2></div>
+    </header>
+    <p class="setup">保存返回失败时，可能尚未写入、本次已写入，或已有他人更新。遇到他人更新要保留并报告冲突，其余情况要确保本次只提交一次并确认。</p>
+    <fieldset class="switches">
+      <legend>观察与限制</legend>
+      <label><input type="checkbox" id="head"> 知道头是否变化</label>
+      <label><input type="checkbox" id="receipt"> 知道回执是否属于本次</label>
+      <label><input type="checkbox" id="strict"> 不发出陈旧请求</label>
+    </fieldset>
+    <p id="policy-result" class="outcome" aria-live="polite"></p>
+    <div id="groups" class="groups"></div>
+  </section>
+  <footer><a href="../report.md">实验报告</a><span>证据 <code id="seal"></code></span></footer>
+</main>
+<script type="application/json" id="retry-data">{"seal":"541e0898a1156a6d8783cc6cea98a76d29c6dcb96f87f4bd1253d1d51f5ec23d","snapshots":{"afterMove":["A","B","C","D"],"beforeMove":["A","B","C","D"]},"resume":[{"id":"pure","inspected":15,"groups":[{"id":"afterMove","starts":["afterMove"],"status":"feasible","possible":["seq_3","seq_11","seq_13","seq_14"],"shortest":2,"witnesses":[{"id":"seq_3","moves":["redo","undo"],"observations":[{"start":"afterMove","exit":"return","result":"B","index":1,"events":0}],"traces":[{"start":"afterMove","initial":1,"steps":[{"op":"redo","index":2,"result":"C","events":0,"clones":1},{"op":"undo","index":1,"result":"B","events":0,"clones":1}]}]}]},{"id":"beforeMove","starts":["beforeMove"],"status":"feasible","possible":["seq_1","seq_5","seq_6","seq_14"],"shortest":1,"witnesses":[{"id":"seq_1","moves":["undo"],"observations":[{"start":"beforeMove","exit":"return","result":"B","index":1,"events":0}],"traces":[{"start":"beforeMove","initial":2,"steps":[{"op":"undo","index":1,"result":"B","events":0,"clones":1}]}]}]},{"id":"locationHidden","starts":["afterMove","beforeMove"],"status":"feasible","possible":["seq_14"],"shortest":4,"witnesses":[{"id":"seq_14","moves":["redo","redo","undo","undo"],"observations":[{"start":"afterMove","exit":"return","result":"B","index":1,"events":0},{"start":"beforeMove","exit":"return","result":"B","index":1,"events":0}],"traces":[{"start":"afterMove","initial":1,"steps":[{"op":"redo","index":2,"result":"C","events":0,"clones":1},{"op":"redo","index":3,"result":"D","events":0,"clones":1},{"op":"undo","index":2,"result":"C","events":0,"clones":1},{"op":"undo","index":1,"result":"B","events":0,"clones":1}]},{"start":"beforeMove","initial":2,"steps":[{"op":"redo","index":3,"result":"D","events":0,"clones":1},{"op":"redo","index":3,"result":null,"events":0,"clones":0},{"op":"undo","index":2,"result":"C","events":0,"clones":1},{"op":"undo","index":1,"result":"B","events":0,"clones":1}]}]}]}],"labels":{"seq_1":"撤销","seq_2":"撤销 → 撤销","seq_3":"重做 → 撤销","seq_4":"撤销 → 撤销 → 撤销","seq_5":"撤销 → 重做 → 撤销","seq_6":"重做 → 撤销 → 撤销","seq_7":"重做 → 重做 → 撤销","seq_8":"撤销 → 撤销 → 撤销 → 撤销","seq_9":"撤销 → 撤销 → 重做 → 撤销","seq_10":"撤销 → 重做 → 撤销 → 撤销","seq_11":"撤销 → 重做 → 重做 → 撤销","seq_12":"重做 → 撤销 → 撤销 → 撤销","seq_13":"重做 → 撤销 → 重做 → 撤销","seq_14":"重做 → 重做 → 撤销 → 撤销","seq_15":"重做 → 重做 → 重做 → 撤销"}},{"id":"counted","inspected":15,"groups":[{"id":"afterMove","starts":["afterMove"],"status":"conflict","possible":[],"minimum":{"status":"minimum","size":2,"cores":[{"items":[{"start":"afterMove","clause":"oncePosition"},{"start":"afterMove","clause":"boundedEffects"}],"deletion":[{"removed":{"start":"afterMove","clause":"oncePosition"},"witness":"seq_1"},{"removed":{"start":"afterMove","clause":"boundedEffects"},"witness":"seq_3"}]}],"checked":6},"shortest":null,"witnesses":[],"reference":{"moves":["redo","undo"],"traces":[{"start":"afterMove","initial":1,"steps":[{"op":"redo","index":2,"result":"C","events":1,"clones":1},{"op":"undo","index":1,"result":"B","events":1,"clones":1}]}]}},{"id":"beforeMove","starts":["beforeMove"],"status":"feasible","possible":["seq_1"],"shortest":1,"witnesses":[{"id":"seq_1","moves":["undo"],"observations":[{"start":"beforeMove","exit":"return","result":"B","index":1,"events":1}],"traces":[{"start":"beforeMove","initial":2,"steps":[{"op":"undo","index":1,"result":"B","events":1,"clones":1}]}]}]},{"id":"locationHidden","starts":["afterMove","beforeMove"],"status":"conflict","possible":[],"minimum":{"status":"minimum","size":2,"cores":[{"items":[{"start":"afterMove","clause":"oncePosition"},{"start":"afterMove","clause":"boundedEffects"}],"deletion":[{"removed":{"start":"afterMove","clause":"oncePosition"},"witness":"seq_1"},{"removed":{"start":"afterMove","clause":"boundedEffects"},"witness":"seq_3"}]},{"items":[{"start":"afterMove","clause":"oncePosition"},{"start":"beforeMove","clause":"boundedEffects"}],"deletion":[{"removed":{"start":"afterMove","clause":"oncePosition"},"witness":"seq_1"},{"removed":{"start":"beforeMove","clause":"boundedEffects"},"witness":"seq_3"}]}],"checked":21},"shortest":null,"witnesses":[],"reference":{"moves":["redo","redo","undo","undo"],"traces":[{"start":"afterMove","initial":1,"steps":[{"op":"redo","index":2,"result":"C","events":1,"clones":1},{"op":"redo","index":3,"result":"D","events":1,"clones":1},{"op":"undo","index":2,"result":"C","events":1,"clones":1},{"op":"undo","index":1,"result":"B","events":1,"clones":1}]},{"start":"beforeMove","initial":2,"steps":[{"op":"redo","index":3,"result":"D","events":1,"clones":1},{"op":"redo","index":3,"result":null,"events":0,"clones":0},{"op":"undo","index":2,"result":"C","events":1,"clones":1},{"op":"undo","index":1,"result":"B","events":1,"clones":1}]}]}}],"labels":{"seq_1":"撤销","seq_2":"撤销 → 撤销","seq_3":"重做 → 撤销","seq_4":"撤销 → 撤销 → 撤销","seq_5":"撤销 → 重做 → 撤销","seq_6":"重做 → 撤销 → 撤销","seq_7":"重做 → 重做 → 撤销","seq_8":"撤销 → 撤销 → 撤销 → 撤销","seq_9":"撤销 → 撤销 → 重做 → 撤销","seq_10":"撤销 → 重做 → 撤销 → 撤销","seq_11":"撤销 → 重做 → 重做 → 撤销","seq_12":"重做 → 撤销 → 撤销 → 撤销","seq_13":"重做 → 撤销 → 重做 → 撤销","seq_14":"重做 → 重做 → 撤销 → 撤销","seq_15":"重做 → 重做 → 重做 → 撤销"}}],"policy":[{"clauses":["receipt","publishOnce","preserve"],"combinations":[{"observations":[],"groups":[{"id":"group_1","starts":["unwritten","published","superseded"],"status":"conflict","possible":[],"minimum":{"status":"minimum","size":2,"cores":[{"items":[{"start":"published","clause":"receipt"},{"start":"superseded","clause":"receipt"}],"deletion":[{"removed":{"start":"published","clause":"receipt"},"witness":"retryExpected"},{"removed":{"start":"superseded","clause":"receipt"},"witness":"retarget"}]}],"checked":45}}],"seal":"1c06335c8a7a7126bdaa553190c8caf98fbf2eeebc6a89f770f9cef6392554af"},{"observations":["headMoved"],"groups":[{"id":"group_1","starts":["unwritten"],"status":"feasible","possible":["retryExpected","retarget"]},{"id":"group_2","starts":["published","superseded"],"status":"conflict","possible":[],"minimum":{"status":"minimum","size":2,"cores":[{"items":[{"start":"published","clause":"receipt"},{"start":"superseded","clause":"receipt"}],"deletion":[{"removed":{"start":"published","clause":"receipt"},"witness":"retryExpected"},{"removed":{"start":"superseded","clause":"receipt"},"witness":"retarget"}]}],"checked":21}}],"seal":"d6c330a0a8af5b3eb94bf86aeafc9bae15f09df314bfa2aaed5147ec61e30966"},{"observations":["matchedReceipt"],"groups":[{"id":"group_1","starts":["unwritten","superseded"],"status":"feasible","possible":["retryExpected"]},{"id":"group_2","starts":["published"],"status":"feasible","possible":["confirm"]}],"seal":"21ed86fcbebabad3f08b067a17143044432b6662d0166498c3254db9f2660782"},{"observations":["headMoved","matchedReceipt"],"groups":[{"id":"group_1","starts":["unwritten"],"status":"feasible","possible":["retryExpected","retarget"]},{"id":"group_2","starts":["published"],"status":"feasible","possible":["confirm"]},{"id":"group_3","starts":["superseded"],"status":"feasible","possible":["retryExpected","reportConflict"]}],"seal":"a070397f12eb3b2213e00369aa449276f689b5aa23f7fb0bc35719f73c33be1b"}],"minimum":[["matchedReceipt"]]},{"clauses":["receipt","publishOnce","preserve","noStaleAttempt"],"combinations":[{"observations":[],"groups":[{"id":"group_1","starts":["unwritten","published","superseded"],"status":"conflict","possible":[],"minimum":{"status":"minimum","size":2,"cores":[{"items":[{"start":"unwritten","clause":"publishOnce"},{"start":"published","clause":"noStaleAttempt"}],"deletion":[{"removed":{"start":"unwritten","clause":"publishOnce"},"witness":"confirm"},{"removed":{"start":"published","clause":"noStaleAttempt"},"witness":"retryExpected"}]},{"items":[{"start":"unwritten","clause":"publishOnce"},{"start":"superseded","clause":"noStaleAttempt"}],"deletion":[{"removed":{"start":"unwritten","clause":"publishOnce"},"witness":"confirm"},{"removed":{"start":"superseded","clause":"noStaleAttempt"},"witness":"retryExpected"}]},{"items":[{"start":"published","clause":"receipt"},{"start":"superseded","clause":"receipt"}],"deletion":[{"removed":{"start":"published","clause":"receipt"},"witness":"retryExpected"},{"removed":{"start":"superseded","clause":"receipt"},"witness":"retarget"}]}],"checked":78}}],"seal":"fa78a36882281b9f7558c9dbbc339b2de391cab3dd78192fc224ac2c48a75478"},{"observations":["headMoved"],"groups":[{"id":"group_1","starts":["unwritten"],"status":"feasible","possible":["retryExpected","retarget"]},{"id":"group_2","starts":["published","superseded"],"status":"conflict","possible":[],"minimum":{"status":"minimum","size":2,"cores":[{"items":[{"start":"published","clause":"receipt"},{"start":"superseded","clause":"receipt"}],"deletion":[{"removed":{"start":"published","clause":"receipt"},"witness":"retryExpected"},{"removed":{"start":"superseded","clause":"receipt"},"witness":"retarget"}]}],"checked":36}}],"seal":"92ffed157fb7d2a33af7d19a96a2fb1d934d41f14632d1122d66e8ad767b2a6e"},{"observations":["matchedReceipt"],"groups":[{"id":"group_1","starts":["unwritten","superseded"],"status":"conflict","possible":[],"minimum":{"status":"minimum","size":2,"cores":[{"items":[{"start":"unwritten","clause":"publishOnce"},{"start":"superseded","clause":"noStaleAttempt"}],"deletion":[{"removed":{"start":"unwritten","clause":"publishOnce"},"witness":"confirm"},{"removed":{"start":"superseded","clause":"noStaleAttempt"},"witness":"retryExpected"}]}],"checked":36}},{"id":"group_2","starts":["published"],"status":"feasible","possible":["confirm"]}],"seal":"584f4fcf58e01361e7f0488d0618644140a4cccc2c080afd3cfa9a0b4b9e41b7"},{"observations":["headMoved","matchedReceipt"],"groups":[{"id":"group_1","starts":["unwritten"],"status":"feasible","possible":["retryExpected","retarget"]},{"id":"group_2","starts":["published"],"status":"feasible","possible":["confirm"]},{"id":"group_3","starts":["superseded"],"status":"feasible","possible":["reportConflict"]}],"seal":"17263c295f589cbf70d472e4fe3ef38a2913e30244fd1b93d4f962e08750b7be"}],"minimum":[["headMoved","matchedReceipt"]]}]}</script>
+<script>const data = JSON.parse(document.querySelector('#retry-data').textContent);
+const byId = id => document.getElementById(id);
+const element = (tag, text, className) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+};
+const starts = { beforeMove: '游标移动前', afterMove: '游标移动后' };
+const moves = { undo: '撤销', redo: '重做' };
+const strategies = { retryExpected: '按原预期重试', retarget: '改用当前头写入', confirm: '确认已保存', reportConflict: '报告冲突' };
+const alternatives = { unwritten: '本次未写入', published: '本次已发布', superseded: '另一方已写入' };
+const clauses = {
+  returned: '正常返回', oncePosition: '最终游标在 B', boundedEffects: '至多复制一次',
+  receipt: '回执与事实一致', publishOnce: '本次落盘次数正确', preserve: '保留他人的修改', noStaleAttempt: '不发出陈旧请求',
+};
+let at = 0;
+
+function highlight(section) {
+  for (const name of ['history', 'policy']) {
+    byId(name).hidden = section !== name;
+    byId('nav-' + name).setAttribute('aria-pressed', String(section === name));
+  }
+}
+
+function describeCore(holder, minimum, labels) {
+  const core = minimum?.cores?.[0];
+  if (!core) { holder.replaceChildren(); return; }
+  const details = element('details');
+  details.append(element('summary', '展开一组最小冲突及逐项删除的见证'));
+  const list = element('ol');
+  for (const removed of core.deletion) {
+    const { start, clause } = removed.removed;
+    const witness = labels[removed.witness] ?? removed.witness;
+    const name = starts[start] ?? alternatives[start] ?? start;
+    list.append(element('li', '取消「' + name + ' · ' + (clauses[clause] ?? clause) + '」后，可选 ' + witness));
+  }
+  details.append(list);
+  holder.replaceChildren(details);
+}
+
+function trail(trace) {
+  const node = element('article', undefined, 'row');
+  node.append(element('h3', starts[trace.start]));
+  const moment = trace.steps[at - 1];
+  const cursor = moment?.index ?? trace.initial;
+  const cells = element('div', undefined, 'cells');
+  for (const [index, value] of data.snapshots[trace.start].entries()) {
+    const cell = element('span', value, 'cell');
+    cell.setAttribute('aria-current', String(index === cursor));
+    cells.append(cell);
+  }
+  const copies = trace.steps.slice(0, at).reduce((total, frame) => total + frame.clones, 0);
+  const receipt = at ? (moment.result === null ? '无快照返回' : '返回 ' + moment.result) : '等待第一步';
+  node.append(cells, element('p', '游标 ' + cursor + '　·　累计复制 ' + copies + ' 次　·　' + receipt));
+  return node;
+}
+
+function renderHistory(restoreFocus = false) {
+  const profile = data.resume.find(item => item.id === byId('profile').value);
+  const group = profile.groups.find(item => item.id === byId('checkpoint').value);
+  const winner = group.witnesses[0];
+  const playback = winner ?? group.reference;
+  const outcome = byId('outcome');
+  outcome.dataset.status = group.status;
+  outcome.textContent = winner ? '最短 ' + group.shortest + ' 步。适用于当前可能的起点。'
+    : group.status === 'conflict' ? '已比较 ' + profile.inspected + ' 个候选。当前要求下没有共同方案。' : '当前范围尚无可核实的结论。';
+  byId('timeline').hidden = !playback;
+  describeCore(byId('history-core'), group.minimum, profile.labels);
+  if (!playback) return;
+  byId('trail-title').textContent = winner ? '最短动作串' : '反例 · 这条路线超出复制预算';
+  at = Math.min(at, playback.moves.length);
+  byId('step-label').textContent = '第 ' + at + ' / ' + playback.moves.length + ' 步';
+  byId('prev').disabled = at === 0;
+  byId('next').disabled = at === playback.moves.length;
+  const buttons = ['起点', ...playback.moves.map(move => moves[move])].map((name, index) => {
+    const button = element('button', name);
+    button.setAttribute('aria-pressed', String(index === at));
+    button.onclick = () => { at = index; renderHistory(true); };
+    return button;
+  });
+  byId('moves').replaceChildren(...buttons);
+  byId('rows').replaceChildren(...playback.traces.map(trail));
+  if (restoreFocus) buttons[at].focus();
+}
+
+function renderPolicy() {
+  const selected = [];
+  if (byId('head').checked) selected.push('headMoved');
+  if (byId('receipt').checked) selected.push('matchedReceipt');
+  const profile = data.policy[Number(byId('strict').checked)];
+  const result = profile.combinations.find(value => JSON.stringify(value.observations) === JSON.stringify(selected));
+  const allowed = result.groups.filter(group => group.status === 'feasible').length;
+  const message = byId('policy-result');
+  message.dataset.status = allowed === result.groups.length ? 'feasible' : 'conflict';
+  message.textContent = result.groups.length + ' 个观测组，' + allowed + ' 个组存在共同处置。';
+  byId('groups').replaceChildren(...result.groups.map(group => {
+    const card = element('article', undefined, 'group');
+    card.append(element('h3', group.starts.map(id => alternatives[id]).join(' / ')));
+    const routes = group.possible.map(id => strategies[id]);
+    card.append(element('p', routes.length ? '可选　' + routes.join('、') : '没有共同处置'));
+    const core = element('div');
+    describeCore(core, group.minimum, strategies);
+    card.append(core);
+    return card;
+  }));
+}
+
+byId('seal').textContent = data.seal.slice(0, 12);
+byId('nav-history').onclick = () => highlight('history');
+byId('nav-policy').onclick = () => highlight('policy');
+byId('prev').onclick = () => { at--; renderHistory(); };
+byId('next').onclick = () => { at++; renderHistory(); };
+for (const name of ['checkpoint', 'profile']) byId(name).onchange = () => { at = 0; renderHistory(); };
+for (const name of ['head', 'receipt', 'strict']) byId(name).onchange = renderPolicy;
+renderHistory();
+renderPolicy();
+</script>
+</body>
+</html>
