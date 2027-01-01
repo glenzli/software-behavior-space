@@ -36,6 +36,7 @@ def main():
         if operation=='compare':
             for name in ('workspace','request','qualification','proof'):u.add_argument('--old-'+name,required=True)
         if operation!='inspect':u.add_argument('--check')
+        u.add_argument('--continuation',action='store_true')
     scan=m.add_parser('scan',allow_abbrev=False);scan.add_argument('--manifest',required=True)
     u=m.add_parser('reissue',allow_abbrev=False)
     u.add_argument('--record',required=True);u.add_argument('--workspace',required=True)
@@ -43,9 +44,30 @@ def main():
     g=u.add_mutually_exclusive_group(required=True);g.add_argument('--plan',action='store_true')
     g.add_argument('--execute',action='store_true');g.add_argument('--check')
     u.add_argument('--approved-plan')
+    u.add_argument('--continuation',action='store_true')
     x=p.parse_args()
     if x.command=='maintain':
         from src.assessment import current_maintenance as cm
+        if getattr(x,'continuation',False):
+            # Explicit mode permits bounded non-symlink reads *before* format
+            # discovery, without changing legacy record/stdin behavior.
+            from src.assessment import continuation_maintenance as m
+            def load(path,limit=cm.LIMIT):return cm.load(path,limit)[1]
+            if x.operation=='reissue':
+                need(x.approved_plan is None or x.execute,'REISSUE_MODE')
+                record=load(x.record);args=(record,x.old_workspace,x.old_request,x.old_qualification,x.old_proof,x.workspace)
+                if x.plan:return m.plan(*args)
+                if x.check:return m.check(*args,load(x.check))
+                need(x.approved_plan is not None,'CONTINUATION_REISSUE_APPROVED_PLAN_REQUIRED')
+                return m.execute(*args,approved_plan=load(x.approved_plan))
+            args=(x.workspace,x.request,x.qualification,x.proof)
+            if x.operation=='intake':
+                return m.check_record(*args,load(x.check)) if x.check else m.intake(*args)
+            record=load(x.record)
+            if x.operation=='inspect':return m.inspect(*args,record)
+            result=m.compare(record,x.old_workspace,x.old_request,x.old_qualification,x.old_proof,*args)
+            if x.check:need(canonical(result)==canonical(load(x.check)),'MAINTENANCE_COMPARISON_REPLAY')
+            return result
         if x.operation=='scan':
             from src.assessment import current_impact_scan as ci
             return ci.scan(x.manifest)
@@ -119,6 +141,14 @@ def main():
     if x.actionable:
         from src.assessment import actionable
         need(actionable.supported(req),'CURRENT_ACTIONABLE_SCOPE')
+    if type(req) is dict and req.get('format')=='sbs.assessment-current-continuation/1':
+        need(bool(x.workspace) and bool(x.qualification) and x.qualification!='-','CURRENT_CONTINUATION_INPUT_REQUIRED')
+        from src.assessment import current_continuation as owner
+        if x.command=='verify':
+            from src.assessment import current_maintenance as cm
+            return owner.check(x.workspace,req,x.qualification,cm.load(x.proof,owner.LIMIT)[1])
+        result=owner.issue(x.workspace,req,x.qualification)
+        return result if x.proof else owner.summary(result)
     if type(req) is dict and req.get('format')=='sbs.assessment-current-batch/1':
         need(bool(x.workspace) and bool(x.qualification) and x.qualification!='-','CURRENT_BATCH_INPUT_REQUIRED')
         from src.assessment import current_batch
