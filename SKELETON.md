@@ -317,3 +317,8 @@
 
 - [CLI](scripts/adaptive_sampling.mjs)通过[归档准入与 monitor 提升](src/adaptive_sampling/admission.mjs)复用 Stage47 源关系，分开当前状态、刚消耗末边及累计历史，固定 primitive 命令时钟、可靠计步和仅付费 q 的分析合同。
 - [支持代数](src/adaptive_sampling/model.mjs)产生全部相容响应，[Bellman 与具体策略核验](src/adaptive_sampling/bellman.mjs)分别校验供给的局部最小最坏值及可达产品的最大前缀价格；[固定计划参照](src/adaptive_sampling/fixed.mjs)只枚举小 H 子集，允许逻辑早停。[模式代价对照](src/adaptive_sampling/mode_tradeoff.mjs)验证声明合成结构的紧记忆界。[证书](src/adaptive_sampling/certificate.mjs)绑定证据与范围，不运行应用或安装传感器。见[数学条件](docs/adaptive-sampling.md)、[报告](experiments/adaptive-sampling/REPORT.md)、[专项测试](test/adaptive-sampling.test.mjs)。
+
+## 独立需求驱动的自动评估与归档补证
+
+- [CLI](scripts/assess_sbs.py)由[固定源准入](src/assessment/admission.py)校验既有 Storybook 源关系、适配器、独立需求及至多两个连续阶段，沿用义务和环境核。
+- [需求缺口与重绑定](src/assessment/plan.py)区分源点和产品上下文、已知前缀、批准归档和真实运行权限；不跳过未匹配的后继。[评估编排](src/assessment/runner.py)记录四个核心对象、策略下界/乐观上界与无过滤前缀，重放原生证明及路由，实际运行 UNKNOWN。见[数学条件](docs/assessment.md)、[报告](experiments/assessment/REPORT.md)、[专项测试](test/assessment/)。

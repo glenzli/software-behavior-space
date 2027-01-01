@@ -6,6 +6,7 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 
 **[SBS 核心数学规范](docs/sbs-core-spec.md)**：四类核心对象、五种证书操作与严格的观察、约束、保障边界。
 
+- **[第五十期 · 从独立需求到证书与补证计划](experiments/assessment/REPORT.md)** · [自动评估流程](docs/assessment.md) · [评估入口](scripts/assess_sbs.py) · [独立请求](experiments/assessment/requests/demand-rebind.json) · [归档证书](experiments/assessment/receipts/demand-rebind-proof.json)
 - **[第四十九期 · 并非每一步都要看，但省下的读数会花掉多少记忆](experiments/adaptive-sampling/REPORT.md)** · [付费观测与截止条件](docs/adaptive-sampling.md) · [采样代价核验入口](scripts/adaptive_sampling.mjs) · [归档证书](experiments/adaptive-sampling/receipts/proof.json)
 - **[第四十八期 · 什么样的微步可以从局部结果时钟消去](experiments/weak-cut/REPORT.md)** · [观察与逐纤维弱提升](docs/weak-cut.md) · [有限提升核验入口](scripts/weak_cut.mjs) · [归档证书](experiments/weak-cut/receipts/proof.json)
 - **[第四十七期 · 忘不掉的那一点记忆究竟需要多少位](experiments/persistent-observer/REPORT.md)** · [持久观测与采样精度](docs/persistent-observer.md) · [覆盖核验入口](scripts/persistent_observer.mjs) · [归档证书](experiments/persistent-observer/receipts/proof.json)
