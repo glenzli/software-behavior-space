@@ -1,0 +1,3810 @@
+{
+  "cases": {
+    "controlled-greedy": {
+      "H": null,
+      "conditional_plans": {
+        "0": {
+          "available": [
+            "P",
+            "Q",
+            "R"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "Q"
+              ],
+              "world": "5"
+            },
+            {
+              "packages": [
+                "R"
+              ],
+              "world": "6"
+            }
+          ],
+          "expanded": 3,
+          "oracle_subsets": 8,
+          "solutions": [
+            {
+              "cost": 2,
+              "minimality_drop_witness": {
+                "Q": "1",
+                "R": "3"
+              },
+              "packages": [
+                "Q",
+                "R"
+              ],
+              "remaining_worlds": [
+                "0"
+              ]
+            }
+          ]
+        }
+      },
+      "edge_counts": {
+        "hi": 6,
+        "lo": 0
+      },
+      "first_bad": {
+        "hi": {
+          "0": null,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1
+        },
+        "lo": {
+          "0": null,
+          "1": null,
+          "2": null,
+          "3": null,
+          "4": null,
+          "5": null,
+          "6": null
+        }
+      },
+      "independent_oracle": {
+        "edge_extensions": 6,
+        "reachable_state_world_pairs": 20,
+        "world_polarities": 14
+      },
+      "lower_bad_worlds": [],
+      "model_binding": "eae423c23dfa1cf8385492bcb3750648e496fd0a52964a7467cbbf2e6f9f33cc",
+      "proof_checks": {
+        "hi": 12,
+        "lo": 0
+      },
+      "proposed_packages": {
+        "P": {
+          "cost": 1,
+          "kind": "source-proof-obligation",
+          "mask": 97,
+          "meaning": "hypothetically closes these effects",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0",
+            "5",
+            "6"
+          ]
+        },
+        "Q": {
+          "cost": 1,
+          "kind": "source-proof-obligation",
+          "mask": 89,
+          "meaning": "hypothetically closes these effects",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0",
+            "3",
+            "4",
+            "6"
+          ]
+        },
+        "R": {
+          "cost": 1,
+          "kind": "source-proof-obligation",
+          "mask": 39,
+          "meaning": "hypothetically closes these effects",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0",
+            "1",
+            "2",
+            "5"
+          ]
+        }
+      },
+      "safe_worlds": [
+        "0"
+      ],
+      "scope": {
+        "controlled": "six distinct possible extra effects and one safe world; proof packages assert genuine exclusion only if successfully qualified"
+      },
+      "state_count": 2,
+      "stats": {
+        "hi": {
+          "edge_mask_extensions": 6,
+          "layers": 2,
+          "state_world_pairs": 13
+        },
+        "lo": {
+          "edge_mask_extensions": 0,
+          "layers": 1,
+          "state_world_pairs": 7
+        }
+      },
+      "upper_bad_worlds": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "whole_region_status": "UNRESOLVED",
+      "worlds": {
+        "0": {
+          "fault": 0
+        },
+        "1": {
+          "fault": 1
+        },
+        "2": {
+          "fault": 2
+        },
+        "3": {
+          "fault": 3
+        },
+        "4": {
+          "fault": 4
+        },
+        "5": {
+          "fault": 5
+        },
+        "6": {
+          "fault": 6
+        }
+      }
+    },
+    "controlled-no-cover": {
+      "H": null,
+      "conditional_plans": {
+        "0": {
+          "available": [
+            "P",
+            "Q"
+          ],
+          "clauses": [
+            {
+              "packages": [],
+              "world": "6"
+            }
+          ],
+          "expanded": 0,
+          "obstruction_world": "6",
+          "oracle_subsets": 4,
+          "solutions": []
+        }
+      },
+      "edge_counts": {
+        "hi": 6,
+        "lo": 0
+      },
+      "first_bad": {
+        "hi": {
+          "0": null,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1
+        },
+        "lo": {
+          "0": null,
+          "1": null,
+          "2": null,
+          "3": null,
+          "4": null,
+          "5": null,
+          "6": null
+        }
+      },
+      "independent_oracle": {
+        "edge_extensions": 6,
+        "reachable_state_world_pairs": 20,
+        "world_polarities": 14
+      },
+      "lower_bad_worlds": [],
+      "model_binding": "eae423c23dfa1cf8385492bcb3750648e496fd0a52964a7467cbbf2e6f9f33cc",
+      "proof_checks": {
+        "hi": 12,
+        "lo": 0
+      },
+      "proposed_packages": {
+        "P": {
+          "cost": 1,
+          "kind": "source-proof-obligation",
+          "mask": 97,
+          "meaning": "hypothetically closes these effects",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0",
+            "5",
+            "6"
+          ]
+        },
+        "Q": {
+          "cost": 1,
+          "kind": "source-proof-obligation",
+          "mask": 89,
+          "meaning": "hypothetically closes these effects",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0",
+            "3",
+            "4",
+            "6"
+          ]
+        }
+      },
+      "safe_worlds": [
+        "0"
+      ],
+      "scope": {
+        "controlled": "six distinct possible extra effects and one safe world; proof packages assert genuine exclusion only if successfully qualified"
+      },
+      "state_count": 2,
+      "stats": {
+        "hi": {
+          "edge_mask_extensions": 6,
+          "layers": 2,
+          "state_world_pairs": 13
+        },
+        "lo": {
+          "edge_mask_extensions": 0,
+          "layers": 1,
+          "state_world_pairs": 7
+        }
+      },
+      "upper_bad_worlds": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "whole_region_status": "UNRESOLVED",
+      "worlds": {
+        "0": {
+          "fault": 0
+        },
+        "1": {
+          "fault": 1
+        },
+        "2": {
+          "fault": 2
+        },
+        "3": {
+          "fault": 3
+        },
+        "4": {
+          "fault": 4
+        },
+        "5": {
+          "fault": 5
+        },
+        "6": {
+          "fault": 6
+        }
+      }
+    },
+    "controlled-rootless": {
+      "H": null,
+      "conditional_plans": {
+        "normal": {
+          "available": [
+            "exclude-bad-effect",
+            "qualify-admitted-root"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "exclude-bad-effect"
+              ],
+              "world": "bad"
+            },
+            {
+              "packages": [
+                "qualify-admitted-root"
+              ],
+              "world": "rootless"
+            }
+          ],
+          "expanded": 3,
+          "oracle_subsets": 4,
+          "solutions": [
+            {
+              "cost": 2,
+              "minimality_drop_witness": {
+                "exclude-bad-effect": "bad",
+                "qualify-admitted-root": "rootless"
+              },
+              "packages": [
+                "exclude-bad-effect",
+                "qualify-admitted-root"
+              ],
+              "remaining_worlds": [
+                "normal"
+              ]
+            }
+          ]
+        }
+      },
+      "edge_counts": {
+        "hi": 1,
+        "lo": 1
+      },
+      "first_bad": {
+        "hi": {
+          "bad": 1,
+          "normal": null,
+          "rootless": null
+        },
+        "lo": {
+          "bad": 1,
+          "normal": null,
+          "rootless": null
+        }
+      },
+      "independent_oracle": {
+        "edge_extensions": 2,
+        "reachable_state_world_pairs": 6,
+        "world_polarities": 6
+      },
+      "lower_bad_worlds": [
+        "bad"
+      ],
+      "model_binding": "2cf10ddf2c729b7bb4f6b09259d955c444939e0d5bcee0b375a74bb1d55cd311",
+      "proof_checks": {
+        "hi": 2,
+        "lo": 2
+      },
+      "proposed_packages": {
+        "exclude-bad-effect": {
+          "cost": 1,
+          "kind": "source-proof-obligation",
+          "mask": 6,
+          "meaning": "",
+          "requires": [],
+          "truthful_success_worlds": [
+            "normal",
+            "rootless"
+          ]
+        },
+        "qualify-admitted-root": {
+          "cost": 1,
+          "kind": "environment-scope-contract",
+          "mask": 3,
+          "meaning": "",
+          "requires": [],
+          "truthful_success_worlds": [
+            "bad",
+            "normal"
+          ]
+        }
+      },
+      "safe_worlds": [
+        "normal"
+      ],
+      "scope": {
+        "controlled": "nonempty qualification candidate does not imply admissible initial scenario"
+      },
+      "state_count": 2,
+      "stats": {
+        "hi": {
+          "edge_mask_extensions": 1,
+          "layers": 2,
+          "state_world_pairs": 3
+        },
+        "lo": {
+          "edge_mask_extensions": 1,
+          "layers": 2,
+          "state_world_pairs": 3
+        }
+      },
+      "upper_bad_worlds": [
+        "bad"
+      ],
+      "whole_region_status": "MISSING_ADMITTED_ROOT",
+      "worlds": {
+        "bad": {},
+        "normal": {},
+        "rootless": {}
+      }
+    },
+    "paint-callback-admission": {
+      "H": null,
+      "conditional_plans": {
+        "00": {
+          "available": [
+            "exclude-captured-apply-after-callback",
+            "exclude-reentrant-callback"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "exclude-captured-apply-after-callback",
+                "exclude-reentrant-callback"
+              ],
+              "world": "11"
+            }
+          ],
+          "expanded": 3,
+          "oracle_subsets": 4,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "exclude-captured-apply-after-callback": "11"
+              },
+              "packages": [
+                "exclude-captured-apply-after-callback"
+              ],
+              "remaining_worlds": [
+                "00",
+                "10"
+              ]
+            },
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "exclude-reentrant-callback": "11"
+              },
+              "packages": [
+                "exclude-reentrant-callback"
+              ],
+              "remaining_worlds": [
+                "00",
+                "01"
+              ]
+            }
+          ]
+        },
+        "01": {
+          "available": [
+            "exclude-reentrant-callback"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "exclude-reentrant-callback"
+              ],
+              "world": "11"
+            }
+          ],
+          "expanded": 2,
+          "oracle_subsets": 4,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "exclude-reentrant-callback": "11"
+              },
+              "packages": [
+                "exclude-reentrant-callback"
+              ],
+              "remaining_worlds": [
+                "00",
+                "01"
+              ]
+            }
+          ]
+        },
+        "10": {
+          "available": [
+            "exclude-captured-apply-after-callback"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "exclude-captured-apply-after-callback"
+              ],
+              "world": "11"
+            }
+          ],
+          "expanded": 2,
+          "oracle_subsets": 4,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "exclude-captured-apply-after-callback": "11"
+              },
+              "packages": [
+                "exclude-captured-apply-after-callback"
+              ],
+              "remaining_worlds": [
+                "00",
+                "10"
+              ]
+            }
+          ]
+        }
+      },
+      "edge_counts": {
+        "hi": 4,
+        "lo": 4
+      },
+      "first_bad": {
+        "hi": {
+          "00": null,
+          "01": null,
+          "10": null,
+          "11": 3
+        },
+        "lo": {
+          "00": null,
+          "01": null,
+          "10": null,
+          "11": 3
+        }
+      },
+      "independent_oracle": {
+        "edge_extensions": 22,
+        "reachable_state_world_pairs": 30,
+        "world_polarities": 8
+      },
+      "lower_bad_worlds": [
+        "11"
+      ],
+      "model_binding": "56da669db648b7fb361c63a72d50760e6c17258d25feafe3f503f4cc0e780cf0",
+      "preserved_ordinary_anchor": [
+        "capture",
+        "apply-direct"
+      ],
+      "proof_checks": {
+        "hi": 16,
+        "lo": 16
+      },
+      "proposed_packages": {
+        "exclude-captured-apply-after-callback": {
+          "cost": 1,
+          "kind": "environment-scope-contract",
+          "mask": 5,
+          "meaning": "only when admitted scheduler forbids old captured application after callback",
+          "requires": [],
+          "truthful_success_worlds": [
+            "00",
+            "10"
+          ]
+        },
+        "exclude-reentrant-callback": {
+          "cost": 1,
+          "kind": "environment-scope-contract",
+          "mask": 3,
+          "meaning": "only when caller environment prohibits this qualified callback",
+          "requires": [],
+          "truthful_success_worlds": [
+            "00",
+            "01"
+          ]
+        }
+      },
+      "safe_worlds": [
+        "00",
+        "01",
+        "10"
+      ],
+      "scope": {
+        "boundary": "exact archived callback capture\u2192foreign\u2192captured apply loss; masks are proposed environment scopes, not actual source exclusion evidence; direct ordinary apply preserved under all options",
+        "case": "historical Paint reentry loss, environment admission alternatives",
+        "prior": "0d79a4a913b24625bc37450da6886377d0133c14b3d6849d69fdb192abeaf0de",
+        "source": {
+          "case": "Paint actual reentry prefix",
+          "claim": "capture permit current and foreign C retained; corrected invalidation is not installed source",
+          "pin": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37"
+        }
+      },
+      "source_witness_world11": [
+        "capture",
+        "foreign",
+        "apply-captured"
+      ],
+      "state_count": 6,
+      "stats": {
+        "hi": {
+          "edge_mask_extensions": 4,
+          "layers": 4,
+          "state_world_pairs": 15
+        },
+        "lo": {
+          "edge_mask_extensions": 4,
+          "layers": 4,
+          "state_world_pairs": 15
+        }
+      },
+      "upper_bad_worlds": [
+        "11"
+      ],
+      "whole_region_status": "UNRESOLVED",
+      "worlds": {
+        "00": {
+          "callback-admitted": false,
+          "captured-apply-admitted": false
+        },
+        "01": {
+          "callback-admitted": false,
+          "captured-apply-admitted": true
+        },
+        "10": {
+          "callback-admitted": true,
+          "captured-apply-admitted": false
+        },
+        "11": {
+          "callback-admitted": true,
+          "captured-apply-admitted": true
+        }
+      }
+    },
+    "rust-fixed-protocol-unknown": {
+      "H": null,
+      "conditional_plans": {
+        "atomic-invalidate": {
+          "available": [
+            "prove-invalidation",
+            "prove-no-stale"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "prove-invalidation",
+                "prove-no-stale"
+              ],
+              "world": "stale-prepare"
+            }
+          ],
+          "expanded": 3,
+          "oracle_subsets": 8,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "prove-no-stale": "stale-prepare"
+              },
+              "packages": [
+                "prove-no-stale"
+              ],
+              "remaining_worlds": [
+                "atomic-invalidate",
+                "recheck"
+              ]
+            },
+            {
+              "cost": 2,
+              "minimality_drop_witness": {
+                "prove-invalidation": "stale-prepare"
+              },
+              "packages": [
+                "prove-invalidation"
+              ],
+              "remaining_worlds": [
+                "atomic-invalidate"
+              ]
+            }
+          ]
+        },
+        "recheck": {
+          "available": [
+            "prove-no-stale",
+            "prove-recheck"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "prove-no-stale",
+                "prove-recheck"
+              ],
+              "world": "stale-prepare"
+            }
+          ],
+          "expanded": 3,
+          "oracle_subsets": 8,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "prove-no-stale": "stale-prepare"
+              },
+              "packages": [
+                "prove-no-stale"
+              ],
+              "remaining_worlds": [
+                "atomic-invalidate",
+                "recheck"
+              ]
+            },
+            {
+              "cost": 2,
+              "minimality_drop_witness": {
+                "prove-recheck": "stale-prepare"
+              },
+              "packages": [
+                "prove-recheck"
+              ],
+              "remaining_worlds": [
+                "recheck"
+              ]
+            }
+          ]
+        }
+      },
+      "edge_counts": {
+        "hi": 256,
+        "lo": 256
+      },
+      "first_bad": {
+        "hi": {
+          "atomic-invalidate": null,
+          "recheck": null,
+          "stale-prepare": 4
+        },
+        "lo": {
+          "atomic-invalidate": null,
+          "recheck": null,
+          "stale-prepare": 4
+        }
+      },
+      "independent_oracle": {
+        "edge_extensions": 416,
+        "reachable_state_world_pairs": 128,
+        "world_polarities": 6
+      },
+      "lower_bad_worlds": [
+        "stale-prepare"
+      ],
+      "model_binding": "a869153d396f13035f543f0d002ef37f444e4e0198506cbf2ad9544dba27a59d",
+      "proof_checks": {
+        "hi": 2048,
+        "lo": 2048
+      },
+      "proposed_packages": {
+        "prove-invalidation": {
+          "cost": 2,
+          "kind": "source-proof-obligation",
+          "mask": 1,
+          "meaning": "hypothetical actual implementation classification, no acquired source evidence",
+          "requires": [],
+          "truthful_success_worlds": [
+            "atomic-invalidate"
+          ]
+        },
+        "prove-no-stale": {
+          "cost": 1,
+          "kind": "source-proof-obligation",
+          "mask": 3,
+          "meaning": "hypothetical actual implementation classification, no acquired source evidence",
+          "requires": [],
+          "truthful_success_worlds": [
+            "atomic-invalidate",
+            "recheck"
+          ]
+        },
+        "prove-recheck": {
+          "cost": 2,
+          "kind": "source-proof-obligation",
+          "mask": 2,
+          "meaning": "hypothetical actual implementation classification, no acquired source evidence",
+          "requires": [],
+          "truthful_success_worlds": [
+            "recheck"
+          ]
+        }
+      },
+      "safe_worlds": [
+        "atomic-invalidate",
+        "recheck"
+      ],
+      "scope": {
+        "boundary": "wrappers are controlled alternatives, not app-installed modes. One latent implementation identity must remain fixed for entire path; every transition comes from that exact wrapper at same owner state.",
+        "case": "unknown fixed protocol among three controlled wrappers over qualified owned Rust method",
+        "parents": {
+          "atomic-invalidate": "3c6f2da8b3e0d6d854287cdc0cce03ac468e26deca6aedca63224b0e746fbd19",
+          "recheck": "cabb5dee1a171968800bc9f65f8ac1ef0bf7731c65f8937dd778657adeb06511",
+          "stale-prepare": "a928aa7019780287e49dfacb6b57e188505fc3d17a72cc3b278c9ceee05b94a4"
+        },
+        "source": {
+          "case": "rust-cross-owner-coordination-stale-prepare",
+          "scope": "controlled wrapper over two source exact pure methods; global contract retain at least one active; no actual installed guard",
+          "source_components": {
+            "A": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2",
+            "B": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2"
+          }
+        }
+      },
+      "state_count": 64,
+      "stats": {
+        "hi": {
+          "edge_mask_extensions": 114,
+          "layers": 8,
+          "state_world_pairs": 64
+        },
+        "lo": {
+          "edge_mask_extensions": 114,
+          "layers": 8,
+          "state_world_pairs": 64
+        }
+      },
+      "upper_bad_worlds": [
+        "stale-prepare"
+      ],
+      "whole_region_status": "UNRESOLVED",
+      "worlds": {
+        "atomic-invalidate": {
+          "protocol": "atomic-invalidate"
+        },
+        "recheck": {
+          "protocol": "recheck"
+        },
+        "stale-prepare": {
+          "protocol": "stale-prepare"
+        }
+      }
+    },
+    "rust-forget-persistent-mode": {
+      "H": null,
+      "edge_counts": {
+        "hi": 240,
+        "lo": 0
+      },
+      "first_bad": {
+        "hi": {
+          "merged": 4
+        },
+        "lo": {
+          "merged": null
+        }
+      },
+      "independent_oracle": {
+        "edge_extensions": 86,
+        "reachable_state_world_pairs": 24,
+        "world_polarities": 2
+      },
+      "lower_bad_worlds": [],
+      "model_binding": "ab25237d33d4044727a47fb648be113b9303d478b7f799804c186c5b72494456",
+      "proof_checks": {
+        "hi": 1680,
+        "lo": 0
+      },
+      "safe_worlds": [],
+      "scope": {
+        "controlled": "unqualified route union erases persistent implementation identity"
+      },
+      "state_count": 64,
+      "stats": {
+        "hi": {
+          "edge_mask_extensions": 86,
+          "layers": 7,
+          "state_world_pairs": 24
+        },
+        "lo": {
+          "edge_mask_extensions": 0,
+          "layers": 1,
+          "state_world_pairs": 0
+        }
+      },
+      "upper_bad_worlds": [
+        "merged"
+      ],
+      "whole_region_status": "UNRESOLVED",
+      "worlds": {
+        "merged": {}
+      }
+    },
+    "storybook-before-external": {
+      "H": 20,
+      "edge_counts": {
+        "hi": 138,
+        "lo": 126
+      },
+      "first_bad": {
+        "hi": {
+          "0000": null,
+          "0001": null,
+          "0010": null,
+          "0011": null,
+          "0100": null,
+          "0101": null,
+          "0110": null,
+          "0111": null,
+          "1000": null,
+          "1001": null,
+          "1010": null,
+          "1011": null,
+          "1100": null,
+          "1101": null,
+          "1110": null,
+          "1111": null
+        },
+        "lo": {
+          "0000": null,
+          "0001": null,
+          "0010": null,
+          "0011": null,
+          "0100": null,
+          "0101": null,
+          "0110": null,
+          "0111": null,
+          "1000": null,
+          "1001": null,
+          "1010": null,
+          "1011": null,
+          "1100": null,
+          "1101": null,
+          "1110": null,
+          "1111": null
+        }
+      },
+      "independent_oracle": {
+        "edge_extensions": 2496,
+        "reachable_state_world_pairs": 1312,
+        "world_polarities": 32
+      },
+      "lower_bad_worlds": [],
+      "model_binding": "512f822ba2507acdf87c8392c96a7ef3c30439a08984d5b896753bd36784bec6",
+      "proof_checks": {
+        "hi": 2760,
+        "lo": 2520
+      },
+      "safe_worlds": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "scope": {
+        "boundary": "source-known first20 d3/d4 callbacks and closed factors; external writer at step21 remains upper-only, controlled conservative split by guard/reference/floor preservation conditions; good sink abstracts any good outcome and stops. No evidence that external writer occurs or any real frame proof for x.",
+        "case": "Storybook guarded source and hypothetical unknown writer qualification alternatives",
+        "prior": "4d389af18d0987e68e6501cf675e599744fab8a0f6212c6d1da78b29864463d0",
+        "source": {
+          "N": 20,
+          "actual_sources": "source-proved known callbacks; external effect upper-only controlled boundary, not product event",
+          "baseline": "logical guard/reference safety property coloring plus step index known by bounded driver; no inference of source after N",
+          "case": "storybook-known-deliveries-then-unqualified-tail",
+          "condition": "first N calls from matched-workspace guarded callbacks d3/d4, state frame same owner and plain data; at N allow an explicitly modeled unqualified external effect",
+          "frame_source": "fce0f71431d57cc11aba48decb5cc47f00f1683038e2e9ddb6b3bc38056c6b84"
+        }
+      },
+      "state_count": 70,
+      "stats": {
+        "hi": {
+          "edge_mask_extensions": 78,
+          "layers": 21,
+          "state_world_pairs": 656
+        },
+        "lo": {
+          "edge_mask_extensions": 78,
+          "layers": 21,
+          "state_world_pairs": 656
+        }
+      },
+      "upper_bad_worlds": [],
+      "whole_region_status": "CERTIFIED_SAFE",
+      "worlds": {
+        "0000": {
+          "admit": false,
+          "floor": false,
+          "guard": false,
+          "reference": false
+        },
+        "0001": {
+          "admit": false,
+          "floor": true,
+          "guard": false,
+          "reference": false
+        },
+        "0010": {
+          "admit": false,
+          "floor": false,
+          "guard": false,
+          "reference": true
+        },
+        "0011": {
+          "admit": false,
+          "floor": true,
+          "guard": false,
+          "reference": true
+        },
+        "0100": {
+          "admit": false,
+          "floor": false,
+          "guard": true,
+          "reference": false
+        },
+        "0101": {
+          "admit": false,
+          "floor": true,
+          "guard": true,
+          "reference": false
+        },
+        "0110": {
+          "admit": false,
+          "floor": false,
+          "guard": true,
+          "reference": true
+        },
+        "0111": {
+          "admit": false,
+          "floor": true,
+          "guard": true,
+          "reference": true
+        },
+        "1000": {
+          "admit": true,
+          "floor": false,
+          "guard": false,
+          "reference": false
+        },
+        "1001": {
+          "admit": true,
+          "floor": true,
+          "guard": false,
+          "reference": false
+        },
+        "1010": {
+          "admit": true,
+          "floor": false,
+          "guard": false,
+          "reference": true
+        },
+        "1011": {
+          "admit": true,
+          "floor": true,
+          "guard": false,
+          "reference": true
+        },
+        "1100": {
+          "admit": true,
+          "floor": false,
+          "guard": true,
+          "reference": false
+        },
+        "1101": {
+          "admit": true,
+          "floor": true,
+          "guard": true,
+          "reference": false
+        },
+        "1110": {
+          "admit": true,
+          "floor": false,
+          "guard": true,
+          "reference": true
+        },
+        "1111": {
+          "admit": true,
+          "floor": true,
+          "guard": true,
+          "reference": true
+        }
+      }
+    },
+    "storybook-factor-floor": {
+      "H": 21,
+      "conditional_plans": {
+        "0111": {
+          "available": [
+            "bind-caller",
+            "exclude-external",
+            "packed-frame",
+            "prove-floor",
+            "prove-guard",
+            "prove-reference"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "exclude-external",
+                "packed-frame",
+                "prove-floor"
+              ],
+              "world": "1110"
+            }
+          ],
+          "expanded": 4,
+          "oracle_subsets": 64,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "exclude-external": "1000"
+              },
+              "packages": [
+                "exclude-external"
+              ],
+              "remaining_worlds": [
+                "0000",
+                "0001",
+                "0010",
+                "0011",
+                "0100",
+                "0101",
+                "0110",
+                "0111"
+              ]
+            },
+            {
+              "cost": 2,
+              "minimality_drop_witness": {
+                "prove-floor": "1000"
+              },
+              "packages": [
+                "prove-floor"
+              ],
+              "remaining_worlds": [
+                "0001",
+                "0011",
+                "0101",
+                "0111",
+                "1001",
+                "1011",
+                "1101",
+                "1111"
+              ]
+            },
+            {
+              "cost": 4,
+              "minimality_drop_witness": {
+                "packed-frame": "1000"
+              },
+              "packages": [
+                "bind-caller",
+                "packed-frame"
+              ],
+              "remaining_worlds": [
+                "0111",
+                "1111"
+              ]
+            }
+          ]
+        },
+        "1111": {
+          "available": [
+            "bind-caller",
+            "packed-frame",
+            "prove-floor",
+            "prove-guard",
+            "prove-reference"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "packed-frame",
+                "prove-floor"
+              ],
+              "world": "1110"
+            }
+          ],
+          "expanded": 3,
+          "oracle_subsets": 64,
+          "solutions": [
+            {
+              "cost": 2,
+              "minimality_drop_witness": {
+                "prove-floor": "1000"
+              },
+              "packages": [
+                "prove-floor"
+              ],
+              "remaining_worlds": [
+                "0001",
+                "0011",
+                "0101",
+                "0111",
+                "1001",
+                "1011",
+                "1101",
+                "1111"
+              ]
+            },
+            {
+              "cost": 4,
+              "minimality_drop_witness": {
+                "packed-frame": "1000"
+              },
+              "packages": [
+                "bind-caller",
+                "packed-frame"
+              ],
+              "remaining_worlds": [
+                "0111",
+                "1111"
+              ]
+            }
+          ]
+        }
+      },
+      "edge_counts": {
+        "hi": 138,
+        "lo": 126
+      },
+      "first_bad": {
+        "hi": {
+          "0000": null,
+          "0001": null,
+          "0010": null,
+          "0011": null,
+          "0100": null,
+          "0101": null,
+          "0110": null,
+          "0111": null,
+          "1000": 21,
+          "1001": null,
+          "1010": 21,
+          "1011": null,
+          "1100": 21,
+          "1101": null,
+          "1110": 21,
+          "1111": null
+        },
+        "lo": {
+          "0000": null,
+          "0001": null,
+          "0010": null,
+          "0011": null,
+          "0100": null,
+          "0101": null,
+          "0110": null,
+          "0111": null,
+          "1000": null,
+          "1001": null,
+          "1010": null,
+          "1011": null,
+          "1100": null,
+          "1101": null,
+          "1110": null,
+          "1111": null
+        }
+      },
+      "independent_oracle": {
+        "edge_extensions": 2664,
+        "reachable_state_world_pairs": 1396,
+        "world_polarities": 32
+      },
+      "lower_bad_worlds": [],
+      "model_binding": "66f7b6b9b1585024d7e624b8b2c5193304f263ea1bf68db129ac1587d3d7258b",
+      "proof_checks": {
+        "hi": 2898,
+        "lo": 2646
+      },
+      "proposed_packages": {
+        "bind-caller": {
+          "cost": 1,
+          "kind": "prerequisite",
+          "mask": 65535,
+          "meaning": "qualify actual effect/owner binding before packed frame theorem",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0000",
+            "0001",
+            "0010",
+            "0011",
+            "0100",
+            "0101",
+            "0110",
+            "0111",
+            "1000",
+            "1001",
+            "1010",
+            "1011",
+            "1100",
+            "1101",
+            "1110",
+            "1111"
+          ]
+        },
+        "exclude-external": {
+          "cost": 1,
+          "kind": "environment-scope-contract",
+          "mask": 255,
+          "meaning": "prove/declare x not admitted; no inference from safe executions",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0000",
+            "0001",
+            "0010",
+            "0011",
+            "0100",
+            "0101",
+            "0110",
+            "0111"
+          ]
+        },
+        "packed-frame": {
+          "cost": 3,
+          "kind": "source-proof-obligation",
+          "mask": 32896,
+          "meaning": "hypothetical proof of all three x preservation properties after caller binding",
+          "requires": [
+            "bind-caller"
+          ],
+          "truthful_success_worlds": [
+            "0111",
+            "1111"
+          ]
+        },
+        "prove-floor": {
+          "cost": 2,
+          "kind": "source-proof-obligation",
+          "mask": 43690,
+          "meaning": "hypothetical actual x preservation theorem for floor",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0001",
+            "0011",
+            "0101",
+            "0111",
+            "1001",
+            "1011",
+            "1101",
+            "1111"
+          ]
+        },
+        "prove-guard": {
+          "cost": 2,
+          "kind": "source-proof-obligation",
+          "mask": 61680,
+          "meaning": "hypothetical actual x preservation theorem for guard",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0100",
+            "0101",
+            "0110",
+            "0111",
+            "1100",
+            "1101",
+            "1110",
+            "1111"
+          ]
+        },
+        "prove-reference": {
+          "cost": 2,
+          "kind": "source-proof-obligation",
+          "mask": 52428,
+          "meaning": "hypothetical actual x preservation theorem for reference",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0010",
+            "0011",
+            "0110",
+            "0111",
+            "1010",
+            "1011",
+            "1110",
+            "1111"
+          ]
+        }
+      },
+      "safe_worlds": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1001",
+        "1011",
+        "1101",
+        "1111"
+      ],
+      "scope": {
+        "boundary": "source-known first20 d3/d4 callbacks and closed factors; external writer at step21 remains upper-only, controlled conservative split by guard/reference/floor preservation conditions; good sink abstracts any good outcome and stops. No evidence that external writer occurs or any real frame proof for x.",
+        "case": "Storybook guarded source and hypothetical unknown writer qualification alternatives",
+        "prior": "4d389af18d0987e68e6501cf675e599744fab8a0f6212c6d1da78b29864463d0",
+        "requirement": "preserve floor",
+        "source": {
+          "N": 20,
+          "actual_sources": "source-proved known callbacks; external effect upper-only controlled boundary, not product event",
+          "baseline": "logical guard/reference safety property coloring plus step index known by bounded driver; no inference of source after N",
+          "case": "storybook-known-deliveries-then-unqualified-tail",
+          "condition": "first N calls from matched-workspace guarded callbacks d3/d4, state frame same owner and plain data; at N allow an explicitly modeled unqualified external effect",
+          "frame_source": "fce0f71431d57cc11aba48decb5cc47f00f1683038e2e9ddb6b3bc38056c6b84"
+        }
+      },
+      "state_count": 70,
+      "stats": {
+        "hi": {
+          "edge_mask_extensions": 90,
+          "layers": 22,
+          "state_world_pairs": 708
+        },
+        "lo": {
+          "edge_mask_extensions": 82,
+          "layers": 22,
+          "state_world_pairs": 688
+        }
+      },
+      "upper_bad_worlds": [
+        "1000",
+        "1010",
+        "1100",
+        "1110"
+      ],
+      "whole_region_status": "UNRESOLVED",
+      "worlds": {
+        "0000": {
+          "admit": false,
+          "floor": false,
+          "guard": false,
+          "reference": false
+        },
+        "0001": {
+          "admit": false,
+          "floor": true,
+          "guard": false,
+          "reference": false
+        },
+        "0010": {
+          "admit": false,
+          "floor": false,
+          "guard": false,
+          "reference": true
+        },
+        "0011": {
+          "admit": false,
+          "floor": true,
+          "guard": false,
+          "reference": true
+        },
+        "0100": {
+          "admit": false,
+          "floor": false,
+          "guard": true,
+          "reference": false
+        },
+        "0101": {
+          "admit": false,
+          "floor": true,
+          "guard": true,
+          "reference": false
+        },
+        "0110": {
+          "admit": false,
+          "floor": false,
+          "guard": true,
+          "reference": true
+        },
+        "0111": {
+          "admit": false,
+          "floor": true,
+          "guard": true,
+          "reference": true
+        },
+        "1000": {
+          "admit": true,
+          "floor": false,
+          "guard": false,
+          "reference": false
+        },
+        "1001": {
+          "admit": true,
+          "floor": true,
+          "guard": false,
+          "reference": false
+        },
+        "1010": {
+          "admit": true,
+          "floor": false,
+          "guard": false,
+          "reference": true
+        },
+        "1011": {
+          "admit": true,
+          "floor": true,
+          "guard": false,
+          "reference": true
+        },
+        "1100": {
+          "admit": true,
+          "floor": false,
+          "guard": true,
+          "reference": false
+        },
+        "1101": {
+          "admit": true,
+          "floor": true,
+          "guard": true,
+          "reference": false
+        },
+        "1110": {
+          "admit": true,
+          "floor": false,
+          "guard": true,
+          "reference": true
+        },
+        "1111": {
+          "admit": true,
+          "floor": true,
+          "guard": true,
+          "reference": true
+        }
+      }
+    },
+    "storybook-factor-guard": {
+      "H": 21,
+      "conditional_plans": {
+        "0111": {
+          "available": [
+            "bind-caller",
+            "exclude-external",
+            "packed-frame",
+            "prove-floor",
+            "prove-guard",
+            "prove-reference"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "exclude-external",
+                "packed-frame",
+                "prove-guard"
+              ],
+              "world": "1011"
+            }
+          ],
+          "expanded": 4,
+          "oracle_subsets": 64,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "exclude-external": "1000"
+              },
+              "packages": [
+                "exclude-external"
+              ],
+              "remaining_worlds": [
+                "0000",
+                "0001",
+                "0010",
+                "0011",
+                "0100",
+                "0101",
+                "0110",
+                "0111"
+              ]
+            },
+            {
+              "cost": 2,
+              "minimality_drop_witness": {
+                "prove-guard": "1000"
+              },
+              "packages": [
+                "prove-guard"
+              ],
+              "remaining_worlds": [
+                "0100",
+                "0101",
+                "0110",
+                "0111",
+                "1100",
+                "1101",
+                "1110",
+                "1111"
+              ]
+            },
+            {
+              "cost": 4,
+              "minimality_drop_witness": {
+                "packed-frame": "1000"
+              },
+              "packages": [
+                "bind-caller",
+                "packed-frame"
+              ],
+              "remaining_worlds": [
+                "0111",
+                "1111"
+              ]
+            }
+          ]
+        },
+        "1111": {
+          "available": [
+            "bind-caller",
+            "packed-frame",
+            "prove-floor",
+            "prove-guard",
+            "prove-reference"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "packed-frame",
+                "prove-guard"
+              ],
+              "world": "1011"
+            }
+          ],
+          "expanded": 3,
+          "oracle_subsets": 64,
+          "solutions": [
+            {
+              "cost": 2,
+              "minimality_drop_witness": {
+                "prove-guard": "1000"
+              },
+              "packages": [
+                "prove-guard"
+              ],
+              "remaining_worlds": [
+                "0100",
+                "0101",
+                "0110",
+                "0111",
+                "1100",
+                "1101",
+                "1110",
+                "1111"
+              ]
+            },
+            {
+              "cost": 4,
+              "minimality_drop_witness": {
+                "packed-frame": "1000"
+              },
+              "packages": [
+                "bind-caller",
+                "packed-frame"
+              ],
+              "remaining_worlds": [
+                "0111",
+                "1111"
+              ]
+            }
+          ]
+        }
+      },
+      "edge_counts": {
+        "hi": 138,
+        "lo": 126
+      },
+      "first_bad": {
+        "hi": {
+          "0000": null,
+          "0001": null,
+          "0010": null,
+          "0011": null,
+          "0100": null,
+          "0101": null,
+          "0110": null,
+          "0111": null,
+          "1000": 21,
+          "1001": 21,
+          "1010": 21,
+          "1011": 21,
+          "1100": null,
+          "1101": null,
+          "1110": null,
+          "1111": null
+        },
+        "lo": {
+          "0000": null,
+          "0001": null,
+          "0010": null,
+          "0011": null,
+          "0100": null,
+          "0101": null,
+          "0110": null,
+          "0111": null,
+          "1000": null,
+          "1001": null,
+          "1010": null,
+          "1011": null,
+          "1100": null,
+          "1101": null,
+          "1110": null,
+          "1111": null
+        }
+      },
+      "independent_oracle": {
+        "edge_extensions": 2664,
+        "reachable_state_world_pairs": 1396,
+        "world_polarities": 32
+      },
+      "lower_bad_worlds": [],
+      "model_binding": "b9443d5ffc6df2224c7b1580c292cdadf50b145a3393b605dd02b15f866477cb",
+      "proof_checks": {
+        "hi": 2898,
+        "lo": 2646
+      },
+      "proposed_packages": {
+        "bind-caller": {
+          "cost": 1,
+          "kind": "prerequisite",
+          "mask": 65535,
+          "meaning": "qualify actual effect/owner binding before packed frame theorem",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0000",
+            "0001",
+            "0010",
+            "0011",
+            "0100",
+            "0101",
+            "0110",
+            "0111",
+            "1000",
+            "1001",
+            "1010",
+            "1011",
+            "1100",
+            "1101",
+            "1110",
+            "1111"
+          ]
+        },
+        "exclude-external": {
+          "cost": 1,
+          "kind": "environment-scope-contract",
+          "mask": 255,
+          "meaning": "prove/declare x not admitted; no inference from safe executions",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0000",
+            "0001",
+            "0010",
+            "0011",
+            "0100",
+            "0101",
+            "0110",
+            "0111"
+          ]
+        },
+        "packed-frame": {
+          "cost": 3,
+          "kind": "source-proof-obligation",
+          "mask": 32896,
+          "meaning": "hypothetical proof of all three x preservation properties after caller binding",
+          "requires": [
+            "bind-caller"
+          ],
+          "truthful_success_worlds": [
+            "0111",
+            "1111"
+          ]
+        },
+        "prove-floor": {
+          "cost": 2,
+          "kind": "source-proof-obligation",
+          "mask": 43690,
+          "meaning": "hypothetical actual x preservation theorem for floor",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0001",
+            "0011",
+            "0101",
+            "0111",
+            "1001",
+            "1011",
+            "1101",
+            "1111"
+          ]
+        },
+        "prove-guard": {
+          "cost": 2,
+          "kind": "source-proof-obligation",
+          "mask": 61680,
+          "meaning": "hypothetical actual x preservation theorem for guard",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0100",
+            "0101",
+            "0110",
+            "0111",
+            "1100",
+            "1101",
+            "1110",
+            "1111"
+          ]
+        },
+        "prove-reference": {
+          "cost": 2,
+          "kind": "source-proof-obligation",
+          "mask": 52428,
+          "meaning": "hypothetical actual x preservation theorem for reference",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0010",
+            "0011",
+            "0110",
+            "0111",
+            "1010",
+            "1011",
+            "1110",
+            "1111"
+          ]
+        }
+      },
+      "safe_worlds": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "scope": {
+        "boundary": "source-known first20 d3/d4 callbacks and closed factors; external writer at step21 remains upper-only, controlled conservative split by guard/reference/floor preservation conditions; good sink abstracts any good outcome and stops. No evidence that external writer occurs or any real frame proof for x.",
+        "case": "Storybook guarded source and hypothetical unknown writer qualification alternatives",
+        "prior": "4d389af18d0987e68e6501cf675e599744fab8a0f6212c6d1da78b29864463d0",
+        "requirement": "preserve guard",
+        "source": {
+          "N": 20,
+          "actual_sources": "source-proved known callbacks; external effect upper-only controlled boundary, not product event",
+          "baseline": "logical guard/reference safety property coloring plus step index known by bounded driver; no inference of source after N",
+          "case": "storybook-known-deliveries-then-unqualified-tail",
+          "condition": "first N calls from matched-workspace guarded callbacks d3/d4, state frame same owner and plain data; at N allow an explicitly modeled unqualified external effect",
+          "frame_source": "fce0f71431d57cc11aba48decb5cc47f00f1683038e2e9ddb6b3bc38056c6b84"
+        }
+      },
+      "state_count": 70,
+      "stats": {
+        "hi": {
+          "edge_mask_extensions": 90,
+          "layers": 22,
+          "state_world_pairs": 708
+        },
+        "lo": {
+          "edge_mask_extensions": 82,
+          "layers": 22,
+          "state_world_pairs": 688
+        }
+      },
+      "upper_bad_worlds": [
+        "1000",
+        "1001",
+        "1010",
+        "1011"
+      ],
+      "whole_region_status": "UNRESOLVED",
+      "worlds": {
+        "0000": {
+          "admit": false,
+          "floor": false,
+          "guard": false,
+          "reference": false
+        },
+        "0001": {
+          "admit": false,
+          "floor": true,
+          "guard": false,
+          "reference": false
+        },
+        "0010": {
+          "admit": false,
+          "floor": false,
+          "guard": false,
+          "reference": true
+        },
+        "0011": {
+          "admit": false,
+          "floor": true,
+          "guard": false,
+          "reference": true
+        },
+        "0100": {
+          "admit": false,
+          "floor": false,
+          "guard": true,
+          "reference": false
+        },
+        "0101": {
+          "admit": false,
+          "floor": true,
+          "guard": true,
+          "reference": false
+        },
+        "0110": {
+          "admit": false,
+          "floor": false,
+          "guard": true,
+          "reference": true
+        },
+        "0111": {
+          "admit": false,
+          "floor": true,
+          "guard": true,
+          "reference": true
+        },
+        "1000": {
+          "admit": true,
+          "floor": false,
+          "guard": false,
+          "reference": false
+        },
+        "1001": {
+          "admit": true,
+          "floor": true,
+          "guard": false,
+          "reference": false
+        },
+        "1010": {
+          "admit": true,
+          "floor": false,
+          "guard": false,
+          "reference": true
+        },
+        "1011": {
+          "admit": true,
+          "floor": true,
+          "guard": false,
+          "reference": true
+        },
+        "1100": {
+          "admit": true,
+          "floor": false,
+          "guard": true,
+          "reference": false
+        },
+        "1101": {
+          "admit": true,
+          "floor": true,
+          "guard": true,
+          "reference": false
+        },
+        "1110": {
+          "admit": true,
+          "floor": false,
+          "guard": true,
+          "reference": true
+        },
+        "1111": {
+          "admit": true,
+          "floor": true,
+          "guard": true,
+          "reference": true
+        }
+      }
+    },
+    "storybook-factor-reference": {
+      "H": 21,
+      "conditional_plans": {
+        "0111": {
+          "available": [
+            "bind-caller",
+            "exclude-external",
+            "packed-frame",
+            "prove-floor",
+            "prove-guard",
+            "prove-reference"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "exclude-external",
+                "packed-frame",
+                "prove-reference"
+              ],
+              "world": "1101"
+            }
+          ],
+          "expanded": 4,
+          "oracle_subsets": 64,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "exclude-external": "1000"
+              },
+              "packages": [
+                "exclude-external"
+              ],
+              "remaining_worlds": [
+                "0000",
+                "0001",
+                "0010",
+                "0011",
+                "0100",
+                "0101",
+                "0110",
+                "0111"
+              ]
+            },
+            {
+              "cost": 2,
+              "minimality_drop_witness": {
+                "prove-reference": "1000"
+              },
+              "packages": [
+                "prove-reference"
+              ],
+              "remaining_worlds": [
+                "0010",
+                "0011",
+                "0110",
+                "0111",
+                "1010",
+                "1011",
+                "1110",
+                "1111"
+              ]
+            },
+            {
+              "cost": 4,
+              "minimality_drop_witness": {
+                "packed-frame": "1000"
+              },
+              "packages": [
+                "bind-caller",
+                "packed-frame"
+              ],
+              "remaining_worlds": [
+                "0111",
+                "1111"
+              ]
+            }
+          ]
+        },
+        "1111": {
+          "available": [
+            "bind-caller",
+            "packed-frame",
+            "prove-floor",
+            "prove-guard",
+            "prove-reference"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "packed-frame",
+                "prove-reference"
+              ],
+              "world": "1101"
+            }
+          ],
+          "expanded": 3,
+          "oracle_subsets": 64,
+          "solutions": [
+            {
+              "cost": 2,
+              "minimality_drop_witness": {
+                "prove-reference": "1000"
+              },
+              "packages": [
+                "prove-reference"
+              ],
+              "remaining_worlds": [
+                "0010",
+                "0011",
+                "0110",
+                "0111",
+                "1010",
+                "1011",
+                "1110",
+                "1111"
+              ]
+            },
+            {
+              "cost": 4,
+              "minimality_drop_witness": {
+                "packed-frame": "1000"
+              },
+              "packages": [
+                "bind-caller",
+                "packed-frame"
+              ],
+              "remaining_worlds": [
+                "0111",
+                "1111"
+              ]
+            }
+          ]
+        }
+      },
+      "edge_counts": {
+        "hi": 138,
+        "lo": 126
+      },
+      "first_bad": {
+        "hi": {
+          "0000": null,
+          "0001": null,
+          "0010": null,
+          "0011": null,
+          "0100": null,
+          "0101": null,
+          "0110": null,
+          "0111": null,
+          "1000": 21,
+          "1001": 21,
+          "1010": null,
+          "1011": null,
+          "1100": 21,
+          "1101": 21,
+          "1110": null,
+          "1111": null
+        },
+        "lo": {
+          "0000": null,
+          "0001": null,
+          "0010": null,
+          "0011": null,
+          "0100": null,
+          "0101": null,
+          "0110": null,
+          "0111": null,
+          "1000": null,
+          "1001": null,
+          "1010": null,
+          "1011": null,
+          "1100": null,
+          "1101": null,
+          "1110": null,
+          "1111": null
+        }
+      },
+      "independent_oracle": {
+        "edge_extensions": 2664,
+        "reachable_state_world_pairs": 1396,
+        "world_polarities": 32
+      },
+      "lower_bad_worlds": [],
+      "model_binding": "edcf7618e742cca305ef25e9ba1e8ba4ef728dccceb19a611f48c4a680950de5",
+      "proof_checks": {
+        "hi": 2898,
+        "lo": 2646
+      },
+      "proposed_packages": {
+        "bind-caller": {
+          "cost": 1,
+          "kind": "prerequisite",
+          "mask": 65535,
+          "meaning": "qualify actual effect/owner binding before packed frame theorem",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0000",
+            "0001",
+            "0010",
+            "0011",
+            "0100",
+            "0101",
+            "0110",
+            "0111",
+            "1000",
+            "1001",
+            "1010",
+            "1011",
+            "1100",
+            "1101",
+            "1110",
+            "1111"
+          ]
+        },
+        "exclude-external": {
+          "cost": 1,
+          "kind": "environment-scope-contract",
+          "mask": 255,
+          "meaning": "prove/declare x not admitted; no inference from safe executions",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0000",
+            "0001",
+            "0010",
+            "0011",
+            "0100",
+            "0101",
+            "0110",
+            "0111"
+          ]
+        },
+        "packed-frame": {
+          "cost": 3,
+          "kind": "source-proof-obligation",
+          "mask": 32896,
+          "meaning": "hypothetical proof of all three x preservation properties after caller binding",
+          "requires": [
+            "bind-caller"
+          ],
+          "truthful_success_worlds": [
+            "0111",
+            "1111"
+          ]
+        },
+        "prove-floor": {
+          "cost": 2,
+          "kind": "source-proof-obligation",
+          "mask": 43690,
+          "meaning": "hypothetical actual x preservation theorem for floor",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0001",
+            "0011",
+            "0101",
+            "0111",
+            "1001",
+            "1011",
+            "1101",
+            "1111"
+          ]
+        },
+        "prove-guard": {
+          "cost": 2,
+          "kind": "source-proof-obligation",
+          "mask": 61680,
+          "meaning": "hypothetical actual x preservation theorem for guard",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0100",
+            "0101",
+            "0110",
+            "0111",
+            "1100",
+            "1101",
+            "1110",
+            "1111"
+          ]
+        },
+        "prove-reference": {
+          "cost": 2,
+          "kind": "source-proof-obligation",
+          "mask": 52428,
+          "meaning": "hypothetical actual x preservation theorem for reference",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0010",
+            "0011",
+            "0110",
+            "0111",
+            "1010",
+            "1011",
+            "1110",
+            "1111"
+          ]
+        }
+      },
+      "safe_worlds": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1010",
+        "1011",
+        "1110",
+        "1111"
+      ],
+      "scope": {
+        "boundary": "source-known first20 d3/d4 callbacks and closed factors; external writer at step21 remains upper-only, controlled conservative split by guard/reference/floor preservation conditions; good sink abstracts any good outcome and stops. No evidence that external writer occurs or any real frame proof for x.",
+        "case": "Storybook guarded source and hypothetical unknown writer qualification alternatives",
+        "prior": "4d389af18d0987e68e6501cf675e599744fab8a0f6212c6d1da78b29864463d0",
+        "requirement": "preserve reference",
+        "source": {
+          "N": 20,
+          "actual_sources": "source-proved known callbacks; external effect upper-only controlled boundary, not product event",
+          "baseline": "logical guard/reference safety property coloring plus step index known by bounded driver; no inference of source after N",
+          "case": "storybook-known-deliveries-then-unqualified-tail",
+          "condition": "first N calls from matched-workspace guarded callbacks d3/d4, state frame same owner and plain data; at N allow an explicitly modeled unqualified external effect",
+          "frame_source": "fce0f71431d57cc11aba48decb5cc47f00f1683038e2e9ddb6b3bc38056c6b84"
+        }
+      },
+      "state_count": 70,
+      "stats": {
+        "hi": {
+          "edge_mask_extensions": 90,
+          "layers": 22,
+          "state_world_pairs": 708
+        },
+        "lo": {
+          "edge_mask_extensions": 82,
+          "layers": 22,
+          "state_world_pairs": 688
+        }
+      },
+      "upper_bad_worlds": [
+        "1000",
+        "1001",
+        "1100",
+        "1101"
+      ],
+      "whole_region_status": "UNRESOLVED",
+      "worlds": {
+        "0000": {
+          "admit": false,
+          "floor": false,
+          "guard": false,
+          "reference": false
+        },
+        "0001": {
+          "admit": false,
+          "floor": true,
+          "guard": false,
+          "reference": false
+        },
+        "0010": {
+          "admit": false,
+          "floor": false,
+          "guard": false,
+          "reference": true
+        },
+        "0011": {
+          "admit": false,
+          "floor": true,
+          "guard": false,
+          "reference": true
+        },
+        "0100": {
+          "admit": false,
+          "floor": false,
+          "guard": true,
+          "reference": false
+        },
+        "0101": {
+          "admit": false,
+          "floor": true,
+          "guard": true,
+          "reference": false
+        },
+        "0110": {
+          "admit": false,
+          "floor": false,
+          "guard": true,
+          "reference": true
+        },
+        "0111": {
+          "admit": false,
+          "floor": true,
+          "guard": true,
+          "reference": true
+        },
+        "1000": {
+          "admit": true,
+          "floor": false,
+          "guard": false,
+          "reference": false
+        },
+        "1001": {
+          "admit": true,
+          "floor": true,
+          "guard": false,
+          "reference": false
+        },
+        "1010": {
+          "admit": true,
+          "floor": false,
+          "guard": false,
+          "reference": true
+        },
+        "1011": {
+          "admit": true,
+          "floor": true,
+          "guard": false,
+          "reference": true
+        },
+        "1100": {
+          "admit": true,
+          "floor": false,
+          "guard": true,
+          "reference": false
+        },
+        "1101": {
+          "admit": true,
+          "floor": true,
+          "guard": true,
+          "reference": false
+        },
+        "1110": {
+          "admit": true,
+          "floor": false,
+          "guard": true,
+          "reference": true
+        },
+        "1111": {
+          "admit": true,
+          "floor": true,
+          "guard": true,
+          "reference": true
+        }
+      }
+    },
+    "storybook-unknown-external": {
+      "H": 21,
+      "conditional_plans": {
+        "0000": {
+          "available": [
+            "bind-caller",
+            "exclude-external"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "exclude-external"
+              ],
+              "world": "1000"
+            }
+          ],
+          "expanded": 2,
+          "oracle_subsets": 64,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "exclude-external": "1000"
+              },
+              "packages": [
+                "exclude-external"
+              ],
+              "remaining_worlds": [
+                "0000",
+                "0001",
+                "0010",
+                "0011",
+                "0100",
+                "0101",
+                "0110",
+                "0111"
+              ]
+            }
+          ]
+        },
+        "0001": {
+          "available": [
+            "bind-caller",
+            "exclude-external",
+            "prove-floor"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "exclude-external"
+              ],
+              "world": "1001"
+            }
+          ],
+          "expanded": 2,
+          "oracle_subsets": 64,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "exclude-external": "1000"
+              },
+              "packages": [
+                "exclude-external"
+              ],
+              "remaining_worlds": [
+                "0000",
+                "0001",
+                "0010",
+                "0011",
+                "0100",
+                "0101",
+                "0110",
+                "0111"
+              ]
+            }
+          ]
+        },
+        "0010": {
+          "available": [
+            "bind-caller",
+            "exclude-external",
+            "prove-reference"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "exclude-external"
+              ],
+              "world": "1010"
+            }
+          ],
+          "expanded": 2,
+          "oracle_subsets": 64,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "exclude-external": "1000"
+              },
+              "packages": [
+                "exclude-external"
+              ],
+              "remaining_worlds": [
+                "0000",
+                "0001",
+                "0010",
+                "0011",
+                "0100",
+                "0101",
+                "0110",
+                "0111"
+              ]
+            }
+          ]
+        },
+        "0011": {
+          "available": [
+            "bind-caller",
+            "exclude-external",
+            "prove-floor",
+            "prove-reference"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "exclude-external"
+              ],
+              "world": "1011"
+            }
+          ],
+          "expanded": 2,
+          "oracle_subsets": 64,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "exclude-external": "1000"
+              },
+              "packages": [
+                "exclude-external"
+              ],
+              "remaining_worlds": [
+                "0000",
+                "0001",
+                "0010",
+                "0011",
+                "0100",
+                "0101",
+                "0110",
+                "0111"
+              ]
+            }
+          ]
+        },
+        "0100": {
+          "available": [
+            "bind-caller",
+            "exclude-external",
+            "prove-guard"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "exclude-external"
+              ],
+              "world": "1100"
+            }
+          ],
+          "expanded": 2,
+          "oracle_subsets": 64,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "exclude-external": "1000"
+              },
+              "packages": [
+                "exclude-external"
+              ],
+              "remaining_worlds": [
+                "0000",
+                "0001",
+                "0010",
+                "0011",
+                "0100",
+                "0101",
+                "0110",
+                "0111"
+              ]
+            }
+          ]
+        },
+        "0101": {
+          "available": [
+            "bind-caller",
+            "exclude-external",
+            "prove-floor",
+            "prove-guard"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "exclude-external"
+              ],
+              "world": "1101"
+            }
+          ],
+          "expanded": 2,
+          "oracle_subsets": 64,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "exclude-external": "1000"
+              },
+              "packages": [
+                "exclude-external"
+              ],
+              "remaining_worlds": [
+                "0000",
+                "0001",
+                "0010",
+                "0011",
+                "0100",
+                "0101",
+                "0110",
+                "0111"
+              ]
+            }
+          ]
+        },
+        "0110": {
+          "available": [
+            "bind-caller",
+            "exclude-external",
+            "prove-guard",
+            "prove-reference"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "exclude-external"
+              ],
+              "world": "1110"
+            }
+          ],
+          "expanded": 2,
+          "oracle_subsets": 64,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "exclude-external": "1000"
+              },
+              "packages": [
+                "exclude-external"
+              ],
+              "remaining_worlds": [
+                "0000",
+                "0001",
+                "0010",
+                "0011",
+                "0100",
+                "0101",
+                "0110",
+                "0111"
+              ]
+            }
+          ]
+        },
+        "0111": {
+          "available": [
+            "bind-caller",
+            "exclude-external",
+            "packed-frame",
+            "prove-floor",
+            "prove-guard",
+            "prove-reference"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "exclude-external",
+                "packed-frame",
+                "prove-floor"
+              ],
+              "world": "1110"
+            },
+            {
+              "packages": [
+                "exclude-external",
+                "packed-frame",
+                "prove-guard"
+              ],
+              "world": "1011"
+            },
+            {
+              "packages": [
+                "exclude-external",
+                "packed-frame",
+                "prove-reference"
+              ],
+              "world": "1101"
+            }
+          ],
+          "expanded": 6,
+          "oracle_subsets": 64,
+          "solutions": [
+            {
+              "cost": 1,
+              "minimality_drop_witness": {
+                "exclude-external": "1000"
+              },
+              "packages": [
+                "exclude-external"
+              ],
+              "remaining_worlds": [
+                "0000",
+                "0001",
+                "0010",
+                "0011",
+                "0100",
+                "0101",
+                "0110",
+                "0111"
+              ]
+            },
+            {
+              "cost": 4,
+              "minimality_drop_witness": {
+                "packed-frame": "1000"
+              },
+              "packages": [
+                "bind-caller",
+                "packed-frame"
+              ],
+              "remaining_worlds": [
+                "0111",
+                "1111"
+              ]
+            },
+            {
+              "cost": 6,
+              "minimality_drop_witness": {
+                "prove-floor": "1110",
+                "prove-guard": "1011",
+                "prove-reference": "1101"
+              },
+              "packages": [
+                "prove-floor",
+                "prove-guard",
+                "prove-reference"
+              ],
+              "remaining_worlds": [
+                "0111",
+                "1111"
+              ]
+            }
+          ]
+        },
+        "1111": {
+          "available": [
+            "bind-caller",
+            "packed-frame",
+            "prove-floor",
+            "prove-guard",
+            "prove-reference"
+          ],
+          "clauses": [
+            {
+              "packages": [
+                "packed-frame",
+                "prove-floor"
+              ],
+              "world": "1110"
+            },
+            {
+              "packages": [
+                "packed-frame",
+                "prove-guard"
+              ],
+              "world": "1011"
+            },
+            {
+              "packages": [
+                "packed-frame",
+                "prove-reference"
+              ],
+              "world": "1101"
+            }
+          ],
+          "expanded": 5,
+          "oracle_subsets": 64,
+          "solutions": [
+            {
+              "cost": 4,
+              "minimality_drop_witness": {
+                "packed-frame": "1000"
+              },
+              "packages": [
+                "bind-caller",
+                "packed-frame"
+              ],
+              "remaining_worlds": [
+                "0111",
+                "1111"
+              ]
+            },
+            {
+              "cost": 6,
+              "minimality_drop_witness": {
+                "prove-floor": "1110",
+                "prove-guard": "1011",
+                "prove-reference": "1101"
+              },
+              "packages": [
+                "prove-floor",
+                "prove-guard",
+                "prove-reference"
+              ],
+              "remaining_worlds": [
+                "0111",
+                "1111"
+              ]
+            }
+          ]
+        }
+      },
+      "edge_counts": {
+        "hi": 138,
+        "lo": 126
+      },
+      "first_bad": {
+        "hi": {
+          "0000": null,
+          "0001": null,
+          "0010": null,
+          "0011": null,
+          "0100": null,
+          "0101": null,
+          "0110": null,
+          "0111": null,
+          "1000": 21,
+          "1001": 21,
+          "1010": 21,
+          "1011": 21,
+          "1100": 21,
+          "1101": 21,
+          "1110": 21,
+          "1111": null
+        },
+        "lo": {
+          "0000": null,
+          "0001": null,
+          "0010": null,
+          "0011": null,
+          "0100": null,
+          "0101": null,
+          "0110": null,
+          "0111": null,
+          "1000": null,
+          "1001": null,
+          "1010": null,
+          "1011": null,
+          "1100": null,
+          "1101": null,
+          "1110": null,
+          "1111": null
+        }
+      },
+      "independent_oracle": {
+        "edge_extensions": 2664,
+        "reachable_state_world_pairs": 1396,
+        "world_polarities": 32
+      },
+      "known_exact_unsafe_completion_still_unresolved": "UNRESOLVED",
+      "lower_bad_worlds": [],
+      "model_binding": "512f822ba2507acdf87c8392c96a7ef3c30439a08984d5b896753bd36784bec6",
+      "proof_checks": {
+        "hi": 2898,
+        "lo": 2646
+      },
+      "proposed_packages": {
+        "bind-caller": {
+          "cost": 1,
+          "kind": "prerequisite",
+          "mask": 65535,
+          "meaning": "qualify actual effect/owner binding before packed frame theorem",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0000",
+            "0001",
+            "0010",
+            "0011",
+            "0100",
+            "0101",
+            "0110",
+            "0111",
+            "1000",
+            "1001",
+            "1010",
+            "1011",
+            "1100",
+            "1101",
+            "1110",
+            "1111"
+          ]
+        },
+        "exclude-external": {
+          "cost": 1,
+          "kind": "environment-scope-contract",
+          "mask": 255,
+          "meaning": "prove/declare x not admitted; no inference from safe executions",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0000",
+            "0001",
+            "0010",
+            "0011",
+            "0100",
+            "0101",
+            "0110",
+            "0111"
+          ]
+        },
+        "packed-frame": {
+          "cost": 3,
+          "kind": "source-proof-obligation",
+          "mask": 32896,
+          "meaning": "hypothetical proof of all three x preservation properties after caller binding",
+          "requires": [
+            "bind-caller"
+          ],
+          "truthful_success_worlds": [
+            "0111",
+            "1111"
+          ]
+        },
+        "prove-floor": {
+          "cost": 2,
+          "kind": "source-proof-obligation",
+          "mask": 43690,
+          "meaning": "hypothetical actual x preservation theorem for floor",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0001",
+            "0011",
+            "0101",
+            "0111",
+            "1001",
+            "1011",
+            "1101",
+            "1111"
+          ]
+        },
+        "prove-guard": {
+          "cost": 2,
+          "kind": "source-proof-obligation",
+          "mask": 61680,
+          "meaning": "hypothetical actual x preservation theorem for guard",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0100",
+            "0101",
+            "0110",
+            "0111",
+            "1100",
+            "1101",
+            "1110",
+            "1111"
+          ]
+        },
+        "prove-reference": {
+          "cost": 2,
+          "kind": "source-proof-obligation",
+          "mask": 52428,
+          "meaning": "hypothetical actual x preservation theorem for reference",
+          "requires": [],
+          "truthful_success_worlds": [
+            "0010",
+            "0011",
+            "0110",
+            "0111",
+            "1010",
+            "1011",
+            "1110",
+            "1111"
+          ]
+        }
+      },
+      "safe_worlds": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1111"
+      ],
+      "scope": {
+        "boundary": "source-known first20 d3/d4 callbacks and closed factors; external writer at step21 remains upper-only, controlled conservative split by guard/reference/floor preservation conditions; good sink abstracts any good outcome and stops. No evidence that external writer occurs or any real frame proof for x.",
+        "case": "Storybook guarded source and hypothetical unknown writer qualification alternatives",
+        "prior": "4d389af18d0987e68e6501cf675e599744fab8a0f6212c6d1da78b29864463d0",
+        "source": {
+          "N": 20,
+          "actual_sources": "source-proved known callbacks; external effect upper-only controlled boundary, not product event",
+          "baseline": "logical guard/reference safety property coloring plus step index known by bounded driver; no inference of source after N",
+          "case": "storybook-known-deliveries-then-unqualified-tail",
+          "condition": "first N calls from matched-workspace guarded callbacks d3/d4, state frame same owner and plain data; at N allow an explicitly modeled unqualified external effect",
+          "frame_source": "fce0f71431d57cc11aba48decb5cc47f00f1683038e2e9ddb6b3bc38056c6b84"
+        }
+      },
+      "state_count": 70,
+      "stats": {
+        "hi": {
+          "edge_mask_extensions": 90,
+          "layers": 22,
+          "state_world_pairs": 708
+        },
+        "lo": {
+          "edge_mask_extensions": 82,
+          "layers": 22,
+          "state_world_pairs": 688
+        }
+      },
+      "successful_budget_frontiers": [
+        {
+          "budget": 2,
+          "checked_closed_plans": 5,
+          "frontier": [
+            {
+              "cost": 0,
+              "packages": [],
+              "unresolved_bad_worlds": [
+                "1000",
+                "1001",
+                "1010",
+                "1011",
+                "1100",
+                "1101",
+                "1110"
+              ]
+            },
+            {
+              "cost": 2,
+              "packages": [
+                "prove-floor"
+              ],
+              "unresolved_bad_worlds": [
+                "1001",
+                "1011",
+                "1101"
+              ]
+            },
+            {
+              "cost": 2,
+              "packages": [
+                "prove-reference"
+              ],
+              "unresolved_bad_worlds": [
+                "1010",
+                "1011",
+                "1110"
+              ]
+            },
+            {
+              "cost": 2,
+              "packages": [
+                "prove-guard"
+              ],
+              "unresolved_bad_worlds": [
+                "1100",
+                "1101",
+                "1110"
+              ]
+            }
+          ],
+          "scope": "conditional on package success with declared outcomes; inconclusive result can leave all candidates unchanged"
+        },
+        {
+          "budget": 3,
+          "checked_closed_plans": 8,
+          "frontier": [
+            {
+              "cost": 0,
+              "packages": [],
+              "unresolved_bad_worlds": [
+                "1000",
+                "1001",
+                "1010",
+                "1011",
+                "1100",
+                "1101",
+                "1110"
+              ]
+            },
+            {
+              "cost": 2,
+              "packages": [
+                "prove-floor"
+              ],
+              "unresolved_bad_worlds": [
+                "1001",
+                "1011",
+                "1101"
+              ]
+            },
+            {
+              "cost": 2,
+              "packages": [
+                "prove-reference"
+              ],
+              "unresolved_bad_worlds": [
+                "1010",
+                "1011",
+                "1110"
+              ]
+            },
+            {
+              "cost": 2,
+              "packages": [
+                "prove-guard"
+              ],
+              "unresolved_bad_worlds": [
+                "1100",
+                "1101",
+                "1110"
+              ]
+            }
+          ],
+          "scope": "conditional on package success with declared outcomes; inconclusive result can leave all candidates unchanged"
+        },
+        {
+          "budget": 4,
+          "checked_closed_plans": 12,
+          "frontier": [
+            {
+              "cost": 0,
+              "packages": [],
+              "unresolved_bad_worlds": [
+                "1000",
+                "1001",
+                "1010",
+                "1011",
+                "1100",
+                "1101",
+                "1110"
+              ]
+            },
+            {
+              "cost": 2,
+              "packages": [
+                "prove-floor"
+              ],
+              "unresolved_bad_worlds": [
+                "1001",
+                "1011",
+                "1101"
+              ]
+            },
+            {
+              "cost": 2,
+              "packages": [
+                "prove-reference"
+              ],
+              "unresolved_bad_worlds": [
+                "1010",
+                "1011",
+                "1110"
+              ]
+            },
+            {
+              "cost": 2,
+              "packages": [
+                "prove-guard"
+              ],
+              "unresolved_bad_worlds": [
+                "1100",
+                "1101",
+                "1110"
+              ]
+            },
+            {
+              "cost": 4,
+              "packages": [
+                "bind-caller",
+                "packed-frame"
+              ],
+              "unresolved_bad_worlds": []
+            }
+          ],
+          "scope": "conditional on package success with declared outcomes; inconclusive result can leave all candidates unchanged"
+        }
+      ],
+      "upper_bad_worlds": [
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110"
+      ],
+      "whole_region_status": "UNRESOLVED",
+      "worlds": {
+        "0000": {
+          "admit": false,
+          "floor": false,
+          "guard": false,
+          "reference": false
+        },
+        "0001": {
+          "admit": false,
+          "floor": true,
+          "guard": false,
+          "reference": false
+        },
+        "0010": {
+          "admit": false,
+          "floor": false,
+          "guard": false,
+          "reference": true
+        },
+        "0011": {
+          "admit": false,
+          "floor": true,
+          "guard": false,
+          "reference": true
+        },
+        "0100": {
+          "admit": false,
+          "floor": false,
+          "guard": true,
+          "reference": false
+        },
+        "0101": {
+          "admit": false,
+          "floor": true,
+          "guard": true,
+          "reference": false
+        },
+        "0110": {
+          "admit": false,
+          "floor": false,
+          "guard": true,
+          "reference": true
+        },
+        "0111": {
+          "admit": false,
+          "floor": true,
+          "guard": true,
+          "reference": true
+        },
+        "1000": {
+          "admit": true,
+          "floor": false,
+          "guard": false,
+          "reference": false
+        },
+        "1001": {
+          "admit": true,
+          "floor": true,
+          "guard": false,
+          "reference": false
+        },
+        "1010": {
+          "admit": true,
+          "floor": false,
+          "guard": false,
+          "reference": true
+        },
+        "1011": {
+          "admit": true,
+          "floor": true,
+          "guard": false,
+          "reference": true
+        },
+        "1100": {
+          "admit": true,
+          "floor": false,
+          "guard": true,
+          "reference": false
+        },
+        "1101": {
+          "admit": true,
+          "floor": true,
+          "guard": true,
+          "reference": false
+        },
+        "1110": {
+          "admit": true,
+          "floor": false,
+          "guard": true,
+          "reference": true
+        },
+        "1111": {
+          "admit": true,
+          "floor": true,
+          "guard": true,
+          "reference": true
+        }
+      }
+    }
+  },
+  "compositions": {
+    "paint-exact-seam": {
+      "composed": [
+        "11"
+      ],
+      "prefix_guard": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "seam": "captured, retained fixed qualification identity",
+      "suffix_guard": [
+        "11"
+      ]
+    },
+    "storybook-factor-conjunction": {
+      "0111": {
+        "global_costs": [
+          1,
+          4,
+          6
+        ],
+        "global_minima": [
+          [
+            "bind-caller",
+            "packed-frame"
+          ],
+          [
+            "exclude-external"
+          ],
+          [
+            "prove-floor",
+            "prove-guard",
+            "prove-reference"
+          ]
+        ],
+        "local": {
+          "floor": [
+            [
+              "exclude-external"
+            ],
+            [
+              "prove-floor"
+            ],
+            [
+              "bind-caller",
+              "packed-frame"
+            ]
+          ],
+          "guard": [
+            [
+              "exclude-external"
+            ],
+            [
+              "prove-guard"
+            ],
+            [
+              "bind-caller",
+              "packed-frame"
+            ]
+          ],
+          "reference": [
+            [
+              "exclude-external"
+            ],
+            [
+              "prove-reference"
+            ],
+            [
+              "bind-caller",
+              "packed-frame"
+            ]
+          ]
+        }
+      },
+      "1111": {
+        "global_costs": [
+          4,
+          6
+        ],
+        "global_minima": [
+          [
+            "bind-caller",
+            "packed-frame"
+          ],
+          [
+            "prove-floor",
+            "prove-guard",
+            "prove-reference"
+          ]
+        ],
+        "local": {
+          "floor": [
+            [
+              "prove-floor"
+            ],
+            [
+              "bind-caller",
+              "packed-frame"
+            ]
+          ],
+          "guard": [
+            [
+              "prove-guard"
+            ],
+            [
+              "bind-caller",
+              "packed-frame"
+            ]
+          ],
+          "reference": [
+            [
+              "prove-reference"
+            ],
+            [
+              "bind-caller",
+              "packed-frame"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "method": "persistent qualification guards over finite semantic model alternatives; exact dual reach masks; conditional proof package closure and hitting sets",
+  "negative_checks": 5,
+  "predecessor_manifest_sha256": "10fe050a2f356888bf4a9d0e830d9f9aa5bf69fec9d00b57d01301be8558bcf9",
+  "qualification_status": "proposed conditionals only; no package evidence acquired, source correction installed, application probe executed or mean success probability claimed",
+  "random_checks": {
+    "edge_extensions": 1021,
+    "graphs": 88,
+    "obstructed": 7,
+    "plan_solutions": 122,
+    "reachable_state_world_pairs": 1360,
+    "subset_oracle": 3368,
+    "world_polarities": 858
+  },
+  "soundness_counterexamples": {
+    "cannot_certify_missing-floor": {
+      "available": [
+        "prove-guard",
+        "prove-reference"
+      ],
+      "clauses": [
+        {
+          "packages": [],
+          "world": "1110"
+        }
+      ],
+      "expanded": 0,
+      "meaning": "even successful guard/reference proofs leave admitted floor-breaking possibility; no absence from tests",
+      "obstruction_world": "1110",
+      "oracle_subsets": 4,
+      "solutions": []
+    },
+    "exponential-minimal-plans": [
+      {
+        "expanded": 3,
+        "independent_unknown_effects": 1,
+        "minimum_proof_sets": 2,
+        "oracle_subsets": 4,
+        "packages": 2
+      },
+      {
+        "expanded": 7,
+        "independent_unknown_effects": 2,
+        "minimum_proof_sets": 4,
+        "oracle_subsets": 16,
+        "packages": 4
+      },
+      {
+        "expanded": 15,
+        "independent_unknown_effects": 3,
+        "minimum_proof_sets": 8,
+        "oracle_subsets": 64,
+        "packages": 6
+      },
+      {
+        "expanded": 31,
+        "independent_unknown_effects": 4,
+        "minimum_proof_sets": 16,
+        "oracle_subsets": 256,
+        "packages": 8
+      },
+      {
+        "expanded": 63,
+        "independent_unknown_effects": 5,
+        "minimum_proof_sets": 32,
+        "oracle_subsets": 1024,
+        "packages": 10
+      },
+      {
+        "expanded": 127,
+        "independent_unknown_effects": 6,
+        "minimum_proof_sets": 64,
+        "oracle_subsets": 0,
+        "packages": 12
+      },
+      {
+        "expanded": 255,
+        "independent_unknown_effects": 7,
+        "minimum_proof_sets": 128,
+        "oracle_subsets": 0,
+        "packages": 14
+      }
+    ],
+    "greedy-cost": {
+      "conditional_budget_frontiers": [
+        {
+          "budget": 1,
+          "checked_closed_plans": 4,
+          "frontier": [
+            {
+              "cost": 0,
+              "packages": [],
+              "unresolved_bad_worlds": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ]
+            },
+            {
+              "cost": 1,
+              "packages": [
+                "R"
+              ],
+              "unresolved_bad_worlds": [
+                "1",
+                "2",
+                "5"
+              ]
+            },
+            {
+              "cost": 1,
+              "packages": [
+                "Q"
+              ],
+              "unresolved_bad_worlds": [
+                "3",
+                "4",
+                "6"
+              ]
+            },
+            {
+              "cost": 1,
+              "packages": [
+                "P"
+              ],
+              "unresolved_bad_worlds": [
+                "5",
+                "6"
+              ]
+            }
+          ],
+          "scope": "conditional on package success with declared outcomes; inconclusive result can leave all candidates unchanged"
+        },
+        {
+          "budget": 2,
+          "checked_closed_plans": 7,
+          "frontier": [
+            {
+              "cost": 0,
+              "packages": [],
+              "unresolved_bad_worlds": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ]
+            },
+            {
+              "cost": 1,
+              "packages": [
+                "R"
+              ],
+              "unresolved_bad_worlds": [
+                "1",
+                "2",
+                "5"
+              ]
+            },
+            {
+              "cost": 1,
+              "packages": [
+                "Q"
+              ],
+              "unresolved_bad_worlds": [
+                "3",
+                "4",
+                "6"
+              ]
+            },
+            {
+              "cost": 1,
+              "packages": [
+                "P"
+              ],
+              "unresolved_bad_worlds": [
+                "5",
+                "6"
+              ]
+            },
+            {
+              "cost": 2,
+              "packages": [
+                "Q",
+                "R"
+              ],
+              "unresolved_bad_worlds": []
+            }
+          ],
+          "scope": "conditional on package success with declared outcomes; inconclusive result can leave all candidates unchanged"
+        }
+      ],
+      "greedy": {
+        "cost": 3,
+        "packages": [
+          "P",
+          "Q",
+          "R"
+        ],
+        "remaining_bad": []
+      },
+      "meaning": "counts are distinct declared semantic alternatives, not probabilities; exact minimal hitting sets avoid greedy overlap",
+      "optimal": [
+        {
+          "cost": 2,
+          "minimality_drop_witness": {
+            "Q": "1",
+            "R": "3"
+          },
+          "packages": [
+            "Q",
+            "R"
+          ],
+          "remaining_worlds": [
+            "0"
+          ]
+        }
+      ]
+    },
+    "inconclusive-not-exclusion": {
+      "before": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "inconclusive": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "meaning": "attempt success is hypothetical; inconclusive cannot prove the complement or narrow candidate set; worst-case no universal improvement",
+      "statuses": [
+        "CERTIFIED_SAFE",
+        "UNRESOLVED"
+      ],
+      "successful-packed-with-binding": [
+        "0111",
+        "1111"
+      ]
+    },
+    "persistent-identity-forgotten": {
+      "meaning": "joining independently feasible upper edges loses their common implementation identity; if real implementation can change mode, that is a different model requiring source evidence",
+      "mixed_path": [
+        {
+          "from": "111100",
+          "id": "240",
+          "label": "B-prepare",
+          "possible_fixed_modes": [
+            "atomic-invalidate",
+            "recheck"
+          ],
+          "to": "111101"
+        },
+        {
+          "from": "111101",
+          "id": "245",
+          "label": "A-prepare",
+          "possible_fixed_modes": [
+            "atomic-invalidate",
+            "recheck"
+          ],
+          "to": "111111"
+        },
+        {
+          "from": "111111",
+          "id": "251",
+          "label": "A-apply",
+          "possible_fixed_modes": [
+            "recheck"
+          ],
+          "to": "001101"
+        },
+        {
+          "from": "001101",
+          "id": "47",
+          "label": "B-apply",
+          "possible_fixed_modes": [
+            "atomic-invalidate"
+          ],
+          "to": "000000"
+        }
+      ],
+      "safe_disjunctive_mode_set": [
+        "atomic-invalidate",
+        "recheck"
+      ],
+      "shared_world_intersection": [],
+      "union_bad_length": 4
+    },
+    "vacuous-safety": {
+      "empty-worlds": "INCONSISTENT_QUALIFICATION",
+      "exclude-bad-but-rootless": "MISSING_ADMITTED_ROOT",
+      "needed": [
+        {
+          "cost": 2,
+          "minimality_drop_witness": {
+            "exclude-bad-effect": "bad",
+            "qualify-admitted-root": "rootless"
+          },
+          "packages": [
+            "exclude-bad-effect",
+            "qualify-admitted-root"
+          ],
+          "remaining_worlds": [
+            "normal"
+          ]
+        }
+      ]
+    }
+  },
+  "total_independent_subset_checks": 5740,
+  "total_independent_world_polarities": 1068
+}

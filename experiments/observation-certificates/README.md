@@ -595,3 +595,20 @@ cd experiments/observation-certificates/parameter-region
 shasum -a 256 -c SHA256SUMS
 python3 -B run.py --verify .
 ```
+
+[双通道保存、恢复收据与探针下界](recovery-compose/REPORT.md)：Rhythm 实际 TS 持久化控制器与 storage 原件在合成传输/存储边界下，384 完整行独立 oracle 一致；Rust 六个函数全体 token/效应顺序静态资格。明确不可变快照、准确收据、外部不覆盖时，safe() 保障文件或恢复草稿至少一方内容为当前版本，不推出恢复元数据一致。无额外 timer/reentrancy/reset 且 u 次更新时，flush 最多 u+1 轮文件写与 2(u+1) 次恢复写。去第二 recovery 变体增加元数据旧但 safe 成立的行；版本复用越界反例、确认丢失等俱有明确模型边界。宽松收据模型的314不可分辨对最少需两个探针；在经过资格化的严格恢复原子契约下仅一个。Rust/IDB/持久性/真实并发尚未知；不能将长度+mtime 的检查视为 CAS。Root 再次独立逐字节重放通过。
+
+```sh
+cd experiments/observation-certificates/recovery-compose
+shasum -a 256 -c MANIFEST.sha256
+node ts-cut.mjs | cmp - ts-results.json
+PYTHONHASHSEED=433 python3 -B run.py | cmp - results.json
+```
+
+[部分模型的极小补充资格包](qualification-regions/REPORT.md)：持久候选语义估值 Ω，路径支持取交、备选取并，禁止跨候选随意拼接。Rust 受控 recheck/atomic 两协议分别全长安全，忽略资格身份的并图却产生四步伪坏。Story 未知 writer 首个可能坏21步，精确待证义务是环境排除或 guard/reference/floor 三个 frame；联合证明和局部证明出现不同极小包，局部贪心成本不最优。未知世界可构成明确冲突子句，依赖闭包命中集给极小包及不可解见证；不把未决证明义务当成真实保障，非真空条件和不确定探针仍须保留。11源资格/受控域+88随机图，1,068 world/polarity、5,740 package 子集独立核验和5篡改拒绝；最坏包数指数，结构计数并非真实运行加速。Root 完整重放一致。
+
+```sh
+cd experiments/observation-certificates/qualification-regions
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+```

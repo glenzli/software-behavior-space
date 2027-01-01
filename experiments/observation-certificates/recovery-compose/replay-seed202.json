@@ -1,0 +1,4453 @@
+{
+  "boundary": {
+    "boundary_sha256": "50c6a935e226b0b529253cf9328f564561de2f5cc5833f7a4cf2f560b0904b25",
+    "extractor": "TS AST original VM/mocks, strict Rust body lex qualification, independent Python oracle",
+    "name": "dual-channel-receipt-recovery",
+    "observations": [
+      "local safe",
+      "physical route support",
+      "recovery metadata",
+      "terminal vs history"
+    ],
+    "source_dependency_pins": {
+      "evidence": "905149221e47faada9a11eda81bd7f228f7f27b8a7dae5f31cd9607605962873",
+      "persistence": "da181e05d9945d09e86867de1e1934ee0a7e5978c4664106481005a093069b13",
+      "prior_rust_lexer": "53803d49b2743d8e7c2725a4a0bbf79c3e31ead46a55adca8c821a1d1a061f82",
+      "rust": "d147a51e717fd83943f9b6ebb1a15896482e1c1b5193e0610d847f0419b16170",
+      "storage": "afaf07a5de7deb730ad295b8a58579d62a9caae7f319ed245991fabe5675ad71",
+      "typescript": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+    },
+    "typed_scope": {
+      "finite_updates_for_flush_bound": true,
+      "immutable_snapshot_epoch": true,
+      "no_external_ack_overwrite": true,
+      "no_reset_suspend_reentrancy": true,
+      "settled_promises": true,
+      "write_and_recover_acks_correspond_payload": true
+    },
+    "unknowns": [
+      "actual native Rust IO/store transaction execution",
+      "transport failures",
+      "metadata-token content injectivity",
+      "atomic compare-and-persist",
+      "external writers",
+      "unqualified epoch overlap"
+    ]
+  },
+  "external_frame_counterexamples_not_production_reachability": true,
+  "finite_flush_bounds": [
+    {
+      "recoveries": 2,
+      "runs": 1,
+      "updates": 0,
+      "writes": 1
+    },
+    {
+      "recoveries": 4,
+      "runs": 2,
+      "updates": 1,
+      "writes": 2
+    },
+    {
+      "recoveries": 6,
+      "runs": 3,
+      "updates": 2,
+      "writes": 3
+    },
+    {
+      "recoveries": 8,
+      "runs": 4,
+      "updates": 3,
+      "writes": 4
+    },
+    {
+      "recoveries": 10,
+      "runs": 5,
+      "updates": 4,
+      "writes": 5
+    }
+  ],
+  "incremental": {
+    "changed": {
+      "file_payload": 0,
+      "recovery_metadata": 68,
+      "recovery_payload": 40,
+      "safe": 14,
+      "target_file_receipt": 0,
+      "write_events": 0
+    },
+    "full_equals_incremental": "26d391c285a520ddcc708671a4add57a857ba723b0a2c28decb17bd71d45171e",
+    "recomputed": 540,
+    "reused": 540,
+    "row_count": 180,
+    "scope": "single-run fixed-version grid only, not chained/retried outer workflow"
+  },
+  "material_recovery_model": {
+    "abstract_checks": 216,
+    "conditions": [
+      "unique stable cache keys per immutable material object",
+      "same retry refs or appropriately new keys",
+      "transaction atomic successful commit; no external mutation/alias or key collision",
+      "existing key value corresponds to immutable material"
+    ],
+    "native_IDB_executed": false,
+    "source_fact": "WeakMap assignment before database/transaction; getKey in each recovery save; candidate record same transaction; oncomplete resolves and abort/error rejects"
+  },
+  "native_table_sha256": "bbf84000baf8add49848be4e0c743594c6056fc07194b3cfbb976e5b829ae284",
+  "native_vs_independent_oracle": 384,
+  "pins": {
+    "evidence": "905149221e47faada9a11eda81bd7f228f7f27b8a7dae5f31cd9607605962873",
+    "persistence": "da181e05d9945d09e86867de1e1934ee0a7e5978c4664106481005a093069b13",
+    "prior_rust_lexer": "53803d49b2743d8e7c2725a4a0bbf79c3e31ead46a55adca8c821a1d1a061f82",
+    "rust": "d147a51e717fd83943f9b6ebb1a15896482e1c1b5193e0610d847f0419b16170",
+    "storage": "afaf07a5de7deb730ad295b8a58579d62a9caae7f319ed245991fabe5675ad71",
+    "typescript": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+  },
+  "probe_cover": {
+    "candidate_unit_cost_probes": [
+      "file_exists",
+      "file_revision",
+      "read_file",
+      "file_payload_match",
+      "recovery_exists",
+      "read_recovery",
+      "recovery_payload_match",
+      "recovery_meta_match"
+    ],
+    "min_probe_count": 2,
+    "minimum_sets": [
+      [
+        "read_file",
+        "read_recovery"
+      ],
+      [
+        "file_payload_match",
+        "read_recovery"
+      ]
+    ],
+    "one_probe_counterexamples": {
+      "file_revision": {
+        "indices": [
+          20,
+          25
+        ],
+        "plans": [
+          {
+            "dirty": false,
+            "mode": "flush",
+            "rec": [
+              "before",
+              "before"
+            ],
+            "type": "grid",
+            "updates": [],
+            "write": [
+              "ok"
+            ]
+          },
+          {
+            "dirty": false,
+            "mode": "flush",
+            "rec": [
+              "before",
+              "after"
+            ],
+            "type": "grid",
+            "updates": [],
+            "write": [
+              "ok"
+            ]
+          }
+        ],
+        "requirements": [
+          {
+            "file_payload_match": true,
+            "file_revision": "r0",
+            "recovery_meta_match": false,
+            "recovery_payload_match": false
+          },
+          {
+            "file_payload_match": true,
+            "file_revision": "r0",
+            "recovery_meta_match": true,
+            "recovery_payload_match": true
+          }
+        ]
+      },
+      "read_file": {
+        "indices": [
+          20,
+          25
+        ],
+        "plans": [
+          {
+            "dirty": false,
+            "mode": "flush",
+            "rec": [
+              "before",
+              "before"
+            ],
+            "type": "grid",
+            "updates": [],
+            "write": [
+              "ok"
+            ]
+          },
+          {
+            "dirty": false,
+            "mode": "flush",
+            "rec": [
+              "before",
+              "after"
+            ],
+            "type": "grid",
+            "updates": [],
+            "write": [
+              "ok"
+            ]
+          }
+        ],
+        "requirements": [
+          {
+            "file_payload_match": true,
+            "file_revision": "r0",
+            "recovery_meta_match": false,
+            "recovery_payload_match": false
+          },
+          {
+            "file_payload_match": true,
+            "file_revision": "r0",
+            "recovery_meta_match": true,
+            "recovery_payload_match": true
+          }
+        ]
+      },
+      "read_recovery": {
+        "indices": [
+          46,
+          47
+        ],
+        "plans": [
+          {
+            "dirty": false,
+            "mode": "saveTo",
+            "rec": [
+              "ok",
+              "ok"
+            ],
+            "type": "grid",
+            "updates": [],
+            "write": [
+              "before"
+            ]
+          },
+          {
+            "dirty": false,
+            "mode": "saveTo",
+            "rec": [
+              "ok",
+              "ok"
+            ],
+            "type": "grid",
+            "updates": [],
+            "write": [
+              "after"
+            ]
+          }
+        ],
+        "requirements": [
+          {
+            "file_payload_match": false,
+            "file_revision": null,
+            "recovery_meta_match": true,
+            "recovery_payload_match": true
+          },
+          {
+            "file_payload_match": true,
+            "file_revision": "r1",
+            "recovery_meta_match": true,
+            "recovery_payload_match": true
+          }
+        ]
+      }
+    },
+    "scope": "finite declared mock alternatives, not globally optimal field access; grouped read of recovery or file is one probe",
+    "unresolved_local_pairs": 314
+  },
+  "probes": {
+    "coalescing-0": {
+      "events": [
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r0",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          0,
+          "r0",
+          "ok"
+        ],
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r1",
+          false,
+          "ok"
+        ]
+      ],
+      "files": {
+        "/synthetic/target": {
+          "revision": "r1",
+          "tag": 0
+        }
+      },
+      "hidden": [
+        "publish"
+      ],
+      "plan": {
+        "burst": 0,
+        "dirty": true,
+        "mode": "flush",
+        "rec": [],
+        "type": "coalescing-0",
+        "updates": [],
+        "write": []
+      },
+      "rec": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "tag": 0
+      },
+      "returns": [
+        true
+      ],
+      "state": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "fileVersion": 0,
+        "recSameIdentity": true,
+        "recoveryDirty": false,
+        "recoveryFile": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "recoveryVersion": 0,
+        "tag": 0,
+        "version": 0
+      },
+      "statuses": [
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": false,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "saved",
+          "recoverySaved": true
+        }
+      ]
+    },
+    "coalescing-1": {
+      "events": [
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r0",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          0,
+          "r0",
+          "ok"
+        ],
+        [
+          "update",
+          1
+        ],
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r1",
+          false,
+          "ok"
+        ],
+        [
+          "recover",
+          1,
+          "/synthetic/target",
+          "r1",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          1,
+          "r1",
+          "ok"
+        ],
+        [
+          "recover",
+          1,
+          "/synthetic/target",
+          "r2",
+          false,
+          "ok"
+        ]
+      ],
+      "files": {
+        "/synthetic/target": {
+          "revision": "r2",
+          "tag": 1
+        }
+      },
+      "hidden": [
+        "publish",
+        "publish"
+      ],
+      "plan": {
+        "burst": 1,
+        "dirty": true,
+        "mode": "flush",
+        "rec": [],
+        "type": "coalescing-1",
+        "updates": [],
+        "write": []
+      },
+      "rec": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r2"
+        },
+        "tag": 1
+      },
+      "returns": [
+        true
+      ],
+      "state": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r2"
+        },
+        "fileVersion": 1,
+        "recSameIdentity": true,
+        "recoveryDirty": false,
+        "recoveryFile": {
+          "path": "/synthetic/target",
+          "revision": "r2"
+        },
+        "recoveryVersion": 1,
+        "tag": 1,
+        "version": 1
+      },
+      "statuses": [
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": false,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r2"
+          },
+          "phase": "saved",
+          "recoverySaved": true
+        }
+      ]
+    },
+    "coalescing-2": {
+      "events": [
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r0",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          0,
+          "r0",
+          "ok"
+        ],
+        [
+          "update",
+          1
+        ],
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r1",
+          false,
+          "ok"
+        ],
+        [
+          "recover",
+          1,
+          "/synthetic/target",
+          "r1",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          1,
+          "r1",
+          "ok"
+        ],
+        [
+          "update",
+          2
+        ],
+        [
+          "recover",
+          1,
+          "/synthetic/target",
+          "r2",
+          false,
+          "ok"
+        ],
+        [
+          "recover",
+          2,
+          "/synthetic/target",
+          "r2",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          2,
+          "r2",
+          "ok"
+        ],
+        [
+          "recover",
+          2,
+          "/synthetic/target",
+          "r3",
+          false,
+          "ok"
+        ]
+      ],
+      "files": {
+        "/synthetic/target": {
+          "revision": "r3",
+          "tag": 2
+        }
+      },
+      "hidden": [
+        "publish",
+        "publish",
+        "publish"
+      ],
+      "plan": {
+        "burst": 2,
+        "dirty": true,
+        "mode": "flush",
+        "rec": [],
+        "type": "coalescing-2",
+        "updates": [],
+        "write": []
+      },
+      "rec": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r3"
+        },
+        "tag": 2
+      },
+      "returns": [
+        true
+      ],
+      "state": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r3"
+        },
+        "fileVersion": 2,
+        "recSameIdentity": true,
+        "recoveryDirty": false,
+        "recoveryFile": {
+          "path": "/synthetic/target",
+          "revision": "r3"
+        },
+        "recoveryVersion": 2,
+        "tag": 2,
+        "version": 2
+      },
+      "statuses": [
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r2"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r2"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": false,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r3"
+          },
+          "phase": "saved",
+          "recoverySaved": true
+        }
+      ]
+    },
+    "coalescing-3": {
+      "events": [
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r0",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          0,
+          "r0",
+          "ok"
+        ],
+        [
+          "update",
+          1
+        ],
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r1",
+          false,
+          "ok"
+        ],
+        [
+          "recover",
+          1,
+          "/synthetic/target",
+          "r1",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          1,
+          "r1",
+          "ok"
+        ],
+        [
+          "update",
+          2
+        ],
+        [
+          "recover",
+          1,
+          "/synthetic/target",
+          "r2",
+          false,
+          "ok"
+        ],
+        [
+          "recover",
+          2,
+          "/synthetic/target",
+          "r2",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          2,
+          "r2",
+          "ok"
+        ],
+        [
+          "update",
+          3
+        ],
+        [
+          "recover",
+          2,
+          "/synthetic/target",
+          "r3",
+          false,
+          "ok"
+        ],
+        [
+          "recover",
+          3,
+          "/synthetic/target",
+          "r3",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          3,
+          "r3",
+          "ok"
+        ],
+        [
+          "recover",
+          3,
+          "/synthetic/target",
+          "r4",
+          false,
+          "ok"
+        ]
+      ],
+      "files": {
+        "/synthetic/target": {
+          "revision": "r4",
+          "tag": 3
+        }
+      },
+      "hidden": [
+        "publish",
+        "publish",
+        "publish",
+        "publish"
+      ],
+      "plan": {
+        "burst": 3,
+        "dirty": true,
+        "mode": "flush",
+        "rec": [],
+        "type": "coalescing-3",
+        "updates": [],
+        "write": []
+      },
+      "rec": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r4"
+        },
+        "tag": 3
+      },
+      "returns": [
+        true
+      ],
+      "state": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r4"
+        },
+        "fileVersion": 3,
+        "recSameIdentity": true,
+        "recoveryDirty": false,
+        "recoveryFile": {
+          "path": "/synthetic/target",
+          "revision": "r4"
+        },
+        "recoveryVersion": 3,
+        "tag": 3,
+        "version": 3
+      },
+      "statuses": [
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r2"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r2"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r2"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r3"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r3"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": false,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r4"
+          },
+          "phase": "saved",
+          "recoverySaved": true
+        }
+      ]
+    },
+    "coalescing-4": {
+      "events": [
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r0",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          0,
+          "r0",
+          "ok"
+        ],
+        [
+          "update",
+          1
+        ],
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r1",
+          false,
+          "ok"
+        ],
+        [
+          "recover",
+          1,
+          "/synthetic/target",
+          "r1",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          1,
+          "r1",
+          "ok"
+        ],
+        [
+          "update",
+          2
+        ],
+        [
+          "recover",
+          1,
+          "/synthetic/target",
+          "r2",
+          false,
+          "ok"
+        ],
+        [
+          "recover",
+          2,
+          "/synthetic/target",
+          "r2",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          2,
+          "r2",
+          "ok"
+        ],
+        [
+          "update",
+          3
+        ],
+        [
+          "recover",
+          2,
+          "/synthetic/target",
+          "r3",
+          false,
+          "ok"
+        ],
+        [
+          "recover",
+          3,
+          "/synthetic/target",
+          "r3",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          3,
+          "r3",
+          "ok"
+        ],
+        [
+          "update",
+          4
+        ],
+        [
+          "recover",
+          3,
+          "/synthetic/target",
+          "r4",
+          false,
+          "ok"
+        ],
+        [
+          "recover",
+          4,
+          "/synthetic/target",
+          "r4",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          4,
+          "r4",
+          "ok"
+        ],
+        [
+          "recover",
+          4,
+          "/synthetic/target",
+          "r5",
+          false,
+          "ok"
+        ]
+      ],
+      "files": {
+        "/synthetic/target": {
+          "revision": "r5",
+          "tag": 4
+        }
+      },
+      "hidden": [
+        "publish",
+        "publish",
+        "publish",
+        "publish",
+        "publish"
+      ],
+      "plan": {
+        "burst": 4,
+        "dirty": true,
+        "mode": "flush",
+        "rec": [],
+        "type": "coalescing-4",
+        "updates": [],
+        "write": []
+      },
+      "rec": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r5"
+        },
+        "tag": 4
+      },
+      "returns": [
+        true
+      ],
+      "state": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r5"
+        },
+        "fileVersion": 4,
+        "recSameIdentity": true,
+        "recoveryDirty": false,
+        "recoveryFile": {
+          "path": "/synthetic/target",
+          "revision": "r5"
+        },
+        "recoveryVersion": 4,
+        "tag": 4,
+        "version": 4
+      },
+      "statuses": [
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r2"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r2"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r2"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r3"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r3"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r3"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r4"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r4"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": false,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r5"
+          },
+          "phase": "saved",
+          "recoverySaved": true
+        }
+      ]
+    },
+    "external-file-same-token": {
+      "events": [
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r0",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          0,
+          "r0",
+          "ok"
+        ],
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r1",
+          false,
+          "ok"
+        ]
+      ],
+      "files": {
+        "/synthetic/target": {
+          "revision": "r1",
+          "tag": "EXTERNAL"
+        }
+      },
+      "hidden": [
+        "publish",
+        "external-same-token-after-ack"
+      ],
+      "plan": {
+        "dirty": true,
+        "externalAfter": "file",
+        "mode": "flush",
+        "rec": [
+          "ok",
+          "ok"
+        ],
+        "type": "external-file-same-token",
+        "updates": [],
+        "write": [
+          "ok"
+        ]
+      },
+      "rec": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "tag": 0
+      },
+      "returns": [
+        true
+      ],
+      "state": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "fileVersion": 0,
+        "recSameIdentity": true,
+        "recoveryDirty": false,
+        "recoveryFile": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "recoveryVersion": 0,
+        "tag": 0,
+        "version": 0
+      },
+      "statuses": [
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": false,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "saved",
+          "recoverySaved": true
+        }
+      ]
+    },
+    "external-recovery": {
+      "events": [
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r0",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          0,
+          "r0",
+          "ok"
+        ],
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r1",
+          false,
+          "ok"
+        ]
+      ],
+      "files": {
+        "/synthetic/target": {
+          "revision": "r1",
+          "tag": 0
+        }
+      },
+      "hidden": [
+        "publish",
+        "external-recovery-overwrite"
+      ],
+      "plan": {
+        "dirty": true,
+        "externalAfter": "recovery",
+        "mode": "flush",
+        "rec": [
+          "ok",
+          "ok"
+        ],
+        "type": "external-recovery",
+        "updates": [],
+        "write": [
+          "ok"
+        ]
+      },
+      "rec": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "tag": "EXTERNAL"
+      },
+      "returns": [
+        true
+      ],
+      "state": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "fileVersion": 0,
+        "recSameIdentity": true,
+        "recoveryDirty": false,
+        "recoveryFile": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "recoveryVersion": 0,
+        "tag": 0,
+        "version": 0
+      },
+      "statuses": [
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": false,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "saved",
+          "recoverySaved": true
+        }
+      ]
+    },
+    "metadata-stale": {
+      "events": [
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r0",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          0,
+          "r0",
+          "ok"
+        ],
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r1",
+          false,
+          "before"
+        ]
+      ],
+      "files": {
+        "/synthetic/target": {
+          "revision": "r1",
+          "tag": 0
+        }
+      },
+      "hidden": [
+        "publish"
+      ],
+      "plan": {
+        "dirty": true,
+        "mode": "flush",
+        "rec": [
+          "ok",
+          "before"
+        ],
+        "type": "metadata-stale",
+        "updates": [],
+        "write": [
+          "ok"
+        ]
+      },
+      "rec": {
+        "dirty": true,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r0"
+        },
+        "tag": 0
+      },
+      "returns": [
+        true
+      ],
+      "state": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "fileVersion": 0,
+        "recSameIdentity": false,
+        "recoveryDirty": true,
+        "recoveryFile": {
+          "path": "/synthetic/target",
+          "revision": "r0"
+        },
+        "recoveryVersion": 0,
+        "tag": 0,
+        "version": 0
+      },
+      "statuses": [
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": "recover failure",
+          "dirty": false,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "error",
+          "recoverySaved": true
+        }
+      ]
+    },
+    "race-control": {
+      "events": [
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r0",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          0,
+          "r0",
+          "ok"
+        ],
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r1",
+          false,
+          "ok"
+        ]
+      ],
+      "files": {
+        "/synthetic/target": {
+          "revision": "r1",
+          "tag": 0
+        }
+      },
+      "hidden": [
+        "publish"
+      ],
+      "plan": {
+        "dirty": true,
+        "mode": "flush",
+        "rec": [
+          "ok",
+          "ok"
+        ],
+        "type": "race-control",
+        "updates": [],
+        "write": [
+          "ok"
+        ]
+      },
+      "rec": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "tag": 0
+      },
+      "returns": [
+        true
+      ],
+      "state": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "fileVersion": 0,
+        "recSameIdentity": true,
+        "recoveryDirty": false,
+        "recoveryFile": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "recoveryVersion": 0,
+        "tag": 0,
+        "version": 0
+      },
+      "statuses": [
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": false,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "saved",
+          "recoverySaved": true
+        }
+      ]
+    },
+    "race-gap": {
+      "events": [
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r0",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          0,
+          "r0",
+          "race"
+        ],
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r1",
+          false,
+          "ok"
+        ]
+      ],
+      "files": {
+        "/synthetic/target": {
+          "revision": "r1",
+          "tag": 0
+        }
+      },
+      "hidden": [
+        "external-between-check-and-persist",
+        "publish"
+      ],
+      "plan": {
+        "dirty": true,
+        "mode": "flush",
+        "rec": [
+          "ok",
+          "ok"
+        ],
+        "type": "race-gap",
+        "updates": [],
+        "write": [
+          "race"
+        ]
+      },
+      "rec": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "tag": 0
+      },
+      "returns": [
+        true
+      ],
+      "state": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "fileVersion": 0,
+        "recSameIdentity": true,
+        "recoveryDirty": false,
+        "recoveryFile": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "recoveryVersion": 0,
+        "tag": 0,
+        "version": 0
+      },
+      "statuses": [
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": false,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "saved",
+          "recoverySaved": true
+        }
+      ]
+    },
+    "reset-overlap": {
+      "events": [
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r0",
+          true,
+          "ok"
+        ],
+        [
+          "reset",
+          99
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          0,
+          null,
+          "ok"
+        ],
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r1",
+          false,
+          "ok"
+        ]
+      ],
+      "files": {
+        "/synthetic/target": {
+          "revision": "r1",
+          "tag": 0
+        }
+      },
+      "hidden": [
+        "publish"
+      ],
+      "plan": {
+        "dirty": true,
+        "mode": "flush",
+        "rec": [
+          "ok",
+          "ok"
+        ],
+        "reset": true,
+        "type": "reset-overlap",
+        "updates": [],
+        "write": [
+          "ok"
+        ]
+      },
+      "rec": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "tag": 0
+      },
+      "returns": [
+        true
+      ],
+      "state": {
+        "dirty": false,
+        "file": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "fileVersion": 0,
+        "recSameIdentity": true,
+        "recoveryDirty": false,
+        "recoveryFile": {
+          "path": "/synthetic/target",
+          "revision": "r1"
+        },
+        "recoveryVersion": 0,
+        "tag": 99,
+        "version": 0
+      },
+      "statuses": [
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": null,
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": false,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r1"
+          },
+          "phase": "saved",
+          "recoverySaved": true
+        }
+      ]
+    },
+    "retry-lost-ack": {
+      "events": [
+        [
+          "recover",
+          0,
+          "/synthetic/target",
+          "r0",
+          true,
+          "ok"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          0,
+          "r0",
+          "after"
+        ],
+        [
+          "write",
+          "/synthetic/target",
+          0,
+          "r0",
+          "ok"
+        ],
+        [
+          "recover",
+          0,
+          null,
+          null,
+          true,
+          "ok"
+        ]
+      ],
+      "files": {
+        "/synthetic/target": {
+          "revision": "r1",
+          "tag": 0
+        }
+      },
+      "hidden": [
+        "publish",
+        "expected-reject"
+      ],
+      "plan": {
+        "dirty": true,
+        "mode": "retry",
+        "rec": [
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "type": "retry-lost-ack",
+        "updates": [],
+        "write": [
+          "after",
+          "ok"
+        ]
+      },
+      "rec": {
+        "dirty": true,
+        "file": null,
+        "tag": 0
+      },
+      "returns": [
+        true,
+        true
+      ],
+      "state": {
+        "dirty": true,
+        "file": null,
+        "fileVersion": -1,
+        "recSameIdentity": true,
+        "recoveryDirty": true,
+        "recoveryFile": null,
+        "recoveryVersion": 0,
+        "tag": 0,
+        "version": 0
+      },
+      "statuses": [
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "pending",
+          "recoverySaved": false
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "saving",
+          "recoverySaved": false
+        },
+        {
+          "detail": "write failure",
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "error",
+          "recoverySaved": true
+        },
+        {
+          "detail": null,
+          "dirty": true,
+          "file": {
+            "path": "/synthetic/target",
+            "revision": "r0"
+          },
+          "phase": "saving",
+          "recoverySaved": true
+        },
+        {
+          "detail": "原项目文件已在外部更改或移动，请另存为项目文件",
+          "dirty": true,
+          "file": null,
+          "phase": "error",
+          "recoverySaved": true
+        }
+      ]
+    }
+  },
+  "race_endpoint_indistinguishable": true,
+  "source_rust": {
+    "check_expected": {
+      "effects": [
+        {
+          "effect": "expected optional",
+          "line": 123,
+          "source_sha256": "a1b3361e6586d66c331c96b6179e1d3a49aae4bad894389456c9826133731970",
+          "tokens": [
+            "if",
+            "let",
+            "Some",
+            "(",
+            "expected",
+            ")",
+            "=",
+            "expected"
+          ]
+        },
+        {
+          "effect": "revision equality guard; metadata error also mismatch",
+          "line": 124,
+          "source_sha256": "4ef9b33a319e59e9b0442bb43a6f03787621bdb78c05a62483bd458fac612e3a",
+          "tokens": [
+            "file_revision",
+            "(",
+            "path",
+            ")",
+            ".",
+            "ok",
+            "(",
+            ")",
+            ".",
+            "as_deref",
+            "(",
+            ")",
+            "!=",
+            "Some",
+            "(",
+            "expected",
+            ")"
+          ]
+        }
+      ],
+      "semantic_key": "a037c8776f38b8dc9d65ba420868f391ea8c9f1c4972c5cbd60630307c1aedfa",
+      "source_sha256": "e6d692296aec28bb33e5aa3c18f94517cd349c07060bc413dc0b03d7267dddea"
+    },
+    "file_revision": {
+      "effects": [
+        {
+          "effect": "path metadata, not content",
+          "line": 38,
+          "source_sha256": "f51b8e66b7cedcf2450d0e09f6960a70b27eb25a26040cfe0c1ad32f3af3dac2",
+          "tokens": [
+            "fs",
+            "::",
+            "metadata",
+            "(",
+            "path",
+            ")"
+          ]
+        }
+      ],
+      "semantic_key": "f5b7e58e983f6b8d42c6e27b21ca2c2e1f20bdabb11ae7eeb2cab1d8322660f1",
+      "source_sha256": "147ba8a3766ebe7799d512b145c80b2f37092db1a3c18cedc86807ced550a30f"
+    },
+    "project_file": {
+      "effects": [
+        {
+          "effect": "path encoding may error after publish",
+          "line": 43,
+          "source_sha256": "683934cc3941918837361b3e32f09bdbcad434316d37ecfd098113100b46d5eb",
+          "tokens": [
+            "path",
+            ".",
+            "into_os_string",
+            "(",
+            ")",
+            ".",
+            "into_string",
+            "(",
+            ")",
+            ".",
+            "map_err",
+            "(",
+            "|",
+            "_",
+            "|",
+            "\"项目路径包含无法表示的字符\"",
+            ")",
+            "?"
+          ]
+        }
+      ],
+      "semantic_key": "ab9a392d05cf5c982de4e124e4bd64ba16a5c40561199bbcbbf93054745667da",
+      "source_sha256": "ae6572b9599fd026977981647dec7f1e6e0de33dc46608f2a6c79ad47deaee9b"
+    },
+    "revision": {
+      "effects": [
+        {
+          "effect": "mtime read",
+          "line": 29,
+          "source_sha256": "c2eefb85812f7f8e3d1ca9f46be0624cea709bee514bb3971b42d03ae5eb4b65",
+          "tokens": [
+            "metadata",
+            ".",
+            "modified",
+            "(",
+            ")"
+          ]
+        },
+        {
+          "effect": "byte length read",
+          "line": 34,
+          "source_sha256": "42d42e05a9aa46fa6ac264b8deaed1763be4684afe9367db58400217d8ade236",
+          "tokens": [
+            "metadata",
+            ".",
+            "len",
+            "(",
+            ")"
+          ]
+        },
+        {
+          "effect": "mtime nanos token",
+          "line": 34,
+          "source_sha256": "2cdc64a5220d1ba4c0b31fb4a1bc97484c7bd398634fe51f2633d28e9a59e506",
+          "tokens": [
+            "modified",
+            ".",
+            "as_nanos",
+            "(",
+            ")"
+          ]
+        }
+      ],
+      "semantic_key": "252a09085dd53425efb0d7cbdaffcbdc1b75ca163488a38557e34b6e342936f1",
+      "source_sha256": "c8a6eb05a7a20e310e20d25d421ee9d0edaafe55d5b5c0217b4f35375a12dc2f"
+    },
+    "write_document": {
+      "effects": [
+        {
+          "effect": "decode path header",
+          "line": 161,
+          "source_sha256": "e41149caf203adc4faef67d7f063420485a2aad6acb479d2353979c73211c790",
+          "tokens": [
+            "request",
+            ".",
+            "headers",
+            "(",
+            ")",
+            ".",
+            "get",
+            "(",
+            "\"x-rhythm-path\"",
+            ")"
+          ]
+        },
+        {
+          "effect": "optional expected identity header",
+          "line": 168,
+          "source_sha256": "c4727138eb39c641660a29b77d12c9c5055dc75b0aa7774c0404d0b26f1bd706",
+          "tokens": [
+            "request",
+            ".",
+            "headers",
+            "(",
+            ")",
+            ".",
+            "get",
+            "(",
+            "\"x-rhythm-revision\"",
+            ")"
+          ]
+        },
+        {
+          "effect": "raw bytes guard",
+          "line": 173,
+          "source_sha256": "46da82c1c82a8f61e6896fd84184be670e7a78c081555f55df171e37131751b5",
+          "tokens": [
+            "match",
+            "request",
+            ".",
+            "body",
+            "(",
+            ")"
+          ]
+        },
+        {
+          "effect": "forward exact expected to native save",
+          "line": 179,
+          "source_sha256": "6992d88bb2ec3baff04dd80dcc97b1440e3d82ce76382d3b7dd4c376b799a441",
+          "tokens": [
+            "write_file",
+            "(",
+            "Path",
+            "::",
+            "new",
+            "(",
+            "&",
+            "path",
+            ")",
+            ",",
+            "&",
+            "bytes",
+            ",",
+            "expected",
+            ".",
+            "as_deref",
+            "(",
+            ")",
+            ")"
+          ]
+        }
+      ],
+      "semantic_key": "8d2abba5f9c9a369eb00d3aa6051fe8715de1b40f4c031cd724d1726b578561b",
+      "source_sha256": "315693eedf4542e8912dd5fa56b648509d528e14c24e6d78944b696736a8adc0"
+    },
+    "write_file": {
+      "effects": [
+        {
+          "effect": "size reject",
+          "line": 132,
+          "source_sha256": "6d23dd530af2547a81131d1f687a2a547562e202c5b8e5e61a0be38c4880833b",
+          "tokens": [
+            "bytes",
+            ".",
+            "len",
+            "(",
+            ")",
+            "as",
+            "u64",
+            ">",
+            "MAX_DOCUMENT"
+          ]
+        },
+        {
+          "effect": "canonical target parent",
+          "line": 137,
+          "source_sha256": "c76a7c20963b0d30d839bf175dd1ce8a37501e9fe0eaff9eae5172f107e56cad",
+          "tokens": [
+            "fs",
+            "::",
+            "canonicalize",
+            "(",
+            "parent",
+            ")"
+          ]
+        },
+        {
+          "effect": "first expected check",
+          "line": 145,
+          "source_sha256": "42809f2378cec4607f7acc27112cc8b88c7282ca29b608cabeed1f92ec515121",
+          "tokens": [
+            "check_expected",
+            "(",
+            "&",
+            "destination",
+            ",",
+            "expected",
+            ")",
+            "?"
+          ]
+        },
+        {
+          "effect": "isolate temporary",
+          "line": 146,
+          "source_sha256": "43f8410a5c1baed67dd3b9c47013847724425f4d5776838d6c196d9fe5ddd9e2",
+          "tokens": [
+            "tempfile",
+            "::",
+            "NamedTempFile",
+            "::",
+            "new_in",
+            "(",
+            "&",
+            "parent",
+            ")"
+          ]
+        },
+        {
+          "effect": "temporary write",
+          "line": 147,
+          "source_sha256": "f5afdefc28cc788f1d639f313cdfd2d4fb2c2eb4c63f943cfd5c54017fbdd4e5",
+          "tokens": [
+            "pending",
+            ".",
+            "write_all",
+            "(",
+            "bytes",
+            ")"
+          ]
+        },
+        {
+          "effect": "temporary sync",
+          "line": 148,
+          "source_sha256": "ea94bd21f41169dd06577d0fb8cc8ace2f47a3cb69ef01cd047e1cf72ad1f07d",
+          "tokens": [
+            "pending",
+            ".",
+            "as_file",
+            "(",
+            ")",
+            ".",
+            "sync_all",
+            "(",
+            ")"
+          ]
+        },
+        {
+          "effect": "second expected check, not an atomic compare-and-persist",
+          "line": 150,
+          "source_sha256": "42809f2378cec4607f7acc27112cc8b88c7282ca29b608cabeed1f92ec515121",
+          "tokens": [
+            "check_expected",
+            "(",
+            "&",
+            "destination",
+            ",",
+            "expected",
+            ")",
+            "?"
+          ]
+        },
+        {
+          "effect": "opaque target publication",
+          "line": 151,
+          "source_sha256": "2fc360a703d34bda5b297956e3215bab2bb31bdb51d09c87b18a377523d4e414",
+          "tokens": [
+            "pending",
+            ".",
+            "persist",
+            "(",
+            "&",
+            "destination",
+            ")"
+          ]
+        },
+        {
+          "effect": "postpublication metadata read may fail",
+          "line": 152,
+          "source_sha256": "403d41c3060e3e93132cf2e81ce6a4cb1b415447c324717f307630b65057eaa3",
+          "tokens": [
+            "written",
+            ".",
+            "metadata",
+            "(",
+            ")"
+          ]
+        },
+        {
+          "effect": "postpublication revision check may fail",
+          "line": 153,
+          "source_sha256": "82cb3cc5fb96a1785a562eb950f05613aff9849e0422049315108ec3b3d396c5",
+          "tokens": [
+            "check_expected",
+            "(",
+            "&",
+            "destination",
+            ",",
+            "Some",
+            "(",
+            "&",
+            "saved_revision",
+            ")",
+            ")",
+            "?"
+          ]
+        },
+        {
+          "effect": "construct returned receipt (can fail)",
+          "line": 154,
+          "source_sha256": "cd2cd21eeae20566467cc39550c15073dbaa91d29f5f512108b21bf6e3793fd0",
+          "tokens": [
+            "project_file",
+            "(",
+            "destination",
+            ",",
+            "saved_revision",
+            ")"
+          ]
+        }
+      ],
+      "semantic_key": "2b4f13422fabd716eef7438871eeb82516985a1d33272ba7336c1ddf3b59cefc",
+      "source_sha256": "80c04bd6aafe6ca2e451900b1e17dbe50dbe8b5ae7e69c358ec3e883d51b1221"
+    }
+  },
+  "source_ts": {
+    "actual": {
+      "facet": "actual",
+      "methods": {
+        "flush": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 6080,
+                "kind": "IfStatement",
+                "line": 163,
+                "sha256": "ad061fbbdb561cc9cce4cdf5bb3ef4968528c0f88fabf325510a9378706aa9df",
+                "start": 6049
+              },
+              "kind": "guard",
+              "text": "if (!this.project) return true;"
+            },
+            {
+              "anchor": {
+                "end": 6080,
+                "kind": "ReturnStatement",
+                "line": 163,
+                "sha256": "10e0fa08a73f0cd151617165a96e7df8c8d14ecfc63d6f1f343559f16198939f",
+                "start": 6068
+              },
+              "kind": "return",
+              "text": "return true;"
+            },
+            {
+              "anchor": {
+                "end": 6169,
+                "kind": "IfStatement",
+                "line": 166,
+                "sha256": "00b261a000bba5f68c669d0408cad9e8301dc85da4baca1cad5e15fa32c1d0a0",
+                "start": 6132
+              },
+              "kind": "guard",
+              "text": "if (this.running) await this.running;"
+            },
+            {
+              "anchor": {
+                "end": 6168,
+                "kind": "AwaitExpression",
+                "line": 166,
+                "sha256": "a3a8997fbe18b2d1459d2d6acfcb6a0b9ef7ae101d4932fda4fa631ee2d42082",
+                "start": 6150
+              },
+              "kind": "await",
+              "text": "await this.running"
+            },
+            {
+              "anchor": {
+                "end": 6284,
+                "kind": "IfStatement",
+                "line": 168,
+                "sha256": "0b1267bbe413eeba2d1480ef5a71eacd0f2b43cdde2806cdc0595a108c367653",
+                "start": 6212
+              },
+              "kind": "guard",
+              "text": "if (this.needsRecovery() || (this.file && this.dirty)) await this.run();"
+            },
+            {
+              "anchor": {
+                "end": 6283,
+                "kind": "AwaitExpression",
+                "line": 168,
+                "sha256": "b6ddd1afe72a1a2ff9142d7bebf1b2c6983fe3ae1d312f415cbdb01320c4295b",
+                "start": 6267
+              },
+              "kind": "await",
+              "text": "await this.run()"
+            },
+            {
+              "anchor": {
+                "end": 6340,
+                "kind": "IfStatement",
+                "line": 169,
+                "sha256": "4652a3fc079f4559888ca792daa21144fb636a64aacf9e6d9529c69c591e5695",
+                "start": 6291
+              },
+              "kind": "guard",
+              "text": "if (this.version === version) return this.safe();"
+            },
+            {
+              "anchor": {
+                "end": 6340,
+                "kind": "ReturnStatement",
+                "line": 169,
+                "sha256": "1b75e6fdf91ade82c0f3e49a0c2cdd2ad6a1b8dd4bcb83207de13d05cbe71243",
+                "start": 6321
+              },
+              "kind": "return",
+              "text": "return this.safe();"
+            }
+          ],
+          "semantic_key": "4668edd5f56614285149d67b999570f180831084fed0077789b8793bc5e2b9b8",
+          "source_sha256": "9283a678a7e1f306d1d7aaff17125de3dd6b6f788aac8b6af4252e291feca9d7"
+        },
+        "needsRecovery": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 3610,
+                "kind": "ReturnStatement",
+                "line": 96,
+                "sha256": "ae60e0675b3bda5f704a0393fa6cb05c0e036cd77dcd473bebb62808275d4800",
+                "start": 3503
+              },
+              "kind": "return",
+              "text": "return this.recoveryVersion !== version || this.recoveryFile !== this.file || this.recoveryDirty !== dirty;"
+            }
+          ],
+          "semantic_key": "c692a1e99983f5dcfef675ff9fed33389192c0c0b93325c4b676895cc5bf5aec",
+          "source_sha256": "b4b062aed72f24c721d4d31fbe8a0b41426232116a08d55b9a294000e5083ca8"
+        },
+        "persist": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 4001,
+                "kind": "IfStatement",
+                "line": 109,
+                "sha256": "e7e919a919b04a87acc1f9d7786d83422607eb5f6bf8b6ed9c3c019adf130627",
+                "start": 3974
+              },
+              "kind": "guard",
+              "text": "if (!project) return false;"
+            },
+            {
+              "anchor": {
+                "end": 4001,
+                "kind": "ReturnStatement",
+                "line": 109,
+                "sha256": "dabbdf16b8204c2b7217958e893ae2d600d2f01a226e3e0d8e7d1ef950819832",
+                "start": 3988
+              },
+              "kind": "return",
+              "text": "return false;"
+            },
+            {
+              "anchor": {
+                "end": 4431,
+                "kind": "IfStatement",
+                "line": 118,
+                "sha256": "b98ef17a91173824209b3daf6c0807ff633bf82d471850a1556c76a1eba4bfd4",
+                "start": 4270
+              },
+              "kind": "guard",
+              "text": "if (this.needsRecovery(version, dirty)) {\n      try { await this.recover(project, version, dirty); }\n      catch (error) { recoveryError = reason(error); }\n    }"
+            },
+            {
+              "anchor": {
+                "end": 4367,
+                "kind": "AwaitExpression",
+                "line": 119,
+                "sha256": "aeae4d992feb803e8658f36db7aa241557cd7b2e82f77a4214b28d2e519a7cca",
+                "start": 4324
+              },
+              "kind": "await",
+              "text": "await this.recover(project, version, dirty)"
+            },
+            {
+              "anchor": {
+                "end": 4956,
+                "kind": "IfStatement",
+                "line": 122,
+                "sha256": "97028afc26f7c803dd6159cc4b4d5a5032678f795b85b9418c199122d0f0bcfe",
+                "start": 4436
+              },
+              "kind": "guard",
+              "text": "if (target && (path !== undefined || dirty)) {\n      try {\n        const expected = this.file?.path === target ? this.file.revision : undefined;\n        this.file = await this.io.write(target, project, expected);\n        this.fileVersion = version;\n        wroteFile = true;\n      } catch (error) {\n        fileError = reason(error);\n        // A changed or removed source cannot safely be overwritten by autosave.\n        if (path === undefined && fileError.startsWith('原项目文件已在外部更改或移动')) this.file = null;\n      }\n    }"
+            },
+            {
+              "anchor": {
+                "end": 4647,
+                "kind": "BinaryExpression",
+                "line": 125,
+                "sha256": "750d82e0c4b2d4ec38714977c1d65b7270cc0a24221a71b252e37762e9657e5f",
+                "start": 4589
+              },
+              "kind": "owner_write",
+              "text": "this.file = await this.io.write(target, project, expected)"
+            },
+            {
+              "anchor": {
+                "end": 4647,
+                "kind": "AwaitExpression",
+                "line": 125,
+                "sha256": "174cdd4ce7a915753fc930e78cad94d3ab607d92ee919b22c874227da3864ba5",
+                "start": 4601
+              },
+              "kind": "await",
+              "text": "await this.io.write(target, project, expected)"
+            },
+            {
+              "anchor": {
+                "end": 4683,
+                "kind": "BinaryExpression",
+                "line": 126,
+                "sha256": "4d18d2524c937e24f243900357d22272313622fe5686b95c7233358bd9401826",
+                "start": 4657
+              },
+              "kind": "owner_write",
+              "text": "this.fileVersion = version"
+            },
+            {
+              "anchor": {
+                "end": 4942,
+                "kind": "IfStatement",
+                "line": 131,
+                "sha256": "64471dd9c6dda2a46c3b5d1c9efbd48c017de292f118cb30c27037a02feb5a63",
+                "start": 4859
+              },
+              "kind": "guard",
+              "text": "if (path === undefined && fileError.startsWith('原项目文件已在外部更改或移动')) this.file = null;"
+            },
+            {
+              "anchor": {
+                "end": 4941,
+                "kind": "BinaryExpression",
+                "line": 131,
+                "sha256": "b459ea0e4ab6299f1be76df98c002318fd09117f327a8a4b4e5b2b8a86c59072",
+                "start": 4925
+              },
+              "kind": "owner_write",
+              "text": "this.file = null"
+            },
+            {
+              "anchor": {
+                "end": 5212,
+                "kind": "IfStatement",
+                "line": 135,
+                "sha256": "543abd2d59a1e35b56ae6774dd8c06f3099178375190b5ba7c0972667ef63439",
+                "start": 5014
+              },
+              "kind": "guard",
+              "text": "if (this.needsRecovery(version, stillDirty)) {\n      try { await this.recover(project, version, stillDirty); recoveryError = undefined; }\n      catch (error) { recoveryError = reason(error); }\n    }"
+            },
+            {
+              "anchor": {
+                "end": 5121,
+                "kind": "AwaitExpression",
+                "line": 136,
+                "sha256": "250f5d916ba417e4a79d2152820d1ba71819ce294b787709aa53e3218ff12034",
+                "start": 5073
+              },
+              "kind": "await",
+              "text": "await this.recover(project, version, stillDirty)"
+            },
+            {
+              "anchor": {
+                "end": 5433,
+                "kind": "IfStatement",
+                "line": 140,
+                "sha256": "38e94fa526524bb3d63d1109970dd5a8303c232529a3d145e403d42f73b6b1f4",
+                "start": 5218
+              },
+              "kind": "guard",
+              "text": "if (fileError || recoveryError) this.publish('error', fileError ?? recoveryError);\n    else if (this.version !== version) this.publish('pending');\n    else this.publish(this.file && !this.dirty ? 'saved' : 'draft');"
+            },
+            {
+              "anchor": {
+                "end": 5433,
+                "kind": "IfStatement",
+                "line": 141,
+                "sha256": "ea6d720b186fcef35e578b98391bacea476bc397e8bc4ac71c5c4d4125b87115",
+                "start": 5310
+              },
+              "kind": "guard",
+              "text": "if (this.version !== version) this.publish('pending');\n    else this.publish(this.file && !this.dirty ? 'saved' : 'draft');"
+            },
+            {
+              "anchor": {
+                "end": 5490,
+                "kind": "ReturnStatement",
+                "line": 143,
+                "sha256": "0f8f330b403c89346365d88248fe7f106ef1750a61af60f43bf729f00250c234",
+                "start": 5438
+              },
+              "kind": "return",
+              "text": "return path !== undefined ? wroteFile : this.safe();"
+            }
+          ],
+          "semantic_key": "20220f000548c9395d2d40c5c95fbc8706889a969c79777c319436df15040be0",
+          "source_sha256": "b88a39bd4fe56426dd457a7eb131a5212917d0127562293b52beba92f4764e69"
+        },
+        "publish": {
+          "effects": [],
+          "semantic_key": "337134c545776094f74c20e130e0ae662618913296f729ffc6caf82ef995dcb4",
+          "source_sha256": "f43f076fd71db6b8b49b44bea841f7101afaca9c5922218b1678f247d2b3935c"
+        },
+        "recover": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 3772,
+                "kind": "AwaitExpression",
+                "line": 101,
+                "sha256": "981cb6a49035fb10eaa5137e6d3dab6c2bcd63ae27cfe971fa819a9ed952252e",
+                "start": 3725
+              },
+              "kind": "await",
+              "text": "await this.io.recover({ project, file, dirty })"
+            },
+            {
+              "anchor": {
+                "end": 3808,
+                "kind": "BinaryExpression",
+                "line": 102,
+                "sha256": "06791b174f59f68b1f03455b03462282cca78140a3f364d03d80021d10954a0a",
+                "start": 3778
+              },
+              "kind": "owner_write",
+              "text": "this.recoveryVersion = version"
+            },
+            {
+              "anchor": {
+                "end": 3838,
+                "kind": "BinaryExpression",
+                "line": 103,
+                "sha256": "d9b60c3be065da36f2475960aed39fb8fb0bb3bcfa7ea757082c8f1261f2854c",
+                "start": 3814
+              },
+              "kind": "owner_write",
+              "text": "this.recoveryFile = file"
+            },
+            {
+              "anchor": {
+                "end": 3870,
+                "kind": "BinaryExpression",
+                "line": 104,
+                "sha256": "49e79b42a7d9041326d96af1d4603cb87fcb2a15e4307570d64dc9f1da4ece6b",
+                "start": 3844
+              },
+              "kind": "owner_write",
+              "text": "this.recoveryDirty = dirty"
+            }
+          ],
+          "semantic_key": "eef397740cd55aef30a6422b0f7891013963041bc0f06a22098074a47b53451b",
+          "source_sha256": "1cbc59bac15db54e258010c0839169a8fb270e9f81d048734175e5b7cf131099"
+        },
+        "reset": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 2130,
+                "kind": "BinaryExpression",
+                "line": 53,
+                "sha256": "31ecf9beb17c8defe7e044d101e855b5b801f6a0dfc18146992ca16555ddb7c8",
+                "start": 2106
+              },
+              "kind": "owner_write",
+              "text": "this.pendingSince = null"
+            },
+            {
+              "anchor": {
+                "end": 2168,
+                "kind": "BinaryExpression",
+                "line": 54,
+                "sha256": "619345e1033a1fe0f8cde7f7a7cd0de03590cc36f7a0b91cdd7485c77ff6ea86",
+                "start": 2136
+              },
+              "kind": "owner_write",
+              "text": "this.project = workspace.project"
+            },
+            {
+              "anchor": {
+                "end": 2200,
+                "kind": "BinaryExpression",
+                "line": 55,
+                "sha256": "b787a09e77bed09edf009c30f989143ffcc1bb080badfd3ec3f6aec5ae6a4ad3",
+                "start": 2174
+              },
+              "kind": "owner_write",
+              "text": "this.file = workspace.file"
+            },
+            {
+              "anchor": {
+                "end": 2222,
+                "kind": "BinaryExpression",
+                "line": 56,
+                "sha256": "34feebe92f5d90c94594aeb4df1a7aa00050771f3129e025e000b31ef72ef2db",
+                "start": 2206
+              },
+              "kind": "owner_write",
+              "text": "this.version = 0"
+            },
+            {
+              "anchor": {
+                "end": 2271,
+                "kind": "BinaryExpression",
+                "line": 57,
+                "sha256": "12a50f692c3b9414b2ecb9d9af3b45f485121bce5f499ceac93f58c137a06cc1",
+                "start": 2228
+              },
+              "kind": "owner_write",
+              "text": "this.fileVersion = workspace.dirty ? -1 : 0"
+            },
+            {
+              "anchor": {
+                "end": 2302,
+                "kind": "BinaryExpression",
+                "line": 58,
+                "sha256": "5ce65de967c276c5a4f3f6e6f6818cbea0e1bbf700f52798e5de428e392eece1",
+                "start": 2277
+              },
+              "kind": "owner_write",
+              "text": "this.recoveryVersion = -1"
+            },
+            {
+              "anchor": {
+                "end": 2332,
+                "kind": "BinaryExpression",
+                "line": 59,
+                "sha256": "a6ba9811e4c0f8b63d53985e5ca8d11595b990dc74024ec566d2b2ab6c00a7ec",
+                "start": 2308
+              },
+              "kind": "owner_write",
+              "text": "this.recoveryFile = null"
+            }
+          ],
+          "semantic_key": "643d984e89da029c4838da4e935f19cb7244e7fd3dcb3b28ab2c9e5abfdd8ac1",
+          "source_sha256": "5924737fa4b5361c67a86886e7306fc4ed661ae20e9d05c95a101281a0eb3201"
+        },
+        "run": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 5587,
+                "kind": "IfStatement",
+                "line": 147,
+                "sha256": "df1f35b22af16a253ce5ac8a1ab373b834489bc4fa2dc15682bc73b2c822af53",
+                "start": 5549
+              },
+              "kind": "guard",
+              "text": "if (this.running) return this.running;"
+            },
+            {
+              "anchor": {
+                "end": 5587,
+                "kind": "ReturnStatement",
+                "line": 147,
+                "sha256": "13eff5d4a04f449efb85a31c08d47cbbc9f27493cce2b2c7d81db307511d8f65",
+                "start": 5567
+              },
+              "kind": "return",
+              "text": "return this.running;"
+            },
+            {
+              "anchor": {
+                "end": 5616,
+                "kind": "BinaryExpression",
+                "line": 148,
+                "sha256": "31ecf9beb17c8defe7e044d101e855b5b801f6a0dfc18146992ca16555ddb7c8",
+                "start": 5592
+              },
+              "kind": "owner_write",
+              "text": "this.pendingSince = null"
+            },
+            {
+              "anchor": {
+                "end": 5792,
+                "kind": "BinaryExpression",
+                "line": 150,
+                "sha256": "dc1b1b41e27239a4026640cec917f7e495f3aaa876b6a38947986b02e8b93437",
+                "start": 5656
+              },
+              "kind": "owner_write",
+              "text": "this.running = this.persist(path).finally(() => {\n      this.running = null;\n      if (this.version !== version) this.schedule();\n    })"
+            },
+            {
+              "anchor": {
+                "end": 5731,
+                "kind": "BinaryExpression",
+                "line": 151,
+                "sha256": "f3ccf817343a8fc5f4b3886bf06d264b7d1f2292cde72ee86b1806a36674ac72",
+                "start": 5712
+              },
+              "kind": "owner_write",
+              "text": "this.running = null"
+            },
+            {
+              "anchor": {
+                "end": 5785,
+                "kind": "IfStatement",
+                "line": 152,
+                "sha256": "8553e1cf8daf1fa72b128c2ea9142a49c34a422d29ad10bec1405bfa9ea9d5b3",
+                "start": 5739
+              },
+              "kind": "guard",
+              "text": "if (this.version !== version) this.schedule();"
+            },
+            {
+              "anchor": {
+                "end": 5818,
+                "kind": "ReturnStatement",
+                "line": 154,
+                "sha256": "13eff5d4a04f449efb85a31c08d47cbbc9f27493cce2b2c7d81db307511d8f65",
+                "start": 5798
+              },
+              "kind": "return",
+              "text": "return this.running;"
+            }
+          ],
+          "semantic_key": "cae1da9afec0e2786a343def328034950cde044d86126ee0d80f86a2372034fe",
+          "source_sha256": "1218a700f0995036d6f606da79fbd0f2f93efccccb8a9638497f23aa14c6b767"
+        },
+        "safe": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 5931,
+                "kind": "ReturnStatement",
+                "line": 158,
+                "sha256": "d004ba999efa5c19770ae7367c53920d9554252329399c85e85790d46827143c",
+                "start": 5847
+              },
+              "kind": "return",
+              "text": "return (this.file !== null && !this.dirty) || this.recoveryVersion === this.version;"
+            }
+          ],
+          "semantic_key": "781def234ea252e936a2e7c9d3e42be950f83f6a4b6c50af9fb6d18607934185",
+          "source_sha256": "4cb8bec18ec3ea3e9889d39588aa6aea4adea80efea7cad06bd3eff64bbe4a6c"
+        },
+        "saveTo": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 6425,
+                "kind": "BinaryExpression",
+                "line": 174,
+                "sha256": "29311b52d8089c5183614dab13de85a06ed990fa90474e74bef9e8ebffdbd970",
+                "start": 6405
+              },
+              "kind": "owner_write",
+              "text": "this.savingAs = true"
+            },
+            {
+              "anchor": {
+                "end": 6504,
+                "kind": "IfStatement",
+                "line": 177,
+                "sha256": "00b261a000bba5f68c669d0408cad9e8301dc85da4baca1cad5e15fa32c1d0a0",
+                "start": 6467
+              },
+              "kind": "guard",
+              "text": "if (this.running) await this.running;"
+            },
+            {
+              "anchor": {
+                "end": 6503,
+                "kind": "AwaitExpression",
+                "line": 177,
+                "sha256": "a3a8997fbe18b2d1459d2d6acfcb6a0b9ef7ae101d4932fda4fa631ee2d42082",
+                "start": 6485
+              },
+              "kind": "await",
+              "text": "await this.running"
+            },
+            {
+              "anchor": {
+                "end": 6539,
+                "kind": "ReturnStatement",
+                "line": 178,
+                "sha256": "e9a4967e496428d6a09c351724f943e33bee9584326a0b50f9a432c2457e2e05",
+                "start": 6511
+              },
+              "kind": "return",
+              "text": "return await this.run(path);"
+            },
+            {
+              "anchor": {
+                "end": 6538,
+                "kind": "AwaitExpression",
+                "line": 178,
+                "sha256": "d26c8fbe882509ca6f3ae00ec88d8e3a34159c10ff5612c39fe4fabf2b3765a4",
+                "start": 6518
+              },
+              "kind": "await",
+              "text": "await this.run(path)"
+            },
+            {
+              "anchor": {
+                "end": 6583,
+                "kind": "BinaryExpression",
+                "line": 180,
+                "sha256": "4f030a551d1cea1848dec2d4c0f637607e62a45ecb367b5e54c96557116a820c",
+                "start": 6562
+              },
+              "kind": "owner_write",
+              "text": "this.savingAs = false"
+            },
+            {
+              "anchor": {
+                "end": 6636,
+                "kind": "IfStatement",
+                "line": 181,
+                "sha256": "01c7aa8b4ef9dd6376615e2b5ff5b9c97704aacec2aba3664ab0f8ee63bccd2f",
+                "start": 6591
+              },
+              "kind": "guard",
+              "text": "if (this.dirty && this.file) this.schedule();"
+            }
+          ],
+          "semantic_key": "0579e37dfbd93de254fcb9f2576242f885e8b03fde34736e336bc082407afc2f",
+          "source_sha256": "616ac0175d87b0e10b4a3ab512db934f04dab94cdb677ef73de6417248965d32"
+        },
+        "schedule": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 3210,
+                "kind": "IfStatement",
+                "line": 89,
+                "sha256": "2eafb8036490d3347697eda68e20c4075f0d15fe664ba37fc468aebdc26f8715",
+                "start": 3184
+              },
+              "kind": "guard",
+              "text": "if (this.savingAs) return;"
+            },
+            {
+              "anchor": {
+                "end": 3210,
+                "kind": "ReturnStatement",
+                "line": 89,
+                "sha256": "8beaabe25ab7e0a80d1e25bada55a2f5a227101c2210eadf0b368d3c2be4a83f",
+                "start": 3203
+              },
+              "kind": "return",
+              "text": "return;"
+            },
+            {
+              "anchor": {
+                "end": 3247,
+                "kind": "BinaryExpression",
+                "line": 90,
+                "sha256": "3672a851dedb3bbf039cfde3b5609cf49f1d591cc3a8880df18cd98e78cde96e",
+                "start": 3215
+              },
+              "kind": "owner_write",
+              "text": "this.pendingSince ??= Date.now()"
+            },
+            {
+              "anchor": {
+                "end": 3422,
+                "kind": "BinaryExpression",
+                "line": 92,
+                "sha256": "c3de891374966eafcf45f9a65be0c2c6dbe1ee5648c15749ba793f0ae92e23ed",
+                "start": 3341
+              },
+              "kind": "owner_write",
+              "text": "this.timer = setTimeout(() => { this.timer = undefined; void this.run(); }, wait)"
+            },
+            {
+              "anchor": {
+                "end": 3395,
+                "kind": "BinaryExpression",
+                "line": 92,
+                "sha256": "b9bdaf07b28fa08e87eafc175b07f6cb6447385ba91b871264fd36482482c362",
+                "start": 3373
+              },
+              "kind": "owner_write",
+              "text": "this.timer = undefined"
+            }
+          ],
+          "semantic_key": "11063c6f2ed7f8563d6b7ee74755409d30a72a9b44e693fb43b92e9d1097e255",
+          "source_sha256": "6b719113a525dd21b6d4ebfce7bb7b8f7a74b190211c4180866f8baa8f078d8b"
+        },
+        "suspend": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 2650,
+                "kind": "BinaryExpression",
+                "line": 68,
+                "sha256": "31ecf9beb17c8defe7e044d101e855b5b801f6a0dfc18146992ca16555ddb7c8",
+                "start": 2626
+              },
+              "kind": "owner_write",
+              "text": "this.pendingSince = null"
+            },
+            {
+              "anchor": {
+                "end": 2675,
+                "kind": "BinaryExpression",
+                "line": 69,
+                "sha256": "d14e1126941da6ae2031b08fd6d69734cec073f75c21d4281aa8a7cbe4698807",
+                "start": 2656
+              },
+              "kind": "owner_write",
+              "text": "this.project = null"
+            },
+            {
+              "anchor": {
+                "end": 2697,
+                "kind": "BinaryExpression",
+                "line": 70,
+                "sha256": "b459ea0e4ab6299f1be76df98c002318fd09117f327a8a4b4e5b2b8a86c59072",
+                "start": 2681
+              },
+              "kind": "owner_write",
+              "text": "this.file = null"
+            },
+            {
+              "anchor": {
+                "end": 2719,
+                "kind": "BinaryExpression",
+                "line": 71,
+                "sha256": "34feebe92f5d90c94594aeb4df1a7aa00050771f3129e025e000b31ef72ef2db",
+                "start": 2703
+              },
+              "kind": "owner_write",
+              "text": "this.version = 0"
+            },
+            {
+              "anchor": {
+                "end": 2745,
+                "kind": "BinaryExpression",
+                "line": 72,
+                "sha256": "827c6c0459b687a500464b8c27db8ce4a3dcb99004738483e6a9d1c82a86adac",
+                "start": 2725
+              },
+              "kind": "owner_write",
+              "text": "this.fileVersion = 0"
+            },
+            {
+              "anchor": {
+                "end": 2776,
+                "kind": "BinaryExpression",
+                "line": 73,
+                "sha256": "5ce65de967c276c5a4f3f6e6f6818cbea0e1bbf700f52798e5de428e392eece1",
+                "start": 2751
+              },
+              "kind": "owner_write",
+              "text": "this.recoveryVersion = -1"
+            },
+            {
+              "anchor": {
+                "end": 2806,
+                "kind": "BinaryExpression",
+                "line": 74,
+                "sha256": "a6ba9811e4c0f8b63d53985e5ca8d11595b990dc74024ec566d2b2ab6c00a7ec",
+                "start": 2782
+              },
+              "kind": "owner_write",
+              "text": "this.recoveryFile = null"
+            }
+          ],
+          "semantic_key": "c8aed91ae68dc53ddb4700a05042d5434b730441192c44fafa9a2c6921a6473c",
+          "source_sha256": "d17c43264497e15d6ad8be980b2f6e8fea7162c4be2f90dc97a044fd62c047b6"
+        },
+        "update": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 2910,
+                "kind": "IfStatement",
+                "line": 78,
+                "sha256": "14f78b274e48920473d99234c2f40617430384fb9f295b2b5db79fec32b3c51c",
+                "start": 2846
+              },
+              "kind": "guard",
+              "text": "if (!this.project || sameProject(this.project, project)) return;"
+            },
+            {
+              "anchor": {
+                "end": 2910,
+                "kind": "ReturnStatement",
+                "line": 78,
+                "sha256": "8beaabe25ab7e0a80d1e25bada55a2f5a227101c2210eadf0b368d3c2be4a83f",
+                "start": 2903
+              },
+              "kind": "return",
+              "text": "return;"
+            },
+            {
+              "anchor": {
+                "end": 2937,
+                "kind": "BinaryExpression",
+                "line": 79,
+                "sha256": "ac974a29342854c041d3ed38a978a3aa29112b0960ef2df4ee177df4c7d632ca",
+                "start": 2915
+              },
+              "kind": "owner_write",
+              "text": "this.project = project"
+            },
+            {
+              "anchor": {
+                "end": 2957,
+                "kind": "PostfixUnaryExpression",
+                "line": 80,
+                "sha256": "f3f326582abc1ed46cf308d92f610fe35566fdf8f30273c36d9d1b0c92fefbaa",
+                "start": 2943
+              },
+              "kind": "owner_increment",
+              "text": "this.version++"
+            }
+          ],
+          "semantic_key": "71102953dc16f5de6f911a9f1916f884dcd5696c2461e6733a61426ccab8d1ec",
+          "source_sha256": "12cb79fdf637e26a765815129bce299db59ccb2b585689a6f7ebe59df0b72363"
+        }
+      },
+      "source_sha256": "da181e05d9945d09e86867de1e1934ee0a7e5978c4664106481005a093069b13"
+    },
+    "no_second": {
+      "facet": "no_second",
+      "methods": {
+        "flush": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 6046,
+                "kind": "IfStatement",
+                "line": 163,
+                "sha256": "ad061fbbdb561cc9cce4cdf5bb3ef4968528c0f88fabf325510a9378706aa9df",
+                "start": 6015
+              },
+              "kind": "guard",
+              "text": "if (!this.project) return true;"
+            },
+            {
+              "anchor": {
+                "end": 6046,
+                "kind": "ReturnStatement",
+                "line": 163,
+                "sha256": "10e0fa08a73f0cd151617165a96e7df8c8d14ecfc63d6f1f343559f16198939f",
+                "start": 6034
+              },
+              "kind": "return",
+              "text": "return true;"
+            },
+            {
+              "anchor": {
+                "end": 6135,
+                "kind": "IfStatement",
+                "line": 166,
+                "sha256": "00b261a000bba5f68c669d0408cad9e8301dc85da4baca1cad5e15fa32c1d0a0",
+                "start": 6098
+              },
+              "kind": "guard",
+              "text": "if (this.running) await this.running;"
+            },
+            {
+              "anchor": {
+                "end": 6134,
+                "kind": "AwaitExpression",
+                "line": 166,
+                "sha256": "a3a8997fbe18b2d1459d2d6acfcb6a0b9ef7ae101d4932fda4fa631ee2d42082",
+                "start": 6116
+              },
+              "kind": "await",
+              "text": "await this.running"
+            },
+            {
+              "anchor": {
+                "end": 6250,
+                "kind": "IfStatement",
+                "line": 168,
+                "sha256": "0b1267bbe413eeba2d1480ef5a71eacd0f2b43cdde2806cdc0595a108c367653",
+                "start": 6178
+              },
+              "kind": "guard",
+              "text": "if (this.needsRecovery() || (this.file && this.dirty)) await this.run();"
+            },
+            {
+              "anchor": {
+                "end": 6249,
+                "kind": "AwaitExpression",
+                "line": 168,
+                "sha256": "b6ddd1afe72a1a2ff9142d7bebf1b2c6983fe3ae1d312f415cbdb01320c4295b",
+                "start": 6233
+              },
+              "kind": "await",
+              "text": "await this.run()"
+            },
+            {
+              "anchor": {
+                "end": 6306,
+                "kind": "IfStatement",
+                "line": 169,
+                "sha256": "4652a3fc079f4559888ca792daa21144fb636a64aacf9e6d9529c69c591e5695",
+                "start": 6257
+              },
+              "kind": "guard",
+              "text": "if (this.version === version) return this.safe();"
+            },
+            {
+              "anchor": {
+                "end": 6306,
+                "kind": "ReturnStatement",
+                "line": 169,
+                "sha256": "1b75e6fdf91ade82c0f3e49a0c2cdd2ad6a1b8dd4bcb83207de13d05cbe71243",
+                "start": 6287
+              },
+              "kind": "return",
+              "text": "return this.safe();"
+            }
+          ],
+          "semantic_key": "4668edd5f56614285149d67b999570f180831084fed0077789b8793bc5e2b9b8",
+          "source_sha256": "9283a678a7e1f306d1d7aaff17125de3dd6b6f788aac8b6af4252e291feca9d7"
+        },
+        "needsRecovery": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 3610,
+                "kind": "ReturnStatement",
+                "line": 96,
+                "sha256": "ae60e0675b3bda5f704a0393fa6cb05c0e036cd77dcd473bebb62808275d4800",
+                "start": 3503
+              },
+              "kind": "return",
+              "text": "return this.recoveryVersion !== version || this.recoveryFile !== this.file || this.recoveryDirty !== dirty;"
+            }
+          ],
+          "semantic_key": "c692a1e99983f5dcfef675ff9fed33389192c0c0b93325c4b676895cc5bf5aec",
+          "source_sha256": "b4b062aed72f24c721d4d31fbe8a0b41426232116a08d55b9a294000e5083ca8"
+        },
+        "persist": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 4001,
+                "kind": "IfStatement",
+                "line": 109,
+                "sha256": "e7e919a919b04a87acc1f9d7786d83422607eb5f6bf8b6ed9c3c019adf130627",
+                "start": 3974
+              },
+              "kind": "guard",
+              "text": "if (!project) return false;"
+            },
+            {
+              "anchor": {
+                "end": 4001,
+                "kind": "ReturnStatement",
+                "line": 109,
+                "sha256": "dabbdf16b8204c2b7217958e893ae2d600d2f01a226e3e0d8e7d1ef950819832",
+                "start": 3988
+              },
+              "kind": "return",
+              "text": "return false;"
+            },
+            {
+              "anchor": {
+                "end": 4431,
+                "kind": "IfStatement",
+                "line": 118,
+                "sha256": "b98ef17a91173824209b3daf6c0807ff633bf82d471850a1556c76a1eba4bfd4",
+                "start": 4270
+              },
+              "kind": "guard",
+              "text": "if (this.needsRecovery(version, dirty)) {\n      try { await this.recover(project, version, dirty); }\n      catch (error) { recoveryError = reason(error); }\n    }"
+            },
+            {
+              "anchor": {
+                "end": 4367,
+                "kind": "AwaitExpression",
+                "line": 119,
+                "sha256": "aeae4d992feb803e8658f36db7aa241557cd7b2e82f77a4214b28d2e519a7cca",
+                "start": 4324
+              },
+              "kind": "await",
+              "text": "await this.recover(project, version, dirty)"
+            },
+            {
+              "anchor": {
+                "end": 4956,
+                "kind": "IfStatement",
+                "line": 122,
+                "sha256": "97028afc26f7c803dd6159cc4b4d5a5032678f795b85b9418c199122d0f0bcfe",
+                "start": 4436
+              },
+              "kind": "guard",
+              "text": "if (target && (path !== undefined || dirty)) {\n      try {\n        const expected = this.file?.path === target ? this.file.revision : undefined;\n        this.file = await this.io.write(target, project, expected);\n        this.fileVersion = version;\n        wroteFile = true;\n      } catch (error) {\n        fileError = reason(error);\n        // A changed or removed source cannot safely be overwritten by autosave.\n        if (path === undefined && fileError.startsWith('原项目文件已在外部更改或移动')) this.file = null;\n      }\n    }"
+            },
+            {
+              "anchor": {
+                "end": 4647,
+                "kind": "BinaryExpression",
+                "line": 125,
+                "sha256": "750d82e0c4b2d4ec38714977c1d65b7270cc0a24221a71b252e37762e9657e5f",
+                "start": 4589
+              },
+              "kind": "owner_write",
+              "text": "this.file = await this.io.write(target, project, expected)"
+            },
+            {
+              "anchor": {
+                "end": 4647,
+                "kind": "AwaitExpression",
+                "line": 125,
+                "sha256": "174cdd4ce7a915753fc930e78cad94d3ab607d92ee919b22c874227da3864ba5",
+                "start": 4601
+              },
+              "kind": "await",
+              "text": "await this.io.write(target, project, expected)"
+            },
+            {
+              "anchor": {
+                "end": 4683,
+                "kind": "BinaryExpression",
+                "line": 126,
+                "sha256": "4d18d2524c937e24f243900357d22272313622fe5686b95c7233358bd9401826",
+                "start": 4657
+              },
+              "kind": "owner_write",
+              "text": "this.fileVersion = version"
+            },
+            {
+              "anchor": {
+                "end": 4942,
+                "kind": "IfStatement",
+                "line": 131,
+                "sha256": "64471dd9c6dda2a46c3b5d1c9efbd48c017de292f118cb30c27037a02feb5a63",
+                "start": 4859
+              },
+              "kind": "guard",
+              "text": "if (path === undefined && fileError.startsWith('原项目文件已在外部更改或移动')) this.file = null;"
+            },
+            {
+              "anchor": {
+                "end": 4941,
+                "kind": "BinaryExpression",
+                "line": 131,
+                "sha256": "b459ea0e4ab6299f1be76df98c002318fd09117f327a8a4b4e5b2b8a86c59072",
+                "start": 4925
+              },
+              "kind": "owner_write",
+              "text": "this.file = null"
+            },
+            {
+              "anchor": {
+                "end": 5178,
+                "kind": "IfStatement",
+                "line": 135,
+                "sha256": "204bad0801d2cf8328302c5bdc5f3511c2904c754294ea0eb3b6c951f697dcae",
+                "start": 5014
+              },
+              "kind": "guard",
+              "text": "if (false) {\n      try { await this.recover(project, version, stillDirty); recoveryError = undefined; }\n      catch (error) { recoveryError = reason(error); }\n    }"
+            },
+            {
+              "anchor": {
+                "end": 5087,
+                "kind": "AwaitExpression",
+                "line": 136,
+                "sha256": "250f5d916ba417e4a79d2152820d1ba71819ce294b787709aa53e3218ff12034",
+                "start": 5039
+              },
+              "kind": "await",
+              "text": "await this.recover(project, version, stillDirty)"
+            },
+            {
+              "anchor": {
+                "end": 5399,
+                "kind": "IfStatement",
+                "line": 140,
+                "sha256": "38e94fa526524bb3d63d1109970dd5a8303c232529a3d145e403d42f73b6b1f4",
+                "start": 5184
+              },
+              "kind": "guard",
+              "text": "if (fileError || recoveryError) this.publish('error', fileError ?? recoveryError);\n    else if (this.version !== version) this.publish('pending');\n    else this.publish(this.file && !this.dirty ? 'saved' : 'draft');"
+            },
+            {
+              "anchor": {
+                "end": 5399,
+                "kind": "IfStatement",
+                "line": 141,
+                "sha256": "ea6d720b186fcef35e578b98391bacea476bc397e8bc4ac71c5c4d4125b87115",
+                "start": 5276
+              },
+              "kind": "guard",
+              "text": "if (this.version !== version) this.publish('pending');\n    else this.publish(this.file && !this.dirty ? 'saved' : 'draft');"
+            },
+            {
+              "anchor": {
+                "end": 5456,
+                "kind": "ReturnStatement",
+                "line": 143,
+                "sha256": "0f8f330b403c89346365d88248fe7f106ef1750a61af60f43bf729f00250c234",
+                "start": 5404
+              },
+              "kind": "return",
+              "text": "return path !== undefined ? wroteFile : this.safe();"
+            }
+          ],
+          "semantic_key": "66d4ce734c2f6b6b79b9928435c64131066a68c1289bab1e82801b1012ba7bf4",
+          "source_sha256": "762861ae6965166526b7aa33c00ac168ee353714376b21fdfa85cd47314952fd"
+        },
+        "publish": {
+          "effects": [],
+          "semantic_key": "337134c545776094f74c20e130e0ae662618913296f729ffc6caf82ef995dcb4",
+          "source_sha256": "f43f076fd71db6b8b49b44bea841f7101afaca9c5922218b1678f247d2b3935c"
+        },
+        "recover": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 3772,
+                "kind": "AwaitExpression",
+                "line": 101,
+                "sha256": "981cb6a49035fb10eaa5137e6d3dab6c2bcd63ae27cfe971fa819a9ed952252e",
+                "start": 3725
+              },
+              "kind": "await",
+              "text": "await this.io.recover({ project, file, dirty })"
+            },
+            {
+              "anchor": {
+                "end": 3808,
+                "kind": "BinaryExpression",
+                "line": 102,
+                "sha256": "06791b174f59f68b1f03455b03462282cca78140a3f364d03d80021d10954a0a",
+                "start": 3778
+              },
+              "kind": "owner_write",
+              "text": "this.recoveryVersion = version"
+            },
+            {
+              "anchor": {
+                "end": 3838,
+                "kind": "BinaryExpression",
+                "line": 103,
+                "sha256": "d9b60c3be065da36f2475960aed39fb8fb0bb3bcfa7ea757082c8f1261f2854c",
+                "start": 3814
+              },
+              "kind": "owner_write",
+              "text": "this.recoveryFile = file"
+            },
+            {
+              "anchor": {
+                "end": 3870,
+                "kind": "BinaryExpression",
+                "line": 104,
+                "sha256": "49e79b42a7d9041326d96af1d4603cb87fcb2a15e4307570d64dc9f1da4ece6b",
+                "start": 3844
+              },
+              "kind": "owner_write",
+              "text": "this.recoveryDirty = dirty"
+            }
+          ],
+          "semantic_key": "eef397740cd55aef30a6422b0f7891013963041bc0f06a22098074a47b53451b",
+          "source_sha256": "1cbc59bac15db54e258010c0839169a8fb270e9f81d048734175e5b7cf131099"
+        },
+        "reset": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 2130,
+                "kind": "BinaryExpression",
+                "line": 53,
+                "sha256": "31ecf9beb17c8defe7e044d101e855b5b801f6a0dfc18146992ca16555ddb7c8",
+                "start": 2106
+              },
+              "kind": "owner_write",
+              "text": "this.pendingSince = null"
+            },
+            {
+              "anchor": {
+                "end": 2168,
+                "kind": "BinaryExpression",
+                "line": 54,
+                "sha256": "619345e1033a1fe0f8cde7f7a7cd0de03590cc36f7a0b91cdd7485c77ff6ea86",
+                "start": 2136
+              },
+              "kind": "owner_write",
+              "text": "this.project = workspace.project"
+            },
+            {
+              "anchor": {
+                "end": 2200,
+                "kind": "BinaryExpression",
+                "line": 55,
+                "sha256": "b787a09e77bed09edf009c30f989143ffcc1bb080badfd3ec3f6aec5ae6a4ad3",
+                "start": 2174
+              },
+              "kind": "owner_write",
+              "text": "this.file = workspace.file"
+            },
+            {
+              "anchor": {
+                "end": 2222,
+                "kind": "BinaryExpression",
+                "line": 56,
+                "sha256": "34feebe92f5d90c94594aeb4df1a7aa00050771f3129e025e000b31ef72ef2db",
+                "start": 2206
+              },
+              "kind": "owner_write",
+              "text": "this.version = 0"
+            },
+            {
+              "anchor": {
+                "end": 2271,
+                "kind": "BinaryExpression",
+                "line": 57,
+                "sha256": "12a50f692c3b9414b2ecb9d9af3b45f485121bce5f499ceac93f58c137a06cc1",
+                "start": 2228
+              },
+              "kind": "owner_write",
+              "text": "this.fileVersion = workspace.dirty ? -1 : 0"
+            },
+            {
+              "anchor": {
+                "end": 2302,
+                "kind": "BinaryExpression",
+                "line": 58,
+                "sha256": "5ce65de967c276c5a4f3f6e6f6818cbea0e1bbf700f52798e5de428e392eece1",
+                "start": 2277
+              },
+              "kind": "owner_write",
+              "text": "this.recoveryVersion = -1"
+            },
+            {
+              "anchor": {
+                "end": 2332,
+                "kind": "BinaryExpression",
+                "line": 59,
+                "sha256": "a6ba9811e4c0f8b63d53985e5ca8d11595b990dc74024ec566d2b2ab6c00a7ec",
+                "start": 2308
+              },
+              "kind": "owner_write",
+              "text": "this.recoveryFile = null"
+            }
+          ],
+          "semantic_key": "643d984e89da029c4838da4e935f19cb7244e7fd3dcb3b28ab2c9e5abfdd8ac1",
+          "source_sha256": "5924737fa4b5361c67a86886e7306fc4ed661ae20e9d05c95a101281a0eb3201"
+        },
+        "run": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 5553,
+                "kind": "IfStatement",
+                "line": 147,
+                "sha256": "df1f35b22af16a253ce5ac8a1ab373b834489bc4fa2dc15682bc73b2c822af53",
+                "start": 5515
+              },
+              "kind": "guard",
+              "text": "if (this.running) return this.running;"
+            },
+            {
+              "anchor": {
+                "end": 5553,
+                "kind": "ReturnStatement",
+                "line": 147,
+                "sha256": "13eff5d4a04f449efb85a31c08d47cbbc9f27493cce2b2c7d81db307511d8f65",
+                "start": 5533
+              },
+              "kind": "return",
+              "text": "return this.running;"
+            },
+            {
+              "anchor": {
+                "end": 5582,
+                "kind": "BinaryExpression",
+                "line": 148,
+                "sha256": "31ecf9beb17c8defe7e044d101e855b5b801f6a0dfc18146992ca16555ddb7c8",
+                "start": 5558
+              },
+              "kind": "owner_write",
+              "text": "this.pendingSince = null"
+            },
+            {
+              "anchor": {
+                "end": 5758,
+                "kind": "BinaryExpression",
+                "line": 150,
+                "sha256": "dc1b1b41e27239a4026640cec917f7e495f3aaa876b6a38947986b02e8b93437",
+                "start": 5622
+              },
+              "kind": "owner_write",
+              "text": "this.running = this.persist(path).finally(() => {\n      this.running = null;\n      if (this.version !== version) this.schedule();\n    })"
+            },
+            {
+              "anchor": {
+                "end": 5697,
+                "kind": "BinaryExpression",
+                "line": 151,
+                "sha256": "f3ccf817343a8fc5f4b3886bf06d264b7d1f2292cde72ee86b1806a36674ac72",
+                "start": 5678
+              },
+              "kind": "owner_write",
+              "text": "this.running = null"
+            },
+            {
+              "anchor": {
+                "end": 5751,
+                "kind": "IfStatement",
+                "line": 152,
+                "sha256": "8553e1cf8daf1fa72b128c2ea9142a49c34a422d29ad10bec1405bfa9ea9d5b3",
+                "start": 5705
+              },
+              "kind": "guard",
+              "text": "if (this.version !== version) this.schedule();"
+            },
+            {
+              "anchor": {
+                "end": 5784,
+                "kind": "ReturnStatement",
+                "line": 154,
+                "sha256": "13eff5d4a04f449efb85a31c08d47cbbc9f27493cce2b2c7d81db307511d8f65",
+                "start": 5764
+              },
+              "kind": "return",
+              "text": "return this.running;"
+            }
+          ],
+          "semantic_key": "cae1da9afec0e2786a343def328034950cde044d86126ee0d80f86a2372034fe",
+          "source_sha256": "1218a700f0995036d6f606da79fbd0f2f93efccccb8a9638497f23aa14c6b767"
+        },
+        "safe": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 5897,
+                "kind": "ReturnStatement",
+                "line": 158,
+                "sha256": "d004ba999efa5c19770ae7367c53920d9554252329399c85e85790d46827143c",
+                "start": 5813
+              },
+              "kind": "return",
+              "text": "return (this.file !== null && !this.dirty) || this.recoveryVersion === this.version;"
+            }
+          ],
+          "semantic_key": "781def234ea252e936a2e7c9d3e42be950f83f6a4b6c50af9fb6d18607934185",
+          "source_sha256": "4cb8bec18ec3ea3e9889d39588aa6aea4adea80efea7cad06bd3eff64bbe4a6c"
+        },
+        "saveTo": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 6391,
+                "kind": "BinaryExpression",
+                "line": 174,
+                "sha256": "29311b52d8089c5183614dab13de85a06ed990fa90474e74bef9e8ebffdbd970",
+                "start": 6371
+              },
+              "kind": "owner_write",
+              "text": "this.savingAs = true"
+            },
+            {
+              "anchor": {
+                "end": 6470,
+                "kind": "IfStatement",
+                "line": 177,
+                "sha256": "00b261a000bba5f68c669d0408cad9e8301dc85da4baca1cad5e15fa32c1d0a0",
+                "start": 6433
+              },
+              "kind": "guard",
+              "text": "if (this.running) await this.running;"
+            },
+            {
+              "anchor": {
+                "end": 6469,
+                "kind": "AwaitExpression",
+                "line": 177,
+                "sha256": "a3a8997fbe18b2d1459d2d6acfcb6a0b9ef7ae101d4932fda4fa631ee2d42082",
+                "start": 6451
+              },
+              "kind": "await",
+              "text": "await this.running"
+            },
+            {
+              "anchor": {
+                "end": 6505,
+                "kind": "ReturnStatement",
+                "line": 178,
+                "sha256": "e9a4967e496428d6a09c351724f943e33bee9584326a0b50f9a432c2457e2e05",
+                "start": 6477
+              },
+              "kind": "return",
+              "text": "return await this.run(path);"
+            },
+            {
+              "anchor": {
+                "end": 6504,
+                "kind": "AwaitExpression",
+                "line": 178,
+                "sha256": "d26c8fbe882509ca6f3ae00ec88d8e3a34159c10ff5612c39fe4fabf2b3765a4",
+                "start": 6484
+              },
+              "kind": "await",
+              "text": "await this.run(path)"
+            },
+            {
+              "anchor": {
+                "end": 6549,
+                "kind": "BinaryExpression",
+                "line": 180,
+                "sha256": "4f030a551d1cea1848dec2d4c0f637607e62a45ecb367b5e54c96557116a820c",
+                "start": 6528
+              },
+              "kind": "owner_write",
+              "text": "this.savingAs = false"
+            },
+            {
+              "anchor": {
+                "end": 6602,
+                "kind": "IfStatement",
+                "line": 181,
+                "sha256": "01c7aa8b4ef9dd6376615e2b5ff5b9c97704aacec2aba3664ab0f8ee63bccd2f",
+                "start": 6557
+              },
+              "kind": "guard",
+              "text": "if (this.dirty && this.file) this.schedule();"
+            }
+          ],
+          "semantic_key": "0579e37dfbd93de254fcb9f2576242f885e8b03fde34736e336bc082407afc2f",
+          "source_sha256": "616ac0175d87b0e10b4a3ab512db934f04dab94cdb677ef73de6417248965d32"
+        },
+        "schedule": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 3210,
+                "kind": "IfStatement",
+                "line": 89,
+                "sha256": "2eafb8036490d3347697eda68e20c4075f0d15fe664ba37fc468aebdc26f8715",
+                "start": 3184
+              },
+              "kind": "guard",
+              "text": "if (this.savingAs) return;"
+            },
+            {
+              "anchor": {
+                "end": 3210,
+                "kind": "ReturnStatement",
+                "line": 89,
+                "sha256": "8beaabe25ab7e0a80d1e25bada55a2f5a227101c2210eadf0b368d3c2be4a83f",
+                "start": 3203
+              },
+              "kind": "return",
+              "text": "return;"
+            },
+            {
+              "anchor": {
+                "end": 3247,
+                "kind": "BinaryExpression",
+                "line": 90,
+                "sha256": "3672a851dedb3bbf039cfde3b5609cf49f1d591cc3a8880df18cd98e78cde96e",
+                "start": 3215
+              },
+              "kind": "owner_write",
+              "text": "this.pendingSince ??= Date.now()"
+            },
+            {
+              "anchor": {
+                "end": 3422,
+                "kind": "BinaryExpression",
+                "line": 92,
+                "sha256": "c3de891374966eafcf45f9a65be0c2c6dbe1ee5648c15749ba793f0ae92e23ed",
+                "start": 3341
+              },
+              "kind": "owner_write",
+              "text": "this.timer = setTimeout(() => { this.timer = undefined; void this.run(); }, wait)"
+            },
+            {
+              "anchor": {
+                "end": 3395,
+                "kind": "BinaryExpression",
+                "line": 92,
+                "sha256": "b9bdaf07b28fa08e87eafc175b07f6cb6447385ba91b871264fd36482482c362",
+                "start": 3373
+              },
+              "kind": "owner_write",
+              "text": "this.timer = undefined"
+            }
+          ],
+          "semantic_key": "11063c6f2ed7f8563d6b7ee74755409d30a72a9b44e693fb43b92e9d1097e255",
+          "source_sha256": "6b719113a525dd21b6d4ebfce7bb7b8f7a74b190211c4180866f8baa8f078d8b"
+        },
+        "suspend": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 2650,
+                "kind": "BinaryExpression",
+                "line": 68,
+                "sha256": "31ecf9beb17c8defe7e044d101e855b5b801f6a0dfc18146992ca16555ddb7c8",
+                "start": 2626
+              },
+              "kind": "owner_write",
+              "text": "this.pendingSince = null"
+            },
+            {
+              "anchor": {
+                "end": 2675,
+                "kind": "BinaryExpression",
+                "line": 69,
+                "sha256": "d14e1126941da6ae2031b08fd6d69734cec073f75c21d4281aa8a7cbe4698807",
+                "start": 2656
+              },
+              "kind": "owner_write",
+              "text": "this.project = null"
+            },
+            {
+              "anchor": {
+                "end": 2697,
+                "kind": "BinaryExpression",
+                "line": 70,
+                "sha256": "b459ea0e4ab6299f1be76df98c002318fd09117f327a8a4b4e5b2b8a86c59072",
+                "start": 2681
+              },
+              "kind": "owner_write",
+              "text": "this.file = null"
+            },
+            {
+              "anchor": {
+                "end": 2719,
+                "kind": "BinaryExpression",
+                "line": 71,
+                "sha256": "34feebe92f5d90c94594aeb4df1a7aa00050771f3129e025e000b31ef72ef2db",
+                "start": 2703
+              },
+              "kind": "owner_write",
+              "text": "this.version = 0"
+            },
+            {
+              "anchor": {
+                "end": 2745,
+                "kind": "BinaryExpression",
+                "line": 72,
+                "sha256": "827c6c0459b687a500464b8c27db8ce4a3dcb99004738483e6a9d1c82a86adac",
+                "start": 2725
+              },
+              "kind": "owner_write",
+              "text": "this.fileVersion = 0"
+            },
+            {
+              "anchor": {
+                "end": 2776,
+                "kind": "BinaryExpression",
+                "line": 73,
+                "sha256": "5ce65de967c276c5a4f3f6e6f6818cbea0e1bbf700f52798e5de428e392eece1",
+                "start": 2751
+              },
+              "kind": "owner_write",
+              "text": "this.recoveryVersion = -1"
+            },
+            {
+              "anchor": {
+                "end": 2806,
+                "kind": "BinaryExpression",
+                "line": 74,
+                "sha256": "a6ba9811e4c0f8b63d53985e5ca8d11595b990dc74024ec566d2b2ab6c00a7ec",
+                "start": 2782
+              },
+              "kind": "owner_write",
+              "text": "this.recoveryFile = null"
+            }
+          ],
+          "semantic_key": "c8aed91ae68dc53ddb4700a05042d5434b730441192c44fafa9a2c6921a6473c",
+          "source_sha256": "d17c43264497e15d6ad8be980b2f6e8fea7162c4be2f90dc97a044fd62c047b6"
+        },
+        "update": {
+          "effects": [
+            {
+              "anchor": {
+                "end": 2910,
+                "kind": "IfStatement",
+                "line": 78,
+                "sha256": "14f78b274e48920473d99234c2f40617430384fb9f295b2b5db79fec32b3c51c",
+                "start": 2846
+              },
+              "kind": "guard",
+              "text": "if (!this.project || sameProject(this.project, project)) return;"
+            },
+            {
+              "anchor": {
+                "end": 2910,
+                "kind": "ReturnStatement",
+                "line": 78,
+                "sha256": "8beaabe25ab7e0a80d1e25bada55a2f5a227101c2210eadf0b368d3c2be4a83f",
+                "start": 2903
+              },
+              "kind": "return",
+              "text": "return;"
+            },
+            {
+              "anchor": {
+                "end": 2937,
+                "kind": "BinaryExpression",
+                "line": 79,
+                "sha256": "ac974a29342854c041d3ed38a978a3aa29112b0960ef2df4ee177df4c7d632ca",
+                "start": 2915
+              },
+              "kind": "owner_write",
+              "text": "this.project = project"
+            },
+            {
+              "anchor": {
+                "end": 2957,
+                "kind": "PostfixUnaryExpression",
+                "line": 80,
+                "sha256": "f3f326582abc1ed46cf308d92f610fe35566fdf8f30273c36d9d1b0c92fefbaa",
+                "start": 2943
+              },
+              "kind": "owner_increment",
+              "text": "this.version++"
+            }
+          ],
+          "semantic_key": "71102953dc16f5de6f911a9f1916f884dcd5696c2461e6733a61426ccab8d1ec",
+          "source_sha256": "12cb79fdf637e26a765815129bce299db59ccb2b585689a6f7ebe59df0b72363"
+        }
+      },
+      "source_sha256": "7479f2c3b0c847e2147f22c15e64aca0ed16731a76ad526516c0d629361e4184"
+    },
+    "storage": {
+      "encodeProject": {
+        "end": 21227,
+        "kind": "FunctionDeclaration",
+        "line": 393,
+        "sha256": "a4d0cd54a219092ec223442541171544fe91e670e9a2af8f641df98381631acd",
+        "start": 20661
+      },
+      "pathHeader": {
+        "end": 21466,
+        "kind": "FunctionDeclaration",
+        "line": 408,
+        "sha256": "d6698dbc0aee0ec8c2609ba99a5d223c8997ce58657353cdae1d9ea0d8a51ab7",
+        "start": 21229
+      },
+      "recoveryPorts": [
+        {
+          "anchor": {
+            "end": 12706,
+            "kind": "CallExpression",
+            "line": 237,
+            "sha256": "b9b710c0fd91071bbcc77798970978d565576782045345f5053a951e0f8dd4cf",
+            "start": 12675
+          },
+          "text": "materialKeys.set(material, key)"
+        },
+        {
+          "anchor": {
+            "end": 12885,
+            "kind": "CallExpression",
+            "line": 243,
+            "sha256": "842d1039c5c12b24c7ac085e2d2c31251938faac4cf0e0884066a1968ae8a702",
+            "start": 12846
+          },
+          "text": "db.transaction('projects', 'readwrite')"
+        },
+        {
+          "anchor": {
+            "end": 13309,
+            "kind": "CallExpression",
+            "line": 249,
+            "sha256": "e157bbd52fe3f205775ee56e83bbca31183ac0511d29fa6eb718ebc415733b50",
+            "start": 13292
+          },
+          "text": "store.delete(key)"
+        },
+        {
+          "anchor": {
+            "end": 13641,
+            "kind": "CallExpression",
+            "line": 256,
+            "sha256": "772bcd9be232f5c807f63540d1e81c5ca727b50023b1c2364ba27cff83e71a9c",
+            "start": 13624
+          },
+          "text": "store.getKey(key)"
+        },
+        {
+          "anchor": {
+            "end": 13745,
+            "kind": "CallExpression",
+            "line": 257,
+            "sha256": "a9cf36d3301ef268a2e45661d47d814e0cc14ec267b6b9d747a72de08b1e29ae",
+            "start": 13713
+          },
+          "text": "store.put(materials[index], key)"
+        },
+        {
+          "anchor": {
+            "end": 13912,
+            "kind": "CallExpression",
+            "line": 260,
+            "sha256": "d4d212c398fab64ed28a316a84b86847f6ebe3e54f9cbbc7f927d3884a3ad3f9",
+            "start": 13882
+          },
+          "text": "store.put(record, recoveryKey)"
+        },
+        {
+          "anchor": {
+            "end": 14437,
+            "kind": "CallExpression",
+            "line": 269,
+            "sha256": "77525e88ff3dbab2185cead7ba743faa57cb61f66d58a31e3922558a434c9706",
+            "start": 14360
+          },
+          "text": "store.put(withRecentProject(list, file.path, project.score.title), recentKey)"
+        },
+        {
+          "anchor": {
+            "end": 14516,
+            "kind": "BinaryExpression",
+            "line": 273,
+            "sha256": "feae13aac13e27103677a06048b0db25408d51e8924604cf1df25702c433a76b",
+            "start": 14476
+          },
+          "text": "transaction.oncomplete = () => resolve()"
+        },
+        {
+          "anchor": {
+            "end": 14599,
+            "kind": "BinaryExpression",
+            "line": 274,
+            "sha256": "977789bf815d7e66bc3d9455e2eae3b718fa9346bc823289303b27e863d0bad2",
+            "start": 14524
+          },
+          "text": "transaction.onabort = transaction.onerror = () => reject(transaction.error)"
+        },
+        {
+          "anchor": {
+            "end": 14599,
+            "kind": "BinaryExpression",
+            "line": 274,
+            "sha256": "0e937433af17582abfa684d18dab8b1991450b040fc9444454102253f6010878",
+            "start": 14546
+          },
+          "text": "transaction.onerror = () => reject(transaction.error)"
+        }
+      ],
+      "source": "afaf07a5de7deb730ad295b8a58579d62a9caae7f319ed245991fabe5675ad71",
+      "writeDocument": {
+        "end": 21772,
+        "kind": "FunctionDeclaration",
+        "line": 415,
+        "sha256": "9cfbcb43d0c437abbc7d18129740890b1afef30ee28d2a1e3d6116bbaa6d6ba9",
+        "start": 21468
+      },
+      "writeProjectFile": {
+        "end": 21925,
+        "kind": "FunctionDeclaration",
+        "line": 421,
+        "sha256": "113e4a93fd398c5b6988fea08d9c1d41b53033cf90f4684c42dbe0d5295c425a",
+        "start": 21774
+      }
+    }
+  },
+  "strict_recovery_probe_cover": {
+    "candidate_unit_cost_probes": [
+      "file_exists",
+      "file_revision",
+      "read_file",
+      "file_payload_match",
+      "recovery_exists",
+      "read_recovery",
+      "recovery_payload_match",
+      "recovery_meta_match"
+    ],
+    "min_probe_count": 1,
+    "minimum_sets": [
+      [
+        "read_file"
+      ],
+      [
+        "file_payload_match"
+      ]
+    ],
+    "one_probe_counterexamples": {
+      "file_revision": {
+        "indices": [
+          40,
+          87
+        ],
+        "plans": [
+          {
+            "dirty": true,
+            "mode": "flush",
+            "rec": [
+              "ok",
+              "ok"
+            ],
+            "type": "grid",
+            "updates": [],
+            "write": [
+              "ok"
+            ]
+          },
+          {
+            "dirty": true,
+            "externalAfter": "file",
+            "mode": "flush",
+            "rec": [
+              "ok",
+              "ok"
+            ],
+            "type": "external-file-same-token",
+            "updates": [],
+            "write": [
+              "ok"
+            ]
+          }
+        ],
+        "requirements": [
+          {
+            "file_payload_match": true,
+            "file_revision": "r1",
+            "recovery_meta_match": true,
+            "recovery_payload_match": true
+          },
+          {
+            "file_payload_match": false,
+            "file_revision": "r1",
+            "recovery_meta_match": true,
+            "recovery_payload_match": true
+          }
+        ]
+      },
+      "read_recovery": {
+        "indices": [
+          21,
+          22
+        ],
+        "plans": [
+          {
+            "dirty": false,
+            "mode": "saveTo",
+            "rec": [
+              "ok",
+              "ok"
+            ],
+            "type": "grid",
+            "updates": [],
+            "write": [
+              "before"
+            ]
+          },
+          {
+            "dirty": false,
+            "mode": "saveTo",
+            "rec": [
+              "ok",
+              "ok"
+            ],
+            "type": "grid",
+            "updates": [],
+            "write": [
+              "after"
+            ]
+          }
+        ],
+        "requirements": [
+          {
+            "file_payload_match": false,
+            "file_revision": null,
+            "recovery_meta_match": true,
+            "recovery_payload_match": true
+          },
+          {
+            "file_payload_match": true,
+            "file_revision": "r1",
+            "recovery_meta_match": true,
+            "recovery_payload_match": true
+          }
+        ]
+      }
+    },
+    "scope": "finite declared mock alternatives, not globally optimal field access; grouped read of recovery or file is one probe",
+    "unresolved_local_pairs": 35
+  },
+  "summary": {
+    "actual": {
+      "conditional_safe_true": 161,
+      "excluded_counterexamples": [
+        "reset-overlap"
+      ],
+      "rows": 192,
+      "safe_false_despite_durable_current": 22,
+      "safe_true_recoverySaved_but_metadata_stale": 8
+    },
+    "no_second": {
+      "conditional_safe_true": 147,
+      "excluded_counterexamples": [
+        "reset-overlap"
+      ],
+      "rows": 192,
+      "safe_false_despite_durable_current": 24,
+      "safe_true_recoverySaved_but_metadata_stale": 33
+    }
+  }
+}
