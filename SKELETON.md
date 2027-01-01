@@ -385,3 +385,8 @@
 
 - [CLI](scripts/assessment_impact_catalog.py)及[目录扩展](src/assessment/impact_catalog.py)通过[固定登记扩展](experiments/assessment-impact-catalog/inventory-extension.json)在阶段 56 原九份记录之外纳入阶段 59 六份证书；原名册与原证明保持不变。复用阶段 56 的字节身份、独立需求、候选档案和 Stage44 元数据计划，不增加评估 provider 或重新执行原核。
 - 当前范围为四 provider 十五份条件证据，Rust 语法义务与跨调用研究仍不自动纳入；变化仅触发当前登记撤回及重新资格化/复验计划，不推出语义重绑。见[数学条件](docs/assessment-impact-catalog.md)、[报告](experiments/assessment-impact-catalog/REPORT.md)、[专项测试](test/assessment/test_impact_catalog.py)。
+
+## 擦除类型的原始字符串抽象符号域
+
+- [CLI](scripts/erased_string.mjs)通过[固定准入](src/erased_string/admission.mjs)复验 Stage54 原有限资格及 Stage60 tape 证据；[窄类型擦除源检查](src/erased_string/erasure.mjs)以可信原字节 AST 独立核对实际闭合源体和静态绑定，建立不同的理想 primitive code-unit 语义合同，不假设返回本身、不运行应用或转译。
+- [符号分区及 rank 路径](src/erased_string/partition.mjs)证明有限字面单点与抽象补集的结构覆盖，保留有序 typed ARG 装饰；[字面监视器](src/erased_string/monitor.mjs)独立细化精确前像，[证书](src/erased_string/certificate.mjs)仅在原 Tool19 输入做旧投影对照，不迁移历史实际证据、不注册旧 JSON 监视器桥。见[数学合同](docs/erased-string.md)、[报告](experiments/erased-string/REPORT.md)、[专项测试](test/erased-string.test.mjs)。物理 carrier OPEN、实际运行 UNKNOWN。

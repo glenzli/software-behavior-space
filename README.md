@@ -6,6 +6,7 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 
 **[SBS 核心数学规范](docs/sbs-core-spec.md)**：四类核心对象、五种证书操作与严格的观察、约束、保障边界。
 
+- **[第六十三期 · 不枚举补集，怎样核验擦除类型的原始字符串作用域](experiments/erased-string/REPORT.md)** · [抽象 code-unit 数学合同](docs/erased-string.md) · [符号核验入口](scripts/erased_string.mjs) · [独立请求](experiments/erased-string/request.json) · [归档证书](experiments/erased-string/receipts/proof.json)
 - **[第六十二期 · 当前评估证据怎样显式登记与更新影响名册](experiments/assessment-impact-catalog/REPORT.md)** · [扩展证据目录](docs/assessment-impact-catalog.md) · [只读清单入口](scripts/assessment_impact_catalog.py) · [登记扩展](experiments/assessment-impact-catalog/inventory-extension.json) · [归档基线](experiments/assessment-impact-catalog/receipts/baseline-proof.json)
 - **[第六十一期 · 完整末态相同，局部关系的中间见证还可能错吗](experiments/partial-glue/REPORT.md)** · [有类型共同边界与连接](docs/partial-glue.md) · [固定连接核验入口](scripts/partial_glue.py) · [归档证书](experiments/partial-glue/receipts/proof.json)
 - **[第六十期 · 怎样以符号 guard 和参数化事件重构有限调用名册](experiments/symbolic-roster/REPORT.md)** · [有限符号名册与需求细化](docs/symbolic-roster.md) · [核验入口](scripts/symbolic_roster.mjs) · [独立监视器请求](experiments/symbolic-roster/monitor-request.json) · [归档证书](experiments/symbolic-roster/receipts/proof.json)

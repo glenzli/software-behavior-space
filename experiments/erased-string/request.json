@@ -1,0 +1,117 @@
+{
+  "format": "sbs.erased-ts-primitive-string-symbolic-request/1",
+  "scopeContract": "ABSTRACT_TYPE_ERASED_ISOLATED_EXACT_UTF16_PRIMITIVE_STRING_CALL_V1",
+  "source": {
+    "language": "TypeScript",
+    "file": "src/ui/tools.ts",
+    "sha256": "414a3f1e5a298022df530d62b6e4bdc1a9f643305f96ff317fa8c1003715afae"
+  },
+  "entry": "isSelectionTool",
+  "caller": "abstract-erased-primitive-string-caller",
+  "domain": "ALL_FINITE_UTF16_CODE_UNIT_SEQUENCES",
+  "monitors": [
+    {
+      "format": "sbs.erased-string-symbolic-monitor-request/1",
+      "id": "primitive-move-literal",
+      "scopeContract": "ABSTRACT_TYPE_ERASED_ISOLATED_EXACT_UTF16_PRIMITIVE_STRING_CALL_V1",
+      "forbidden": {
+        "kind": "PARAM_EXACT_STRING_EQ",
+        "literal": {
+          "sort": "EXACT_PRIMITIVE_STRING_CODE_UNITS",
+          "units": [
+            109,
+            111,
+            118,
+            101
+          ]
+        }
+      }
+    },
+    {
+      "format": "sbs.erased-string-symbolic-monitor-request/1",
+      "id": "primitive-lone-high-surrogate",
+      "scopeContract": "ABSTRACT_TYPE_ERASED_ISOLATED_EXACT_UTF16_PRIMITIVE_STRING_CALL_V1",
+      "forbidden": {
+        "kind": "PARAM_EXACT_STRING_EQ",
+        "literal": {
+          "sort": "EXACT_PRIMITIVE_STRING_CODE_UNITS",
+          "units": [
+            55296
+          ]
+        }
+      }
+    },
+    {
+      "format": "sbs.erased-string-symbolic-monitor-request/1",
+      "id": "primitive-paired-surrogate",
+      "scopeContract": "ABSTRACT_TYPE_ERASED_ISOLATED_EXACT_UTF16_PRIMITIVE_STRING_CALL_V1",
+      "forbidden": {
+        "kind": "PARAM_EXACT_STRING_EQ",
+        "literal": {
+          "sort": "EXACT_PRIMITIVE_STRING_CODE_UNITS",
+          "units": [
+            55357,
+            56832
+          ]
+        }
+      }
+    },
+    {
+      "format": "sbs.erased-string-symbolic-monitor-request/1",
+      "id": "primitive-existing-select",
+      "scopeContract": "ABSTRACT_TYPE_ERASED_ISOLATED_EXACT_UTF16_PRIMITIVE_STRING_CALL_V1",
+      "forbidden": {
+        "kind": "PARAM_EXACT_STRING_EQ",
+        "literal": {
+          "sort": "EXACT_PRIMITIVE_STRING_CODE_UNITS",
+          "units": [
+            115,
+            101,
+            108,
+            101,
+            99,
+            116
+          ]
+        }
+      }
+    },
+    {
+      "format": "sbs.erased-string-symbolic-monitor-request/1",
+      "id": "true-return",
+      "scopeContract": "ABSTRACT_TYPE_ERASED_ISOLATED_EXACT_UTF16_PRIMITIVE_STRING_CALL_V1",
+      "forbidden": {
+        "kind": "OUTCOME_BOOL_EQ",
+        "literal": true
+      }
+    },
+    {
+      "format": "sbs.erased-string-symbolic-monitor-request/1",
+      "id": "unsupported-json-monitor-bridge",
+      "scopeContract": "ABSTRACT_TYPE_ERASED_ISOLATED_EXACT_UTF16_PRIMITIVE_STRING_CALL_V1",
+      "forbidden": {
+        "kind": "UNQUALIFIED_NATIVE_JSON_MONITOR_READ",
+        "literal": {
+          "sort": "EXACT_PRIMITIVE_STRING_CODE_UNITS",
+          "units": [
+            55296
+          ]
+        }
+      }
+    },
+    {
+      "format": "sbs.erased-string-symbolic-monitor-request/1",
+      "id": "unsupported-typed-null-literal",
+      "scopeContract": "ABSTRACT_TYPE_ERASED_ISOLATED_EXACT_UTF16_PRIMITIVE_STRING_CALL_V1",
+      "forbidden": {
+        "kind": "PARAM_EXACT_STRING_EQ",
+        "literal": {
+          "sort": "NULL"
+        }
+      }
+    }
+  ],
+  "mathematicalLengthExamples": [
+    0,
+    6
+  ]
+}
