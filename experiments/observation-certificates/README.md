@@ -612,3 +612,20 @@ cd experiments/observation-certificates/qualification-regions
 shasum -a 256 -c SHA256SUMS
 python3 -B run.py --verify .
 ```
+
+[可执行最大允许行为契约](permissive-contracts/REPORT.md)：指定真正可控制动作、环境闭包、必要动作组和 lower 可达选择义务后，以单调最大不动点构成最宽监督器；不得删除同一动作内的某条坏分支。Paint 条件化 apply gate 保护过期写，但缺独立拦截点或取消能力时不能保证整个操作，安全死锁必须记账。Rust 两 owner 动态 guard 允许12/16状态，两个不可比静态方案限制更多；两位观察可保持全监督器，一位安全但缩小许可域。Story 外部 writer 第21步未决，要求继续可选时 H20 可评估而 H21/永久无法保证。25资格/受控案例、48随机图，5,256策略/状态域与6,531有限动作子集穷举对照、5篡改拒绝；真实执行合同仍须单独资格化。
+
+```sh
+cd experiments/observation-certificates/permissive-contracts
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+```
+
+[Vox 长链路证据依赖图与局部复验](evidence-graph/REPORT.md)：真实源码截取、624组 TS 原件模拟/独立 oracle、645个UTF16→UTF8范围模型，Rust12窄切面静态资格。局部原文映射虽正确，混合 CR/LF 剪接可能使两个独立换行合并，破坏整链同步；受控源变体的前端旧选区保护去除不被后端版本 guard 补偿。34声明/31条 typed AND/OR 规则及26基线收据，内容寻址最小重认证组；等效映射重构只需一结构复验，确定性范围条件下后端独立 guard 可保留。有限探针只限诊断，外部 UI 可达、IPC/持久性及真实 Rust 运行未知。Root 全部源切面与独立结果逐字节复验。
+
+```sh
+cd experiments/observation-certificates/evidence-graph
+shasum -a 256 -c MANIFEST.sha256
+node native.mjs | cmp - native-results.json
+PYTHONHASHSEED=433 python3 -B run.py | cmp - results.json
+```

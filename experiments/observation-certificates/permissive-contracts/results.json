@@ -1,0 +1,3072 @@
+{
+  "abstraction": {
+    "history-belief": {
+      "all_action_labels_observed": true,
+      "belief_states": 9,
+      "initial_known": true,
+      "same_word_language_count_N0_to100": true,
+      "winning_beliefs": 5
+    },
+    "only-A-activity": {
+      "abstract_states": 2,
+      "concrete_lift_controls": 8,
+      "concrete_lift_states": 8,
+      "concrete_winning_states": 12,
+      "full_controls": 16,
+      "initial_allowed": [
+        "B-clear"
+      ],
+      "same_maximum": false,
+      "upper_simulation_and_direct_lower_check": true
+    },
+    "persistent-qualification": {
+      "exact_states": 128,
+      "fixed_disjunction_initial_safe": true,
+      "forgotten_mode_states": 64,
+      "hidden_beliefs": 28,
+      "meaning": "no added controllable gate; retaining a qualified fixed latent implementation identity avoids fictitious intervention. If actual mode can change, new semantics needed.",
+      "mode_erased_may_union_initial_excluded": true,
+      "mode_hidden_belief_initial_safe": true
+    },
+    "two-activity-bits": {
+      "abstract_states": 4,
+      "concrete_lift_controls": 16,
+      "concrete_lift_states": 12,
+      "concrete_winning_states": 12,
+      "full_controls": 16,
+      "initial_allowed": [
+        "A-clear",
+        "B-clear"
+      ],
+      "same_maximum": true,
+      "upper_simulation_and_direct_lower_check": true
+    },
+    "uncertain-belief-coarse": {
+      "belief_roots": [
+        "[\"001100\",\"110000\"]"
+      ],
+      "belief_states": 16,
+      "excluded": [
+        "[\"001100\",\"110000\"]"
+      ],
+      "initial_actual_candidates": [
+        "001100",
+        "110000"
+      ],
+      "required_group": "retain at least one selectable clear request; may be idempotent, not required active owner loss"
+    },
+    "uncertain-belief-refined": {
+      "belief_roots": [
+        "[\"001100\"]",
+        "[\"110000\"]"
+      ],
+      "belief_states": 8,
+      "excluded": [],
+      "initial_actual_candidates": [
+        "001100",
+        "110000"
+      ],
+      "required_group": "retain at least one selectable clear request; may be idempotent, not required active owner loss"
+    }
+  },
+  "cases": {
+    "controlled-coaccess-known": {
+      "admitted_lower_initial": [
+        "s"
+      ],
+      "allowed": {
+        "s": [
+          "go"
+        ],
+        "t": []
+      },
+      "controllable": [
+        "go"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 2,
+        "lo": 2
+      },
+      "excluded_initial": [],
+      "goals": {
+        "target": [
+          "t"
+        ]
+      },
+      "groups": {},
+      "independent_exhaustive": {
+        "feasible": 3,
+        "policies_and_regions": 6
+      },
+      "initial": {
+        "hi": [
+          "s"
+        ],
+        "lo": [
+          "s"
+        ]
+      },
+      "model_binding": "4adeabad51828977b8993f707f21dbff979fb2168ea8c205714cb758a403c51c",
+      "reachable_from_retained_initial": [
+        "s",
+        "t"
+      ],
+      "scope": {
+        "controlled": "safe eventual reachability vs lower existence and adversarial scheduling"
+      },
+      "states": 2,
+      "stats": {
+        "enabled_control_pairs": 1,
+        "strict_removal_rounds": 0,
+        "winning_states": 2
+      },
+      "uncontrollable": [
+        "wait"
+      ],
+      "winning": [
+        "s",
+        "t"
+      ]
+    },
+    "controlled-coaccess-upper-only": {
+      "admitted_lower_initial": [],
+      "allowed": {
+        "t": []
+      },
+      "controllable": [
+        "go"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 2,
+        "lo": 1
+      },
+      "excluded_initial": [
+        "s"
+      ],
+      "goals": {
+        "target": [
+          "t"
+        ]
+      },
+      "groups": {},
+      "independent_exhaustive": {
+        "feasible": 2,
+        "policies_and_regions": 6
+      },
+      "initial": {
+        "hi": [
+          "s"
+        ],
+        "lo": [
+          "s"
+        ]
+      },
+      "model_binding": "783eccbb8a7fe6d37f90bb11ba01527c393d236c68e5ac030627e03566d2ba4f",
+      "reachable_from_retained_initial": [],
+      "scope": {
+        "controlled": "safe eventual reachability vs lower existence and adversarial scheduling"
+      },
+      "states": 2,
+      "stats": {
+        "enabled_control_pairs": 0,
+        "strict_removal_rounds": 1,
+        "winning_states": 1
+      },
+      "uncontrollable": [
+        "wait"
+      ],
+      "winning": [
+        "t"
+      ]
+    },
+    "controlled-indivisible-action": {
+      "admitted_lower_initial": [],
+      "allowed": {
+        "g": []
+      },
+      "controllable": [
+        "a"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 2,
+        "lo": 1
+      },
+      "excluded_initial": [
+        "s"
+      ],
+      "goals": {},
+      "groups": {
+        "s": [
+          [
+            "a"
+          ]
+        ]
+      },
+      "independent_exhaustive": {
+        "feasible": 2,
+        "policies_and_regions": 12
+      },
+      "initial": {
+        "hi": [
+          "s"
+        ],
+        "lo": [
+          "s"
+        ]
+      },
+      "model_binding": "0b45206b635b3bc12425ddd3ba4a605fac8fe3760de2bb6b7e86614e73749f8d",
+      "reachable_from_retained_initial": [],
+      "scope": {
+        "controlled": "one controllable action with nondeterministic upper branches; deleting one edge is not an action gate"
+      },
+      "states": 3,
+      "stats": {
+        "enabled_control_pairs": 0,
+        "strict_removal_rounds": 2,
+        "winning_states": 1
+      },
+      "uncontrollable": [],
+      "winning": [
+        "g"
+      ]
+    },
+    "controlled-lower-availability": {
+      "admitted_lower_initial": [
+        "a"
+      ],
+      "allowed": {
+        "a": [
+          "go"
+        ],
+        "t": []
+      },
+      "controllable": [
+        "go"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 2,
+        "lo": 1
+      },
+      "excluded_initial": [
+        "b"
+      ],
+      "goals": {},
+      "groups": {
+        "a": [
+          [
+            "go"
+          ]
+        ],
+        "b": [
+          [
+            "go"
+          ]
+        ]
+      },
+      "independent_exhaustive": {
+        "feasible": 3,
+        "policies_and_regions": 18
+      },
+      "initial": {
+        "hi": [
+          "a",
+          "b"
+        ],
+        "lo": [
+          "a",
+          "b"
+        ]
+      },
+      "model_binding": "fb8c94d4f2366c5abb1f910e0a625ce1f70de4ed6e197ca49ab85c4cbccdf76d",
+      "reachable_from_retained_initial": [
+        "a",
+        "t"
+      ],
+      "scope": {
+        "controlled": "same abstract observation; one representative has lower availability, one only upper possible"
+      },
+      "states": 3,
+      "stats": {
+        "enabled_control_pairs": 1,
+        "strict_removal_rounds": 1,
+        "winning_states": 2
+      },
+      "uncontrollable": [],
+      "winning": [
+        "a",
+        "t"
+      ]
+    },
+    "controlled-uniform-lower-quotient": {
+      "admitted_lower_initial": [],
+      "allowed": {
+        "t": []
+      },
+      "controllable": [
+        "go"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 1,
+        "lo": 0
+      },
+      "excluded_initial": [
+        "s"
+      ],
+      "goals": {},
+      "groups": {
+        "s": [
+          [
+            "go"
+          ]
+        ],
+        "t": []
+      },
+      "independent_exhaustive": {
+        "feasible": 2,
+        "policies_and_regions": 6
+      },
+      "initial": {
+        "hi": [
+          "s"
+        ],
+        "lo": [
+          "s"
+        ]
+      },
+      "model_binding": "a3c0aa9fc1fd1b0d8cc89b9b4a7995034e56709c01f8bb570dc749fc8bf26a3b",
+      "reachable_from_retained_initial": [],
+      "scope": {
+        "scope": "explicit action-preserving quotient; all may edges projected; lower edges require every represented state to realize same target block",
+        "source_model": "fb8c94d4f2366c5abb1f910e0a625ce1f70de4ed6e197ca49ab85c4cbccdf76d"
+      },
+      "states": 2,
+      "stats": {
+        "enabled_control_pairs": 0,
+        "strict_removal_rounds": 1,
+        "winning_states": 1
+      },
+      "uncontrollable": [],
+      "winning": [
+        "t"
+      ]
+    },
+    "controlled-unsound-existential-lift": {
+      "admitted_lower_initial": [
+        "s"
+      ],
+      "allowed": {
+        "s": [
+          "go"
+        ],
+        "t": []
+      },
+      "controllable": [
+        "go"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 1,
+        "lo": 1
+      },
+      "excluded_initial": [],
+      "goals": {},
+      "groups": {
+        "s": [
+          [
+            "go"
+          ]
+        ],
+        "t": []
+      },
+      "independent_exhaustive": {
+        "feasible": 3,
+        "policies_and_regions": 6
+      },
+      "initial": {
+        "hi": [
+          "s"
+        ],
+        "lo": [
+          "s"
+        ]
+      },
+      "model_binding": "af68e8f581802343f8eae92b2a8cbb8f895c7514dc9de39b26f80dac937d75ec",
+      "reachable_from_retained_initial": [
+        "s",
+        "t"
+      ],
+      "scope": {
+        "scope": "explicit action-preserving quotient; all may edges projected; lower edges require every represented state to realize same target block",
+        "source_model": "fb8c94d4f2366c5abb1f910e0a625ce1f70de4ed6e197ca49ab85c4cbccdf76d"
+      },
+      "states": 2,
+      "stats": {
+        "enabled_control_pairs": 1,
+        "strict_removal_rounds": 0,
+        "winning_states": 2
+      },
+      "uncontrollable": [],
+      "winning": [
+        "s",
+        "t"
+      ]
+    },
+    "controlled-upper-contraction-only-if-qualified": {
+      "admitted_lower_initial": [
+        "s"
+      ],
+      "allowed": {
+        "g": [],
+        "s": [
+          "a"
+        ]
+      },
+      "controllable": [
+        "a"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 1,
+        "lo": 1
+      },
+      "excluded_initial": [],
+      "goals": {},
+      "groups": {
+        "s": [
+          [
+            "a"
+          ]
+        ]
+      },
+      "independent_exhaustive": {
+        "feasible": 3,
+        "policies_and_regions": 12
+      },
+      "initial": {
+        "hi": [
+          "s"
+        ],
+        "lo": [
+          "s"
+        ]
+      },
+      "model_binding": "cbac4a54fd8bbfb74b47db805b6c25cad5c5d49c84e30e12a6c31713d7bd7c62",
+      "reachable_from_retained_initial": [
+        "g",
+        "s"
+      ],
+      "scope": {
+        "controlled": "one controllable action with nondeterministic upper branches; deleting one edge is not an action gate"
+      },
+      "states": 3,
+      "stats": {
+        "enabled_control_pairs": 1,
+        "strict_removal_rounds": 1,
+        "winning_states": 2
+      },
+      "uncontrollable": [],
+      "winning": [
+        "g",
+        "s"
+      ]
+    },
+    "paint-apply-gate-required-completion": {
+      "admitted_lower_initial": [],
+      "allowed": {
+        "done": []
+      },
+      "controllable": [
+        "apply",
+        "capture"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 4,
+        "lo": 4
+      },
+      "excluded_initial": [
+        "idle"
+      ],
+      "goals": {
+        "complete-or-cancel": [
+          "done"
+        ]
+      },
+      "groups": {
+        "idle": [
+          [
+            "capture"
+          ]
+        ]
+      },
+      "independent_exhaustive": {
+        "feasible": 2,
+        "policies_and_regions": 216
+      },
+      "initial": {
+        "hi": [
+          "idle"
+        ],
+        "lo": [
+          "idle"
+        ]
+      },
+      "model_binding": "0326e095c27b3e57e7224f2b397ccf14bf0c7915a3b411e9b6a135de87a706b7",
+      "reachable_from_retained_initial": [],
+      "scope": {
+        "case": "Paint archived callback witness",
+        "control_contract": "proposed distinguishable pre-effect apply gate",
+        "prior": "0d79a4a913b24625bc37450da6886377d0133c14b3d6849d69fdb192abeaf0de",
+        "scope_note": "historical reentry prefix ab\u2192abc\u2192ba; policy synthesis does not modify source; source callback not inferred controllable; new cancel is a proposed edge only",
+        "source": {
+          "case": "Paint actual reentry prefix",
+          "claim": "capture permit current and foreign C retained; corrected invalidation is not installed source",
+          "pin": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37"
+        }
+      },
+      "states": 6,
+      "stats": {
+        "enabled_control_pairs": 0,
+        "strict_removal_rounds": 3,
+        "winning_states": 1
+      },
+      "uncontrollable": [
+        "foreign"
+      ],
+      "winning": [
+        "done"
+      ]
+    },
+    "paint-must-capture-without-interception": {
+      "admitted_lower_initial": [],
+      "allowed": {
+        "done": [],
+        "edited-invalid": []
+      },
+      "controllable": [
+        "capture"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 4,
+        "lo": 4
+      },
+      "excluded_initial": [
+        "idle"
+      ],
+      "goals": {},
+      "groups": {
+        "idle": [
+          [
+            "capture"
+          ]
+        ]
+      },
+      "independent_exhaustive": {
+        "feasible": 4,
+        "policies_and_regions": 96
+      },
+      "initial": {
+        "hi": [
+          "idle"
+        ],
+        "lo": [
+          "idle"
+        ]
+      },
+      "model_binding": "1bfa35c2cf8f25f8aa2ebe7c800d50eb40271b843ef79e49979fc4cf418b2670",
+      "reachable_from_retained_initial": [],
+      "scope": {
+        "case": "Paint archived callback witness",
+        "control_contract": "no independently enforceable apply seam (callback and captured apply uncontrollable)",
+        "prior": "0d79a4a913b24625bc37450da6886377d0133c14b3d6849d69fdb192abeaf0de",
+        "scope_note": "historical reentry prefix ab\u2192abc\u2192ba; policy synthesis does not modify source; source callback not inferred controllable; new cancel is a proposed edge only",
+        "source": {
+          "case": "Paint actual reentry prefix",
+          "claim": "capture permit current and foreign C retained; corrected invalidation is not installed source",
+          "pin": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37"
+        }
+      },
+      "states": 6,
+      "stats": {
+        "enabled_control_pairs": 0,
+        "strict_removal_rounds": 4,
+        "winning_states": 2
+      },
+      "uncontrollable": [
+        "apply",
+        "foreign"
+      ],
+      "winning": [
+        "done",
+        "edited-invalid"
+      ]
+    },
+    "paint-no-interception": {
+      "admitted_lower_initial": [
+        "idle"
+      ],
+      "allowed": {
+        "done": [],
+        "edited-invalid": [],
+        "idle": []
+      },
+      "controllable": [
+        "capture"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 1,
+      "edges": {
+        "hi": 4,
+        "lo": 4
+      },
+      "excluded_initial": [],
+      "goals": {},
+      "groups": {},
+      "independent_exhaustive": {
+        "feasible": 8,
+        "policies_and_regions": 96
+      },
+      "initial": {
+        "hi": [
+          "idle"
+        ],
+        "lo": [
+          "idle"
+        ]
+      },
+      "model_binding": "ed7827b65a69bfb31710e1d3f9d83365036a9be816b3ff9a66784d19cf8b5f0d",
+      "reachable_from_retained_initial": [
+        "idle"
+      ],
+      "scope": {
+        "case": "Paint archived callback witness",
+        "control_contract": "no independently enforceable apply seam (callback and captured apply uncontrollable)",
+        "prior": "0d79a4a913b24625bc37450da6886377d0133c14b3d6849d69fdb192abeaf0de",
+        "scope_note": "historical reentry prefix ab\u2192abc\u2192ba; policy synthesis does not modify source; source callback not inferred controllable; new cancel is a proposed edge only",
+        "source": {
+          "case": "Paint actual reentry prefix",
+          "claim": "capture permit current and foreign C retained; corrected invalidation is not installed source",
+          "pin": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37"
+        }
+      },
+      "states": 6,
+      "stats": {
+        "enabled_control_pairs": 0,
+        "strict_removal_rounds": 3,
+        "winning_states": 3
+      },
+      "uncontrollable": [
+        "apply",
+        "foreign"
+      ],
+      "winning": [
+        "done",
+        "edited-invalid",
+        "idle"
+      ]
+    },
+    "paint-proposed-apply-gate": {
+      "admitted_lower_initial": [
+        "idle"
+      ],
+      "allowed": {
+        "captured": [
+          "apply"
+        ],
+        "done": [],
+        "edited-invalid": [],
+        "edited-stale": [],
+        "idle": [
+          "capture"
+        ]
+      },
+      "controllable": [
+        "apply",
+        "capture"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 1,
+      "edges": {
+        "hi": 4,
+        "lo": 4
+      },
+      "excluded_initial": [],
+      "goals": {},
+      "groups": {},
+      "independent_exhaustive": {
+        "feasible": 34,
+        "policies_and_regions": 216
+      },
+      "initial": {
+        "hi": [
+          "idle"
+        ],
+        "lo": [
+          "idle"
+        ]
+      },
+      "model_binding": "f4591d5296a20c9db1d6ff2b4aaccbb138315dd5e7da731ee8e4d8c170c59a32",
+      "reachable_from_retained_initial": [
+        "captured",
+        "done",
+        "edited-stale",
+        "idle"
+      ],
+      "scope": {
+        "case": "Paint archived callback witness",
+        "control_contract": "proposed distinguishable pre-effect apply gate",
+        "prior": "0d79a4a913b24625bc37450da6886377d0133c14b3d6849d69fdb192abeaf0de",
+        "scope_note": "historical reentry prefix ab\u2192abc\u2192ba; policy synthesis does not modify source; source callback not inferred controllable; new cancel is a proposed edge only",
+        "source": {
+          "case": "Paint actual reentry prefix",
+          "claim": "capture permit current and foreign C retained; corrected invalidation is not installed source",
+          "pin": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37"
+        }
+      },
+      "states": 6,
+      "stats": {
+        "enabled_control_pairs": 2,
+        "strict_removal_rounds": 1,
+        "winning_states": 5
+      },
+      "uncontrollable": [
+        "foreign"
+      ],
+      "winning": [
+        "captured",
+        "done",
+        "edited-invalid",
+        "edited-stale",
+        "idle"
+      ]
+    },
+    "paint-proposed-safe-cancel": {
+      "admitted_lower_initial": [
+        "idle"
+      ],
+      "allowed": {
+        "cancelled": [],
+        "captured": [
+          "apply"
+        ],
+        "done": [],
+        "edited-stale": [
+          "cancel"
+        ],
+        "idle": [
+          "capture"
+        ]
+      },
+      "controllable": [
+        "apply",
+        "cancel",
+        "capture"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 1,
+      "edges": {
+        "hi": 5,
+        "lo": 5
+      },
+      "excluded_initial": [],
+      "goals": {
+        "complete-or-cancel": [
+          "done",
+          "cancelled"
+        ]
+      },
+      "groups": {
+        "idle": [
+          [
+            "capture"
+          ]
+        ]
+      },
+      "independent_exhaustive": {
+        "feasible": 12,
+        "policies_and_regions": 720
+      },
+      "initial": {
+        "hi": [
+          "idle"
+        ],
+        "lo": [
+          "idle"
+        ]
+      },
+      "model_binding": "dce6ec738d7a5edff663eeb77ab296a60731b0697b014cd3e1a6f62909cddb9e",
+      "reachable_from_retained_initial": [
+        "cancelled",
+        "captured",
+        "done",
+        "edited-stale",
+        "idle"
+      ],
+      "scope": {
+        "case": "Paint archived callback witness",
+        "control_contract": "proposed distinguishable pre-effect apply gate",
+        "prior": "0d79a4a913b24625bc37450da6886377d0133c14b3d6849d69fdb192abeaf0de",
+        "scope_note": "historical reentry prefix ab\u2192abc\u2192ba; policy synthesis does not modify source; source callback not inferred controllable; new cancel is a proposed edge only",
+        "source": {
+          "case": "Paint actual reentry prefix",
+          "claim": "capture permit current and foreign C retained; corrected invalidation is not installed source",
+          "pin": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37"
+        }
+      },
+      "states": 7,
+      "stats": {
+        "enabled_control_pairs": 3,
+        "strict_removal_rounds": 1,
+        "winning_states": 5
+      },
+      "uncontrollable": [
+        "foreign"
+      ],
+      "winning": [
+        "cancelled",
+        "captured",
+        "done",
+        "edited-stale",
+        "idle"
+      ]
+    },
+    "paint-strict-permit-with-apply-gate": {
+      "admitted_lower_initial": [],
+      "allowed": {
+        "done": [],
+        "edited-invalid": []
+      },
+      "controllable": [
+        "apply",
+        "capture"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 4,
+        "lo": 4
+      },
+      "excluded_initial": [
+        "idle"
+      ],
+      "goals": {},
+      "groups": {
+        "idle": [
+          [
+            "capture"
+          ]
+        ]
+      },
+      "independent_exhaustive": {
+        "feasible": 4,
+        "policies_and_regions": 216
+      },
+      "initial": {
+        "hi": [
+          "idle"
+        ],
+        "lo": [
+          "idle"
+        ]
+      },
+      "model_binding": "c233a077bab22610dce7c27511e4485b640ae41e277e793a13f91d163d9c6cb0",
+      "reachable_from_retained_initial": [],
+      "scope": {
+        "case": "Paint archived callback witness",
+        "control_contract": "proposed distinguishable pre-effect apply gate",
+        "prior": "0d79a4a913b24625bc37450da6886377d0133c14b3d6849d69fdb192abeaf0de",
+        "scope_note": "historical reentry prefix ab\u2192abc\u2192ba; policy synthesis does not modify source; source callback not inferred controllable; new cancel is a proposed edge only",
+        "source": {
+          "case": "Paint actual reentry prefix",
+          "claim": "capture permit current and foreign C retained; corrected invalidation is not installed source",
+          "pin": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37"
+        }
+      },
+      "states": 6,
+      "stats": {
+        "enabled_control_pairs": 0,
+        "strict_removal_rounds": 3,
+        "winning_states": 2
+      },
+      "uncontrollable": [
+        "foreign"
+      ],
+      "winning": [
+        "done",
+        "edited-invalid"
+      ]
+    },
+    "rust-excessive-every-state-both-choice": {
+      "admitted_lower_initial": [],
+      "allowed": {},
+      "controllable": [
+        "A-clear",
+        "B-clear"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 64,
+        "lo": 64
+      },
+      "excluded_initial": [
+        "111100"
+      ],
+      "goals": {
+        "A-inactive": [
+          "000000",
+          "000100",
+          "001000",
+          "001100",
+          "100000",
+          "100100",
+          "101000",
+          "101100"
+        ],
+        "B-inactive": [
+          "000000",
+          "001000",
+          "010000",
+          "011000",
+          "100000",
+          "101000",
+          "110000",
+          "111000"
+        ]
+      },
+      "groups": {},
+      "initial": {
+        "hi": [
+          "111100"
+        ],
+        "lo": [
+          "111100"
+        ]
+      },
+      "model_binding": "8c02fed592cfbd0008385a520dcc4bb08d1fd728558bf7f123e0866889b8909e",
+      "reachable_from_retained_initial": [],
+      "scope": {
+        "case": "two historical source-owned pure transforms, independent unrestricted controlled wrapper",
+        "control_contract": "external per-owner clear request is disableable at action boundary; true requests uncontrollable harmless; optional dynamic constraint not an installed source guard",
+        "objective": "at least one of two owners retains active flags",
+        "prior": "e01853642430de06c862d78565765d1d14c1be0205677924c14060503469d19e",
+        "source": {
+          "case": "rust-cross-owner-coordination-unrestricted",
+          "scope": "controlled wrapper over two source exact pure methods; global contract retain at least one active; no actual installed guard",
+          "source_components": {
+            "A": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2",
+            "B": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2"
+          }
+        }
+      },
+      "states": 16,
+      "stats": {
+        "enabled_control_pairs": 0,
+        "strict_removal_rounds": 3,
+        "winning_states": 0
+      },
+      "uncontrollable": [
+        "A-true",
+        "B-true"
+      ],
+      "winning": []
+    },
+    "rust-history-belief": {
+      "admitted_lower_initial": [],
+      "allowed": {
+        "[\"001100\"]": [
+          "A-clear"
+        ],
+        "[\"101100\"]": [
+          "A-clear"
+        ],
+        "[\"110000\"]": [
+          "B-clear"
+        ],
+        "[\"111000\"]": [
+          "B-clear"
+        ],
+        "[\"111100\"]": [
+          "A-clear",
+          "B-clear"
+        ]
+      },
+      "controllable": [
+        "A-clear",
+        "B-clear"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 4,
+      "edges": {
+        "hi": 36,
+        "lo": 0
+      },
+      "excluded_initial": [],
+      "goals": {},
+      "groups": {
+        "[\"000000\"]": [],
+        "[\"001000\"]": [],
+        "[\"001100\"]": [],
+        "[\"100000\"]": [],
+        "[\"101000\"]": [],
+        "[\"101100\"]": [],
+        "[\"110000\"]": [],
+        "[\"111000\"]": [],
+        "[\"111100\"]": []
+      },
+      "initial": {
+        "hi": [
+          "[\"111100\"]"
+        ],
+        "lo": []
+      },
+      "model_binding": "cb279cbe8ae7aed7e908c00eb3ed7131ed1c41111b0838b08653fe140700f213",
+      "reachable_from_retained_initial": [
+        "[\"001100\"]",
+        "[\"101100\"]",
+        "[\"110000\"]",
+        "[\"111000\"]",
+        "[\"111100\"]"
+      ],
+      "scope": {
+        "scope": "observed event-label and target observation; reachable upper belief graph; no lower path claimed informationally",
+        "source_model": "f606446ccfecd740a0a00e5ca54b0f3f4c1b892852f26ad2687f054ab53a3495"
+      },
+      "states": 9,
+      "stats": {
+        "enabled_control_pairs": 6,
+        "strict_removal_rounds": 1,
+        "winning_states": 5
+      },
+      "uncontrollable": [
+        "A-true",
+        "B-true"
+      ],
+      "winning": [
+        "[\"001100\"]",
+        "[\"101100\"]",
+        "[\"110000\"]",
+        "[\"111000\"]",
+        "[\"111100\"]"
+      ]
+    },
+    "rust-max-permissive": {
+      "admitted_lower_initial": [
+        "111100"
+      ],
+      "admitted_words": {
+        "dynamic_N100": 1030755041464022660805271659303013143907511838626,
+        "dynamic_N20": 6972520226,
+        "dynamic_initial_lower_choice_obligations": {
+          "A-inactive": true,
+          "B-inactive": true
+        },
+        "semantics": "deterministic admitted event words at exact length N; count not traffic probability",
+        "static": [
+          {
+            "enabled_labels": [
+              "A-clear"
+            ],
+            "initial_lower_choice_obligations": {
+              "A-inactive": true,
+              "B-inactive": false
+            },
+            "words_N100": 515377520732011331036461129765621272702107522001,
+            "words_N20": 3486784401
+          },
+          {
+            "enabled_labels": [
+              "B-clear"
+            ],
+            "initial_lower_choice_obligations": {
+              "A-inactive": false,
+              "B-inactive": true
+            },
+            "words_N100": 515377520732011331036461129765621272702107522001,
+            "words_N20": 3486784401
+          }
+        ]
+      },
+      "allowed": {
+        "000100": [
+          "A-clear"
+        ],
+        "001100": [
+          "A-clear"
+        ],
+        "010000": [
+          "B-clear"
+        ],
+        "010100": [
+          "A-clear",
+          "B-clear"
+        ],
+        "011000": [
+          "B-clear"
+        ],
+        "011100": [
+          "A-clear",
+          "B-clear"
+        ],
+        "100100": [
+          "A-clear"
+        ],
+        "101100": [
+          "A-clear"
+        ],
+        "110000": [
+          "B-clear"
+        ],
+        "110100": [
+          "A-clear",
+          "B-clear"
+        ],
+        "111000": [
+          "B-clear"
+        ],
+        "111100": [
+          "A-clear",
+          "B-clear"
+        ]
+      },
+      "controllable": [
+        "A-clear",
+        "B-clear"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 8,
+      "edges": {
+        "hi": 64,
+        "lo": 64
+      },
+      "excluded_initial": [],
+      "executable_guard": "permit A-clear iff B active; permit B-clear iff A active; true requests uncontrollable",
+      "goals": {},
+      "groups": {},
+      "initial": {
+        "hi": [
+          "111100"
+        ],
+        "lo": [
+          "111100"
+        ]
+      },
+      "model_binding": "f606446ccfecd740a0a00e5ca54b0f3f4c1b892852f26ad2687f054ab53a3495",
+      "reachable_from_retained_initial": [
+        "001100",
+        "101100",
+        "110000",
+        "111000",
+        "111100"
+      ],
+      "scope": {
+        "case": "two historical source-owned pure transforms, independent unrestricted controlled wrapper",
+        "control_contract": "external per-owner clear request is disableable at action boundary; true requests uncontrollable harmless; optional dynamic constraint not an installed source guard",
+        "objective": "at least one of two owners retains active flags",
+        "prior": "e01853642430de06c862d78565765d1d14c1be0205677924c14060503469d19e",
+        "source": {
+          "case": "rust-cross-owner-coordination-unrestricted",
+          "scope": "controlled wrapper over two source exact pure methods; global contract retain at least one active; no actual installed guard",
+          "source_components": {
+            "A": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2",
+            "B": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2"
+          }
+        }
+      },
+      "states": 16,
+      "static_maxima": [
+        [
+          "A-clear"
+        ],
+        [
+          "B-clear"
+        ]
+      ],
+      "stats": {
+        "enabled_control_pairs": 16,
+        "strict_removal_rounds": 1,
+        "winning_states": 12
+      },
+      "uncontrollable": [
+        "A-true",
+        "B-true"
+      ],
+      "winning": [
+        "000100",
+        "001100",
+        "010000",
+        "010100",
+        "011000",
+        "011100",
+        "100100",
+        "101100",
+        "110000",
+        "110100",
+        "111000",
+        "111100"
+      ]
+    },
+    "rust-qualified-forgotten-mode-quotient": {
+      "admitted_lower_initial": [],
+      "allowed": {
+        "000100": [],
+        "000110": [],
+        "001100": [],
+        "001110": [],
+        "010000": [],
+        "010001": [],
+        "011000": [],
+        "011001": [],
+        "100100": [],
+        "100110": [],
+        "101100": [],
+        "101110": [],
+        "110000": [],
+        "110001": [],
+        "111000": [],
+        "111001": []
+      },
+      "controllable": [],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 240,
+        "lo": 176
+      },
+      "excluded_initial": [
+        "111100"
+      ],
+      "goals": {},
+      "groups": {
+        "000000": [],
+        "000001": [],
+        "000010": [],
+        "000011": [],
+        "000100": [],
+        "000101": [],
+        "000110": [],
+        "000111": [],
+        "001000": [],
+        "001001": [],
+        "001010": [],
+        "001011": [],
+        "001100": [],
+        "001101": [],
+        "001110": [],
+        "001111": [],
+        "010000": [],
+        "010001": [],
+        "010010": [],
+        "010011": [],
+        "010100": [],
+        "010101": [],
+        "010110": [],
+        "010111": [],
+        "011000": [],
+        "011001": [],
+        "011010": [],
+        "011011": [],
+        "011100": [],
+        "011101": [],
+        "011110": [],
+        "011111": [],
+        "100000": [],
+        "100001": [],
+        "100010": [],
+        "100011": [],
+        "100100": [],
+        "100101": [],
+        "100110": [],
+        "100111": [],
+        "101000": [],
+        "101001": [],
+        "101010": [],
+        "101011": [],
+        "101100": [],
+        "101101": [],
+        "101110": [],
+        "101111": [],
+        "110000": [],
+        "110001": [],
+        "110010": [],
+        "110011": [],
+        "110100": [],
+        "110101": [],
+        "110110": [],
+        "110111": [],
+        "111000": [],
+        "111001": [],
+        "111010": [],
+        "111011": [],
+        "111100": [],
+        "111101": [],
+        "111110": [],
+        "111111": []
+      },
+      "initial": {
+        "hi": [
+          "111100"
+        ],
+        "lo": [
+          "111100"
+        ]
+      },
+      "model_binding": "9f24d7a766c2555b0cc9bf2289e14daaf968db4bfc8bc0ed3d1f2f007849e3aa",
+      "reachable_from_retained_initial": [],
+      "scope": {
+        "scope": "explicit action-preserving quotient; all may edges projected; lower edges require every represented state to realize same target block",
+        "source_model": "0d1a659e0259dc1f50b877712eeb8d2c3ec7e27cf9934452a65d2dbbfed70ebd"
+      },
+      "states": 64,
+      "stats": {
+        "enabled_control_pairs": 0,
+        "strict_removal_rounds": 5,
+        "winning_states": 16
+      },
+      "uncontrollable": [
+        "A-apply",
+        "A-prepare",
+        "A-true",
+        "B-apply",
+        "B-prepare",
+        "B-true"
+      ],
+      "winning": [
+        "000100",
+        "000110",
+        "001100",
+        "001110",
+        "010000",
+        "010001",
+        "011000",
+        "011001",
+        "100100",
+        "100110",
+        "101100",
+        "101110",
+        "110000",
+        "110001",
+        "111000",
+        "111001"
+      ]
+    },
+    "rust-qualified-hidden-mode-belief": {
+      "admitted_lower_initial": [],
+      "allowed": {
+        "[\"atomic-invalidate:001100\",\"recheck:001100\"]": [],
+        "[\"atomic-invalidate:001100\"]": [],
+        "[\"atomic-invalidate:001110\",\"recheck:001110\"]": [],
+        "[\"atomic-invalidate:001110\"]": [],
+        "[\"atomic-invalidate:101100\",\"recheck:101100\"]": [],
+        "[\"atomic-invalidate:101100\"]": [],
+        "[\"atomic-invalidate:101110\",\"recheck:101110\"]": [],
+        "[\"atomic-invalidate:101110\"]": [],
+        "[\"atomic-invalidate:110000\",\"recheck:110000\"]": [],
+        "[\"atomic-invalidate:110000\"]": [],
+        "[\"atomic-invalidate:110001\",\"recheck:110001\"]": [],
+        "[\"atomic-invalidate:110001\"]": [],
+        "[\"atomic-invalidate:111000\",\"recheck:111000\"]": [],
+        "[\"atomic-invalidate:111000\"]": [],
+        "[\"atomic-invalidate:111001\",\"recheck:111001\"]": [],
+        "[\"atomic-invalidate:111001\"]": [],
+        "[\"atomic-invalidate:111100\",\"recheck:111100\"]": [],
+        "[\"atomic-invalidate:111101\",\"recheck:111101\"]": [],
+        "[\"atomic-invalidate:111110\",\"recheck:111110\"]": [],
+        "[\"atomic-invalidate:111111\",\"recheck:111111\"]": [],
+        "[\"recheck:001101\"]": [],
+        "[\"recheck:001111\"]": [],
+        "[\"recheck:101101\"]": [],
+        "[\"recheck:101111\"]": [],
+        "[\"recheck:110010\"]": [],
+        "[\"recheck:110011\"]": [],
+        "[\"recheck:111010\"]": [],
+        "[\"recheck:111011\"]": []
+      },
+      "controllable": [],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 90,
+        "lo": 0
+      },
+      "excluded_initial": [],
+      "goals": {},
+      "groups": {
+        "[\"atomic-invalidate:001100\",\"recheck:001100\"]": [],
+        "[\"atomic-invalidate:001100\"]": [],
+        "[\"atomic-invalidate:001110\",\"recheck:001110\"]": [],
+        "[\"atomic-invalidate:001110\"]": [],
+        "[\"atomic-invalidate:101100\",\"recheck:101100\"]": [],
+        "[\"atomic-invalidate:101100\"]": [],
+        "[\"atomic-invalidate:101110\",\"recheck:101110\"]": [],
+        "[\"atomic-invalidate:101110\"]": [],
+        "[\"atomic-invalidate:110000\",\"recheck:110000\"]": [],
+        "[\"atomic-invalidate:110000\"]": [],
+        "[\"atomic-invalidate:110001\",\"recheck:110001\"]": [],
+        "[\"atomic-invalidate:110001\"]": [],
+        "[\"atomic-invalidate:111000\",\"recheck:111000\"]": [],
+        "[\"atomic-invalidate:111000\"]": [],
+        "[\"atomic-invalidate:111001\",\"recheck:111001\"]": [],
+        "[\"atomic-invalidate:111001\"]": [],
+        "[\"atomic-invalidate:111100\",\"recheck:111100\"]": [],
+        "[\"atomic-invalidate:111101\",\"recheck:111101\"]": [],
+        "[\"atomic-invalidate:111110\",\"recheck:111110\"]": [],
+        "[\"atomic-invalidate:111111\",\"recheck:111111\"]": [],
+        "[\"recheck:001101\"]": [],
+        "[\"recheck:001111\"]": [],
+        "[\"recheck:101101\"]": [],
+        "[\"recheck:101111\"]": [],
+        "[\"recheck:110010\"]": [],
+        "[\"recheck:110011\"]": [],
+        "[\"recheck:111010\"]": [],
+        "[\"recheck:111011\"]": []
+      },
+      "initial": {
+        "hi": [
+          "[\"atomic-invalidate:111100\",\"recheck:111100\"]"
+        ],
+        "lo": []
+      },
+      "model_binding": "edc995785eeb4ffbb772b72d57d0b8d4014ea3dfa90a2f1f61a236ed00b18d1b",
+      "reachable_from_retained_initial": [
+        "[\"atomic-invalidate:001100\",\"recheck:001100\"]",
+        "[\"atomic-invalidate:001100\"]",
+        "[\"atomic-invalidate:001110\",\"recheck:001110\"]",
+        "[\"atomic-invalidate:001110\"]",
+        "[\"atomic-invalidate:101100\",\"recheck:101100\"]",
+        "[\"atomic-invalidate:101100\"]",
+        "[\"atomic-invalidate:101110\",\"recheck:101110\"]",
+        "[\"atomic-invalidate:101110\"]",
+        "[\"atomic-invalidate:110000\",\"recheck:110000\"]",
+        "[\"atomic-invalidate:110000\"]",
+        "[\"atomic-invalidate:110001\",\"recheck:110001\"]",
+        "[\"atomic-invalidate:110001\"]",
+        "[\"atomic-invalidate:111000\",\"recheck:111000\"]",
+        "[\"atomic-invalidate:111000\"]",
+        "[\"atomic-invalidate:111001\",\"recheck:111001\"]",
+        "[\"atomic-invalidate:111001\"]",
+        "[\"atomic-invalidate:111100\",\"recheck:111100\"]",
+        "[\"atomic-invalidate:111101\",\"recheck:111101\"]",
+        "[\"atomic-invalidate:111110\",\"recheck:111110\"]",
+        "[\"atomic-invalidate:111111\",\"recheck:111111\"]",
+        "[\"recheck:001101\"]",
+        "[\"recheck:001111\"]",
+        "[\"recheck:101101\"]",
+        "[\"recheck:101111\"]",
+        "[\"recheck:110010\"]",
+        "[\"recheck:110011\"]",
+        "[\"recheck:111010\"]",
+        "[\"recheck:111011\"]"
+      ],
+      "scope": {
+        "scope": "observed event-label and target observation; reachable upper belief graph; no lower path claimed informationally",
+        "source_model": "0d1a659e0259dc1f50b877712eeb8d2c3ec7e27cf9934452a65d2dbbfed70ebd"
+      },
+      "states": 28,
+      "stats": {
+        "enabled_control_pairs": 0,
+        "strict_removal_rounds": 0,
+        "winning_states": 28
+      },
+      "uncontrollable": [
+        "A-apply",
+        "A-prepare",
+        "A-true",
+        "B-apply",
+        "B-prepare",
+        "B-true"
+      ],
+      "winning": [
+        "[\"atomic-invalidate:001100\",\"recheck:001100\"]",
+        "[\"atomic-invalidate:001100\"]",
+        "[\"atomic-invalidate:001110\",\"recheck:001110\"]",
+        "[\"atomic-invalidate:001110\"]",
+        "[\"atomic-invalidate:101100\",\"recheck:101100\"]",
+        "[\"atomic-invalidate:101100\"]",
+        "[\"atomic-invalidate:101110\",\"recheck:101110\"]",
+        "[\"atomic-invalidate:101110\"]",
+        "[\"atomic-invalidate:110000\",\"recheck:110000\"]",
+        "[\"atomic-invalidate:110000\"]",
+        "[\"atomic-invalidate:110001\",\"recheck:110001\"]",
+        "[\"atomic-invalidate:110001\"]",
+        "[\"atomic-invalidate:111000\",\"recheck:111000\"]",
+        "[\"atomic-invalidate:111000\"]",
+        "[\"atomic-invalidate:111001\",\"recheck:111001\"]",
+        "[\"atomic-invalidate:111001\"]",
+        "[\"atomic-invalidate:111100\",\"recheck:111100\"]",
+        "[\"atomic-invalidate:111101\",\"recheck:111101\"]",
+        "[\"atomic-invalidate:111110\",\"recheck:111110\"]",
+        "[\"atomic-invalidate:111111\",\"recheck:111111\"]",
+        "[\"recheck:001101\"]",
+        "[\"recheck:001111\"]",
+        "[\"recheck:101101\"]",
+        "[\"recheck:101111\"]",
+        "[\"recheck:110010\"]",
+        "[\"recheck:110011\"]",
+        "[\"recheck:111010\"]",
+        "[\"recheck:111011\"]"
+      ]
+    },
+    "rust-qualified-protocol-disjunction": {
+      "admitted_lower_initial": [
+        "atomic-invalidate:111100",
+        "recheck:111100"
+      ],
+      "allowed": {
+        "atomic-invalidate:000100": [],
+        "atomic-invalidate:000110": [],
+        "atomic-invalidate:001100": [],
+        "atomic-invalidate:001110": [],
+        "atomic-invalidate:010000": [],
+        "atomic-invalidate:010001": [],
+        "atomic-invalidate:010100": [],
+        "atomic-invalidate:010101": [],
+        "atomic-invalidate:010110": [],
+        "atomic-invalidate:010111": [],
+        "atomic-invalidate:011000": [],
+        "atomic-invalidate:011001": [],
+        "atomic-invalidate:011100": [],
+        "atomic-invalidate:011101": [],
+        "atomic-invalidate:011110": [],
+        "atomic-invalidate:011111": [],
+        "atomic-invalidate:100100": [],
+        "atomic-invalidate:100110": [],
+        "atomic-invalidate:101100": [],
+        "atomic-invalidate:101110": [],
+        "atomic-invalidate:110000": [],
+        "atomic-invalidate:110001": [],
+        "atomic-invalidate:110100": [],
+        "atomic-invalidate:110101": [],
+        "atomic-invalidate:110110": [],
+        "atomic-invalidate:110111": [],
+        "atomic-invalidate:111000": [],
+        "atomic-invalidate:111001": [],
+        "atomic-invalidate:111100": [],
+        "atomic-invalidate:111101": [],
+        "atomic-invalidate:111110": [],
+        "atomic-invalidate:111111": [],
+        "recheck:000100": [],
+        "recheck:000101": [],
+        "recheck:000110": [],
+        "recheck:000111": [],
+        "recheck:001100": [],
+        "recheck:001101": [],
+        "recheck:001110": [],
+        "recheck:001111": [],
+        "recheck:010000": [],
+        "recheck:010001": [],
+        "recheck:010010": [],
+        "recheck:010011": [],
+        "recheck:010100": [],
+        "recheck:010101": [],
+        "recheck:010110": [],
+        "recheck:010111": [],
+        "recheck:011000": [],
+        "recheck:011001": [],
+        "recheck:011010": [],
+        "recheck:011011": [],
+        "recheck:011100": [],
+        "recheck:011101": [],
+        "recheck:011110": [],
+        "recheck:011111": [],
+        "recheck:100100": [],
+        "recheck:100101": [],
+        "recheck:100110": [],
+        "recheck:100111": [],
+        "recheck:101100": [],
+        "recheck:101101": [],
+        "recheck:101110": [],
+        "recheck:101111": [],
+        "recheck:110000": [],
+        "recheck:110001": [],
+        "recheck:110010": [],
+        "recheck:110011": [],
+        "recheck:110100": [],
+        "recheck:110101": [],
+        "recheck:110110": [],
+        "recheck:110111": [],
+        "recheck:111000": [],
+        "recheck:111001": [],
+        "recheck:111010": [],
+        "recheck:111011": [],
+        "recheck:111100": [],
+        "recheck:111101": [],
+        "recheck:111110": [],
+        "recheck:111111": []
+      },
+      "controllable": [],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 416,
+        "lo": 416
+      },
+      "excluded_initial": [],
+      "goals": {},
+      "groups": {},
+      "initial": {
+        "hi": [
+          "atomic-invalidate:111100",
+          "recheck:111100"
+        ],
+        "lo": [
+          "atomic-invalidate:111100",
+          "recheck:111100"
+        ]
+      },
+      "model_binding": "0d1a659e0259dc1f50b877712eeb8d2c3ec7e27cf9934452a65d2dbbfed70ebd",
+      "reachable_from_retained_initial": [
+        "atomic-invalidate:001100",
+        "atomic-invalidate:001110",
+        "atomic-invalidate:101100",
+        "atomic-invalidate:101110",
+        "atomic-invalidate:110000",
+        "atomic-invalidate:110001",
+        "atomic-invalidate:111000",
+        "atomic-invalidate:111001",
+        "atomic-invalidate:111100",
+        "atomic-invalidate:111101",
+        "atomic-invalidate:111110",
+        "atomic-invalidate:111111",
+        "recheck:001100",
+        "recheck:001101",
+        "recheck:001110",
+        "recheck:001111",
+        "recheck:101100",
+        "recheck:101101",
+        "recheck:101110",
+        "recheck:101111",
+        "recheck:110000",
+        "recheck:110001",
+        "recheck:110010",
+        "recheck:110011",
+        "recheck:111000",
+        "recheck:111001",
+        "recheck:111010",
+        "recheck:111011",
+        "recheck:111100",
+        "recheck:111101",
+        "recheck:111110",
+        "recheck:111111"
+      ],
+      "scope": {
+        "case": "qualification-aware controlled Rust protocol disjunction",
+        "guarded_prior": "a869153d396f13035f543f0d002ef37f444e4e0198506cbf2ad9544dba27a59d",
+        "scope_note": "conditional on actual fixed protocol in {recheck, atomic-invalidate}, no additional disabling ability granted; all labeled actions uncontrollable",
+        "source": {
+          "boundary": "wrappers are controlled alternatives, not app-installed modes. One latent implementation identity must remain fixed for entire path; every transition comes from that exact wrapper at same owner state.",
+          "case": "unknown fixed protocol among three controlled wrappers over qualified owned Rust method",
+          "parents": {
+            "atomic-invalidate": "3c6f2da8b3e0d6d854287cdc0cce03ac468e26deca6aedca63224b0e746fbd19",
+            "recheck": "cabb5dee1a171968800bc9f65f8ac1ef0bf7731c65f8937dd778657adeb06511",
+            "stale-prepare": "a928aa7019780287e49dfacb6b57e188505fc3d17a72cc3b278c9ceee05b94a4"
+          },
+          "source": {
+            "case": "rust-cross-owner-coordination-stale-prepare",
+            "scope": "controlled wrapper over two source exact pure methods; global contract retain at least one active; no actual installed guard",
+            "source_components": {
+              "A": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2",
+              "B": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2"
+            }
+          }
+        }
+      },
+      "states": 128,
+      "stats": {
+        "enabled_control_pairs": 0,
+        "strict_removal_rounds": 2,
+        "winning_states": 80
+      },
+      "uncontrollable": [
+        "A-apply",
+        "A-prepare",
+        "A-true",
+        "B-apply",
+        "B-prepare",
+        "B-true"
+      ],
+      "winning": [
+        "atomic-invalidate:000100",
+        "atomic-invalidate:000110",
+        "atomic-invalidate:001100",
+        "atomic-invalidate:001110",
+        "atomic-invalidate:010000",
+        "atomic-invalidate:010001",
+        "atomic-invalidate:010100",
+        "atomic-invalidate:010101",
+        "atomic-invalidate:010110",
+        "atomic-invalidate:010111",
+        "atomic-invalidate:011000",
+        "atomic-invalidate:011001",
+        "atomic-invalidate:011100",
+        "atomic-invalidate:011101",
+        "atomic-invalidate:011110",
+        "atomic-invalidate:011111",
+        "atomic-invalidate:100100",
+        "atomic-invalidate:100110",
+        "atomic-invalidate:101100",
+        "atomic-invalidate:101110",
+        "atomic-invalidate:110000",
+        "atomic-invalidate:110001",
+        "atomic-invalidate:110100",
+        "atomic-invalidate:110101",
+        "atomic-invalidate:110110",
+        "atomic-invalidate:110111",
+        "atomic-invalidate:111000",
+        "atomic-invalidate:111001",
+        "atomic-invalidate:111100",
+        "atomic-invalidate:111101",
+        "atomic-invalidate:111110",
+        "atomic-invalidate:111111",
+        "recheck:000100",
+        "recheck:000101",
+        "recheck:000110",
+        "recheck:000111",
+        "recheck:001100",
+        "recheck:001101",
+        "recheck:001110",
+        "recheck:001111",
+        "recheck:010000",
+        "recheck:010001",
+        "recheck:010010",
+        "recheck:010011",
+        "recheck:010100",
+        "recheck:010101",
+        "recheck:010110",
+        "recheck:010111",
+        "recheck:011000",
+        "recheck:011001",
+        "recheck:011010",
+        "recheck:011011",
+        "recheck:011100",
+        "recheck:011101",
+        "recheck:011110",
+        "recheck:011111",
+        "recheck:100100",
+        "recheck:100101",
+        "recheck:100110",
+        "recheck:100111",
+        "recheck:101100",
+        "recheck:101101",
+        "recheck:101110",
+        "recheck:101111",
+        "recheck:110000",
+        "recheck:110001",
+        "recheck:110010",
+        "recheck:110011",
+        "recheck:110100",
+        "recheck:110101",
+        "recheck:110110",
+        "recheck:110111",
+        "recheck:111000",
+        "recheck:111001",
+        "recheck:111010",
+        "recheck:111011",
+        "recheck:111100",
+        "recheck:111101",
+        "recheck:111110",
+        "recheck:111111"
+      ]
+    },
+    "rust-quotient-only-A-activity": {
+      "admitted_lower_initial": [
+        "1"
+      ],
+      "allowed": {
+        "1": [
+          "B-clear"
+        ]
+      },
+      "controllable": [
+        "A-clear",
+        "B-clear"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 1,
+      "edges": {
+        "hi": 8,
+        "lo": 8
+      },
+      "excluded_initial": [],
+      "goals": {},
+      "groups": {
+        "0": [],
+        "1": []
+      },
+      "independent_exhaustive": {
+        "feasible": 3,
+        "policies_and_regions": 25
+      },
+      "initial": {
+        "hi": [
+          "1"
+        ],
+        "lo": [
+          "1"
+        ]
+      },
+      "model_binding": "2ece4ab52c0ffc6af7c5b75f5d6d420c01303fff48e27368d88d0ff6a3f77c98",
+      "reachable_from_retained_initial": [
+        "1"
+      ],
+      "scope": {
+        "scope": "explicit action-preserving quotient; all may edges projected; lower edges require every represented state to realize same target block",
+        "source_model": "f606446ccfecd740a0a00e5ca54b0f3f4c1b892852f26ad2687f054ab53a3495"
+      },
+      "states": 2,
+      "stats": {
+        "enabled_control_pairs": 1,
+        "strict_removal_rounds": 1,
+        "winning_states": 1
+      },
+      "uncontrollable": [
+        "A-true",
+        "B-true"
+      ],
+      "winning": [
+        "1"
+      ]
+    },
+    "rust-quotient-two-activity-bits": {
+      "admitted_lower_initial": [
+        "11"
+      ],
+      "allowed": {
+        "01": [
+          "A-clear"
+        ],
+        "10": [
+          "B-clear"
+        ],
+        "11": [
+          "A-clear",
+          "B-clear"
+        ]
+      },
+      "controllable": [
+        "A-clear",
+        "B-clear"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 2,
+      "edges": {
+        "hi": 16,
+        "lo": 16
+      },
+      "excluded_initial": [],
+      "goals": {},
+      "groups": {
+        "00": [],
+        "01": [],
+        "10": [],
+        "11": []
+      },
+      "independent_exhaustive": {
+        "feasible": 34,
+        "policies_and_regions": 625
+      },
+      "initial": {
+        "hi": [
+          "11"
+        ],
+        "lo": [
+          "11"
+        ]
+      },
+      "model_binding": "cf4d2cc8d0daf24e36b78d4533741cee21585b937b6e4848ec7c34ab770e658a",
+      "reachable_from_retained_initial": [
+        "01",
+        "10",
+        "11"
+      ],
+      "scope": {
+        "scope": "explicit action-preserving quotient; all may edges projected; lower edges require every represented state to realize same target block",
+        "source_model": "f606446ccfecd740a0a00e5ca54b0f3f4c1b892852f26ad2687f054ab53a3495"
+      },
+      "states": 4,
+      "stats": {
+        "enabled_control_pairs": 4,
+        "strict_removal_rounds": 1,
+        "winning_states": 3
+      },
+      "uncontrollable": [
+        "A-true",
+        "B-true"
+      ],
+      "winning": [
+        "01",
+        "10",
+        "11"
+      ]
+    },
+    "rust-uncertain-belief-coarse": {
+      "admitted_lower_initial": [],
+      "allowed": {},
+      "controllable": [
+        "A-clear",
+        "B-clear"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 64,
+        "lo": 0
+      },
+      "excluded_initial": [
+        "[\"001100\",\"110000\"]"
+      ],
+      "goals": {},
+      "groups": {
+        "[\"000000\",\"001100\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"000000\",\"110000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"000000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"001000\",\"001100\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"001000\",\"111000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"001000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"001100\",\"110000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"001100\",\"111000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"100000\",\"101100\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"100000\",\"110000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"100000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"101000\",\"101100\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"101000\",\"111000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"101000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"101100\",\"110000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"101100\",\"111000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ]
+      },
+      "initial": {
+        "hi": [
+          "[\"001100\",\"110000\"]"
+        ],
+        "lo": []
+      },
+      "model_binding": "ca13b936d7a583ad5a62c1e77500ed2bafbb3ad6a52fcb7ba04916266f97bde8",
+      "reachable_from_retained_initial": [],
+      "scope": {
+        "scope": "observed event-label and target observation; reachable upper belief graph; no lower path claimed informationally",
+        "source_model": "f606446ccfecd740a0a00e5ca54b0f3f4c1b892852f26ad2687f054ab53a3495"
+      },
+      "states": 16,
+      "stats": {
+        "enabled_control_pairs": 0,
+        "strict_removal_rounds": 2,
+        "winning_states": 0
+      },
+      "uncontrollable": [
+        "A-true",
+        "B-true"
+      ],
+      "winning": []
+    },
+    "rust-uncertain-belief-refined": {
+      "admitted_lower_initial": [],
+      "allowed": {
+        "[\"001100\"]": [
+          "A-clear"
+        ],
+        "[\"101100\"]": [
+          "A-clear"
+        ],
+        "[\"110000\"]": [
+          "B-clear"
+        ],
+        "[\"111000\"]": [
+          "B-clear"
+        ]
+      },
+      "controllable": [
+        "A-clear",
+        "B-clear"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 4,
+      "edges": {
+        "hi": 32,
+        "lo": 0
+      },
+      "excluded_initial": [],
+      "goals": {},
+      "groups": {
+        "[\"000000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"001000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"001100\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"100000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"101000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"101100\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"110000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ],
+        "[\"111000\"]": [
+          [
+            "A-clear",
+            "B-clear"
+          ]
+        ]
+      },
+      "initial": {
+        "hi": [
+          "[\"001100\"]",
+          "[\"110000\"]"
+        ],
+        "lo": []
+      },
+      "model_binding": "50c0d758bc9f74ccd6e50a973222ffcb12791a960b80e575e097b80550b56c44",
+      "reachable_from_retained_initial": [
+        "[\"001100\"]",
+        "[\"101100\"]",
+        "[\"110000\"]",
+        "[\"111000\"]"
+      ],
+      "scope": {
+        "scope": "observed event-label and target observation; reachable upper belief graph; no lower path claimed informationally",
+        "source_model": "f606446ccfecd740a0a00e5ca54b0f3f4c1b892852f26ad2687f054ab53a3495"
+      },
+      "states": 8,
+      "stats": {
+        "enabled_control_pairs": 4,
+        "strict_removal_rounds": 1,
+        "winning_states": 4
+      },
+      "uncontrollable": [
+        "A-true",
+        "B-true"
+      ],
+      "winning": [
+        "[\"001100\"]",
+        "[\"101100\"]",
+        "[\"110000\"]",
+        "[\"111000\"]"
+      ]
+    },
+    "storybook-optional-delivery": {
+      "admitted_lower_initial": [
+        "0:0"
+      ],
+      "allowed": {
+        "0:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "0:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "0:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "10:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "10:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "10:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "11:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "11:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "11:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "12:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "12:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "12:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "13:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "13:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "13:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "14:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "14:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "14:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "15:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "15:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "15:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "16:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "16:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "16:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "17:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "17:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "17:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "18:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "18:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "18:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "19:0": [],
+        "19:3": [],
+        "19:4": [],
+        "1:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "1:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "1:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "21:0": [],
+        "21:3": [],
+        "21:4": [],
+        "2:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "2:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "2:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "3:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "3:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "3:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "4:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "4:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "4:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "5:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "5:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "5:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "6:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "6:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "6:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "7:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "7:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "7:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "8:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "8:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "8:4": [
+          "deliver3",
+          "deliver4"
+        ],
+        "9:0": [
+          "deliver3",
+          "deliver4"
+        ],
+        "9:3": [
+          "deliver3",
+          "deliver4"
+        ],
+        "9:4": [
+          "deliver3",
+          "deliver4"
+        ]
+      },
+      "controllable": [
+        "deliver3",
+        "deliver4"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 6,
+      "edges": {
+        "hi": 129,
+        "lo": 126
+      },
+      "excluded_initial": [],
+      "goals": {},
+      "groups": {},
+      "initial": {
+        "hi": [
+          "0:0"
+        ],
+        "lo": [
+          "0:0"
+        ]
+      },
+      "maximum_reachable_known_calls": 19,
+      "model_binding": "abaac69700da6f2037fcac40bc2d02d5d0d0794b9e9e9acc60ae44dbb70d7680",
+      "reachable_from_retained_initial": [
+        "0:0",
+        "10:3",
+        "10:4",
+        "11:3",
+        "11:4",
+        "12:3",
+        "12:4",
+        "13:3",
+        "13:4",
+        "14:3",
+        "14:4",
+        "15:3",
+        "15:4",
+        "16:3",
+        "16:4",
+        "17:3",
+        "17:4",
+        "18:3",
+        "18:4",
+        "19:3",
+        "19:4",
+        "1:3",
+        "1:4",
+        "2:3",
+        "2:4",
+        "3:3",
+        "3:4",
+        "4:3",
+        "4:4",
+        "5:3",
+        "5:4",
+        "6:3",
+        "6:4",
+        "7:3",
+        "7:4",
+        "8:3",
+        "8:4",
+        "9:3",
+        "9:4"
+      ],
+      "scope": {
+        "case": "first20 known guarded deliveries, upper-only unqualified writer after N",
+        "control_contract": "known delivery scheduling assumed controllable; unknown writer uncontrollable and not actual observed event; finite horizon counts admitted steps, no wall clock",
+        "prior": "4d389af18d0987e68e6501cf675e599744fab8a0f6212c6d1da78b29864463d0",
+        "source": {
+          "N": 20,
+          "actual_sources": "source-proved known callbacks; external effect upper-only controlled boundary, not product event",
+          "baseline": "logical guard/reference safety property coloring plus step index known by bounded driver; no inference of source after N",
+          "case": "storybook-known-deliveries-then-unqualified-tail",
+          "condition": "first N calls from matched-workspace guarded callbacks d3/d4, state frame same owner and plain data; at N allow an explicitly modeled unqualified external effect",
+          "frame_source": "fce0f71431d57cc11aba48decb5cc47f00f1683038e2e9ddb6b3bc38056c6b84"
+        }
+      },
+      "states": 67,
+      "stats": {
+        "enabled_control_pairs": 114,
+        "strict_removal_rounds": 2,
+        "winning_states": 63
+      },
+      "uncontrollable": [
+        "external"
+      ],
+      "winning": [
+        "0:0",
+        "0:3",
+        "0:4",
+        "10:0",
+        "10:3",
+        "10:4",
+        "11:0",
+        "11:3",
+        "11:4",
+        "12:0",
+        "12:3",
+        "12:4",
+        "13:0",
+        "13:3",
+        "13:4",
+        "14:0",
+        "14:3",
+        "14:4",
+        "15:0",
+        "15:3",
+        "15:4",
+        "16:0",
+        "16:3",
+        "16:4",
+        "17:0",
+        "17:3",
+        "17:4",
+        "18:0",
+        "18:3",
+        "18:4",
+        "19:0",
+        "19:3",
+        "19:4",
+        "1:0",
+        "1:3",
+        "1:4",
+        "21:0",
+        "21:3",
+        "21:4",
+        "2:0",
+        "2:3",
+        "2:4",
+        "3:0",
+        "3:3",
+        "3:4",
+        "4:0",
+        "4:3",
+        "4:4",
+        "5:0",
+        "5:3",
+        "5:4",
+        "6:0",
+        "6:3",
+        "6:4",
+        "7:0",
+        "7:3",
+        "7:4",
+        "8:0",
+        "8:3",
+        "8:4",
+        "9:0",
+        "9:3",
+        "9:4"
+      ]
+    },
+    "storybook-required-delivery": {
+      "admitted_lower_initial": [],
+      "allowed": {
+        "21:0": [],
+        "21:3": [],
+        "21:4": []
+      },
+      "controllable": [
+        "deliver3",
+        "deliver4"
+      ],
+      "disabled_control_pairs_in_fixed_winning_region": 0,
+      "edges": {
+        "hi": 129,
+        "lo": 126
+      },
+      "excluded_initial": [
+        "0:0"
+      ],
+      "finite_readout": {
+        "H20_initial_allowed": [
+          "deliver3",
+          "deliver4"
+        ],
+        "H21_initial_allowed": null,
+        "independent_finite_policy_trials": 5355,
+        "safe_initial_horizons": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "goals": {},
+      "groups": {
+        "0:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "0:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "0:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "10:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "10:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "10:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "11:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "11:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "11:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "12:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "12:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "12:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "13:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "13:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "13:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "14:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "14:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "14:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "15:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "15:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "15:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "16:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "16:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "16:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "17:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "17:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "17:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "18:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "18:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "18:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "19:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "19:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "19:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "1:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "1:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "1:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "2:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "2:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "2:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "3:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "3:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "3:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "4:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "4:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "4:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "5:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "5:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "5:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "6:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "6:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "6:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "7:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "7:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "7:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "8:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "8:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "8:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "9:0": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "9:3": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ],
+        "9:4": [
+          [
+            "deliver3",
+            "deliver4"
+          ]
+        ]
+      },
+      "initial": {
+        "hi": [
+          "0:0"
+        ],
+        "lo": [
+          "0:0"
+        ]
+      },
+      "model_binding": "f92d942dc5913142211ee97fd1751aed0471a36f2642876d382f339f92c6cfcf",
+      "reachable_from_retained_initial": [],
+      "scope": {
+        "case": "first20 known guarded deliveries, upper-only unqualified writer after N",
+        "control_contract": "known delivery scheduling assumed controllable; unknown writer uncontrollable and not actual observed event; finite horizon counts admitted steps, no wall clock",
+        "prior": "4d389af18d0987e68e6501cf675e599744fab8a0f6212c6d1da78b29864463d0",
+        "source": {
+          "N": 20,
+          "actual_sources": "source-proved known callbacks; external effect upper-only controlled boundary, not product event",
+          "baseline": "logical guard/reference safety property coloring plus step index known by bounded driver; no inference of source after N",
+          "case": "storybook-known-deliveries-then-unqualified-tail",
+          "condition": "first N calls from matched-workspace guarded callbacks d3/d4, state frame same owner and plain data; at N allow an explicitly modeled unqualified external effect",
+          "frame_source": "fce0f71431d57cc11aba48decb5cc47f00f1683038e2e9ddb6b3bc38056c6b84"
+        }
+      },
+      "states": 67,
+      "stats": {
+        "enabled_control_pairs": 0,
+        "strict_removal_rounds": 22,
+        "winning_states": 3
+      },
+      "uncontrollable": [
+        "external"
+      ],
+      "winning": [
+        "21:0",
+        "21:3",
+        "21:4"
+      ]
+    }
+  },
+  "counterexamples": {
+    "coaccess-not-liveness": {
+      "coaccess": true,
+      "guaranteed_eventual_goal": false,
+      "infinite_admitted_env_wait": [
+        "wait",
+        "wait",
+        "\u2026"
+      ],
+      "known_lower_go_path": [
+        "go"
+      ]
+    },
+    "edge-vs-action": {
+      "new": "upper contraction to eliminate bad outcome would require new true source evidence; deleting bad edge artificially is not an admissible supervisor action",
+      "new_initial_excluded": [],
+      "old": "a includes lower-good and upper-bad outcomes; gate cannot choose outcomes",
+      "old_initial_excluded": [
+        "s"
+      ]
+    },
+    "existential-lower-lift": {
+      "correct": "b lacks lower go, so common abstract go not qualified",
+      "forged": "existential lower from a treated as common; abstract appears feasible, concrete lift fails"
+    },
+    "exponential-belief-width": [
+      {
+        "concrete_states": 1,
+        "reachable_beliefs": 1,
+        "upper_edges": 0
+      },
+      {
+        "concrete_states": 2,
+        "reachable_beliefs": 3,
+        "upper_edges": 4
+      },
+      {
+        "concrete_states": 3,
+        "reachable_beliefs": 7,
+        "upper_edges": 18
+      },
+      {
+        "concrete_states": 4,
+        "reachable_beliefs": 15,
+        "upper_edges": 56
+      },
+      {
+        "concrete_states": 5,
+        "reachable_beliefs": 31,
+        "upper_edges": 150
+      },
+      {
+        "concrete_states": 6,
+        "reachable_beliefs": 63,
+        "upper_edges": 372
+      },
+      {
+        "concrete_states": 7,
+        "reachable_beliefs": 127,
+        "upper_edges": 882
+      }
+    ],
+    "initial-vs-every-state-choice": {
+      "initial_each_separately_reachable": true,
+      "persistent_every_state_both_feasible": false,
+      "reason": "after clearing one owner no source action restores its active flags; existence of both alternative initial choices not eventual ability to reach both from all retained states"
+    },
+    "paint-control-boundary": {
+      "meaning": "same historical concrete bad path; ability to intercept application is a new semantic mechanism, not automatically available because verifier sees separate edges. Without it, necessary capture action cannot be safely offered."
+    }
+  },
+  "finite_action_subset_trials": 6531,
+  "method": "maximal permissive action supervisor under declared controllability; upper safety and qualified lower obligations",
+  "negative_checks": 5,
+  "predecessor_manifest_sha256": "3c832272af906f72432116798d395a973049fa8f6a8bc0ba89dafa6810b63f63",
+  "random_checks": {
+    "feasible": 334,
+    "finite_policy_trials": 1176,
+    "graphs": 48,
+    "policies_and_regions": 2980
+  },
+  "scope": "source-pinned finite slices; control seams and wrappers proposed as explicit implementability contracts; no application execution or source patch",
+  "total_exhaustive_policy_region_trials": 5256
+}

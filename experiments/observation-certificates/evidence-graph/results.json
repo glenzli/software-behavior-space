@@ -1,0 +1,1506 @@
+{
+  "diagnostic_cover": {
+    "candidate_detecting_cases": 19,
+    "distinct_masks": 4,
+    "equivalent_refactor_same_all_native_rows": true,
+    "known_behavior_changing_variants": [
+      "offset_drop",
+      "edit_fallback",
+      "send_no_guard",
+      "ui_no_version"
+    ],
+    "minimum_mask_sets": [
+      [
+        [
+          "offset_drop",
+          "edit_fallback"
+        ],
+        [
+          "send_no_guard"
+        ],
+        [
+          "ui_no_version"
+        ]
+      ]
+    ],
+    "minimum_probe_invocations": 3,
+    "representative_probes": [
+      {
+        "case": "edits:merge-delete",
+        "detects": [
+          "offset_drop",
+          "edit_fallback"
+        ]
+      },
+      {
+        "case": "sends:changed-selection",
+        "detects": [
+          "send_no_guard"
+        ]
+      },
+      {
+        "case": "ui:version",
+        "detects": [
+          "ui_no_version"
+        ]
+      }
+    ]
+  },
+  "independent_utf16_utf8_range_model_pairs": 645,
+  "merge_witnesses": [
+    {
+      "boundary_merges": 1,
+      "editor": "\n\n",
+      "id": "merge-delete",
+      "raw": "\r\n",
+      "selection": {
+        "from": 0,
+        "to": 3
+      }
+    },
+    {
+      "boundary_merges": 1,
+      "editor": "A\nB\n\nC",
+      "id": "merge-untouched-CRLF",
+      "raw": "A\r\nB\r\nC",
+      "selection": {
+        "from": 0,
+        "to": 8
+      }
+    }
+  ],
+  "native_counts": {
+    "actual": {
+      "edits": 10,
+      "maps": 86,
+      "sends": 4,
+      "ui": 4
+    },
+    "edit_fallback": {
+      "edits": 10,
+      "maps": 86,
+      "sends": 4,
+      "ui": 4
+    },
+    "offset_drop": {
+      "edits": 10,
+      "maps": 86,
+      "sends": 4,
+      "ui": 4
+    },
+    "offset_refactor": {
+      "edits": 10,
+      "maps": 86,
+      "sends": 4,
+      "ui": 4
+    },
+    "send_no_guard": {
+      "edits": 10,
+      "maps": 86,
+      "sends": 4,
+      "ui": 4
+    },
+    "ui_no_version": {
+      "edits": 10,
+      "maps": 86,
+      "sends": 4,
+      "ui": 4
+    }
+  },
+  "native_table_sha256": "e7a492a84151137705cf125a2563902bba28f24e3a14b07cc9ccdce7f1a9309b",
+  "pins": {
+    "api": "b342a36c3a45719f99da3dbc495b639adcc96fa26c3ad10535eafacb8f3aa75d",
+    "assistant": "068e33ae14348c30d8c949a7ac93675d42fbcf1fe2a10eafeac7d30bfd2a64bd",
+    "conversation": "45d549fa5177bfc65e291c10f3717f916a2f28044ebc7c70a1c4b58a4247a349",
+    "draft": "0eeeb61eb9a411c79002895afdd7dbd7e8d03bc9656aee1a107457504e54080a",
+    "evidence": "905149221e47faada9a11eda81bd7f228f7f27b8a7dae5f31cd9607605962873",
+    "prior_rust_lexer": "53803d49b2743d8e7c2725a4a0bbf79c3e31ead46a55adca8c821a1d1a061f82",
+    "scriptText": "0d8d1a50e9b2f7bded132cc1344b2b895e6df5c192e759fc79c4af8dca8b5564",
+    "store": "23172bfd0c85076798e1facdbdde570e731156b6c53a841543c832f45b8bb0af",
+    "types": "289680c0b2d79806b93ecbaf7e2717b07a41d2b564bb894d7a450fa6c7d61d53",
+    "typescript": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+    "useProject": "6b3b5196e2248ffc635c587a5e8c47cc3776aaed2e57ef9a4096ccd6ce647be3",
+    "workspace": "d60019d92083a9c551f5c524eb617da86fec8ad6483319864c31a6d8f122622b"
+  },
+  "planner": {
+    "cost_unit": "one source-qualification group or one named fixture probe invocation; not empirical runtime; finite diagnostics cannot fulfill universal claim",
+    "planning_outputs_not_earned_receipts": true,
+    "registered_baseline_receipts": 26,
+    "rule_count": 31,
+    "scenarios": {
+      "actual": {
+        "automatic_rebound_receipts": 0,
+        "changed_diagnostic_values": [],
+        "changed_source_fragments": [],
+        "current_claims": [
+          "apply_no_merge",
+          "capture_exact",
+          "capture_syntax",
+          "diag_capture",
+          "diag_edit",
+          "diag_map",
+          "diag_send",
+          "diag_ui",
+          "ending",
+          "lock",
+          "map",
+          "normalize",
+          "pin",
+          "proposal",
+          "raw_frame",
+          "remote",
+          "replacement",
+          "resolve",
+          "selected_no_merge",
+          "splice",
+          "stale_commit",
+          "sync_no_merge",
+          "ui",
+          "utf",
+          "wire"
+        ],
+        "plans": {
+          "diagnostics": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "finite_mapping_capture_pair": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "full_production": {
+            "candidate_groups": [],
+            "cost": null,
+            "groups": []
+          },
+          "mapping_and_capture": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "raw_frame_and_selected": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "selected_all": {
+            "candidate_groups": [],
+            "cost": null,
+            "groups": []
+          },
+          "selected_conditional": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "stale_guard": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "ui_advisory": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          }
+        },
+        "retained_registered_receipts": 26,
+        "retired_claims": [],
+        "retired_registered_receipts": 0
+      },
+      "edit_fallback": {
+        "automatic_rebound_receipts": 0,
+        "changed_diagnostic_values": [
+          "diag_edit_value"
+        ],
+        "changed_source_fragments": [
+          "edit_branch"
+        ],
+        "current_claims": [
+          "capture_exact",
+          "capture_syntax",
+          "diag_capture",
+          "diag_map",
+          "diag_send",
+          "diag_ui",
+          "ending",
+          "lock",
+          "map",
+          "normalize",
+          "pin",
+          "proposal",
+          "remote",
+          "replacement",
+          "resolve",
+          "stale_commit",
+          "ui",
+          "utf",
+          "wire"
+        ],
+        "plans": {
+          "diagnostics": {
+            "candidate_groups": [
+              "probe_merge"
+            ],
+            "cost": 1,
+            "groups": [
+              [
+                "probe_merge"
+              ]
+            ]
+          },
+          "finite_mapping_capture_pair": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "full_production": {
+            "candidate_groups": [
+              "qualify_all_sync"
+            ],
+            "cost": null,
+            "groups": []
+          },
+          "mapping_and_capture": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "raw_frame_and_selected": {
+            "candidate_groups": [
+              "qualify_all_sync"
+            ],
+            "cost": null,
+            "groups": []
+          },
+          "selected_all": {
+            "candidate_groups": [
+              "qualify_all_sync"
+            ],
+            "cost": 1,
+            "groups": [
+              [
+                "qualify_all_sync"
+              ]
+            ]
+          },
+          "selected_conditional": {
+            "candidate_groups": [
+              "qualify_all_sync"
+            ],
+            "cost": 1,
+            "groups": [
+              [
+                "qualify_all_sync"
+              ]
+            ]
+          },
+          "stale_guard": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "ui_advisory": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          }
+        },
+        "retained_registered_receipts": 20,
+        "retired_claims": [
+          "apply_no_merge",
+          "diag_edit",
+          "raw_frame",
+          "selected_no_merge",
+          "splice",
+          "sync_no_merge"
+        ],
+        "retired_registered_receipts": 6
+      },
+      "offset_drop": {
+        "automatic_rebound_receipts": 0,
+        "changed_diagnostic_values": [
+          "diag_capture_value",
+          "diag_edit_value",
+          "diag_map_value"
+        ],
+        "changed_source_fragments": [
+          "offset"
+        ],
+        "current_claims": [
+          "capture_syntax",
+          "diag_send",
+          "diag_ui",
+          "ending",
+          "lock",
+          "normalize",
+          "pin",
+          "proposal",
+          "remote",
+          "replacement",
+          "resolve",
+          "splice",
+          "stale_commit",
+          "ui",
+          "utf",
+          "wire"
+        ],
+        "plans": {
+          "diagnostics": {
+            "candidate_groups": [
+              "probe_merge",
+              "probe_offset",
+              "probe_select_only"
+            ],
+            "cost": 2,
+            "groups": [
+              [
+                "probe_merge",
+                "probe_select_only"
+              ]
+            ]
+          },
+          "finite_mapping_capture_pair": {
+            "candidate_groups": [
+              "probe_offset",
+              "probe_select_only"
+            ],
+            "cost": 1,
+            "groups": [
+              [
+                "probe_select_only"
+              ]
+            ]
+          },
+          "full_production": {
+            "candidate_groups": [],
+            "cost": null,
+            "groups": []
+          },
+          "mapping_and_capture": {
+            "candidate_groups": [
+              "probe_offset",
+              "probe_select_only"
+            ],
+            "cost": null,
+            "groups": []
+          },
+          "raw_frame_and_selected": {
+            "candidate_groups": [],
+            "cost": null,
+            "groups": []
+          },
+          "selected_all": {
+            "candidate_groups": [],
+            "cost": null,
+            "groups": []
+          },
+          "selected_conditional": {
+            "candidate_groups": [],
+            "cost": null,
+            "groups": []
+          },
+          "stale_guard": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "ui_advisory": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          }
+        },
+        "retained_registered_receipts": 16,
+        "retired_claims": [
+          "apply_no_merge",
+          "capture_exact",
+          "diag_capture",
+          "diag_edit",
+          "diag_map",
+          "map",
+          "raw_frame",
+          "selected_no_merge",
+          "sync_no_merge"
+        ],
+        "retired_registered_receipts": 10
+      },
+      "offset_refactor": {
+        "automatic_rebound_receipts": 0,
+        "changed_diagnostic_values": [],
+        "changed_source_fragments": [
+          "offset"
+        ],
+        "current_claims": [
+          "capture_syntax",
+          "diag_send",
+          "diag_ui",
+          "ending",
+          "lock",
+          "normalize",
+          "pin",
+          "proposal",
+          "remote",
+          "replacement",
+          "resolve",
+          "splice",
+          "stale_commit",
+          "ui",
+          "utf",
+          "wire"
+        ],
+        "plans": {
+          "diagnostics": {
+            "candidate_groups": [
+              "probe_merge",
+              "probe_offset",
+              "probe_select_only"
+            ],
+            "cost": 2,
+            "groups": [
+              [
+                "probe_merge",
+                "probe_select_only"
+              ]
+            ]
+          },
+          "finite_mapping_capture_pair": {
+            "candidate_groups": [
+              "probe_offset",
+              "probe_select_only"
+            ],
+            "cost": 1,
+            "groups": [
+              [
+                "probe_select_only"
+              ]
+            ]
+          },
+          "full_production": {
+            "candidate_groups": [
+              "qualify_map"
+            ],
+            "cost": null,
+            "groups": []
+          },
+          "mapping_and_capture": {
+            "candidate_groups": [
+              "probe_offset",
+              "probe_select_only",
+              "qualify_map"
+            ],
+            "cost": 2,
+            "groups": [
+              [
+                "probe_select_only",
+                "qualify_map"
+              ]
+            ]
+          },
+          "raw_frame_and_selected": {
+            "candidate_groups": [
+              "qualify_map"
+            ],
+            "cost": 1,
+            "groups": [
+              [
+                "qualify_map"
+              ]
+            ]
+          },
+          "selected_all": {
+            "candidate_groups": [
+              "qualify_map"
+            ],
+            "cost": null,
+            "groups": []
+          },
+          "selected_conditional": {
+            "candidate_groups": [
+              "qualify_map"
+            ],
+            "cost": 1,
+            "groups": [
+              [
+                "qualify_map"
+              ]
+            ]
+          },
+          "stale_guard": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "ui_advisory": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          }
+        },
+        "retained_registered_receipts": 16,
+        "retired_claims": [
+          "apply_no_merge",
+          "capture_exact",
+          "diag_capture",
+          "diag_edit",
+          "diag_map",
+          "map",
+          "raw_frame",
+          "selected_no_merge",
+          "sync_no_merge"
+        ],
+        "retired_registered_receipts": 10
+      },
+      "send_no_guard": {
+        "automatic_rebound_receipts": 0,
+        "changed_diagnostic_values": [
+          "diag_send_value"
+        ],
+        "changed_source_fragments": [
+          "send_body",
+          "send_pin"
+        ],
+        "current_claims": [
+          "capture_exact",
+          "capture_syntax",
+          "diag_capture",
+          "diag_edit",
+          "diag_map",
+          "diag_ui",
+          "ending",
+          "lock",
+          "map",
+          "normalize",
+          "proposal",
+          "raw_frame",
+          "remote",
+          "replacement",
+          "resolve",
+          "splice",
+          "stale_commit",
+          "sync_no_merge",
+          "ui",
+          "utf",
+          "wire"
+        ],
+        "plans": {
+          "diagnostics": {
+            "candidate_groups": [
+              "probe_changed_saved"
+            ],
+            "cost": 1,
+            "groups": [
+              [
+                "probe_changed_saved"
+              ]
+            ]
+          },
+          "finite_mapping_capture_pair": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "full_production": {
+            "candidate_groups": [],
+            "cost": null,
+            "groups": []
+          },
+          "mapping_and_capture": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "raw_frame_and_selected": {
+            "candidate_groups": [],
+            "cost": null,
+            "groups": []
+          },
+          "selected_all": {
+            "candidate_groups": [],
+            "cost": null,
+            "groups": []
+          },
+          "selected_conditional": {
+            "candidate_groups": [],
+            "cost": null,
+            "groups": []
+          },
+          "stale_guard": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "ui_advisory": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          }
+        },
+        "retained_registered_receipts": 22,
+        "retired_claims": [
+          "apply_no_merge",
+          "diag_send",
+          "pin",
+          "selected_no_merge"
+        ],
+        "retired_registered_receipts": 4
+      },
+      "ui_no_version": {
+        "automatic_rebound_receipts": 0,
+        "changed_diagnostic_values": [
+          "diag_ui_value"
+        ],
+        "changed_source_fragments": [
+          "ui_current"
+        ],
+        "current_claims": [
+          "apply_no_merge",
+          "capture_exact",
+          "capture_syntax",
+          "diag_capture",
+          "diag_edit",
+          "diag_map",
+          "diag_send",
+          "ending",
+          "lock",
+          "map",
+          "normalize",
+          "pin",
+          "proposal",
+          "raw_frame",
+          "remote",
+          "replacement",
+          "resolve",
+          "selected_no_merge",
+          "splice",
+          "stale_commit",
+          "sync_no_merge",
+          "utf",
+          "wire"
+        ],
+        "plans": {
+          "diagnostics": {
+            "candidate_groups": [
+              "probe_ui_version"
+            ],
+            "cost": 1,
+            "groups": [
+              [
+                "probe_ui_version"
+              ]
+            ]
+          },
+          "finite_mapping_capture_pair": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "full_production": {
+            "candidate_groups": [],
+            "cost": null,
+            "groups": []
+          },
+          "mapping_and_capture": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "raw_frame_and_selected": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "selected_all": {
+            "candidate_groups": [],
+            "cost": null,
+            "groups": []
+          },
+          "selected_conditional": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "stale_guard": {
+            "candidate_groups": [],
+            "cost": 0,
+            "groups": [
+              []
+            ]
+          },
+          "ui_advisory": {
+            "candidate_groups": [],
+            "cost": null,
+            "groups": []
+          }
+        },
+        "retained_registered_receipts": 24,
+        "retired_claims": [
+          "diag_ui",
+          "ui"
+        ],
+        "retired_registered_receipts": 2
+      }
+    },
+    "scope_forgery_rejected": true,
+    "targets": {
+      "diagnostics": [
+        "diag_map",
+        "diag_capture",
+        "diag_edit",
+        "diag_send",
+        "diag_ui"
+      ],
+      "finite_mapping_capture_pair": [
+        "diag_map",
+        "diag_capture"
+      ],
+      "full_production": [
+        "production"
+      ],
+      "mapping_and_capture": [
+        "map",
+        "diag_map",
+        "diag_capture"
+      ],
+      "raw_frame_and_selected": [
+        "raw_frame",
+        "apply_no_merge"
+      ],
+      "selected_all": [
+        "apply_all"
+      ],
+      "selected_conditional": [
+        "apply_no_merge"
+      ],
+      "stale_guard": [
+        "stale_commit"
+      ],
+      "ui_advisory": [
+        "ui"
+      ]
+    },
+    "typed_claim_count": 34
+  },
+  "rust_source": {
+    "byte_offset": {
+      "line": 51,
+      "semantic_key": "92a310e017123a2db02073425b9b41f410b4e76b55f885739a54fc6aec7c9c0a",
+      "source_sha256": "c6aa56a72253703c7e0239c35a801c3f462c174c73bf59794307049e91f613eb"
+    },
+    "chat_version": {
+      "line": 204,
+      "semantic_key": "d9b311c2c4154c9c30c5a21e9a81279ce0bd13f0ca4245c2aee3530170a77c28",
+      "source_sha256": "b6b65bf1847ab13075a45c0c1e53bdfde00a006ff4fc585ee9e45906d3a985c4"
+    },
+    "draft_new": {
+      "line": 216,
+      "semantic_key": "4453d7b0b006fc6cd62fd24624b257896cb499c83497b97bd93c73e154c8b79a",
+      "source_sha256": "94a0b4afc5e04186a4401516dd0a978dbf01259f92fa0686876dd57affe7a293"
+    },
+    "lock": {
+      "line": 203,
+      "semantic_key": "f78fbaec84c00feb65cd60f9384d24ee2034fb27961d22990a77b02a20980cb7",
+      "source_sha256": "968c33ed4a68d30eee465fa354706c3e1861fe4229e0563be5035edc73974806"
+    },
+    "project_id": {
+      "line": 116,
+      "semantic_key": "58c85eff3999f3b58cda67dd7774f74e1be6aeead408d05a0b2ce22cc69a0b11",
+      "source_sha256": "b3335d60e2bacdbb27e7a4e052ba14cad0dc9312d49d19eea1443c3be3ae53f7"
+    },
+    "proposal_base": {
+      "line": 512,
+      "semantic_key": "240e8581c5dc9103556712ae0cdacfa2e13c9b798320a988240465cb19912396",
+      "source_sha256": "116782a9da32e5b60347eb6492694a5fbb8e7981deae5b675a2bf4d0d74b5df6"
+    },
+    "replace_commit": {
+      "line": 452,
+      "semantic_key": "3301cccf1d5f13fb77f0c18ab98be1c91ed3dc29ff99e582ba084da87cc61824",
+      "source_sha256": "1d5fa24c73697792c9678ff4b3fcc14fb57485226afa694b311bd02d780e01b8"
+    },
+    "replace_prefix": {
+      "line": 308,
+      "semantic_key": "e58bc7eb2a0906c3fb2bd723a14a8444d4e13ef4c14eec0a904580d5eee33ebf",
+      "source_sha256": "df593c826aa455bb572b51b5b6975d405ffd6e8da50b9372d37fe1c0df57c306"
+    },
+    "resolve": {
+      "line": 382,
+      "semantic_key": "1ba655fc652fe7815280d77cea360379ddf521d408acb9212d6f0e2bb1c9d037",
+      "source_sha256": "1194b35fefc9b9b13b9c58031e80676da49331b4e7a936cd7843c0aad3d976f7"
+    },
+    "save": {
+      "line": 246,
+      "semantic_key": "e274da9e7ffcafba4ba6fcbd2c80112dd79f8966eb056339974e9350a7c8af50",
+      "source_sha256": "615ae119d7b6528e47012eea56fad0523b94d1d6a68491192e6ccd5ba949fb25"
+    },
+    "update": {
+      "line": 217,
+      "semantic_key": "14f1d77bb99149216b6f2d79feb164151dc96329fcdc12669d2a8a8c2f172628",
+      "source_sha256": "4730b4fc4f5a95eeb51b1ef6177e6a2ab01ce8587a377da31890d68654466391"
+    },
+    "write": {
+      "line": 231,
+      "semantic_key": "ed08ead59a42b74cf81dac05c74096e4f0d651dcc290453e11a8cca9a0cc0640",
+      "source_sha256": "f920dcb70c837c7e1b4071a0e6a926d0cb64bc2c575008294aeece94e6ebde3c"
+    }
+  },
+  "source_fragments": {
+    "actual": {
+      "api_chat": {
+        "kind": "FirstStatement",
+        "line": 22,
+        "semantic_key": "6859f67544cc54b9a2d741c292aaf5bd72499d23018bab627c0df146df60d9dd",
+        "source_sha256": "4e132d686196aeea1c9a231ae517d0ecda18b85889e657b44c9e4f7a344308ad"
+      },
+      "capture_branch": {
+        "kind": "IfStatement",
+        "line": 88,
+        "semantic_key": "f4a173372a224471d0ae840b8e696b547a245bc1b4a19ba29b5f511dbdf87875",
+        "source_sha256": "9c5d58dbbe0d982838b4d453898c8dec36e1a624b7e55915b136a412ce448b4f"
+      },
+      "edit_branch": {
+        "kind": "IfStatement",
+        "line": 76,
+        "semantic_key": "b1c088e97a5a4fb8ef6f0eaa8f68075d08d6fe35ae61b13e1a9afd3d46349812",
+        "source_sha256": "579262e91d2bf726c437ecbf8c7a769c5c932860fcc1328e607f378a67c84f23"
+      },
+      "ending": {
+        "kind": "FunctionDeclaration",
+        "line": 13,
+        "semantic_key": "18695df67e32d822bdc6673d1fb56c8967ebb3371c384784acd61adf5f5ff256",
+        "source_sha256": "2f76c7241dc347779e3681744abd7d780886d15ef22874f23805086daa4bac0f"
+      },
+      "flush_guard": {
+        "kind": "IfStatement",
+        "line": 97,
+        "semantic_key": "b3558c9a1fbb442b4424dbc2d8eb7367016bbd96f4a855d0dfc468047033cd16",
+        "source_sha256": "2cba5945f5259aab98b16a69ed1b98794303717542a2e124ebaa7f0a0b0040fa"
+      },
+      "flush_save": {
+        "kind": "CallExpression",
+        "line": 95,
+        "semantic_key": "41e5cd7c75912d15b1eeeb5fa33622977b6099cce940acdebe44f49e15bedc9e",
+        "source_sha256": "92bcb0a9a5c246632d7c7ac6e75c31136ab57e53a70e3159d1b2f09b030e556c"
+      },
+      "normalize": {
+        "kind": "FirstStatement",
+        "line": 3,
+        "semantic_key": "7748cd3d0304ed0f3cc44fd0cb525330d645c49d7eb67316796064e39d65f57e",
+        "source_sha256": "02c2ac739bfc4d341bbd54ec153ba5c7fb8775d8b65470a0648690778f706ef5"
+      },
+      "offset": {
+        "kind": "FunctionDeclaration",
+        "line": 5,
+        "semantic_key": "593b690ee6509dc66a8045b89ca83617ab8244e4480d8a6986163425752c1eea",
+        "source_sha256": "e97aaf79ca7d0adde40a8e3804dee4fafca6ebd4fca2abc3879c9c0e2b547087"
+      },
+      "same_document": {
+        "kind": "FunctionDeclaration",
+        "line": 205,
+        "semantic_key": "8438aa4ee0aa14af1488f166cec0495cab3f48ea6705e272ab67ea1527fb6b33",
+        "source_sha256": "7ec8228104b369e7c0030c119b165d4ec313eacc33862e39d0490cb942715923"
+      },
+      "send_body": {
+        "kind": "FunctionDeclaration",
+        "line": 109,
+        "semantic_key": "9b4f87179a79c0acf977f9cf412f62bb79d2cee937f1c772f194467017070b4c",
+        "source_sha256": "801e88471bdb8ca4c8afc425ccd0142df28164918a69c36e3ca92b359f3ae946"
+      },
+      "send_capture": {
+        "kind": "VariableDeclaration",
+        "line": 112,
+        "semantic_key": "1ce929cbd73415730cb3f8a9edfee973f2298b6ff48c477ac2455f4573af932f",
+        "source_sha256": "73cd431bd63eaa82ed9dd797a8a99bfb43d0c611d153daa4c44f4e19fb800213"
+      },
+      "send_flush": {
+        "kind": "VariableDeclaration",
+        "line": 118,
+        "semantic_key": "15098f70f8045ff310e2eb72cf25888ccf41299e063e1607f1af8033bd4168ea",
+        "source_sha256": "bd914f3b314bb89832f9d11ce61b7c7e27c1cb23fdab7b0662e464a19211e604"
+      },
+      "send_forward": {
+        "kind": "CallExpression",
+        "line": 120,
+        "semantic_key": "4138424363ef49db2c5e536da77e0a21759c991bf0fda8bf14eb23d0026dd04d",
+        "source_sha256": "76dc62eebbc970dc18fc5c37e50e4f4cdebfe5b18beb193c2a2c66fa7d9370e3"
+      },
+      "send_pin": {
+        "kind": "IfStatement",
+        "line": 119,
+        "semantic_key": "9d3358ece6543b9d402e7469f0fe3b49b4da7c7ba31ed27d41320e2783681321",
+        "source_sha256": "c818563e541ae481eccee894659675686e9d38fd0d2a8d7cf9ba52707bde3ebb"
+      },
+      "send_text": {
+        "kind": "VariableDeclaration",
+        "line": 113,
+        "semantic_key": "5d8b99fe84952fd4dc254d15642131dcde5f2c61775f6bd081c1eac89c3c64e2",
+        "source_sha256": "73753a5aad1d1dc0b81fcd09d8cb721e77dcd2be8eb0f02fadb49f3488742e93"
+      },
+      "ui_current": {
+        "kind": "FunctionDeclaration",
+        "line": 15,
+        "semantic_key": "b0e728a49d35f62aa08b1473c3872000a39ab41a731a45f1a063c28150dc0870",
+        "source_sha256": "4d604b8a84d67458afab3a6f4b6a8ff0a7de7b52bcd969e7399ae18bca188745"
+      }
+    },
+    "edit_fallback": {
+      "api_chat": {
+        "kind": "FirstStatement",
+        "line": 22,
+        "semantic_key": "6859f67544cc54b9a2d741c292aaf5bd72499d23018bab627c0df146df60d9dd",
+        "source_sha256": "4e132d686196aeea1c9a231ae517d0ecda18b85889e657b44c9e4f7a344308ad"
+      },
+      "capture_branch": {
+        "kind": "IfStatement",
+        "line": 88,
+        "semantic_key": "f4a173372a224471d0ae840b8e696b547a245bc1b4a19ba29b5f511dbdf87875",
+        "source_sha256": "9c5d58dbbe0d982838b4d453898c8dec36e1a624b7e55915b136a412ce448b4f"
+      },
+      "edit_branch": {
+        "kind": "IfStatement",
+        "line": 76,
+        "semantic_key": "b703807fbce18efd11a091fc814100f67a590dc22c0435d07bf074c8c5258c80",
+        "source_sha256": "64bb739264e8459c7ea633343405edb0bbb7318d9c00fb41adacba610a318291"
+      },
+      "ending": {
+        "kind": "FunctionDeclaration",
+        "line": 13,
+        "semantic_key": "18695df67e32d822bdc6673d1fb56c8967ebb3371c384784acd61adf5f5ff256",
+        "source_sha256": "2f76c7241dc347779e3681744abd7d780886d15ef22874f23805086daa4bac0f"
+      },
+      "flush_guard": {
+        "kind": "IfStatement",
+        "line": 97,
+        "semantic_key": "b3558c9a1fbb442b4424dbc2d8eb7367016bbd96f4a855d0dfc468047033cd16",
+        "source_sha256": "2cba5945f5259aab98b16a69ed1b98794303717542a2e124ebaa7f0a0b0040fa"
+      },
+      "flush_save": {
+        "kind": "CallExpression",
+        "line": 95,
+        "semantic_key": "41e5cd7c75912d15b1eeeb5fa33622977b6099cce940acdebe44f49e15bedc9e",
+        "source_sha256": "92bcb0a9a5c246632d7c7ac6e75c31136ab57e53a70e3159d1b2f09b030e556c"
+      },
+      "normalize": {
+        "kind": "FirstStatement",
+        "line": 3,
+        "semantic_key": "7748cd3d0304ed0f3cc44fd0cb525330d645c49d7eb67316796064e39d65f57e",
+        "source_sha256": "02c2ac739bfc4d341bbd54ec153ba5c7fb8775d8b65470a0648690778f706ef5"
+      },
+      "offset": {
+        "kind": "FunctionDeclaration",
+        "line": 5,
+        "semantic_key": "593b690ee6509dc66a8045b89ca83617ab8244e4480d8a6986163425752c1eea",
+        "source_sha256": "e97aaf79ca7d0adde40a8e3804dee4fafca6ebd4fca2abc3879c9c0e2b547087"
+      },
+      "same_document": {
+        "kind": "FunctionDeclaration",
+        "line": 205,
+        "semantic_key": "8438aa4ee0aa14af1488f166cec0495cab3f48ea6705e272ab67ea1527fb6b33",
+        "source_sha256": "7ec8228104b369e7c0030c119b165d4ec313eacc33862e39d0490cb942715923"
+      },
+      "send_body": {
+        "kind": "FunctionDeclaration",
+        "line": 109,
+        "semantic_key": "9b4f87179a79c0acf977f9cf412f62bb79d2cee937f1c772f194467017070b4c",
+        "source_sha256": "801e88471bdb8ca4c8afc425ccd0142df28164918a69c36e3ca92b359f3ae946"
+      },
+      "send_capture": {
+        "kind": "VariableDeclaration",
+        "line": 112,
+        "semantic_key": "1ce929cbd73415730cb3f8a9edfee973f2298b6ff48c477ac2455f4573af932f",
+        "source_sha256": "73cd431bd63eaa82ed9dd797a8a99bfb43d0c611d153daa4c44f4e19fb800213"
+      },
+      "send_flush": {
+        "kind": "VariableDeclaration",
+        "line": 118,
+        "semantic_key": "15098f70f8045ff310e2eb72cf25888ccf41299e063e1607f1af8033bd4168ea",
+        "source_sha256": "bd914f3b314bb89832f9d11ce61b7c7e27c1cb23fdab7b0662e464a19211e604"
+      },
+      "send_forward": {
+        "kind": "CallExpression",
+        "line": 120,
+        "semantic_key": "4138424363ef49db2c5e536da77e0a21759c991bf0fda8bf14eb23d0026dd04d",
+        "source_sha256": "76dc62eebbc970dc18fc5c37e50e4f4cdebfe5b18beb193c2a2c66fa7d9370e3"
+      },
+      "send_pin": {
+        "kind": "IfStatement",
+        "line": 119,
+        "semantic_key": "9d3358ece6543b9d402e7469f0fe3b49b4da7c7ba31ed27d41320e2783681321",
+        "source_sha256": "c818563e541ae481eccee894659675686e9d38fd0d2a8d7cf9ba52707bde3ebb"
+      },
+      "send_text": {
+        "kind": "VariableDeclaration",
+        "line": 113,
+        "semantic_key": "5d8b99fe84952fd4dc254d15642131dcde5f2c61775f6bd081c1eac89c3c64e2",
+        "source_sha256": "73753a5aad1d1dc0b81fcd09d8cb721e77dcd2be8eb0f02fadb49f3488742e93"
+      },
+      "ui_current": {
+        "kind": "FunctionDeclaration",
+        "line": 15,
+        "semantic_key": "b0e728a49d35f62aa08b1473c3872000a39ab41a731a45f1a063c28150dc0870",
+        "source_sha256": "4d604b8a84d67458afab3a6f4b6a8ff0a7de7b52bcd969e7399ae18bca188745"
+      }
+    },
+    "offset_drop": {
+      "api_chat": {
+        "kind": "FirstStatement",
+        "line": 22,
+        "semantic_key": "6859f67544cc54b9a2d741c292aaf5bd72499d23018bab627c0df146df60d9dd",
+        "source_sha256": "4e132d686196aeea1c9a231ae517d0ecda18b85889e657b44c9e4f7a344308ad"
+      },
+      "capture_branch": {
+        "kind": "IfStatement",
+        "line": 88,
+        "semantic_key": "f4a173372a224471d0ae840b8e696b547a245bc1b4a19ba29b5f511dbdf87875",
+        "source_sha256": "9c5d58dbbe0d982838b4d453898c8dec36e1a624b7e55915b136a412ce448b4f"
+      },
+      "edit_branch": {
+        "kind": "IfStatement",
+        "line": 76,
+        "semantic_key": "b1c088e97a5a4fb8ef6f0eaa8f68075d08d6fe35ae61b13e1a9afd3d46349812",
+        "source_sha256": "579262e91d2bf726c437ecbf8c7a769c5c932860fcc1328e607f378a67c84f23"
+      },
+      "ending": {
+        "kind": "FunctionDeclaration",
+        "line": 13,
+        "semantic_key": "18695df67e32d822bdc6673d1fb56c8967ebb3371c384784acd61adf5f5ff256",
+        "source_sha256": "2f76c7241dc347779e3681744abd7d780886d15ef22874f23805086daa4bac0f"
+      },
+      "flush_guard": {
+        "kind": "IfStatement",
+        "line": 97,
+        "semantic_key": "b3558c9a1fbb442b4424dbc2d8eb7367016bbd96f4a855d0dfc468047033cd16",
+        "source_sha256": "2cba5945f5259aab98b16a69ed1b98794303717542a2e124ebaa7f0a0b0040fa"
+      },
+      "flush_save": {
+        "kind": "CallExpression",
+        "line": 95,
+        "semantic_key": "41e5cd7c75912d15b1eeeb5fa33622977b6099cce940acdebe44f49e15bedc9e",
+        "source_sha256": "92bcb0a9a5c246632d7c7ac6e75c31136ab57e53a70e3159d1b2f09b030e556c"
+      },
+      "normalize": {
+        "kind": "FirstStatement",
+        "line": 3,
+        "semantic_key": "7748cd3d0304ed0f3cc44fd0cb525330d645c49d7eb67316796064e39d65f57e",
+        "source_sha256": "02c2ac739bfc4d341bbd54ec153ba5c7fb8775d8b65470a0648690778f706ef5"
+      },
+      "offset": {
+        "kind": "FunctionDeclaration",
+        "line": 5,
+        "semantic_key": "f05fbfc72fd2de5bcc62bbec37da95f6c4f9cc3bb9cbcddc22a97bed6730aa9c",
+        "source_sha256": "1b34a05fb468172edbdba84cc87761f401cf825eadf8b63a2bcbb60d255b2221"
+      },
+      "same_document": {
+        "kind": "FunctionDeclaration",
+        "line": 205,
+        "semantic_key": "8438aa4ee0aa14af1488f166cec0495cab3f48ea6705e272ab67ea1527fb6b33",
+        "source_sha256": "7ec8228104b369e7c0030c119b165d4ec313eacc33862e39d0490cb942715923"
+      },
+      "send_body": {
+        "kind": "FunctionDeclaration",
+        "line": 109,
+        "semantic_key": "9b4f87179a79c0acf977f9cf412f62bb79d2cee937f1c772f194467017070b4c",
+        "source_sha256": "801e88471bdb8ca4c8afc425ccd0142df28164918a69c36e3ca92b359f3ae946"
+      },
+      "send_capture": {
+        "kind": "VariableDeclaration",
+        "line": 112,
+        "semantic_key": "1ce929cbd73415730cb3f8a9edfee973f2298b6ff48c477ac2455f4573af932f",
+        "source_sha256": "73cd431bd63eaa82ed9dd797a8a99bfb43d0c611d153daa4c44f4e19fb800213"
+      },
+      "send_flush": {
+        "kind": "VariableDeclaration",
+        "line": 118,
+        "semantic_key": "15098f70f8045ff310e2eb72cf25888ccf41299e063e1607f1af8033bd4168ea",
+        "source_sha256": "bd914f3b314bb89832f9d11ce61b7c7e27c1cb23fdab7b0662e464a19211e604"
+      },
+      "send_forward": {
+        "kind": "CallExpression",
+        "line": 120,
+        "semantic_key": "4138424363ef49db2c5e536da77e0a21759c991bf0fda8bf14eb23d0026dd04d",
+        "source_sha256": "76dc62eebbc970dc18fc5c37e50e4f4cdebfe5b18beb193c2a2c66fa7d9370e3"
+      },
+      "send_pin": {
+        "kind": "IfStatement",
+        "line": 119,
+        "semantic_key": "9d3358ece6543b9d402e7469f0fe3b49b4da7c7ba31ed27d41320e2783681321",
+        "source_sha256": "c818563e541ae481eccee894659675686e9d38fd0d2a8d7cf9ba52707bde3ebb"
+      },
+      "send_text": {
+        "kind": "VariableDeclaration",
+        "line": 113,
+        "semantic_key": "5d8b99fe84952fd4dc254d15642131dcde5f2c61775f6bd081c1eac89c3c64e2",
+        "source_sha256": "73753a5aad1d1dc0b81fcd09d8cb721e77dcd2be8eb0f02fadb49f3488742e93"
+      },
+      "ui_current": {
+        "kind": "FunctionDeclaration",
+        "line": 15,
+        "semantic_key": "b0e728a49d35f62aa08b1473c3872000a39ab41a731a45f1a063c28150dc0870",
+        "source_sha256": "4d604b8a84d67458afab3a6f4b6a8ff0a7de7b52bcd969e7399ae18bca188745"
+      }
+    },
+    "offset_refactor": {
+      "api_chat": {
+        "kind": "FirstStatement",
+        "line": 22,
+        "semantic_key": "6859f67544cc54b9a2d741c292aaf5bd72499d23018bab627c0df146df60d9dd",
+        "source_sha256": "4e132d686196aeea1c9a231ae517d0ecda18b85889e657b44c9e4f7a344308ad"
+      },
+      "capture_branch": {
+        "kind": "IfStatement",
+        "line": 88,
+        "semantic_key": "f4a173372a224471d0ae840b8e696b547a245bc1b4a19ba29b5f511dbdf87875",
+        "source_sha256": "9c5d58dbbe0d982838b4d453898c8dec36e1a624b7e55915b136a412ce448b4f"
+      },
+      "edit_branch": {
+        "kind": "IfStatement",
+        "line": 76,
+        "semantic_key": "b1c088e97a5a4fb8ef6f0eaa8f68075d08d6fe35ae61b13e1a9afd3d46349812",
+        "source_sha256": "579262e91d2bf726c437ecbf8c7a769c5c932860fcc1328e607f378a67c84f23"
+      },
+      "ending": {
+        "kind": "FunctionDeclaration",
+        "line": 13,
+        "semantic_key": "18695df67e32d822bdc6673d1fb56c8967ebb3371c384784acd61adf5f5ff256",
+        "source_sha256": "2f76c7241dc347779e3681744abd7d780886d15ef22874f23805086daa4bac0f"
+      },
+      "flush_guard": {
+        "kind": "IfStatement",
+        "line": 97,
+        "semantic_key": "b3558c9a1fbb442b4424dbc2d8eb7367016bbd96f4a855d0dfc468047033cd16",
+        "source_sha256": "2cba5945f5259aab98b16a69ed1b98794303717542a2e124ebaa7f0a0b0040fa"
+      },
+      "flush_save": {
+        "kind": "CallExpression",
+        "line": 95,
+        "semantic_key": "41e5cd7c75912d15b1eeeb5fa33622977b6099cce940acdebe44f49e15bedc9e",
+        "source_sha256": "92bcb0a9a5c246632d7c7ac6e75c31136ab57e53a70e3159d1b2f09b030e556c"
+      },
+      "normalize": {
+        "kind": "FirstStatement",
+        "line": 3,
+        "semantic_key": "7748cd3d0304ed0f3cc44fd0cb525330d645c49d7eb67316796064e39d65f57e",
+        "source_sha256": "02c2ac739bfc4d341bbd54ec153ba5c7fb8775d8b65470a0648690778f706ef5"
+      },
+      "offset": {
+        "kind": "FunctionDeclaration",
+        "line": 5,
+        "semantic_key": "f47514d2c07a25763e77b7abf1b3a8109896cf004f4ba13ef1d1969d33bfadad",
+        "source_sha256": "a34a1393dd2b14e6243ebc8fe2f56e6c8eb75693be06e7c47c7ed3b75be3aee7"
+      },
+      "same_document": {
+        "kind": "FunctionDeclaration",
+        "line": 205,
+        "semantic_key": "8438aa4ee0aa14af1488f166cec0495cab3f48ea6705e272ab67ea1527fb6b33",
+        "source_sha256": "7ec8228104b369e7c0030c119b165d4ec313eacc33862e39d0490cb942715923"
+      },
+      "send_body": {
+        "kind": "FunctionDeclaration",
+        "line": 109,
+        "semantic_key": "9b4f87179a79c0acf977f9cf412f62bb79d2cee937f1c772f194467017070b4c",
+        "source_sha256": "801e88471bdb8ca4c8afc425ccd0142df28164918a69c36e3ca92b359f3ae946"
+      },
+      "send_capture": {
+        "kind": "VariableDeclaration",
+        "line": 112,
+        "semantic_key": "1ce929cbd73415730cb3f8a9edfee973f2298b6ff48c477ac2455f4573af932f",
+        "source_sha256": "73cd431bd63eaa82ed9dd797a8a99bfb43d0c611d153daa4c44f4e19fb800213"
+      },
+      "send_flush": {
+        "kind": "VariableDeclaration",
+        "line": 118,
+        "semantic_key": "15098f70f8045ff310e2eb72cf25888ccf41299e063e1607f1af8033bd4168ea",
+        "source_sha256": "bd914f3b314bb89832f9d11ce61b7c7e27c1cb23fdab7b0662e464a19211e604"
+      },
+      "send_forward": {
+        "kind": "CallExpression",
+        "line": 120,
+        "semantic_key": "4138424363ef49db2c5e536da77e0a21759c991bf0fda8bf14eb23d0026dd04d",
+        "source_sha256": "76dc62eebbc970dc18fc5c37e50e4f4cdebfe5b18beb193c2a2c66fa7d9370e3"
+      },
+      "send_pin": {
+        "kind": "IfStatement",
+        "line": 119,
+        "semantic_key": "9d3358ece6543b9d402e7469f0fe3b49b4da7c7ba31ed27d41320e2783681321",
+        "source_sha256": "c818563e541ae481eccee894659675686e9d38fd0d2a8d7cf9ba52707bde3ebb"
+      },
+      "send_text": {
+        "kind": "VariableDeclaration",
+        "line": 113,
+        "semantic_key": "5d8b99fe84952fd4dc254d15642131dcde5f2c61775f6bd081c1eac89c3c64e2",
+        "source_sha256": "73753a5aad1d1dc0b81fcd09d8cb721e77dcd2be8eb0f02fadb49f3488742e93"
+      },
+      "ui_current": {
+        "kind": "FunctionDeclaration",
+        "line": 15,
+        "semantic_key": "b0e728a49d35f62aa08b1473c3872000a39ab41a731a45f1a063c28150dc0870",
+        "source_sha256": "4d604b8a84d67458afab3a6f4b6a8ff0a7de7b52bcd969e7399ae18bca188745"
+      }
+    },
+    "send_no_guard": {
+      "api_chat": {
+        "kind": "FirstStatement",
+        "line": 22,
+        "semantic_key": "6859f67544cc54b9a2d741c292aaf5bd72499d23018bab627c0df146df60d9dd",
+        "source_sha256": "4e132d686196aeea1c9a231ae517d0ecda18b85889e657b44c9e4f7a344308ad"
+      },
+      "capture_branch": {
+        "kind": "IfStatement",
+        "line": 88,
+        "semantic_key": "f4a173372a224471d0ae840b8e696b547a245bc1b4a19ba29b5f511dbdf87875",
+        "source_sha256": "9c5d58dbbe0d982838b4d453898c8dec36e1a624b7e55915b136a412ce448b4f"
+      },
+      "edit_branch": {
+        "kind": "IfStatement",
+        "line": 76,
+        "semantic_key": "b1c088e97a5a4fb8ef6f0eaa8f68075d08d6fe35ae61b13e1a9afd3d46349812",
+        "source_sha256": "579262e91d2bf726c437ecbf8c7a769c5c932860fcc1328e607f378a67c84f23"
+      },
+      "ending": {
+        "kind": "FunctionDeclaration",
+        "line": 13,
+        "semantic_key": "18695df67e32d822bdc6673d1fb56c8967ebb3371c384784acd61adf5f5ff256",
+        "source_sha256": "2f76c7241dc347779e3681744abd7d780886d15ef22874f23805086daa4bac0f"
+      },
+      "flush_guard": {
+        "kind": "IfStatement",
+        "line": 97,
+        "semantic_key": "b3558c9a1fbb442b4424dbc2d8eb7367016bbd96f4a855d0dfc468047033cd16",
+        "source_sha256": "2cba5945f5259aab98b16a69ed1b98794303717542a2e124ebaa7f0a0b0040fa"
+      },
+      "flush_save": {
+        "kind": "CallExpression",
+        "line": 95,
+        "semantic_key": "41e5cd7c75912d15b1eeeb5fa33622977b6099cce940acdebe44f49e15bedc9e",
+        "source_sha256": "92bcb0a9a5c246632d7c7ac6e75c31136ab57e53a70e3159d1b2f09b030e556c"
+      },
+      "normalize": {
+        "kind": "FirstStatement",
+        "line": 3,
+        "semantic_key": "7748cd3d0304ed0f3cc44fd0cb525330d645c49d7eb67316796064e39d65f57e",
+        "source_sha256": "02c2ac739bfc4d341bbd54ec153ba5c7fb8775d8b65470a0648690778f706ef5"
+      },
+      "offset": {
+        "kind": "FunctionDeclaration",
+        "line": 5,
+        "semantic_key": "593b690ee6509dc66a8045b89ca83617ab8244e4480d8a6986163425752c1eea",
+        "source_sha256": "e97aaf79ca7d0adde40a8e3804dee4fafca6ebd4fca2abc3879c9c0e2b547087"
+      },
+      "same_document": {
+        "kind": "FunctionDeclaration",
+        "line": 205,
+        "semantic_key": "8438aa4ee0aa14af1488f166cec0495cab3f48ea6705e272ab67ea1527fb6b33",
+        "source_sha256": "7ec8228104b369e7c0030c119b165d4ec313eacc33862e39d0490cb942715923"
+      },
+      "send_body": {
+        "kind": "FunctionDeclaration",
+        "line": 109,
+        "semantic_key": "b1bd7c20b6969cce277c1845dc16e902c03e6c04645f931c76230319bcf72267",
+        "source_sha256": "a862bd53c44e022233c9541a7f2b04ceb43d6ce4603cdc6671a500b1a7073113"
+      },
+      "send_capture": {
+        "kind": "VariableDeclaration",
+        "line": 112,
+        "semantic_key": "1ce929cbd73415730cb3f8a9edfee973f2298b6ff48c477ac2455f4573af932f",
+        "source_sha256": "73cd431bd63eaa82ed9dd797a8a99bfb43d0c611d153daa4c44f4e19fb800213"
+      },
+      "send_flush": {
+        "kind": "VariableDeclaration",
+        "line": 118,
+        "semantic_key": "15098f70f8045ff310e2eb72cf25888ccf41299e063e1607f1af8033bd4168ea",
+        "source_sha256": "bd914f3b314bb89832f9d11ce61b7c7e27c1cb23fdab7b0662e464a19211e604"
+      },
+      "send_forward": {
+        "kind": "CallExpression",
+        "line": 119,
+        "semantic_key": "4138424363ef49db2c5e536da77e0a21759c991bf0fda8bf14eb23d0026dd04d",
+        "source_sha256": "76dc62eebbc970dc18fc5c37e50e4f4cdebfe5b18beb193c2a2c66fa7d9370e3"
+      },
+      "send_pin": {
+        "semantic_key": "ABSENT"
+      },
+      "send_text": {
+        "kind": "VariableDeclaration",
+        "line": 113,
+        "semantic_key": "5d8b99fe84952fd4dc254d15642131dcde5f2c61775f6bd081c1eac89c3c64e2",
+        "source_sha256": "73753a5aad1d1dc0b81fcd09d8cb721e77dcd2be8eb0f02fadb49f3488742e93"
+      },
+      "ui_current": {
+        "kind": "FunctionDeclaration",
+        "line": 15,
+        "semantic_key": "b0e728a49d35f62aa08b1473c3872000a39ab41a731a45f1a063c28150dc0870",
+        "source_sha256": "4d604b8a84d67458afab3a6f4b6a8ff0a7de7b52bcd969e7399ae18bca188745"
+      }
+    },
+    "ui_no_version": {
+      "api_chat": {
+        "kind": "FirstStatement",
+        "line": 22,
+        "semantic_key": "6859f67544cc54b9a2d741c292aaf5bd72499d23018bab627c0df146df60d9dd",
+        "source_sha256": "4e132d686196aeea1c9a231ae517d0ecda18b85889e657b44c9e4f7a344308ad"
+      },
+      "capture_branch": {
+        "kind": "IfStatement",
+        "line": 88,
+        "semantic_key": "f4a173372a224471d0ae840b8e696b547a245bc1b4a19ba29b5f511dbdf87875",
+        "source_sha256": "9c5d58dbbe0d982838b4d453898c8dec36e1a624b7e55915b136a412ce448b4f"
+      },
+      "edit_branch": {
+        "kind": "IfStatement",
+        "line": 76,
+        "semantic_key": "b1c088e97a5a4fb8ef6f0eaa8f68075d08d6fe35ae61b13e1a9afd3d46349812",
+        "source_sha256": "579262e91d2bf726c437ecbf8c7a769c5c932860fcc1328e607f378a67c84f23"
+      },
+      "ending": {
+        "kind": "FunctionDeclaration",
+        "line": 13,
+        "semantic_key": "18695df67e32d822bdc6673d1fb56c8967ebb3371c384784acd61adf5f5ff256",
+        "source_sha256": "2f76c7241dc347779e3681744abd7d780886d15ef22874f23805086daa4bac0f"
+      },
+      "flush_guard": {
+        "kind": "IfStatement",
+        "line": 97,
+        "semantic_key": "b3558c9a1fbb442b4424dbc2d8eb7367016bbd96f4a855d0dfc468047033cd16",
+        "source_sha256": "2cba5945f5259aab98b16a69ed1b98794303717542a2e124ebaa7f0a0b0040fa"
+      },
+      "flush_save": {
+        "kind": "CallExpression",
+        "line": 95,
+        "semantic_key": "41e5cd7c75912d15b1eeeb5fa33622977b6099cce940acdebe44f49e15bedc9e",
+        "source_sha256": "92bcb0a9a5c246632d7c7ac6e75c31136ab57e53a70e3159d1b2f09b030e556c"
+      },
+      "normalize": {
+        "kind": "FirstStatement",
+        "line": 3,
+        "semantic_key": "7748cd3d0304ed0f3cc44fd0cb525330d645c49d7eb67316796064e39d65f57e",
+        "source_sha256": "02c2ac739bfc4d341bbd54ec153ba5c7fb8775d8b65470a0648690778f706ef5"
+      },
+      "offset": {
+        "kind": "FunctionDeclaration",
+        "line": 5,
+        "semantic_key": "593b690ee6509dc66a8045b89ca83617ab8244e4480d8a6986163425752c1eea",
+        "source_sha256": "e97aaf79ca7d0adde40a8e3804dee4fafca6ebd4fca2abc3879c9c0e2b547087"
+      },
+      "same_document": {
+        "kind": "FunctionDeclaration",
+        "line": 205,
+        "semantic_key": "8438aa4ee0aa14af1488f166cec0495cab3f48ea6705e272ab67ea1527fb6b33",
+        "source_sha256": "7ec8228104b369e7c0030c119b165d4ec313eacc33862e39d0490cb942715923"
+      },
+      "send_body": {
+        "kind": "FunctionDeclaration",
+        "line": 109,
+        "semantic_key": "9b4f87179a79c0acf977f9cf412f62bb79d2cee937f1c772f194467017070b4c",
+        "source_sha256": "801e88471bdb8ca4c8afc425ccd0142df28164918a69c36e3ca92b359f3ae946"
+      },
+      "send_capture": {
+        "kind": "VariableDeclaration",
+        "line": 112,
+        "semantic_key": "1ce929cbd73415730cb3f8a9edfee973f2298b6ff48c477ac2455f4573af932f",
+        "source_sha256": "73cd431bd63eaa82ed9dd797a8a99bfb43d0c611d153daa4c44f4e19fb800213"
+      },
+      "send_flush": {
+        "kind": "VariableDeclaration",
+        "line": 118,
+        "semantic_key": "15098f70f8045ff310e2eb72cf25888ccf41299e063e1607f1af8033bd4168ea",
+        "source_sha256": "bd914f3b314bb89832f9d11ce61b7c7e27c1cb23fdab7b0662e464a19211e604"
+      },
+      "send_forward": {
+        "kind": "CallExpression",
+        "line": 120,
+        "semantic_key": "4138424363ef49db2c5e536da77e0a21759c991bf0fda8bf14eb23d0026dd04d",
+        "source_sha256": "76dc62eebbc970dc18fc5c37e50e4f4cdebfe5b18beb193c2a2c66fa7d9370e3"
+      },
+      "send_pin": {
+        "kind": "IfStatement",
+        "line": 119,
+        "semantic_key": "9d3358ece6543b9d402e7469f0fe3b49b4da7c7ba31ed27d41320e2783681321",
+        "source_sha256": "c818563e541ae481eccee894659675686e9d38fd0d2a8d7cf9ba52707bde3ebb"
+      },
+      "send_text": {
+        "kind": "VariableDeclaration",
+        "line": 113,
+        "semantic_key": "5d8b99fe84952fd4dc254d15642131dcde5f2c61775f6bd081c1eac89c3c64e2",
+        "source_sha256": "73753a5aad1d1dc0b81fcd09d8cb721e77dcd2be8eb0f02fadb49f3488742e93"
+      },
+      "ui_current": {
+        "kind": "FunctionDeclaration",
+        "line": 15,
+        "semantic_key": "81db8014ff259689e9b68fad42f068d32096f562d5d92e3fc0f5319fad94915c",
+        "source_sha256": "17a3bb39866995e7868ea5bb3d99ffba00bba52fa3ad51180313dc07d6f90a7e"
+      }
+    }
+  },
+  "unknown": [
+    "actual CodeMirror callback range/normalized input provenance and UI scheduling",
+    "actual native Rust execution, IPC representation, manifest lifetime and external lock discipline",
+    "actual persist durability/history transaction",
+    "external model output validation and application runtime",
+    "cross-topology or arbitrary language proof"
+  ],
+  "wrong_range_witness": {
+    "correct_raw_offsets": [
+      3,
+      4
+    ],
+    "correct_substring": "B",
+    "dropped_saved_guard_substring": "C",
+    "logical_range": [
+      2,
+      3
+    ],
+    "mutant_raw_offsets": [
+      2,
+      3
+    ],
+    "offset_mutant_substring": "\n",
+    "raw": "A\r\nB"
+  }
+}
