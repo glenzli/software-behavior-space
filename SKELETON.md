@@ -380,3 +380,8 @@
 
 - [CLI](scripts/partial_glue.py)及[固定连接证书](src/partial_glue/certificate.py)绑定阶段 38 的完整夹具图、隔离原件请求和旧回执。逐一核对 release→collect 的共同完整模型态与阶段 58 投影资格，保留同试次前缀、独立历史最后边界、frame、调用出现及钟的限定。
 - 投影配对不是共同见证，即使完整末态相同仍可能连接错误。环境间隔只有独立关系、身份、权限、frame 和钟获证后才可接入；不提升 Rust OPEN 或旧 CAS 的完整方法资格，不注册新的运行提供者。见[数学口径](docs/partial-glue.md)、[报告](experiments/partial-glue/REPORT.md)、[专项测试](test/partial_glue/test_certificate.py)。配对计数不是实际程序故障，实际运行 UNKNOWN。
+
+## 显式扩展当前评估证据影响名册
+
+- [CLI](scripts/assessment_impact_catalog.py)及[目录扩展](src/assessment/impact_catalog.py)通过[固定登记扩展](experiments/assessment-impact-catalog/inventory-extension.json)在阶段 56 原九份记录之外纳入阶段 59 六份证书；原名册与原证明保持不变。复用阶段 56 的字节身份、独立需求、候选档案和 Stage44 元数据计划，不增加评估 provider 或重新执行原核。
+- 当前范围为四 provider 十五份条件证据，Rust 语法义务与跨调用研究仍不自动纳入；变化仅触发当前登记撤回及重新资格化/复验计划，不推出语义重绑。见[数学条件](docs/assessment-impact-catalog.md)、[报告](experiments/assessment-impact-catalog/REPORT.md)、[专项测试](test/assessment/test_impact_catalog.py)。
