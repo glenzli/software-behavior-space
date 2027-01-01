@@ -354,3 +354,8 @@
 
 - [CLI](scripts/rust_lookup_obligations.mjs)复用阶段 42 归档准入；[窄语法入口](src/rust_lookup_obligations/syntax.mjs)从固定 AST 独立重建结构分支、源码跨度、不透明元组片段与调用方控制形状，不执行应用或解析新 Rust 源码。
 - [证书](src/rust_lookup_obligations/certificate.mjs)重绑[义务清单](experiments/rust-lookup-obligations/archive/docket.json)的端口、投影、共同选择身份和假设失效区间，保持阶段 42/48 旧证据谱系。结构槽不等于完整响应名册，无新增实际源行、无时钟或语义资格提升，关系上界 OPEN。见[条件及边界](docs/rust-lookup-obligations.md)、[报告](experiments/rust-lookup-obligations/REPORT.md)、[专项测试](test/rust-lookup-obligations.test.mjs)。
+
+## C++ 归档 AST、有状态投影方法完成与调用资格
+
+- [CLI](scripts/cpp_qualification.mjs)经[固定源码及 AST 准入](src/cpp_qualification/admission.mjs)复用 Stage38/42 Wave 旧独立 checker、scalar cut 及历史记录，[窄 AST 资格](src/cpp_qualification/frontend.mjs)独立确定直接 this 字段、SeqCst、清理和完整分支/返回跨度；不生成新 AST、不执行代码。
+- [调用资格](src/cpp_qualification/compile.mjs)重接独立 caller 前态和有状态投影关系，保留旧身份/位置谱系、顺序 journal 及域外、publish 的 OPEN；[证书](src/cpp_qualification/certificate.mjs)绑定旧源、AST 与实际边界采样，不宣称任意 C++、并发、析构或真实运行获证。见[条件与边界](docs/cpp-qualification.md)、[报告](experiments/cpp-qualification/REPORT.md)、[专项测试](test/cpp-qualification.test.mjs)。

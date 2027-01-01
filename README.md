@@ -6,6 +6,7 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 
 **[SBS 核心数学规范](docs/sbs-core-spec.md)**：四类核心对象、五种证书操作与严格的观察、约束、保障边界。
 
+- **[第五十八期 · C++ 归档 AST 怎样接入有状态的方法完成关系](experiments/cpp-qualification/REPORT.md)** · [归档源码资格](docs/cpp-qualification.md) · [源码资格入口](scripts/cpp_qualification.mjs) · [独立请求](experiments/cpp-qualification/request.json) · [归档证书](experiments/cpp-qualification/receipts/proof.json)
 - **[第五十七期 · Rust 查找的语法证据怎样留下精确补证义务](experiments/rust-lookup-obligations/REPORT.md)** · [语法证据与资格缺口](docs/rust-lookup-obligations.md) · [义务核验入口](scripts/rust_lookup_obligations.mjs) · [补证清单](experiments/rust-lookup-obligations/archive/docket.json) · [归档证书](experiments/rust-lookup-obligations/receipts/proof.json)
 - **[第五十五期 · TypeScript 条件源资格如何加入统一评估入口](experiments/assessment-typescript/REPORT.md)** · [类型化独立需求](docs/assessment-typescript.md) · [评估入口 v2](scripts/assessment_v2.py) · [固定注册扩展](experiments/assessment-typescript/provider-v2.json) · [归档证书](experiments/assessment-typescript/receipts/typed-returns-proof.json)
 - **[第五十四期 · 原始 TypeScript 调用如何保留完整短路路径](experiments/typescript-qualification/REPORT.md)** · [源码资格规则](docs/typescript-qualification.md) · [源码资格入口](scripts/typescript_qualification.mjs) · [独立请求](experiments/typescript-qualification/request.json) · [归档证书](experiments/typescript-qualification/receipts/proof.json)
