@@ -343,3 +343,8 @@
 
 - [CLI](scripts/typescript_qualification.mjs)经[源与固定解析器准入](src/typescript_qualification/admission.mjs)、[窄 AST 资格](src/typescript_qualification/frontend.mjs)读取原始字节、确定独立声明调用域、生成完整短路路径和助手进入/返回源跨度，不运行应用或改写旧抽取器。
 - [调用关系](src/typescript_qualification/compile.mjs)复用 scalar BIL，逐点核对短路 journal、外层 RETURN 与域外/不支持的 OPEN；[历史绑定](src/typescript_qualification/archive.mjs)区分旧孤立外层返回与条件内层路径，[证书](src/typescript_qualification/certificate.mjs)复查完整 AST 和关系，不提升真实运行资格。见[规则](docs/typescript-qualification.md)、[报告](experiments/typescript-qualification/REPORT.md)、[专项测试](test/typescript-qualification.test.mjs)。
+
+## TypeScript 单次调用评估与版本化提供者扩展
+
+- [CLI v2](scripts/assessment_v2.py)由[版本化静态分派](src/assessment/entry_v2.py)原样接续阶段 53 两个旧提供者，并通过[固定注册扩展](experiments/assessment-typescript/provider-v2.json)添加 TypeScript 条件源码范围，不运行应用、不替代原资格证明。
+- [TS 资格结果适配](src/assessment/typescript_calls.py)复用阶段 54 原核及阶段 52 名册消费者，区分完整/部分/OPEN 源名册、条件证据和历史观察；类型、单次完成时钟和外层 helper 身份固定，部分名册不能证全称完成。见[数学条件](docs/assessment-typescript.md)、[报告](experiments/assessment-typescript/REPORT.md)、[专项测试](test/assessment/test_entry_v2.py)。

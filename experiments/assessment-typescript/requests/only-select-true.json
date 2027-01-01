@@ -1,0 +1,53 @@
+{
+  "format": "sbs.assessment-entry/1",
+  "nativeRequest": {
+    "format": "sbs.assessment-completion/1",
+    "requirement": {
+      "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+      "forbidden": [
+        "and",
+        [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "value"
+          ],
+          [
+            "lit",
+            true
+          ]
+        ],
+        [
+          "ne",
+          [
+            "read",
+            "params",
+            "tool"
+          ],
+          [
+            "lit",
+            "select"
+          ]
+        ]
+      ],
+      "format": "sbs.assessment-completion-requirement/1",
+      "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+      "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+      "role": "only select may return true"
+    },
+    "source": {
+      "actionRef": "af0b8dd81efdf4749e40eeb12537959beb45c51f8fbcfa5563b1543fbbb9375d",
+      "actorRef": "b51ee071e5003322ec42b580e7c6dbfc14df989903175cd9613a4f95e382c660",
+      "case": "paint-selection",
+      "provider": "ARCHIVED_TYPESCRIPT_QUALIFICATION",
+      "qualificationRef": "9b609d043839903fe98f606765ab9167e6a884125d16c8400781fad8e0a891d7",
+      "receiptSHA": "e7a018673ec2d13f1cfa445a77ad3aa70606ab8cd07a12ee05a42fd16b9d0124",
+      "receiptSeal": "e41d77ee0dcd50047e7aff9281fc0793f68c23aa4a64b06aeb416a7742e5498e",
+      "scopeRef": "e11930565f537996e742849e1825da74d96df468a33048bde2583d08da8fbccb",
+      "semanticRef": "53a07e9ad5791c99d8511cc233158e37212937406ea4d9edb95fc66741c58fc9",
+      "sourceRef": "ac44119b32a5fb37cd18a780669ffd1b78cd1da4234d4911126807014f040411"
+    }
+  },
+  "provider": "TYPESCRIPT_SINGLE_CALL_ARCHIVE"
+}
