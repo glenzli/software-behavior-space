@@ -1,0 +1,162 @@
+{
+  "format": "sbs.synthetic-semantic-version-transfer-goals/1",
+  "authority": "FIXED_SYNTHETIC_NORMALIZED_STATEMENT_PROOF_ONLY_NOT_SOURCE_QUALIFICATION",
+  "semanticVersions": [
+    "baseline",
+    "variant"
+  ],
+  "evidenceWithdrawal": false,
+  "requirements": [
+    {
+      "id": "g1-all-positive",
+      "requirement": {
+        "additionalCollects": 0,
+        "clock": "SERIAL_FIXTURE_ACTION_COMPLETION",
+        "forbidden": [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "value"
+          ],
+          [
+            "lit",
+            false
+          ]
+        ],
+        "format": "sbs.assessment-wave-pair-requirement/1",
+        "goal": "ALL_ADMITTED_PAIR_COMPLETIONS",
+        "observation": "QUALIFIED_BEFORE_MIDDLE_FINAL_AND_ORDERED_PAIR_EFFECTS",
+        "role": "Any positive outstanding count, nonempty retired; all entered release/collect pairs return true",
+        "slots": [
+          0,
+          1
+        ],
+        "where": [
+          "and",
+          [
+            "ne",
+            [
+              "read",
+              "before",
+              "readers"
+            ],
+            [
+              "lit",
+              0
+            ]
+          ],
+          [
+            "ne",
+            [
+              "read",
+              "before",
+              "retired"
+            ],
+            [
+              "lit",
+              []
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "g2-local",
+      "requirement": {
+        "additionalCollects": 0,
+        "clock": "SERIAL_FIXTURE_ACTION_COMPLETION",
+        "forbidden": [
+          "ne",
+          [
+            "read",
+            "afterPrefix",
+            "final",
+            "retired"
+          ],
+          [
+            "lit",
+            []
+          ]
+        ],
+        "format": "sbs.assessment-wave-pair-requirement/1",
+        "goal": "ALL_ADMITTED_PAIR_COMPLETIONS",
+        "observation": "QUALIFIED_BEFORE_MIDDLE_FINAL_AND_ORDERED_PAIR_EFFECTS",
+        "role": "Already empty retired vector at pair entry remains empty after pair",
+        "slots": [
+          0,
+          1
+        ],
+        "where": [
+          "eq",
+          [
+            "read",
+            "before",
+            "retired"
+          ],
+          [
+            "lit",
+            []
+          ]
+        ]
+      }
+    },
+    {
+      "id": "reject-false-with-clear",
+      "requirement": {
+        "format": "sbs.assessment-wave-pair-requirement/1",
+        "goal": "ALL_ADMITTED_PAIR_COMPLETIONS",
+        "clock": "SERIAL_FIXTURE_ACTION_COMPLETION",
+        "observation": "QUALIFIED_BEFORE_MIDDLE_FINAL_AND_ORDERED_PAIR_EFFECTS",
+        "role": "forbid a completed clear expression followed by false return, ordered constraint",
+        "where": [
+          "lit",
+          true
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "forbidden": [
+          "and",
+          [
+            "eq",
+            [
+              "read",
+              "outcome",
+              "value"
+            ],
+            [
+              "lit",
+              false
+            ]
+          ],
+          [
+            "ne",
+            [
+              "read",
+              "outcome",
+              "clearExpressionCount"
+            ],
+            [
+              "lit",
+              0
+            ]
+          ]
+        ],
+        "additionalCollects": 0
+      }
+    }
+  ],
+  "rejectedTransferControls": [
+    "SAME_POST_ONLY_ON_CHANGED_RETURN",
+    "SAME_RETURN_ONLY_ON_REORDERED_ROLE_TRACE",
+    "SOURCE_OR_SCOPE_IDENTITY_SUBSTITUTION",
+    "WRONG_SLOT_OR_INPUT_TEMPLATE",
+    "OMITTED_CARRIER_OR_RESIDUAL",
+    "UNOFFERED_AS_COMPLETION",
+    "OLD_BAD_POINT_AS_NEW_WITNESS",
+    "WITHDRAWN_VIEW_AS_SEMANTIC_VERSION",
+    "REPEAT_OR_ACTUAL_CLOCK_PROMOTION"
+  ]
+}
