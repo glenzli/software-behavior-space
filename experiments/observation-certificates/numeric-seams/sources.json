@@ -1,0 +1,305 @@
+{
+  "sb_content": {
+    "full_sha256": "aafbf4a53cac688ce641afd496586c083b66680df117d29002250b2bcfcf3e98",
+    "path": "storybook-co-editor/app/src/project/history.ts",
+    "snippets": {
+      "same": {
+        "sha256": "a37b915a00dfe0434b124b02f8c9f2c5b92245f5a4a585e7f0176f84a3a60477",
+        "start_line": 3,
+        "text": "export function isProjectRecord(value: unknown): value is Record<string, unknown> {\n  return value !== null && typeof value === 'object' && !Array.isArray(value);\n}\n\nexport function sameProjectValue(left: unknown, right: unknown): boolean {\n  if (Object.is(left, right)) return true;\n  if (Array.isArray(left) && Array.isArray(right)) {\n    return left.length === right.length && left.every((item, index) => sameProjectValue(item, right[index]));\n  }\n  if (isProjectRecord(left) && isProjectRecord(right)) {\n    const keys = new Set([...Object.keys(left), ...Object.keys(right)]);\n    return [...keys].every(key => sameProjectValue(left[key], right[key]));\n  }\n  return false;\n}\n\n/** Saving updates file metadata, not the document's editable content. */\nexport function sameProjectContent(left: ProjectState, right: ProjectState): boolean {\n  return sameProjectValue(\n    { ...left, last_modified: undefined, project_name: undefined },\n    { ...right, last_modified: undefined, project_name: undefined },\n  );\n}\n\n"
+      }
+    }
+  },
+  "sb_context": {
+    "full_sha256": "21b6087b348a6eeb569107fad4f0bdaeb4e00599c8bf6c8fd5a3a3a2ad2d656e",
+    "path": "storybook-co-editor/app/src/ProjectContext.tsx",
+    "snippets": {
+      "history": {
+        "sha256": "3d5f0f5ad0f931ac61606a48b31c7c96435b8cee4db221cbb2d655ff8a31f5e5",
+        "start_line": 503,
+        "text": "    const stepHistory = useCallback((direction: 'undo' | 'redo') => {\n        const project = active.current;\n        if (!project) return;\n        const step = () => {\n            if (active.current !== project) return;\n            const snapshot = history.current[direction]();\n            if (!snapshot) return;\n            const state = {\n                ...snapshot,\n                project_name: project.state.project_name,\n                last_modified: nextProjectRevision(project.state.last_modified),\n            };\n"
+      },
+      "update": {
+        "sha256": "e9772edda519d6fd102ce9897a563ffeb22901792c170b23ca2c620011333d59",
+        "start_line": 145,
+        "text": "    const updateProjectState = useCallback((update: ProjectUpdate, guard?: ProjectGuard): ProjectState | null => {\n        const project = active.current;\n        if (guard?.workspaceId && project?.workspaceId !== guard.workspaceId) throw new Error('PROJECT_WORKSPACE_CHANGED');\n        if (guard?.expectedLastModified !== undefined && project?.state.last_modified !== guard.expectedLastModified) {\n            throw new Error('STALE_PROJECT_STATE');\n        }\n        if (!project) return null;\n        const current = project.state;\n        const patch = typeof update === 'function' ? update(current) : update;\n        const state = { ...current, ...patch };\n        const pending = transferringArtwork.current;\n        if (pending?.project === project && !sameProjectValue(\n            artworkTransferBasis(current, pending.transfer), artworkTransferBasis(state, pending.transfer),\n        )) throw new Error('ARTWORK_TRANSFER_BUSY');\n        state.trashed_images = patch.trashed_images === undefined\n            ? getArtworkTrashAfterChange(current, state) : normalizeArtworkTrash(state);\n        if (sameProjectValue(current, state)) return current;\n        state.last_modified = sameProjectContent(current, state) ? current.last_modified : nextProjectRevision(current.last_modified);\n        project.state = state;\n        if (guard?.versionKind) project.versionKind = guard.versionKind;\n        history.current.push(state);\n        setProjectState(state);\n        setIsDirty(true);\n        refreshHistoryAvailability();\n        return state;\n    }, [refreshHistoryAvailability]);\n\n"
+      }
+    }
+  },
+  "sb_editor": {
+    "full_sha256": "544a0663a7ea5b8ca482fd0baa55786e96b78279ed4e0255d21ef9923babeff8",
+    "path": "storybook-co-editor/app/src/EditorScreen.tsx",
+    "snippets": {
+      "commit": {
+        "sha256": "d3a58efc1eebdf71cb1469880189e2154fa0ff9b66ca46848641a333e3ad3801",
+        "start_line": 673,
+        "text": "  const commitRegionRect = (region: CompositionRegion, rect: RegionRect, scope?: 'language' | 'shared') => {\n    const snapshot = getProjectSnapshot();\n    if (!snapshot || !selectedPageId || snapshot.workspace_id !== activeWorkspaceId || getSelectedPageId(snapshot.state) !== selectedPageId\n        || snapshot.state.last_modified !== projectState?.last_modified || getInspectorRegionId(snapshot.state) !== region.id) return;\n    const currentComposition = getPageComposition(snapshot.state, selectedPageId, resolvedContentLanguage);\n    const current = currentComposition && compositionRegions(currentComposition).find(item => item.id === region.id);\n    if (!current || current.kind !== region.kind || !sameRegionRect(current.rect, region.rect)\n        || current.kind === 'text' && region.kind === 'text'\n        && (current.auto_height !== region.auto_height || current.legacy_layout !== region.legacy_layout)) return;\n    editRegions([regionGeometryEdit(snapshot.state, selectedPageId, resolvedContentLanguage, selectedPage, current, rect, scope)]);\n  };\n\n"
+      },
+      "patch": {
+        "sha256": "be51546e099d17977008932def87a1d9db732027bf1f47bbfd06160bbd20b31c",
+        "start_line": 585,
+        "text": "  const editRegions = (edits: PageRegionEdit[]): boolean => {\n    const snapshot = getProjectSnapshot();\n    if (!snapshot || snapshot.workspace_id !== activeWorkspaceId || !selectedPageId || getSelectedPageId(snapshot.state) !== selectedPageId) return false;\n    const state = snapshot.state;\n    try {\n      const updated = updateProjectState(applyPageRegionEdits(state, selectedPageId, resolvedContentLanguage, edits), {\n        workspaceId: snapshot.workspace_id, expectedLastModified: state.last_modified,\n      });\n      if (!updated) return false;\n      if (edits.some(edit => edit.action === 'remove' && edit.id === selectedRegionId)) clearRegionSelection();\n      return true;\n    } catch (error) {\n      alert(localizeAppError(error));\n      return false;\n    }\n  };\n"
+      }
+    }
+  },
+  "sb_geom": {
+    "full_sha256": "921f0e9c53c37e2955e625c18ba79f08649f93fef237238f7ee62f492b7340c6",
+    "path": "storybook-co-editor/app/src/components/canvas-tools/compositionGeometry.ts",
+    "snippets": {
+      "clamp": {
+        "sha256": "8b3b800b4042a165ecec1488395addff172649b9d4e29d0a64ffa8c3aaf1b1d2",
+        "start_line": 51,
+        "text": "const MIN_SIZE = .01;\nconst clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));\n"
+      },
+      "field": {
+        "sha256": "f9677f2149f2555a1cc65ba6a4570dfe9293d23698b2d727e85ee24946e6b8ca",
+        "start_line": 73,
+        "text": "export function editRegionRectField(rect: RegionRect, field: keyof RegionRect, value: number): RegionRect {\n  const min = field === 'width' || field === 'height' ? MIN_SIZE : 0;\n  const max = field === 'x' ? 1 - rect.width : field === 'y' ? 1 - rect.height\n    : field === 'width' ? 1 - rect.x : 1 - rect.y;\n  return { ...rect, [field]: clamp(value, min, max) };\n}\n\nexport function sameRegionRect(first: RegionRect, second: RegionRect) {\n  return (['x', 'y', 'width', 'height'] as const).every(field => Math.abs(first[field] - second[field]) < .000001);\n}\n\n"
+      }
+    }
+  },
+  "sb_measure": {
+    "full_sha256": "292e849239c66f0f0b5f9e87d90730c85a441f4701a3ef8721422eebf812e3b4",
+    "path": "storybook-co-editor/app/src/components/canvas-tools/storyRegionRects.ts",
+    "snippets": {
+      "edit": {
+        "sha256": "517b31d2397f8e38cb3c01a4da8f9d6814e0a0be62c9f18545ea7a56b544bec2",
+        "start_line": 68,
+        "text": "export function measureEditedRegionRect(page: StoryPage | undefined, region: CompositionRegion, rect: RegionRect): RegionRect {\n  if (!page || region.kind !== 'text' || !automaticTextHeight(region)) return rect;\n  return measureStoryRegionRects(storyPageWithTextRect(page, region, rect))[region.id] ?? rect;\n}\n\n/** Commit the same measured frame from numeric controls and canvas gestures. */\nexport function regionGeometryEdit(state: ProjectState, pageId: string, language: string, page: StoryPage | undefined,\n  region: CompositionRegion, rect: RegionRect, scope?: 'language' | 'shared'): PageRegionEdit {\n  const measured = measureEditedRegionRect(page, region, rect);\n  if (region.kind === 'image') return { id: region.id, kind: 'image', action: 'update', rect: measured };\n  const existingLocal = getProjectLanguage(state, language).region_text_overrides?.[regionTextKey(pageId, region.id)]?.rect;\n  const local = scope ? scope === 'language' : Boolean(existingLocal || region.legacy_layout && getProjectLanguageTags(state).length > 1);\n  return {\n    id: region.id, kind: 'text', action: 'update',\n    ...(local ? { language_rect: measured } : { rect: measured }),\n    ...(region.legacy_layout && { auto_height: canMakeLegacyTextGeometryAutomatic(state, pageId, region.id) }),\n  };\n}\n"
+      },
+      "effective": {
+        "sha256": "ad9172d0c0999fdca624ec5fcc6a1eb6f4f6c0d0a2820313e0eaf538ab0f9d89",
+        "start_line": 35,
+        "text": "export function automaticTextHeight(region: CompositionRegion): boolean {\n  return region.kind === 'text' && (region.auto_height === true || region.legacy_layout === true);\n}\n\nexport function effectiveRegionRect(region: CompositionRegion, textRects: StoryRegionRects): RegionRect {\n  return automaticTextHeight(region) ? textRects[region.id] ?? region.rect : region.rect;\n}\n\n"
+      }
+    }
+  },
+  "sb_page": {
+    "full_sha256": "f75be6302c6097ae859cdac34cefcafd646e30ed1319cb5c7c02d2da64e4d3bf",
+    "path": "storybook-co-editor/app/src/project/pageComposition.ts",
+    "snippets": {
+      "apply": {
+        "sha256": "68caf952a6e14dcc9d3ef3ca4cb9fcdb81f609a41168ef8f76e40db0f1ed0e30",
+        "start_line": 652,
+        "text": "    if (edit.kind === 'image') {\n      if (edit.text !== undefined || edit.style || edit.language_rect || edit.clear_language_rect || edit.role || edit.slot !== undefined) {\n        throw new Error('INVALID_IMAGE_REGION_EDIT');\n      }\n      if (edit.fit !== undefined && edit.fit !== 'cover' && edit.fit !== 'contain') throw new Error('INVALID_REGION_FIT');\n      if (edit.scene !== undefined && (typeof edit.scene !== 'string' || edit.scene.includes('\\0'))) throw new Error('INVALID_REGION_SCENE');\n      if (edit.adjustments && Object.values(edit.adjustments).some(value => typeof value === 'number' && !Number.isFinite(value))) {\n        throw new Error('INVALID_IMAGE_ADJUSTMENTS');\n      }\n      if (!image && composition.image_regions.length >= MAX_PAGE_REGIONS_PER_KIND) throw new Error('TOO_MANY_PAGE_REGIONS');\n      const region = image || defaultImageRegion(edit.id, 'Image ' + (composition.image_regions.length + 1));\n      if (edit.name !== undefined) region.name = checkedName(edit.name);\n      if (edit.rect) region.rect = getRegionRect(region.rect, edit.rect);\n      if (edit.scene !== undefined) region.scene = edit.scene;\n      if (edit.fit !== undefined) region.fit = edit.fit;\n      if (edit.adjustments) region.adjustments = { ...region.adjustments, ...edit.adjustments };\n      if (!image) composition.image_regions.push(region);\n"
+      },
+      "normalize": {
+        "sha256": "eeb734e8890dcf3ce0ed9ce6b00ae2678d36a425673b4c40f2c9db9b4b8253c7",
+        "start_line": 52,
+        "text": "export function getRegionRect(previous: RegionRect, changes?: Partial<RegionRect>): RegionRect {\n  if (!changes) return { ...previous };\n  if (Object.keys(changes).some(key => !['x', 'y', 'width', 'height'].includes(key))) {\n    throw new Error('INVALID_REGION_RECT');\n  }\n  const { x, y, width, height } = { ...previous, ...changes };\n  if (![x, y, width, height].every(Number.isFinite) || x < 0 || y < 0 || width < 0.01 || height < 0.01\n    || x + width > 1.000000001 || y + height > 1.000000001) {\n    throw new Error('INVALID_REGION_RECT');\n  }\n  const boundedWidth = Math.min(width, 1);\n  const boundedHeight = Math.min(height, 1);\n  return { x: Math.min(x, 1 - boundedWidth), y: Math.min(y, 1 - boundedHeight),\n    width: boundedWidth, height: boundedHeight };\n}\n\n"
+      }
+    }
+  },
+  "sb_percent": {
+    "full_sha256": "4191cf4346670d6c089188aee9ba13653eea208b85dd263a5f871012ec08a140",
+    "path": "storybook-co-editor/app/src/components/canvas-tools/CompositionInspector.tsx",
+    "snippets": {
+      "commit": {
+        "sha256": "5440b759e35ce0581f478627b965fa8c069f74bc270d8c80a2e6bd4a1c00b20b",
+        "start_line": 92,
+        "text": "  const commit = (field: keyof RegionRect, value: number) => {\n    const next = editRegionRectField(rect, field, value);\n    if (!sameRegionRect(next, rect)) onRectCommit(region, next);\n  };\n"
+      },
+      "percent": {
+        "sha256": "921dba0e32ec1a8a1d450dfea53f47d7864f90f16f856c493f1d6c0c66268ffc",
+        "start_line": 55,
+        "text": "function PercentField({ field, value, onCommit }: {\n  field: keyof RegionRect; value: number; onCommit: (value: number) => void;\n}) {\n  const { t } = useTranslation();\n  const id = useId();\n  const number = Math.round(value * 1000) / 10;\n  const [draft, setDraft] = useState<{ value: string; base: number } | null>(null);\n  return <label htmlFor={id} className=\"grid min-w-0 gap-1 text-[11px] text-muted-foreground\">\n    {t(`layout.${field}`)}\n    <span className=\"flex min-w-0 items-center gap-1 rounded border border-border bg-background px-1.5 focus-within:ring-1 focus-within:ring-primary\">\n      <input id={id} data-region-geometry={field} type=\"number\" min={0} max={100} step={0.1} value={draft?.value ?? number}\n        className=\"h-7 w-full min-w-0 border-none bg-transparent text-right font-mono text-xs text-foreground outline-none\"\n        onChange={event => setDraft({ value: event.target.value, base: draft?.base ?? value })} onBlur={() => {\n          if (draft && draft.base === value && draft.value.trim()) {\n            const next = Number(draft.value);\n            if (Number.isFinite(next) && next !== number) onCommit(next / 100);\n          }\n          setDraft(null);\n        }} onKeyDown={event => {\n          if (event.key === 'Enter') { event.preventDefault(); event.currentTarget.blur(); }\n          if (event.key === 'Escape') { event.stopPropagation(); setDraft(null); }\n        }} />\n      <span aria-hidden=\"true\">%</span>\n    </span>\n  </label>;\n}\n\n"
+      }
+    }
+  },
+  "sb_revision": {
+    "full_sha256": "63a02039b54fe2d33e04943ccbf4b3b3fe008857282d47a26c3b8b8a800d5ea6",
+    "path": "storybook-co-editor/app/src/project/reconcile.ts",
+    "snippets": {
+      "next": {
+        "sha256": "793048c2a04870871e1ffb33a477cf32c2a48eef445c92857af1516d7728ace8",
+        "start_line": 331,
+        "text": "export function nextProjectRevision(previous: string): string {\n  const priorTime = Date.parse(previous);\n  return new Date(Number.isFinite(priorTime) ? Math.max(Date.now(), priorTime + 1) : Date.now()).toISOString();\n}\n"
+      }
+    }
+  },
+  "wave_cas": {
+    "full_sha256": "a13f1dbc104146a043cfb3530e7cce95318c272f5aa91fd63fa094b79e294bcb",
+    "path": "wave/crates/echo-desktop-bridge/src/session/adjustment_publication.rs",
+    "snippets": {
+      "cas": {
+        "sha256": "6be42a068f0a87e839e5dc968a3e7bc05c57adf2f212bda0fd531ccf7591f47d",
+        "start_line": 19,
+        "text": "    pub(crate) fn set_asset_adjustment_if_current(\n        &self,\n        asset_id: &str,\n        expected_revision: i64,\n        adjustment: &crate::ffi::AssetAdjustmentWire,\n    ) -> Result<i64, SessionError> {\n        if expected_revision < 0 {\n            return Err(SessionError {\n                message: \"expected adjustment revision must be nonnegative\".into(),\n            });\n        }\n        let (asset_id, graph) = self.authored_adjustment(asset_id, adjustment)?;\n        self.publish_adjustment(asset_id, graph, Some(expected_revision))\n    }\n\n    fn authored_adjustment(\n        &self,\n        asset_id: &str,\n        adjustment: &crate::ffi::AssetAdjustmentWire,\n    ) -> Result<(AssetId, AdjustmentGraph), SessionError> {\n        let asset_id = AssetId::from_str(asset_id).map_err(|error| SessionError {\n            message: format!(\"invalid asset id {asset_id}: {error}\"),\n        })?;\n        let duration = self.catalog.with_transaction(|transaction| {\n            match find_by_id(transaction, asset_id)? {\n                AssetLookup::Found(asset) => {\n                    asset.original.duration_millis.ok_or_else(|| SessionError {\n                        message: \"asset duration is not available\".to_owned(),\n                    })\n                }\n                AssetLookup::NotFound => Err(SessionError {\n                    message: format!(\"asset {asset_id} not found\"),\n                }),\n            }\n        })?;\n        Ok((asset_id, adjustment_graph_from_wire(duration, adjustment)?))\n    }\n\n    fn publish_adjustment(\n        &self,\n        asset_id: AssetId,\n        graph: AdjustmentGraph,\n        expected_revision: Option<i64>,\n    ) -> Result<i64, SessionError> {\n        self.catalog.with_transaction(|transaction| {\n            if let Some(expected) = expected_revision {\n                let current = latest_adjustment_graph(transaction, asset_id)?.map_or(0, |revision| revision.revision_id);\n                if current != expected {\n                    return Err(SessionError { message: format!(\n                        \"[adjustment_revision_conflict] source changed since this draft was opened (expected {expected}, current {current})\"\n                    ) });\n                }\n            }\n            Ok(record_adjustment_graph(transaction, asset_id, graph, now_millis())?.revision_id)\n        })\n    }\n}\n\n"
+      }
+    }
+  },
+  "wave_catalog": {
+    "full_sha256": "29e318b9fb0c90013c856125584e235b2c101a459c0b43c64c8fdeb164665e50",
+    "path": "wave/crates/echo-catalog/src/adjustment_graph.rs",
+    "snippets": {
+      "id": {
+        "sha256": "0c4340db6227910542391d457546a540c3a050bc7ec1b5cde2e5f338f2aaa00b",
+        "start_line": 370,
+        "text": "    Ok(AssetAdjustmentRevision {\n        revision_id: transaction.last_insert_rowid(),\n        graph: validated,\n        created_at_millis: now_millis,\n    })\n}\n\n"
+      },
+      "latest": {
+        "sha256": "d132a2f035d1900e23712633be9007fc4b079bc6712e0f9954b9007743f13567",
+        "start_line": 62,
+        "text": "pub fn latest_adjustment_graph(\n    transaction: &Transaction<'_>,\n    asset_id: AssetId,\n) -> Result<Option<AssetAdjustmentRevision>, CatalogError> {\n    let Some(duration) = asset_duration(transaction, asset_id)? else {\n        return Ok(None);\n    };\n    let stored = transaction\n        .query_row(\n            \"SELECT id, trim_start_millis, trim_end_millis, fade_in_millis, \\\n             fade_out_millis, fade_in_curve, fade_out_curve, gain_centibels, \\\n             low_cut_hertz, parametric_equalizer_json, compressor_enabled, \\\n             compressor_threshold_centibels, compressor_ratio_tenths, \\\n             compressor_attack_millis, compressor_release_millis, \\\n             compressor_makeup_centibels, reverb_json, space_json, restoration_json, de_hum_json, \\\n             de_click_json, channel_repair_json, effect_chain_json, edit_timeline_json, effect_masks_json, limiter_enabled, \\\n             limiter_ceiling_centibels, limiter_release_millis, creative_vfx_json, spectral_repair_json, created_at_millis \\\n             FROM asset_adjustment_revisions WHERE asset_id = ?1 \\\n             AND NOT EXISTS (SELECT 1 FROM project_adjustment_revisions p WHERE p.revision_id = asset_adjustment_revisions.id) \\\n             ORDER BY id DESC LIMIT 1\",\n            [asset_id.to_string()],\n            stored_adjustment_from_row,\n        )\n        .optional()?;\n    stored\n        .map(|stored| restore_adjustment_graph(duration, &stored))\n        .transpose()\n}\n\n"
+      },
+      "record": {
+        "sha256": "2eef83767aaf8fb07a11d6b74e9d7d63daa3c40a4890c0895105699bf8c96dc6",
+        "start_line": 261,
+        "text": "pub fn record_adjustment_graph(\n    transaction: &Transaction<'_>,\n    asset_id: AssetId,\n    graph: AdjustmentGraph,\n    now_millis: i64,\n) -> Result<AssetAdjustmentRevision, CatalogError> {\n    let duration: Option<i64> = transaction\n        .query_row(\n            \"SELECT duration_millis FROM assets WHERE id = ?1\",\n            [asset_id.to_string()],\n            |row| row.get(0),\n        )\n        .optional()?\n        .flatten();\n    let Some(duration) = duration else {\n        return Err(CatalogError::new(\n            CatalogErrorKind::Other,\n            \"asset must have a known duration before it can be adjusted\",\n        ));\n    };\n    let duration = stored_millis(duration)?;\n    let validated = validated_adjustment_graph(duration, graph)?;\n    if let Some(selection) = validated.space().impulse_response {\n        crate::impulse_response::validate_impulse_response_selection(transaction, selection)?;\n    }\n    if let Some(current) = latest_adjustment_graph(transaction, asset_id)?\n        && current.graph == validated\n    {\n        return Ok(current);\n    }\n"
+      }
+    }
+  },
+  "wave_cpp": {
+    "full_sha256": "66cde16ada8f44550d5ae2dfdeba250fcd4203354df21ecf8a4c77cace6ec860",
+    "path": "wave/apps/desktop/src/desktop_backend.cpp",
+    "snippets": {
+      "args": {
+        "sha256": "c9f8f7388fdcdc856a3f69f129639a9fcd5a51fdbf78f0ddb9322913e6da21a2",
+        "start_line": 2117,
+        "text": "    qint64 expectedAdjustmentRevision\n) {\n"
+      },
+      "asset": {
+        "sha256": "53f2f4f34dff38e7d88fcb020f2b851eb6eec83af58272d7bacf1c85284d4ae0",
+        "start_line": 820,
+        "text": "            QStringLiteral(\"adjustmentRevision\"),\n            static_cast<qlonglong>(asset.adjustment_revision)\n        );\n"
+      },
+      "publish": {
+        "sha256": "7408c2c587109e2af12a87c7c1ad9a3b8beb861031ba888dbe07ad9721071bc8",
+        "start_line": 2309,
+        "text": "        } else if (expectedAdjustmentRevision >= 0) {\n            const auto revision = session_->session_set_asset_adjustment_if_current(\n                id.toStdString(),\n                expectedAdjustmentRevision,\n                adjustment\n            );\n            emit assetAdjustmentSaved(id, revision);\n        } else {\n            session_->session_set_asset_adjustment(id.toStdString(), adjustment);\n        }\n"
+      },
+      "validate": {
+        "sha256": "b5c1fe2144876ce8080ce4f36e3961bd5301abdf599df124c31fd68ba51be54a",
+        "start_line": 2137,
+        "text": "    if (trimStartMillis < 0 || trimEndMillis < 0 || fadeInMillis < 0 || fadeOutMillis < 0\n        || fadeInCurve < 0 || fadeInCurve > 2 || fadeOutCurve < 0 || fadeOutCurve > 2\n        || gainCentibels < -2400 || gainCentibels > 1200\n"
+      },
+      "wire": {
+        "sha256": "22bcced509f845a8449b61acfc2969b310133ecb332803e6a19952c92bbda503",
+        "start_line": 2185,
+        "text": "        echo::desktop::AssetAdjustmentWire adjustment;\n        adjustment.trim_start_millis = static_cast<std::uint64_t>(trimStartMillis);\n        adjustment.trim_end_millis = static_cast<std::uint64_t>(trimEndMillis);\n        adjustment.fade_in_millis = static_cast<std::uint64_t>(fadeInMillis);\n        adjustment.fade_out_millis = static_cast<std::uint64_t>(fadeOutMillis);\n        adjustment.fade_in_curve = static_cast<std::uint8_t>(fadeInCurve);\n        adjustment.fade_out_curve = static_cast<std::uint8_t>(fadeOutCurve);\n        adjustment.gain_centibels = static_cast<std::int16_t>(gainCentibels);\n        adjustment.low_cut_hertz = static_cast<std::uint16_t>(lowCutHertz);\n"
+      }
+    }
+  },
+  "wave_domain": {
+    "full_sha256": "dff1e23cfd84003daa0311263b3739bba980aca5e6670b54ad7650604f66219f",
+    "path": "wave/crates/echo-domain/src/adjustment.rs",
+    "snippets": {
+      "caps": {
+        "sha256": "b3ecf4952c55d2f01b8d457ae0880de7378c7e341890fc08652f80ead0861daf",
+        "start_line": 17,
+        "text": "pub const MIN_GAIN_CENTIBELS: i16 = -2_400;\n/// Highest supported output gain in hundredths of one decibel.\npub const MAX_GAIN_CENTIBELS: i16 = 1_200;\n"
+      },
+      "guard": {
+        "sha256": "c0363efcc70321b1f3b889baba4084125ad3732525d39a7fd0d6fcfb5fb85e5e",
+        "start_line": 1230,
+        "text": "    pub fn new(\n        source_duration_millis: u64,\n        trim_start_millis: u64,\n        trim_end_millis: u64,\n        fade_in_millis: u64,\n        fade_out_millis: u64,\n        effects: AdjustmentEffects,\n    ) -> Result<Self, AdjustmentGraphError> {\n        if source_duration_millis == 0\n            || trim_start_millis >= trim_end_millis\n            || trim_end_millis > source_duration_millis\n        {\n            return Err(AdjustmentGraphError::InvalidTrimRange);\n        }\n        if fade_in_millis.saturating_add(fade_out_millis) > trim_end_millis - trim_start_millis {\n            return Err(AdjustmentGraphError::OverlappingFades);\n        }\n        if !(MIN_GAIN_CENTIBELS..=MAX_GAIN_CENTIBELS).contains(&effects.gain_centibels) {\n            return Err(AdjustmentGraphError::GainOutOfRange);\n        }\n"
+      }
+    }
+  },
+  "wave_draft": {
+    "full_sha256": "50b0b5d2a3f5852881fdf6a81988898dccbe45d1cd235ec77ab838a632e3826b",
+    "path": "wave/apps/desktop/qml/SoundAdjustmentDraft.qml",
+    "snippets": {
+      "fields": {
+        "sha256": "1d20307032941f805b1ef2fcc0b591bce9e6a484105a1da1e90d3958329f8ac0",
+        "start_line": 17,
+        "text": "    property double baseAdjustmentRevision: 0\n    property bool publishing: false\n    property bool saveConflicted: false\n    readonly property bool revisionConflict: asset !== null && (saveConflicted || Number(asset.adjustmentRevision || 0) !== baseAdjustmentRevision)\n    readonly property bool gestureActive: _gestureStart !== null\n\n    property int trimStartMillis: 0\n    property int trimEndMillis: 0\n    property int fadeInMillis: 0\n    property int fadeOutMillis: 0\n    property int fadeInCurve: 0\n    property int fadeOutCurve: 0\n    property int gainCentibels: 0\n    property int lowCutHertz: 0\n"
+      },
+      "gain": {
+        "sha256": "680a05df117432965502a105b2c76520b36a776611f9e6ae9efa29f46a571b4a",
+        "start_line": 1352,
+        "text": "    function setGain(centibels: int): void {\n        gainCentibels = Math.round(clamp(centibels, -2400, 1200));\n        pushCurrent();\n    }\n\n"
+      },
+      "gesture": {
+        "sha256": "5ffe8520233eede1cdc77c1c0f3a296254c0394df85991972d2314cd79728a41",
+        "start_line": 1004,
+        "text": "    function pushCurrent(): void {\n        if (_restoring || _gestureStart !== null)\n            return;\n        const current = snapshot();\n        if (_historyIndex >= 0 && sameSnapshot(current, _history[_historyIndex]))\n            return;\n        const next = _history.slice(0, _historyIndex + 1);\n        next.push(copySnapshot(current));\n        _history = next;\n        _historyIndex = next.length - 1;\n    }\n\n    function beginGesture(): void {\n        if (_gestureStart === null) {\n            _gestureStart = copySnapshot(snapshot());\n        }\n    }\n\n    function endGesture(): void {\n        if (_gestureStart === null)\n            return;\n        const start = _gestureStart;\n        _gestureStart = null;\n        if (!sameSnapshot(start, snapshot()))\n            pushCurrent();\n    }\n\n"
+      },
+      "reset": {
+        "sha256": "d9cc792c7be1bcfa7789e70399b756e5fc174b31a9c5da8e33f2e29f574ec9ed",
+        "start_line": 991,
+        "text": "    function resetFromAsset(): void {\n        _resetting = true;\n        baseAdjustmentRevision = asset ? Number(asset.adjustmentRevision || 0) : 0;\n        saveConflicted = false;\n        const persisted = assetSnapshot();\n        applySnapshot(persisted);\n        _savedSnapshot = copySnapshot(persisted);\n        _history = [copySnapshot(persisted)];\n        _historyIndex = 0;\n        _gestureStart = null;\n        _resetting = false;\n    }\n\n"
+      },
+      "save": {
+        "sha256": "729b38096d5ae09a08eaaa3900635677f211686ffd03423876d8ac0653679e9a",
+        "start_line": 2027,
+        "text": "    function save(): void {\n        if (!asset || !dirty)\n            return;\n        publishing = true;\n        try {\n            saveRequested(trimStartMillis, trimEndMillis, fadeInMillis, fadeOutMillis, fadeInCurve, fadeOutCurve, gainCentibels, lowCutHertz, restorationEnabled, dePlosiveEnabled, dePlosiveFrequencyHertz, dePlosiveSensitivityPercent, dePlosiveReductionCentibels, dePlosiveReleaseMillis, noiseReductionEnabled, noiseReductionCentibels, noiseReductionSensitivityPercent, noiseReductionSmoothingMillis, deEsserEnabled, deEsserFrequencyHertz, deEsserThresholdCentibels, deEsserReductionCentibels, deHumEnabled, deHumFundamentalHertz, deHumHarmonicCount, deHumQualityTenths, deHumDepthCentibels, deClickEnabled, deClickSensitivityPercent, deClickMaximumClickMicroseconds, deClickRepairPercent, channelRepairEnabled, channelRepairInvertLeft, channelRepairInvertRight, channelRepairSwapChannels, channelRepairMonoFoldDown, channelRepairBalancePercent, equalizerEnabled, copyEqualizerBands(equalizerBands), compressorEnabled, compressorThresholdCentibels, compressorRatioTenths, compressorAttackMillis, compressorReleaseMillis, compressorMakeupCentibels, reverbCharacter, reverbEnabled, reverbMixPercent, reverbPreDelayMillis, reverbDecayMillis, reverbSizePercent, reverbDampingPercent, reverbLowCutHertz, reverbHighCutHertz, limiterEnabled, limiterCeilingCentibels, limiterReleaseMillis, copyEffectChain(effectChain), copyEditSegments(editSegments, trimStartMillis, trimEndMillis), copyEffectMasks(effectMasks, effectChain, trimStartMillis, trimEndMillis), copyCreativeVfx(creativeVfx), copySpectralRepair(spectralRepair), copySpace(space));\n        } finally {\n            publishing = false;\n        }\n    }\n\n    function acknowledgeSavedRevision(revision: real): void {\n        if (!publishing) return;\n        baseAdjustmentRevision = revision;\n        saveConflicted = false;\n    }\n\n    function markSourceSaved(): bool {\n        // The native acknowledgement names the revision this window published.\n        // A later Catalog observation must not acknowledge somebody else's graph.\n        if (!publishing || revisionConflict || !sameSnapshot(snapshot(), assetSnapshot()))\n            return false;\n        markSaved();\n        return true;\n    }\n\n"
+      }
+    }
+  },
+  "wave_schema": {
+    "full_sha256": "afa18960ce82970449c47121b63c78fddaed8ec022bab7f7174b48193acc8304",
+    "path": "wave/crates/echo-catalog/src/schema.rs",
+    "snippets": {
+      "id": {
+        "sha256": "55adfddd369e8f2168a3d4e8fee6a06fdcb06defaf58a338b1d35e084626f094",
+        "start_line": 936,
+        "text": "CREATE TABLE IF NOT EXISTS asset_adjustment_revisions (\n    id                    INTEGER PRIMARY KEY AUTOINCREMENT,\n    asset_id              TEXT NOT NULL REFERENCES assets(id),\n"
+      }
+    }
+  },
+  "wave_timeline": {
+    "full_sha256": "4e920717c212376f25faef830ef8e08c7c9608b08eac74dd92703cea4b296947",
+    "path": "wave/apps/desktop/qml/SoundEditorTimeline.qml",
+    "snippets": {
+      "clamp": {
+        "sha256": "2c724d1f49c89147de48d223ed4732ee0c49d37cda85b047e8320db9a8ede9ba",
+        "start_line": 86,
+        "text": "    function clamp(value: real, minimum: real, maximum: real): real {\n        return Math.max(minimum, Math.min(maximum, value));\n    }\n\n"
+      },
+      "gain": {
+        "sha256": "39169675c555fd4aacaa962ee203d13516a742dfeeeaa236d35ccdf9c4ddffba",
+        "start_line": 179,
+        "text": "    function gainToY(centibels: int): real {\n        const top = 22;\n        const bottom = Math.max(top + 1, trackSurface.height - 22);\n        const normalized = (1200 - clamp(centibels, -2400, 1200)) / 3600;\n        return top + normalized * (bottom - top);\n    }\n\n    function yToGain(y: real): int {\n        const top = 22;\n        const bottom = Math.max(top + 1, trackSurface.height - 22);\n        const normalized = clamp((y - top) / (bottom - top), 0, 1);\n        return Math.round((1200 - normalized * 3600) / 50) * 50;\n    }\n\n"
+      },
+      "gesture": {
+        "sha256": "62af946e3c0db5e3e17a526c8a58ed3123ff65fd90a10b8d5199956575a2d76d",
+        "start_line": 893,
+        "text": "                    const point = mapToItem(trackSurface, mouse.x, mouse.y);\n                    const gain = timeline.yToGain(point.y);\n                    timeline.gainRequested(gain);\n                    timeline.gestureReadout = timeline.formatGain(gain);\n                }\n"
+      }
+    }
+  },
+  "wave_tx": {
+    "full_sha256": "b22fdd4e7de321ce61f7c4bb441712fe412659e1eea8403c3be409b08e91d48d",
+    "path": "wave/crates/echo-catalog/src/catalog.rs",
+    "snippets": {
+      "tx": {
+        "sha256": "a33a1ad9da3868f0911a4236c87a5b7c74d2615cec77ca5ddaeeaeac1484523e",
+        "start_line": 1282,
+        "text": "    pub fn with_transaction<T, E>(\n        &self,\n        operation: impl FnOnce(&rusqlite::Transaction<'_>) -> Result<T, E>,\n    ) -> Result<T, E>\n    where\n        E: From<CatalogError>,\n    {\n        let connection = self.connection.lock().expect(\"catalog mutex poisoned\");\n        let transaction = connection\n            .unchecked_transaction()\n            .map_err(catalog_error_into)?;\n        let result = operation(&transaction)?;\n        transaction.commit().map_err(catalog_error_into)?;\n        Ok(result)\n    }\n\n"
+      }
+    }
+  },
+  "wave_wire": {
+    "full_sha256": "ba4ddffbe887f46a6c2e62263bea5b764626a05b99341a6c6cc5105b2d0f4fb3",
+    "path": "wave/crates/echo-desktop-bridge/src/session.rs",
+    "snippets": {
+      "graph": {
+        "sha256": "fdb7327e5b1d71712c6cfb45101a7cd4f6a6dd6cf0ded979714bde02419b9e3f",
+        "start_line": 544,
+        "text": "fn adjustment_graph_from_wire(\n    duration: u64,\n    adjustment: &crate::ffi::AssetAdjustmentWire,\n) -> Result<echo_domain::AdjustmentGraph, SessionError> {\n    echo_domain::AdjustmentGraph::new(\n        duration,\n        adjustment.trim_start_millis,\n        adjustment.trim_end_millis,\n        adjustment.fade_in_millis,\n        adjustment.fade_out_millis,\n        echo_domain::AdjustmentEffects::new(\n            echo_domain::FadeCurves::new(\n                echo_domain::FadeCurve::from_catalog_value(i64::from(adjustment.fade_in_curve))\n                    .map_err(|error| SessionError {\n                        message: error.to_string(),\n                    })?,\n                echo_domain::FadeCurve::from_catalog_value(i64::from(adjustment.fade_out_curve))\n                    .map_err(|error| SessionError {\n                        message: error.to_string(),\n                    })?,\n            ),\n            adjustment.gain_centibels,\n            adjustment.low_cut_hertz,\n        )\n"
+      }
+    }
+  },
+  "wave_workspace": {
+    "full_sha256": "29c2c9f8d73de50d9a1bda55e002e9af6a47773b071c456aeebd343bd4e37a12",
+    "path": "wave/apps/desktop/qml/SoundEditingWorkspace.qml",
+    "snippets": {
+      "ack": {
+        "sha256": "fef03d287ac42f2e9e431a680b13318aafb5c47cfe44cee128c5f784bd34cb0f",
+        "start_line": 681,
+        "text": "        function onAssetAdjustmentSaved(assetId, revision): void {\n            if (!workspace.editingProjectClip && workspace.hasAsset && workspace.asset.id === assetId && adjustmentDraft.publishing)\n                adjustmentDraft.acknowledgeSavedRevision(revision);\n        }\n"
+      },
+      "gain": {
+        "sha256": "4663abfeb24fae387f6c26778cfd0961a8907dbec08a920d79f9977839c0e213",
+        "start_line": 1376,
+        "text": "                            onGainRequested: gain => adjustmentDraft.setGain(gain)"
+      },
+      "save": {
+        "sha256": "fb66711875483b7b4d4ceb6606cf316b3c6ae267be5e277c8bed32367440b71a",
+        "start_line": 712,
+        "text": "        onSaveRequested: function (startMillis, endMillis, fadeIn, fadeOut, fadeInCurve, fadeOutCurve, gain, lowCut, restorationEnabled, dePlosiveEnabled, dePlosiveFrequency, dePlosiveSensitivity, dePlosiveReduction, dePlosiveRelease, noiseEnabled, noiseReduction, noiseSensitivity, noiseSmoothing, deEsserEnabled, deEsserFrequency, deEsserThreshold, deEsserReduction, deHumEnabled, deHumFundamental, deHumHarmonicCount, deHumQuality, deHumDepth, deClickEnabled, deClickSensitivity, deClickMaximumClick, deClickRepair, channelRepairEnabled, channelRepairInvertLeft, channelRepairInvertRight, channelRepairSwapChannels, channelRepairMonoFoldDown, channelRepairBalance, equalizerEnabled, equalizerBands, compressorEnabled, compressorThreshold, compressorRatio, compressorAttack, compressorRelease, compressorMakeup, reverbCharacter, reverbEnabled, reverbMix, reverbPreDelay, reverbDecay, reverbSize, reverbDamping, reverbLowCut, reverbHighCut, limiterEnabled, limiterCeiling, limiterRelease, effectChain, editSegments, effectMasks, creativeVfx, spectralRepair, space) {\n            if (backend.setAssetAdjustment(workspace.asset.id, startMillis, endMillis, fadeIn, fadeOut, fadeInCurve, fadeOutCurve, gain, lowCut, restorationEnabled, dePlosiveEnabled, dePlosiveFrequency, dePlosiveSensitivity, dePlosiveReduction, dePlosiveRelease, noiseEnabled, noiseReduction, noiseSensitivity, noiseSmoothing, deEsserEnabled, deEsserFrequency, deEsserThreshold, deEsserReduction, deHumEnabled, deHumFundamental, deHumHarmonicCount, deHumQuality, deHumDepth, deClickEnabled, deClickSensitivity, deClickMaximumClick, deClickRepair, channelRepairEnabled, channelRepairInvertLeft, channelRepairInvertRight, channelRepairSwapChannels, channelRepairMonoFoldDown, channelRepairBalance, equalizerEnabled, equalizerBands, compressorEnabled, compressorThreshold, compressorRatio, compressorAttack, compressorRelease, compressorMakeup, reverbCharacter, reverbEnabled, reverbMix, reverbPreDelay, reverbDecay, reverbSize, reverbDamping, reverbLowCut, reverbHighCut, limiterEnabled, limiterCeiling, limiterRelease, effectChain, editSegments, effectMasks, creativeVfx, spectralRepair, space, workspace.projectDocument, workspace.projectClipId, adjustmentDraft.baseAdjustmentRevision)) {\n                if (workspace.editingProjectClip) adjustmentDraft.markSaved();\n                else if (!adjustmentDraft.markSourceSaved()) {\n                    adjustmentDraft.saveConflicted = true;\n                    workspace.showProcessingRecipeNotice(qsTr(\"This sound changed elsewhere. Your edits are still here; reload the saved sound to continue.\"));\n                }\n                workspace.auditionOriginal = false;\n            }\n        }\n    }\n\n"
+      }
+    }
+  }
+}
