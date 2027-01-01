@@ -10,6 +10,7 @@ DIRECTORY='src/assessment/providers'
 KNOWN={
  'TYPESCRIPT_CURRENT_RAW_CALL':('STAGE65_TYPESCRIPT_RAW','732eaa1a888194beb3fefc77506a5e1426c465902d2fb3cb52f215e102e1d3fd'),
  'PYTHON_CURRENT_RAW_CALL':('CURRENT_PYTHON_RAW','ca6c89269cd99234052d9857d75deaf5d502ace2de5e67ff1d4443f345d6a198'),
+ 'CPP_CURRENT_WAVE_SERIAL_PAIR':('CURRENT_WAVE_SERIAL_PAIR','2e3cea48398a12cee889157df73349b946e70835a4f1662396626930c413b56e'),
 }
 
 
@@ -32,6 +33,8 @@ def select(provider):
         from . import raw_ts as owner
     elif d['owner']=='CURRENT_PYTHON_RAW':
         from . import raw_python as owner
+    elif d['owner']=='CURRENT_WAVE_SERIAL_PAIR':
+        from . import raw_wave_pair as owner
     else:
         raise ValueError('CURRENT_UNREGISTERED_OWNER')
     need(owner.PROVIDER==provider,'CURRENT_OWNER_BINDING')
