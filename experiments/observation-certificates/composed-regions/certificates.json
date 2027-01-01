@@ -1,0 +1,2859 @@
+{
+  "full-local@1": {
+    "P": {
+      "forbidden_assumptions": [],
+      "horizon": 1,
+      "minimal_pairs": [
+        []
+      ],
+      "model_binding": "4f2fae6003144a768401fec8495dabcc638dce58fa2bee6efa8e445ca338f6ec",
+      "oracle_calls": 1,
+      "seed_count": 0,
+      "witnesses": []
+    },
+    "S": {
+      "forbidden_assumptions": [],
+      "horizon": 1,
+      "minimal_pairs": [
+        [
+          "cursor"
+        ],
+        [
+          "gt0"
+        ],
+        [
+          "gt1"
+        ],
+        [
+          "remaining"
+        ]
+      ],
+      "model_binding": "7281296bf666b24993c9dd2d893d890aa93b294097a0db4234ecf972d2deca9a",
+      "oracle_calls": 6,
+      "seed_count": 0,
+      "witnesses": [
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "last-result",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "last-result",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:none",
+            "edges": [
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:none"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:normal",
+            "edges": [
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:normal"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "full-local@2": {
+    "P": {
+      "forbidden_assumptions": [],
+      "horizon": 2,
+      "minimal_pairs": [
+        [
+          "compatible-derived"
+        ],
+        [
+          "currentWord"
+        ],
+        [
+          "memberMask"
+        ],
+        [
+          "hasA",
+          "hasB",
+          "layerCount"
+        ]
+      ],
+      "model_binding": "4f2fae6003144a768401fec8495dabcc638dce58fa2bee6efa8e445ca338f6ec",
+      "oracle_calls": 10,
+      "seed_count": 0,
+      "witnesses": [
+        {
+          "assumption_choices": [],
+          "clause": [
+            "compatible-derived",
+            "currentWord",
+            "hasA",
+            "hasB",
+            "layerCount",
+            "memberMask"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "compatible-derived",
+            "currentWord",
+            "hasA",
+            "hasB",
+            "layerCount",
+            "memberMask"
+          ],
+          "path": {
+            "bad": "paint-000:end:apply-old:0",
+            "edges": [
+              "paint-000:choose->0",
+              "paint-040:suffix:abort->0"
+            ],
+            "initial": "paint-000:choose"
+          },
+          "seams": [
+            [
+              "paint-000:choose",
+              "paint-000:choose"
+            ],
+            [
+              "paint-000:suffix:abort",
+              "paint-040:suffix:abort"
+            ],
+            [
+              "paint-040:end:abort:0",
+              "paint-000:end:apply-old:0"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "compatible-derived",
+            "currentWord",
+            "hasB",
+            "layerCount",
+            "memberMask"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "compatible-derived",
+            "currentWord",
+            "hasB",
+            "layerCount",
+            "memberMask"
+          ],
+          "path": {
+            "bad": "paint-008:end:apply-old:0",
+            "edges": [
+              "paint-008:choose->0",
+              "paint-040:suffix:abort->0"
+            ],
+            "initial": "paint-008:choose"
+          },
+          "seams": [
+            [
+              "paint-008:choose",
+              "paint-008:choose"
+            ],
+            [
+              "paint-008:suffix:abort",
+              "paint-040:suffix:abort"
+            ],
+            [
+              "paint-040:end:abort:0",
+              "paint-008:end:apply-old:0"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "compatible-derived",
+            "currentWord",
+            "hasA",
+            "layerCount",
+            "memberMask"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "compatible-derived",
+            "currentWord",
+            "hasA",
+            "layerCount",
+            "memberMask"
+          ],
+          "path": {
+            "bad": "paint-016:end:apply-old:0",
+            "edges": [
+              "paint-016:choose->0",
+              "paint-040:suffix:abort->0"
+            ],
+            "initial": "paint-016:choose"
+          },
+          "seams": [
+            [
+              "paint-016:choose",
+              "paint-016:choose"
+            ],
+            [
+              "paint-016:suffix:abort",
+              "paint-040:suffix:abort"
+            ],
+            [
+              "paint-040:end:abort:0",
+              "paint-016:end:apply-old:0"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "compatible-derived",
+            "currentWord",
+            "hasB",
+            "memberMask"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "compatible-derived",
+            "currentWord",
+            "hasB",
+            "memberMask"
+          ],
+          "path": {
+            "bad": "paint-040:end:abort:0",
+            "edges": [
+              "paint-040:choose->0",
+              "paint-056:suffix:apply-old->0"
+            ],
+            "initial": "paint-040:choose"
+          },
+          "seams": [
+            [
+              "paint-040:choose",
+              "paint-040:choose"
+            ],
+            [
+              "paint-040:suffix:apply-old",
+              "paint-056:suffix:apply-old"
+            ],
+            [
+              "paint-056:end:apply-old:0",
+              "paint-040:end:abort:0"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "compatible-derived",
+            "currentWord",
+            "layerCount",
+            "memberMask"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "compatible-derived",
+            "currentWord",
+            "layerCount",
+            "memberMask"
+          ],
+          "path": {
+            "bad": "paint-040:end:abort:0",
+            "edges": [
+              "paint-040:choose->0",
+              "paint-144:suffix:apply-old->0"
+            ],
+            "initial": "paint-040:choose"
+          },
+          "seams": [
+            [
+              "paint-040:choose",
+              "paint-040:choose"
+            ],
+            [
+              "paint-040:suffix:apply-old",
+              "paint-144:suffix:apply-old"
+            ],
+            [
+              "paint-144:end:apply-old:0",
+              "paint-040:end:abort:0"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "compatible-derived",
+            "currentWord",
+            "hasA",
+            "memberMask"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "compatible-derived",
+            "currentWord",
+            "hasA",
+            "memberMask"
+          ],
+          "path": {
+            "bad": "paint-040:end:abort:0",
+            "edges": [
+              "paint-040:choose->0",
+              "paint-080:suffix:apply-old->0"
+            ],
+            "initial": "paint-040:choose"
+          },
+          "seams": [
+            [
+              "paint-040:choose",
+              "paint-040:choose"
+            ],
+            [
+              "paint-040:suffix:apply-old",
+              "paint-080:suffix:apply-old"
+            ],
+            [
+              "paint-080:end:apply-old:0",
+              "paint-040:end:abort:0"
+            ]
+          ]
+        }
+      ]
+    },
+    "S": {
+      "forbidden_assumptions": [],
+      "horizon": 2,
+      "minimal_pairs": [
+        [
+          "cursor"
+        ],
+        [
+          "remaining"
+        ],
+        [
+          "gt0",
+          "gt1"
+        ],
+        [
+          "gt0",
+          "parity"
+        ],
+        [
+          "gt1",
+          "parity"
+        ]
+      ],
+      "model_binding": "7281296bf666b24993c9dd2d893d890aa93b294097a0db4234ecf972d2deca9a",
+      "oracle_calls": 11,
+      "seed_count": 0,
+      "witnesses": [
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "last-result",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "last-result",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:none",
+            "edges": [
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:none"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt1",
+            "last-result",
+            "parity",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt1",
+            "last-result",
+            "parity",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:none",
+            "edges": [
+              "distinct:4:0:none->0",
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:0:none"
+            ],
+            [
+              "distinct:4:1:normal",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:none"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt0",
+            "last-result",
+            "parity",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt0",
+            "last-result",
+            "parity",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:none",
+            "edges": [
+              "distinct:4:1:none->0",
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:1:none"
+            ],
+            [
+              "distinct:4:2:normal",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:none"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:normal",
+            "edges": [
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:normal"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt1",
+            "parity",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt1",
+            "parity",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:normal",
+            "edges": [
+              "distinct:4:0:none->0",
+              "distinct:4:2:normal->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:0:none"
+            ],
+            [
+              "distinct:4:1:normal",
+              "distinct:4:2:normal"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:normal"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt0",
+            "parity",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt0",
+            "parity",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:normal",
+            "edges": [
+              "distinct:4:1:none->0",
+              "distinct:4:2:normal->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:1:none"
+            ],
+            [
+              "distinct:4:2:normal",
+              "distinct:4:2:normal"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:normal"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "full-local@3": {
+    "P": {
+      "forbidden_assumptions": [],
+      "horizon": 3,
+      "minimal_pairs": [
+        [
+          "compatible-derived"
+        ],
+        [
+          "currentWord"
+        ],
+        [
+          "memberMask"
+        ],
+        [
+          "hasA",
+          "hasB",
+          "layerCount"
+        ]
+      ],
+      "model_binding": "4f2fae6003144a768401fec8495dabcc638dce58fa2bee6efa8e445ca338f6ec",
+      "oracle_calls": 10,
+      "seed_count": 0,
+      "witnesses": [
+        {
+          "assumption_choices": [],
+          "clause": [
+            "compatible-derived",
+            "currentWord",
+            "hasA",
+            "hasB",
+            "layerCount",
+            "memberMask"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "compatible-derived",
+            "currentWord",
+            "hasA",
+            "hasB",
+            "layerCount",
+            "memberMask"
+          ],
+          "path": {
+            "bad": "paint-000:end:apply-old:0",
+            "edges": [
+              "paint-000:choose->0",
+              "paint-040:suffix:abort->0"
+            ],
+            "initial": "paint-000:choose"
+          },
+          "seams": [
+            [
+              "paint-000:choose",
+              "paint-000:choose"
+            ],
+            [
+              "paint-000:suffix:abort",
+              "paint-040:suffix:abort"
+            ],
+            [
+              "paint-040:end:abort:0",
+              "paint-000:end:apply-old:0"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "compatible-derived",
+            "currentWord",
+            "hasB",
+            "layerCount",
+            "memberMask"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "compatible-derived",
+            "currentWord",
+            "hasB",
+            "layerCount",
+            "memberMask"
+          ],
+          "path": {
+            "bad": "paint-008:end:apply-old:0",
+            "edges": [
+              "paint-008:choose->0",
+              "paint-040:suffix:abort->0"
+            ],
+            "initial": "paint-008:choose"
+          },
+          "seams": [
+            [
+              "paint-008:choose",
+              "paint-008:choose"
+            ],
+            [
+              "paint-008:suffix:abort",
+              "paint-040:suffix:abort"
+            ],
+            [
+              "paint-040:end:abort:0",
+              "paint-008:end:apply-old:0"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "compatible-derived",
+            "currentWord",
+            "hasA",
+            "layerCount",
+            "memberMask"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "compatible-derived",
+            "currentWord",
+            "hasA",
+            "layerCount",
+            "memberMask"
+          ],
+          "path": {
+            "bad": "paint-016:end:apply-old:0",
+            "edges": [
+              "paint-016:choose->0",
+              "paint-040:suffix:abort->0"
+            ],
+            "initial": "paint-016:choose"
+          },
+          "seams": [
+            [
+              "paint-016:choose",
+              "paint-016:choose"
+            ],
+            [
+              "paint-016:suffix:abort",
+              "paint-040:suffix:abort"
+            ],
+            [
+              "paint-040:end:abort:0",
+              "paint-016:end:apply-old:0"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "compatible-derived",
+            "currentWord",
+            "hasB",
+            "memberMask"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "compatible-derived",
+            "currentWord",
+            "hasB",
+            "memberMask"
+          ],
+          "path": {
+            "bad": "paint-040:end:abort:0",
+            "edges": [
+              "paint-040:choose->0",
+              "paint-056:suffix:apply-old->0"
+            ],
+            "initial": "paint-040:choose"
+          },
+          "seams": [
+            [
+              "paint-040:choose",
+              "paint-040:choose"
+            ],
+            [
+              "paint-040:suffix:apply-old",
+              "paint-056:suffix:apply-old"
+            ],
+            [
+              "paint-056:end:apply-old:0",
+              "paint-040:end:abort:0"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "compatible-derived",
+            "currentWord",
+            "layerCount",
+            "memberMask"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "compatible-derived",
+            "currentWord",
+            "layerCount",
+            "memberMask"
+          ],
+          "path": {
+            "bad": "paint-040:end:abort:0",
+            "edges": [
+              "paint-040:choose->0",
+              "paint-144:suffix:apply-old->0"
+            ],
+            "initial": "paint-040:choose"
+          },
+          "seams": [
+            [
+              "paint-040:choose",
+              "paint-040:choose"
+            ],
+            [
+              "paint-040:suffix:apply-old",
+              "paint-144:suffix:apply-old"
+            ],
+            [
+              "paint-144:end:apply-old:0",
+              "paint-040:end:abort:0"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "compatible-derived",
+            "currentWord",
+            "hasA",
+            "memberMask"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "compatible-derived",
+            "currentWord",
+            "hasA",
+            "memberMask"
+          ],
+          "path": {
+            "bad": "paint-040:end:abort:0",
+            "edges": [
+              "paint-040:choose->0",
+              "paint-080:suffix:apply-old->0"
+            ],
+            "initial": "paint-040:choose"
+          },
+          "seams": [
+            [
+              "paint-040:choose",
+              "paint-040:choose"
+            ],
+            [
+              "paint-040:suffix:apply-old",
+              "paint-080:suffix:apply-old"
+            ],
+            [
+              "paint-080:end:apply-old:0",
+              "paint-040:end:abort:0"
+            ]
+          ]
+        }
+      ]
+    },
+    "S": {
+      "forbidden_assumptions": [],
+      "horizon": 3,
+      "minimal_pairs": [],
+      "model_binding": "7281296bf666b24993c9dd2d893d890aa93b294097a0db4234ecf972d2deca9a",
+      "oracle_calls": 4,
+      "seed_count": 0,
+      "witnesses": [
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "last-result",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "last-result",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:none",
+            "edges": [
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:none"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "last-result"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "last-result"
+          ],
+          "path": {
+            "bad": "distinct:4:3:none",
+            "edges": [
+              "distinct:4:0:none->0",
+              "distinct:4:1:none->0",
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:0:none"
+            ],
+            [
+              "distinct:4:1:normal",
+              "distinct:4:1:none"
+            ],
+            [
+              "distinct:4:2:normal",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:none"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:normal",
+            "edges": [
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:normal"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [],
+          "concrete_lower_witness": true,
+          "concrete_upper_path": true,
+          "feature_choices": [],
+          "path": {
+            "bad": "distinct:4:3:normal",
+            "edges": [
+              "distinct:4:0:none->0",
+              "distinct:4:1:normal->0",
+              "distinct:4:2:normal->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:0:none"
+            ],
+            [
+              "distinct:4:1:normal",
+              "distinct:4:1:normal"
+            ],
+            [
+              "distinct:4:2:normal",
+              "distinct:4:2:normal"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:normal"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "paint-corrected": {
+    "capture": {
+      "forbidden_assumptions": [],
+      "horizon": 3,
+      "minimal_pairs": [
+        []
+      ],
+      "model_binding": "e49421a77ee0fc2f4fcee96a2738eb6f1c27c69073077f8b4a52d1a2f09b186e",
+      "oracle_calls": 1,
+      "seed_count": 0,
+      "witnesses": []
+    },
+    "listener": {
+      "forbidden_assumptions": [],
+      "horizon": 3,
+      "minimal_pairs": [
+        []
+      ],
+      "model_binding": "9a2b3fc2c10a48d57023d9b011d58c25fbaec312e9d090e9e4ef4b8bd86edac7",
+      "oracle_calls": 1,
+      "seed_count": 0,
+      "witnesses": []
+    }
+  },
+  "paint-stale": {
+    "capture": {
+      "forbidden_assumptions": [],
+      "horizon": 3,
+      "minimal_pairs": [
+        []
+      ],
+      "model_binding": "9939accf80433fb033baa09e78fe1ccb094a29153e8cffcdac85f81cabbb9a57",
+      "oracle_calls": 1,
+      "seed_count": 0,
+      "witnesses": []
+    },
+    "listener": {
+      "forbidden_assumptions": [],
+      "horizon": 3,
+      "minimal_pairs": [
+        []
+      ],
+      "model_binding": "9a2b3fc2c10a48d57023d9b011d58c25fbaec312e9d090e9e4ef4b8bd86edac7",
+      "oracle_calls": 1,
+      "seed_count": 0,
+      "witnesses": []
+    }
+  },
+  "rust-atomic-coupling": {
+    "forbidden_assumptions": [],
+    "horizon": 100,
+    "minimal_pairs": [
+      []
+    ],
+    "model_binding": "668f1062a5a45430099d9fc28c22bad1aeb44d1951f6aba83bcb527fc3ae003c",
+    "oracle_calls": 1,
+    "seed_count": 0,
+    "witnesses": []
+  },
+  "rust-atomic-invalidate-coupling": {
+    "forbidden_assumptions": [],
+    "horizon": 100,
+    "minimal_pairs": [
+      [
+        "A-active",
+        "B-active",
+        "permitA",
+        "permitB"
+      ]
+    ],
+    "model_binding": "21a1b91e497421564c455c5f4b43bc3db9be9c780d18cf67d5f2a1eda1ad9054",
+    "oracle_calls": 8,
+    "seed_count": 0,
+    "witnesses": [
+      {
+        "assumption_choices": [],
+        "clause": [
+          "A-active",
+          "permitB"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "A-active",
+          "permitB"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "0101|B-apply"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "0101"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "B-active",
+          "permitA"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "B-active",
+          "permitA"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "1010|A-apply"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "1010"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "permitA",
+          "permitB"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "permitA",
+          "permitB"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "1101|B-apply",
+            "1010|A-apply"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "1101"
+          ],
+          [
+            "1000",
+            "1010"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "B-active"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "B-active"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "1100|A-prepare",
+            "1010|A-apply"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "1100"
+          ],
+          [
+            "1110",
+            "1010"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "A-active"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "A-active"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "1100|B-prepare",
+            "0101|B-apply"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "1100"
+          ],
+          [
+            "1101",
+            "0101"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "permitB"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "permitB"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "1100|A-prepare",
+            "1110|A-apply",
+            "0101|B-apply"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "1100"
+          ],
+          [
+            "1110",
+            "1110"
+          ],
+          [
+            "0100",
+            "0101"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "permitA"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "permitA"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "1100|B-prepare",
+            "1101|B-apply",
+            "1010|A-apply"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "1100"
+          ],
+          [
+            "1101",
+            "1101"
+          ],
+          [
+            "1000",
+            "1010"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      }
+    ]
+  },
+  "rust-atomic-invalidate-local": {
+    "A": {
+      "forbidden_assumptions": [],
+      "horizon": 100,
+      "minimal_pairs": [
+        []
+      ],
+      "model_binding": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2",
+      "oracle_calls": 1,
+      "seed_count": 0,
+      "witnesses": []
+    },
+    "B": {
+      "forbidden_assumptions": [],
+      "horizon": 100,
+      "minimal_pairs": [
+        []
+      ],
+      "model_binding": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2",
+      "oracle_calls": 1,
+      "seed_count": 0,
+      "witnesses": []
+    }
+  },
+  "rust-atomic-local": {
+    "A": {
+      "forbidden_assumptions": [],
+      "horizon": 100,
+      "minimal_pairs": [
+        []
+      ],
+      "model_binding": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2",
+      "oracle_calls": 1,
+      "seed_count": 0,
+      "witnesses": []
+    },
+    "B": {
+      "forbidden_assumptions": [],
+      "horizon": 100,
+      "minimal_pairs": [
+        []
+      ],
+      "model_binding": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2",
+      "oracle_calls": 1,
+      "seed_count": 0,
+      "witnesses": []
+    }
+  },
+  "rust-recheck-coupling": {
+    "forbidden_assumptions": [],
+    "horizon": 100,
+    "minimal_pairs": [
+      []
+    ],
+    "model_binding": "60f5a8899fafc6f9a5d210de48a3e894b847a3ad3d5fd790794f31e7e0d99ec4",
+    "oracle_calls": 1,
+    "seed_count": 0,
+    "witnesses": []
+  },
+  "rust-recheck-local": {
+    "A": {
+      "forbidden_assumptions": [],
+      "horizon": 100,
+      "minimal_pairs": [
+        []
+      ],
+      "model_binding": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2",
+      "oracle_calls": 1,
+      "seed_count": 0,
+      "witnesses": []
+    },
+    "B": {
+      "forbidden_assumptions": [],
+      "horizon": 100,
+      "minimal_pairs": [
+        []
+      ],
+      "model_binding": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2",
+      "oracle_calls": 1,
+      "seed_count": 0,
+      "witnesses": []
+    }
+  },
+  "rust-stale-prepare-coupling": {
+    "forbidden_assumptions": [],
+    "horizon": 100,
+    "minimal_pairs": [],
+    "model_binding": "1668f92f367744cad3330c25237d1188754ed85b3593d8e38dfee3195181ef00",
+    "oracle_calls": 8,
+    "seed_count": 0,
+    "witnesses": [
+      {
+        "assumption_choices": [],
+        "clause": [
+          "A-active",
+          "permitB"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "A-active",
+          "permitB"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "0101|B-apply"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "0101"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "B-active",
+          "permitA"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "B-active",
+          "permitA"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "1010|A-apply"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "1010"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "permitA",
+          "permitB"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "permitA",
+          "permitB"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "1101|B-apply",
+            "1010|A-apply"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "1101"
+          ],
+          [
+            "1000",
+            "1010"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "B-active"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "B-active"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "1100|A-prepare",
+            "1010|A-apply"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "1100"
+          ],
+          [
+            "1110",
+            "1010"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "A-active"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "A-active"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "1100|B-prepare",
+            "0101|B-apply"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "1100"
+          ],
+          [
+            "1101",
+            "0101"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "permitB"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "permitB"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "1100|A-prepare",
+            "1110|A-apply",
+            "0101|B-apply"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "1100"
+          ],
+          [
+            "1110",
+            "1110"
+          ],
+          [
+            "0100",
+            "0101"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "permitA"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "permitA"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "1100|B-prepare",
+            "1101|B-apply",
+            "1010|A-apply"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "1100"
+          ],
+          [
+            "1101",
+            "1101"
+          ],
+          [
+            "1000",
+            "1010"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [],
+        "concrete_lower_witness": true,
+        "concrete_upper_path": true,
+        "feature_choices": [],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "1100|A-prepare",
+            "1110|B-prepare",
+            "1111|A-apply",
+            "0101|B-apply"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "1100"
+          ],
+          [
+            "1110",
+            "1110"
+          ],
+          [
+            "1111",
+            "1111"
+          ],
+          [
+            "0101",
+            "0101"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      }
+    ]
+  },
+  "rust-stale-prepare-local": {
+    "A": {
+      "forbidden_assumptions": [],
+      "horizon": 100,
+      "minimal_pairs": [
+        []
+      ],
+      "model_binding": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2",
+      "oracle_calls": 1,
+      "seed_count": 0,
+      "witnesses": []
+    },
+    "B": {
+      "forbidden_assumptions": [],
+      "horizon": 100,
+      "minimal_pairs": [
+        []
+      ],
+      "model_binding": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2",
+      "oracle_calls": 1,
+      "seed_count": 0,
+      "witnesses": []
+    }
+  },
+  "rust-unrestricted-coupling": {
+    "forbidden_assumptions": [],
+    "horizon": 100,
+    "minimal_pairs": [],
+    "model_binding": "0cf766b0ff50ae7102df23f44ae56228288ae00007420a20345c09c798820d40",
+    "oracle_calls": 3,
+    "seed_count": 0,
+    "witnesses": [
+      {
+        "assumption_choices": [],
+        "clause": [
+          "A-active"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "A-active"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "0100|B-clear"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "0100"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "B-active"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "B-active"
+        ],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "1000|A-clear"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "1000"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [],
+        "concrete_lower_witness": true,
+        "concrete_upper_path": true,
+        "feature_choices": [],
+        "path": {
+          "bad": "0000",
+          "edges": [
+            "1100|A-clear",
+            "0100|B-clear"
+          ],
+          "initial": "1100"
+        },
+        "seams": [
+          [
+            "1100",
+            "1100"
+          ],
+          [
+            "0100",
+            "0100"
+          ],
+          [
+            "0000",
+            "0000"
+          ]
+        ]
+      }
+    ]
+  },
+  "rust-unrestricted-local": {
+    "A": {
+      "forbidden_assumptions": [],
+      "horizon": 100,
+      "minimal_pairs": [
+        []
+      ],
+      "model_binding": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2",
+      "oracle_calls": 1,
+      "seed_count": 0,
+      "witnesses": []
+    },
+    "B": {
+      "forbidden_assumptions": [],
+      "horizon": 100,
+      "minimal_pairs": [
+        []
+      ],
+      "model_binding": "697ae472f7553564751d6151bb27e2cbb39c362d430fd9ecf45d4e0c2d8ecea2",
+      "oracle_calls": 1,
+      "seed_count": 0,
+      "witnesses": []
+    }
+  },
+  "shared-environment": {
+    "forbidden_assumptions": [
+      "A::only-own-mode",
+      "B::only-own-mode"
+    ],
+    "horizon": 1,
+    "minimal_pairs": [],
+    "model_binding": "6170ee40529bf50595408ec937a8e81ff587dc83f637c13f5edc5d41bdc79100",
+    "oracle_calls": 1,
+    "seed_count": 0,
+    "witnesses": [
+      {
+        "assumption_choices": [],
+        "clause": [],
+        "concrete_lower_witness": true,
+        "concrete_upper_path": true,
+        "feature_choices": [],
+        "path": {
+          "bad": "[\"s0\",\"t0\"]",
+          "edges": [
+            "[\"s0\",\"s0\"]|B|step0"
+          ],
+          "initial": "[\"s0\",\"s0\"]"
+        },
+        "seams": [
+          [
+            "[\"s0\",\"s0\"]",
+            "[\"s0\",\"s0\"]"
+          ],
+          [
+            "[\"s0\",\"t0\"]",
+            "[\"s0\",\"t0\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  "shared-provider-global": {
+    "forbidden_assumptions": [],
+    "horizon": 2,
+    "minimal_pairs": [
+      [
+        "packed"
+      ],
+      [
+        "L-private",
+        "R-private"
+      ]
+    ],
+    "model_binding": "b993ad43e4219b8decdb6e49aa253eb85f054b28cf909a41233acf463f4d5075",
+    "oracle_calls": 4,
+    "seed_count": 0,
+    "witnesses": [
+      {
+        "assumption_choices": [],
+        "clause": [
+          "L-private",
+          "packed"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "L-private",
+          "packed"
+        ],
+        "path": {
+          "bad": "[\"bad\",\"start\"]",
+          "edges": [
+            "[\"start\",\"start\"]|L|enter",
+            "[\"decoy\",\"start\"]|L|alien"
+          ],
+          "initial": "[\"start\",\"start\"]"
+        },
+        "seams": [
+          [
+            "[\"start\",\"start\"]",
+            "[\"start\",\"start\"]"
+          ],
+          [
+            "[\"good\",\"start\"]",
+            "[\"decoy\",\"start\"]"
+          ],
+          [
+            "[\"bad\",\"start\"]",
+            "[\"bad\",\"start\"]"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "R-private",
+          "packed"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "R-private",
+          "packed"
+        ],
+        "path": {
+          "bad": "[\"start\",\"bad\"]",
+          "edges": [
+            "[\"start\",\"start\"]|R|enter",
+            "[\"start\",\"decoy\"]|R|alien"
+          ],
+          "initial": "[\"start\",\"start\"]"
+        },
+        "seams": [
+          [
+            "[\"start\",\"start\"]",
+            "[\"start\",\"start\"]"
+          ],
+          [
+            "[\"start\",\"good\"]",
+            "[\"start\",\"decoy\"]"
+          ],
+          [
+            "[\"start\",\"bad\"]",
+            "[\"start\",\"bad\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  "shared-provider-local": {
+    "L": {
+      "forbidden_assumptions": [],
+      "horizon": 2,
+      "minimal_pairs": [
+        [
+          "joint-projection"
+        ],
+        [
+          "private"
+        ]
+      ],
+      "model_binding": "3519234664fcc65d6dc86cc45d150c6f9ca070f2f0e83f1cd068bd589418d6a0",
+      "oracle_calls": 3,
+      "seed_count": 0,
+      "witnesses": [
+        {
+          "assumption_choices": [],
+          "clause": [
+            "joint-projection",
+            "private"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "joint-projection",
+            "private"
+          ],
+          "path": {
+            "bad": "bad",
+            "edges": [
+              "enter",
+              "alien"
+            ],
+            "initial": "start"
+          },
+          "seams": [
+            [
+              "start",
+              "start"
+            ],
+            [
+              "good",
+              "decoy"
+            ],
+            [
+              "bad",
+              "bad"
+            ]
+          ]
+        }
+      ]
+    },
+    "R": {
+      "forbidden_assumptions": [],
+      "horizon": 2,
+      "minimal_pairs": [
+        [
+          "joint-projection"
+        ],
+        [
+          "private"
+        ]
+      ],
+      "model_binding": "26c1a7135f44127f37202a3c52a56015788e164fa42ef7adb2ea1b48aad52a7e",
+      "oracle_calls": 3,
+      "seed_count": 0,
+      "witnesses": [
+        {
+          "assumption_choices": [],
+          "clause": [
+            "joint-projection",
+            "private"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "joint-projection",
+            "private"
+          ],
+          "path": {
+            "bad": "bad",
+            "edges": [
+              "enter",
+              "alien"
+            ],
+            "initial": "start"
+          },
+          "seams": [
+            [
+              "start",
+              "start"
+            ],
+            [
+              "good",
+              "decoy"
+            ],
+            [
+              "bad",
+              "bad"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "source-small-capped-bindings": {
+    "count": "ae643a5e1e0b6f89977c419f28545635e025749d9d3d5063df15f5ce337f63ff",
+    "global": "8474c2977bf702559b034d31c80f142b25381a29e9b993e69302c88e4646ece9",
+    "projection": "58ca87c5db5e73c0e48e46b9583e42d1ab7a0fca4e0a5f2363cfac781864c661"
+  },
+  "source-small-local": {
+    "P": {
+      "forbidden_assumptions": [
+        "cut-compatible",
+        "cut-has-A",
+        "initial-compatible-only"
+      ],
+      "horizon": 2,
+      "minimal_pairs": [
+        [
+          "compatible-derived"
+        ],
+        [
+          "hasA"
+        ],
+        [
+          "hasB"
+        ],
+        [
+          "layerCount"
+        ]
+      ],
+      "model_binding": "e45c8ddc53e847b6a719839580799044f945e71c2faa59955c57d315e96ac06f",
+      "oracle_calls": 5,
+      "seed_count": 0,
+      "witnesses": [
+        {
+          "assumption_choices": [],
+          "clause": [
+            "compatible-derived",
+            "hasA",
+            "hasB",
+            "layerCount"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "compatible-derived",
+            "hasA",
+            "hasB",
+            "layerCount"
+          ],
+          "path": {
+            "bad": "paint-000:end:apply-old:0",
+            "edges": [
+              "paint-000:choose->0",
+              "paint-040:suffix:abort->0"
+            ],
+            "initial": "paint-000:choose"
+          },
+          "seams": [
+            [
+              "paint-000:choose",
+              "paint-000:choose"
+            ],
+            [
+              "paint-000:suffix:abort",
+              "paint-040:suffix:abort"
+            ],
+            [
+              "paint-040:end:abort:0",
+              "paint-000:end:apply-old:0"
+            ]
+          ]
+        }
+      ]
+    },
+    "S": {
+      "forbidden_assumptions": [],
+      "horizon": 2,
+      "minimal_pairs": [
+        [
+          "remaining"
+        ],
+        [
+          "gt0",
+          "gt1"
+        ]
+      ],
+      "model_binding": "b7ae89707087cb7ffc2aab0d4da93c36cc36b1ee21a2234be1c970feccbca49d",
+      "oracle_calls": 5,
+      "seed_count": 0,
+      "witnesses": [
+        {
+          "assumption_choices": [],
+          "clause": [
+            "gt0",
+            "gt1",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "gt0",
+            "gt1",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:none",
+            "edges": [
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:none"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "gt1",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "gt1",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:none",
+            "edges": [
+              "distinct:4:0:none->0",
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:0:none"
+            ],
+            [
+              "distinct:4:1:normal",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:none"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "gt0",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "gt0",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:none",
+            "edges": [
+              "distinct:4:1:none->0",
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:1:none"
+            ],
+            [
+              "distinct:4:2:normal",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:none"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "source-small-product": {
+    "forbidden_assumptions": [
+      "P::cut-compatible",
+      "P::cut-has-A",
+      "P::initial-compatible-only"
+    ],
+    "horizon": 2,
+    "minimal_pairs": [
+      [
+        "P::compatible-derived",
+        "S::remaining"
+      ],
+      [
+        "P::hasA",
+        "S::remaining"
+      ],
+      [
+        "P::hasB",
+        "S::remaining"
+      ],
+      [
+        "P::layerCount",
+        "S::remaining"
+      ],
+      [
+        "P::compatible-derived",
+        "S::gt0",
+        "S::gt1"
+      ],
+      [
+        "P::hasA",
+        "S::gt0",
+        "S::gt1"
+      ],
+      [
+        "P::hasB",
+        "S::gt0",
+        "S::gt1"
+      ],
+      [
+        "P::layerCount",
+        "S::gt0",
+        "S::gt1"
+      ]
+    ],
+    "model_binding": "1a945c5ede6e6086bf5a2ea56c1ff7539119e94539e21ec102dbe01a3775838b",
+    "oracle_calls": 12,
+    "seed_count": 0,
+    "witnesses": [
+      {
+        "assumption_choices": [],
+        "clause": [
+          "S::gt0",
+          "S::gt1",
+          "S::remaining"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "S::gt0",
+          "S::gt1",
+          "S::remaining"
+        ],
+        "path": {
+          "bad": "[\"paint-000:choose\",\"distinct:4:3:none\"]",
+          "edges": [
+            "[\"paint-000:choose\",\"distinct:4:2:none\"]|S|distinct:4:2:none->0"
+          ],
+          "initial": "[\"paint-000:choose\",\"distinct:4:0:none\"]"
+        },
+        "seams": [
+          [
+            "[\"paint-000:choose\",\"distinct:4:0:none\"]",
+            "[\"paint-000:choose\",\"distinct:4:2:none\"]"
+          ],
+          [
+            "[\"paint-000:choose\",\"distinct:4:3:normal\"]",
+            "[\"paint-000:choose\",\"distinct:4:3:none\"]"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "P::compatible-derived",
+          "P::hasA",
+          "P::hasB",
+          "P::layerCount"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "P::compatible-derived",
+          "P::hasA",
+          "P::hasB",
+          "P::layerCount"
+        ],
+        "path": {
+          "bad": "[\"paint-000:end:apply-old:0\",\"distinct:4:0:none\"]",
+          "edges": [
+            "[\"paint-000:choose\",\"distinct:4:0:none\"]|P|paint-000:choose->0",
+            "[\"paint-040:suffix:abort\",\"distinct:4:0:none\"]|P|paint-040:suffix:abort->0"
+          ],
+          "initial": "[\"paint-000:choose\",\"distinct:4:0:none\"]"
+        },
+        "seams": [
+          [
+            "[\"paint-000:choose\",\"distinct:4:0:none\"]",
+            "[\"paint-000:choose\",\"distinct:4:0:none\"]"
+          ],
+          [
+            "[\"paint-000:suffix:abort\",\"distinct:4:0:none\"]",
+            "[\"paint-040:suffix:abort\",\"distinct:4:0:none\"]"
+          ],
+          [
+            "[\"paint-040:end:abort:0\",\"distinct:4:0:none\"]",
+            "[\"paint-000:end:apply-old:0\",\"distinct:4:0:none\"]"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "S::gt1",
+          "S::remaining"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "S::gt1",
+          "S::remaining"
+        ],
+        "path": {
+          "bad": "[\"paint-000:choose\",\"distinct:4:3:none\"]",
+          "edges": [
+            "[\"paint-000:choose\",\"distinct:4:0:none\"]|S|distinct:4:0:none->0",
+            "[\"paint-000:choose\",\"distinct:4:2:none\"]|S|distinct:4:2:none->0"
+          ],
+          "initial": "[\"paint-000:choose\",\"distinct:4:0:none\"]"
+        },
+        "seams": [
+          [
+            "[\"paint-000:choose\",\"distinct:4:0:none\"]",
+            "[\"paint-000:choose\",\"distinct:4:0:none\"]"
+          ],
+          [
+            "[\"paint-000:choose\",\"distinct:4:1:normal\"]",
+            "[\"paint-000:choose\",\"distinct:4:2:none\"]"
+          ],
+          [
+            "[\"paint-000:choose\",\"distinct:4:3:normal\"]",
+            "[\"paint-000:choose\",\"distinct:4:3:none\"]"
+          ]
+        ]
+      },
+      {
+        "assumption_choices": [],
+        "clause": [
+          "S::gt0",
+          "S::remaining"
+        ],
+        "concrete_lower_witness": false,
+        "concrete_upper_path": false,
+        "feature_choices": [
+          "S::gt0",
+          "S::remaining"
+        ],
+        "path": {
+          "bad": "[\"paint-000:choose\",\"distinct:4:3:none\"]",
+          "edges": [
+            "[\"paint-000:choose\",\"distinct:4:1:none\"]|S|distinct:4:1:none->0",
+            "[\"paint-000:choose\",\"distinct:4:2:none\"]|S|distinct:4:2:none->0"
+          ],
+          "initial": "[\"paint-000:choose\",\"distinct:4:0:none\"]"
+        },
+        "seams": [
+          [
+            "[\"paint-000:choose\",\"distinct:4:0:none\"]",
+            "[\"paint-000:choose\",\"distinct:4:1:none\"]"
+          ],
+          [
+            "[\"paint-000:choose\",\"distinct:4:2:normal\"]",
+            "[\"paint-000:choose\",\"distinct:4:2:none\"]"
+          ],
+          [
+            "[\"paint-000:choose\",\"distinct:4:3:normal\"]",
+            "[\"paint-000:choose\",\"distinct:4:3:none\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  "source-small-uncapped-bindings": {
+    "count": "d63d8527ab16696aaa7caefd3ae4b052786645cb597a676b29329ef26b7f5eda",
+    "global": "7c0918c6ba082f758cfc0354c795e39b380aaebde98bdd16541aa568608118c9",
+    "projection": "52ba15c020da33c74c412d018d2a1911eec0bc3d4a1a6e50b4c6ccf9728fe8ff"
+  },
+  "storybook-macro-local1": {
+    "S": {
+      "forbidden_assumptions": [],
+      "horizon": 1,
+      "minimal_pairs": [
+        [
+          "cursor"
+        ],
+        [
+          "gt0"
+        ],
+        [
+          "gt1"
+        ],
+        [
+          "remaining"
+        ]
+      ],
+      "model_binding": "7281296bf666b24993c9dd2d893d890aa93b294097a0db4234ecf972d2deca9a",
+      "oracle_calls": 6,
+      "seed_count": 0,
+      "witnesses": [
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "last-result",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "last-result",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:none",
+            "edges": [
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:none"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:normal",
+            "edges": [
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:normal"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "storybook-macro-local2": {
+    "S": {
+      "forbidden_assumptions": [],
+      "horizon": 2,
+      "minimal_pairs": [
+        [
+          "cursor"
+        ],
+        [
+          "remaining"
+        ],
+        [
+          "gt0",
+          "gt1"
+        ],
+        [
+          "gt0",
+          "parity"
+        ],
+        [
+          "gt1",
+          "parity"
+        ]
+      ],
+      "model_binding": "7281296bf666b24993c9dd2d893d890aa93b294097a0db4234ecf972d2deca9a",
+      "oracle_calls": 11,
+      "seed_count": 0,
+      "witnesses": [
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "last-result",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "last-result",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:none",
+            "edges": [
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:none"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt1",
+            "last-result",
+            "parity",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt1",
+            "last-result",
+            "parity",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:none",
+            "edges": [
+              "distinct:4:0:none->0",
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:0:none"
+            ],
+            [
+              "distinct:4:1:normal",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:none"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt0",
+            "last-result",
+            "parity",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt0",
+            "last-result",
+            "parity",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:none",
+            "edges": [
+              "distinct:4:1:none->0",
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:1:none"
+            ],
+            [
+              "distinct:4:2:normal",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:none"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt0",
+            "gt1",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:normal",
+            "edges": [
+              "distinct:4:2:none->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:2:none"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:normal"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt1",
+            "parity",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt1",
+            "parity",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:normal",
+            "edges": [
+              "distinct:4:0:none->0",
+              "distinct:4:2:normal->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:0:none"
+            ],
+            [
+              "distinct:4:1:normal",
+              "distinct:4:2:normal"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:normal"
+            ]
+          ]
+        },
+        {
+          "assumption_choices": [],
+          "clause": [
+            "cursor",
+            "gt0",
+            "parity",
+            "remaining"
+          ],
+          "concrete_lower_witness": false,
+          "concrete_upper_path": false,
+          "feature_choices": [
+            "cursor",
+            "gt0",
+            "parity",
+            "remaining"
+          ],
+          "path": {
+            "bad": "distinct:4:3:normal",
+            "edges": [
+              "distinct:4:1:none->0",
+              "distinct:4:2:normal->0"
+            ],
+            "initial": "distinct:4:0:none"
+          },
+          "seams": [
+            [
+              "distinct:4:0:none",
+              "distinct:4:1:none"
+            ],
+            [
+              "distinct:4:2:normal",
+              "distinct:4:2:normal"
+            ],
+            [
+              "distinct:4:3:normal",
+              "distinct:4:3:normal"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

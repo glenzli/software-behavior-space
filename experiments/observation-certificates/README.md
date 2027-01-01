@@ -419,3 +419,56 @@ cd experiments/observation-certificates/common-evaluability
 shasum -a 256 -c MANIFEST.sha256
 python3 -B run.py | cmp - results.json
 ```
+
+## 部分可评估画像、粗设计桥接与安全期限
+
+[需求驱动画像及有界普遍安全](eval-profile/REPORT.md)：真实上界和下界的最短坏路夹住实际坏路长度，已证安全期限由上界最早可能坏路前一宏步给出。Storybook 固定初态和 owner/guard/frame 的声明前20/100步只允许两类已资格回调，证明所有允许词至20/100步安全；下一步外部writer 未资格所以未知，并不等于生产系统变坏。始终维持前提的受限闭合动作族可归纳至任意有限步。粗设计的安全桥接不自动保证活性，缺返回、可用性或静默步势时进展未知。Wave 按命名端点目标评价，候选减少不必等于义务获保障；最坏未知义务反链展示多个不可比探针策略。10画像族、12设计桥接、10期限案例及72策略/90设计/120期限独立对照通过。
+
+```sh
+cd experiments/observation-certificates/eval-profile
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+```
+
+## 原件闭合关系上的精确多步安全期限
+
+[Shadow Rust 受限动作组合的可评估期限](bounded-evaluability/REPORT.md)：实际 owned setter 的声明结构域808记录×7动作=5656条精确转移，实验宏 increment-one 明示而非产品UI行为。粗设计正常成功下原版全词≤100步成立，最短失败101；私有单行变体404条结构边改变，最短坏路2。两版102个深度的所有**安全存活终点集合**完全相同，但普遍轨迹保障不同。允许明确 typed terminal 的独立粗设计下，505状态固定点给任意有限词的闭合证明；部分资格化控制只能报告保证下界0、最早未知1和已知坏路长度102。真实全程序环境/可达性未证。
+
+```sh
+cd experiments/observation-certificates/bounded-evaluability
+shasum -a 256 -c MANIFEST.sha256
+python3 -B run.py | cmp - results.json
+```
+
+## 需求引导的最小充分区域与时限投影
+
+[反例引导约束区域最小横截集](sufficient-region/REPORT.md)：上界坏拼接给出切断路径的候选观测或假设超边；完备命中集合和独立May检查给出全部包含极小组合。Paint声明1680状态，四个不可比最小支撑，10次坏路径检查；Storybook 支撑随时限增长；Rust 双记录 A-preserve 仅需约束A，B自由，别名或未知writer使原条件失效。保持至少一个记录active时 keep-A/keep-B 两个静态条件不可比，候选协调守卫更宽但需真实来源桥接。39案例、33完整独立子集、288随机子集、1152路径语言等对照通过。最小性仅针对声明候选空间与代价，并非任意程序唯一最小。
+
+[Shadow 有界需求的最小状态投影](requirement-projection/REPORT.md)：原版≤h正常安全精确最粗类只需 amount，私有变体还需enabled；完整粗行为逐步观察另需present。原版从指定初态、期限100动态分区每层1类，700类-动作访问（不含源码资格/首次分区构建），与原始精确关系得到同一100/101保证。实际原件私有探针对 enable→remove→disable，最终完整状态相同但第二步不同约束结论；未资格状态、动作及产品环境仍未知。
+
+```sh
+cd experiments/observation-certificates/sufficient-region
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+cd ../requirement-projection
+shasum -a 256 -c MANIFEST.sha256
+python3 -B run.py | cmp - results.json
+```
+
+## 跨语言源边界的组合支撑
+
+[Wave C++ / Rust 组合支撑](composed-support/REPORT.md)：4400 个声明域输入组合中 110 个实际 Rust 解码后继；空或已合法的旧 owner 域内，一个 nonempty 观测位足以决定指定状态需求，而完整内容保障还需精确 owner。任意旧目的地及未认证输入保持未知。私有 fresh 守卫改变330条结构边，类型化像包含时复用已认证 Rust 行，无需新增 Rust 行；仅为声明域和合成调用模型，实际 caller 桥接另行验证。
+
+```sh
+cd experiments/observation-certificates/composed-support
+shasum -a 256 -c MANIFEST.sha256
+python3 -B run.py | cmp - results.json
+```
+
+[独立模块最小支撑与跨模块合成](composed-regions/REPORT.md)：独立异步积的 quotient 精确因子化，局部极小支撑带标签并集；一般合成需要初态、守卫、动作路径、坏域反射、预算和切面 frame。Paint×Storybook 声明域完整积53,760状态/153,216边，局部因子1,712状态/1,080边；显式每模块≤2动作的9态调度实验，恰100步146,258,751,072条模型路径。并非产品实际流量或普遍安全。局部最优不推出组合最优，跨模块 stale check/apply 最短4步坏路，需额外耦合条件。96个独立积与44个桥接穷举检查。
+
+```sh
+cd experiments/observation-certificates/composed-regions
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+```
