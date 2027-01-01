@@ -1,0 +1,55 @@
+{
+  "format": "sbs.lifecycle/1",
+  "steps": [
+    [
+      {
+        "op": "create",
+        "owner": "producer",
+        "actor": "producer",
+        "ticket": "t1",
+        "version": "v1",
+        "resource": "item"
+      }
+    ],
+    [
+      {
+        "op": "cancel",
+        "owner": "producer",
+        "actor": "producer",
+        "ticket": "t1",
+        "version": "v1",
+        "resource": "item",
+        "evidence": "permit"
+      },
+      {
+        "op": "close",
+        "owner": "producer",
+        "actor": "producer",
+        "ticket": "t1",
+        "version": "v1",
+        "resource": ""
+      },
+      {
+        "op": "quiet",
+        "owner": "producer",
+        "actor": "producer",
+        "ticket": "t1",
+        "version": "v1",
+        "resource": ""
+      }
+    ]
+  ],
+  "grants": {
+    "permit": {
+      "subject": {
+        "op": "cancel",
+        "owner": "producer",
+        "actor": "producer",
+        "ticket": "t1",
+        "version": "v1",
+        "resource": "item"
+      },
+      "verdict": "allow"
+    }
+  }
+}

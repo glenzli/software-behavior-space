@@ -1,0 +1,93 @@
+{
+  "format": "sbs.lifecycle/1",
+  "steps": [
+    [
+      {
+        "op": "create",
+        "owner": "producer",
+        "actor": "producer",
+        "ticket": "t1",
+        "version": "v1",
+        "resource": "item"
+      },
+      {
+        "op": "dispatch",
+        "owner": "producer",
+        "actor": "producer",
+        "ticket": "t1",
+        "version": "v1",
+        "resource": "item"
+      }
+    ],
+    [
+      {
+        "op": "transfer",
+        "owner": "producer",
+        "actor": "producer",
+        "ticket": "t1",
+        "version": "v1",
+        "resource": "item",
+        "to": "worker",
+        "evidence": "ack"
+      },
+      {
+        "op": "close",
+        "owner": "producer",
+        "actor": "producer",
+        "ticket": "t1",
+        "version": "v1",
+        "resource": ""
+      }
+    ],
+    [
+      {
+        "op": "deliver",
+        "owner": "producer",
+        "actor": "worker",
+        "ticket": "t1",
+        "version": "v1",
+        "resource": "item"
+      }
+    ],
+    [
+      {
+        "op": "fulfil",
+        "owner": "producer",
+        "actor": "worker",
+        "ticket": "t1",
+        "version": "v1",
+        "resource": "item"
+      },
+      {
+        "op": "close",
+        "owner": "worker",
+        "actor": "worker",
+        "ticket": "t1",
+        "version": "v1",
+        "resource": ""
+      },
+      {
+        "op": "quiet",
+        "owner": "worker",
+        "actor": "worker",
+        "ticket": "t1",
+        "version": "v1",
+        "resource": ""
+      }
+    ]
+  ],
+  "grants": {
+    "ack": {
+      "subject": {
+        "op": "transfer",
+        "owner": "producer",
+        "actor": "producer",
+        "ticket": "t1",
+        "version": "v1",
+        "resource": "item",
+        "to": "worker"
+      },
+      "verdict": "allow"
+    }
+  }
+}

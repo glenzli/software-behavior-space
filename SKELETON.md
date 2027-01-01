@@ -202,3 +202,9 @@
 
 - [命令行](scripts/commitment.mjs)串起[源码提取](src/commitment/frontend.mjs)、[固定边界](experiments/commitment/boundary.mjs)和[受控重采](experiments/commitment/capture.mjs)。[原件异步切片](experiments/commitment/native.mjs)与[本地状态继续执行](experiments/commitment/local.mjs)分别核对[故障模型](experiments/commitment/protocol.mjs)和后续义务。
 - [效果计数与动作条件](src/commitment/obligations.mjs)及[观测投影](src/commitment/observation.mjs)编译为有限表。[策略生成器](src/commitment/decision.mjs)枚举观测子集，[独立核验器](src/commitment/check.mjs)复核共同选择和极小性，[证书](src/commitment/certificate.mjs)关联请求、来源、动作和作用域。见[数学条件](docs/commitment.md)、[测试](test/commitment/)和[第二十八期报告](experiments/commitment/REPORT.md)。
+
+## 同一代义务的安全和期限
+
+- [入口](scripts/obligation.py)读取[声明协议](src/obligation/protocol.py)，也能从[版本固定的原件](src/obligation/pins.py)或归档接入[已有源关系](src/obligation/bridge.py)。[Storybook](src/obligation/storybook.py)与 [OCR](src/obligation/ocr.py)分别解释本地作用和来源。
+- [义务监视器](src/obligation/machine.py)生成[积关系](src/obligation/product.py)，复用原有双距离求解，并接入[守恒复核](src/obligation/balance.py)、[严格商](src/obligation/quotient.py)、[动作置换](src/obligation/symmetry.py)与[期限证书](src/obligation/residence.py)。[证书入口](src/obligation/certificate.py)绑定来源、需求与工具版本。
+- [原件连续重放](experiments/obligation/replay.py)和[分项计时](experiments/obligation/cost.py)独立于求解。见[数学条件](docs/obligation.md)、[测试](test/obligation/)与[第二十九期报告](experiments/obligation/REPORT.md)。
