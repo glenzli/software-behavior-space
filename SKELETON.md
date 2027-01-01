@@ -364,3 +364,8 @@
 
 - [CLI](scripts/assessment_impact.py)和[固定登记名册及依赖影响](src/assessment/impact.py)固定阶段 53/55 九份原证及独立请求，实际扫描已登记字节或明确假设变化，区分提供者、需求、候选档案与未注册新增。
 - 复用阶段 44 DAG 元数据 STATUS/GAPS 计划；已登记不变字节仅表示旧归档身份及可回放条件，不是当前原核或语义对应已验收。受影响结果待重新资格化或复验，实际运行 UNKNOWN。见[数学条件](docs/assessment-impact.md)、[报告](experiments/assessment-impact/REPORT.md)、[专项测试](test/assessment/test_impact.py)。
+
+## 有状态串行方法的单次完成评估
+
+- [CLI](scripts/assessment_catalog.py)及[固定方法提供者选择](src/assessment/entry_catalog.py)接续原三个 provider，同时显式注册 C++ 单次方法范围；[源资格消费](src/assessment/cpp_methods.py)复验 Stage58 与固定归档依赖，不运行方法或应用。
+- [方法名册](src/assessment/method_roster.py)使用 before+params 点、资格化投影后态、类型退出及有序源 journal 装饰，通过现有监视器判定独立全称要求。SERIAL_METHOD_COMPLETION 不与纯函数、驱动尝试或微步时钟混用；OPEN 无完成步，历史外层观测与条件内部效果分开。见[数学条件](docs/assessment-method.md)、[报告](experiments/assessment-method/REPORT.md)、[专项测试](test/assessment/test_method_catalog.py)。Stage56 固定名册未扩展。

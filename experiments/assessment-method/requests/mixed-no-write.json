@@ -1,0 +1,40 @@
+{
+  "format": "sbs.assessment-entry/1",
+  "nativeRequest": {
+    "format": "sbs.assessment-method/1",
+    "requirement": {
+      "clock": "SERIAL_METHOD_COMPLETION",
+      "forbidden": [
+        "eq",
+        [
+          "read",
+          "outcome",
+          "journal",
+          1,
+          "access"
+        ],
+        [
+          "lit",
+          "WRITE"
+        ]
+      ],
+      "format": "sbs.assessment-method-requirement/1",
+      "goal": "ALL_DECLARED_SINGLE_METHOD_COMPLETIONS",
+      "observation": "QUALIFIED_PROJECTED_BEFORE_AFTER_OUTCOME_AND_ORDERED_EFFECTS",
+      "role": "no declared cell may write the projected vector"
+    },
+    "source": {
+      "actionRef": "95fcf4f8cc3d18624c95ec3389ca67190a27c340bb86ce1fbc50d69e3209c47b",
+      "actorRef": "a2fc259ab518757a72c036afb58415def1a031528fced7c5f0da1f5b373e7533",
+      "case": "wave-collect-mixed-carrier",
+      "provider": "ARCHIVED_CPP_QUALIFICATION",
+      "qualificationRef": "8f365ca3d0b0af37f9abd2eb1d94ab1829a10315a0dec367312c5b2e6cb68dd0",
+      "receiptSHA": "69c315c0f3ab255c2655096927fd89600737091e0ce343039030adbbaa269bcb",
+      "receiptSeal": "dc9fa2d9c6ff84a24c44331850b0e4f9608a455528275dba6a336c3b11f9a235",
+      "scopeRef": "99e94e906747ff25885f1976ece2b54a77cd496e7e94335eeaf673885276557b",
+      "semanticRef": "b72e61c0631783b4c528144a5c944aa7b56baea03a51d2d234600a56fe44d258",
+      "sourceRef": "6c67e118a3eb2589bd24c56c9d876a0ca228d038ddfc629ed4082de721de39d7"
+    }
+  },
+  "provider": "CPP_SINGLE_METHOD_ARCHIVE"
+}

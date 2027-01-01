@@ -1,0 +1,39 @@
+{
+  "format": "sbs.assessment-entry/1",
+  "nativeRequest": {
+    "format": "sbs.assessment-method/1",
+    "requirement": {
+      "clock": "SERIAL_METHOD_COMPLETION",
+      "forbidden": [
+        "ne",
+        [
+          "read",
+          "before",
+          "readerCount"
+        ],
+        [
+          "read",
+          "afterPrefix",
+          "readerCount"
+        ]
+      ],
+      "format": "sbs.assessment-method-requirement/1",
+      "goal": "ALL_DECLARED_SINGLE_METHOD_COMPLETIONS",
+      "observation": "QUALIFIED_PROJECTED_BEFORE_AFTER_OUTCOME_AND_ORDERED_EFFECTS",
+      "role": "reader count is preserved across the completed method"
+    },
+    "source": {
+      "actionRef": "c89e4337c9aab5c6b99d8ace5c8570c76e956a5860edcd4670696a91c38b1bd1",
+      "actorRef": "51aea84f281d830bb60c8c5fb92059dd8d2bcdbc46a11ef7442a0a09c4dc131d",
+      "case": "wave-collect-six-cells",
+      "provider": "ARCHIVED_CPP_QUALIFICATION",
+      "qualificationRef": "e892e375323d6d6a62afdd837a62606d3ee7d3e3c7c5a2d23c9a3ef3dee622a3",
+      "receiptSHA": "69c315c0f3ab255c2655096927fd89600737091e0ce343039030adbbaa269bcb",
+      "receiptSeal": "dc9fa2d9c6ff84a24c44331850b0e4f9608a455528275dba6a336c3b11f9a235",
+      "scopeRef": "df01b05e4579645bc554bf3be54fa8ddae2aaeaac1a2750c8126096f0b8df7e4",
+      "semanticRef": "b72e61c0631783b4c528144a5c944aa7b56baea03a51d2d234600a56fe44d258",
+      "sourceRef": "6c67e118a3eb2589bd24c56c9d876a0ca228d038ddfc629ed4082de721de39d7"
+    }
+  },
+  "provider": "CPP_SINGLE_METHOD_ARCHIVE"
+}
