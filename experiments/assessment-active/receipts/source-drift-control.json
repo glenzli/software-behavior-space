@@ -1,0 +1,42 @@
+{
+  "actualRuntime": "UNKNOWN",
+  "badInputs": [
+    "mask",
+    "brush"
+  ],
+  "changedSHA": "ddf48a74f5555b19d6d927dd6a6bf6566b9769ac59f73fedddab93d9ae57844d",
+  "counts": {
+    "BAD": 2,
+    "PASS": 6
+  },
+  "explicitCheck": true,
+  "format": "sbs.assessment-active-source-drift-control/1",
+  "freshProofSHA": "d75e4efc93a5331fcc274dd21d11c2609419468c2d5b603937ee058489b61cce",
+  "freshProofSeal": "7e19643b58aec75e92840fb7d238fca0955bbdb56e8b9919a1f6e61b01f8e443",
+  "freshQualificationSHA": "2df34e1f70e511a54919d72b0dabd98c28cb175ac32765750655b764f30c3383",
+  "newAppExecution": false,
+  "newRequestOldReceiptReject": {
+    "actualProbeExecuted": false,
+    "actualRuntime": "UNKNOWN",
+    "checked": false,
+    "mayPromoteLive": false,
+    "primaryStatus": "UNKNOWN",
+    "reason": "ACTIVE_RECEIPT_SCOPE"
+  },
+  "originalSHA": "414a3f1e5a298022df530d62b6e4bdc1a9f643305f96ff317fa8c1003715afae",
+  "primaryStatus": "UNSAT",
+  "replaceExactlyOnce": {
+    "after": "tool === 'brush' || isImageSelectionTool(tool)",
+    "before": "tool === 'mask' || isImageSelectionTool(tool)"
+  },
+  "scope": "synthetic disposable source copy only; not Paint production change",
+  "sourceFile": "src/ui/tools.ts",
+  "staleRequestReject": {
+    "actualProbeExecuted": false,
+    "actualRuntime": "UNKNOWN",
+    "checked": false,
+    "mayPromoteLive": false,
+    "primaryStatus": "UNKNOWN",
+    "reason": "ACTIVE_SOURCE_DRIFT"
+  }
+}
