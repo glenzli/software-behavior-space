@@ -114,7 +114,15 @@ class WaveMaintenance(unittest.TestCase):
             p=subprocess.run(cli+args,cwd=ROOT,capture_output=True,text=True)
             return p.returncode,json.loads(p.stdout)
         code,old=run(['providers']);self.assertEqual((code,old),(0,registry.inventory()))
-        code,view=run(['providers','--actions']);self.assertEqual((code,view),(0,read(E/'receipts/provider-actions.json')))
+        code,view=run(['providers','--actions']);archived=read(E/'receipts/provider-actions.json')
+        ids={x['id'] for x in archived['providers']}
+        # The old archived three-provider view stays exact; only the current
+        # registry roster grew. Every old record and top-level field agrees.
+        self.assertEqual((code,{**view,'providers':[x for x in view['providers'] if x['id'] in ids]}),(0,archived))
+        new=next(x for x in view['providers'] if x['id']=='CPP_CURRENT_WAVE_ARCHIVE_REPEAT_SUFFIX')
+        self.assertEqual(new['supportedActions'],['qualify','assess','verify'])
+        self.assertEqual(new['qualificationMode'],'PINNED_CURRENT_BYTES_ARCHIVED_CONDITIONAL_CALLER')
+
         wave=next(x for x in view['providers'] if x['id']==owner.PROVIDER)
         self.assertEqual(wave['supportedActions'],['qualify','assess','verify','maintain-intake','maintain-inspect'])
         self.assertEqual(len(wave['qualificationInputs']),2)

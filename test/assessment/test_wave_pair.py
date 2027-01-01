@@ -139,7 +139,14 @@ class WavePair(unittest.TestCase):
         p=registry.inventory()
         self.assertEqual(p['status'],'DESCRIPTOR_IDENTITIES_ONLY')
         self.assertIs(registry.select(owner.PROVIDER),owner)
-        self.assertEqual(len(p['providers']),3)
+        archived=read(ROOT/'experiments/assessment-wave-maintenance/receipts/provider-actions.json')['providers']
+        keys=('id','status','descriptorSHA','sourceFile','clock','owner')
+        original=[{k:x[k] for k in keys} for x in archived];ids={x['id'] for x in original}
+        self.assertEqual([x for x in p['providers'] if x['id'] in ids],original)
+        self.assertEqual([x for x in p['providers'] if x['id'] not in ids],[{
+            'id':'CPP_CURRENT_WAVE_ARCHIVE_REPEAT_SUFFIX','status':'REGISTERED_DESCRIPTOR_IDENTITY_ONLY',
+            'descriptorSHA':'8b88da3b4b5e5e81ac9ee7ef13844f136c5317273195b0e7649a2a6f1ea71820',
+            'sourceFile':owner.SOURCE,'clock':roster.CLOCK,'owner':'CURRENT_WAVE_ARCHIVE_REPEAT_SUFFIX'}])
         req=str(B/'requests/g1-admitted.json');qual=str(Q);pr=str(B/'receipts/g1-admitted-proof.json')
         with patch('sys.argv',['sbs_current.py','verify','--workspace',self.ws,'--qualification',qual,
                  '--request',req,'--proof',pr]),patch.object(owner,'native_call',wraps=owner.native_call) as call:

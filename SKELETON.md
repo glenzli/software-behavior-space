@@ -461,3 +461,8 @@
 
 - [目录 owner](src/assessment/current_impact_scan.py)由[持久 CLI](scripts/sbs_current.py) maintain scan 接收明确记录/工作区/证据清单，逐条分派现有 TS/Python 与 Wave typed inspect。要求完整元数据匹配、原 typed replay-only 计划及已观察 root/source/scope 一致性，撤回漂移或不可用项的当前证据资格。
 - 来源身份组仅用于规划，不共用 source snapshot、缓存证明、自动重发或合并独立需求。自封印/旧记录或字节相同均不授予当前证明权限。见[规则](docs/assessment-current-impact.md)、[报告](experiments/assessment-current-impact/REPORT.md)、[专项测试](test/assessment/test_current_impact_scan.py)。实际运行 UNKNOWN。
+
+## 归档同轮追加方法的独立条件关系
+
+- [固定 provider](src/assessment/providers/CPP_CURRENT_WAVE_ARCHIVE_REPEAT_SUFFIX.json)经[持久 CLI](scripts/sbs_current.py)分派至[来源 owner](src/assessment/raw_wave_repeat.py)，复用 Stage72 固定当前字节及独立已验父关系，增加归档 caller text、明确假设及同一 world/完整 frame；不将当前 caller、初始化或实际运行资格从旧 pair 外推。
+- [条件关系与独立目标](src/assessment/wave_repeat_roster.py)保留原504点，按明确 N/j/k、driver tail、位置/输入/进入及 primitive 语义前提重新绑定局部模板与 fresh occurrence；分别给已知 method prefix、method/driver 终点资格及数学容量反证。见[规则](docs/assessment-wave-repeat.md)、[报告](experiments/assessment-wave-repeat/REPORT.md)、[专项测试](test/assessment/test_wave_repeat_suffix.py)。实际运行 UNKNOWN、原 Stage73 后续仍 OPEN。

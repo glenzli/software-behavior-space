@@ -88,6 +88,11 @@ def main():
                 actions=['qualify','assess','verify','maintain-intake','maintain-inspect']
                 limits=['changed-source comparison and reissue unavailable; fixed existing header/test bytes only',
                         'no batch, actionable or actual application/probe authority']
+            elif item['id']=='CPP_CURRENT_WAVE_ARCHIVE_REPEAT_SUFFIX':
+                mode='PINNED_CURRENT_BYTES_ARCHIVED_CONDITIONAL_CALLER'
+                actions=['qualify','assess','verify']
+                limits=['archived text and declared conditional premises only; no current typed caller or initialized reachability',
+                        'no batch, maintenance, actionable, actual application or probe authority']
             else:mode='UNREGISTERED';actions=[];limits=['no supported actions']
             item['qualificationMode']=mode
             item['supportedActions']=actions if item['status']=='REGISTERED_DESCRIPTOR_IDENTITY_ONLY' else []
@@ -95,7 +100,7 @@ def main():
             if item['status']=='REGISTERED_DESCRIPTOR_IDENTITY_ONLY':
                 d=registry.descriptor(item['id'])
                 item['qualificationInputs']=[{'role':'SOURCE','file':d['sourceFile']}]
-                if item['id']=='CPP_CURRENT_WAVE_SERIAL_PAIR':
+                if item['id'] in ('CPP_CURRENT_WAVE_SERIAL_PAIR','CPP_CURRENT_WAVE_ARCHIVE_REPEAT_SUFFIX'):
                     item['qualificationInputs']=[{'role':'HEADER','file':d['sourceFile']},
                                                  {'role':'DIAGNOSTIC_TEST_OPEN','file':d['diagnosticTestFile']}]
                     item['externalQualificationReceiptRequired']=True

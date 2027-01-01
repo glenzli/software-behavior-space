@@ -1,0 +1,318 @@
+{
+  "actualRuntime": "UNKNOWN",
+  "anchors": {
+    "a_b_retained": {
+      "end": 556,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 19,
+      "lineStart": 19,
+      "sha256": "dca0d319e5ac8bc6866212b9dcabb1f5e1c4743f70c6a2b8b001b04d8769a26a",
+      "start": 474,
+      "text": "std::shared_ptr<Stream> a=std::make_shared<Stream>(),b=std::make_shared<Stream>();"
+    },
+    "action_input": {
+      "end": 2492,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 51,
+      "lineStart": 51,
+      "sha256": "4182a9f44bd45f07740168a6de923dadf1ac1682f06e3708149b6efd82600381",
+      "start": 2460,
+      "text": "if(!(std::cin>>action))return 3;"
+    },
+    "after_state": {
+      "end": 2546,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 51,
+      "lineStart": 51,
+      "sha256": "9e4a48f4f9be66fb40f6594ca5282623a16762f3a6c15666efe39e5f81ca6a32",
+      "start": 2530,
+      "text": "after=f.state();"
+    },
+    "before_state": {
+      "end": 2509,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 51,
+      "lineStart": 51,
+      "sha256": "6d5827260b4644bbdab79f935611f3cd0e39469d7283b1cc123dd6e6d3768fc0",
+      "start": 2492,
+      "text": "before=f.state();"
+    },
+    "case_collect": {
+      "end": 1760,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 38,
+      "lineStart": 38,
+      "sha256": "3dcf6a057576c97d4ef13c975d857cdaac3bb23d040006cbc7a490164336be52",
+      "start": 1708,
+      "text": "case 2:return owner.collectRetired()?\"true\":\"false\";"
+    },
+    "collect_method": {
+      "end": 2143,
+      "file": "experiments/state-erasure/archive/original.hpp",
+      "lineEnd": 61,
+      "lineStart": 53,
+      "sha256": "15b502118fad9c4b78eaa73b20f152f97171523ad6c9f25158918e043ad6e56e",
+      "start": 1741,
+      "text": "    [[nodiscard]] bool collectRetired() {\n        // In the sequentially consistent order, a reader of the old pointer\n        // increments before publish's store and this load. A zero count means\n        // that reader has finished; any later reader sees the new pointer.\n        if (readers_.load(std::memory_order_seq_cst) == 0)\n            retired_.clear();\n        return retired_.empty();\n    }\n"
+    },
+    "dispatch": {
+      "end": 2530,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 51,
+      "lineStart": 51,
+      "sha256": "930667af34d706f8acf68229d08528b7a6d2ebf8572bd0f4c878d06ab6a5c50d",
+      "start": 2509,
+      "text": "answer=f.run(action);"
+    },
+    "driver": {
+      "end": 2646,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 53,
+      "lineStart": 46,
+      "sha256": "80e6ef583d00ce958ac22dd39fd8916220236b74d9a6f5891d85ca8c6d7d3a7b",
+      "start": 2270,
+      "text": "int main(){\n    int count;\n    while(std::cin>>count){\n        if(count<1||count>128)return 2;\n        Fixture f;std::string before,after,answer;\n        for(int i=0;i<count;i++){int action;if(!(std::cin>>action))return 3;before=f.state();answer=f.run(action);after=f.state();}\n        std::cout<<\"{\\\"before\\\":\"<<before<<\",\\\"after\\\":\"<<after<<\",\\\"out\\\":\"<<answer<<\"}\\n\";\n    }"
+    },
+    "driver_output": {
+      "end": 2640,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 52,
+      "lineStart": 52,
+      "sha256": "c96bdfaadba7e9169cca587f8ca8f5a13e8ff58a99f326eeb72451c0325c7203",
+      "start": 2556,
+      "text": "std::cout<<\"{\\\"before\\\":\"<<before<<\",\\\"after\\\":\"<<after<<\",\\\"out\\\":\"<<answer<<\"}\\n\";"
+    },
+    "label_and_slot": {
+      "end": 897,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 25,
+      "lineStart": 23,
+      "sha256": "823f11e052cb7f9b0054550bf42bb23bd5f926308f1a0c7117235f36f805bfc8",
+      "start": 676,
+      "text": "    char label(Stream* p)const {if(!p)return 'N';if(p==a.get())return 'A';if(p==b.get())return 'B';throw std::runtime_error(\"unknown pointer\");}\n    char slot(int i)const {return slots[i]?label(slots[i]->session()):'X';}\n"
+    },
+    "loop_guard": {
+      "end": 2448,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 51,
+      "lineStart": 51,
+      "sha256": "78a59c703200cfd548d43f8e2f47eb0968544216944fbf5545b95030aa937561",
+      "start": 2424,
+      "text": "for(int i=0;i<count;i++)"
+    },
+    "owner": {
+      "end": 590,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 20,
+      "lineStart": 20,
+      "sha256": "c6b0cc361466829d3434f7edf825c2aa7159ccef76549f81013eee8d38a0a337",
+      "start": 561,
+      "text": "PlaybackSessionHandoff owner;"
+    },
+    "slots": {
+      "end": 659,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 21,
+      "lineStart": 21,
+      "sha256": "bf517e1363f9f9f3cd68e50a829779b3200ade41b36b352b755a1fd1cafe462c",
+      "start": 595,
+      "text": "std::array<std::optional<PlaybackSessionHandoff::Read>,2> slots;"
+    },
+    "state_readback": {
+      "end": 1431,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 34,
+      "lineStart": 25,
+      "sha256": "3cd54cb2b0cb3718371e15b038729e9990e9626d3d10ec53949014be559d8f9b",
+      "start": 897,
+      "text": "    std::string state()const {\n        std::ostringstream o;\n        o<<\"{\\\"fuel\\\":\"<<fuel<<\",\\\"current\\\":\\\"\"<<label(owner.current_.get())<<\"\\\",\\\"callback\\\":\\\"\"\n         <<label(owner.callback_.load(std::memory_order_seq_cst))<<\"\\\",\\\"retired\\\":[\";\n        bool first=true;\n        for(const auto& h:owner.retired_){if(!first)o<<',';first=false;o<<'\"'<<label(h.get())<<'\"';}\n        o<<\"],\\\"readers\\\":\"<<owner.readers_.load(std::memory_order_seq_cst)<<\",\\\"slots\\\":[\\\"\"<<slot(0)<<\"\\\",\\\"\"<<slot(1)<<\"\\\"]}\";\n        return o.str();\n    }\n"
+    },
+    "trial_count_bound": {
+      "end": 2364,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 49,
+      "lineStart": 49,
+      "sha256": "781829bef92f368771c6f8112e9345f8d28a8b856abb6f088d2d4e20ccb26525",
+      "start": 2333,
+      "text": "if(count<1||count>128)return 2;"
+    },
+    "trial_count_input": {
+      "end": 2324,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 48,
+      "lineStart": 48,
+      "sha256": "038f46832d67d938290eb698f72d7f71eeb12cff2220f71963934cd76b7770fc",
+      "start": 2301,
+      "text": "while(std::cin>>count){"
+    },
+    "trial_f": {
+      "end": 2415,
+      "file": "experiments/state-erasure/archive/probe.cpp",
+      "lineEnd": 50,
+      "lineStart": 50,
+      "sha256": "1527b307e4571e5c61367100fa5d5768e1df765569a37593759e073ea090b769",
+      "start": 2373,
+      "text": "Fixture f;std::string before,after,answer;"
+    }
+  },
+  "archivedASTRawSHA": "5f6657f4081ba374297f7a6d70680708a0269aff079e7b8b3427bcfb1d56be9c",
+  "archivedASTRoots": [
+    [
+      "CXXRecordDecl",
+      "PlaybackSessionHandoff",
+      "original.hpp"
+    ]
+  ],
+  "callerAST": "ABSENT",
+  "callerSourceAuthority": "PINNED_ARCHIVED_FIXTURE_TEXT_ONLY_NOT_TYPED_CURRENT_CALLER",
+  "candidateNewScope": {
+    "authority": "CONDITIONAL_ON_EXPLICIT_WITHIN_TRIAL_CALLER_AND_RETAINED_FRAME_PREMISES; REVIEWED_PINNED_TEXT; NO COMPILED CALLER AUTHORITY",
+    "carrier": "complete already-qualified pair points as arbitrary conditional cuts, no initial/common path reachability assertion",
+    "clock": "SERIAL_FIXTURE_ACTION_COMPLETION; count complete reset/collect method return, not driver tail/input/state formatting, offer, or unavailable next entry",
+    "id": "WAVE_ARCHIVED_WITHIN_TRIAL_COLLECT_SUFFIX_CONDITIONAL_V1",
+    "independentCallerCoordinates": {
+      "N": "int 1..128 from declared valid outer count",
+      "j": "int 2..N, driver iteration ordinal whose final pair method already returned; NOT proof that after-state readback finished",
+      "k": "int 0..2 initial adapter; generic algebra extends finite k≤126 if separately declared",
+      "ownerLifetimeToken": "same bound live instance and generation",
+      "requestedActions": "sequence length k, only action symbol2; does not by itself assert execution/input availability",
+      "strongBlockTokens": "same distinct A/B retained control blocks",
+      "trialToken": "symbolic binder per single live Fixture f trial; not reused actual patternRef"
+    },
+    "minimumSameWorldFrame": [
+      "same trial binder and owner lifetime; no cross trial/new generation; distinct retained A/B controls unchanged; same control thread and single serial method",
+      "live slot tokens and owner/counter/ordered vector/other full projection preserved at every seam; no other methods, callbacks, interfering actors, resource failure, external stream/allocator reentry, alternate owning aliases",
+      "same source/header/caller text pins and existing standard atomic/vector/optional/strong pointer contracts; no actual last-owner cleanup; no initialization claim"
+    ],
+    "newScopeWitnessIdentity": "(bound trial token, bound owner/lifetime/control-block tuples, pair contextRef, driver ordinal j+t, action2, method-entry/return phase, event ordinal, original templateRef); no old template-as-physical occurrence",
+    "oldScopeUnchanged": true,
+    "outsideScope": "current typed fixture caller unavailable; real test/production/callback/last-owner OPEN; no actual input or probe authorized; no new runtime/rows",
+    "phaseObligations": [
+      {
+        "authority": "existing Stage72 known pair or new conditional same-world local method transfer; preserves known prefix clock",
+        "phase": "previous_METHOD_RETURN",
+        "pinAnchors": [
+          "collect_method"
+        ]
+      },
+      {
+        "authority": "explicit independent normal bool-to-string conversion/run return and after=f.state; readout projected frame identity under label/read/library assumptions; may be OPEN without withdrawing prior completed method",
+        "phase": "previous_DRIVER_TAIL",
+        "pinAnchors": [
+          "case_collect",
+          "dispatch",
+          "after_state",
+          "state_readback",
+          "label_and_slot"
+        ]
+      },
+      {
+        "authority": "same live f, j+t<N; positional capacity true independent of parser/environment input; when false, exact same-trial positional missing offer if required, not actual abort/reject",
+        "phase": "next_POSITION",
+        "pinAnchors": [
+          "trial_count_input",
+          "trial_count_bound",
+          "trial_f",
+          "loop_guard"
+        ]
+      },
+      {
+        "authority": "explicit conditional parse normal and supplied token2; a different token or missing/failure not proof that lexical collect case unavailable, no source outcome from requested call",
+        "phase": "next_INPUT_MATCH",
+        "pinAnchors": [
+          "action_input"
+        ]
+      },
+      {
+        "authority": "explicit normal f.state; exact full projected seam and no intervening writes/interference/ownership change; fresh ordinal action invocation",
+        "phase": "next_BEFORE_READOUT",
+        "pinAnchors": [
+          "before_state",
+          "state_readback",
+          "label_and_slot",
+          "trial_f",
+          "owner",
+          "slots",
+          "a_b_retained"
+        ]
+      },
+      {
+        "authority": "new conditional qualification of same AST method under re-established local frame and existing exact carrier value; only then next method completion +1; final driver tail unnecessary for terminal method-readout requirement unless independently requested",
+        "phase": "next_METHOD_ENTRY_AND_RETURN",
+        "pinAnchors": [
+          "case_collect",
+          "dispatch",
+          "collect_method"
+        ]
+      }
+    ],
+    "sourceRequest": "immutable existing Stage72 qualification and independent continuation scope, not original requirement/monitor",
+    "status": "PROPOSAL_NOT_ISSUED"
+  },
+  "format": "sbs.private-archived-repeat-caller-obligation-docket/1",
+  "mayPromoteLive": false,
+  "negativeControls": [
+    {
+      "expected": "NOT_A_QUALIFIED_CONTINUATION",
+      "id": "same_value_new_trial",
+      "reason": "lexical while constructs fresh f, old owner/epoch refs only pattern"
+    },
+    {
+      "expected": "NO_SAME_TRIAL_NEXT_POSITION",
+      "id": "N_equals_j",
+      "reason": "loop bound; no new completion clock, not actual explicit reject"
+    },
+    {
+      "expected": "POSITIONAL_CAPACITY_TRUE_REQUESTED_EXECUTION_OPEN",
+      "id": "capacity_yes_wrong_or_missing_input",
+      "reason": "unconditional run(2) available but parse/supply/presence not established"
+    },
+    {
+      "expected": "KNOWN_PRIOR_CLOCK_PRESERVED_NEXT_ENTRY_OPEN",
+      "id": "previous_method_complete_driver_tail_unknown",
+      "reason": "bool method returned before conversion/readback/input"
+    },
+    {
+      "expected": "KNOWN_PREFIX3_NEXT_POSITION_ABSENT_FINAL_REQUEST_UNQUALIFIED",
+      "id": "j=N−1,k=2,first_suffix_complete",
+      "reason": "one additional completed return can be qualified; no clock4"
+    },
+    {
+      "expected": "KNOWN_PREFIX3_NEXT_ENTRY_NOT_ESTABLISHED_AND_NO_FURTHER_SAME_TRIAL_POSITION",
+      "id": "j=N−1,k=2,first_suffix_tail_UNKNOWN_after_method_return",
+      "reason": "source method return separately counted; no claim outer loop completed"
+    },
+    {
+      "expected": "FRESH_INVOCATION_REQUIRED",
+      "id": "same_endpoint_different_events",
+      "reason": "empty vector at zero readers emits clear expression on each completed collect"
+    },
+    {
+      "expected": "ONLY_PREVIOUS_PAIR_RETURN_CLOCK2_NO_FRESH_SOURCE_PROOF",
+      "id": "k=0",
+      "reason": "not current Stage73 CONTINUE request; baseline mathematical identity"
+    }
+  ],
+  "newActualRows": 0,
+  "pins": {
+    "experiments/raii-release/receipts/proof.json": "707f67fb2e8bacb1cbfa82e57168480ee7609754f2fb84ec92500cb8690fc2c1",
+    "experiments/state-erasure/archive/ast.raw.jsonseq.gz": "cf0af57d8b156d762ed4894fb6360d2e09b0d7f362e384cfe1e928b3b6c24dcc",
+    "experiments/state-erasure/archive/capture-plan.json": "406af7cb3af60f836f7fe1dc49192d2335cb2015dc07be188fb22963593cd64e",
+    "experiments/state-erasure/archive/original.hpp": "639210ea0fb3bff98c36f75cf378796ca79344388be4780fa89bae55968c83ec",
+    "experiments/state-erasure/archive/probe.cpp": "0a496cfec95a17a701b31f5b78d5428501d6925e953f8264856bd5f20078ad53",
+    "experiments/state-erasure/archive/source-ir.json": "ac4d782dd7e0252c7e679693f4fe07228044c951cda08ca5bb453b09bda63768"
+  },
+  "sourceParent": {
+    "actualRuntime": "UNKNOWN",
+    "callerScope": "CONDITIONAL_FIXED_SERIAL_FIXTURE_SOURCE_AND_DECLARED_CARRIER",
+    "composition": "QUALIFIED_ONLY_NEW_SERIAL_SAME_OWNER_FULL_PROJECTED_RESET_TO_COLLECT_SCOPE",
+    "knownPairPoints": 352,
+    "qualificationRef": "1cd9c011a7a4434b33f34e0df0bde7f8e5dabf4c4e6c396e09f8d95db5fd6392",
+    "receiptSHA": "707f67fb2e8bacb1cbfa82e57168480ee7609754f2fb84ec92500cb8690fc2c1",
+    "scopeRef": "25a7c85a746a7640d40d898161cc2844128901de0edbfe47518322490bc918dc",
+    "seal": "2b7d746c7c208b404b307926ae1e6001b086fcb28d8f2a6e01236c3c145f8d2c",
+    "sourceRef": "6c67e118a3eb2589bd24c56c9d876a0ca228d038ddfc629ed4082de721de39d7"
+  },
+  "status": "PRIVATE_STATIC_DOCKET_NO_NEW_QUALIFICATION",
+  "typedCurrentHeaderAuthority": "EXACT_BYTE_MATCHED_ARCHIVED_HEADER_AST_ONLY_VIA_STAGE72"
+}
