@@ -333,3 +333,8 @@
 
 - [CLI](scripts/assess_call.py)由[固定源资格准入](src/assessment/qualified_calls.py)调用阶段 51 原核 AST-only 复验，保持源、作用域、分支、身份、有序事件与旧历史资格分离；不执行应用。
 - [独立名册消费者](src/assessment/roster.py)复用三值监视器，显式区分合格 RETURN/RAISE、源 OPEN 与观察缺口；完整非空输入及语义覆盖才可证全部条件调用合格。报告沿用阶段 50 四对象键，完成时钟与驱动尝试时钟不混用，不推出跨调用保障。见[数学条件](docs/assessment-completion.md)、[报告](experiments/assessment-completion/REPORT.md)、[专项测试](test/assessment/test_qualified_calls.py)。
+
+## 固定注册提供者与统一评估入口
+
+- [CLI](scripts/assessment.py)与[静态分派及证据封装](src/assessment/entry.py)检查[固定提供者名册](experiments/assessment-entry/providers.json)、独立请求类型、时钟、观察、目标、源回执及当前依赖指纹；不允许调用者选择可执行模块。
+- 阶段 50 驱动命令和阶段 52 单次完成的原核证明与报告内容保持不变，互不替代。封装校验绑定当前原核并逐字段复验，源码漂移拒绝原证据而非反驳命题。见[数学条件](docs/assessment-entry.md)、[报告](experiments/assessment-entry/REPORT.md)、[专项测试](test/assessment/test_entry.py)。

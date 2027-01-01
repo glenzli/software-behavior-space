@@ -6,6 +6,7 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 
 **[SBS 核心数学规范](docs/sbs-core-spec.md)**：四类核心对象、五种证书操作与严格的观察、约束、保障边界。
 
+- **[第五十三期 · 一个入口如何选择不同资格范围的原有证明](experiments/assessment-entry/REPORT.md)** · [显式提供者接口](docs/assessment-entry.md) · [统一评估入口](scripts/assessment.py) · [固定名册](experiments/assessment-entry/providers.json) · [归档证书](experiments/assessment-entry/receipts/storybook-policy-proof.json)
 - **[第五十二期 · 已资格化分支怎样进入独立需求评估](experiments/assessment-completion/REPORT.md)** · [单次调用评估接口](docs/assessment-completion.md) · [评估入口](scripts/assess_call.py) · [独立请求](experiments/assessment-completion/requests/typed-exits.json) · [归档证书](experiments/assessment-completion/receipts/typed-exits-proof.json)
 - **[第五十一期 · 实际源码怎样自动进入有类型的行为关系](experiments/python-qualification/REPORT.md)** · [原始 Python 源资格](docs/python-qualification.md) · [源码资格入口](scripts/python_qualification.mjs) · [独立请求](experiments/python-qualification/request.json) · [归档证书](experiments/python-qualification/receipts/proof.json)
 - **[第五十期 · 从独立需求到证书与补证计划](experiments/assessment/REPORT.md)** · [自动评估流程](docs/assessment.md) · [评估入口](scripts/assess_sbs.py) · [独立请求](experiments/assessment/requests/demand-rebind.json) · [归档证书](experiments/assessment/receipts/demand-rebind-proof.json)
