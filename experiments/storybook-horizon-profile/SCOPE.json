@@ -1,0 +1,454 @@
+{
+  "format": "sbs.storybook-history-horizon-profile-scope/1",
+  "authority": "ARCHIVED_SOURCE_DERIVED_MODEL_ONLY",
+  "planSeal": "766943751b13d2f346a33dd06ab5d4be565083b871d9a37bb6175d0e7eac2eea",
+  "irDigest": "f63a364423baa15c0749f0159b3e05ffaa35bdde87641e495f220cf670e7cb79",
+  "source": {
+    "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+    "files": [
+      {
+        "file": "app/src/project/history.ts",
+        "blob": "a76d586be20d5c60a7f7e28d263c6198eda61bc5",
+        "sha256": "aafbf4a53cac688ce641afd496586c083b66680df117d29002250b2bcfcf3e98"
+      }
+    ],
+    "tool": {
+      "version": "6.0.3",
+      "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+    },
+    "boundary": {
+      "values": "bounded plain JSON",
+      "effects": "local injected clone notice plus throw",
+      "identity": "isolated owned history",
+      "excludes": [
+        "real deployment exceptions",
+        "arbitrary callbacks or aliases",
+        "module or React initialization",
+        "numeric and object runtime outside JSON"
+      ]
+    },
+    "storage": {
+      "fields": [
+        "entries",
+        "index"
+      ],
+      "fingerprint": "bf0e26c0a436e516d1d0099c59aac3fc396e0d0069950a3e6105e8e05d315f1b",
+      "anchors": [
+        {
+          "file": "app/src/project/history.ts",
+          "line": 28
+        },
+        {
+          "file": "app/src/project/history.ts",
+          "line": 29
+        },
+        {
+          "file": "app/src/project/history.ts",
+          "line": 31
+        }
+      ],
+      "maxEntries": 50
+    },
+    "undo": {
+      "at": {
+        "file": "app/src/project/history.ts",
+        "line": 55
+      },
+      "body": [
+        {
+          "op": "if",
+          "test": "cannotUndo",
+          "then": [
+            {
+              "op": "returnNull",
+              "at": {
+                "file": "app/src/project/history.ts",
+                "line": 56
+              },
+              "fingerprint": "ed0423475ba887846d3a25245466bbd564106c0904fbae8108ac9277b495139c"
+            }
+          ],
+          "else": [],
+          "at": {
+            "file": "app/src/project/history.ts",
+            "line": 56
+          },
+          "fingerprint": "6f27098747b7c3100f9dad3fcb89e3ac7d922dd205e59072cac82c31fa5d78d4"
+        },
+        {
+          "op": "moveBack",
+          "at": {
+            "file": "app/src/project/history.ts",
+            "line": 57
+          },
+          "fingerprint": "1c75551021360ca897cec0c187ad2892ec3cdcd361e85dac19f1ca8448937032"
+        },
+        {
+          "op": "returnSnapshot",
+          "at": {
+            "file": "app/src/project/history.ts",
+            "line": 58
+          },
+          "fingerprint": "3fa175ba100d1721d1981fff569c7f590212cc2bc40794872280d8e9d5da0d62"
+        }
+      ]
+    },
+    "redo": {
+      "at": {
+        "file": "app/src/project/history.ts",
+        "line": 61
+      },
+      "body": [
+        {
+          "op": "if",
+          "test": "cannotRedo",
+          "then": [
+            {
+              "op": "returnNull",
+              "at": {
+                "file": "app/src/project/history.ts",
+                "line": 62
+              },
+              "fingerprint": "ed0423475ba887846d3a25245466bbd564106c0904fbae8108ac9277b495139c"
+            }
+          ],
+          "else": [],
+          "at": {
+            "file": "app/src/project/history.ts",
+            "line": 62
+          },
+          "fingerprint": "8cc38b23148970787e6bfabfcfe27d2b906d92b56ca93dc8a9f27f6ade2108a4"
+        },
+        {
+          "op": "moveForward",
+          "at": {
+            "file": "app/src/project/history.ts",
+            "line": 63
+          },
+          "fingerprint": "fb52923ab45b18dd07ae918cd9f78df74ab46a3469017973223ad4431eef096d"
+        },
+        {
+          "op": "returnSnapshot",
+          "at": {
+            "file": "app/src/project/history.ts",
+            "line": 64
+          },
+          "fingerprint": "3fa175ba100d1721d1981fff569c7f590212cc2bc40794872280d8e9d5da0d62"
+        }
+      ]
+    },
+    "observations": {
+      "canUndo": {
+        "at": {
+          "file": "app/src/project/history.ts",
+          "line": 67
+        },
+        "fingerprint": "4a0a722d87358fca35f86c5a2c0ed28657b8a639972b5cf18ab1d36bdde66d1f"
+      },
+      "canRedo": {
+        "at": {
+          "file": "app/src/project/history.ts",
+          "line": 71
+        },
+        "fingerprint": "e7f063657065b9746347680d755621a5a550f8343f0214af06125afa0c29017e"
+      }
+    },
+    "reset": {
+      "at": {
+        "file": "app/src/project/history.ts",
+        "line": 37
+      },
+      "body": [
+        {
+          "op": "resetEntries",
+          "at": {
+            "file": "app/src/project/history.ts",
+            "line": 38
+          },
+          "fingerprint": "2b4a5333584eb1ad356ab8c3de317d3d6a6be8de14f711e60786871137520d33"
+        },
+        {
+          "op": "setTip",
+          "at": {
+            "file": "app/src/project/history.ts",
+            "line": 39
+          },
+          "fingerprint": "497612a3c9156986067a083d40a97ff5af1d025146eb2d452a14119d320ce0d8"
+        }
+      ]
+    },
+    "push": {
+      "at": {
+        "file": "app/src/project/history.ts",
+        "line": 42
+      },
+      "body": [
+        {
+          "op": "if",
+          "test": "equivalentAtCursor",
+          "then": [
+            {
+              "op": "replaceCurrent",
+              "at": {
+                "file": "app/src/project/history.ts",
+                "line": 44
+              },
+              "fingerprint": "7f5323aba4ded96b23c5297c0a93179a678d18068f80890f03bae37138f83bd7"
+            },
+            {
+              "op": "returnVoid",
+              "at": {
+                "file": "app/src/project/history.ts",
+                "line": 45
+              },
+              "fingerprint": "7d6aff1cb21196f83b50cc74eafecda6c2ab679d34b45f690a97d7fd3b55914f"
+            }
+          ],
+          "else": [],
+          "at": {
+            "file": "app/src/project/history.ts",
+            "line": 43
+          },
+          "fingerprint": "13a89f7145ec4713fef49822c3ffceef3c786ab71f8931bc9e588de8b7b05c1d"
+        },
+        {
+          "op": "truncateFuture",
+          "at": {
+            "file": "app/src/project/history.ts",
+            "line": 47
+          },
+          "fingerprint": "bbd740192cf8ca7d963c4040fbf494bbffe053e81a2e4bf380c73e5d9cc3e242"
+        },
+        {
+          "op": "append",
+          "at": {
+            "file": "app/src/project/history.ts",
+            "line": 48
+          },
+          "fingerprint": "96a694f903bfd385ee7b954a836604bc7ac0058be6f0e2f3df5f2ac66767046d"
+        },
+        {
+          "op": "if",
+          "test": "overCapacity",
+          "then": [
+            {
+              "op": "trimCapacity",
+              "at": {
+                "file": "app/src/project/history.ts",
+                "line": 50
+              },
+              "fingerprint": "cdf2c07e1efffb00ac211b157e74390b6c330fd6ce8f9825ca9216d560a29f19"
+            }
+          ],
+          "else": [],
+          "at": {
+            "file": "app/src/project/history.ts",
+            "line": 49
+          },
+          "fingerprint": "551324faa28ae5dd7b98e62d5ee599f53f9a05d56527b331343015d1b0eb7321"
+        },
+        {
+          "op": "setTip",
+          "at": {
+            "file": "app/src/project/history.ts",
+            "line": 52
+          },
+          "fingerprint": "497612a3c9156986067a083d40a97ff5af1d025146eb2d452a14119d320ce0d8"
+        }
+      ]
+    }
+  },
+  "bridgeSha256": "b2890f6f97ece35acf1b6e402f0324ecc4a5f4995816f16ba207f5c8d1eff790",
+  "oldRegion": {
+    "archiveCanonicalDigest": "7aa02a585037bf8ae0072c88c739af47fbe02a836c396d4bc7bf78d56fc4d7b3",
+    "source": {
+      "repo": "storybook-co-editor",
+      "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+      "plan": "766943751b13d2f346a33dd06ab5d4be565083b871d9a37bb6175d0e7eac2eea",
+      "files": [
+        {
+          "file": "app/src/project/history.ts",
+          "blob": "a76d586be20d5c60a7f7e28d263c6198eda61bc5",
+          "sha256": "aafbf4a53cac688ce641afd496586c083b66680df117d29002250b2bcfcf3e98"
+        }
+      ],
+      "irSha256": "f63a364423baa15c0749f0159b3e05ffaa35bdde87641e495f220cf670e7cb79",
+      "bridgeSha256": "b2890f6f97ece35acf1b6e402f0324ecc4a5f4995816f16ba207f5c8d1eff790",
+      "domain": {
+        "values": "bounded plain JSON",
+        "effects": "local injected clone notice plus throw",
+        "identity": "isolated owned history",
+        "excludes": [
+          "real deployment exceptions",
+          "arbitrary callbacks or aliases",
+          "module or React initialization",
+          "numeric and object runtime outside JSON"
+        ],
+        "maxEntries": 50,
+        "opaque": "假定复制能力未获资格。仅明确禁用且无需调用的分支有已知结果。"
+      }
+    },
+    "status": "verified",
+    "observedSteps": 80,
+    "initialHistoryLengths": [
+      41,
+      42,
+      43
+    ],
+    "n7TargetSteps": 0,
+    "finalFrames": [
+      {
+        "id": "n43i21",
+        "wordLength": 20,
+        "finalFrame": {
+          "action": "undo.fail",
+          "from": "n43i2",
+          "to": "n43i1",
+          "before": {
+            "n": 43,
+            "i": 2,
+            "canUndo": true,
+            "canRedo": true
+          },
+          "after": {
+            "n": 43,
+            "i": 1,
+            "canUndo": true,
+            "canRedo": true
+          },
+          "facts": {
+            "exit": "throw",
+            "calls": 1,
+            "notices": 0,
+            "evicted": false
+          },
+          "events": []
+        }
+      },
+      {
+        "id": "n41i20",
+        "wordLength": 20,
+        "finalFrame": {
+          "action": "undo.fail",
+          "from": "n41i1",
+          "to": "n41i0",
+          "before": {
+            "n": 41,
+            "i": 1,
+            "canUndo": true,
+            "canRedo": true
+          },
+          "after": {
+            "n": 41,
+            "i": 0,
+            "canUndo": false,
+            "canRedo": true
+          },
+          "facts": {
+            "exit": "throw",
+            "calls": 1,
+            "notices": 0,
+            "evicted": false
+          },
+          "events": []
+        }
+      },
+      {
+        "id": "n42i20",
+        "wordLength": 20,
+        "finalFrame": {
+          "action": "undo.fail",
+          "from": "n42i1",
+          "to": "n42i0",
+          "before": {
+            "n": 42,
+            "i": 1,
+            "canUndo": true,
+            "canRedo": true
+          },
+          "after": {
+            "n": 42,
+            "i": 0,
+            "canUndo": false,
+            "canRedo": true
+          },
+          "facts": {
+            "exit": "throw",
+            "calls": 1,
+            "notices": 0,
+            "evicted": false
+          },
+          "events": []
+        }
+      },
+      {
+        "id": "n42i21",
+        "wordLength": 20,
+        "finalFrame": {
+          "action": "redo.fail",
+          "from": "n42i40",
+          "to": "n42i41",
+          "before": {
+            "n": 42,
+            "i": 40,
+            "canUndo": true,
+            "canRedo": true
+          },
+          "after": {
+            "n": 42,
+            "i": 41,
+            "canUndo": true,
+            "canRedo": false
+          },
+          "facts": {
+            "exit": "throw",
+            "calls": 1,
+            "notices": 0,
+            "evicted": false
+          },
+          "events": []
+        }
+      }
+    ]
+  },
+  "oldRefinement": {
+    "seal": "2cc687d9e24db5d67627ed96f64e8c02958cabaacf04187fd43b578feac4833a",
+    "historyPlan": "766943751b13d2f346a33dd06ab5d4be565083b871d9a37bb6175d0e7eac2eea",
+    "caseCount": 77,
+    "observedTargetSteps": 128,
+    "n7TargetSteps": 0,
+    "navigationStartLengths": [
+      1,
+      2,
+      3,
+      4,
+      49,
+      50
+    ]
+  },
+  "initialCut": {
+    "n": 7,
+    "i": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "sameOwnerWithinWord": true,
+    "initialization": "successful reset ordinary snapshot, six pairwise-distinct normal edits then 6-i normal undo calls; model path construction, not observed n7 fixture",
+    "changesOnlyCursor": true,
+    "closedUnderDeclaredKnownNavigation": true,
+    "environment": "synchronous ordinary owned bounded JSON, successful normal clone or direct injected synchronous throw; no clone on blocked; no reentry or side effects; caller catches selected direct throw and continues same history"
+  },
+  "actualScope": {
+    "freshSourceBytesRead": false,
+    "freshNativeOrAppRun": false,
+    "actualN7TraceWitnesses": 0,
+    "generalTypeScriptRuntimeCorrespondence": "NOT_PROVED",
+    "actualRuntime": "UNKNOWN",
+    "mayPromoteLive": false
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "format": "sbs.storybook-history-horizon-profile-goals/1",
+  "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+  "initialLength": 7,
+  "positions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "moves": [
+    "undo",
+    "redo"
+  ],
+  "menus": [
+    {
+      "id": "closed",
+      "environments": [
+        "normal",
+        "fail"
+      ]
+    },
+    {
+      "id": "opaqueExtension",
+      "environments": [
+        "normal",
+        "fail",
+        "opaque"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "legal_cursor_same_history_length",
+      "ensure": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "post.n"
+          ],
+          [
+            "var",
+            "pre.n"
+          ]
+        ],
+        [
+          "and",
+          [
+            "eq",
+            [
+              "var",
+              "post.n"
+            ],
+            [
+              "lit",
+              7
+            ]
+          ],
+          [
+            "and",
+            [
+              "le",
+              [
+                "lit",
+                0
+              ],
+              [
+                "var",
+                "post.i"
+              ]
+            ],
+            [
+              "lt",
+              [
+                "var",
+                "post.i"
+              ],
+              [
+                "var",
+                "post.n"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unchanged_buttons_on_failure",
+      "ensure": [
+        "or",
+        [
+          "ne",
+          [
+            "var",
+            "fact.exit"
+          ],
+          [
+            "lit",
+            "throw"
+          ]
+        ],
+        [
+          "and",
+          [
+            "eq",
+            [
+              "var",
+              "pre.canUndo"
+            ],
+            [
+              "var",
+              "post.canUndo"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "var",
+              "pre.canRedo"
+            ],
+            [
+              "var",
+              "post.canRedo"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unchanged_cursor_on_failure",
+      "ensure": [
+        "or",
+        [
+          "ne",
+          [
+            "var",
+            "fact.exit"
+          ],
+          [
+            "lit",
+            "throw"
+          ]
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "pre.i"
+          ],
+          [
+            "var",
+            "post.i"
+          ]
+        ]
+      ]
+    }
+  ],
+  "goalIds": [
+    "Q0",
+    "Q1",
+    "Q2"
+  ],
+  "horizons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    100
+  ],
+  "existingRegionSolverQuery": {
+    "horizon": 3,
+    "observe": [
+      "canUndo",
+      "canRedo"
+    ]
+  },
+  "fixedActionMenuNotPolicyOptimization": true,
+  "environmentNotUserControllable": true,
+  "currentReadOrGateAuthority": false
+}
