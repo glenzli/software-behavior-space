@@ -1,0 +1,206 @@
+{
+  "baseline": {
+    "epochPatternRef": "520fdd030d1369bcd01b894d7a086b5874218b31abb03adabbb51c610f8da19a",
+    "locationRoles": {
+      "readerCount": "ac11abe338fb96f3b3e216741c5b2d610643f57424dbdc6ba2f8898d5b2e7ae0",
+      "retiredVector": "4296c67679107b19a988cf91d7bff8408d001dec41737d2fd53499cd5721bfb5",
+      "slots": "729176bb1dd8bb57c2241ea0a7fdd9805bbcee4a4254071176694deaa0f79c03"
+    },
+    "ownerPatternRef": "bec76280e586c258e8e2e60c11049ee37f0bc31274cb2aed61ceffde29256351",
+    "scope": {
+      "actualInitializedReachability": "UNKNOWN",
+      "actualRuntime": "UNKNOWN",
+      "assumptions": [
+        "same declared owner epoch and full projected frame through reset and local collect",
+        "declared positive reader count equals occupied live slots at initial pair cut",
+        "selected slot engaged including active null N distinct from disengaged X",
+        "qualified conditional reset completion exactly one unit decrement without wrap with selected slot absent, other ports preserved",
+        "distinct retained external owner control blocks A/B and no last-owner deleter/interference/reentry",
+        "all admitted primitive responses normal, complete declared projected frame, scalar locals immutable, no exceptional effects or cleanup",
+        "complete normal enclosing reset and synthetic collect method completion provide conditional pair clock2 only",
+        "old unoffered items retained as OPEN, no physical occurrence claims"
+      ],
+      "kind": "SYNTHETIC_CONDITIONAL_PAIR_CARRIER_ALIGNMENT_NOT_RUNTIME",
+      "mayPromoteLive": false,
+      "newActualRows": 0,
+      "oldInputTemplateReceiptSHA": "707f67fb2e8bacb1cbfa82e57168480ee7609754f2fb84ec92500cb8690fc2c1",
+      "sourceRef": "8a5216489a51796639e4f58316f85196ee8e1309d9e9a805b5a2468d2385fbb6",
+      "typedCallerAST": "ABSENT_NO_SOURCE_QUALIFICATION"
+    },
+    "scopeRef": "594cd039254364a1b4e7b349811a8b1e29a673a610a7ed1dca71f824c4eebdda",
+    "sourceFixture": {
+      "actualRuntime": "UNKNOWN",
+      "authority": "DECLARED_SYNTHETIC_TYPED_STATEMENT_MATH_FIXTURE_NOT_ACTUAL_CLANG_AST_OR_CPP_QUALIFICATION",
+      "fixtureName": "inline-post-clear",
+      "format": "sbs.synthetic-normalized-typed-statement-fixture/1",
+      "method": {
+        "directOwner": true,
+        "statements": [
+          {
+            "condition": {
+              "kind": "EqualTypedZero",
+              "operand": {
+                "declaredLocationRole": "readerCount",
+                "kind": "PrimitiveRead",
+                "memoryOrder": "SeqCst",
+                "normalPrimitiveResponse": "ASSUMED_INDEPENDENT_SYNTHETIC_CONTRACT",
+                "primitive": "LoadSC",
+                "receiverRole": "SAME_DECLARED_OWNER",
+                "resultType": "u32",
+                "site": "synthetic/inline-post-clear/LoadSC"
+              },
+              "site": "synthetic/inline-post-clear/guard",
+              "zeroType": "u32",
+              "zeroValue": 0
+            },
+            "else": [],
+            "kind": "If",
+            "site": "synthetic/inline-post-clear/if",
+            "then": [
+              {
+                "declaredLocationRole": "retiredVector",
+                "kind": "PrimitiveWrite",
+                "normalPrimitiveResponse": "ASSUMED_INDEPENDENT_SYNTHETIC_CONTRACT",
+                "primitive": "ClearOrdered",
+                "receiverRole": "SAME_DECLARED_OWNER",
+                "site": "synthetic/inline-post-clear/ClearOrdered"
+              }
+            ]
+          },
+          {
+            "expression": {
+              "declaredLocationRole": "retiredVector",
+              "kind": "PrimitiveRead",
+              "normalPrimitiveResponse": "ASSUMED_INDEPENDENT_SYNTHETIC_CONTRACT",
+              "primitive": "ReadEmpty",
+              "receiverRole": "SAME_DECLARED_OWNER",
+              "resultType": "bool",
+              "site": "synthetic/inline-post-clear/ReadEmpty"
+            },
+            "kind": "Return",
+            "site": "synthetic/inline-post-clear/outer-return",
+            "type": "bool"
+          }
+        ],
+        "type": "bool()"
+      },
+      "subsetRef": "9d05a87e184034dde426faf6b33e4dc14dbd23a5d63aa52d57366439088efb32"
+    },
+    "sourceRef": "8a5216489a51796639e4f58316f85196ee8e1309d9e9a805b5a2468d2385fbb6"
+  },
+  "variant": {
+    "epochPatternRef": "0fb8978f46375feee8f647d9665ff0d0fca46b3c0be0deb1438d9285ef8bba82",
+    "locationRoles": {
+      "readerCount": "3f8810bd954f425cd3313b05c570a636d7d5aedbbc196f0f8eb40fa01df767a0",
+      "retiredVector": "f45f38f79489a8811b290a695ee99a2b49016c017508a74f21d21e48e523579b",
+      "slots": "d190433e3de105bf03db277931122bf3f61c2558a6c98b66bdf946488c482d92"
+    },
+    "ownerPatternRef": "8589a029745b18499871d8af62645c2f63614d84248a49772170c9570b0025a4",
+    "scope": {
+      "actualInitializedReachability": "UNKNOWN",
+      "actualRuntime": "UNKNOWN",
+      "assumptions": [
+        "same declared owner epoch and full projected frame through reset and local collect",
+        "declared positive reader count equals occupied live slots at initial pair cut",
+        "selected slot engaged including active null N distinct from disengaged X",
+        "qualified conditional reset completion exactly one unit decrement without wrap with selected slot absent, other ports preserved",
+        "distinct retained external owner control blocks A/B and no last-owner deleter/interference/reentry",
+        "all admitted primitive responses normal, complete declared projected frame, scalar locals immutable, no exceptional effects or cleanup",
+        "complete normal enclosing reset and synthetic collect method completion provide conditional pair clock2 only",
+        "old unoffered items retained as OPEN, no physical occurrence claims"
+      ],
+      "kind": "SYNTHETIC_CONDITIONAL_PAIR_CARRIER_ALIGNMENT_NOT_RUNTIME",
+      "mayPromoteLive": false,
+      "newActualRows": 0,
+      "oldInputTemplateReceiptSHA": "707f67fb2e8bacb1cbfa82e57168480ee7609754f2fb84ec92500cb8690fc2c1",
+      "sourceRef": "9ee271401ef27e278161334190cb7b209614fadb799aaa8cd9560777b865376c",
+      "typedCallerAST": "ABSENT_NO_SOURCE_QUALIFICATION"
+    },
+    "scopeRef": "3b84dd079fc8575263ce99313ff06e8ceaf617978de6bcdd85149d3e765400a2",
+    "sourceFixture": {
+      "actualRuntime": "UNKNOWN",
+      "authority": "DECLARED_SYNTHETIC_TYPED_STATEMENT_MATH_FIXTURE_NOT_ACTUAL_CLANG_AST_OR_CPP_QUALIFICATION",
+      "fixtureName": "cache-pre-clear",
+      "format": "sbs.synthetic-normalized-typed-statement-fixture/1",
+      "method": {
+        "directOwner": true,
+        "statements": [
+          {
+            "binderRef": "synthetic/cache-pre-clear/binder-r",
+            "const": true,
+            "initializer": {
+              "declaredLocationRole": "readerCount",
+              "kind": "PrimitiveRead",
+              "memoryOrder": "SeqCst",
+              "normalPrimitiveResponse": "ASSUMED_INDEPENDENT_SYNTHETIC_CONTRACT",
+              "primitive": "LoadSC",
+              "receiverRole": "SAME_DECLARED_OWNER",
+              "resultType": "u32",
+              "site": "synthetic/cache-pre-clear/LoadSC"
+            },
+            "kind": "Declare",
+            "site": "synthetic/cache-pre-clear/decl-r",
+            "type": "u32"
+          },
+          {
+            "binderRef": "synthetic/cache-pre-clear/binder-cache",
+            "const": true,
+            "initializer": {
+              "declaredLocationRole": "retiredVector",
+              "kind": "PrimitiveRead",
+              "normalPrimitiveResponse": "ASSUMED_INDEPENDENT_SYNTHETIC_CONTRACT",
+              "primitive": "ReadEmpty",
+              "receiverRole": "SAME_DECLARED_OWNER",
+              "resultType": "bool",
+              "site": "synthetic/cache-pre-clear/ReadEmpty"
+            },
+            "kind": "Declare",
+            "site": "synthetic/cache-pre-clear/decl-cache",
+            "type": "bool"
+          },
+          {
+            "condition": {
+              "kind": "EqualTypedZero",
+              "operand": {
+                "binderRef": "synthetic/cache-pre-clear/binder-r",
+                "kind": "Use",
+                "site": "synthetic/cache-pre-clear/use-r",
+                "type": "u32"
+              },
+              "site": "synthetic/cache-pre-clear/guard",
+              "zeroType": "u32",
+              "zeroValue": 0
+            },
+            "else": [],
+            "kind": "If",
+            "site": "synthetic/cache-pre-clear/if",
+            "then": [
+              {
+                "declaredLocationRole": "retiredVector",
+                "kind": "PrimitiveWrite",
+                "normalPrimitiveResponse": "ASSUMED_INDEPENDENT_SYNTHETIC_CONTRACT",
+                "primitive": "ClearOrdered",
+                "receiverRole": "SAME_DECLARED_OWNER",
+                "site": "synthetic/cache-pre-clear/ClearOrdered"
+              }
+            ]
+          },
+          {
+            "expression": {
+              "binderRef": "synthetic/cache-pre-clear/binder-cache",
+              "kind": "Use",
+              "site": "synthetic/cache-pre-clear/use-cache",
+              "type": "bool"
+            },
+            "kind": "Return",
+            "site": "synthetic/cache-pre-clear/outer-return",
+            "type": "bool"
+          }
+        ],
+        "type": "bool()"
+      },
+      "subsetRef": "9d05a87e184034dde426faf6b33e4dc14dbd23a5d63aa52d57366439088efb32"
+    },
+    "sourceRef": "9ee271401ef27e278161334190cb7b209614fadb799aaa8cd9560777b865376c"
+  }
+}
