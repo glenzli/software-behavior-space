@@ -1,0 +1,3057 @@
+{
+  "format": "sbs.shadow-lookup-qualification-docket/PRIVATE-1",
+  "purpose": "obligations only, not an executable source or solver certificate",
+  "roots": {
+    "stage42ReceiptSHA": "bbc33f4b4c54812491781414166e4b225496a653cbbe0c1f0b8da34c0ab1e025",
+    "sealedManifestSHA": "05f9b39f482c8404c222942d4fd8a89986b9964efcf5a79417b5c55520c68195",
+    "priorConditionalCertificateSHA": "6bf9d788e11d8334471156639ab12599373bf66fa1e29a392019fd62d7bdde52",
+    "archiveRawSourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+    "archiveLookupAstSHA": "5e1c0b873c104ea0866b06751d0158a1ca60af492013c7c306e61a6698a9e524",
+    "canonicalDigest": "Stage42 canonical JSON (sort object keys, UTF8 SHA256; no floats used)"
+  },
+  "sourceRef": "a323f9cff2d35cf1013aebd3b71f88bc4131e5f7f247d28504c31da6c4056022",
+  "scope": {
+    "authority": "PRIVATE_READ_ONLY_SOURCE_SYNTAX_AND_CONDITIONAL_RULES",
+    "sourceVersion": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+    "focus": "entry_handles + state wrapper + direct claim/cancel binding",
+    "clockKind": "UNQUALIFIED",
+    "actualTraceAdequacy": "UNKNOWN",
+    "liveRuntime": "UNKNOWN",
+    "mayPromoteLive": false,
+    "policyFiltered": false
+  },
+  "scopeRef": "6c7070ff1f199a3b5dc4251d032ca8f4eb216342e582187d93c78b6e64c0e5ed",
+  "semanticRule": {
+    "rule": "first-match condition and one-common-predecessor join; no source semantics provider admitted",
+    "previousConditionalCertificateSHA": "6bf9d788e11d8334471156639ab12599373bf66fa1e29a392019fd62d7bdde52",
+    "archiveLookupAstSHA": "5e1c0b873c104ea0866b06751d0158a1ca60af492013c7c306e61a6698a9e524",
+    "checkerVersion": "docket-1/private",
+    "notRustHIRResolution": true
+  },
+  "semanticRef": "be7735d54e252d201f443762512219a63eb328ed471669ac16d68896964660ec",
+  "existingQualificationRef": "92ab9754e4980ee36e9fe0e40f08e43a060a5b24bef83cbbcf85380eae56ae71",
+  "nativeReferences": {
+    "lookup": {
+      "cutRef": "90a7b1ade6fde84011754ebeb7fec50c34919daeb8f8a2ea0b738437c58d0b1e",
+      "sourceRef": "a323f9cff2d35cf1013aebd3b71f88bc4131e5f7f247d28504c31da6c4056022",
+      "qualificationRef": "92ab9754e4980ee36e9fe0e40f08e43a060a5b24bef83cbbcf85380eae56ae71",
+      "scopeRef": "ff09865e3919b4db0f38be79ba218aebb809a979751ff7a326781e69329ec65b",
+      "actorRef": "253b6e3e419f6427de051188225e210175ef35e049937bcf07486681d69d7cfc",
+      "actionRef": "3be5d851906c34c89272eff2e0d619636c1c3d67b8692f8f1dfc52c0b3212964",
+      "clockKind": "UNQUALIFIED",
+      "status": "UNKNOWN",
+      "outerKind": "OPEN"
+    },
+    "claim1": {
+      "cutRef": "5fe2b06146da6856c82263c543732c88026f5be4e73e0669b7b0605d900f4206",
+      "sourceRef": "a323f9cff2d35cf1013aebd3b71f88bc4131e5f7f247d28504c31da6c4056022",
+      "qualificationRef": "92ab9754e4980ee36e9fe0e40f08e43a060a5b24bef83cbbcf85380eae56ae71",
+      "scopeRef": "53445e58544b871f36298dc209221b6b9a1526f54c0597b856241b3be4b23db5",
+      "actorRef": "c9b5f346af33e037788db19f4d75344c7d4cf894a4b0c5b0e14c518ac8259bf8",
+      "actionRef": "01ad7c9d7ed74fbec48e2bf85bca6e548dde649db20788d9e3595ae445932261",
+      "clockKind": "ATOMIC_MICROSTEP",
+      "status": "QUALIFIED_PROJECTED",
+      "outerKind": "EXACT_ONLY_IN_DECLARED_PROJECTED_SCOPE"
+    },
+    "claim2": {
+      "cutRef": "17b023e81e072974848baf9f63d2618677d16a385e001d332450458a3e807852",
+      "sourceRef": "a323f9cff2d35cf1013aebd3b71f88bc4131e5f7f247d28504c31da6c4056022",
+      "qualificationRef": "92ab9754e4980ee36e9fe0e40f08e43a060a5b24bef83cbbcf85380eae56ae71",
+      "scopeRef": "53445e58544b871f36298dc209221b6b9a1526f54c0597b856241b3be4b23db5",
+      "actorRef": "c9b5f346af33e037788db19f4d75344c7d4cf894a4b0c5b0e14c518ac8259bf8",
+      "actionRef": "b86766f73ec646021cb8a6e4549e963033a18c635dd5de4c24b5c7e56397d83d",
+      "clockKind": "ATOMIC_MICROSTEP",
+      "status": "QUALIFIED_PROJECTED",
+      "outerKind": "EXACT_ONLY_IN_DECLARED_PROJECTED_SCOPE"
+    },
+    "cancel-gate": {
+      "cutRef": "771788b6c59b5e2a9475ad49703cc305982718c8bf75c233e16b7b1fc3be4d4e",
+      "sourceRef": "a323f9cff2d35cf1013aebd3b71f88bc4131e5f7f247d28504c31da6c4056022",
+      "qualificationRef": "92ab9754e4980ee36e9fe0e40f08e43a060a5b24bef83cbbcf85380eae56ae71",
+      "scopeRef": "53445e58544b871f36298dc209221b6b9a1526f54c0597b856241b3be4b23db5",
+      "actorRef": "c9b5f346af33e037788db19f4d75344c7d4cf894a4b0c5b0e14c518ac8259bf8",
+      "actionRef": "69cfe2446fe2ac01b6bf4744e4ae22025d5a0dff162bef0eef279b819a1f314b",
+      "clockKind": "ATOMIC_MICROSTEP",
+      "status": "QUALIFIED_PROJECTED",
+      "outerKind": "EXACT_ONLY_IN_DECLARED_PROJECTED_SCOPE"
+    },
+    "cancel-tail": {
+      "cutRef": "38af70ffad2d4850d3a99ab1bed21f5847333ebc4e64c1ebe07b0ab92e09c51e",
+      "sourceRef": "a323f9cff2d35cf1013aebd3b71f88bc4131e5f7f247d28504c31da6c4056022",
+      "qualificationRef": "92ab9754e4980ee36e9fe0e40f08e43a060a5b24bef83cbbcf85380eae56ae71",
+      "scopeRef": "bc748f21a34a60cfe7b9e3c2bb990d75128203b229619e616431ed0bd5312fcd",
+      "actorRef": "3e8959d6a62bbbadc0fdaa9e6b6cd3f8a9c4a946b4ba89967326cf2861310e74",
+      "actionRef": "073c5ab4c890976752c8690ace679b9ec0c3a87502fcb3435ba7cd9651eded4d",
+      "clockKind": "UNQUALIFIED",
+      "status": "UNKNOWN",
+      "outerKind": "OPEN"
+    }
+  },
+  "anchors": {
+    "zero-token guard": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 7635,
+      "end": 7645,
+      "startLine": 211,
+      "endLine": 211,
+      "sha256": "c7e7927737178e6d180294cff6625f2d728aac2f80e5ec070cf03e2b132efb1c",
+      "ref": "0d3516cf6e7427f4322eb260fff321c13678addbff8b139661ca85a39e189ded"
+    },
+    "token0 exit": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 7632,
+      "end": 7723,
+      "startLine": 211,
+      "endLine": 213,
+      "sha256": "08dbfa8d959456c458774d124b767eb6370194f636a8e6e51cbbe5bfa960c11d",
+      "ref": "1df456fab968384baf8bcc5066fec3fffed69c99d32e6ced59a96f21ca640564"
+    },
+    "lock-result try": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 7746,
+      "end": 7855,
+      "startLine": 214,
+      "endLine": 217,
+      "sha256": "64e35d07706191a57d72ad86e1244b196c38f4f8398d96e726fe4507f2e02317",
+      "ref": "0d6d62a56a7803f028c6b730cbac408cb5710713317ba0c79ef4bccd000f31ad"
+    },
+    "lock": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 7746,
+      "end": 7791,
+      "startLine": 214,
+      "endLine": 216,
+      "sha256": "8c5703dd58c9653adf7a0e27f90cb62e78d6ec61a95a9255ca3ff3c0850e134f",
+      "ref": "20cf9cf6eb78de240b863db4a40433e0072e6d57fb61bd2115d065ee9d9b6112"
+    },
+    "find closure token comparison": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 7911,
+      "end": 7939,
+      "startLine": 220,
+      "endLine": 220,
+      "sha256": "475f8bfdb74e9deb0bdfd42f02167bee0cde2551dfdccc371e2bf7861c98ad1e",
+      "ref": "288f2411abafb1fe6ad1c2fdb6c32c7ef3f2960477ced318cf9abc760b2e83a9"
+    },
+    "first-match call": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 7865,
+      "end": 7940,
+      "startLine": 218,
+      "endLine": 220,
+      "sha256": "43703f0d3aa36432bd6a6a981fe703694e8f718a9b4361bc9dfa7d3502fb1538",
+      "ref": "b9d3dc0523e84b32a2edd18ab7c06ecf93d9ebdb9c15f813866a5d0b659198e0"
+    },
+    "map selected entry closure": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 7865,
+      "end": 8178,
+      "startLine": 218,
+      "endLine": 227,
+      "sha256": "3890b5f375045a58c5bb4f16f00a17850ce690ec6f35573215db39a959213402",
+      "ref": "9878a759d1d557ca1c6308d5f511e4a19d7ada290488bd6d5dc05d27d990ea75"
+    },
+    "OPAQUE clone tuple": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 7984,
+      "end": 8163,
+      "startLine": 222,
+      "endLine": 226,
+      "sha256": "06cb10eb55c58834984646c3bd69f8b2f29a248840dc76f7ba6242d84b88b1a0",
+      "ref": "227646c37a0d6e9e39a971e02fa2def1d12f2372c101819c06e140c8ae8d9eaf"
+    },
+    "absence to UnknownToken": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 7865,
+      "end": 8239,
+      "startLine": 218,
+      "endLine": 228,
+      "sha256": "146f272cbf2c36896b974dad1e5e52a5112104247d8fd10f16dfc300c9ce2a09",
+      "ref": "2fcd1fd54424667340e28c3bbef208198de2d21a077ef6afe90935f4a6ef206e"
+    },
+    "claim-ast.json: state": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 6259,
+      "end": 6276,
+      "startLine": 173,
+      "endLine": 173,
+      "sha256": "a9091cea502d81b3c831b7f40dfec0c5204f5b42a098254728abb12e4105eb00",
+      "ref": "ea21089a2ccd5fc48d0ded44b59fcef12f0489be9cc6cb575a0d626e353e1dd3"
+    },
+    "claim-ast.json: compare_exchange": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 6293,
+      "end": 6437,
+      "startLine": 174,
+      "endLine": 179,
+      "sha256": "d70b2870a14d1ab640e77a466170e944bd97e7ca0b374ab094f8ef9a5cc3ae72",
+      "ref": "ef82dba7dbaa420e161806f819d9455b9c70096d3362dfd064c7b6a817db1019"
+    },
+    "claim-ast.json: compare_exchange#2": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 6539,
+      "end": 6706,
+      "startLine": 181,
+      "endLine": 186,
+      "sha256": "4c1c152f3a4bebabce6275a921b0c8057036053ef3ed7de30b8cb156c18780c2",
+      "ref": "b7e1b788dc2bc6e957aa692fc4c059a9f0c20b4206d714b3e0f6fcae8a94a628"
+    },
+    "cancel-ast.json: entry_handles": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 4378,
+      "end": 4403,
+      "startLine": 122,
+      "endLine": 122,
+      "sha256": "cab28099ab2cccd116b075fb05e54082bf8052279cab203a5a146be0754d9326",
+      "ref": "82ae9895493c9250fb927df70cbea3ee2ba876a8c96f557dd8c9df512fdbcb69"
+    },
+    "cancel-ast.json: compare_exchange": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 4467,
+      "end": 4558,
+      "startLine": 126,
+      "endLine": 127,
+      "sha256": "d99a79182183a2d4a18aef1fab02ea667cfc6edbac5a8c4b21e8ef4981bcadf8",
+      "ref": "46a820d61646ed33ca587dbbf535a52d5d8d216b328847202cc59c755a10bf1d"
+    },
+    "tuple.arc.surface": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 8006,
+      "end": 8030,
+      "startLine": 223,
+      "endLine": 223,
+      "sha256": "cb36cd9e72fe349d2a4327d1b6046031ee04d248561a85f1debc71317e083944",
+      "ref": "94037e1eea0ae65c7b7dc6558240d7ad7722947b6cc57659772339fe10c59627"
+    },
+    "tuple.native.surface": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 8052,
+      "end": 8085,
+      "startLine": 224,
+      "endLine": 224,
+      "sha256": "728ceb17abdfcc0cd25657f0a230a80e22e6e452beb915d3e1d955959a4b5456",
+      "ref": "262b1bea636df04b3e703903ec3d44991a1aad7016e1e63a2becf6aa5dd973a7"
+    },
+    "tuple.foundation.surface": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 8107,
+      "end": 8144,
+      "startLine": 225,
+      "endLine": 225,
+      "sha256": "1fa0b3d7ed8ce70e7a7d68a81b96742bcba24b7d6912ec14494fc544fdb3d2b0",
+      "ref": "65bdee47ba2a2541ea955ce9a66317c13c0dfa409a86dd5bcea74af11c298e6d"
+    },
+    "wrapper.surface": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 7377,
+      "end": 7429,
+      "startLine": 201,
+      "endLine": 201,
+      "sha256": "c3983cfcc2b0b35db49b82c4d1ebc1a74104680bb67e1ee19b7855a7b11870f9",
+      "ref": "e42bf1fe9eb5fae84ff0317e2bd7ccb4b148a22bc2c527ea8c9da8e8ad38f752"
+    },
+    "entry.state.decl": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 1189,
+      "end": 1210,
+      "startLine": 47,
+      "endLine": 47,
+      "sha256": "bb205b273b159c6d3c8729f0cf8175bd805d091ed27f3fe41848c215c6974629",
+      "ref": "1b82ed236c13c3e049ddd85f44f4408eea228584a6e89b7c6273fcdc58e07739"
+    },
+    "entry.native.decl": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 1215,
+      "end": 1260,
+      "startLine": 48,
+      "endLine": 48,
+      "sha256": "3ac7b34fb35715edbee94366a90f6f955c75a08fe1df17741c9bd6fded29594b",
+      "ref": "ef3241f878c30e9c0cd1545d227643c9679d693a5278875002a3718d8e8b6d4c"
+    },
+    "entry.foundation.decl": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 1265,
+      "end": 1308,
+      "startLine": 49,
+      "endLine": 49,
+      "sha256": "3597db2ba09bf8b8f782c21d58c3321f200211118e50c3b24fe6ee5806a9094c",
+      "ref": "118df3962c23dbbf7305b59bf960ab59087f53ee1d2199720964e3adb568dfc5"
+    },
+    "entry.token.decl": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 1173,
+      "end": 1184,
+      "startLine": 46,
+      "endLine": 46,
+      "sha256": "3d5564646e7f3ad9a01c5e84a72a5afc5702f47a29e9aa095cc7a32ff229408e",
+      "ref": "39dbb9574b12b9292899f82f016bcedd33497e52e45081e375b56387b3dcc38f"
+    },
+    "registry.entries.decl": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 2129,
+      "end": 2174,
+      "startLine": 71,
+      "endLine": 71,
+      "sha256": "68a5498509b2deddd857e0b6a4248992127673fc2e48e114ab691d55fd21fca6",
+      "ref": "9a2b25a1093facdce9e1f077f9fe4cb94d9c6b1f5f59b8e5ca93983a689f2b48"
+    },
+    "registry.sequence.decl": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 2102,
+      "end": 2124,
+      "startLine": 70,
+      "endLine": 70,
+      "sha256": "628eb7309000b2dc720086e8392d7efcfd02e0a2e4ffd7c0ef00b1a3d9224f02",
+      "ref": "eb10c0783d5fabfea92c7106e72a09d24e12f9ed63719aff2d4ee78e1f3e8930"
+    },
+    "caller.claim.lookup": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 6247,
+      "end": 6278,
+      "startLine": 173,
+      "endLine": 173,
+      "sha256": "ee12a1cbf3317fbb04ef594a5f39a80be0b7a1434b79a5581a6675df8585c766",
+      "ref": "eaa75a925515f739f3336b95f035554878ab838cf22bd1a1793db81fbcf1bf4c"
+    },
+    "caller.cancel.lookup": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 4314,
+      "end": 4375,
+      "startLine": 122,
+      "endLine": 122,
+      "sha256": "2865dcba4770cb3683613fe4c867a7434e2ecc2dfa414ce4e29446dd36dbf79f",
+      "ref": "bbb6339c154ce6a359a0c465782f296489b2665547e3c38753da013063c12316"
+    },
+    "begin.wrap": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 2454,
+      "end": 2470,
+      "startLine": 78,
+      "endLine": 78,
+      "sha256": "81b120ece25a9bd6afa7cb31787fbbf577d400298ecce1d9b965a0072429090d",
+      "ref": "e995116c152edb3276b3cd30617668c70d3b7a17dbae9d661aafebfde01af286"
+    },
+    "begin.retention": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 3088,
+      "end": 3168,
+      "startLine": 94,
+      "endLine": 94,
+      "sha256": "17a44fad3c839b929631f05e80f6a56bbb380478ce45dd2be4b6ec5f7fff6c9a",
+      "ref": "956a689b6ddd0d2aa6d1c2c74115623f6d08a2ad9e2f515993f688fd1ab81c7a"
+    },
+    "claim.unknown.error": {
+      "file": "crates/shadow-desktop-bridge/src/preview_render_registry.rs",
+      "sourceSHA": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+      "start": 7671,
+      "end": 7711,
+      "startLine": 212,
+      "endLine": 212,
+      "sha256": "e591d6e9dcfcf91c13d31cadf7c31e6316344fe34de830d1415f54cad6727f44",
+      "ref": "d0848220c7ffac53f391845279b6ab18bde2fca3edcf096db40df68953df2769"
+    }
+  },
+  "tupleSurface": [
+    {
+      "index": 0,
+      "surfaceAnchor": "94037e1eea0ae65c7b7dc6558240d7ad7722947b6cc57659772339fe10c59627",
+      "fieldDeclarationAnchor": "1b82ed236c13c3e049ddd85f44f4408eea228584a6e89b7c6273fcdc58e07739",
+      "lexicalClosureBinder": "entry@map/221",
+      "surfaceCallee": "Arc::clone",
+      "declaredFieldType": "Arc<AtomicU8>",
+      "expectedReturnTypeFromTupleSignature": "Arc<AtomicU8>",
+      "surfaceMode": "borrow operand",
+      "resolvedCalleeId": null,
+      "typedOperandRef": null,
+      "actualReturnType": null,
+      "semanticTargetProof": null,
+      "status": "OPAQUE_PARENT_SURFACE_ONLY"
+    },
+    {
+      "index": 1,
+      "surfaceAnchor": "262b1bea636df04b3e703903ec3d44991a1aad7016e1e63a2becf6aa5dd973a7",
+      "fieldDeclarationAnchor": "ef3241f878c30e9c0cd1545d227643c9679d693a5278875002a3718d8e8b6d4c",
+      "lexicalClosureBinder": "entry@map/221",
+      "surfaceCallee": "clone",
+      "declaredFieldType": "EditPreviewCancellation",
+      "expectedReturnTypeFromTupleSignature": "EditPreviewCancellation",
+      "surfaceMode": "method receiver",
+      "resolvedCalleeId": null,
+      "typedOperandRef": null,
+      "actualReturnType": null,
+      "semanticTargetProof": null,
+      "status": "OPAQUE_PARENT_SURFACE_ONLY"
+    },
+    {
+      "index": 2,
+      "surfaceAnchor": "65bdee47ba2a2541ea955ce9a66317c13c0dfa409a86dd5bcea74af11c298e6d",
+      "fieldDeclarationAnchor": "118df3962c23dbbf7305b59bf960ab59087f53ee1d2199720964e3adb568dfc5",
+      "lexicalClosureBinder": "entry@map/221",
+      "surfaceCallee": "clone",
+      "declaredFieldType": "CancellationToken",
+      "expectedReturnTypeFromTupleSignature": "CancellationToken",
+      "surfaceMode": "method receiver",
+      "resolvedCalleeId": null,
+      "typedOperandRef": null,
+      "actualReturnType": null,
+      "semanticTargetProof": null,
+      "status": "OPAQUE_PARENT_SURFACE_ONLY"
+    }
+  ],
+  "tupleJoin": {
+    "binder": "entry@map/221",
+    "predecessor": "ONE_SELECTED_ROW",
+    "guardChoice": "j",
+    "samePredecessorRequiredForAllOperands": true,
+    "independentFieldProductAllowed": false,
+    "requiredBindingFields": [
+      "registryOccurrence",
+      "entryOccurrence",
+      "entryEpoch",
+      "allocationOccurrence",
+      "nativeReceiver",
+      "foundationReceiver",
+      "world",
+      "invocation",
+      "predecessorRef",
+      "choiceRef"
+    ],
+    "semanticHandleTargetsAreSeparate": true
+  },
+  "knownRule": {
+    "input": "ordered VecDeque snapshot L, parameter k:u64, observed lock outcome l; no atomic value observation",
+    "type": "finite symbolic guarded relation",
+    "guardTemplates": {
+      "zero": [
+        "eq",
+        "k",
+        0
+      ],
+      "poison": [
+        "and",
+        [
+          "neq",
+          "k",
+          0
+        ],
+        [
+          "eq",
+          "l",
+          "POISON"
+        ]
+      ],
+      "wait": [
+        "and",
+        [
+          "neq",
+          "k",
+          0
+        ],
+        [
+          "eq",
+          "l",
+          "WAIT"
+        ]
+      ],
+      "hit_j": [
+        "and",
+        [
+          "neq",
+          "k",
+          0
+        ],
+        [
+          "eq",
+          "l",
+          "OK"
+        ],
+        [
+          "eq",
+          [
+            "field",
+            [
+              "element",
+              "L",
+              "j"
+            ],
+            "token"
+          ],
+          "k"
+        ],
+        [
+          "forall",
+          "r<j",
+          [
+            "neq",
+            [
+              "field",
+              [
+                "element",
+                "L",
+                "r"
+              ],
+              "token"
+            ],
+            "k"
+          ]
+        ]
+      ],
+      "miss": [
+        "and",
+        [
+          "neq",
+          "k",
+          0
+        ],
+        [
+          "eq",
+          "l",
+          "OK"
+        ],
+        [
+          "forall",
+          "r<len(L)",
+          [
+            "neq",
+            [
+              "field",
+              [
+                "element",
+                "L",
+                "r"
+              ],
+              "token"
+            ],
+            "k"
+          ]
+        ]
+      ]
+    },
+    "selection": "single existential chosen j survives every projection",
+    "prefixOutput": [
+      "registryOccurrence",
+      "invocationOccurrence",
+      [
+        "entryGeneration",
+        "L[j]"
+      ],
+      [
+        "allocationReceiver",
+        "L[j]"
+      ],
+      [
+        "nativeReceiver",
+        "L[j]"
+      ],
+      [
+        "foundationReceiver",
+        "L[j]"
+      ]
+    ],
+    "sourceReturn": "conditional on resolved tuple call/cleanup contracts, otherwise no complete return",
+    "unknown": "wait/clone/drop effects or missing source binding => retain prior qualified prefix only, no actual lower completion or closed upper carrier"
+  },
+  "sourceStaticSubset": [
+    {
+      "projection": "zeroControlRule",
+      "status": "CONDITIONAL_THEOREM_ONLY",
+      "premise": "direct entry to exact reviewed entry_handles, token is primitive u64 zero, control/Err constructor resolution as declared",
+      "result": "Err UnknownToken before lock or clone",
+      "required": [
+        "source.lookupSkeleton",
+        "typed.lookupOps:zeroControl",
+        "math.firstMatch:zeroControlRule"
+      ],
+      "actualInvocationEvidence": null,
+      "doesNotRequire": [
+        "mutex.contract",
+        "list.iteration",
+        "typed.tupleOperands",
+        "clone/drop contracts"
+      ],
+      "scope": "control result only; no actual runtime witness"
+    },
+    {
+      "projection": "locked selection",
+      "status": "CONDITIONAL_THEOREM_ONLY",
+      "premise": "nonzero token, actual normal acquired stable finite ordered structural view, resolved standard iter/find/predicate",
+      "result": "least matching row or miss; no actual tuple return or atomic value snapshot",
+      "required": [
+        "math.firstMatch",
+        "typed.lookupOps:iteratorOptionControl",
+        "lock.structuralFrame",
+        "list.iteration"
+      ],
+      "actualInvocationEvidence": null,
+      "doesNotRequire": [
+        "Arc clone target",
+        "custom clone/drop",
+        "caller issuance identity"
+      ],
+      "scope": "selection prefix only"
+    }
+  ],
+  "ports": [
+    {
+      "id": "source.pinned",
+      "portKind": "source-binding",
+      "claim": "archive bytes, prior AST slices and existing receipt identities are fixed",
+      "dependsOn": [],
+      "sourceAnchors": [
+        "0d3516cf6e7427f4322eb260fff321c13678addbff8b139661ca85a39e189ded",
+        "227646c37a0d6e9e39a971e02fa2def1d12f2372c101819c06e140c8ae8d9eaf"
+      ],
+      "status": "KNOWN_SYNTAX_ONLY",
+      "evidence": {
+        "manifestSHA": "05f9b39f482c8404c222942d4fd8a89986b9964efcf5a79417b5c55520c68195",
+        "stage42SHA": "bbc33f4b4c54812491781414166e4b225496a653cbbe0c1f0b8da34c0ab1e025",
+        "priorCertificateSHA": "6bf9d788e11d8334471156639ab12599373bf66fa1e29a392019fd62d7bdde52",
+        "lookupAstSHA": "5e1c0b873c104ea0866b06751d0158a1ca60af492013c7c306e61a6698a9e524"
+      },
+      "providerRequest": null,
+      "portRef": "a7d76b37d2358aaa194585f7d5bf1890ab2725e1c723a87ab0a70556d9a52767",
+      "projectionNames": [
+        "syntaxFacts"
+      ],
+      "dependencyDemands": [],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "source.lookupSkeleton",
+      "portKind": "source-syntax",
+      "claim": "pinned if token0; lock/map_err/try; iter/find predicate; Option map opaque tuple; ok_or",
+      "dependsOn": [],
+      "sourceAnchors": [
+        "0d3516cf6e7427f4322eb260fff321c13678addbff8b139661ca85a39e189ded",
+        "0d6d62a56a7803f028c6b730cbac408cb5710713317ba0c79ef4bccd000f31ad",
+        "288f2411abafb1fe6ad1c2fdb6c32c7ef3f2960477ced318cf9abc760b2e83a9",
+        "227646c37a0d6e9e39a971e02fa2def1d12f2372c101819c06e140c8ae8d9eaf",
+        "2fcd1fd54424667340e28c3bbef208198de2d21a077ef6afe90935f4a6ef206e"
+      ],
+      "status": "KNOWN_SYNTAX_ONLY",
+      "evidence": {
+        "lookupAstSHA": "5e1c0b873c104ea0866b06751d0158a1ca60af492013c7c306e61a6698a9e524",
+        "syntaxOnly": true
+      },
+      "providerRequest": null,
+      "portRef": "d75bf19ed5278d613738fc55d277212d1bbe6d44d9e7948e348a116ae49584e5",
+      "projectionNames": [
+        "syntaxFacts"
+      ],
+      "dependencyDemands": [],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "source.tupleSurface",
+      "portKind": "source-syntax",
+      "claim": "exact surface occurrences of three ordered field-based calls inside opaque tuple",
+      "dependsOn": [],
+      "sourceAnchors": [
+        "94037e1eea0ae65c7b7dc6558240d7ad7722947b6cc57659772339fe10c59627",
+        "262b1bea636df04b3e703903ec3d44991a1aad7016e1e63a2becf6aa5dd973a7",
+        "65bdee47ba2a2541ea955ce9a66317c13c0dfa409a86dd5bcea74af11c298e6d"
+      ],
+      "status": "KNOWN_SYNTAX_ONLY",
+      "evidence": {
+        "opaqueParent": "227646c37a0d6e9e39a971e02fa2def1d12f2372c101819c06e140c8ae8d9eaf",
+        "fieldTypesFromSealedDeclaration": true,
+        "resolvedCallees": false
+      },
+      "providerRequest": null,
+      "portRef": "2f505939a3ba8256004d4319d45161df935eaed3e32c07525c979361d87a878d",
+      "projectionNames": [
+        "syntaxFacts"
+      ],
+      "dependencyDemands": [],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "source.callerShape",
+      "portKind": "source-syntax",
+      "claim": "claim one lookup then same lexical state at both CAS; cancel tuple then same lexical state at gate; wrapper exact surface only",
+      "dependsOn": [],
+      "sourceAnchors": [
+        "e42bf1fe9eb5fae84ff0317e2bd7ccb4b148a22bc2c527ea8c9da8e8ad38f752",
+        "eaa75a925515f739f3336b95f035554878ab838cf22bd1a1793db81fbcf1bf4c",
+        "bbb6339c154ce6a359a0c465782f296489b2665547e3c38753da013063c12316",
+        "ef82dba7dbaa420e161806f819d9455b9c70096d3362dfd064c7b6a817db1019",
+        "b7e1b788dc2bc6e957aa692fc4c059a9f0c20b4206d714b3e0f6fcae8a94a628",
+        "46a820d61646ed33ca587dbbf535a52d5d8d216b328847202cc59c755a10bf1d"
+      ],
+      "status": "KNOWN_SYNTAX_ONLY",
+      "evidence": {
+        "claimAstSHA": "61149fd16a68c648fab26c18f25c0434df3ec0359811521c794939f8234aa6f5",
+        "cancelAstSHA": "394852a4760188375c4e9068608451c92ac634156c0e599289d76d0ebf2d61f0",
+        "wrapperTyped": false
+      },
+      "providerRequest": null,
+      "portRef": "448e6a5e8eab705fbcf32be477053ace67117e71c88c6262219ca10e8daf60f6",
+      "projectionNames": [
+        "syntaxFacts"
+      ],
+      "dependencyDemands": [],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "math.firstMatch",
+      "portKind": "conditional-theorem",
+      "claim": "zero branch directly under resolved primitive control; nonzero guard partition by lock outcome and least matching index in one finite stable ordered list; selected row jointly correlated",
+      "dependsOn": [
+        "source.lookupSkeleton"
+      ],
+      "sourceAnchors": [
+        "288f2411abafb1fe6ad1c2fdb6c32c7ef3f2960477ced318cf9abc760b2e83a9"
+      ],
+      "status": "CONDITIONAL_RULE_ONLY",
+      "evidence": {
+        "privateRuleProofSHA": "6bf9d788e11d8334471156639ab12599373bf66fa1e29a392019fd62d7bdde52",
+        "premisesDischarged": false,
+        "runtimeEvidence": false
+      },
+      "providerRequest": null,
+      "portRef": "6387d73295a8f5abd723e282ababbf492df582911875c92f60dad0b99938b521",
+      "projectionNames": [
+        "conditionalRule",
+        "zeroControlRule"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "source.lookupSkeleton",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "typed.lookupOps",
+      "portKind": "resolved-operations",
+      "claim": "resolve actual field/method/call/try chains under pinned crate/compiler context",
+      "dependsOn": [
+        "source.pinned",
+        "source.lookupSkeleton"
+      ],
+      "sourceAnchors": [
+        "20cf9cf6eb78de240b863db4a40433e0072e6d57fb61bd2115d065ee9d9b6112",
+        "b9d3dc0523e84b32a2edd18ab7c06ecf93d9ebdb9c15f813866a5d0b659198e0",
+        "2fcd1fd54424667340e28c3bbef208198de2d21a077ef6afe90935f4a6ef206e"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "rust-typed-frontend (future owner)",
+        "requiredProofFields": [
+          "compiler/version/target, crate cfg/features/expansion and dependency identities",
+          "source/AST correspondences and resolved items/instances",
+          "primitive u64 equality; Mutex::lock; Result::map_err/Try; VecDeque::iter; Iterator::find; Option::map/ok_or",
+          "actual input/result types and dispatch; unsupported forms list"
+        ],
+        "independentChecks": [
+          "proof derives from trusted typed frontend, not candidate callee names",
+          "all relevant source call anchors mapped; missing resolution OPEN",
+          "type and guard/error/control paths preserve language semantics"
+        ],
+        "requiredPayloadKeys": [
+          "typedSourceRef",
+          "compilerContext",
+          "resolvedItems",
+          "actualTypes",
+          "sourceControlBindings",
+          "unresolvedOps"
+        ]
+      },
+      "portRef": "f499f7536692b87598b30fedd680c196b6dbcee54e11bf10df23dc1ab8274e44",
+      "projectionNames": [
+        "zeroControl",
+        "lockTryControl",
+        "iteratorOptionControl",
+        "allRelevantResolvedOps"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "source.pinned",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "source.lookupSkeleton",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "typed.tupleOperands",
+      "portKind": "resolved-tuple",
+      "claim": "extract opaque tuple into 3 actual typed operand calls, same selected closure binder",
+      "dependsOn": [
+        "source.tupleSurface",
+        "typed.lookupOps"
+      ],
+      "sourceAnchors": [
+        "227646c37a0d6e9e39a971e02fa2def1d12f2372c101819c06e140c8ae8d9eaf",
+        "94037e1eea0ae65c7b7dc6558240d7ad7722947b6cc57659772339fe10c59627",
+        "262b1bea636df04b3e703903ec3d44991a1aad7016e1e63a2becf6aa5dd973a7",
+        "65bdee47ba2a2541ea955ce9a66317c13c0dfa409a86dd5bcea74af11c298e6d"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "rust-typed-frontend tuple/borrow adapter",
+        "requiredProofFields": [
+          "nonopaque typed tuple node and exact parent span correspondence",
+          "per-index operand span, actual binding ID of closure entry, field declaration/place ID, callee definition/instance, actual argument/return types",
+          "borrow/move and evaluation order/temporary/drop scopes",
+          "complete language-level alternative/may-panic/abort/nonreturn slots from call providers"
+        ],
+        "independentChecks": [
+          "tuple arity/order and exact old parent byte span verified; no rewriting source",
+          "all operands use same one selected entry binder from find",
+          "actual qualified resolution, not expected type syntax",
+          "no operand erased or duplicated"
+        ],
+        "requiredPayloadKeys": [
+          "typedTupleNode",
+          "typedOperandItems",
+          "sameClosureBinderRef",
+          "sourceSpanCover",
+          "evalAndBorrowOrder",
+          "temporaryDropScopes",
+          "outcomeSlots"
+        ]
+      },
+      "portRef": "27d168f526a932fbca9b22e1e299ec076a7614b1dc5bfac55239474a5dcc5a39",
+      "projectionNames": [
+        "statement"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "source.tupleSurface",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "typed.lookupOps",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "mutex.contract",
+      "portKind": "library-effect-contract",
+      "claim": "validate lock outcome/guard ownership, poison/drop, acquire wait and exit ordering",
+      "dependsOn": [
+        "typed.lookupOps"
+      ],
+      "sourceAnchors": [
+        "0d6d62a56a7803f028c6b730cbac408cb5710713317ba0c79ef4bccd000f31ad",
+        "20cf9cf6eb78de240b863db4a40433e0072e6d57fb61bd2115d065ee9d9b6112",
+        "9a2b25a1093facdce9e1f077f9fe4cb94d9c6b1f5f59b8e5ca93983a689f2b48"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "std primitive/library semantics provider",
+        "requiredProofFields": [
+          "resolved Mutex/Guard/PoisonError identities and complete projected outcomes",
+          "guard occurrence and protected registry place; acquire/release/control sequence",
+          "may-block and nonreturn alternatives",
+          "poison mapping and destructor/cleanup behavior"
+        ],
+        "independentChecks": [
+          "normal acquisition distinct from wait/open; no completed-method timing inference",
+          "separate poison/guard cleanup from successful result",
+          "no actual runtime read permission from library contract"
+        ],
+        "requiredPayloadKeys": [
+          "resolvedMutexAndGuard",
+          "resolvedLockOutcomeContract",
+          "guardOccurrence",
+          "protectedPlace",
+          "guardDropAndPoisonCleanup",
+          "waitOrNonreturnCover"
+        ]
+      },
+      "portRef": "98c6a9f57404242227544b052fe452738ef9a4da43be6d5f535495fd9b9d1306",
+      "projectionNames": [
+        "normalAcquisition",
+        "poisonAndCleanup",
+        "allAcquisitionOutcomes"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "typed.lookupOps",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "lock.structuralFrame",
+      "portKind": "frame-coverage",
+      "claim": "guarded ordered structural view L stable from acquisition through selector and tuple field reads (not atomic value)",
+      "dependsOn": [
+        "mutex.contract",
+        "typed.lookupOps"
+      ],
+      "sourceAnchors": [
+        "9a2b25a1093facdce9e1f077f9fe4cb94d9c6b1f5f59b8e5ca93983a689f2b48",
+        "39dbb9574b12b9292899f82f016bcedd33497e52e45081e375b56387b3dcc38f",
+        "1b82ed236c13c3e049ddd85f44f4408eea228584a6e89b7c6273fcdc58e07739",
+        "ef3241f878c30e9c0cd1545d227643c9679d693a5278875002a3718d8e8b6d4c",
+        "118df3962c23dbbf7305b59bf960ab59087f53ee1d2199720964e3adb568dfc5"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "source may-write/alias/trace qualifier",
+        "requiredProofFields": [
+          "registry occurrence ρ and lock/guard occurrence g; structural places (entries membership/order, token and stored handle field places)",
+          "complete relevant writer/alias roster including external interference or explicit scoped exclusions",
+          "establish/use/release boundaries, matching guard identity; source trace coverage during interval",
+          "reentrant/unknown calls treated as unresolved effects; lifetime of borrowed row"
+        ],
+        "independentChecks": [
+          "each relevant structural writer serialized/excluded under declared reachable context",
+          "scope starts after acquired lock and ends at guard release, not reuse after unlock",
+          "α atomic contents NOT within stable structural view",
+          "unknown writer or callback invalidates closure, not presumed safe"
+        ],
+        "requiredPayloadKeys": [
+          "registryOccurrence",
+          "guardOccurrence",
+          "lockedViewRef",
+          "protectedStructuralPlaces",
+          "completeWriterAliasRoster",
+          "establishToUseProof",
+          "interferenceExclusions",
+          "scopeOfBorrow"
+        ]
+      },
+      "portRef": "b887b25979f795532576c4e7ee75596e173a8895d03fab196a3874b5b574b99f",
+      "projectionNames": [
+        "statement"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "mutex.contract",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "typed.lookupOps",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "list.iteration",
+      "portKind": "library-effect-contract",
+      "claim": "actual ordered finite iteration and primitive predicate; least matching row semantics",
+      "dependsOn": [
+        "typed.lookupOps",
+        "lock.structuralFrame"
+      ],
+      "sourceAnchors": [
+        "b9d3dc0523e84b32a2edd18ab7c06ecf93d9ebdb9c15f813866a5d0b659198e0",
+        "288f2411abafb1fe6ad1c2fdb6c32c7ef3f2960477ced318cf9abc760b2e83a9"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "resolved std collection/iterator contract provider",
+        "requiredProofFields": [
+          "resolved concrete VecDeque iterator and Find implementation/callback binding",
+          "finite sequence domain, iteration order and exhaustion semantics",
+          "predicate reads primitive u64 fields only, complete side-effect/termination coverage under locked domain",
+          "actual input view L support and correlation/identity"
+        ],
+        "independentChecks": [
+          "all declared rows enumerated once in order or stop at first match",
+          "no hidden callback/binding alternate missed",
+          "finite iteration proof under declared L; not arbitrary scheduler liveness"
+        ],
+        "requiredPayloadKeys": [
+          "resolvedIteratorFind",
+          "lockedOrderedListSupport",
+          "primitiveEqBinding",
+          "firstMatchLoopContract",
+          "completePredicateEffects",
+          "outcomeCoverage"
+        ]
+      },
+      "portRef": "2cb6678d90f7530d2af7723e9f8de1214d4c8ecba6c7553965ba553c56e10dfb",
+      "projectionNames": [
+        "statement"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "typed.lookupOps",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "lock.structuralFrame",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "selector.prefix",
+      "portKind": "conditional-prefix-relation",
+      "claim": "selected row j or miss after qualified lock, guard and scan; no tuple/return closure",
+      "dependsOn": [
+        "math.firstMatch",
+        "typed.lookupOps",
+        "lock.structuralFrame",
+        "list.iteration"
+      ],
+      "sourceAnchors": [
+        "0d3516cf6e7427f4322eb260fff321c13678addbff8b139661ca85a39e189ded",
+        "0d6d62a56a7803f028c6b730cbac408cb5710713317ba0c79ef4bccd000f31ad",
+        "b9d3dc0523e84b32a2edd18ab7c06ecf93d9ebdb9c15f813866a5d0b659198e0",
+        "2fcd1fd54424667340e28c3bbef208198de2d21a077ef6afe90935f4a6ef206e"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "qualified-cut narrow source selector bridge",
+        "requiredProofFields": [
+          "bound actual or declared conditional L/pre-state/params and acquisition result; source/semantic/scope refs",
+          "symbolic guard partition with zero/try error/lock wait branches and least-match/miss proof",
+          "selected row occurrence or no match, one predecessor choice ID, prefix effects and exits",
+          "known/conditional versus actual lower witness and complete upper exposure"
+        ],
+        "independentChecks": [
+          "derive guard roster from original AST and library providers, not candidate row list",
+          "exact conditional selector on successful locked scan only",
+          "OPEN tails do not issue successor/RETURN",
+          "positive actual path needs coherent source lifting"
+        ],
+        "requiredPayloadKeys": [
+          "beforeDomainAndParams",
+          "acquiredViewRef",
+          "guardPartitionProof",
+          "firstMatchWitnessOrMiss",
+          "sharedChoiceRef",
+          "prefixJournal",
+          "sourceTraceQualification"
+        ]
+      },
+      "portRef": "9a5410e22645c9c1655b1319bb0cd4a34edd1275c4318f78e92c54e763eb7cf6",
+      "projectionNames": [
+        "lockedHitSelection",
+        "lockedMiss",
+        "conditionalGuardPartition"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "math.firstMatch",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "typed.lookupOps",
+          "projection": [
+            "zeroControl",
+            "lockTryControl",
+            "iteratorOptionControl"
+          ]
+        },
+        {
+          "port": "lock.structuralFrame",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "list.iteration",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {
+        "lockedHitSelection": [
+          {
+            "port": "math.firstMatch",
+            "projection": "conditionalRule"
+          },
+          {
+            "port": "typed.lookupOps",
+            "projection": "iteratorOptionControl"
+          },
+          {
+            "port": "lock.structuralFrame",
+            "projection": "statement"
+          },
+          {
+            "port": "list.iteration",
+            "projection": "statement"
+          }
+        ],
+        "lockedMiss": [
+          {
+            "port": "math.firstMatch",
+            "projection": "conditionalRule"
+          },
+          {
+            "port": "typed.lookupOps",
+            "projection": "iteratorOptionControl"
+          },
+          {
+            "port": "lock.structuralFrame",
+            "projection": "statement"
+          },
+          {
+            "port": "list.iteration",
+            "projection": "statement"
+          }
+        ],
+        "conditionalGuardPartition": [
+          {
+            "port": "math.firstMatch",
+            "projection": "conditionalRule"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tuple.receiverCorrelation",
+      "portKind": "source-identity-relation",
+      "claim": "all three receiver places stem from same selected row/branch/world and invocation",
+      "dependsOn": [
+        "selector.prefix",
+        "typed.tupleOperands",
+        "lock.structuralFrame"
+      ],
+      "sourceAnchors": [
+        "227646c37a0d6e9e39a971e02fa2def1d12f2372c101819c06e140c8ae8d9eaf",
+        "94037e1eea0ae65c7b7dc6558240d7ad7722947b6cc57659772339fe10c59627",
+        "262b1bea636df04b3e703903ec3d44991a1aad7016e1e63a2becf6aa5dd973a7",
+        "65bdee47ba2a2541ea955ce9a66317c13c0dfa409a86dd5bcea74af11c298e6d"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "typed heap SSA / call-link identity qualifier",
+        "requiredProofFields": [
+          "joint selected row occurrence, registry ρ, generation ε, α receiver, native field ν, foundation φ, invocation i, compatible world ω",
+          "predecessorRef and choiceRef shared by all projections; field place bindings and borrow interval",
+          "selected index proof under locked L; receiver provenance distinct from result semantic target"
+        ],
+        "independentChecks": [
+          "single existential selector retained through tuple, no independent per-field choices",
+          "same row lifetime and source declaration/alias provenance",
+          "numeric token is parameter, not allocation/epoch identity",
+          "correlation preserved through any phi merge"
+        ],
+        "requiredPayloadKeys": [
+          "selectedOccurrence",
+          "worldAndInvocation",
+          "choiceRef",
+          "jointFieldPlaces",
+          "typedOperandBindings",
+          "borrowInterval",
+          "targetSemanticsSeparated"
+        ]
+      },
+      "portRef": "e940e565428f48f526da86a91b83bb9d5a73bcf27fe87b649269d14cdea6eb47",
+      "projectionNames": [
+        "statement"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "selector.prefix",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "typed.tupleOperands",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "lock.structuralFrame",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "arc.cloneOwner",
+      "portKind": "library-effect-contract",
+      "claim": "normal standard Arc clone holds same allocation occurrence α with ownership/lifetime proof",
+      "dependsOn": [
+        "typed.tupleOperands",
+        "tuple.receiverCorrelation"
+      ],
+      "sourceAnchors": [
+        "94037e1eea0ae65c7b7dc6558240d7ad7722947b6cc57659772339fe10c59627",
+        "1b82ed236c13c3e049ddd85f44f4408eea228584a6e89b7c6273fcdc58e07739"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "resolved std Arc contract + borrow/lifetime provider",
+        "requiredProofFields": [
+          "actual Arc::clone instance; source/destination SSA ownership and allocation occurrence relation",
+          "normal result and may-panic/abort (e.g. refcount limit), effects/refcount semantics or scoped exclusions",
+          "owning handle birth, move/drop boundaries; object lifetime across entry removal"
+        ],
+        "independentChecks": [
+          "clone is same allocation occurrence not token or address only",
+          "normal result proof only on actual normal path; other outcomes retained/open",
+          "ownership unaffected by list unlock but does not freeze atomic value"
+        ],
+        "requiredPayloadKeys": [
+          "resolvedArcClone",
+          "allocationOccurrence",
+          "sourceAndResultSSA",
+          "strongOwnershipProof",
+          "normalEffects",
+          "otherOutcomeCoverage",
+          "holdAndDropInterval"
+        ]
+      },
+      "portRef": "eaa0d650f0901f001841fdd973f05e80e69e829fc5aca7e5e29dd1380823bbc6",
+      "projectionNames": [
+        "normalHeldArc",
+        "allOutcomes"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "typed.tupleOperands",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "tuple.receiverCorrelation",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "native.cloneEffects",
+      "portKind": "external-call-contract",
+      "claim": "actual native handle clone normal/exception/open outcomes and may-write/cleanup effects; target sameness separate",
+      "dependsOn": [
+        "typed.tupleOperands",
+        "tuple.receiverCorrelation"
+      ],
+      "sourceAnchors": [
+        "262b1bea636df04b3e703903ec3d44991a1aad7016e1e63a2becf6aa5dd973a7",
+        "ef3241f878c30e9c0cd1545d227643c9679d693a5278875002a3718d8e8b6d4c"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "resolved native EditPreviewCancellation Clone provider",
+        "requiredProofFields": [
+          "resolved impl/call instance and source/environment binding",
+          "complete relevant outcomes incl blocking/failure/panic/abort as applicable",
+          "ordered effects, may-write alias coverage and returned handle ownership/lifetime",
+          "explicit unknown or scoped exclusion for unqualified external effect"
+        ],
+        "independentChecks": [
+          "receiver provenance not result target proof",
+          "cannot assume pure/no reset/no reentry because name clone",
+          "do not infer native cancellation signal from cloning"
+        ],
+        "requiredPayloadKeys": [
+          "resolvedConcreteClone",
+          "receiverOccurrence",
+          "normalResultOwnership",
+          "normalMayWriteCoverage",
+          "otherOutcomeCoverage",
+          "orderedEffects",
+          "openExclusions"
+        ]
+      },
+      "portRef": "a1add7b2818e310b6b6de534f0205f6f4775729ab4e7f4f406e09f1b158d7895",
+      "projectionNames": [
+        "normalEffectAndOwnership",
+        "allOutcomes"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "typed.tupleOperands",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "tuple.receiverCorrelation",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "foundation.cloneEffects",
+      "portKind": "external-call-contract",
+      "claim": "actual foundation token clone normal/exception/open outcomes and may-write/cleanup effects",
+      "dependsOn": [
+        "typed.tupleOperands",
+        "tuple.receiverCorrelation"
+      ],
+      "sourceAnchors": [
+        "65bdee47ba2a2541ea955ce9a66317c13c0dfa409a86dd5bcea74af11c298e6d",
+        "118df3962c23dbbf7305b59bf960ab59087f53ee1d2199720964e3adb568dfc5"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "resolved CancellationToken Clone provider",
+        "requiredProofFields": [
+          "resolved impl/call instance and source/environment binding",
+          "complete relevant outcomes and ordered effects",
+          "may-write alias coverage, returned handle ownership/lifetime",
+          "explicit unknown or scoped exclusions"
+        ],
+        "independentChecks": [
+          "receiver provenance not result target proof",
+          "no hidden mutation or blocking omitted",
+          "normal result not signal delivery"
+        ],
+        "requiredPayloadKeys": [
+          "resolvedConcreteClone",
+          "receiverOccurrence",
+          "normalResultOwnership",
+          "normalMayWriteCoverage",
+          "otherOutcomeCoverage",
+          "orderedEffects",
+          "openExclusions"
+        ]
+      },
+      "portRef": "df409ab1e55271f6f8b40472078224f34adf1a2c2f05337e69c7ffc87630595e",
+      "projectionNames": [
+        "normalEffectAndOwnership",
+        "allOutcomes"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "typed.tupleOperands",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "tuple.receiverCorrelation",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "lookup.cleanup",
+      "portKind": "library-effect-contract",
+      "claim": "acquired/poison guard release and all branch-specific local/partial tuple cleanup; explicit return/abort/open exits",
+      "dependsOn": [
+        "mutex.contract",
+        "typed.tupleOperands",
+        "arc.cloneOwner",
+        "native.cloneEffects",
+        "foundation.cloneEffects"
+      ],
+      "sourceAnchors": [
+        "20cf9cf6eb78de240b863db4a40433e0072e6d57fb61bd2115d065ee9d9b6112",
+        "227646c37a0d6e9e39a971e02fa2def1d12f2372c101819c06e140c8ae8d9eaf",
+        "2fcd1fd54424667340e28c3bbef208198de2d21a077ef6afe90935f4a6ef206e"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "typed drop-scope + effect summary provider",
+        "requiredProofFields": [
+          "branch-specific cleanup roster and guard identity; normal/miss/poison/partial clone error paths",
+          "Rust transfer/drop ordering evidence and all destructor summaries",
+          "ordered source effects and frame/may-write coverage; scope of normal exit",
+          "unqualified destruction/wait/panic marked OPEN"
+        ],
+        "independentChecks": [
+          "lock release is not source method completion by itself",
+          "partial clone failure does not erase earlier effects",
+          "no invented normal outcome; no use of guarded L after release"
+        ],
+        "requiredPayloadKeys": [
+          "typedDropScopes",
+          "guardNormalHitMissCleanup",
+          "poisonCleanup",
+          "partialCloneAndErrorCleanup",
+          "normalTupleCleanup",
+          "orderedEffectsAndMayWrite",
+          "outcomeCoverage"
+        ]
+      },
+      "portRef": "260d105e2852a1ae10abc724d6216c006b96792be6d22b4f8878fabe9f7e54e9",
+      "projectionNames": [
+        "normalHitReturn",
+        "normalMissReturn",
+        "poisonReturn",
+        "partialCloneErrorCleanup",
+        "allCleanupOutcomes"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "mutex.contract",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "typed.tupleOperands",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "arc.cloneOwner",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "native.cloneEffects",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "foundation.cloneEffects",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {
+        "normalHitReturn": [
+          {
+            "port": "mutex.contract",
+            "projection": "normalAcquisition"
+          },
+          {
+            "port": "typed.tupleOperands",
+            "projection": "statement"
+          },
+          {
+            "port": "arc.cloneOwner",
+            "projection": "normalHeldArc"
+          },
+          {
+            "port": "native.cloneEffects",
+            "projection": "normalEffectAndOwnership"
+          },
+          {
+            "port": "foundation.cloneEffects",
+            "projection": "normalEffectAndOwnership"
+          }
+        ],
+        "normalMissReturn": [
+          {
+            "port": "mutex.contract",
+            "projection": "normalAcquisition"
+          }
+        ],
+        "poisonReturn": [
+          {
+            "port": "mutex.contract",
+            "projection": "poisonAndCleanup"
+          }
+        ],
+        "partialCloneErrorCleanup": [
+          {
+            "port": "mutex.contract",
+            "projection": "allAcquisitionOutcomes"
+          },
+          {
+            "port": "typed.tupleOperands",
+            "projection": "statement"
+          },
+          {
+            "port": "arc.cloneOwner",
+            "projection": "allOutcomes"
+          },
+          {
+            "port": "native.cloneEffects",
+            "projection": "allOutcomes"
+          },
+          {
+            "port": "foundation.cloneEffects",
+            "projection": "allOutcomes"
+          }
+        ],
+        "allCleanupOutcomes": [
+          {
+            "port": "mutex.contract",
+            "projection": "allAcquisitionOutcomes"
+          },
+          {
+            "port": "typed.tupleOperands",
+            "projection": "statement"
+          },
+          {
+            "port": "arc.cloneOwner",
+            "projection": "allOutcomes"
+          },
+          {
+            "port": "native.cloneEffects",
+            "projection": "allOutcomes"
+          },
+          {
+            "port": "foundation.cloneEffects",
+            "projection": "allOutcomes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "entryHandles.normalExit",
+      "portKind": "typed-exit-port",
+      "claim": "conditional normal returned owning Arc plus two handles from same selected row; no actual invocation asserted",
+      "dependsOn": [
+        "tuple.receiverCorrelation",
+        "arc.cloneOwner",
+        "native.cloneEffects",
+        "foundation.cloneEffects",
+        "lookup.cleanup"
+      ],
+      "sourceAnchors": [
+        "227646c37a0d6e9e39a971e02fa2def1d12f2372c101819c06e140c8ae8d9eaf",
+        "2fcd1fd54424667340e28c3bbef208198de2d21a077ef6afe90935f4a6ef206e"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "qualified-cut relation/identity bridge",
+        "requiredProofFields": [
+          "typed before/guard/branch, correlated tuple receiver and actual returned handle identities with known/unknown target semantics",
+          "complete ordered effects and normal cleanup on this branch; owning Arc and selected lineage persist",
+          "source/scope/actor/action and explicit local exit/control clock; conditional versus actual path",
+          "unfiltered sibling paths mapped/excluded/open separately from this normal branch"
+        ],
+        "independentChecks": [
+          "all supporting provider proofs verified in actual declared scope",
+          "do not claim full lookup completion or upper cover from one normal branch",
+          "same selector correlation retained even if semantic external target unknown",
+          "state snapshot not frozen by identity"
+        ],
+        "requiredPayloadKeys": [
+          "boundSelectorPoint",
+          "correlatedTupleReturn",
+          "normalEffectWord",
+          "guardLifetimeAndDrop",
+          "explicitClockAndExit",
+          "conditionalOrActualTraceRef",
+          "siblingBranchDispositions"
+        ]
+      },
+      "portRef": "0794befba0439e70c6acbd418c91a8be7879836014dc496bd52c3a647441b5a9",
+      "projectionNames": [
+        "statement"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "tuple.receiverCorrelation",
+          "projection": "statement"
+        },
+        {
+          "port": "arc.cloneOwner",
+          "projection": "normalHeldArc"
+        },
+        {
+          "port": "native.cloneEffects",
+          "projection": "normalEffectAndOwnership"
+        },
+        {
+          "port": "foundation.cloneEffects",
+          "projection": "normalEffectAndOwnership"
+        },
+        {
+          "port": "lookup.cleanup",
+          "projection": "normalHitReturn"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "typed.wrapperAndCaller",
+      "portKind": "resolved-control",
+      "claim": "qualify state(token) Result.map and dropped tuple fields; claim ? and cancel let-else caller control/SSA lifetime",
+      "dependsOn": [
+        "source.callerShape",
+        "typed.lookupOps",
+        "typed.tupleOperands"
+      ],
+      "sourceAnchors": [
+        "e42bf1fe9eb5fae84ff0317e2bd7ccb4b148a22bc2c527ea8c9da8e8ad38f752",
+        "eaa75a925515f739f3336b95f035554878ab838cf22bd1a1793db81fbcf1bf4c",
+        "bbb6339c154ce6a359a0c465782f296489b2665547e3c38753da013063c12316"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "typed Rust control/drop frontend",
+        "requiredProofFields": [
+          "typed wrapper AST/HIR with Ok/Err alternatives; tuple destructure/move and omitted fields cleanup",
+          "claim try and cancel let-else typed control paths, same state SSA receiver references",
+          "scope and drop/liveness intervals through both CAS phases",
+          "complete branch roster incl early error/unknown cleanup, no source clock substitution"
+        ],
+        "independentChecks": [
+          "wrapper is not a trivial call returning state only: two other handles discarded",
+          "same local state not fresh numeric relookup",
+          "no CAS on lookup error branches",
+          "cancel error false kept, not source exclusion"
+        ],
+        "requiredPayloadKeys": [
+          "wrapperTypedResultMap",
+          "destructureAndMove",
+          "discardedFieldDropScopes",
+          "claimTryAlternatives",
+          "cancelLetElseAlternatives",
+          "localSSAControlLifetime",
+          "branchCoverage"
+        ]
+      },
+      "portRef": "eae6a48d9a2bc12dd51f87008dc541feefbf67716b630d1fe83e174bc5b524ed",
+      "projectionNames": [
+        "claimNormalSSA",
+        "cancelNormalSSA",
+        "allWrapperCallerOutcomes"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "source.callerShape",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "typed.lookupOps",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "typed.tupleOperands",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "wrapper.dropEffects",
+      "portKind": "external-call-contract",
+      "claim": "discarded native and foundation handle cleanup from successful state wrapper",
+      "dependsOn": [
+        "typed.wrapperAndCaller",
+        "entryHandles.normalExit"
+      ],
+      "sourceAnchors": [
+        "e42bf1fe9eb5fae84ff0317e2bd7ccb4b148a22bc2c527ea8c9da8e8ad38f752"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "typed destructor/effect summary provider",
+        "requiredProofFields": [
+          "actual Drop/implicit drop semantics for both returned fields; normal/error/nonreturn alternatives",
+          "ordered cleanup effects and complete may-write alias coverage",
+          "owning state Arc retained on normal returned path; unknown effects preserved"
+        ],
+        "independentChecks": [
+          "no assuming destructor pure because wildcard pattern",
+          "drop could interact with α; enforce monotone frame separately",
+          "normal wrapper exit only if cleanup returns"
+        ],
+        "requiredPayloadKeys": [
+          "discardedHandleDropContracts",
+          "normalDropEffects",
+          "otherOutcomeCoverage",
+          "mayWriteRoster",
+          "heldStateOwnership"
+        ]
+      },
+      "portRef": "db030649640193a98a34fe3dae7e87d385b489be5c1f519206da95ca82424bf8",
+      "projectionNames": [
+        "normalDropAndHeldArc",
+        "allDropOutcomes"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "typed.wrapperAndCaller",
+          "projection": "claimNormalSSA"
+        },
+        {
+          "port": "entryHandles.normalExit",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "atomic.noResetScope",
+      "portKind": "frame-and-interference",
+      "claim": "all writes to selected α over actual lineage from entry selection through CAS use are admitted monotone states; no reset or external unqualified writer",
+      "dependsOn": [
+        "arc.cloneOwner",
+        "native.cloneEffects",
+        "foundation.cloneEffects"
+      ],
+      "sourceAnchors": [
+        "1b82ed236c13c3e049ddd85f44f4408eea228584a6e89b7c6273fcdc58e07739",
+        "ef82dba7dbaa420e161806f819d9455b9c70096d3362dfd064c7b6a817db1019",
+        "b7e1b788dc2bc6e957aa692fc4c059a9f0c20b4206d714b3e0f6fcae8a94a628",
+        "46a820d61646ed33ca587dbbf535a52d5d8d216b328847202cc59c755a10bf1d"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "source resource-lifetime and may-write qualifier",
+        "requiredProofFields": [
+          "allocation occurrence α and entry generation ε, establish-to-use interval and actual invocation i",
+          "complete overlapping alias/writer roster incl external clone/drop and concurrently retained references",
+          "allowed modification order transitions ACTIVE→CANCELLED/TERMINAL and CANCELLED→TERMINAL; no reset",
+          "source/world/clock proof and exclusions; wrapper variant requires its drop proof too"
+        ],
+        "independentChecks": [
+          "container lock does not freeze α.currentValue",
+          "atomic load/CAS may observe new monotone value",
+          "all external/other alias writers covered or relevant path OPEN",
+          "same static selector string not identity"
+        ],
+        "requiredPayloadKeys": [
+          "allocationEpochInvocationWorld",
+          "establishToUseInterval",
+          "completeRelevantWriterAliasRoster",
+          "perCallEffectProofs",
+          "monotoneTransitionAlphabet",
+          "traceAndScopeExclusions"
+        ]
+      },
+      "portRef": "d593965b0d1530999f1890f8bd21d17ae08c8ab2ba86be492be2d9db1a5dc7b7",
+      "projectionNames": [
+        "claimThroughCAS2IncludingWrapperDrop",
+        "cancelThroughGate",
+        "allRelevantPaths"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "arc.cloneOwner",
+          "projection": "normalHeldArc"
+        },
+        {
+          "port": "native.cloneEffects",
+          "projection": "normalEffectAndOwnership"
+        },
+        {
+          "port": "foundation.cloneEffects",
+          "projection": "normalEffectAndOwnership"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "join.claim1",
+      "portKind": "typed-prior-exit-entry",
+      "claim": "normal state wrapper exit provides held Arc and lineage to existing claim1 source assumption; no new proof of local CAS",
+      "dependsOn": [
+        "entryHandles.normalExit",
+        "typed.wrapperAndCaller",
+        "wrapper.dropEffects",
+        "atomic.noResetScope"
+      ],
+      "sourceAnchors": [
+        "e42bf1fe9eb5fae84ff0317e2bd7ccb4b148a22bc2c527ea8c9da8e8ad38f752",
+        "eaa75a925515f739f3336b95f035554878ab838cf22bd1a1793db81fbcf1bf4c",
+        "ef82dba7dbaa420e161806f819d9455b9c70096d3362dfd064c7b6a817db1019",
+        "b7e1b788dc2bc6e957aa692fc4c059a9f0c20b4206d714b3e0f6fcae8a94a628"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "existing call-link / qualified-cut identity transport checker",
+        "requiredProofFields": [
+          "current upstream normal exit evidence + old Stage42 claim1 source/qualification/scope/action refs",
+          "same registry ρ, allocation α, epoch ε, invocation i, world ω, actual held-Arc SSA local and phase",
+          "proof Arc still owned through claim1 then same-local claim2; wrapper effects included in no-reset coverage",
+          "mapping of established state/exit to old QUALIFIED_LOOKUP premise; separate lookup and ATOMIC_MICROSTEP clock, coherent source trace if actual lower claimed"
+        ],
+        "independentChecks": [
+          "new exit does not overwrite old receipt or make all source input domain complete",
+          "same-identity proof not self-reported token equality or actor label",
+          "complete relevant may-writes since establishment incl dropped custom handles",
+          "clock/entry qualification, no invented method completion"
+        ],
+        "requiredPayloadKeys": [
+          "upstreamNormalExitRef",
+          "oldCASInputRefs",
+          "sameIdentityAndInvocationProof",
+          "stateSSAOwnershipLifetime",
+          "claimNoResetScope",
+          "concreteClockTransport",
+          "conditionalOrActualTraceLift"
+        ]
+      },
+      "portRef": "77b74e3a0d804bb1e376eac5c0fe00cc0fcf714c0fb7c686547f13b167a059cd",
+      "projectionNames": [
+        "statement"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "entryHandles.normalExit",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "typed.wrapperAndCaller",
+          "projection": "claimNormalSSA"
+        },
+        {
+          "port": "wrapper.dropEffects",
+          "projection": "normalDropAndHeldArc"
+        },
+        {
+          "port": "atomic.noResetScope",
+          "projection": "claimThroughCAS2IncludingWrapperDrop"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "join.cancelGate",
+      "portKind": "typed-prior-exit-entry",
+      "claim": "entry_handles normal exit binds selected held Arc and correlated handles to cancel gate",
+      "dependsOn": [
+        "entryHandles.normalExit",
+        "typed.wrapperAndCaller",
+        "atomic.noResetScope"
+      ],
+      "sourceAnchors": [
+        "bbb6339c154ce6a359a0c465782f296489b2665547e3c38753da013063c12316",
+        "46a820d61646ed33ca587dbbf535a52d5d8d216b328847202cc59c755a10bf1d"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "existing call-link / qualified-cut identity transport checker",
+        "requiredProofFields": [
+          "current upstream normal exit and old cancel-gate action/source/scope/qualification refs",
+          "same ρ,α,ε,i,ω, tuple predecessor & owner/SSA bind; prior lookup succeeded",
+          "actual state effects and frame/clock transport to local atomic entry; coherent trace if lower",
+          "error let-else is separate path, no CAS"
+        ],
+        "independentChecks": [
+          "correlation of handle provenance through same predecessor maintained",
+          "no native/foundation signal claim from gate entry",
+          "clock remains atomic microstep not method latency"
+        ],
+        "requiredPayloadKeys": [
+          "upstreamNormalExitRef",
+          "oldGateInputRefs",
+          "sameIdentityAndInvocationProof",
+          "jointTupleSSAOwnership",
+          "cancelNoResetScope",
+          "concreteClockTransport",
+          "conditionalOrActualTraceLift"
+        ]
+      },
+      "portRef": "a6bcae7db5123003072314049e2ba2be75628074ddae08d4491f94a61f769864",
+      "projectionNames": [
+        "statement"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "entryHandles.normalExit",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "typed.wrapperAndCaller",
+          "projection": "cancelNormalSSA"
+        },
+        {
+          "port": "atomic.noResetScope",
+          "projection": "cancelThroughGate"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "issuance.intendedEpoch",
+      "portKind": "lineage-authorization",
+      "claim": "selected entry epoch equals caller-intended issuance, only for demand using token as stable handle",
+      "dependsOn": [
+        "selector.prefix"
+      ],
+      "sourceAnchors": [
+        "e995116c152edb3276b3cd30617668c70d3b7a17dbae9d661aafebfde01af286",
+        "eb10c0783d5fabfea92c7106e72a09d24e12f9ed63719aff2d4ee78e1f3e8930",
+        "956a689b6ddd0d2aa6d1c2c74115623f6d08a2ad9e2f515993f688fd1ab81c7a",
+        "39dbb9574b12b9292899f82f016bcedd33497e52e45081e375b56387b3dcc38f"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "registry caller/issuance lineage and no-reuse proof provider",
+        "requiredProofFields": [
+          "real issuance occurrence and live/pending token holders and reservations; lookup input provenance",
+          "counter modification order/wrap or generation discriminator; failed begin allocations accounted",
+          "matching caller lifetime and selected entry occurrence",
+          "registry mutation order and relevant trace coverage"
+        ],
+        "independentChecks": [
+          "unique numeric token at two times insufficient",
+          "no-wrap excludes all relevant stale/reused handles, not just current entries",
+          "not needed for first-match or per physical α local guarantee",
+          "do not infer caller permission from ghost epoch"
+        ],
+        "requiredPayloadKeys": [
+          "issueOccurrenceAndCallerProvenance",
+          "liveReservationAndUsableHandleRoster",
+          "counterNoReuseOrGenerationProof",
+          "selectedEpochBinding",
+          "historyAndLifetimeCoverage"
+        ]
+      },
+      "portRef": "cbf0d59e73d2a613b3880fd1e3ba822088a351ae2decba5ce24905a0db36fe70",
+      "projectionNames": [
+        "statement"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "selector.prefix",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "handles.targetIdentity",
+      "portKind": "semantic-handle-identity",
+      "claim": "actual native/foundation cloned targets equal selected same-row handle target identities for downstream use",
+      "dependsOn": [
+        "tuple.receiverCorrelation",
+        "native.cloneEffects",
+        "foundation.cloneEffects",
+        "entryHandles.normalExit"
+      ],
+      "sourceAnchors": [
+        "262b1bea636df04b3e703903ec3d44991a1aad7016e1e63a2becf6aa5dd973a7",
+        "65bdee47ba2a2541ea955ce9a66317c13c0dfa409a86dd5bcea74af11c298e6d"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "resolved concrete cancellation handle contracts provider",
+        "requiredProofFields": [
+          "both actual clone instance/return target identity proofs, same selected occurrence and world",
+          "lifetime from clone until tail use; complete relevant may-write/interference",
+          "source target semantics distinct from caller permission and delivery"
+        ],
+        "independentChecks": [
+          "receiver syntax/three field correlation alone not semantic target identity",
+          "independent proof for each clone linked jointly; no Cartesian recombination",
+          "not necessary just to prove per allocation CAS if effects/ownership qualified"
+        ],
+        "requiredPayloadKeys": [
+          "nativeCloneTargetProof",
+          "foundationCloneTargetProof",
+          "jointSelectedOccurrence",
+          "targetLifetime",
+          "interferenceCoverage"
+        ]
+      },
+      "portRef": "4a7e8fbad68717202d21f73cf22db8aef3d2c92e6c667f89b0d280d258773548",
+      "projectionNames": [
+        "statement"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "tuple.receiverCorrelation",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "native.cloneEffects",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "foundation.cloneEffects",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "entryHandles.normalExit",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "cancel.tail",
+      "portKind": "external-operation-and-completion",
+      "claim": "actual native/foundation cancellation signaling, assertion and complete return after successful gate",
+      "dependsOn": [
+        "join.cancelGate",
+        "handles.targetIdentity"
+      ],
+      "sourceAnchors": [],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "native/foundation external effect + control completion provider",
+        "requiredProofFields": [
+          "actual same-resource/lineage/invocation successful prior gate exit; resolved tail call contracts and all outcomes",
+          "ordered signal effects, cleanup/assertion/return and temporal delivery semantics",
+          "source/world/actor authority and actual completion clock if claimed"
+        ],
+        "independentChecks": [
+          "old successful gate is PREFIX_BOUNDARY only",
+          "target alias does not establish delivery, callback or final bool",
+          "missing external contract remains OPEN"
+        ],
+        "requiredPayloadKeys": [
+          "priorGateSuccessRef",
+          "sameSubjectAndTupleIdentity",
+          "resolvedTailEffectsAndAllOutcomes",
+          "assertionAndCleanupSemantics",
+          "actualDeliveryAndCompletionClock",
+          "scopeAndAuthority"
+        ]
+      },
+      "portRef": "92f3e43f534c72016927383241138483618823b382df165d0522667eaa899434",
+      "projectionNames": [
+        "statement"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "join.cancelGate",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "handles.targetIdentity",
+          "projection": "declaredStatement"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    },
+    {
+      "id": "lookup.fullCoverage",
+      "portKind": "source-trace-coverage",
+      "claim": "unfiltered lookup/wrapper/caller relation qualified for declared complete attempt domain",
+      "dependsOn": [
+        "typed.lookupOps",
+        "typed.tupleOperands",
+        "mutex.contract",
+        "lock.structuralFrame",
+        "list.iteration",
+        "entryHandles.normalExit",
+        "lookup.cleanup",
+        "typed.wrapperAndCaller",
+        "wrapper.dropEffects",
+        "arc.cloneOwner",
+        "native.cloneEffects",
+        "foundation.cloneEffects"
+      ],
+      "sourceAnchors": [
+        "0d3516cf6e7427f4322eb260fff321c13678addbff8b139661ca85a39e189ded",
+        "0d6d62a56a7803f028c6b730cbac408cb5710713317ba0c79ef4bccd000f31ad",
+        "b9d3dc0523e84b32a2edd18ab7c06ecf93d9ebdb9c15f813866a5d0b659198e0",
+        "227646c37a0d6e9e39a971e02fa2def1d12f2372c101819c06e140c8ae8d9eaf",
+        "e42bf1fe9eb5fae84ff0317e2bd7ccb4b148a22bc2c527ea8c9da8e8ad38f752"
+      ],
+      "status": "OPEN",
+      "evidence": null,
+      "providerRequest": {
+        "provider": "independent source branch/trace adequacy checker",
+        "requiredProofFields": [
+          "language-level branch roster independently rebuilt from resolved AST + operation contracts (not candidate list)",
+          "map/exclude-with-proof/OPEN every branch; include error/blocked/nonreturn and complete prefixes",
+          "actual initial/domain/trace coverage; source/time/identity/effect refs and required outputs",
+          "distinguish actual lower traces from conditional model and partial uppers; complete upper only when all relevant branches covered"
+        ],
+        "independentChecks": [
+          "no demand filtering, no vacuous empty response or fabricated success",
+          "NEW branch/opaque call invalidates prior branch roster",
+          "OPEN may remain in partial report; no full coverage attested until all required qualifiers",
+          "actual source reachability/trace lift separately proven"
+        ],
+        "requiredPayloadKeys": [
+          "independentLanguageBranchRoster",
+          "currentBranchDispositions",
+          "completeOutcomeCoverage",
+          "initialDomainAndTraceQualification",
+          "worldIdentityAndClock",
+          "actualLowerOrConditionalRef",
+          "completeUpperOrOPEN"
+        ]
+      },
+      "portRef": "6fa76c70e4ae48f9e24f550bcba153ee74a90016d3ed5cebb7ddf047f2674725",
+      "projectionNames": [
+        "statement"
+      ],
+      "dependencyDemands": [
+        {
+          "port": "typed.lookupOps",
+          "projection": "allRelevantResolvedOps"
+        },
+        {
+          "port": "typed.tupleOperands",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "mutex.contract",
+          "projection": "allAcquisitionOutcomes"
+        },
+        {
+          "port": "lock.structuralFrame",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "list.iteration",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "entryHandles.normalExit",
+          "projection": "declaredStatement"
+        },
+        {
+          "port": "lookup.cleanup",
+          "projection": "allCleanupOutcomes"
+        },
+        {
+          "port": "typed.wrapperAndCaller",
+          "projection": "allWrapperCallerOutcomes"
+        },
+        {
+          "port": "wrapper.dropEffects",
+          "projection": "allDropOutcomes"
+        },
+        {
+          "port": "arc.cloneOwner",
+          "projection": "allOutcomes"
+        },
+        {
+          "port": "native.cloneEffects",
+          "projection": "allOutcomes"
+        },
+        {
+          "port": "foundation.cloneEffects",
+          "projection": "allOutcomes"
+        }
+      ],
+      "projectionDependencyDemands": {}
+    }
+  ],
+  "branchRoster": {
+    "kind": "INDEPENDENT_SEALED_SYNTAX_SKELETON_PLUS_OPEN_HOLES",
+    "languageComplete": false,
+    "proofStatus": "SOURCE_SEMANTIC_ROSTER_OPEN_UNTIL_RESOLVED_OPERATION_PROVIDERS",
+    "deriveFrom": [
+      "lookup-ast.json.effectBody if/try/find/map/ok_or",
+      "claim-ast.json try state",
+      "cancel-ast.json let-else",
+      "exact wrapper/opaque tuple source spans; typed providers required"
+    ],
+    "allOpaqueCallsMustHaveDispositionOrOpen": true,
+    "rows": [
+      {
+        "id": "lookup.zero",
+        "phase": "entry",
+        "trigger": "k==0",
+        "rosterKind": "AST_EXPLICIT_BRANCH",
+        "anchors": [
+          "0d3516cf6e7427f4322eb260fff321c13678addbff8b139661ca85a39e189ded"
+        ],
+        "dependsOn": [
+          "typed.lookupOps",
+          "math.firstMatch"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "known source return shape only",
+        "successor": "ErrUnknownToken",
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "typed.lookupOps",
+            "projection": "zeroControl"
+          },
+          {
+            "port": "math.firstMatch",
+            "projection": "zeroControlRule"
+          }
+        ],
+        "branchRef": "8c74dd908ff714d5b6c9f5fce3e0bc578b56f7b53ace81c6840975284b0e40cc"
+      },
+      {
+        "id": "lookup.nonzero",
+        "phase": "entry",
+        "trigger": "k!=0",
+        "rosterKind": "AST_EXPLICIT_BRANCH",
+        "anchors": [
+          "0d3516cf6e7427f4322eb260fff321c13678addbff8b139661ca85a39e189ded",
+          "20cf9cf6eb78de240b863db4a40433e0072e6d57fb61bd2115d065ee9d9b6112"
+        ],
+        "dependsOn": [
+          "typed.lookupOps",
+          "mutex.contract"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "enters lock attempt",
+        "successor": "lookup.lock",
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "typed.lookupOps",
+            "projection": "lockTryControl"
+          },
+          {
+            "port": "mutex.contract",
+            "projection": "declaredStatement"
+          }
+        ],
+        "branchRef": "716c7bff5000a094e12929e2efe37654853eaf8d861f175298b38c323317ee39"
+      },
+      {
+        "id": "lookup.lock.poison",
+        "phase": "lock",
+        "trigger": "returned Err",
+        "rosterKind": "AST_TRY_ERROR",
+        "anchors": [
+          "0d6d62a56a7803f028c6b730cbac408cb5710713317ba0c79ef4bccd000f31ad"
+        ],
+        "dependsOn": [
+          "mutex.contract",
+          "lookup.cleanup"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "source error mapping; only poison cleanup, not tuple",
+        "successor": "ErrPoisoned",
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "mutex.contract",
+            "projection": "poisonAndCleanup"
+          },
+          {
+            "port": "lookup.cleanup",
+            "projection": "poisonReturn"
+          }
+        ],
+        "branchRef": "c742761f52c569da2c01198509558cc1c6d7ef7bec145cfdb7acb87e02906ae2"
+      },
+      {
+        "id": "lookup.lock.ok",
+        "phase": "lock",
+        "trigger": "returned Ok",
+        "rosterKind": "AST_TRY_NORMAL",
+        "anchors": [
+          "0d6d62a56a7803f028c6b730cbac408cb5710713317ba0c79ef4bccd000f31ad"
+        ],
+        "dependsOn": [
+          "mutex.contract",
+          "lock.structuralFrame"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "guarded view precondition",
+        "successor": "lookup.find",
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "mutex.contract",
+            "projection": "normalAcquisition"
+          },
+          {
+            "port": "lock.structuralFrame",
+            "projection": "declaredStatement"
+          }
+        ],
+        "branchRef": "81dad116470bb657490ad796fbb3cf521b1f80c62eeb72e82303c166a2edaaf8"
+      },
+      {
+        "id": "lookup.lock.open",
+        "phase": "lock",
+        "trigger": "wait/nonreturn/unqualified result",
+        "rosterKind": "OPERATION_OUTCOME_HOLE",
+        "anchors": [
+          "20cf9cf6eb78de240b863db4a40433e0072e6d57fb61bd2115d065ee9d9b6112"
+        ],
+        "dependsOn": [
+          "mutex.contract"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "must cover or exclude using provider proof; not known actual failure",
+        "successor": null,
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "mutex.contract",
+            "projection": "declaredStatement"
+          }
+        ],
+        "branchRef": "d1cbf058705fb65dfd2bdee3e3495840b2398bbb31856e3164c758e5256be648"
+      },
+      {
+        "id": "lookup.find.miss",
+        "phase": "find",
+        "trigger": "Option None",
+        "rosterKind": "AST_OPTION_BRANCH",
+        "anchors": [
+          "b9d3dc0523e84b32a2edd18ab7c06ecf93d9ebdb9c15f813866a5d0b659198e0",
+          "2fcd1fd54424667340e28c3bbef208198de2d21a077ef6afe90935f4a6ef206e"
+        ],
+        "dependsOn": [
+          "selector.prefix",
+          "lookup.cleanup"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "normal no-match under finite scan; only guard cleanup, no clone",
+        "successor": "ErrUnknownToken",
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "selector.prefix",
+            "projection": "lockedMiss"
+          },
+          {
+            "port": "lookup.cleanup",
+            "projection": "normalMissReturn"
+          }
+        ],
+        "branchRef": "63e55cb2398b099f0898e8480c7fed7325b6435de25ad9024bc775095cf6475d"
+      },
+      {
+        "id": "lookup.find.hit",
+        "phase": "find",
+        "trigger": "Option Some selected row j",
+        "rosterKind": "AST_OPTION_BRANCH",
+        "anchors": [
+          "b9d3dc0523e84b32a2edd18ab7c06ecf93d9ebdb9c15f813866a5d0b659198e0",
+          "9878a759d1d557ca1c6308d5f511e4a19d7ada290488bd6d5dc05d27d990ea75"
+        ],
+        "dependsOn": [
+          "selector.prefix"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "prefix selection before opaque tuple; not normal return",
+        "successor": "lookup.tuple",
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "selector.prefix",
+            "projection": "lockedHitSelection"
+          }
+        ],
+        "branchRef": "11528b98e4a3f73fef43829be19c6df38b59e4711a18e63129b1c8771b60cde8"
+      },
+      {
+        "id": "lookup.find.open",
+        "phase": "find",
+        "trigger": "unqualified scan/iterator/control outcome",
+        "rosterKind": "OPERATION_OUTCOME_HOLE",
+        "anchors": [
+          "b9d3dc0523e84b32a2edd18ab7c06ecf93d9ebdb9c15f813866a5d0b659198e0"
+        ],
+        "dependsOn": [
+          "list.iteration"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "only if contract excludes/proves coverage may close",
+        "successor": null,
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "list.iteration",
+            "projection": "declaredStatement"
+          }
+        ],
+        "branchRef": "17a6b38b35c7d49dcc45b8866a6f71aa7c01088619ec623fbf581a36f9f53a39"
+      },
+      {
+        "id": "lookup.tuple.opaque",
+        "phase": "tuple",
+        "trigger": "tuple body unresolved",
+        "rosterKind": "OPAQUE_SOURCE_COVERAGE_HOLE",
+        "anchors": [
+          "227646c37a0d6e9e39a971e02fa2def1d12f2372c101819c06e140c8ae8d9eaf"
+        ],
+        "dependsOn": [
+          "typed.tupleOperands"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "independent typed roster must replace this hole; call phases below are surface obligations only",
+        "successor": null,
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "typed.tupleOperands",
+            "projection": "declaredStatement"
+          }
+        ],
+        "branchRef": "63663d1ffb5a484310860f153e856d3b56a0f960f86dec84aee71fbfe8c5f573"
+      },
+      {
+        "id": "lookup.tuple.arc",
+        "phase": "tuple",
+        "trigger": "first surface clone occurrence",
+        "rosterKind": "SURFACE_OPERAND_OBLIGATION",
+        "anchors": [
+          "94037e1eea0ae65c7b7dc6558240d7ad7722947b6cc57659772339fe10c59627"
+        ],
+        "dependsOn": [
+          "typed.tupleOperands",
+          "arc.cloneOwner"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "normal/adverse alternatives independently derive from resolved operation",
+        "successor": null,
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "typed.tupleOperands",
+            "projection": "declaredStatement"
+          },
+          {
+            "port": "arc.cloneOwner",
+            "projection": "declaredStatement"
+          }
+        ],
+        "branchRef": "29b481c67a1bbd98d8a52f2f7858c14e718abd22a629a627ec506074d47701ba"
+      },
+      {
+        "id": "lookup.tuple.native",
+        "phase": "tuple",
+        "trigger": "second surface clone occurrence",
+        "rosterKind": "SURFACE_OPERAND_OBLIGATION",
+        "anchors": [
+          "262b1bea636df04b3e703903ec3d44991a1aad7016e1e63a2becf6aa5dd973a7"
+        ],
+        "dependsOn": [
+          "typed.tupleOperands",
+          "native.cloneEffects"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "normal/adverse alternatives need provider",
+        "successor": null,
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "typed.tupleOperands",
+            "projection": "declaredStatement"
+          },
+          {
+            "port": "native.cloneEffects",
+            "projection": "declaredStatement"
+          }
+        ],
+        "branchRef": "aa4566e45bb401e2f1c27a46006eabae2944cc78fae8d8fd1f2ef9ddbd94f659"
+      },
+      {
+        "id": "lookup.tuple.foundation",
+        "phase": "tuple",
+        "trigger": "third surface clone occurrence",
+        "rosterKind": "SURFACE_OPERAND_OBLIGATION",
+        "anchors": [
+          "65bdee47ba2a2541ea955ce9a66317c13c0dfa409a86dd5bcea74af11c298e6d"
+        ],
+        "dependsOn": [
+          "typed.tupleOperands",
+          "foundation.cloneEffects"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "normal/adverse alternatives need provider",
+        "successor": null,
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "typed.tupleOperands",
+            "projection": "declaredStatement"
+          },
+          {
+            "port": "foundation.cloneEffects",
+            "projection": "declaredStatement"
+          }
+        ],
+        "branchRef": "36ad0ce83eea81959a24be4e5b183da494cca997d5e67fb629ee71e31dc86dfb"
+      },
+      {
+        "id": "lookup.cleanup.open",
+        "phase": "cleanup",
+        "trigger": "guard/partial tuple/error/normal cleanup",
+        "rosterKind": "OPERATION_OUTCOME_HOLE",
+        "anchors": [
+          "20cf9cf6eb78de240b863db4a40433e0072e6d57fb61bd2115d065ee9d9b6112",
+          "227646c37a0d6e9e39a971e02fa2def1d12f2372c101819c06e140c8ae8d9eaf"
+        ],
+        "dependsOn": [
+          "lookup.cleanup"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "all drop/control effects independently qualified",
+        "successor": null,
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "lookup.cleanup",
+            "projection": "declaredStatement"
+          }
+        ],
+        "branchRef": "4b345e90a98917aaa157e6df789c5de10b76ddd281187a2c6fceaeb8cb2d6ed8"
+      },
+      {
+        "id": "lookup.hit.normal",
+        "phase": "exit",
+        "trigger": "all selected tuple operations+cleanup returned normally",
+        "rosterKind": "CONDITIONAL_CANDIDATE_EXIT",
+        "anchors": [
+          "227646c37a0d6e9e39a971e02fa2def1d12f2372c101819c06e140c8ae8d9eaf",
+          "2fcd1fd54424667340e28c3bbef208198de2d21a077ef6afe90935f4a6ef206e"
+        ],
+        "dependsOn": [
+          "entryHandles.normalExit"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "requires actual provider proof before any complete row",
+        "successor": "OkTuple",
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "entryHandles.normalExit",
+            "projection": "statement"
+          }
+        ],
+        "branchRef": "eb9ce596598a9482d85159bc4a1dfc5c438906831a0c3a92e0ef4415f204dce2"
+      },
+      {
+        "id": "state.wrapper.err",
+        "phase": "state-wrapper",
+        "trigger": "entry_handles Err",
+        "rosterKind": "SURFACE_CONTROL_OBLIGATION",
+        "anchors": [
+          "e42bf1fe9eb5fae84ff0317e2bd7ccb4b148a22bc2c527ea8c9da8e8ad38f752"
+        ],
+        "dependsOn": [
+          "typed.wrapperAndCaller"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "typed wrapper roster still OPEN",
+        "successor": "ErrPropagate",
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "typed.wrapperAndCaller",
+            "projection": "declaredStatement"
+          }
+        ],
+        "branchRef": "6cee6474ec0f04c355cf064281ae1492fed29704f75205c2bc4fab03a8712f34"
+      },
+      {
+        "id": "state.wrapper.ok",
+        "phase": "state-wrapper",
+        "trigger": "entry_handles Ok + drop discarded handles",
+        "rosterKind": "SURFACE_CONTROL_OBLIGATION",
+        "anchors": [
+          "e42bf1fe9eb5fae84ff0317e2bd7ccb4b148a22bc2c527ea8c9da8e8ad38f752"
+        ],
+        "dependsOn": [
+          "typed.wrapperAndCaller",
+          "wrapper.dropEffects"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "custom handle drops unresolved",
+        "successor": "state.normal-exit",
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "typed.wrapperAndCaller",
+            "projection": "claimNormalSSA"
+          },
+          {
+            "port": "wrapper.dropEffects",
+            "projection": "normalDropAndHeldArc"
+          }
+        ],
+        "branchRef": "13d1ea71622bed20e39ed99ec2de99fc1f9a14d54df47c920e2d39dd8a49713b"
+      },
+      {
+        "id": "state.wrapper.open",
+        "phase": "state-wrapper",
+        "trigger": "drop/nonreturn/unqualified control",
+        "rosterKind": "OPERATION_OUTCOME_HOLE",
+        "anchors": [
+          "e42bf1fe9eb5fae84ff0317e2bd7ccb4b148a22bc2c527ea8c9da8e8ad38f752"
+        ],
+        "dependsOn": [
+          "wrapper.dropEffects"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "no complete normal result until normal cleanup qualified",
+        "successor": null,
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "wrapper.dropEffects",
+            "projection": "declaredStatement"
+          }
+        ],
+        "branchRef": "d6a3e5df0faa4d4a34877ee7546b47413158bc5ed438b566e91fb55a38f316a2"
+      },
+      {
+        "id": "claim.lookup.err",
+        "phase": "claim-entry",
+        "trigger": "state(token)? lookup Err",
+        "rosterKind": "AST_CALLER_TRY_BRANCH",
+        "anchors": [
+          "eaa75a925515f739f3336b95f035554878ab838cf22bd1a1793db81fbcf1bf4c"
+        ],
+        "dependsOn": [
+          "typed.wrapperAndCaller"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "no CAS on error",
+        "successor": "ErrPropagate",
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "typed.wrapperAndCaller",
+            "projection": "declaredStatement"
+          }
+        ],
+        "branchRef": "3d418cea2e89f1c25c3c3452c6e05e71cd9a35177cfadde1c6da1011d1de4c2a"
+      },
+      {
+        "id": "claim.lookup.ok",
+        "phase": "claim-entry",
+        "trigger": "state wrapper normal owning Arc",
+        "rosterKind": "AST_CALLER_TRY_BRANCH",
+        "anchors": [
+          "eaa75a925515f739f3336b95f035554878ab838cf22bd1a1793db81fbcf1bf4c",
+          "ef82dba7dbaa420e161806f819d9455b9c70096d3362dfd064c7b6a817db1019"
+        ],
+        "dependsOn": [
+          "join.claim1"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "join to existing conditional action only after proof",
+        "successor": "claim1",
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "join.claim1",
+            "projection": "statement"
+          }
+        ],
+        "branchRef": "9c73b5534d825566a35781aad89a7fe9aee0fe51c25b74a00fe0cf6fc1159fb5"
+      },
+      {
+        "id": "cancel.lookup.err",
+        "phase": "cancel-entry",
+        "trigger": "entry_handles Err triggers let-else",
+        "rosterKind": "AST_CALLER_LET_ELSE_BRANCH",
+        "anchors": [
+          "bbb6339c154ce6a359a0c465782f296489b2665547e3c38753da013063c12316"
+        ],
+        "dependsOn": [
+          "typed.wrapperAndCaller"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "source false return, no CAS",
+        "successor": "false",
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "typed.wrapperAndCaller",
+            "projection": "declaredStatement"
+          }
+        ],
+        "branchRef": "1a556ed6025ffbb4c8579a3164b3643f04bafe98f3b04ea1c55734d8945b9ad5"
+      },
+      {
+        "id": "cancel.lookup.ok",
+        "phase": "cancel-entry",
+        "trigger": "entry_handles normal tuple",
+        "rosterKind": "AST_CALLER_LET_ELSE_BRANCH",
+        "anchors": [
+          "bbb6339c154ce6a359a0c465782f296489b2665547e3c38753da013063c12316",
+          "46a820d61646ed33ca587dbbf535a52d5d8d216b328847202cc59c755a10bf1d"
+        ],
+        "dependsOn": [
+          "join.cancelGate"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "gate separate atomic-step clock",
+        "successor": "cancel-gate",
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "join.cancelGate",
+            "projection": "statement"
+          }
+        ],
+        "branchRef": "bc4af56024218d296cf46a094587fc5c862ec57f401abbcc46dc7d2554ffa9e5"
+      },
+      {
+        "id": "cancel.tail.open",
+        "phase": "downstream",
+        "trigger": "gate won; signals/assert/return unresolved",
+        "rosterKind": "EXISTING_OPEN_BOUNDARY",
+        "anchors": [],
+        "dependsOn": [
+          "cancel.tail"
+        ],
+        "currentDisposition": "OPEN",
+        "coverageMeaning": "not a lookup clause or proven complete tail",
+        "successor": null,
+        "actualTrace": null,
+        "exclusionProof": null,
+        "dependencyDemands": [
+          {
+            "port": "cancel.tail",
+            "projection": "declaredStatement"
+          }
+        ],
+        "branchRef": "6d92b4a4051a2ba8c9f421b3ed50320e1bd07453936f73e3986127eef1ad3b26"
+      }
+    ]
+  },
+  "assumptionIntervals": [
+    {
+      "id": "locked-structure",
+      "establish": "mutex acquired g",
+      "use": [
+        "first-match",
+        "all tuple field reads"
+      ],
+      "ends": "guard release (or earlier invalidation)",
+      "identity": [
+        "ρ.entries",
+        "g",
+        "L@g"
+      ],
+      "protects": [
+        "list membership",
+        "list order",
+        "entry.token",
+        "entry handle receiver field places"
+      ],
+      "notProtected": [
+        "α.atomicValue",
+        "external cancellation effects"
+      ],
+      "completeMayWriteProof": "all structural writers/aliases incl external/reentrant effects; do not freeze pointee atomics",
+      "requires": [
+        "mutex.contract",
+        "lock.structuralFrame",
+        "list.iteration"
+      ],
+      "assumptionRef": "7d19bf11734e6412162cd5918c0a1dab7f701aaea1bb5d41eb8a96dd038d5203"
+    },
+    {
+      "id": "selected-row",
+      "establish": "hit least j in guarded L",
+      "use": [
+        "all tuple operand receivers",
+        "joint phi predecessor"
+      ],
+      "ends": "last borrowed field use/guard lifetime",
+      "identity": [
+        "ρ",
+        "g",
+        "L@g",
+        "j",
+        "entryOccurrence",
+        "ε",
+        "α",
+        "ν",
+        "φ",
+        "i",
+        "ω"
+      ],
+      "protects": [
+        "one chosen row provenance"
+      ],
+      "notProtected": [
+        "result clone semantic targets",
+        "atomic value"
+      ],
+      "completeMayWriteProof": "structural frame throughout borrow plus scope/lifetime; if unknown call may alter owner relation, OPEN",
+      "requires": [
+        "selector.prefix",
+        "typed.tupleOperands",
+        "tuple.receiverCorrelation"
+      ],
+      "assumptionRef": "275e5a42634c9389a85b4e637536dcacd7ee24d940447110e761ee531bf2e8a8"
+    },
+    {
+      "id": "owning-arc",
+      "establish": "normal std Arc::clone from selected row",
+      "use": [
+        "entry_handles normal exit",
+        "state wrapper normal return",
+        "cancel tuple normal bind",
+        "CAS1",
+        "CAS2/cancel gate"
+      ],
+      "ends": "local ownership drop/rebind",
+      "identity": [
+        "α allocationOccurrence",
+        "ε",
+        "ownedArcSSA",
+        "i",
+        "ω"
+      ],
+      "protects": [
+        "referent identity/lifetime despite container removal"
+      ],
+      "notProtected": [
+        "numeric token->current row",
+        "α value",
+        "method completion"
+      ],
+      "completeMayWriteProof": "ownership/lifetime and actual drop/move path; no relookup substitution",
+      "requires": [
+        "arc.cloneOwner",
+        "entryHandles.normalExit",
+        "typed.wrapperAndCaller"
+      ],
+      "assumptionRef": "a71aac8e4798568ea00ac695b3d00f94d500bb660d68bead7312664655ac1195"
+    },
+    {
+      "id": "monotone-value",
+      "establish": "qualify selected α lineage before CAS",
+      "use": [
+        "CAS1",
+        "CAS2/gate",
+        "relevant caller cleanup/overlapping aliases throughout interval"
+      ],
+      "ends": "last local CAS use or scope invalidation",
+      "identity": [
+        "α",
+        "ε",
+        "i",
+        "ω"
+      ],
+      "protects": [
+        "allowed monotone transition alphabet; same alpha"
+      ],
+      "notProtected": [
+        "atomic value constant",
+        "scheduler progress",
+        "signal delivery"
+      ],
+      "completeMayWriteProof": "complete α write/alias roster inc native/foundation clone/drop and external interference, no reset; wrapper route includes wrapper.dropEffects",
+      "requires": [
+        "atomic.noResetScope"
+      ],
+      "assumptionRef": "bbb6c931487b7ac086bdc1f9d329c3225a3b03a39e3f9d43c25c5f394241e780"
+    },
+    {
+      "id": "semantic-handle-target",
+      "establish": "normal clone result target contracts",
+      "use": [
+        "actual native/foundation signal calls"
+      ],
+      "ends": "handle ownership/use end",
+      "identity": [
+        "ε",
+        "ν target",
+        "φ target",
+        "i",
+        "ω"
+      ],
+      "protects": [
+        "joint target identity and lifetime"
+      ],
+      "notProtected": [
+        "actual signal delivered",
+        "tail completes"
+      ],
+      "completeMayWriteProof": "same target provider plus lifetime and relevant external alias effects",
+      "requires": [
+        "handles.targetIdentity"
+      ],
+      "assumptionRef": "44a92f995eb96b05e5280eea67a8dd5103d1e8e64e9921295fbbc9e84b15fb57"
+    },
+    {
+      "id": "intended-issuance",
+      "establish": "qualified issuance provenance",
+      "use": [
+        "later caller lookup for intended issuance"
+      ],
+      "ends": "issuance handle no longer usable",
+      "identity": [
+        "ρ",
+        "issueOccurrence",
+        "ε",
+        "callerHandle",
+        "ω"
+      ],
+      "protects": [
+        "requested issuance matches selected epoch"
+      ],
+      "notProtected": [
+        "per-lookup numeric uniqueness alone"
+      ],
+      "completeMayWriteProof": "counter reuse/reservation/retention and all outstanding caller handle lifetimes",
+      "requires": [
+        "issuance.intendedEpoch"
+      ],
+      "assumptionRef": "e06d6ae505a23c219be7ecec0f8fc0e1291ca0f7d91e7ed4a26e5b0940ab4c65"
+    }
+  ],
+  "goals": [
+    {
+      "goal": "guarded selection theorem",
+      "required": [
+        "math.firstMatch"
+      ],
+      "current": "CONDITIONAL_RULE_ONLY",
+      "not": "actual source success"
+    },
+    {
+      "goal": "qualified selection prefix",
+      "required": [
+        "selector.prefix"
+      ],
+      "current": "OPEN",
+      "not": "normal tuple return"
+    },
+    {
+      "goal": "claim local CAS join conditional normal path",
+      "required": [
+        "join.claim1"
+      ],
+      "current": "OPEN",
+      "not": "whole method or per-token guarantee"
+    },
+    {
+      "goal": "cancel-gate join conditional normal path",
+      "required": [
+        "join.cancelGate"
+      ],
+      "current": "OPEN",
+      "not": "external tail"
+    },
+    {
+      "goal": "token/issuance identity",
+      "required": [
+        "issuance.intendedEpoch"
+      ],
+      "current": "OPEN",
+      "not": "required for per-α fixed local CAS"
+    },
+    {
+      "goal": "semantic external cancellation",
+      "required": [
+        "cancel.tail"
+      ],
+      "current": "OPEN",
+      "not": "from successful gate only"
+    },
+    {
+      "goal": "unfiltered source complete attempted relation",
+      "required": [
+        "lookup.fullCoverage"
+      ],
+      "current": "OPEN",
+      "not": "finite upper while any relevant OPEN alternative"
+    }
+  ],
+  "dependencyRosterPolicy": "dependsOn lists potentially consumed providers; named projection demands specify actual consumption; whole coverage resolves independent branch roster with mapped/proved-excluded/OPEN dispositions, does not require normal witness on impossible branch",
+  "closureReceiptContract": {
+    "commonRequiredKeys": [
+      "format",
+      "providerRef",
+      "portRef",
+      "sourceRef",
+      "semanticRef",
+      "qualificationRef",
+      "scopeRef",
+      "actorOrControlBinding",
+      "projection",
+      "claim",
+      "dependencyReceipts",
+      "assumptionCoverage",
+      "branchOrOutcomeCoverage",
+      "status",
+      "evidencePayload",
+      "currentWitnessRef",
+      "seal"
+    ],
+    "verification": "independent provider-specific checker reconstructs scoped claim and input roster; docket does not accept any new closure receipt",
+    "projectionPolicy": "normal branch and complete outcome cover distinct; if requested projection absent or open, target remains OPEN. Independently recompute identity and scope; conditional result does not imply source actual trace.",
+    "dispositionContracts": {
+      "MAPPED": [
+        "providerReceiptRef",
+        "typedBranchOrPrefixRef",
+        "guardCoverageProof"
+      ],
+      "EXCLUDED": [
+        "providerReceiptRef",
+        "declaredDomain",
+        "infeasibilityProof"
+      ],
+      "OPEN": [
+        "missingPortRefs",
+        "knownPrefixOnly",
+        "upperCarrierStatus"
+      ]
+    },
+    "rosterCompleteness": "trusted resolved language-level control and external operation contract outcomes; source syntax skeleton plus opaque call holes is not complete; never accept candidate-only roster",
+    "assumptions": "proof of premise from establishment through each use, complete relevant may-write/alias and lifetime coverage; no assumed internal value stability from structural mutex"
+  },
+  "providerClosureReceiptMinimum": {
+    "providerRef": "approved current independent checker/executable identity, not candidate self-issued digest",
+    "sourceRef": "same pinned source or independently qualified correspondence",
+    "qualificationRef": "producer checked semantic input and AST/type/span pins",
+    "semanticRef": "rule/library/compiler version",
+    "scopeRef": "typed assumptions incl actor, world, object identity, clock, entry/end boundaries",
+    "portRef": "exact obligation and typed claim",
+    "dependencyRefs": "all current providers and actual complete dependency/writer/branch roster",
+    "evidence": "provider-specific checked witness/upper/lower/coverage or proof; syntax hash alone not semantic evidence",
+    "status": "KNOWN_TYPED/CONDITIONAL_WITH_DECLARED_PREMISES/OPEN; must not inherit stronger target",
+    "valueOrWitness": "separate, including source-actual vs conditional and unresolved alternatives"
+  },
+  "adapterBoundary": {
+    "existingCompileCut": "unchanged scalar contract; docket NOT admissible plan",
+    "actualLookupClock": "UNQUALIFIED",
+    "oldCASClock": "ATOMIC_MICROSTEP",
+    "futurePointRef": "only after real typed source before/params/control/actor/action/scope binding, no pointRef now",
+    "status": "UNKNOWN",
+    "lowerCount": 0,
+    "Rminus": [],
+    "Rplus": {
+      "kind": "OPEN",
+      "carrierClosed": false
+    },
+    "after": null,
+    "exit": null,
+    "journal": null,
+    "newActualRows": 0,
+    "actualSourceAdequacy": "UNKNOWN",
+    "unresolvedContinuationCoverage": "OPEN",
+    "liveRuntime": "UNKNOWN",
+    "mayPromoteLive": false
+  },
+  "seal": "686665bf36c81cc69b545096e17a8dac072ba8a28e4e708f663b2c3d68bc70fd"
+}

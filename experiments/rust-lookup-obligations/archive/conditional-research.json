@@ -1,0 +1,697 @@
+{
+  "format": "private.conditional-shadow-lookup-bil/1",
+  "sourceRef": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+  "sourceVersion": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+  "sealedManifestRef": "05f9b39f482c8404c222942d4fd8a89986b9964efcf5a79417b5c55520c68195",
+  "archivedFilesChecked": 46,
+  "archivePins": {
+    "registry.rs": "415da987fd3480a452e979398ca6f2c62869cc8beb28284dfb4f3bd185375c5d",
+    "lookup-ast.json": "5e1c0b873c104ea0866b06751d0158a1ca60af492013c7c306e61a6698a9e524",
+    "claim-ast.json": "61149fd16a68c648fab26c18f25c0434df3ec0359811521c794939f8234aa6f5",
+    "cancel-ast.json": "394852a4760188375c4e9068608451c92ac634156c0e599289d76d0ebf2d61f0",
+    "lookup-excerpt.rs": "580fb280e262c5e980b1aaa67e68baf3ec3ea55b9f1405f405f73b0cddd7b92b",
+    "begin-excerpt.rs": "71b4bffe4d9717229f6805727cfd09dda69abe0d4b3a4f6f7df2425bd39939f2",
+    "source-boundary.json": "289ab14ebcec2ae8cce24aeb6f5bc9c844b3119d02cd71d4420914623c0da9ee",
+    "evidence.json": "b430a18dd3003f64d06c6852a5b2ce453ca34a68a0c1fda6fa4bfd2f7f01414c",
+    "typed-cas-ledger.json": "bcc476975c33fbaa90d21bbc8d1b4ed0ab3b203210b560ff033c4b5f6f8ea1ae"
+  },
+  "stage42Ref": "bbc33f4b4c54812491781414166e4b225496a653cbbe0c1f0b8da34c0ab1e025",
+  "runtime": "UNKNOWN",
+  "nativeStatusUnchanged": {
+    "lookup": {
+      "status": "UNKNOWN",
+      "outerKind": "OPEN"
+    },
+    "claim1": {
+      "status": "QUALIFIED_PROJECTED",
+      "outerKind": "EXACT_ONLY_IN_DECLARED_PROJECTED_SCOPE"
+    },
+    "claim2": {
+      "status": "QUALIFIED_PROJECTED",
+      "outerKind": "EXACT_ONLY_IN_DECLARED_PROJECTED_SCOPE"
+    },
+    "cancel-tail": {
+      "status": "UNKNOWN",
+      "outerKind": "OPEN"
+    }
+  },
+  "sourceGrammar": {
+    "checkedAnchors": [
+      {
+        "name": "zero-token guard",
+        "byteSpan": [
+          7635,
+          7645
+        ],
+        "lines": [
+          211,
+          211
+        ],
+        "sha256": "c7e7927737178e6d180294cff6625f2d728aac2f80e5ec070cf03e2b132efb1c",
+        "text": "token == 0"
+      },
+      {
+        "name": "token0 exit",
+        "byteSpan": [
+          7632,
+          7723
+        ],
+        "lines": [
+          211,
+          213
+        ],
+        "sha256": "08dbfa8d959456c458774d124b767eb6370194f636a8e6e51cbbe5bfa960c11d",
+        "text": "if token == 0 {\n            return Err(PreviewRenderRegistryError::UnknownToken);\n        }"
+      },
+      {
+        "name": "lock-result try",
+        "byteSpan": [
+          7746,
+          7855
+        ],
+        "lines": [
+          214,
+          217
+        ],
+        "sha256": "64e35d07706191a57d72ad86e1244b196c38f4f8398d96e726fe4507f2e02317",
+        "text": "self\n            .entries\n            .lock()\n            .map_err(|_| PreviewRenderRegistryError::Poisoned)?"
+      },
+      {
+        "name": "lock",
+        "byteSpan": [
+          7746,
+          7791
+        ],
+        "lines": [
+          214,
+          216
+        ],
+        "sha256": "8c5703dd58c9653adf7a0e27f90cb62e78d6ec61a95a9255ca3ff3c0850e134f",
+        "text": "self\n            .entries\n            .lock()"
+      },
+      {
+        "name": "find closure token comparison",
+        "byteSpan": [
+          7911,
+          7939
+        ],
+        "lines": [
+          220,
+          220
+        ],
+        "sha256": "475f8bfdb74e9deb0bdfd42f02167bee0cde2551dfdccc371e2bf7861c98ad1e",
+        "text": "|entry| entry.token == token"
+      },
+      {
+        "name": "first-match call",
+        "byteSpan": [
+          7865,
+          7940
+        ],
+        "lines": [
+          218,
+          220
+        ],
+        "sha256": "43703f0d3aa36432bd6a6a981fe703694e8f718a9b4361bc9dfa7d3502fb1538",
+        "text": "entries\n            .iter()\n            .find(|entry| entry.token == token)"
+      },
+      {
+        "name": "map selected entry closure",
+        "byteSpan": [
+          7865,
+          8178
+        ],
+        "lines": [
+          218,
+          227
+        ],
+        "sha256": "3890b5f375045a58c5bb4f16f00a17850ce690ec6f35573215db39a959213402",
+        "text": "entries\n            .iter()\n            .find(|entry| entry.token == token)\n            .map(|entry| {\n                (\n                    Arc::clone(&entry.state),\n                    entry.native_cancellation.clone(),\n                    entry.foundation_cancellation.clone(),\n                )\n            })"
+      },
+      {
+        "name": "OPAQUE clone tuple",
+        "byteSpan": [
+          7984,
+          8163
+        ],
+        "lines": [
+          222,
+          226
+        ],
+        "sha256": "06cb10eb55c58834984646c3bd69f8b2f29a248840dc76f7ba6242d84b88b1a0",
+        "text": "(\n                    Arc::clone(&entry.state),\n                    entry.native_cancellation.clone(),\n                    entry.foundation_cancellation.clone(),\n                )"
+      },
+      {
+        "name": "absence to UnknownToken",
+        "byteSpan": [
+          7865,
+          8239
+        ],
+        "lines": [
+          218,
+          228
+        ],
+        "sha256": "146f272cbf2c36896b974dad1e5e52a5112104247d8fd10f16dfc300c9ce2a09",
+        "text": "entries\n            .iter()\n            .find(|entry| entry.token == token)\n            .map(|entry| {\n                (\n                    Arc::clone(&entry.state),\n                    entry.native_cancellation.clone(),\n                    entry.foundation_cancellation.clone(),\n                )\n            })\n            .ok_or(PreviewRenderRegistryError::UnknownToken)"
+      },
+      {
+        "name": "claim-ast.json: state",
+        "byteSpan": [
+          6259,
+          6276
+        ],
+        "lines": [
+          173,
+          173
+        ],
+        "sha256": "a9091cea502d81b3c831b7f40dfec0c5204f5b42a098254728abb12e4105eb00",
+        "text": "self.state(token)"
+      },
+      {
+        "name": "claim-ast.json: compare_exchange",
+        "byteSpan": [
+          6293,
+          6437
+        ],
+        "lines": [
+          174,
+          179
+        ],
+        "sha256": "d70b2870a14d1ab640e77a466170e944bd97e7ca0b374ab094f8ef9a5cc3ae72",
+        "text": "state.compare_exchange(\n            ACTIVE,\n            TERMINAL_CLAIMED,\n            Ordering::AcqRel,\n            Ordering::Acquire,\n        )"
+      },
+      {
+        "name": "claim-ast.json: compare_exchange",
+        "byteSpan": [
+          6539,
+          6706
+        ],
+        "lines": [
+          181,
+          186
+        ],
+        "sha256": "4c1c152f3a4bebabce6275a921b0c8057036053ef3ed7de30b8cb156c18780c2",
+        "text": "state.compare_exchange(\n                CANCELLED,\n                TERMINAL_CLAIMED,\n                Ordering::AcqRel,\n                Ordering::Acquire,\n            )"
+      },
+      {
+        "name": "cancel-ast.json: entry_handles",
+        "byteSpan": [
+          4378,
+          4403
+        ],
+        "lines": [
+          122,
+          122
+        ],
+        "sha256": "cab28099ab2cccd116b075fb05e54082bf8052279cab203a5a146be0754d9326",
+        "text": "self.entry_handles(token)"
+      },
+      {
+        "name": "cancel-ast.json: compare_exchange",
+        "byteSpan": [
+          4467,
+          4558
+        ],
+        "lines": [
+          126,
+          127
+        ],
+        "sha256": "d99a79182183a2d4a18aef1fab02ea667cfc6edbac5a8c4b21e8ef4981bcadf8",
+        "text": "state\n            .compare_exchange(ACTIVE, CANCELLED, Ordering::AcqRel, Ordering::Acquire)"
+      }
+    ],
+    "opaqueTuple": true,
+    "opaqueSpan": [
+      7984,
+      8163,
+      222,
+      226
+    ],
+    "bindingLevel": "sealed syntax/old reviewed CAS source, not new HIR/MIR/method-resolution proof"
+  },
+  "conditionalContracts": [
+    {
+      "id": "C0",
+      "requires": "exact source/module/calls resolve as stated under reviewed Rust semantics, no hidden expansion or outside changes; ordinary zero-token/Result control"
+    },
+    {
+      "id": "C1",
+      "requires": "standard Mutex lock/poison/guard lifetime semantics, all structural entries writes serialized; acquisition outcome and possible wait explicit; no whole-method time/liveness assumption"
+    },
+    {
+      "id": "C2",
+      "requires": "locked finite ordered VecDeque, standard iter/find and primitive u64 Eq, no structural mutation during selection"
+    },
+    {
+      "id": "C3",
+      "requires": "successful clone tuple evaluation; Arc::clone resolves standard and retains same α; native/foundation clone/drop effects and target identity separately qualified before success/return; panic/reentrant/blocking/external tail otherwise OPEN"
+    },
+    {
+      "id": "C4",
+      "requires": "same registry instance and invocation, actual source knows selected row epoch ε, Arc held through CAS1/2, no reset/outside unqualified writer on α; actual caller epoch matches ε only with explicit lineage premise"
+    }
+  ],
+  "selectorRule": {
+    "input": "ordered VecDeque snapshot L, parameter k:u64, observed lock outcome l; no atomic value observation",
+    "type": "finite symbolic guarded relation",
+    "guardTemplates": {
+      "zero": [
+        "eq",
+        "k",
+        0
+      ],
+      "poison": [
+        "and",
+        [
+          "neq",
+          "k",
+          0
+        ],
+        [
+          "eq",
+          "l",
+          "POISON"
+        ]
+      ],
+      "wait": [
+        "and",
+        [
+          "neq",
+          "k",
+          0
+        ],
+        [
+          "eq",
+          "l",
+          "WAIT"
+        ]
+      ],
+      "hit_j": [
+        "and",
+        [
+          "neq",
+          "k",
+          0
+        ],
+        [
+          "eq",
+          "l",
+          "OK"
+        ],
+        [
+          "eq",
+          [
+            "field",
+            [
+              "element",
+              "L",
+              "j"
+            ],
+            "token"
+          ],
+          "k"
+        ],
+        [
+          "forall",
+          "r<j",
+          [
+            "neq",
+            [
+              "field",
+              [
+                "element",
+                "L",
+                "r"
+              ],
+              "token"
+            ],
+            "k"
+          ]
+        ]
+      ],
+      "miss": [
+        "and",
+        [
+          "neq",
+          "k",
+          0
+        ],
+        [
+          "eq",
+          "l",
+          "OK"
+        ],
+        [
+          "forall",
+          "r<len(L)",
+          [
+            "neq",
+            [
+              "field",
+              [
+                "element",
+                "L",
+                "r"
+              ],
+              "token"
+            ],
+            "k"
+          ]
+        ]
+      ]
+    },
+    "selection": "single existential chosen j survives every projection",
+    "prefixOutput": [
+      "registryOccurrence",
+      "invocationOccurrence",
+      [
+        "entryGeneration",
+        "L[j]"
+      ],
+      [
+        "allocationReceiver",
+        "L[j]"
+      ],
+      [
+        "nativeReceiver",
+        "L[j]"
+      ],
+      [
+        "foundationReceiver",
+        "L[j]"
+      ]
+    ],
+    "sourceReturn": "conditional on resolved tuple call/cleanup contracts, otherwise no complete return",
+    "unknown": "wait/clone/drop effects or missing source binding => retain prior qualified prefix only, no actual lower completion or closed upper carrier"
+  },
+  "cfgSSA": [
+    {
+      "block": "G0",
+      "in": "ρ,token k,invocation i",
+      "guard": "k==0 / k!=0",
+      "defined": "zero branch ErrUnknownToken; no mutex acquisition"
+    },
+    {
+      "block": "L",
+      "in": "k!=0",
+      "guard": "lockResult ∈ OK,Poison,WAIT",
+      "defined": "conditional acquired guard g and locked structural sequence L; poison maps ErrPoisoned when return/cleanup qualified; WAIT OPEN"
+    },
+    {
+      "block": "F",
+      "in": "g and L",
+      "guard": "first hit j iff k!=0 ∧ lock=OK ∧ L[j].token=k ∧ ∀r<j L[r].token≠k; miss iff none",
+      "defined": "one shared SSA selected_row, tuple receiver provenance"
+    },
+    {
+      "block": "J",
+      "in": "hit j",
+      "guard": "C3 satisfied vs unknown",
+      "defined": "selected tuple by same j; if clone/drop contracts unqualified no full post-state/return; opaque expression requires narrow typed extraction"
+    },
+    {
+      "block": "X",
+      "in": "normal tuple plus cleanup",
+      "guard": "C0-C4 as relevant",
+      "defined": "after unlock, local owning Arc α/ε; do not relookup k; subsequent state loads/CAS use fresh atomic value, not lookup state"
+    },
+    {
+      "block": "CAS",
+      "in": "prior scoped exit with same ρ,α,ε,i and owning Arc",
+      "guard": "existing Stage42 local CAS1/2",
+      "defined": "new proof needed to feed source-qualified concrete entry; current existing proof conditional only"
+    }
+  ],
+  "proofStatus": {
+    "firstMatchGuard": "EXACT_CONDITIONAL_ON_LOCKED_ORDERED_DOMAIN_C0_C1_C2",
+    "sameRowReceivers": "SOURCE_SHAPE_AT_OPAQUE_TUPLE_NOT_TYPED_COMPLETE",
+    "completeLookup": "OPEN",
+    "ArcIdentityAfterUnlock": "CONDITIONAL_C3_C4",
+    "actualNativeFoundationIdentityOrSignal": "OPEN",
+    "actualLineageAndWrapExclusion": "OPEN",
+    "newActualLowerRows": 0
+  },
+  "controls": {
+    "finiteDeclaredLists": 79,
+    "guardAndConditionalResultChecks": 1896,
+    "resultsByKind": {
+      "ErrPoisoned": 474,
+      "ErrUnknownToken": 696,
+      "OPEN_clone_tuple": 126,
+      "OPEN_lock": 474,
+      "OkConditional": 126
+    },
+    "uniqueMatchOrderCheck": 177,
+    "duplicateOrderAmbiguityChecks": 60,
+    "orderCounterexample": {
+      "sameUnorderedRows": [
+        {
+          "token": 1,
+          "epoch": "e0",
+          "allocation": "α0",
+          "nativeReceiver": "ν0",
+          "foundationReceiver": "φ0"
+        },
+        {
+          "token": 1,
+          "epoch": "e1",
+          "allocation": "α1",
+          "nativeReceiver": "ν1",
+          "foundationReceiver": "φ1"
+        }
+      ],
+      "orders": [
+        [
+          {
+            "token": 1,
+            "epoch": "e0",
+            "allocation": "α0",
+            "nativeReceiver": "ν0",
+            "foundationReceiver": "φ0"
+          },
+          {
+            "token": 1,
+            "epoch": "e1",
+            "allocation": "α1",
+            "nativeReceiver": "ν1",
+            "foundationReceiver": "φ1"
+          }
+        ],
+        [
+          {
+            "token": 1,
+            "epoch": "e1",
+            "allocation": "α1",
+            "nativeReceiver": "ν1",
+            "foundationReceiver": "φ1"
+          },
+          {
+            "token": 1,
+            "epoch": "e0",
+            "allocation": "α0",
+            "nativeReceiver": "ν0",
+            "foundationReceiver": "φ0"
+          }
+        ]
+      ],
+      "resultEpochs": [
+        [
+          "e0",
+          "α0",
+          "ν0",
+          "φ0"
+        ],
+        [
+          "e1",
+          "α1",
+          "ν1",
+          "φ1"
+        ]
+      ]
+    },
+    "correlation": {
+      "jointTuples": [
+        [
+          [
+            "e0",
+            "α0"
+          ],
+          "ν0",
+          "φ0"
+        ],
+        [
+          [
+            "e1",
+            "α1"
+          ],
+          "ν1",
+          "φ1"
+        ]
+      ],
+      "independentProductSize": 8,
+      "spuriousMixedTuples": [
+        [
+          [
+            "e0",
+            "α0"
+          ],
+          "ν0",
+          "φ1"
+        ],
+        [
+          [
+            "e0",
+            "α0"
+          ],
+          "ν1",
+          "φ0"
+        ],
+        [
+          [
+            "e0",
+            "α0"
+          ],
+          "ν1",
+          "φ1"
+        ],
+        [
+          [
+            "e1",
+            "α1"
+          ],
+          "ν0",
+          "φ0"
+        ],
+        [
+          [
+            "e1",
+            "α1"
+          ],
+          "ν0",
+          "φ1"
+        ],
+        [
+          [
+            "e1",
+            "α1"
+          ],
+          "ν1",
+          "φ0"
+        ]
+      ]
+    },
+    "weakAliasCAS": {
+      "oneSelectedWrite": [
+        [
+          "A",
+          "T"
+        ],
+        [
+          "T",
+          "A"
+        ]
+      ],
+      "incorrectAllCandidatesStrongWrite": [
+        [
+          "T",
+          "T"
+        ]
+      ]
+    },
+    "staleToken": {
+      "sameToken": 1,
+      "selectedLocalArc": [
+        "e0",
+        "α0",
+        "ν0",
+        "φ0"
+      ],
+      "laterNumericRelookup": [
+        "e1",
+        "α1",
+        "ν1",
+        "φ1"
+      ],
+      "sameAllocationNotImpliedByUniqueTokenAtEachTime": true
+    },
+    "wrap": {
+      "2": {
+        "modulus": 4,
+        "repeat1AtRMW": [
+          1,
+          5
+        ],
+        "zeroSkippedAtRMW": 4,
+        "nonzeroIssuancesBeforeRepeat": 3
+      },
+      "3": {
+        "modulus": 8,
+        "repeat1AtRMW": [
+          1,
+          9
+        ],
+        "zeroSkippedAtRMW": 8,
+        "nonzeroIssuancesBeforeRepeat": 7
+      },
+      "4": {
+        "modulus": 16,
+        "repeat1AtRMW": [
+          1,
+          17
+        ],
+        "zeroSkippedAtRMW": 16,
+        "nonzeroIssuancesBeforeRepeat": 15
+      },
+      "5": {
+        "modulus": 32,
+        "repeat1AtRMW": [
+          1,
+          33
+        ],
+        "zeroSkippedAtRMW": 32,
+        "nonzeroIssuancesBeforeRepeat": 31
+      },
+      "6": {
+        "modulus": 64,
+        "repeat1AtRMW": [
+          1,
+          65
+        ],
+        "zeroSkippedAtRMW": 64,
+        "nonzeroIssuancesBeforeRepeat": 63
+      },
+      "7": {
+        "modulus": 128,
+        "repeat1AtRMW": [
+          1,
+          129
+        ],
+        "zeroSkippedAtRMW": 128,
+        "nonzeroIssuancesBeforeRepeat": 127
+      }
+    },
+    "monotoneRetain": {
+      "checks": 100,
+      "terminalSurvivor": {
+        "atFirstLoad": [
+          0,
+          0
+        ],
+        "atSecondLoad": [
+          2,
+          2
+        ],
+        "atRelease": [
+          2,
+          2
+        ],
+        "kept": [
+          0
+        ],
+        "removed": [
+          1
+        ]
+      }
+    }
+  }
+}

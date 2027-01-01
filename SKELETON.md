@@ -348,3 +348,9 @@
 
 - [CLI v2](scripts/assessment_v2.py)由[版本化静态分派](src/assessment/entry_v2.py)原样接续阶段 53 两个旧提供者，并通过[固定注册扩展](experiments/assessment-typescript/provider-v2.json)添加 TypeScript 条件源码范围，不运行应用、不替代原资格证明。
 - [TS 资格结果适配](src/assessment/typescript_calls.py)复用阶段 54 原核及阶段 52 名册消费者，区分完整/部分/OPEN 源名册、条件证据和历史观察；类型、单次完成时钟和外层 helper 身份固定，部分名册不能证全称完成。见[数学条件](docs/assessment-typescript.md)、[报告](experiments/assessment-typescript/REPORT.md)、[专项测试](test/assessment/test_entry_v2.py)。
+
+
+## Rust 查找的归档语法与独立补证义务
+
+- [CLI](scripts/rust_lookup_obligations.mjs)复用阶段 42 归档准入；[窄语法入口](src/rust_lookup_obligations/syntax.mjs)从固定 AST 独立重建结构分支、源码跨度、不透明元组片段与调用方控制形状，不执行应用或解析新 Rust 源码。
+- [证书](src/rust_lookup_obligations/certificate.mjs)重绑[义务清单](experiments/rust-lookup-obligations/archive/docket.json)的端口、投影、共同选择身份和假设失效区间，保持阶段 42/48 旧证据谱系。结构槽不等于完整响应名册，无新增实际源行、无时钟或语义资格提升，关系上界 OPEN。见[条件及边界](docs/rust-lookup-obligations.md)、[报告](experiments/rust-lookup-obligations/REPORT.md)、[专项测试](test/rust-lookup-obligations.test.mjs)。
