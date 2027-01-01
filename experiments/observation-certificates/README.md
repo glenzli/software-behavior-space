@@ -562,3 +562,19 @@ cd experiments/observation-certificates/multi-query
 shasum -a 256 -c SHA256SUMS
 python3 -B run.py --verify .
 ```
+
+[动态 owner 与历史引用的精确观察商](dynamic-quotient/REPORT.md)：允许有限持久引用A重新插入、clear与索引，固定当前拓扑的最粗未来当前过滤器一致性查询为D∩A和非A的原商，2^|A|·(2^|P|+1_{U≠∅})类；clear仅清当前所有者，不清持久引用历史。新鲜coherent引用身份可忽略但须保留遮蔽哪个旧map key；不一致可重插引用池无界则无固定有限类界。m个同key不可达引用受控族最短区分期限恰2m；相同当前状态下若分别问n个旧引用是否曾变，可需2^n历史类。全称来自书面构造归纳，368实际源码切面/有限oracle只核验机制，外部写/开放调度未知。初版root发现集合遍历次序hash差异，修订版对全368行规范多重集排序，保留旧manifest及复现说明；root用不同PYTHONHASHSEED 433/791精确重放一致。
+
+```sh
+cd experiments/observation-certificates/dynamic-quotient
+shasum -a 256 -c MANIFEST.sha256
+python3 -B run.py | cmp - results.json
+```
+
+[不完全/误差观测的定量保障](uncertain-observation/REPORT.md)：区分upper-compatible U、lower-attainable L及条件lower-qualified J；min_U d⁺给通用稳妥时限，min_(L∩J)d⁻为区域反证，max_U截断d⁻为实际隐状态条件最早坏距上界（非所有路径必坏）。有限整数误差盒精确阈值Pareto反链，δ=0仍alias时提高同字段精度无济于事；无普遍metric→behavior Lipschitz。合理覆盖U的追加观测无法提高所有响应的最坏全域安全下界，但可缩窄实际隐状态未决量，结构性无lower证据不能靠测量填补。Paint真实旧captured/read在foreign callback后安全时限下降，Storybook延迟remaining读数亦如此；相关噪声须资格joint support，不能由边际拼联合。991整数盒、90适应、87非适应独立oracle复验通过，无实际产品执行或概率宣称。
+
+```sh
+cd experiments/observation-certificates/uncertain-observation
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+```
