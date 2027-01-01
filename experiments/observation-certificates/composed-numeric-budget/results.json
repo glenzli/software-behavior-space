@@ -1,0 +1,385 @@
+{
+  "counterexamples": {
+    "bounded_horizon_witness": {
+      "condition": "fixed source helper camera, .51 positive each gesture",
+      "first_possible_bad_H": 6,
+      "initial": [
+        40,
+        40,
+        20,
+        20
+      ],
+      "step5": {
+        "height": 20,
+        "width": 20,
+        "x": 45,
+        "y": 40
+      },
+      "step6": {
+        "height": 20,
+        "width": 20,
+        "x": 46,
+        "y": 40
+      }
+    },
+    "camera_change_even_stationary_pointer": {
+      "meaning": "identity of mask alone does not prove stable viewport scale/origin; no real gesture reachability claim",
+      "source_trace": {
+        "base": {
+          "x": 200,
+          "y": 200
+        },
+        "clipIdentity": true,
+        "committed": {
+          "height": 100,
+          "width": 100,
+          "x": 100,
+          "y": 100
+        },
+        "delta": {
+          "x": -300,
+          "y": -300
+        },
+        "end": {
+          "x": -100,
+          "y": -100
+        },
+        "endView": {
+          "scale": 0.5,
+          "view": {
+            "height": 1600,
+            "width": 1600,
+            "x": -300,
+            "y": -300
+          }
+        },
+        "previewCount": 0,
+        "startView": {
+          "scale": 1,
+          "view": {
+            "height": 800,
+            "width": 800,
+            "x": 100,
+            "y": 100
+          }
+        },
+        "transform": {
+          "scale": 1,
+          "x": -300,
+          "y": -300
+        },
+        "transformed": {
+          "height": 100,
+          "width": 100,
+          "x": 100,
+          "y": 100
+        }
+      }
+    },
+    "changed_store_frame": {
+      "meaning": "clip preserves containment but can trim width; stable frame through commitPreview/store read required for shape-preservation",
+      "source_trace": {
+        "base": null,
+        "clipIdentity": false,
+        "committed": {
+          "height": 10,
+          "width": 5,
+          "x": 80,
+          "y": 10
+        },
+        "delta": {
+          "x": 0,
+          "y": 0
+        },
+        "end": null,
+        "endView": null,
+        "previewCount": 0,
+        "startView": null,
+        "transform": {
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "transformed": {
+          "height": 10,
+          "width": 20,
+          "x": 80,
+          "y": 10
+        }
+      }
+    },
+    "clamp_reset": {
+      "meaning": "all candidate moves toward same saturated endpoint can collapse error; idempotence alone does not guarantee reset for arbitrary future moves",
+      "q1": {
+        "height": 20,
+        "width": 20,
+        "x": 80,
+        "y": 20
+      },
+      "q3": {
+        "height": 20,
+        "width": 20,
+        "x": 80,
+        "y": 20
+      }
+    },
+    "fractional_width_not_integer_lattice": {
+      "after": 9.313225746154785e-09,
+      "initial_width": 1e-08,
+      "meaning": "below maskRectFrom codec minimum; actual save/load mapping and reachability unqualified",
+      "source_trace": {
+        "base": null,
+        "clipIdentity": true,
+        "committed": {
+          "height": 10,
+          "width": 9.313225746154785e-09,
+          "x": 10000011,
+          "y": 10
+        },
+        "delta": {
+          "x": 1,
+          "y": 0
+        },
+        "end": null,
+        "endView": null,
+        "previewCount": 0,
+        "startView": null,
+        "transform": {
+          "scale": 1,
+          "x": 1,
+          "y": 0
+        },
+        "transformed": {
+          "height": 10,
+          "width": 9.313225746154785e-09,
+          "x": 10000011,
+          "y": 10
+        }
+      }
+    },
+    "many_preview_vs_many_commits": {
+      "independent_commit_count": 100,
+      "independent_final_x": 100,
+      "meaning": "preview uses frozen start/mask, only pointer-up applies transform; per-gesture quantization may accumulate across independent commits; no accumulation from previews",
+      "one_gesture_final_x": 149,
+      "one_gesture_preview_count": 99
+    },
+    "world_rounding_crosses_half_grid": {
+      "actual_pointer_reachability": "synthetic frozen helper input",
+      "ideal_exact_delta": "9007199254740991/18014398509481984",
+      "machine_delta": 0.5,
+      "machine_move": 1,
+      "source_trace": {
+        "base": {
+          "x": 10000000,
+          "y": 0
+        },
+        "clipIdentity": true,
+        "committed": {
+          "height": 10,
+          "width": 10,
+          "x": 10000011,
+          "y": 10
+        },
+        "delta": {
+          "x": 0.5,
+          "y": 0
+        },
+        "end": {
+          "x": 10000000.5,
+          "y": 0
+        },
+        "endView": {
+          "scale": 1,
+          "view": {
+            "height": 100,
+            "width": 100,
+            "x": 10000000,
+            "y": 0
+          }
+        },
+        "previewCount": 0,
+        "startView": {
+          "scale": 1,
+          "view": {
+            "height": 100,
+            "width": 100,
+            "x": 10000000,
+            "y": 0
+          }
+        },
+        "transform": {
+          "scale": 1,
+          "x": 1,
+          "y": 0
+        },
+        "transformed": {
+          "height": 10,
+          "width": 10,
+          "x": 10000011,
+          "y": 10
+        }
+      }
+    }
+  },
+  "negative_checks": 4,
+  "numeric_contract": {
+    "perturbation_vs_quantization": {
+      "fractional_width_preclip_error_for_bound_2^25": "1/67108864",
+      "per_commit": "2147483713/4294967296",
+      "qualified_common_projection_at_commit6_upper": "2147483713/1073741824",
+      "scope": "reset only when same saturated cell independently established; otherwise nonexpansive projection does not remove already accumulated error",
+      "ten_independent_commits_upper": "10737418565/2147483648"
+    },
+    "worldpoint_composed_error": {
+      "delta_subtract": "1/134217728",
+      "delta_total": "65/4294967296",
+      "magnitude_bounds": {
+        "delta_exact_operands": "147413722959183905/4294967296",
+        "division_exact": "6597069766656001/17179869184",
+        "screen_exact": "3000/1",
+        "world_exact_operands": "147413722959183873/8589934592"
+      },
+      "screen_subtract": "1/2199023255552",
+      "world_add": "1/268435456",
+      "world_division": "1/17179869184",
+      "world_error": "33/8589934592"
+    }
+  },
+  "precision_planning": {
+    "finite_numeric_guarantees": {
+      "H6_possible": [
+        34,
+        46
+      ],
+      "safe_H5": [
+        35,
+        45
+      ],
+      "small_move_action_set": [
+        -1,
+        1
+      ],
+      "subpixel_margin_H10^12": [
+        40,
+        40
+      ],
+      "subpixel_quantized_actions": [
+        0,
+        0
+      ]
+    },
+    "scale_refinement": {
+      "boundary_half_grid_round_candidates": [
+        0,
+        1
+      ],
+      "coarse_delta": [
+        "6/25",
+        "13/25"
+      ],
+      "coarse_round": [
+        0,
+        1
+      ],
+      "meaning": "qualify shared viewport then refine only scale or displacement if necessary; no probe needed if downstream clamp already constant",
+      "refined_margin": {
+        "lower_slack": "37/50",
+        "upper_slack_strict": "1/15"
+      },
+      "refined_round": [
+        0,
+        0
+      ],
+      "refined_scale_delta": [
+        "6/25",
+        "13/30"
+      ]
+    }
+  },
+  "predecessor": "58f30be3946fe60dba588f4220539904f3cadf6766336e5fb62c1bf4ef8012b4",
+  "source_oracles": {
+    "integer_gestures": {
+      "clip_identity_count": 1152,
+      "commits": 1152,
+      "exact_independent_world_delta_machine_checks": 2304,
+      "max_observed_dyadic_error": "1283876701116943/706979819310635125047296",
+      "scope": "fixed same viewport/stage/frame and plain contained bounded integer mask per commit; no actual UI or store executed",
+      "unique_rounding_axes": 2304
+    },
+    "quantized_interval": {
+      "endpoint_recurrences": 300,
+      "final_states_total": 244,
+      "tiny_reachable_sets": 40
+    }
+  },
+  "source_pins": {
+    "app": {
+      "full_sha256": "8b506e16c3db4835f26712f61ecd8b0ceb8e4f808f2189eb5b1500e55ce42a1d",
+      "path": "paint/src/ui/App.tsx",
+      "snippets": {
+        "arrow": "22fe0caa2f0607237c4b1fb8b39d230a411e6e625e008603358842a5bdfaae4b",
+        "set-forward": "3c22f64173f13225d7d3b5731384a2b49a4c250814a8d2808372939f0c31b887"
+      }
+    },
+    "canvas": {
+      "full_sha256": "3081ff9ba5e77d64aa7529fcee9d02c5e4891cda814a870e7b8ca8df6b7f9631",
+      "path": "paint/src/ui/CanvasStage.tsx",
+      "snippets": {
+        "commit": "98bf7c76a008afaffc3694eb2e819d2a969186b0499813fddd134a374aa26e83",
+        "cursor": "57715a041c3b7bdb2db6c4275df7338b23ac01b3cb4ada60bb00f8be7af4a3e2",
+        "down": "f2289115a68e3cc9e3b8d55041ae92e680694533bc37b5a371984ee8b73c1e84",
+        "drag": "7a3959c11401fe8991a2e3c888ad91469d4bd9757f2ab9afbbd16e5fbf88e2d5",
+        "preview": "d86034599e080289b0673342877263909f5b888030ef05f8b7a629230bb09c98",
+        "viewport": "461ecf830a22f8409b43841b5ae990f33f00fa1fa1c7e7b2e7ad0f579cf40725",
+        "world": "cf8a5ca658e02ce71ff15c25c242a49bd2bd3bf6351603d9e45df6df8e7c3ec0"
+      }
+    },
+    "geometry": {
+      "full_sha256": "52f0cb30a751dcbff05d702f8651060833f93302cd877d83f6c93c8eb43e4769",
+      "path": "paint/src/editor/geometry.ts",
+      "snippets": {
+        "bounds-corners": "0a708532c3c2042db35a0ac3da4fcd522d367a249b4c792e9f9c23bcc7f316e1",
+        "clamp-intersection": "304bfbf40e8c4d2ffd757cc808f2875b91f7fd4b7891aca14abbdda4e1a8bccf"
+      }
+    },
+    "mask": {
+      "full_sha256": "51f77b0fb6d139e832fe63ec8a7440a939a727750e1169adbfa801ad8cbaedb5",
+      "path": "paint/src/editor/mask.ts",
+      "snippets": {
+        "transform": "6a66b3c341509761c0e269b921ed1ff1caf039baf1a6088ecc0210a735f07f95"
+      }
+    },
+    "project": {
+      "full_sha256": "ad2f8807032b68d849cf7591ce0ce3686409b5891d3073da69fedc04778b62c3",
+      "path": "paint/src/editor/project.ts",
+      "snippets": {
+        "frame": "3404402625a5b4991cb0cbca80fd327377fbdb4438d9818dfcb1030b06366fe7",
+        "mask": "7744f1354c2fd371045b29ddb8a9557c84a93f39ce1c32131e87069373037f76"
+      }
+    },
+    "selection": {
+      "full_sha256": "dba09bdfbdaf2e4d2863261e3a902da2c8f918a596e4e73076c2890555acc87f",
+      "path": "paint/src/editor/selection-transform.ts",
+      "snippets": {
+        "move": "440540489ebe5b7e8a8d8f10c305d60d753348a4221cbfb96b406b988e94fc36",
+        "transform": "6b513321f1a8caec31e42e0521bbe05575d7c485b4938eeb7d9759f983a605b3"
+      }
+    },
+    "store": {
+      "full_sha256": "00e96c599dcd84ba3ba0f34f85a516306db498e28513557b60ba09aaa1581622",
+      "path": "paint/src/editor/store.ts",
+      "snippets": {
+        "preview": "f0af919914948baa4d85fbc9f306b6105b0ebec50feea94cd38957cc6d5ca7a6",
+        "set": "46259014776f09d3a8e8ff4d50bba63560e66b70ff3e6a4e97f59280aa0d620f"
+      }
+    },
+    "validation": {
+      "full_sha256": "602e506cde83970c5f8bb2f70285c516a37f688478edebe8ceabc533ded03ccb",
+      "path": "paint/src/editor/validation.ts",
+      "snippets": {
+        "numeric": "522fe5286f7de73b64d33ad191044aedebcfa500c8696712053e59b3b2c7c1bd"
+      }
+    }
+  }
+}
