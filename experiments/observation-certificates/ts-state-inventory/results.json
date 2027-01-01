@@ -1,0 +1,99 @@
+{
+  "bil_qualification": {
+    "candidate_consumer": "generic scalar owned-record/frame verifier; mutable TS owner, not Rust move/return identity",
+    "frame_rule": "only last changes on defined-start path; no claim of arbitrary JavaScript receiver ownership; no product callback proof",
+    "input_port": "startedAt:option exact-int,last:bounded exact-int,limitMs:nonnegative exact-int, action.timeMs:exact-int",
+    "method_span": {
+      "bytes": [
+        2192,
+        2386
+      ],
+      "kind": "MethodDeclaration",
+      "lines": [
+        52,
+        56
+      ],
+      "sha256": "8ca7f2bcfe7c0a369f05b357fbbb5dec4eef43693b6e7ea499324d626d1cd3d2"
+    },
+    "output_port": "Value(return exact-int,post owner)+local slot-write journal (no write on absent branch)",
+    "qualifier_assumptions": [
+      "ordinary exact supplied JS integers; option undefined independent",
+      "actual receiver and standard globals Math.min/max unmodified; no accessor override, proxy or arbitrary external mutation during method",
+      "no claim JS numbers beyond admitted finite integer box"
+    ],
+    "source_pin": "a280da21fc3235dec3f6589a0c7b445074b78eac3b17f63c160c6866a5f20448",
+    "status": "SCOPED_LOWERED_SCALAR_RELATION_WITH_NATIVE_CORROBORATION",
+    "typed_ir_sha256": "142e7dc34376f67c5c148fb68bf4f40eec56511b3f25abc844c18f0e5a4a5584"
+  },
+  "call_edges": 6,
+  "callable_nodes": 8,
+  "caller_scope": "occurrence AST of finish/receive/arm/stop; no React ref generation, timer, disconnect or async event proof",
+  "compiler": "6.0.3",
+  "inventory_evidence_sha256": "edd254807d130f1b24178a71b75edd215c12d8b5464b6ad315501db5ae548c71",
+  "limitations": [
+    "occurrence inventory not CFG-complete semantics",
+    "no alias analysis for arbitrary JS",
+    "no React, timer, external calls, audio or MIDI device runtime",
+    "private/readonly TS erased and not ownership evidence"
+  ],
+  "native_scope": "finite structural owner fixture; class actual isolated TS compiler/Node, no app execution",
+  "negative_controls": {
+    "changed_BIL_assign_semantics": "refused",
+    "drop_option_guard": "refused",
+    "forged_anchor": "refused",
+    "missing_native_row": "refused"
+  },
+  "probe_manifest_candidates": [
+    {
+      "id": "rhythm-finish-hidden-last",
+      "known_observation": "equal noteCount and held count, different last after optional snapshot",
+      "native_witness": {
+        "before": [
+          10,
+          0
+        ],
+        "first_snapshot_end": 10,
+        "note_count_equal": 1,
+        "post_note_end": [
+          10,
+          5
+        ],
+        "same_future_action_time": 105
+      },
+      "open_obligation": "caller finishes and clears reference normally; prove actual lifetime/no retained callbacks before regarding this as production risk",
+      "required_distinction": "same subsequent off/finish yields note end10 vs5",
+      "source_cut": "isolated class, future action after finish intentionally allowed"
+    },
+    {
+      "id": "rhythm-finish-shallow-alias",
+      "native_witness": {
+        "after_mutating_returned_synthetic_item": 7,
+        "direct_reference_equal": true,
+        "scope": "direct isolated caller mutation not authorized app behavior or current production reachability"
+      },
+      "open_obligation": "prove caller-level immutability/non-escape if treating returned list as immutable value; no actual app modification",
+      "required_distinction": "earlier snapshot shares item with owner; next snapshot sees changed field",
+      "source_cut": "isolated completed note returned by finish, direct synthetic caller mutates one item"
+    }
+  ],
+  "scalar_verified": {
+    "points": 240,
+    "unchanged_frame_fields_exact_fixture": 240,
+    "value_absent_start_no_writes": 60,
+    "value_defined_start_one_slot_write": 180
+  },
+  "schema": "SBS.SourceInventory.Audit.1",
+  "source_sha256": "a280da21fc3235dec3f6589a0c7b445074b78eac3b17f63c160c6866a5f20448",
+  "state_candidates": 7,
+  "static_inventory_status": "CONDITIONAL_STRUCTURAL_OCCURRENCE_AND_CALL_CLOSURE",
+  "unsupported_lowering": {
+    "computed_target": "UNKNOWN: unsupported target/alias/computed write",
+    "finish": "UNKNOWN: unsupported statement FirstStatement",
+    "impure_callback": "UNKNOWN: unsupported expression CallExpression",
+    "keys": "UNKNOWN: typed integer premise",
+    "noteCount": "UNKNOWN: supported method only",
+    "shadowed_accessor": "UNKNOWN: unsupported expression CallExpression",
+    "shadowed_math_parameter": "UNKNOWN: unsupported expression CallExpression",
+    "sustain": "UNKNOWN: typed integer premise"
+  }
+}

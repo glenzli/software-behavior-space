@@ -361,3 +361,24 @@ cd experiments/observation-certificates/native-lifecycle
 shasum -a 256 -c MANIFEST.sha256
 python3 -B run.py | cmp - results.json
 ```
+
+## 组合行为的 may/must 证书与定向精化
+
+[组合安全与进展的双向证据](may-must-refinement/REPORT.md)：Storybook 声明孤立历史驱动76状态，进度精化4块，归纳最多3个返回宏步达到实体游标顶；到顶并非成功终止。Paint 1680节点粗5块有伪坏路径，精化相关守卫至7块得安全证书。删除边可保安全但制造死锁，May独有环不报真实非终止，缺 availability/宏步返回证据保留UNKNOWN。15组合案例、180部分证据独立对照及180精确对照，16负控、7转移测试。
+
+```sh
+cd experiments/observation-certificates/may-must-refinement
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+```
+
+## AST 状态候选与窄 BIL 自动转换
+
+[Rhythm TypeScript 状态库存](ts-state-inventory/REPORT.md)：从真实 MidiCapture 类自动提取7个状态候选、8个可调用节点、6条调用边，识别局部闭包、捕获、容器变更和未知效果；仅将可资格化的 position 自动降为3条 typed BIL。240个有限结构点的原生、独立解释器及独立公式一致。源引导探针显示私有 isolated 快照调用可能改变后续时间值、浅拷贝引用可逃逸，真实 UI 可达及外部状态仍 UNKNOWN，不报产品 bug。不支持的 AST 形态拒绝降层。
+
+```sh
+cd experiments/observation-certificates/ts-state-inventory
+shasum -a 256 -c MANIFEST.sha256
+node inventory.mjs | cmp - inventory-results.json
+python3 -B check.py | cmp - results.json
+```

@@ -1,0 +1,7162 @@
+{
+  "schema": "SBS.TS.StateInventory.1",
+  "pins": {
+    "source": [
+      "src/music/midiCapture.ts",
+      "a280da21fc3235dec3f6589a0c7b445074b78eac3b17f63c160c6866a5f20448"
+    ],
+    "test": [
+      "src/music/midiCapture.test.ts",
+      "213d54d6b3a7165df5707d2deed344687facb1d3c0d7087fcb070552ae65b67a"
+    ],
+    "caller": [
+      "src/components/MidiRecordingDialog.tsx",
+      "053284982ba93729d852b2430496c5f46b0fd7f63ccf5f6b26cc25e782861876"
+    ],
+    "compiler": [
+      "storybook-co-editor/app/node_modules/typescript/lib/typescript.js",
+      "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+    ]
+  },
+  "compiler": "6.0.3",
+  "method_inventory": {
+    "<constructor>": {
+      "kind": "Constructor",
+      "source": {
+        "bytes": [
+          2025,
+          2122
+        ],
+        "lines": [
+          48,
+          48
+        ],
+        "sha256": "683023feac571a42a5fac3daeba9e0f982df42cc8bb66194b1f0402613fab1d3",
+        "kind": "Constructor"
+      },
+      "private_ts": false,
+      "parameters": [
+        {
+          "name": "pedalDown",
+          "type": "boolean"
+        },
+        {
+          "name": "limitMs",
+          "type": "number"
+        }
+      ],
+      "direct": [
+        {
+          "kind": "slot-init-candidate",
+          "field": "startedAt",
+          "source": {
+            "bytes": [
+              1762,
+              1792
+            ],
+            "lines": [
+              41,
+              41
+            ],
+            "sha256": "dbb32631c575bf005a00db1795c62300d106ae6cd1511ca7837132eed89dc3f9",
+            "kind": "PropertyDeclaration"
+          },
+          "controls": [],
+          "initializer": null,
+          "obligation": "TS field definition, implicit undefined/initializer or parameter property lowering order; constructor assignment and allocation/alias semantics remain separate"
+        },
+        {
+          "kind": "slot-init-candidate",
+          "field": "last",
+          "source": {
+            "bytes": [
+              1795,
+              1812
+            ],
+            "lines": [
+              42,
+              42
+            ],
+            "sha256": "292d508ebd4f4b9361bc4b9c85c43c039868b66a780a3b47bcb0d991463d9d95",
+            "kind": "PropertyDeclaration"
+          },
+          "controls": [],
+          "initializer": "0",
+          "obligation": "TS field definition, implicit undefined/initializer or parameter property lowering order; constructor assignment and allocation/alias semantics remain separate"
+        },
+        {
+          "kind": "slot-init-candidate",
+          "field": "pedalDown",
+          "source": {
+            "bytes": [
+              1815,
+              1842
+            ],
+            "lines": [
+              43,
+              43
+            ],
+            "sha256": "816f84b5379b248d9b1beee67994158523ac82224da2c637d68092da0eb21031",
+            "kind": "PropertyDeclaration"
+          },
+          "controls": [],
+          "initializer": null,
+          "obligation": "TS field definition, implicit undefined/initializer or parameter property lowering order; constructor assignment and allocation/alias semantics remain separate"
+        },
+        {
+          "kind": "slot-init-candidate",
+          "field": "notes",
+          "source": {
+            "bytes": [
+              1845,
+              1892
+            ],
+            "lines": [
+              44,
+              44
+            ],
+            "sha256": "d45cb0a5121728a0efed8a5e8af09768c33be2edda547518d7e0a127663c2e7f",
+            "kind": "PropertyDeclaration"
+          },
+          "controls": [],
+          "initializer": "[]",
+          "obligation": "TS field definition, implicit undefined/initializer or parameter property lowering order; constructor assignment and allocation/alias semantics remain separate"
+        },
+        {
+          "kind": "slot-init-candidate",
+          "field": "pedal",
+          "source": {
+            "bytes": [
+              1895,
+              1942
+            ],
+            "lines": [
+              45,
+              45
+            ],
+            "sha256": "f5bd645ad910c7f2e3a2459963162bab5b1c28a43f8466ece415d46ab7b0b70c",
+            "kind": "PropertyDeclaration"
+          },
+          "controls": [],
+          "initializer": "[]",
+          "obligation": "TS field definition, implicit undefined/initializer or parameter property lowering order; constructor assignment and allocation/alias semantics remain separate"
+        },
+        {
+          "kind": "slot-init-candidate",
+          "field": "held",
+          "source": {
+            "bytes": [
+              1945,
+              2021
+            ],
+            "lines": [
+              46,
+              46
+            ],
+            "sha256": "bf6af4b4600f79841f080fbe821a8c8f9d10d39515539294a744f285c9ad11c5",
+            "kind": "PropertyDeclaration"
+          },
+          "controls": [],
+          "initializer": "new Map<number, Omit<MidiPerformanceNote, 'end'>>()",
+          "obligation": "TS field definition, implicit undefined/initializer or parameter property lowering order; constructor assignment and allocation/alias semantics remain separate"
+        },
+        {
+          "kind": "slot-init-candidate",
+          "field": "limitMs",
+          "source": {
+            "bytes": [
+              2057,
+              2089
+            ],
+            "lines": [
+              48,
+              48
+            ],
+            "sha256": "32114f9249271dd7eccecb3fcb97b2f64fe127d131a1a00bb9f5db8c2b0de8bc",
+            "kind": "Parameter"
+          },
+          "controls": [],
+          "initializer": null,
+          "obligation": "TS field definition, implicit undefined/initializer or parameter property lowering order; constructor assignment and allocation/alias semantics remain separate"
+        },
+        {
+          "kind": "slot-write",
+          "source": {
+            "bytes": [
+              2093,
+              2119
+            ],
+            "lines": [
+              48,
+              48
+            ],
+            "sha256": "ab95e54ff9af0fcc29cf8b9072fb49691b4caf39670b1bb4c6f80bbe42e3335e",
+            "kind": "BinaryExpression"
+          },
+          "controls": [],
+          "field": "pedalDown",
+          "path": [
+            "pedalDown"
+          ],
+          "rhs": {
+            "bytes": [
+              2110,
+              2119
+            ],
+            "lines": [
+              48,
+              48
+            ],
+            "sha256": "b12ab6cdb0f534c082cc8efddff6539e6c3ada0313da5f84edad4f74cb76f15b",
+            "kind": "Identifier"
+          },
+          "operator": "="
+        }
+      ],
+      "closure_captures": [],
+      "known_may": {
+        "reads": [],
+        "writes": [
+          "held",
+          "last",
+          "limitMs",
+          "notes",
+          "pedal",
+          "pedalDown",
+          "startedAt"
+        ],
+        "authority": "conditional source occurrence/call closure, not complete effect proof"
+      }
+    },
+    "noteCount": {
+      "kind": "GetAccessor",
+      "source": {
+        "bytes": [
+          2126,
+          2188
+        ],
+        "lines": [
+          50,
+          50
+        ],
+        "sha256": "aabfb77d0c86df3090c6daea7221e5add2c78cb26fa3b20de2c345a9001a470a",
+        "kind": "GetAccessor"
+      },
+      "private_ts": false,
+      "parameters": [],
+      "direct": [
+        {
+          "kind": "return-cut",
+          "source": {
+            "bytes": [
+              2144,
+              2186
+            ],
+            "lines": [
+              50,
+              50
+            ],
+            "sha256": "0c9576ba10ee7d962e78a489397e3fa74efc808353acfa76c4fe295e7b5bb965",
+            "kind": "ReturnStatement"
+          },
+          "controls": [],
+          "direct_this_field_candidates": [
+            "held",
+            "notes"
+          ],
+          "obligation": "object/iterator return alias and exit behavior; structural read not ownership proof"
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              2151,
+              2168
+            ],
+            "lines": [
+              50,
+              50
+            ],
+            "sha256": "a7a635b6138fbbdcff9f74b49e5ac358fd4993e16facb75164698bd27723628c",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "notes",
+          "path": [
+            "notes",
+            "length"
+          ]
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              2171,
+              2185
+            ],
+            "lines": [
+              50,
+              50
+            ],
+            "sha256": "6abbb98808d6b1591598bcf7eadfa561716fcf71f9666e6c06a13c3e5eb3c658",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "held",
+          "path": [
+            "held",
+            "size"
+          ]
+        }
+      ],
+      "closure_captures": [],
+      "known_may": {
+        "reads": [
+          "held",
+          "notes"
+        ],
+        "writes": [],
+        "authority": "conditional source occurrence/call closure, not complete effect proof"
+      }
+    },
+    "position": {
+      "kind": "MethodDeclaration",
+      "source": {
+        "bytes": [
+          2192,
+          2386
+        ],
+        "lines": [
+          52,
+          56
+        ],
+        "sha256": "8ca7f2bcfe7c0a369f05b357fbbb5dec4eef43693b6e7ea499324d626d1cd3d2",
+        "kind": "MethodDeclaration"
+      },
+      "private_ts": true,
+      "parameters": [
+        {
+          "name": "timeMs",
+          "type": "number"
+        }
+      ],
+      "direct": [
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              2235,
+              2249
+            ],
+            "lines": [
+              53,
+              53
+            ],
+            "sha256": "239f03bd50eea5688bd1ea9bcced3944f6498c61fef96c7056ca2e91a043264e",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "startedAt",
+          "path": [
+            "startedAt"
+          ]
+        },
+        {
+          "kind": "return-cut",
+          "source": {
+            "bytes": [
+              2265,
+              2274
+            ],
+            "lines": [
+              53,
+              53
+            ],
+            "sha256": "6be2e46a3d0765fd4d08def164c35b75afcc481db6fd11cc5118c4e2c20b634d",
+            "kind": "ReturnStatement"
+          },
+          "controls": [
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  2235,
+                  2263
+                ],
+                "lines": [
+                  53,
+                  53
+                ],
+                "sha256": "e32db6ecf0eecc730acc8611042d90fa217714d825aca9884a190d2631786e48",
+                "kind": "BinaryExpression"
+              }
+            }
+          ],
+          "direct_this_field_candidates": [],
+          "obligation": "object/iterator return alias and exit behavior; structural read not ownership proof"
+        },
+        {
+          "kind": "slot-write",
+          "source": {
+            "bytes": [
+              2279,
+              2359
+            ],
+            "lines": [
+              54,
+              54
+            ],
+            "sha256": "c9e8ef0d1430d46a6141a11a9ca0e1007fa5f5225cb0fc1845766fd057d73c27",
+            "kind": "BinaryExpression"
+          },
+          "controls": [],
+          "field": "last",
+          "path": [
+            "last"
+          ],
+          "rhs": {
+            "bytes": [
+              2291,
+              2359
+            ],
+            "lines": [
+              54,
+              54
+            ],
+            "sha256": "b38b224c4cfb6b7367d9f05b81ed54474b1b723fd298f0dac2316824eca70b71",
+            "kind": "CallExpression"
+          },
+          "operator": "="
+        },
+        {
+          "kind": "conditional-intrinsic",
+          "source": {
+            "bytes": [
+              2291,
+              2359
+            ],
+            "lines": [
+              54,
+              54
+            ],
+            "sha256": "b38b224c4cfb6b7367d9f05b81ed54474b1b723fd298f0dac2316824eca70b71",
+            "kind": "CallExpression"
+          },
+          "controls": [],
+          "callee": "Math.min",
+          "obligation": "standard Math and admitted numeric types (no NaN/coercion)"
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              2300,
+              2312
+            ],
+            "lines": [
+              54,
+              54
+            ],
+            "sha256": "c9e74fc31b488755b7927fb47f4decbcba77f76654026ef387f7926e083fa485",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "limitMs",
+          "path": [
+            "limitMs"
+          ]
+        },
+        {
+          "kind": "conditional-intrinsic",
+          "source": {
+            "bytes": [
+              2314,
+              2358
+            ],
+            "lines": [
+              54,
+              54
+            ],
+            "sha256": "92276e8238f31b7b9635f9e5db461b8c5d2236979c0112cb87684c3285f2d5be",
+            "kind": "CallExpression"
+          },
+          "controls": [],
+          "callee": "Math.max",
+          "obligation": "standard Math and admitted numeric types (no NaN/coercion)"
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              2323,
+              2332
+            ],
+            "lines": [
+              54,
+              54
+            ],
+            "sha256": "a2361d0d77d1c929419de85e1cf52576000be7fe76cf1f75d7ed5da2603f5120",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "last",
+          "path": [
+            "last"
+          ]
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              2343,
+              2357
+            ],
+            "lines": [
+              54,
+              54
+            ],
+            "sha256": "239f03bd50eea5688bd1ea9bcced3944f6498c61fef96c7056ca2e91a043264e",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "startedAt",
+          "path": [
+            "startedAt"
+          ]
+        },
+        {
+          "kind": "return-cut",
+          "source": {
+            "bytes": [
+              2365,
+              2382
+            ],
+            "lines": [
+              55,
+              55
+            ],
+            "sha256": "d5f0006eca50507ebf60b7530dbe230d01f0b883ea6a80da3c31ae483f3c9d99",
+            "kind": "ReturnStatement"
+          },
+          "controls": [],
+          "direct_this_field_candidates": [
+            "last"
+          ],
+          "obligation": "object/iterator return alias and exit behavior; structural read not ownership proof"
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              2372,
+              2381
+            ],
+            "lines": [
+              55,
+              55
+            ],
+            "sha256": "a2361d0d77d1c929419de85e1cf52576000be7fe76cf1f75d7ed5da2603f5120",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "last",
+          "path": [
+            "last"
+          ]
+        }
+      ],
+      "closure_captures": [],
+      "known_may": {
+        "reads": [
+          "last",
+          "limitMs",
+          "startedAt"
+        ],
+        "writes": [
+          "last"
+        ],
+        "authority": "conditional source occurrence/call closure, not complete effect proof"
+      }
+    },
+    "keys": {
+      "kind": "MethodDeclaration",
+      "source": {
+        "bytes": [
+          2390,
+          3254
+        ],
+        "lines": [
+          58,
+          80
+        ],
+        "sha256": "81e87d35357242df9a84416f8757f8a32f44e2afd29f038e760e9be01107bb1b",
+        "kind": "MethodDeclaration"
+      },
+      "private_ts": false,
+      "parameters": [
+        {
+          "name": "action",
+          "type": "Exclude<MidiAction, { kind: 'pedal' }>"
+        },
+        {
+          "name": "timeMs",
+          "type": "number"
+        }
+      ],
+      "direct": [
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              2469,
+              2483
+            ],
+            "lines": [
+              59,
+              59
+            ],
+            "sha256": "239f03bd50eea5688bd1ea9bcced3944f6498c61fef96c7056ca2e91a043264e",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "startedAt",
+          "path": [
+            "startedAt"
+          ]
+        },
+        {
+          "kind": "slot-write",
+          "source": {
+            "bytes": [
+              2547,
+              2570
+            ],
+            "lines": [
+              61,
+              61
+            ],
+            "sha256": "4eb2fa77905ee9a4f8763ae1de56c39cfcdb9f1b783457da3db188d7286c005a",
+            "kind": "BinaryExpression"
+          },
+          "controls": [
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  2469,
+                  2497
+                ],
+                "lines": [
+                  59,
+                  59
+                ],
+                "sha256": "e32db6ecf0eecc730acc8611042d90fa217714d825aca9884a190d2631786e48",
+                "kind": "BinaryExpression"
+              }
+            }
+          ],
+          "field": "startedAt",
+          "path": [
+            "startedAt"
+          ],
+          "rhs": {
+            "bytes": [
+              2564,
+              2570
+            ],
+            "lines": [
+              61,
+              61
+            ],
+            "sha256": "84905041ca03a705cea998781d3b1c734e3500fe73132f0c3b7353543c59537c",
+            "kind": "Identifier"
+          },
+          "operator": "="
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              2582,
+              2596
+            ],
+            "lines": [
+              62,
+              62
+            ],
+            "sha256": "4e77c3c010e317989acc66c738cb48dba984b787d2d8e9adbfbec731d6157073",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  2469,
+                  2497
+                ],
+                "lines": [
+                  59,
+                  59
+                ],
+                "sha256": "e32db6ecf0eecc730acc8611042d90fa217714d825aca9884a190d2631786e48",
+                "kind": "BinaryExpression"
+              }
+            }
+          ],
+          "field": "pedalDown",
+          "path": [
+            "pedalDown"
+          ]
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              2598,
+              2608
+            ],
+            "lines": [
+              62,
+              62
+            ],
+            "sha256": "f6a8271a5c589ce5a941e8cc0a97e443d6849cc4ba26a8301ad769ebd0ff1efe",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  2469,
+                  2497
+                ],
+                "lines": [
+                  59,
+                  59
+                ],
+                "sha256": "e32db6ecf0eecc730acc8611042d90fa217714d825aca9884a190d2631786e48",
+                "kind": "BinaryExpression"
+              }
+            },
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  2582,
+                  2596
+                ],
+                "lines": [
+                  62,
+                  62
+                ],
+                "sha256": "4e77c3c010e317989acc66c738cb48dba984b787d2d8e9adbfbec731d6157073",
+                "kind": "PropertyAccessExpression"
+              }
+            }
+          ],
+          "field": "pedal",
+          "path": [
+            "pedal"
+          ],
+          "role": "aggregate-handle"
+        },
+        {
+          "kind": "aggregate-write",
+          "source": {
+            "bytes": [
+              2598,
+              2638
+            ],
+            "lines": [
+              62,
+              62
+            ],
+            "sha256": "a596e2a4d5f6b7131a995bfd53eb939e90d56a6a5846c92c3b833f5a415bbb30",
+            "kind": "CallExpression"
+          },
+          "controls": [
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  2469,
+                  2497
+                ],
+                "lines": [
+                  59,
+                  59
+                ],
+                "sha256": "e32db6ecf0eecc730acc8611042d90fa217714d825aca9884a190d2631786e48",
+                "kind": "BinaryExpression"
+              }
+            },
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  2582,
+                  2596
+                ],
+                "lines": [
+                  62,
+                  62
+                ],
+                "sha256": "4e77c3c010e317989acc66c738cb48dba984b787d2d8e9adbfbec731d6157073",
+                "kind": "PropertyAccessExpression"
+              }
+            }
+          ],
+          "callee": "this.pedal.push",
+          "field": "pedal",
+          "path": [
+            "pedal",
+            "push"
+          ],
+          "obligation": "standard builtin, alias/ownership, no replacement or reentrant overrides"
+        },
+        {
+          "kind": "intra-class-call",
+          "source": {
+            "bytes": [
+              2663,
+              2684
+            ],
+            "lines": [
+              64,
+              64
+            ],
+            "sha256": "e0f1d8f2b715c716fdaa72515baf1428de0e3432be30613fc16eb97097ecc8eb",
+            "kind": "CallExpression"
+          },
+          "controls": [],
+          "callee": "this.position",
+          "target": "position",
+          "obligation": "dispatch and receiver identity"
+        },
+        {
+          "kind": "iteration-cut",
+          "source": {
+            "bytes": [
+              2914,
+              3008
+            ],
+            "lines": [
+              72,
+              72
+            ],
+            "sha256": "09ca821ba7071dea3d5819b243019cb85b148af8728b2783d2bef801be640aa2",
+            "kind": "ForOfStatement"
+          },
+          "controls": [
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  2879,
+                  2904
+                ],
+                "lines": [
+                  71,
+                  71
+                ],
+                "sha256": "5fcb6eff9f8dbebd79230c9ed139a709eec0d65e34416f602d97a216ca45fb5d",
+                "kind": "BinaryExpression"
+              }
+            }
+          ],
+          "iterable": {
+            "bytes": [
+              2932,
+              2948
+            ],
+            "lines": [
+              72,
+              72
+            ],
+            "sha256": "84fe381530500ce60f2ddc2b6fa1dee4c74479c91306d4d6be76a1dddee2ef4a",
+            "kind": "CallExpression"
+          },
+          "obligation": "iterator semantics; mutation during iteration and termination/owner assumptions"
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              2932,
+              2941
+            ],
+            "lines": [
+              72,
+              72
+            ],
+            "sha256": "f0fb2b51d1b0df70b735a5c1ed36fce213af79a7ef1da3a626aa053e7eeb11a6",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  2879,
+                  2904
+                ],
+                "lines": [
+                  71,
+                  71
+                ],
+                "sha256": "5fcb6eff9f8dbebd79230c9ed139a709eec0d65e34416f602d97a216ca45fb5d",
+                "kind": "BinaryExpression"
+              }
+            }
+          ],
+          "field": "held",
+          "path": [
+            "held"
+          ],
+          "role": "aggregate-handle"
+        },
+        {
+          "kind": "aggregate-iterator",
+          "source": {
+            "bytes": [
+              2932,
+              2948
+            ],
+            "lines": [
+              72,
+              72
+            ],
+            "sha256": "84fe381530500ce60f2ddc2b6fa1dee4c74479c91306d4d6be76a1dddee2ef4a",
+            "kind": "CallExpression"
+          },
+          "controls": [
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  2879,
+                  2904
+                ],
+                "lines": [
+                  71,
+                  71
+                ],
+                "sha256": "5fcb6eff9f8dbebd79230c9ed139a709eec0d65e34416f602d97a216ca45fb5d",
+                "kind": "BinaryExpression"
+              }
+            }
+          ],
+          "callee": "this.held.keys",
+          "field": "held",
+          "path": [
+            "held",
+            "keys"
+          ],
+          "obligation": "standard builtin, alias/ownership, no replacement or reentrant overrides"
+        },
+        {
+          "kind": "conditional-intrinsic",
+          "source": {
+            "bytes": [
+              2954,
+              2975
+            ],
+            "lines": [
+              72,
+              72
+            ],
+            "sha256": "36804e522c5b19ba45a226a32e3a8805031a8df3496211be32a7949c9826413d",
+            "kind": "CallExpression"
+          },
+          "controls": [
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  2879,
+                  2904
+                ],
+                "lines": [
+                  71,
+                  71
+                ],
+                "sha256": "5fcb6eff9f8dbebd79230c9ed139a709eec0d65e34416f602d97a216ca45fb5d",
+                "kind": "BinaryExpression"
+              }
+            },
+            {
+              "kind": "for-of-body",
+              "iterable": {
+                "bytes": [
+                  2932,
+                  2948
+                ],
+                "lines": [
+                  72,
+                  72
+                ],
+                "sha256": "84fe381530500ce60f2ddc2b6fa1dee4c74479c91306d4d6be76a1dddee2ef4a",
+                "kind": "CallExpression"
+              }
+            }
+          ],
+          "callee": "Math.floor",
+          "obligation": "standard Math and admitted numeric types (no NaN/coercion)"
+        },
+        {
+          "kind": "local-closure-call",
+          "source": {
+            "bytes": [
+              2996,
+              3007
+            ],
+            "lines": [
+              72,
+              72
+            ],
+            "sha256": "853a000880fb249b8a8a2e49b67e8f907bc19a8b1d403d9a1480709c63ff097f",
+            "kind": "CallExpression"
+          },
+          "controls": [
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  2879,
+                  2904
+                ],
+                "lines": [
+                  71,
+                  71
+                ],
+                "sha256": "5fcb6eff9f8dbebd79230c9ed139a709eec0d65e34416f602d97a216ca45fb5d",
+                "kind": "BinaryExpression"
+              }
+            },
+            {
+              "kind": "for-of-body",
+              "iterable": {
+                "bytes": [
+                  2932,
+                  2948
+                ],
+                "lines": [
+                  72,
+                  72
+                ],
+                "sha256": "84fe381530500ce60f2ddc2b6fa1dee4c74479c91306d4d6be76a1dddee2ef4a",
+                "kind": "CallExpression"
+              }
+            },
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  2954,
+                  2994
+                ],
+                "lines": [
+                  72,
+                  72
+                ],
+                "sha256": "45cf5bbfb50e921a9e2d7c6174f8bb27ace5417c74616d77bf0b30c9bbbff7a0",
+                "kind": "BinaryExpression"
+              }
+            }
+          ],
+          "callee": "finish",
+          "target": "keys/finish@2705"
+        },
+        {
+          "kind": "local-closure-call",
+          "source": {
+            "bytes": [
+              3086,
+              3097
+            ],
+            "lines": [
+              76,
+              76
+            ],
+            "sha256": "853a000880fb249b8a8a2e49b67e8f907bc19a8b1d403d9a1480709c63ff097f",
+            "kind": "CallExpression"
+          },
+          "controls": [],
+          "callee": "finish",
+          "target": "keys/finish@2705"
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              3138,
+              3150
+            ],
+            "lines": [
+              77,
+              77
+            ],
+            "sha256": "c9e74fc31b488755b7927fb47f4decbcba77f76654026ef387f7926e083fa485",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "limitMs",
+          "path": [
+            "limitMs"
+          ]
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              3160,
+              3169
+            ],
+            "lines": [
+              78,
+              78
+            ],
+            "sha256": "f0fb2b51d1b0df70b735a5c1ed36fce213af79a7ef1da3a626aa053e7eeb11a6",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  3107,
+                  3150
+                ],
+                "lines": [
+                  77,
+                  77
+                ],
+                "sha256": "0830701f29dc135f916bb0ad57378b502a3d5d79c15aa8e645b7f9b66e757cd7",
+                "kind": "BinaryExpression"
+              }
+            }
+          ],
+          "field": "held",
+          "path": [
+            "held"
+          ],
+          "role": "aggregate-handle"
+        },
+        {
+          "kind": "aggregate-write",
+          "source": {
+            "bytes": [
+              3160,
+              3243
+            ],
+            "lines": [
+              78,
+              78
+            ],
+            "sha256": "5c0a47636d982a2dbb113a55301abc61b6f8bd6e069e4557a43ba279f406f84d",
+            "kind": "CallExpression"
+          },
+          "controls": [
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  3107,
+                  3150
+                ],
+                "lines": [
+                  77,
+                  77
+                ],
+                "sha256": "0830701f29dc135f916bb0ad57378b502a3d5d79c15aa8e645b7f9b66e757cd7",
+                "kind": "BinaryExpression"
+              }
+            }
+          ],
+          "callee": "this.held.set",
+          "field": "held",
+          "path": [
+            "held",
+            "set"
+          ],
+          "obligation": "standard builtin, alias/ownership, no replacement or reentrant overrides"
+        }
+      ],
+      "closure_captures": [],
+      "known_may": {
+        "reads": [
+          "held",
+          "last",
+          "limitMs",
+          "notes",
+          "pedal",
+          "pedalDown",
+          "startedAt"
+        ],
+        "writes": [
+          "held",
+          "last",
+          "notes",
+          "pedal",
+          "startedAt"
+        ],
+        "authority": "conditional source occurrence/call closure, not complete effect proof"
+      }
+    },
+    "sustain": {
+      "kind": "MethodDeclaration",
+      "source": {
+        "bytes": [
+          3258,
+          3464
+        ],
+        "lines": [
+          82,
+          86
+        ],
+        "sha256": "5075cbb76ac86f17a5c1c9b702a9253782970ca9166dc9e3ccda057f408497a9",
+        "kind": "MethodDeclaration"
+      },
+      "private_ts": false,
+      "parameters": [
+        {
+          "name": "down",
+          "type": "boolean"
+        },
+        {
+          "name": "timeMs",
+          "type": "number"
+        }
+      ],
+      "direct": [
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              3316,
+              3330
+            ],
+            "lines": [
+              83,
+              83
+            ],
+            "sha256": "4e77c3c010e317989acc66c738cb48dba984b787d2d8e9adbfbec731d6157073",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "pedalDown",
+          "path": [
+            "pedalDown"
+          ]
+        },
+        {
+          "kind": "slot-write",
+          "source": {
+            "bytes": [
+              3344,
+              3365
+            ],
+            "lines": [
+              84,
+              84
+            ],
+            "sha256": "cd5dadd6e7b4a4c7d213b58794b30a1340d31295b57ca34938a3c4255bdaa3f5",
+            "kind": "BinaryExpression"
+          },
+          "controls": [],
+          "field": "pedalDown",
+          "path": [
+            "pedalDown"
+          ],
+          "rhs": {
+            "bytes": [
+              3361,
+              3365
+            ],
+            "lines": [
+              84,
+              84
+            ],
+            "sha256": "908aec4512d80ff4fefb1970899091e9de8e734b36b8fdb7678e77dc092f6959",
+            "kind": "Identifier"
+          },
+          "operator": "="
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              3375,
+              3389
+            ],
+            "lines": [
+              85,
+              85
+            ],
+            "sha256": "239f03bd50eea5688bd1ea9bcced3944f6498c61fef96c7056ca2e91a043264e",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "startedAt",
+          "path": [
+            "startedAt"
+          ]
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              3405,
+              3415
+            ],
+            "lines": [
+              85,
+              85
+            ],
+            "sha256": "f6a8271a5c589ce5a941e8cc0a97e443d6849cc4ba26a8301ad769ebd0ff1efe",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  3375,
+                  3403
+                ],
+                "lines": [
+                  85,
+                  85
+                ],
+                "sha256": "f7af6fd2da1b5bd22b90476f7e7604be8c9ee00fd920b69c88fcd200f3f39924",
+                "kind": "BinaryExpression"
+              }
+            }
+          ],
+          "field": "pedal",
+          "path": [
+            "pedal"
+          ],
+          "role": "aggregate-handle"
+        },
+        {
+          "kind": "aggregate-write",
+          "source": {
+            "bytes": [
+              3405,
+              3459
+            ],
+            "lines": [
+              85,
+              85
+            ],
+            "sha256": "dd03a862a79193a0e78692f299f61557d735297c0fb12a6298e0ce38e09951d0",
+            "kind": "CallExpression"
+          },
+          "controls": [
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  3375,
+                  3403
+                ],
+                "lines": [
+                  85,
+                  85
+                ],
+                "sha256": "f7af6fd2da1b5bd22b90476f7e7604be8c9ee00fd920b69c88fcd200f3f39924",
+                "kind": "BinaryExpression"
+              }
+            }
+          ],
+          "callee": "this.pedal.push",
+          "field": "pedal",
+          "path": [
+            "pedal",
+            "push"
+          ],
+          "obligation": "standard builtin, alias/ownership, no replacement or reentrant overrides"
+        },
+        {
+          "kind": "intra-class-call",
+          "source": {
+            "bytes": [
+              3429,
+              3450
+            ],
+            "lines": [
+              85,
+              85
+            ],
+            "sha256": "e0f1d8f2b715c716fdaa72515baf1428de0e3432be30613fc16eb97097ecc8eb",
+            "kind": "CallExpression"
+          },
+          "controls": [
+            {
+              "kind": "if-true",
+              "condition": {
+                "bytes": [
+                  3375,
+                  3403
+                ],
+                "lines": [
+                  85,
+                  85
+                ],
+                "sha256": "f7af6fd2da1b5bd22b90476f7e7604be8c9ee00fd920b69c88fcd200f3f39924",
+                "kind": "BinaryExpression"
+              }
+            }
+          ],
+          "callee": "this.position",
+          "target": "position",
+          "obligation": "dispatch and receiver identity"
+        }
+      ],
+      "closure_captures": [],
+      "known_may": {
+        "reads": [
+          "last",
+          "limitMs",
+          "pedal",
+          "pedalDown",
+          "startedAt"
+        ],
+        "writes": [
+          "last",
+          "pedal",
+          "pedalDown"
+        ],
+        "authority": "conditional source occurrence/call closure, not complete effect proof"
+      }
+    },
+    "finish": {
+      "kind": "MethodDeclaration",
+      "source": {
+        "bytes": [
+          3468,
+          3682
+        ],
+        "lines": [
+          88,
+          92
+        ],
+        "sha256": "4258b20fef33a6c26b1b7c1d5bec45eab5abd7512b3c04ee51cab856c1bb46b2",
+        "kind": "MethodDeclaration"
+      },
+      "private_ts": false,
+      "parameters": [
+        {
+          "name": "timeMs",
+          "type": "number"
+        }
+      ],
+      "direct": [
+        {
+          "kind": "intra-class-call",
+          "source": {
+            "bytes": [
+              3519,
+              3540
+            ],
+            "lines": [
+              89,
+              89
+            ],
+            "sha256": "e0f1d8f2b715c716fdaa72515baf1428de0e3432be30613fc16eb97097ecc8eb",
+            "kind": "CallExpression"
+          },
+          "controls": [],
+          "callee": "this.position",
+          "target": "position",
+          "obligation": "dispatch and receiver identity"
+        },
+        {
+          "kind": "return-cut",
+          "source": {
+            "bytes": [
+              3546,
+              3678
+            ],
+            "lines": [
+              90,
+              91
+            ],
+            "sha256": "1c405daad21fc07d77552e92128e8f91fa6c8c5919f1ff9e7da1da37ffa1822e",
+            "kind": "ReturnStatement"
+          },
+          "controls": [],
+          "direct_this_field_candidates": [
+            "held",
+            "notes",
+            "pedal"
+          ],
+          "obligation": "object/iterator return alias and exit behavior; structural read not ownership proof"
+        },
+        {
+          "kind": "spread-shallow",
+          "source": {
+            "bytes": [
+              3568,
+              3581
+            ],
+            "lines": [
+              90,
+              90
+            ],
+            "sha256": "6aa043818ca7c304bc2d925bc013fe59af023a52fc160cb9d2d4c9cbe38e3686",
+            "kind": "SpreadElement"
+          },
+          "controls": [],
+          "value": {
+            "bytes": [
+              3571,
+              3581
+            ],
+            "lines": [
+              90,
+              90
+            ],
+            "sha256": "f6a8271a5c589ce5a941e8cc0a97e443d6849cc4ba26a8301ad769ebd0ff1efe",
+            "kind": "PropertyAccessExpression"
+          },
+          "obligation": "shallow alias/iteration/accessors under JS runtime semantics"
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              3571,
+              3581
+            ],
+            "lines": [
+              90,
+              90
+            ],
+            "sha256": "f6a8271a5c589ce5a941e8cc0a97e443d6849cc4ba26a8301ad769ebd0ff1efe",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "pedal",
+          "path": [
+            "pedal"
+          ]
+        },
+        {
+          "kind": "spread-shallow",
+          "source": {
+            "bytes": [
+              3598,
+              3611
+            ],
+            "lines": [
+              91,
+              91
+            ],
+            "sha256": "7daa600cdc543fb7b61c454550cba7047eb9ccb3bc6dcd1636663fa464a57f65",
+            "kind": "SpreadElement"
+          },
+          "controls": [],
+          "value": {
+            "bytes": [
+              3601,
+              3611
+            ],
+            "lines": [
+              91,
+              91
+            ],
+            "sha256": "5c73e4b572cafec8409d7fe0998e9cfcb29a24642df650e257a293d4961cc6b9",
+            "kind": "PropertyAccessExpression"
+          },
+          "obligation": "shallow alias/iteration/accessors under JS runtime semantics"
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              3601,
+              3611
+            ],
+            "lines": [
+              91,
+              91
+            ],
+            "sha256": "5c73e4b572cafec8409d7fe0998e9cfcb29a24642df650e257a293d4961cc6b9",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "notes",
+          "path": [
+            "notes"
+          ]
+        },
+        {
+          "kind": "spread-shallow",
+          "source": {
+            "bytes": [
+              3613,
+              3674
+            ],
+            "lines": [
+              91,
+              91
+            ],
+            "sha256": "ce6aebc910b621324acdc33ae61df2af86e5500441fb38fa915a0787f5a6c964",
+            "kind": "SpreadElement"
+          },
+          "controls": [],
+          "value": {
+            "bytes": [
+              3616,
+              3674
+            ],
+            "lines": [
+              91,
+              91
+            ],
+            "sha256": "26b6a506b6f152085d56533a6b64955c32284ba8aa2ff49108749464f3f87d3d",
+            "kind": "CallExpression"
+          },
+          "obligation": "shallow alias/iteration/accessors under JS runtime semantics"
+        },
+        {
+          "kind": "conditional-intrinsic",
+          "source": {
+            "bytes": [
+              3616,
+              3674
+            ],
+            "lines": [
+              91,
+              91
+            ],
+            "sha256": "26b6a506b6f152085d56533a6b64955c32284ba8aa2ff49108749464f3f87d3d",
+            "kind": "CallExpression"
+          },
+          "controls": [],
+          "callee": "Array.from",
+          "obligation": "standard Array.from and iterator/callback/evaluation semantics",
+          "callback": "finish/<callback>@3647"
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              3627,
+              3636
+            ],
+            "lines": [
+              91,
+              91
+            ],
+            "sha256": "f0fb2b51d1b0df70b735a5c1ed36fce213af79a7ef1da3a626aa053e7eeb11a6",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "held",
+          "path": [
+            "held"
+          ],
+          "role": "aggregate-handle"
+        },
+        {
+          "kind": "aggregate-iterator",
+          "source": {
+            "bytes": [
+              3627,
+              3645
+            ],
+            "lines": [
+              91,
+              91
+            ],
+            "sha256": "c92b229b79dc4a6cf864711360dea57952cd36817ba5d00015caac31b746d05d",
+            "kind": "CallExpression"
+          },
+          "controls": [],
+          "callee": "this.held.values",
+          "field": "held",
+          "path": [
+            "held",
+            "values"
+          ],
+          "obligation": "standard builtin, alias/ownership, no replacement or reentrant overrides"
+        }
+      ],
+      "closure_captures": [],
+      "known_may": {
+        "reads": [
+          "held",
+          "last",
+          "limitMs",
+          "notes",
+          "pedal",
+          "startedAt"
+        ],
+        "writes": [
+          "last"
+        ],
+        "authority": "conditional source occurrence/call closure, not complete effect proof"
+      }
+    },
+    "keys/finish@2705": {
+      "kind": "ArrowFunction",
+      "source": {
+        "bytes": [
+          2705,
+          2869
+        ],
+        "lines": [
+          65,
+          70
+        ],
+        "sha256": "4518f981ac5ea0dd4ef5a5a0224f2ebfd9f39a63bc965d7865756452cfdc18b8",
+        "kind": "ArrowFunction"
+      },
+      "private_ts": false,
+      "parameters": [
+        {
+          "name": "key",
+          "type": "number"
+        }
+      ],
+      "direct": [
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              2743,
+              2752
+            ],
+            "lines": [
+              66,
+              66
+            ],
+            "sha256": "f0fb2b51d1b0df70b735a5c1ed36fce213af79a7ef1da3a626aa053e7eeb11a6",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "held",
+          "path": [
+            "held"
+          ],
+          "role": "aggregate-handle"
+        },
+        {
+          "kind": "aggregate-read",
+          "source": {
+            "bytes": [
+              2743,
+              2761
+            ],
+            "lines": [
+              66,
+              66
+            ],
+            "sha256": "7788b8e467e43558a810fa115724b7581e4f2b461bddd6954d8be747fda30c8c",
+            "kind": "CallExpression"
+          },
+          "controls": [],
+          "callee": "this.held.get",
+          "field": "held",
+          "path": [
+            "held",
+            "get"
+          ],
+          "obligation": "standard builtin, alias/ownership, no replacement or reentrant overrides"
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              2794,
+              2804
+            ],
+            "lines": [
+              68,
+              68
+            ],
+            "sha256": "5c73e4b572cafec8409d7fe0998e9cfcb29a24642df650e257a293d4961cc6b9",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "notes",
+          "path": [
+            "notes"
+          ],
+          "role": "aggregate-handle"
+        },
+        {
+          "kind": "aggregate-write",
+          "source": {
+            "bytes": [
+              2794,
+              2833
+            ],
+            "lines": [
+              68,
+              68
+            ],
+            "sha256": "856d70fbee37b74a8088d679854583cd7bd659c896cc78c913678cf091e24d75",
+            "kind": "CallExpression"
+          },
+          "controls": [],
+          "callee": "this.notes.push",
+          "field": "notes",
+          "path": [
+            "notes",
+            "push"
+          ],
+          "obligation": "standard builtin, alias/ownership, no replacement or reentrant overrides"
+        },
+        {
+          "kind": "spread-shallow",
+          "source": {
+            "bytes": [
+              2812,
+              2819
+            ],
+            "lines": [
+              68,
+              68
+            ],
+            "sha256": "a24d7dcc87d983deedf7706fb4d90d695452f753b84e3d203cc21b2407a63329",
+            "kind": "SpreadAssignment"
+          },
+          "controls": [],
+          "value": {
+            "bytes": [
+              2815,
+              2819
+            ],
+            "lines": [
+              68,
+              68
+            ],
+            "sha256": "edb465624291e4053c6c5ea4b7eb320dec773e10a57d26b95dcf0564f8e310f8",
+            "kind": "Identifier"
+          },
+          "obligation": "shallow alias/iteration/accessors under JS runtime semantics"
+        },
+        {
+          "kind": "slot-read",
+          "source": {
+            "bytes": [
+              2841,
+              2850
+            ],
+            "lines": [
+              69,
+              69
+            ],
+            "sha256": "f0fb2b51d1b0df70b735a5c1ed36fce213af79a7ef1da3a626aa053e7eeb11a6",
+            "kind": "PropertyAccessExpression"
+          },
+          "controls": [],
+          "field": "held",
+          "path": [
+            "held"
+          ],
+          "role": "aggregate-handle"
+        },
+        {
+          "kind": "aggregate-write",
+          "source": {
+            "bytes": [
+              2841,
+              2862
+            ],
+            "lines": [
+              69,
+              69
+            ],
+            "sha256": "ee3abf84bd1ddad1182f5ed9ffefde2a9450a05b650a1503a13c690657447221",
+            "kind": "CallExpression"
+          },
+          "controls": [],
+          "callee": "this.held.delete",
+          "field": "held",
+          "path": [
+            "held",
+            "delete"
+          ],
+          "obligation": "standard builtin, alias/ownership, no replacement or reentrant overrides"
+        }
+      ],
+      "closure_captures": [
+        {
+          "name": "this",
+          "owner": "keys",
+          "binding": {
+            "bytes": [
+              2390,
+              3254
+            ],
+            "lines": [
+              58,
+              80
+            ],
+            "sha256": "81e87d35357242df9a84416f8757f8a32f44e2afd29f038e760e9be01107bb1b",
+            "kind": "MethodDeclaration"
+          }
+        },
+        {
+          "name": "time",
+          "owner": "keys",
+          "binding": {
+            "bytes": [
+              2656,
+              2684
+            ],
+            "lines": [
+              64,
+              64
+            ],
+            "sha256": "ebc83d5e5d7447b90c74950485da354f10adbb309348ccbe4881e513fad383da",
+            "kind": "VariableDeclaration"
+          }
+        }
+      ],
+      "known_may": {
+        "reads": [
+          "held",
+          "notes"
+        ],
+        "writes": [
+          "held",
+          "notes"
+        ],
+        "authority": "conditional source occurrence/call closure, not complete effect proof"
+      }
+    },
+    "finish/<callback>@3647": {
+      "kind": "ArrowFunction",
+      "source": {
+        "bytes": [
+          3647,
+          3673
+        ],
+        "lines": [
+          91,
+          91
+        ],
+        "sha256": "aa808a3060834aafbe3fe5bace262ae15a02e648002cc562a28e9edb18e89b78",
+        "kind": "ArrowFunction"
+      },
+      "private_ts": false,
+      "parameters": [
+        {
+          "name": "note",
+          "type": null
+        }
+      ],
+      "direct": [
+        {
+          "kind": "spread-shallow",
+          "source": {
+            "bytes": [
+              3658,
+              3665
+            ],
+            "lines": [
+              91,
+              91
+            ],
+            "sha256": "a24d7dcc87d983deedf7706fb4d90d695452f753b84e3d203cc21b2407a63329",
+            "kind": "SpreadAssignment"
+          },
+          "controls": [],
+          "value": {
+            "bytes": [
+              3661,
+              3665
+            ],
+            "lines": [
+              91,
+              91
+            ],
+            "sha256": "edb465624291e4053c6c5ea4b7eb320dec773e10a57d26b95dcf0564f8e310f8",
+            "kind": "Identifier"
+          },
+          "obligation": "shallow alias/iteration/accessors under JS runtime semantics"
+        }
+      ],
+      "closure_captures": [],
+      "known_may": {
+        "reads": [],
+        "writes": [],
+        "authority": "conditional source occurrence/call closure, not complete effect proof"
+      }
+    }
+  },
+  "state_candidates": {
+    "startedAt": {
+      "name": "startedAt",
+      "origin": "field-declaration",
+      "type_syntax": "number | undefined",
+      "storage_candidate_kind": "number | undefined",
+      "readonly": false,
+      "private_ts": false,
+      "initializer": null,
+      "source": {
+        "bytes": [
+          1762,
+          1792
+        ],
+        "lines": [
+          41,
+          41
+        ],
+        "sha256": "dbb32631c575bf005a00db1795c62300d106ae6cd1511ca7837132eed89dc3f9",
+        "kind": "PropertyDeclaration"
+      },
+      "runtime_ownership": "unproved"
+    },
+    "last": {
+      "name": "last",
+      "origin": "field-declaration",
+      "type_syntax": null,
+      "storage_candidate_kind": "number-inferred-literal",
+      "readonly": false,
+      "private_ts": true,
+      "initializer": "0",
+      "source": {
+        "bytes": [
+          1795,
+          1812
+        ],
+        "lines": [
+          42,
+          42
+        ],
+        "sha256": "292d508ebd4f4b9361bc4b9c85c43c039868b66a780a3b47bcb0d991463d9d95",
+        "kind": "PropertyDeclaration"
+      },
+      "runtime_ownership": "unproved"
+    },
+    "pedalDown": {
+      "name": "pedalDown",
+      "origin": "field-declaration",
+      "type_syntax": "boolean",
+      "storage_candidate_kind": "boolean",
+      "readonly": false,
+      "private_ts": true,
+      "initializer": null,
+      "source": {
+        "bytes": [
+          1815,
+          1842
+        ],
+        "lines": [
+          43,
+          43
+        ],
+        "sha256": "816f84b5379b248d9b1beee67994158523ac82224da2c637d68092da0eb21031",
+        "kind": "PropertyDeclaration"
+      },
+      "runtime_ownership": "unproved"
+    },
+    "notes": {
+      "name": "notes",
+      "origin": "field-declaration",
+      "type_syntax": "MidiTake['notes']",
+      "storage_candidate_kind": "array-aggregate",
+      "readonly": true,
+      "private_ts": true,
+      "initializer": "[]",
+      "source": {
+        "bytes": [
+          1845,
+          1892
+        ],
+        "lines": [
+          44,
+          44
+        ],
+        "sha256": "d45cb0a5121728a0efed8a5e8af09768c33be2edda547518d7e0a127663c2e7f",
+        "kind": "PropertyDeclaration"
+      },
+      "runtime_ownership": "unproved"
+    },
+    "pedal": {
+      "name": "pedal",
+      "origin": "field-declaration",
+      "type_syntax": "MidiTake['pedal']",
+      "storage_candidate_kind": "array-aggregate",
+      "readonly": true,
+      "private_ts": true,
+      "initializer": "[]",
+      "source": {
+        "bytes": [
+          1895,
+          1942
+        ],
+        "lines": [
+          45,
+          45
+        ],
+        "sha256": "f5bd645ad910c7f2e3a2459963162bab5b1c28a43f8466ece415d46ab7b0b70c",
+        "kind": "PropertyDeclaration"
+      },
+      "runtime_ownership": "unproved"
+    },
+    "held": {
+      "name": "held",
+      "origin": "field-declaration",
+      "type_syntax": null,
+      "storage_candidate_kind": "map-aggregate",
+      "readonly": true,
+      "private_ts": true,
+      "initializer": "new Map<number, Omit<MidiPerformanceNote, 'end'>>()",
+      "source": {
+        "bytes": [
+          1945,
+          2021
+        ],
+        "lines": [
+          46,
+          46
+        ],
+        "sha256": "bf6af4b4600f79841f080fbe821a8c8f9d10d39515539294a744f285c9ad11c5",
+        "kind": "PropertyDeclaration"
+      },
+      "runtime_ownership": "unproved"
+    },
+    "limitMs": {
+      "name": "limitMs",
+      "origin": "parameter-property-implicit-write",
+      "type_syntax": "number",
+      "storage_candidate_kind": "number",
+      "readonly": true,
+      "private_ts": true,
+      "initializer": null,
+      "source": {
+        "bytes": [
+          2057,
+          2089
+        ],
+        "lines": [
+          48,
+          48
+        ],
+        "sha256": "32114f9249271dd7eccecb3fcb97b2f64fe127d131a1a00bb9f5db8c2b0de8bc",
+        "kind": "Parameter"
+      },
+      "runtime_ownership": "unproved"
+    }
+  },
+  "call_edges": [
+    {
+      "from": "keys",
+      "to": "position",
+      "source": {
+        "bytes": [
+          2663,
+          2684
+        ],
+        "lines": [
+          64,
+          64
+        ],
+        "sha256": "e0f1d8f2b715c716fdaa72515baf1428de0e3432be30613fc16eb97097ecc8eb",
+        "kind": "CallExpression"
+      },
+      "kind": "class-dispatch-conditional",
+      "controls": []
+    },
+    {
+      "from": "keys",
+      "to": "keys/finish@2705",
+      "source": {
+        "bytes": [
+          2996,
+          3007
+        ],
+        "lines": [
+          72,
+          72
+        ],
+        "sha256": "853a000880fb249b8a8a2e49b67e8f907bc19a8b1d403d9a1480709c63ff097f",
+        "kind": "CallExpression"
+      },
+      "kind": "lexical-symbol-resolved",
+      "controls": [
+        {
+          "kind": "if-true",
+          "condition": {
+            "bytes": [
+              2879,
+              2904
+            ],
+            "lines": [
+              71,
+              71
+            ],
+            "sha256": "5fcb6eff9f8dbebd79230c9ed139a709eec0d65e34416f602d97a216ca45fb5d",
+            "kind": "BinaryExpression"
+          }
+        },
+        {
+          "kind": "for-of-body",
+          "iterable": {
+            "bytes": [
+              2932,
+              2948
+            ],
+            "lines": [
+              72,
+              72
+            ],
+            "sha256": "84fe381530500ce60f2ddc2b6fa1dee4c74479c91306d4d6be76a1dddee2ef4a",
+            "kind": "CallExpression"
+          }
+        },
+        {
+          "kind": "if-true",
+          "condition": {
+            "bytes": [
+              2954,
+              2994
+            ],
+            "lines": [
+              72,
+              72
+            ],
+            "sha256": "45cf5bbfb50e921a9e2d7c6174f8bb27ace5417c74616d77bf0b30c9bbbff7a0",
+            "kind": "BinaryExpression"
+          }
+        }
+      ]
+    },
+    {
+      "from": "keys",
+      "to": "keys/finish@2705",
+      "source": {
+        "bytes": [
+          3086,
+          3097
+        ],
+        "lines": [
+          76,
+          76
+        ],
+        "sha256": "853a000880fb249b8a8a2e49b67e8f907bc19a8b1d403d9a1480709c63ff097f",
+        "kind": "CallExpression"
+      },
+      "kind": "lexical-symbol-resolved",
+      "controls": []
+    },
+    {
+      "from": "sustain",
+      "to": "position",
+      "source": {
+        "bytes": [
+          3429,
+          3450
+        ],
+        "lines": [
+          85,
+          85
+        ],
+        "sha256": "e0f1d8f2b715c716fdaa72515baf1428de0e3432be30613fc16eb97097ecc8eb",
+        "kind": "CallExpression"
+      },
+      "kind": "class-dispatch-conditional",
+      "controls": [
+        {
+          "kind": "if-true",
+          "condition": {
+            "bytes": [
+              3375,
+              3403
+            ],
+            "lines": [
+              85,
+              85
+            ],
+            "sha256": "f7af6fd2da1b5bd22b90476f7e7604be8c9ee00fd920b69c88fcd200f3f39924",
+            "kind": "BinaryExpression"
+          }
+        }
+      ]
+    },
+    {
+      "from": "finish",
+      "to": "position",
+      "source": {
+        "bytes": [
+          3519,
+          3540
+        ],
+        "lines": [
+          89,
+          89
+        ],
+        "sha256": "e0f1d8f2b715c716fdaa72515baf1428de0e3432be30613fc16eb97097ecc8eb",
+        "kind": "CallExpression"
+      },
+      "kind": "class-dispatch-conditional",
+      "controls": []
+    },
+    {
+      "from": "finish",
+      "to": "finish/<callback>@3647",
+      "source": {
+        "bytes": [
+          3616,
+          3674
+        ],
+        "lines": [
+          91,
+          91
+        ],
+        "sha256": "26b6a506b6f152085d56533a6b64955c32284ba8aa2ff49108749464f3f87d3d",
+        "kind": "CallExpression"
+      },
+      "kind": "callback-conditional",
+      "controls": []
+    }
+  ],
+  "unresolved_calls": [],
+  "scalar_bil": {
+    "format": "SBS.OwnedScalar.BIL.1",
+    "method": "position",
+    "source": {
+      "bytes": [
+        2192,
+        2386
+      ],
+      "lines": [
+        52,
+        56
+      ],
+      "sha256": "8ca7f2bcfe7c0a369f05b357fbbb5dec4eef43693b6e7ea499324d626d1cd3d2",
+      "kind": "MethodDeclaration"
+    },
+    "args": [
+      "timeMs"
+    ],
+    "assumptions": [
+      "ordinary exact supplied JS integers; option undefined independent",
+      "actual receiver and standard globals Math.min/max unmodified; no accessor override, proxy or arbitrary external mutation during method",
+      "no claim JS numbers beyond admitted finite integer box"
+    ],
+    "program": [
+      {
+        "op": "if",
+        "cond": [
+          "eq",
+          [
+            "state",
+            "startedAt"
+          ],
+          [
+            "undefined"
+          ]
+        ],
+        "then": [
+          {
+            "op": "return",
+            "value": [
+              "int",
+              0
+            ],
+            "source": {
+              "bytes": [
+                2265,
+                2274
+              ],
+              "lines": [
+                53,
+                53
+              ],
+              "sha256": "6be2e46a3d0765fd4d08def164c35b75afcc481db6fd11cc5118c4e2c20b634d",
+              "kind": "ReturnStatement"
+            }
+          }
+        ],
+        "source": {
+          "bytes": [
+            2231,
+            2274
+          ],
+          "lines": [
+            53,
+            53
+          ],
+          "sha256": "77709cb19461866ea6907eac0a7cff26786ce236cc8e9564f49490b8314821ff",
+          "kind": "IfStatement"
+        }
+      },
+      {
+        "op": "assign",
+        "field": "last",
+        "value": [
+          "min",
+          [
+            "state",
+            "limitMs"
+          ],
+          [
+            "max",
+            [
+              "state",
+              "last"
+            ],
+            [
+              "sub",
+              [
+                "arg",
+                "timeMs"
+              ],
+              [
+                "state",
+                "startedAt"
+              ]
+            ]
+          ]
+        ],
+        "source": {
+          "bytes": [
+            2279,
+            2360
+          ],
+          "lines": [
+            54,
+            54
+          ],
+          "sha256": "0720f4712e416a58e786d2127b90c41ef29ecab0aa5b0ff6bef3aea668bec3d2",
+          "kind": "ExpressionStatement"
+        }
+      },
+      {
+        "op": "return",
+        "value": [
+          "state",
+          "last"
+        ],
+        "source": {
+          "bytes": [
+            2365,
+            2382
+          ],
+          "lines": [
+            55,
+            55
+          ],
+          "sha256": "d5f0006eca50507ebf60b7530dbe230d01f0b883ea6a80da3c31ae483f3c9d99",
+          "kind": "ReturnStatement"
+        }
+      }
+    ]
+  },
+  "unsupported": {
+    "keys": "UNKNOWN: typed integer premise",
+    "sustain": "UNKNOWN: typed integer premise",
+    "finish": "UNKNOWN: unsupported statement FirstStatement",
+    "noteCount": "UNKNOWN: supported method only",
+    "computed_target": "UNKNOWN: unsupported target/alias/computed write",
+    "shadowed_accessor": "UNKNOWN: unsupported expression CallExpression",
+    "shadowed_math_parameter": "UNKNOWN: unsupported expression CallExpression",
+    "impure_callback": "UNKNOWN: unsupported expression CallExpression"
+  },
+  "mutation_inventory_controls": {
+    "computed_assignment_marks_unknown": true,
+    "increment_records_slot_read_write": true,
+    "alias_indirect_call_explicit_unknown": true,
+    "alias_unknown_note": "read of alias handle observed, arbitrary alias mutation is not silently frame"
+  },
+  "caller_cut_inventory": {
+    "finish": {
+      "line": 74,
+      "sha256": "a829448eaf703c6a3987e39a26c816bfe4fe72380f744a6d056dfa16beb54eb8",
+      "occurrence": [
+        {
+          "kind": "call",
+          "callee": "clearTimeout",
+          "optional": false,
+          "text": "clearTimeout(stopTimeout.current)",
+          "start": 75
+        },
+        {
+          "kind": "call",
+          "callee": "clearTimeout",
+          "optional": false,
+          "text": "clearTimeout(takeTimeout.current)",
+          "start": 76
+        },
+        {
+          "kind": "call",
+          "callee": "capture.current?.finish",
+          "optional": true,
+          "text": "capture.current?.finish(timeMs)",
+          "start": 77
+        },
+        {
+          "kind": "write-candidate",
+          "target": "capture.current",
+          "text": "capture.current = null",
+          "start": 78
+        },
+        {
+          "kind": "call",
+          "callee": "setPhase",
+          "optional": false,
+          "text": "setPhase('idle')",
+          "start": 79
+        },
+        {
+          "kind": "call",
+          "callee": "setTake",
+          "optional": false,
+          "text": "setTake(result)",
+          "start": 80
+        },
+        {
+          "kind": "call",
+          "callee": "setNotice",
+          "optional": false,
+          "text": "setNotice(t('这次没有录到音符'))",
+          "start": 82
+        },
+        {
+          "kind": "call",
+          "callee": "t",
+          "optional": false,
+          "text": "t('这次没有录到音符')",
+          "start": 82
+        },
+        {
+          "kind": "call",
+          "callee": "onProtect",
+          "optional": false,
+          "text": "onProtect(false)",
+          "start": 83
+        }
+      ]
+    },
+    "receive": {
+      "line": 115,
+      "sha256": "31c95293dc80a6fc8f7c9666a952ce962516f9b06daac0d783c045ffbe81274d",
+      "occurrence": [
+        {
+          "kind": "call",
+          "callee": "interrupted",
+          "optional": false,
+          "text": "interrupted(input)",
+          "start": 117
+        },
+        {
+          "kind": "call",
+          "callee": "finish",
+          "optional": false,
+          "text": "finish(event.timeMs)",
+          "start": 118
+        },
+        {
+          "kind": "write-candidate",
+          "target": "input.lastTime",
+          "text": "input.lastTime = Math.max(input.lastTime, event.timeMs)",
+          "start": 119
+        },
+        {
+          "kind": "call",
+          "callee": "Math.max",
+          "optional": false,
+          "text": "Math.max(input.lastTime, event.timeMs)",
+          "start": 119
+        },
+        {
+          "kind": "call",
+          "callee": "midiAction",
+          "optional": false,
+          "text": "midiAction(event)",
+          "start": 120
+        },
+        {
+          "kind": "call",
+          "callee": "input.pedals.add",
+          "optional": false,
+          "text": "input.pedals.add(action.channel)",
+          "start": 123
+        },
+        {
+          "kind": "call",
+          "callee": "input.pedals.delete",
+          "optional": false,
+          "text": "input.pedals.delete(action.channel)",
+          "start": 124
+        },
+        {
+          "kind": "call",
+          "callee": "input.monitor?.sustain",
+          "optional": true,
+          "text": "input.monitor?.sustain(down)",
+          "start": 126
+        },
+        {
+          "kind": "call",
+          "callee": "capture.current?.sustain",
+          "optional": true,
+          "text": "capture.current?.sustain(down, event.timeMs)",
+          "start": 127
+        },
+        {
+          "kind": "call",
+          "callee": "setPedal",
+          "optional": false,
+          "text": "setPedal(down)",
+          "start": 128
+        },
+        {
+          "kind": "call",
+          "callee": "recording.keys",
+          "optional": false,
+          "text": "recording.keys(action, event.timeMs)",
+          "start": 134
+        },
+        {
+          "kind": "call",
+          "callee": "setPhase",
+          "optional": false,
+          "text": "setPhase('recording')",
+          "start": 136
+        },
+        {
+          "kind": "write-candidate",
+          "target": "takeTimeout.current",
+          "text": "takeTimeout.current = setTimeout(() => {\n          if (capture.current !== recording) return;\n          finish(end);\n          setNotice(t('",
+          "start": 138
+        },
+        {
+          "kind": "call",
+          "callee": "setTimeout",
+          "optional": false,
+          "text": "setTimeout(() => {\n          if (capture.current !== recording) return;\n          finish(end);\n          setNotice(t('录音已到达乐谱的小节上限'));\n     ",
+          "start": 138
+        },
+        {
+          "kind": "call",
+          "callee": "finish",
+          "optional": false,
+          "text": "finish(end)",
+          "start": 140
+        },
+        {
+          "kind": "call",
+          "callee": "setNotice",
+          "optional": false,
+          "text": "setNotice(t('录音已到达乐谱的小节上限'))",
+          "start": 141
+        },
+        {
+          "kind": "call",
+          "callee": "t",
+          "optional": false,
+          "text": "t('录音已到达乐谱的小节上限')",
+          "start": 141
+        },
+        {
+          "kind": "call",
+          "callee": "input.monitor?.keys",
+          "optional": true,
+          "text": "input.monitor?.keys(action)",
+          "start": 145
+        },
+        {
+          "kind": "call",
+          "callee": "setNotice",
+          "optional": false,
+          "text": "setNotice(t('钢琴返听暂时不可用（{detail}）', { detail: detail(error) }))",
+          "start": 146
+        },
+        {
+          "kind": "call",
+          "callee": "t",
+          "optional": false,
+          "text": "t('钢琴返听暂时不可用（{detail}）', { detail: detail(error) })",
+          "start": 146
+        },
+        {
+          "kind": "call",
+          "callee": "detail",
+          "optional": false,
+          "text": "detail(error)",
+          "start": 146
+        },
+        {
+          "kind": "write-candidate",
+          "target": "lastNote.current",
+          "text": "lastNote.current = action",
+          "start": 147
+        },
+        {
+          "kind": "write-candidate",
+          "target": "frame.current",
+          "text": "frame.current = requestAnimationFrame(() => {\n      frame.current = 0;\n      setActivity({ note: lastNote.current, count: capture.current?.n",
+          "start": 148
+        },
+        {
+          "kind": "call",
+          "callee": "requestAnimationFrame",
+          "optional": false,
+          "text": "requestAnimationFrame(() => {\n      frame.current = 0;\n      setActivity({ note: lastNote.current, count: capture.current?.noteCount ?? 0 })",
+          "start": 148
+        },
+        {
+          "kind": "write-candidate",
+          "target": "frame.current",
+          "text": "frame.current = 0",
+          "start": 149
+        },
+        {
+          "kind": "call",
+          "callee": "setActivity",
+          "optional": false,
+          "text": "setActivity({ note: lastNote.current, count: capture.current?.noteCount ?? 0 })",
+          "start": 150
+        }
+      ]
+    },
+    "arm": {
+      "line": 183,
+      "sha256": "dd2881e49c8753a418aca61576082e566be98f2bdc3b82b25bc4f9c1df2a7b9f",
+      "occurrence": [
+        {
+          "kind": "write-candidate",
+          "target": "capture.current",
+          "text": "capture.current = new MidiCapture(input.pedals.size > 0, target.limitMs)",
+          "start": 186
+        },
+        {
+          "kind": "call",
+          "callee": "setPhase",
+          "optional": false,
+          "text": "setPhase('armed')",
+          "start": 187
+        },
+        {
+          "kind": "call",
+          "callee": "setNotice",
+          "optional": false,
+          "text": "setNotice('')",
+          "start": 188
+        },
+        {
+          "kind": "call",
+          "callee": "setActivity",
+          "optional": false,
+          "text": "setActivity({ note: lastNote.current, count: 0 })",
+          "start": 189
+        },
+        {
+          "kind": "call",
+          "callee": "onProtect",
+          "optional": false,
+          "text": "onProtect(true)",
+          "start": 190
+        }
+      ]
+    },
+    "stop": {
+      "line": 193,
+      "sha256": "6c3a9ecddae902094b14e91ce59f945eb1a6a4ce8e13d6d8719294c58cf856ea",
+      "occurrence": [
+        {
+          "kind": "call",
+          "callee": "setPhase",
+          "optional": false,
+          "text": "setPhase('stopping')",
+          "start": 196
+        },
+        {
+          "kind": "write-candidate",
+          "target": "stopTimeout.current",
+          "text": "stopTimeout.current = setTimeout(() => {\n      if (connection.current === input && capture.current) interrupted(input);\n    }, 2500)",
+          "start": 197
+        },
+        {
+          "kind": "call",
+          "callee": "setTimeout",
+          "optional": false,
+          "text": "setTimeout(() => {\n      if (connection.current === input && capture.current) interrupted(input);\n    }, 2500)",
+          "start": 197
+        },
+        {
+          "kind": "call",
+          "callee": "interrupted",
+          "optional": false,
+          "text": "interrupted(input)",
+          "start": 198
+        },
+        {
+          "kind": "call",
+          "callee": "invoke",
+          "optional": false,
+          "text": "invoke('midi_mark_stop', { session: input.id })",
+          "start": 200
+        },
+        {
+          "kind": "call",
+          "callee": "interrupted",
+          "optional": false,
+          "text": "interrupted(input)",
+          "start": 201
+        }
+      ]
+    }
+  },
+  "native_source_sha256": "9510c2329f199cc129b383a956b0556ddbff3f2615055934b458e4e25ad9cc21",
+  "isolated_js_sha256": "a18eaa30c3988113ed9f335d67c0edcf7aa3f4642334da1af357134d96797dce",
+  "native_rows": [
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 3
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 4
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 5
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 0,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 0,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 0,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 3
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 0,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 4
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 0,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 5
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 0,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 1,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 1,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 1,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 3
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 1,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 4
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 1,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 5
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 1,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 2,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 2,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 2,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 3
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 2,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 4
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 2,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 0,
+        "timeMs": 5
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 2,
+        "limitMs": 0,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 3
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 4
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 5
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 3
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 4
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 5
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 0,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 1
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 2
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 3
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 4
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 5
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 0
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 1
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 2
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 3
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 4
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 5
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 1,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 1,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 2
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 3
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 4
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 5
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 0
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 1
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 2
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 3
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 4
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 5
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 2,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 2,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 2,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 3
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 4
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 1,
+        "timeMs": 5
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 0
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 1
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 2
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 3
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 4
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 1,
+        "timeMs": 5
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 1,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 3
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 4
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 5
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 3
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 4
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 5
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 2,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 2,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 2,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 3
+      },
+      "return": 0,
+      "post": {
+        "last": 2,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 4
+      },
+      "return": 0,
+      "post": {
+        "last": 2,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 5
+      },
+      "return": 0,
+      "post": {
+        "last": 2,
+        "startedAt": null,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 1
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 2
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 3
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 4
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 5
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 0
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 1
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 2
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 3
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 4
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 5
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 0
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 1
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 2
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 3
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 4
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 5
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 2
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 3
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 4
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 5
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 0
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 1
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 2
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 3
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 4
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 5
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 0
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 1
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 2
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 3
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 4
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 5
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 3
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 4
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 2,
+        "timeMs": 5
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 0
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 1
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 2
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 3
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 4
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 2,
+        "timeMs": 5
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 0
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 1
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 2
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 3
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 4
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 2,
+        "limitMs": 2,
+        "timeMs": 5
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 2,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 0,
+      "post": {
+        "last": 1,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 2,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 2,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 2,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 0,
+      "post": {
+        "last": 2,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 0,
+      "post": {
+        "last": 2,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 0,
+      "post": {
+        "last": 2,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 3,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 3,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 3,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 0,
+      "post": {
+        "last": 3,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 0,
+      "post": {
+        "last": 3,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": null,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 0,
+      "post": {
+        "last": 3,
+        "startedAt": null,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 0,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 0,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 1,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 1,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 0,
+      "post": {
+        "last": 0,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 0,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 1,
+      "post": {
+        "last": 1,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 1,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 2,
+      "post": {
+        "last": 2,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 2,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 0
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 1
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 2
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 3
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 4
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    },
+    {
+      "input": {
+        "startedAt": 2,
+        "last": 3,
+        "limitMs": 3,
+        "timeMs": 5
+      },
+      "return": 3,
+      "post": {
+        "last": 3,
+        "startedAt": 2,
+        "limitMs": 3,
+        "pedalDown": false,
+        "notes": 0,
+        "pedal": 0,
+        "held": 0
+      }
+    }
+  ],
+  "synthetic": {
+    "finish_advances_time": {
+      "before": [
+        10,
+        0
+      ],
+      "note_count_equal": 1,
+      "first_snapshot_end": 10,
+      "same_future_action_time": 105,
+      "post_note_end": [
+        10,
+        5
+      ]
+    },
+    "shallow_completed_note_alias": {
+      "direct_reference_equal": true,
+      "after_mutating_returned_synthetic_item": 7,
+      "scope": "direct isolated caller mutation not authorized app behavior or current production reachability"
+    }
+  },
+  "limitations": [
+    "occurrence inventory not CFG-complete semantics",
+    "no alias analysis for arbitrary JS",
+    "no React, timer, external calls, audio or MIDI device runtime",
+    "private/readonly TS erased and not ownership evidence"
+  ]
+}
