@@ -45,7 +45,7 @@ def documents(path, limit=32_768):
 
 def main():
     parser = Parser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--source", required=True, help="local OCR worker .py file or -")
+    parser.add_argument("--source", required=True, help="reviewed source file or - (adapter selected by the contract)")
     parser.add_argument("--request", required=True, help="sbs.evaluate/1 JSON")
     parser.add_argument("--budget", type=int, default=0, help="maximum exact point refinements per evaluation (0..16)")
     parser.add_argument("--before-source", help="optional earlier source, independently qualified")
@@ -59,11 +59,11 @@ def main():
     from feedback.flow import evaluate
     from feedback.runtime import canonical
 
-    raw = read(args.source, 32_768)
+    raw = read(args.source, 131_072)
     req = documents(args.request)
     before = None
     if args.before_source is not None or args.before_request is not None:
-        before = (raw if args.before_source is None else read(args.before_source, 32_768),
+        before = (raw if args.before_source is None else read(args.before_source, 131_072),
                   req if args.before_request is None else documents(args.before_request))
     expected = None if args.check is None else documents(args.check, 16_777_216)
     result = evaluate(raw, req, args.budget, before)

@@ -68,7 +68,14 @@ D0/R0/scope-exit-unknown → D0/R1/construct-fail → D0/R1/construct-fail
 
 ## 5　如何复验
 
-在 SBS 根目录运行。归档使用 CPython 3.14.2，只需要标准库。离线脚本从受控变体反向移动唯一一处赋值，核对还原后的完整字节摘要。第二条命令可用同机源码复核。
+本期原始归档绑定提交 `ac25ad9` 和 CPython 3.14.2。第二十五期将同一入口移到共享内核，原证据保持不变。当前版本请用下面的命令重签并核对八组观测与判定，再运行专项测试。
+
+```sh
+python3 -I -S -B experiments/portable/ocr.py --check experiments/portable/ocr-seal.json
+python3 -B -m unittest discover -s test/feedback -v
+```
+
+若核对旧回执的精确内容，以下命令适用于 `ac25ad9` 的独立检出目录。离线脚本从受控变体反向移动唯一一处赋值，核对还原后的完整字节摘要。第二条命令可用同机源码复核。
 
 ```sh
 python3 -I -S -B experiments/feedback/replay.py --check experiments/feedback/evidence.json

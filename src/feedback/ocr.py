@@ -14,7 +14,46 @@ import tokenize
 from types import SimpleNamespace
 import unicodedata
 
-from .runtime import PINS, adapter, canonical, cli, digest, fixtures, sha
+from .ports import Cut
+from .runtime import BASE, canonical, checked, digest, files, sha
+
+
+PY = BASE / "py"
+
+
+def dependencies():
+    return {**files("src/feedback/ocr.py"), "frontend": checked(PY, "MANIFEST.sha256",
+            "eb00f2bebec86db3b9a2b9f5f96bbf9d0a31a31ffbb85a3cc48250a7eee79610",
+            ["adapter.py", "lifecycle-frontend.py", "fixtures.py", "verify.py", "cli.py"])}
+
+
+PINS = dependencies()
+sys.path.insert(0, str(PY))
+try:
+    import adapter
+    import fixtures
+finally:
+    sys.path.pop(0)
+
+
+def cli(request):
+    launcher = ("import runpy,sys; sys.path.insert(0,sys.argv[1]);"
+                "runpy.run_path(sys.argv[1]+'/cli.py',run_name='__main__')")
+    if dependencies() != PINS:
+        raise ValueError("DEPENDENCY_DRIFT")
+    completed = subprocess.run(
+        [sys.executable, "-I", "-S", "-B", "-c", launcher, str(PY)],
+        input=canonical(request).encode(), capture_output=True, timeout=8, check=True)
+    return json.loads(completed.stdout)
+
+
+@contextlib.contextmanager
+def admit(raw):
+    _need(len(raw) <= 32_768, "OCR_SOURCE_BYTES")
+    q = qualify(raw)
+    yield Cut(q["ir"], q["sourceReceipt"], dict.fromkeys(_MANIFEST["globals"]), q["actions"],
+              _MANIFEST["scope"], (_MISSING,), lambda s, a: base_step(q, s, a),
+              lambda s, a, partial: acquire(q, s, a, partial))
 
 
 _ENTRY = "_load_engine"

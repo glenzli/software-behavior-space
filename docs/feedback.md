@@ -2,6 +2,8 @@
 
 [第二十四期实测](../experiments/feedback/REPORT.md) · [入口](../scripts/evaluate.py) · [约束样例](../experiments/feedback/example-return-identity.json)
 
+本文说明 Python OCR 作用域。当前入口还支持[TypeScript 异步回调](portable.md)，两种适配器共用下述距离和局部补证规则。
+
 ## 从一个部分定义的动作开始
 
 调用可能已经写过状态，随后遇到尚未核实的外部操作。把这样的调用粗略记成“失败且回到原点”，会制造一条不存在的重试路径。SBS 在最后有证据的位置停下，保留写入、已发生的外部事件和缺证据的调用位置。

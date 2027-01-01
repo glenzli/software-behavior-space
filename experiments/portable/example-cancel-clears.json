@@ -1,0 +1,15 @@
+{
+  "format": "sbs.evaluate/1",
+  "environment": "isolated-promote/1",
+  "unit": "action",
+  "initial": ["state_0"],
+  "H": 3,
+  "role": "an aborted job that held a slot must release its slot",
+  "actions": ["start-A", "finish-A", "abort-A", "start-B", "finish-B", "abort-B"],
+  "forbidden": [
+    "and",
+    ["eq", ["read", "params", "op"], ["lit", "abort"]],
+    ["contains", ["read", "before", "held"], ["read", "params", "job"]],
+    ["contains", ["read", "afterPrefix", "held"], ["read", "params", "job"]]
+  ]
+}

@@ -47,7 +47,7 @@ def _shape(expr):
         _need(len(args) == 1, "lit takes one argument")
         _json(args[0])
         return "bool" if type(args[0]) is bool else "value"
-    if op in ("eq", "ne"):
+    if op in ("eq", "ne", "contains"):
         _need(len(args) == 2, f"{op} takes two arguments")
         for arg in args:
             _shape(arg)
@@ -61,6 +61,9 @@ def _shape(expr):
         _need(all(type(part) is str or type(part) is int and part >= 0 for part in args[1:]),
               "monitor path requires string keys or nonnegative integer indices")
         return "dynamic"
+    if op == "not":
+        _need(len(args) == 1 and _shape(args[0]) != "value", "not requires one predicate")
+        return "bool"
     if op == "and":
         _need(bool(args), "and requires at least one predicate")
         for arg in args:
@@ -103,12 +106,20 @@ def _evaluate(expr, env):
             else:
                 raise _Unresolved("missing or unqualified monitor read")
         return value
+    if op == "not":
+        return not _boolean(_evaluate(args[0], env))
     if op == "and":
         for arg in args:
             if not _boolean(_evaluate(arg, env)):
                 return False
         return True
-    same = canonical(_evaluate(args[0], env)) == canonical(_evaluate(args[1], env))
+    left, right = (_evaluate(arg, env) for arg in args)
+    if op == "contains":
+        if type(left) is not list:
+            raise _Unresolved("membership requires an observed array")
+        wanted = canonical(right)
+        return any(canonical(value) == wanted for value in left)
+    same = canonical(left) == canonical(right)
     return same if op == "eq" else not same
 
 
@@ -163,10 +174,10 @@ def _relation_tables(relation):
     return states, actions, rows
 
 
-def _requirement(requirement):
+def validate_request(requirement):
     _need(type(requirement) is dict and set(requirement) == _REQUIREMENT, "unexpected or missing requirement fields")
     _need(requirement["format"] == "sbs.evaluate/1" and requirement["unit"] == "action"
-          and requirement["environment"] == "isolated-ocr/1" and _string(requirement["role"]),
+          and _string(requirement["environment"]) and _string(requirement["role"]) and len(requirement["role"]) <= 256,
           "unsupported requirement scope or role")
     horizon = requirement["H"]
     _need(type(horizon) is int and 0 <= horizon <= _MAX_H, "H must be an integer between 0 and 100")
@@ -262,8 +273,9 @@ def _frontier(edges, rows, initial, horizon):
 
 
 def solve(relation: dict, requirement: dict) -> dict:
-    initial, selected = _requirement(requirement)
+    initial, selected = validate_request(requirement)
     states, actions, rows = _relation_tables(relation)
+    _need(relation.get("environment") == requirement["environment"], "unqualified environment")
     _need(set(initial) <= states.keys() and set(selected) <= actions.keys(), "requirement selects an unadmitted state or action")
     semantic = digest(relation)
     obligation = digest({key: value for key, value in requirement.items() if key != "H"})

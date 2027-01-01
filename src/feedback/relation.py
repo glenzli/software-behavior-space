@@ -3,8 +3,9 @@ from .runtime import canonical, digest
 
 
 class Relation:
-    def __init__(self, source_ref, initial, actions, step):
+    def __init__(self, source_ref, initial, actions, step, *, environment):
         self.source_ref = source_ref
+        self.environment = environment
         self.actions = {a["id"]: a for a in actions}
         self.step = step
         self.states = []
@@ -51,7 +52,7 @@ class Relation:
 
     def snapshot(self):
         return {"format": "sbs.semantic-receipt/1", "kind": "STEP_RELATION",
-                "sourceReceiptDigest": self.source_ref, "states": list(self.states),
+                "sourceReceiptDigest": self.source_ref, "environment": self.environment, "states": list(self.states),
                 "actions": list(self.actions.values()), "rows": list(self.edges.values())}
 
     def target(self, result, horizon, available):

@@ -176,6 +176,12 @@
 
 ## 需求驱动的局部补证
 
-- [第二十四期入口](scripts/evaluate.py)接收源码与独立的约束，由[编排](src/feedback/flow.py)划分重新取证和复用范围。[依赖核对](src/feedback/runtime.py)固定已有前端及 Theory26 规则，[OCR 适配器](src/feedback/ocr.py)管理可执行范围、执行隔离和外部观测。
+- [第二十四期入口](scripts/evaluate.py)接收源码与独立的约束，由[编排](src/feedback/flow.py)划分重新取证和复用范围。[依赖核对](src/feedback/runtime.py)固定 Theory26 规则，[OCR 适配器](src/feedback/ocr.py)管理 Python 前端、可执行范围、执行隔离和外部观测。
 - [关系表](src/feedback/relation.py)按完整前态与动作补一条转换，展开新可达状态。[监视器和双距离核验](src/feedback/solve.py)计算保证步数和未决点，[依赖图](src/feedback/ledger.py)记录每次保留与撤回。[数学条件](docs/feedback.md)列出结论需要的覆盖和重复性假设。
 - [离线复验](experiments/feedback/replay.py)只通过命令行提交输入，[独立连续回放](test/feedback/test_witness.py)检查失败后重试的对象身份，[依赖核对](test/feedback/test_ledger.py)重建各轮生效的证据。见[实测结果](experiments/feedback/REPORT.md)。
+
+## 跨语言运行与作用域
+
+- [入口](scripts/evaluate.py)经[适配器接口](src/feedback/ports.py)将原始源码交给对应前端。两个实现共用单步关系、监视器、双距离、预算和依赖图。[共同语义](docs/portable.md)说明状态投影、身份重命名和规格相容条件。
+- [TypeScript 前端](src/feedback/typescript/frontend.mjs)复用第二十三期的绑定、提取和切片定位。[命令解释](src/feedback/promote.py)从 IR 计算后态。[受控执行](src/feedback/typescript/native.mjs)在[独立 Node 进程](src/feedback/typescript/bridge.mjs)中核对键、原件执行次序和取消效果。
+- [跨语言验收](experiments/portable/replay.py)、[Python 证据重签](experiments/portable/ocr.py)和[专项测试](test/portable/)均有复验入口。参见[第二十五期报告](experiments/portable/REPORT.md)。

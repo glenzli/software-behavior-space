@@ -41,7 +41,7 @@ def action_table():
             rows.append({"stateId": state["id"], "actionId": aid, "environmentId": digest(action["choices"]),
                          "afterStateId": None if source == "unknown" else target["id"], "evidenceRef": None,
                          "sourceOutcome": source, "outcome": outcome, "afterPrefix": dict(target["values"]), "journal": []})
-    return {"kind": "STEP_RELATION", "sourceReceiptDigest": "a" * 64,
+    return {"kind": "STEP_RELATION", "sourceReceiptDigest": "a" * 64, "environment": "isolated-ocr/1",
             "states": states, "actions": actions, "rows": rows}
 
 
@@ -107,7 +107,8 @@ class MonitorSolveTest(unittest.TestCase):
             return {"sourceOutcome": "normal-live", "outcome": {"kind": "return", "value": {}},
                     "afterPrefix": state, "journal": []}
 
-        relation = Relation("a" * 64, {"counter": 0}, [{"id": "inspect", "params": {}, "choices": {}}], live)
+        relation = Relation("a" * 64, {"counter": 0}, [{"id": "inspect", "params": {}, "choices": {}}], live,
+                            environment="isolated-ocr/1")
         result = solve(relation.snapshot(), requirement(1, actions=["inspect"],
                        forbidden=["eq", ["read", "outcome", "value", "id"], ["lit", "requested"]]))
         self.assertEqual(result["status"], "UNKNOWN")
