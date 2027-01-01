@@ -262,3 +262,9 @@
 
 - [CLI](scripts/word_delta.py)通过[归档源产品重绑](src/word_delta/admission.py)核对 driver 的源点、时钟、必需动作、完整产品行；[局部允许位置](src/word_delta/impact.py)复用已核验的全载体稳定事实，不将安全子集当成最大稳定集合。
 - [有符号词数差](src/word_delta/count.py)核验确定性标签边、旧前缀和后缀表、变化后缀影响域；只有标签和后继全部保留才给出新增不同词数。[证书](src/word_delta/certificate.py)分开已知安全词与未知后缀的乐观上界。见[数学条件](docs/word-delta.md)、[报告](experiments/word-delta/REPORT.md)、[专项测试](test/word_delta/)。
+
+
+## 同一细关系中新观察的资格与共同最小商
+
+- [CLI](scripts/observation_family.mjs)通过[归档准入](src/observation_family/admission.mjs)与[源适配](src/observation_family/archive.py)重用已验 C++ 夹具、Storybook 源义务证据和 Vox 声明帧；分别绑定源身份、资格、作用域、细关系和基础商。[标签批次](src/observation_family/labels.py)复用现有监视器 DSL，不将缺失读数解释成 false 或 null。
+- [通用关系核验](src/observation_family/relation.mjs)检查纤维因子与区分后缀，利用原最小商与独立 checker 核验细化及等价关系交。[证书](src/observation_family/certificate.mjs)接受单独的未来观察请求，不更改源动作与启用性；见[数学条件](docs/observation-family.md)、[报告](experiments/observation-family/REPORT.md)、[专项测试](test/observation-family.test.mjs)。未决观察不会推出完整共同商，真实运行仍是 UNKNOWN。

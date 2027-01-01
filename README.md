@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第四十期 · 换一组未来观察，原来的商还能用吗](experiments/observation-family/REPORT.md)** · [观察因子与共同最小商](docs/observation-family.md) · [观察资格入口](scripts/observation_family.mjs) · [独立请求](experiments/observation-family/request.json) · [归档证书](experiments/observation-family/receipts/proof.json)
 - **[第三十九期 · 一个已核验的新边，究竟增加了多少操作词](experiments/word-delta/REPORT.md)** · [局部变化与词数差](docs/word-delta.md) · [增量词数核验入口](scripts/word_delta.py) · [归档证书](experiments/word-delta/receipts/proof.json)
 - **[第三十八期 · 哪些状态不必进入行为空间](experiments/state-erasure/REPORT.md)** · [有限域消去资格](docs/state-erasure.md) · [投影核验入口](scripts/state_erasure.mjs) · [归档证书](experiments/state-erasure/receipts/proof.json)
 - **[第三十七期 · 只修一条证据分支，最坏费用可以不涨吗](experiments/strategy-rebind/REPORT.md)** · [策略修复与分支余量](docs/strategy-rebind.md) · [局部复验入口](scripts/strategy_rebind.py) · [归档证书](experiments/strategy-rebind/receipts/proof.json)
@@ -53,6 +54,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 换一组未来观察，原来的商还能用吗
+
+在同一已获证细关系中，22 项新观察有 8 项可直接在原商读取，9 项需要细化，5 项未决。Wave 保留完整返回的 164 态商若要查询 A 的退休列表成员资格，需细化为 202 态；若观察精确列表身份和次序则需 252 态。各已知观察的最小等价关系取交，再由原 checker 核验，10 个完整共同观察组无须重新运行联合划分搜索。
+
+```sh
+node --max-old-space-size=192 scripts/observation_family.mjs --request experiments/observation-family/request.json --check experiments/observation-family/receipts/proof.json
+```
+
+[第四十期报告](experiments/observation-family/REPORT.md)区分源版本、作用域与新观察，并比较 Wave 实际串行夹具、Storybook 受控义务产品和 Vox 声明帧。缺失代次和外部事件仍是 UNKNOWN，不表示真实并发或服务获证。
 
 ## 一个已核验的新边，究竟增加了多少操作词
 

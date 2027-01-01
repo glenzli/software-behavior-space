@@ -1,0 +1,526 @@
+{
+  "format": "sbs.observation-family-request/1",
+  "cases": [
+    {
+      "case": "wave",
+      "basis": "complete",
+      "sourceRef": "7cbdf82be817ad75365eebda3651d02b8246ddfdae89e98d2c862740c2155b76",
+      "scopeRef": "d9d1cebc6c4f67a665aab6b7543fa0991d3a09da2af893625107f5b92182156c",
+      "basisRef": "9c50aed32f75c1373f7401589fb24f5901dd93f3a45a50d27895d569e111a338",
+      "observers": [
+        {
+          "id": "current-identity",
+          "kind": "state",
+          "type": "value",
+          "actions": [],
+          "expr": [
+            "read",
+            "before",
+            "current"
+          ]
+        },
+        {
+          "id": "borrowed-identity",
+          "kind": "state",
+          "type": "value",
+          "actions": [],
+          "expr": [
+            "read",
+            "before",
+            "slots"
+          ]
+        },
+        {
+          "id": "retired-identity-order",
+          "kind": "state",
+          "type": "value",
+          "actions": [],
+          "expr": [
+            "read",
+            "before",
+            "retired"
+          ]
+        },
+        {
+          "id": "retired-A-present",
+          "kind": "state",
+          "type": "predicate",
+          "actions": [],
+          "expr": [
+            "contains",
+            [
+              "read",
+              "before",
+              "retired"
+            ],
+            [
+              "lit",
+              "A"
+            ]
+          ]
+        },
+        {
+          "id": "collect-A-removed",
+          "kind": "edge",
+          "type": "predicate",
+          "actions": [
+            "collect"
+          ],
+          "expr": [
+            "and",
+            [
+              "contains",
+              [
+                "read",
+                "before",
+                "retired"
+              ],
+              [
+                "lit",
+                "A"
+              ]
+            ],
+            [
+              "not",
+              [
+                "contains",
+                [
+                  "read",
+                  "afterPrefix",
+                  "retired"
+                ],
+                [
+                  "lit",
+                  "A"
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "complete-return",
+          "kind": "edge",
+          "type": "value",
+          "actions": [
+            "acquire:0",
+            "acquire:1",
+            "collect",
+            "peek:0",
+            "peek:1",
+            "publish:A",
+            "publish:B",
+            "publish:N",
+            "release:0",
+            "release:1"
+          ],
+          "expr": [
+            "read",
+            "outcome",
+            "return"
+          ]
+        },
+        {
+          "id": "destructor-log",
+          "kind": "state",
+          "type": "value",
+          "actions": [],
+          "expr": [
+            "read",
+            "before",
+            "destructorLog"
+          ]
+        }
+      ],
+      "families": [
+        {
+          "id": "existing-readouts",
+          "observers": [
+            "current-identity",
+            "borrowed-identity",
+            "complete-return"
+          ]
+        },
+        {
+          "id": "retirement-A",
+          "observers": [
+            "retired-A-present",
+            "collect-A-removed"
+          ]
+        },
+        {
+          "id": "all-known",
+          "observers": [
+            "current-identity",
+            "borrowed-identity",
+            "retired-identity-order",
+            "retired-A-present",
+            "collect-A-removed",
+            "complete-return"
+          ]
+        },
+        {
+          "id": "with-destructor",
+          "observers": [
+            "retired-identity-order",
+            "destructor-log"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "wave",
+      "basis": "return-hidden",
+      "sourceRef": "7cbdf82be817ad75365eebda3651d02b8246ddfdae89e98d2c862740c2155b76",
+      "scopeRef": "d9d1cebc6c4f67a665aab6b7543fa0991d3a09da2af893625107f5b92182156c",
+      "basisRef": "ced2ef3835ba489972e003271260346eae7648ebe2af583f80487e09340a103c",
+      "observers": [
+        {
+          "id": "complete-return",
+          "kind": "edge",
+          "type": "value",
+          "actions": [
+            "acquire:0",
+            "acquire:1",
+            "collect",
+            "peek:0",
+            "peek:1",
+            "publish:A",
+            "publish:B",
+            "publish:N",
+            "release:0",
+            "release:1"
+          ],
+          "expr": [
+            "read",
+            "outcome",
+            "return"
+          ]
+        },
+        {
+          "id": "current-identity",
+          "kind": "state",
+          "type": "value",
+          "actions": [],
+          "expr": [
+            "read",
+            "before",
+            "current"
+          ]
+        }
+      ],
+      "families": [
+        {
+          "id": "restore-return",
+          "observers": [
+            "complete-return"
+          ]
+        },
+        {
+          "id": "return-and-current",
+          "observers": [
+            "complete-return",
+            "current-identity"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "storybook",
+      "basis": "holders",
+      "sourceRef": "b3701eaa824cd39bd7dc03bfcd736fabb73d2ad34928dab943f6fbae6b5c19fe",
+      "scopeRef": "17bf48d9e8a03bcd4d0ae0f82ec2176d4c1441c03710630e90c271b401f35c79",
+      "basisRef": "8eb7b62304810b23b21a5298aac292786af91d4eb0dd25b2686dbc60d0725ef0",
+      "observers": [
+        {
+          "id": "holder-count",
+          "kind": "state",
+          "type": "value",
+          "actions": [],
+          "expr": [
+            "read",
+            "before",
+            "count"
+          ]
+        },
+        {
+          "id": "source-outcome",
+          "kind": "edge",
+          "type": "value",
+          "actions": [
+            "abort-A",
+            "abort-B",
+            "finish-A",
+            "finish-B",
+            "start-A",
+            "start-B"
+          ],
+          "expr": [
+            "read",
+            "outcome",
+            "sourceOutcome"
+          ]
+        },
+        {
+          "id": "event-operations",
+          "kind": "edge",
+          "type": "value",
+          "actions": [
+            "abort-A",
+            "abort-B",
+            "finish-A",
+            "finish-B",
+            "start-A",
+            "start-B"
+          ],
+          "expr": [
+            "read",
+            "outcome",
+            "eventOps"
+          ]
+        },
+        {
+          "id": "event-birth-identities",
+          "kind": "edge",
+          "type": "value",
+          "actions": [
+            "abort-A",
+            "abort-B",
+            "finish-A",
+            "finish-B",
+            "start-A",
+            "start-B"
+          ],
+          "expr": [
+            "read",
+            "outcome",
+            "eventBirths"
+          ]
+        },
+        {
+          "id": "live-obligation-identity",
+          "kind": "state",
+          "type": "value",
+          "actions": [],
+          "expr": [
+            "read",
+            "before",
+            "live"
+          ]
+        },
+        {
+          "id": "first-A-birth-event",
+          "kind": "edge",
+          "type": "predicate",
+          "actions": [
+            "abort-A",
+            "abort-B",
+            "finish-A",
+            "finish-B",
+            "start-A",
+            "start-B"
+          ],
+          "expr": [
+            "contains",
+            [
+              "read",
+              "outcome",
+              "eventBirths"
+            ],
+            [
+              "lit",
+              "932f9659d81cae3ad6692e8769f902822f729348d1211ead10f7ea65e53b5af2"
+            ]
+          ]
+        },
+        {
+          "id": "external-service-status",
+          "kind": "edge",
+          "type": "value",
+          "actions": [
+            "abort-A",
+            "abort-B",
+            "finish-A",
+            "finish-B",
+            "start-A",
+            "start-B"
+          ],
+          "expr": [
+            "read",
+            "outcome",
+            "externalServiceStatus"
+          ]
+        }
+      ],
+      "families": [
+        {
+          "id": "coarse-source-and-event",
+          "observers": [
+            "holder-count",
+            "source-outcome",
+            "event-operations"
+          ]
+        },
+        {
+          "id": "birth-events",
+          "observers": [
+            "event-birth-identities",
+            "first-A-birth-event"
+          ]
+        },
+        {
+          "id": "all-known",
+          "observers": [
+            "holder-count",
+            "source-outcome",
+            "event-operations",
+            "event-birth-identities",
+            "live-obligation-identity",
+            "first-A-birth-event"
+          ]
+        },
+        {
+          "id": "external",
+          "observers": [
+            "event-birth-identities",
+            "external-service-status"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "vox",
+      "basis": "local-return",
+      "sourceRef": "01756155885ab2d81786ea5db4815de141eacb8ec4c3deeb0064fdc6674d6bcb",
+      "scopeRef": "c81a317572e89a5457c5b632afae044cf3f81016ab7c350f57c193b995cb2312",
+      "basisRef": "556a7a21deeba6e65c72c743696c067c9f06016ddbf69de23aa4ff157e957bf9",
+      "observers": [
+        {
+          "id": "local-return",
+          "kind": "edge",
+          "type": "value",
+          "actions": [
+            "receive"
+          ],
+          "expr": [
+            "read",
+            "outcome",
+            "return"
+          ]
+        },
+        {
+          "id": "matched-wire",
+          "kind": "edge",
+          "type": "predicate",
+          "actions": [
+            "receive"
+          ],
+          "expr": [
+            "eq",
+            [
+              "read",
+              "before",
+              "pendingWire"
+            ],
+            [
+              "read",
+              "outcome",
+              "messageWire"
+            ]
+          ]
+        },
+        {
+          "id": "reply-wire-identity",
+          "kind": "edge",
+          "type": "value",
+          "actions": [
+            "receive"
+          ],
+          "expr": [
+            "read",
+            "outcome",
+            "messageWire"
+          ]
+        },
+        {
+          "id": "reply-generation",
+          "kind": "edge",
+          "type": "value",
+          "actions": [
+            "receive"
+          ],
+          "expr": [
+            "read",
+            "outcome",
+            "replyGeneration"
+          ]
+        },
+        {
+          "id": "matched-generation",
+          "kind": "edge",
+          "type": "predicate",
+          "actions": [
+            "receive"
+          ],
+          "expr": [
+            "eq",
+            [
+              "read",
+              "before",
+              "pendingGen"
+            ],
+            [
+              "read",
+              "outcome",
+              "replyGeneration"
+            ]
+          ]
+        },
+        {
+          "id": "native-delivery",
+          "kind": "edge",
+          "type": "value",
+          "actions": [
+            "receive"
+          ],
+          "expr": [
+            "read",
+            "outcome",
+            "actualDelivery"
+          ]
+        }
+      ],
+      "families": [
+        {
+          "id": "local-known",
+          "observers": [
+            "local-return",
+            "matched-wire"
+          ]
+        },
+        {
+          "id": "wire-identity",
+          "observers": [
+            "reply-wire-identity",
+            "local-return",
+            "matched-wire"
+          ]
+        },
+        {
+          "id": "same-generation",
+          "observers": [
+            "local-return",
+            "matched-generation"
+          ]
+        },
+        {
+          "id": "all-with-native",
+          "observers": [
+            "reply-wire-identity",
+            "reply-generation",
+            "native-delivery"
+          ]
+        }
+      ]
+    }
+  ]
+}
