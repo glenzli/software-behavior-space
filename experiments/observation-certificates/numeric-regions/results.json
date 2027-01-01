@@ -1,0 +1,1225 @@
+{
+  "certificates": {
+    "binary64_geometry": {
+      "C64_exact": "4458563631096791/4503599627370496",
+      "M64_exact": "5764607523034235/576460752303423488",
+      "exact_rational_sum_C64_plus_M64": "576460752303423483/576460752303423488",
+      "exact_stored_sum_tolerance": "1/9007199254740992",
+      "fl_1_minus_C64": "45035996273705/4503599627370496",
+      "proof_dependencies": [
+        "binary64 nearest-even monotone arithmetic",
+        "fl(x+fl(1-x))=1 for binary64 x in [0,1]: absolute subtract error <= 2^-54, tie at lower midpoint rounds to even 1",
+        "clamp bounds ordered under machine invariant",
+        "NaN excluded from proposal; finite state and finite input arithmetic may produce infinities before clamp but no NaN for add/snap",
+        "literal M64 and C64 inequality as exact machine operations"
+      ],
+      "rounded_sum_bound": 1
+    },
+    "real_relational_invariant": {
+      "forms_order": [
+        "x",
+        "w",
+        "z",
+        "m",
+        "constant"
+      ],
+      "preconditions": {
+        "min-nonnegative": [
+          "0/1",
+          "0/1",
+          "0/1",
+          "1/1",
+          "0/1"
+        ],
+        "slack": [
+          "-1/1",
+          "-1/1",
+          "0/1",
+          "0/1",
+          "1/1"
+        ],
+        "width-min": [
+          "0/1",
+          "1/1",
+          "0/1",
+          "-1/1",
+          "0/1"
+        ],
+        "x": [
+          "1/1",
+          "0/1",
+          "0/1",
+          "0/1",
+          "0/1"
+        ]
+      },
+      "rows": {
+        "east": {
+          "clamp_nonempty_positive_combination": [
+            "width-min",
+            "slack"
+          ],
+          "forms": {
+            "lower": [
+              "1/1",
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            "post_w": [
+              "-1/1",
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            "post_x": [
+              "1/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "upper": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "1/1"
+            ]
+          },
+          "invariant_positive_combinations": [
+            [
+              "x"
+            ],
+            [
+              "clamp-low"
+            ],
+            [
+              "clamp-high"
+            ]
+          ],
+          "resize_max_redundant_real": true
+        },
+        "field-width": {
+          "clamp_nonempty_positive_combination": [
+            "width-min",
+            "slack"
+          ],
+          "forms": {
+            "lower": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            "post_w": [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            "post_x": [
+              "1/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "upper": [
+              "-1/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "1/1"
+            ]
+          },
+          "invariant_positive_combinations": [
+            [
+              "x"
+            ],
+            [
+              "clamp-low"
+            ],
+            [
+              "clamp-high"
+            ]
+          ],
+          "resize_max_redundant_real": false
+        },
+        "move-or-field-x": {
+          "clamp_nonempty_positive_combination": [
+            "x",
+            "slack"
+          ],
+          "forms": {
+            "lower": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "post_w": [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "post_x": [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            "upper": [
+              "0/1",
+              "-1/1",
+              "0/1",
+              "0/1",
+              "1/1"
+            ]
+          },
+          "invariant_positive_combinations": [
+            [
+              "clamp-low"
+            ],
+            [
+              "width-min"
+            ],
+            [
+              "clamp-high"
+            ]
+          ],
+          "resize_max_redundant_real": false
+        },
+        "west": {
+          "clamp_nonempty_positive_combination": [
+            "x",
+            "width-min"
+          ],
+          "forms": {
+            "lower": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "post_w": [
+              "1/1",
+              "1/1",
+              "-1/1",
+              "0/1",
+              "0/1"
+            ],
+            "post_x": [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            "upper": [
+              "1/1",
+              "1/1",
+              "0/1",
+              "-1/1",
+              "0/1"
+            ]
+          },
+          "invariant_positive_combinations": [
+            [
+              "clamp-low"
+            ],
+            [
+              "clamp-high"
+            ],
+            [
+              "slack"
+            ]
+          ],
+          "resize_max_redundant_real": true
+        }
+      }
+    }
+  },
+  "limitations": [
+    {
+      "controlled": "x_next=3*x or 3*x+2 from x=0",
+      "meaning": "exact interval-union output can itself be exponential; coarse hull may contain spurious middle digits. Symbolic structure can help this example but no generic finite compactness promise.",
+      "series": [
+        {
+          "H": 1,
+          "contiguous_grid_components": 2,
+          "exact_points": 2,
+          "hull_points": 3
+        },
+        {
+          "H": 2,
+          "contiguous_grid_components": 4,
+          "exact_points": 4,
+          "hull_points": 9
+        },
+        {
+          "H": 3,
+          "contiguous_grid_components": 8,
+          "exact_points": 8,
+          "hull_points": 27
+        },
+        {
+          "H": 4,
+          "contiguous_grid_components": 16,
+          "exact_points": 16,
+          "hull_points": 81
+        },
+        {
+          "H": 5,
+          "contiguous_grid_components": 32,
+          "exact_points": 32,
+          "hull_points": 243
+        },
+        {
+          "H": 6,
+          "contiguous_grid_components": 64,
+          "exact_points": 64,
+          "hull_points": 729
+        },
+        {
+          "H": 7,
+          "contiguous_grid_components": 128,
+          "exact_points": 128,
+          "hull_points": 2187
+        },
+        {
+          "H": 8,
+          "contiguous_grid_components": 256,
+          "exact_points": 256,
+          "hull_points": 6561
+        },
+        {
+          "H": 9,
+          "contiguous_grid_components": 512,
+          "exact_points": 512,
+          "hull_points": 19683
+        },
+        {
+          "H": 10,
+          "contiguous_grid_components": 1024,
+          "exact_points": 1024,
+          "hull_points": 59049
+        }
+      ]
+    }
+  ],
+  "negative_checks": 4,
+  "paint": {
+    "qualified_real_scale_bound": {
+      "displacement_norm_upper": "1/8",
+      "norm_lower": 1,
+      "qualification": "not a caller proof; finite real nonzero distance vector, both original scales in range",
+      "ratio_allowed": [
+        "1/40",
+        "4/1"
+      ],
+      "ratio_robust": [
+        "7/8",
+        "9/8"
+      ],
+      "rational_checks": 193,
+      "sx": [
+        "7/4",
+        "9/4"
+      ],
+      "sy": [
+        "7/2",
+        "9/2"
+      ]
+    },
+    "unknown_cases": {
+      "controlled_machine_overflow": "d=(1e308,0), delta=(1e308,0): dot and squared norm overflow to infinity, ratio NaN",
+      "controlled_machine_underflow": "d=(1e-200,0), delta=(1e-200,0): dot and squared norm underflow to zero, ratio NaN; no source caller reachability claimed",
+      "denominator_interval": [
+        0,
+        2
+      ],
+      "division_readout": "UNKNOWN without nondegenerate relational norm floor",
+      "independent_d_box": [
+        "[-1,1]",
+        "[-1,1]"
+      ],
+      "relational_norm_floor_1_success": [
+        "7/8",
+        "9/8"
+      ]
+    }
+  },
+  "predecessor_manifest": "6b85f85b97f5bc17e27a3beb5185ba76b94f77402e71046ca25b42455d51e047",
+  "source_pins": {
+    "paint": {
+      "full_file_sha256": "b33dfe311b4d0bb5fb4e1f3ad83bfaa41bb4e8ddb72ee851eab2dc67ad272ba1",
+      "path": "paint/src/editor/layer-transform.ts",
+      "snippets": {
+        "scale": "c6fa2b37673e082c3a320d58091baeaacf0f39428035243243360152937acc04"
+      }
+    },
+    "paint_geom": {
+      "full_file_sha256": "52f0cb30a751dcbff05d702f8651060833f93302cd877d83f6c93c8eb43e4769",
+      "path": "paint/src/editor/geometry.ts",
+      "snippets": {
+        "scale-accessors": "9c81e7a9a9c1f5b23eb69db4ef6bc0b913094c452763eff7f42710b5b44e4def",
+        "scale-caps": "f4877e4ff2c06b669c6dde41ac2036aab01f3c919b0fddfe245efc65e9f835d7"
+      }
+    },
+    "storybook": {
+      "full_file_sha256": "921f0e9c53c37e2955e625c18ba79f08649f93fef237238f7ee62f492b7340c6",
+      "path": "storybook-co-editor/app/src/components/canvas-tools/compositionGeometry.ts",
+      "snippets": {
+        "geometry": "5bfd762bc0118d8426114a80e442875ac9a824819ec5bb37b1d94c79d85e797d"
+      }
+    },
+    "wave": {
+      "full_file_sha256": "0c806a02e217986849b8de59333b08cb1356cb63cddc824cef7d5ad9ab26ae7d",
+      "path": "wave/crates/echo-domain/src/source_edit.rs",
+      "snippets": {
+        "caps": "c5184beebf4d6a48eeb01c8c082b12e1015a0ed71654f3078bf67d23b34f95d0",
+        "fold": "ad87dcdd9023a9bb278c67a25fd07eb32ead017f0f87f9eb419c073ce0171401",
+        "segment": "0c6138553379b28d17afe3b3b1fd4bf486a94fd8778e067241349914573a0cdb",
+        "timeline": "e32a047ef3acb2d6e530a8480abfbf8ee8e8aa3fe6ca5388e1910ab3c132ad54"
+      }
+    },
+    "wave_gain": {
+      "full_file_sha256": "dff1e23cfd84003daa0311263b3739bba980aca5e6670b54ad7650604f66219f",
+      "path": "wave/crates/echo-domain/src/adjustment.rs",
+      "snippets": {
+        "gain": "b3ecf4952c55d2f01b8d457ae0880de7378c7e341890fc08652f80ead0861daf"
+      }
+    }
+  },
+  "storybook": {
+    "boundary_probes": {
+      "NaN_input_propagates": {
+        "height": 0.2,
+        "width": 0.11,
+        "x": "NaN",
+        "y": 0.2
+      },
+      "sharp_dyadic_tolerance_admitted_state": [
+        0.5,
+        0.5000000000000001
+      ],
+      "strict_stored_real_page_violation": {
+        "exact_dyadic_x_plus_w_minus_1": "1/72057594037927936",
+        "initial": [
+          0.0,
+          0.2,
+          0.11,
+          0.2
+        ],
+        "result": [
+          0.89,
+          0.2,
+          0.11,
+          0.2
+        ],
+        "rounded_sum": 1.0,
+        "source_move": {
+          "dx": 2.0,
+          "dy": 0.0,
+          "handle": "move",
+          "kind": "drag",
+          "snap": true
+        }
+      },
+      "weaker_rounded_page_invariant_not_inductive": {
+        "initial": [
+          0.9900000000000001,
+          0.2,
+          0.01,
+          0.2
+        ],
+        "missing_premise": "x<=fl(1-M64); actual caller reachability of weak shape unqualified",
+        "result": [
+          0.9900000000000001,
+          0.2,
+          0.009999999999999898,
+          0.2
+        ],
+        "source_edit": {
+          "field": "width",
+          "kind": "field",
+          "value": 0.5
+        },
+        "width_below_M64": true
+      }
+    },
+    "endpoint_oracle": {
+      "final_distinct_states_total": 642,
+      "recurrences": 500,
+      "small_reachable_sets": 48
+    },
+    "exact_rational_operation_checks": 2160,
+    "machine_source_checks": 2304,
+    "machine_unsnapped_horizon": {
+      "actual_source_witness_step45_x": 0.29999999999999993,
+      "certified_prefix_window_H44": [
+        "43522786798907419/144115188075855872",
+        "71769363661777277/144115188075855872"
+      ],
+      "comparison_window_min_literal": 0.3,
+      "error_bound_H44": "33/4503599627370496",
+      "known_boundary_trajectory": "45 repetitions of frozen source unsnapped move dx=-.002 from x=.39; no real UI event executed",
+      "note": "no transfer of non-Lipschitz snapped trajectories by this additive bound; rounding thresholds require own proof",
+      "qualified_safe_through": 44,
+      "real_arithmetic_safe_through": 45
+    },
+    "move_horizons": {
+      "huge_H_exact_range": {
+        "H": 1000000000000,
+        "delta": "1/1000000000000000",
+        "range": [
+          "389/1000",
+          "411/1000"
+        ]
+      },
+      "snapped_below_half_grid": {
+        "delta": "1/500",
+        "first_bad": null
+      },
+      "snapped_tie": {
+        "delta": "1/400",
+        "first_bad": 21,
+        "input": "3/10",
+        "lower_translation": "0/1",
+        "safe_through": 20,
+        "upper_translation": "1/200"
+      },
+      "unknown_width_relational": {
+        "after_H10_left_min_right_max": [
+          0,
+          1
+        ],
+        "constraint": "x+w<=1",
+        "independent_box_max_x_plus_width": "9/5",
+        "initial_width": [
+          "1/10",
+          "9/10"
+        ],
+        "initial_x": [
+          "1/10",
+          "9/10"
+        ]
+      },
+      "unsnapped": {
+        "delta": "1/500",
+        "first_bad": 46,
+        "initial_interval": [
+          "39/100",
+          "41/100"
+        ],
+        "next_prefix": [
+          "149/500",
+          "251/500"
+        ],
+        "safe_through": 45,
+        "width": "1/5",
+        "window": [
+          "3/10",
+          "1/2"
+        ]
+      }
+    },
+    "refinement": {
+      "claim": "same transition and narrower initial/input sets",
+      "coarse": [
+        "7/20",
+        "9/20"
+      ],
+      "finer": [
+        "19/50",
+        "21/50"
+      ]
+    }
+  },
+  "wave": {
+    "exact_prefix_qualification": {
+      "U64_MAX": 18446744073709551615,
+      "actual_fold_result": 18446744073709551615,
+      "example_trim_length": 18446744073673551615,
+      "first_possible_saturating_segment": 11,
+      "gap_cap_millis": 3600000,
+      "guaranteed_exact_prefix_segments": 10,
+      "mathematical_unsaturated_total": 18446744073713151615,
+      "max_segments": 128,
+      "prefix_upper_at_H": 18446744073709551497,
+      "prefix_upper_next": 18446744073713151498,
+      "sufficient_trim_limit": 18446744073248751615,
+      "witness_parts": [
+        [
+          18446744073673551488,
+          true,
+          3600000
+        ],
+        [
+          1,
+          true,
+          3600000
+        ],
+        [
+          1,
+          true,
+          3600000
+        ],
+        [
+          1,
+          true,
+          3600000
+        ],
+        [
+          1,
+          true,
+          3600000
+        ],
+        [
+          1,
+          true,
+          3600000
+        ],
+        [
+          1,
+          true,
+          3600000
+        ],
+        [
+          1,
+          true,
+          3600000
+        ],
+        [
+          1,
+          true,
+          3600000
+        ],
+        [
+          1,
+          true,
+          3600000
+        ],
+        [
+          1,
+          true,
+          3600000
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ],
+        [
+          1,
+          true,
+          0
+        ]
+      ],
+      "worst_full_gap_budget": 460800000
+    },
+    "fade_guard_oracle": {
+      "accepted_exact_overlap_failures_only_at_full_length": 154,
+      "small_cap_cases": 4336
+    },
+    "integer_timeline_oracle": {
+      "length_count_families": 54,
+      "miniature_exact_timelines": 30402
+    },
+    "u64_constructor_witness": {
+      "accepted_by_guard": true,
+      "end": 18446744073709551615,
+      "exact_sum": 18446744073709551616,
+      "fade_in": 18446744073709551615,
+      "fade_out": 1,
+      "source_saturating_sum": 18446744073709551615,
+      "start": 0,
+      "tight_scope": "full u64 constructor domain; actual app input reachability/caller duration bounds not claimed"
+    }
+  }
+}

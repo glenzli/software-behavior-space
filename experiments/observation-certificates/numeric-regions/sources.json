@@ -1,0 +1,86 @@
+{
+  "paint": {
+    "full_file_sha256": "b33dfe311b4d0bb5fb4e1f3ad83bfaa41bb4e8ddb72ee851eab2dc67ad272ba1",
+    "path": "paint/src/editor/layer-transform.ts",
+    "snippets": {
+      "scale": {
+        "end_exclusive_line": 96,
+        "sha256": "c6fa2b37673e082c3a320d58091baeaacf0f39428035243243360152937acc04",
+        "start_line": 89,
+        "text": "  const sx = placementScale(base), sy = placementScaleY(base);\n  if (mode === 'scale' || (shift && typeof handle === 'number')) {\n    const dx = corner.x - anchor.x, dy = corner.y - anchor.y;\n    const ratio = clamp(1 + (dx * delta.x + dy * delta.y) / (dx * dx + dy * dy),\n      Math.max(minLayerScale / sx, minLayerScale / sy), Math.min(maxLayerScale / sx, maxLayerScale / sy));\n    return pin(withLayerScales(base, sx * ratio, sy * ratio), anchor);\n  }\n"
+      }
+    }
+  },
+  "paint_geom": {
+    "full_file_sha256": "52f0cb30a751dcbff05d702f8651060833f93302cd877d83f6c93c8eb43e4769",
+    "path": "paint/src/editor/geometry.ts",
+    "snippets": {
+      "scale-accessors": {
+        "end_exclusive_line": 151,
+        "sha256": "9c81e7a9a9c1f5b23eb69db4ef6bc0b913094c452763eff7f42710b5b44e4def",
+        "start_line": 139,
+        "text": "export function placementScale(place: Placement) {\n  return place.scale ?? 1;\n}\n\nexport function placementScaleY(place: Placement) {\n  return place.scaleY ?? placementScale(place);\n}\n\nexport function withLayerScales(place: Placement, x: number, y: number): Placement {\n  return { ...place, scale: x === 1 ? undefined : x, scaleY: x === y ? undefined : y };\n}\n\n"
+      },
+      "scale-caps": {
+        "end_exclusive_line": 26,
+        "sha256": "f4877e4ff2c06b669c6dde41ac2036aab01f3c919b0fddfe245efc65e9f835d7",
+        "start_line": 21,
+        "text": "export const minLayerScale = 0.05;\nexport const maxLayerScale = 16;\n\nexport const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));\n\n"
+      }
+    }
+  },
+  "storybook": {
+    "full_file_sha256": "921f0e9c53c37e2955e625c18ba79f08649f93fef237238f7ee62f492b7340c6",
+    "path": "storybook-co-editor/app/src/components/canvas-tools/compositionGeometry.ts",
+    "snippets": {
+      "geometry": {
+        "end_exclusive_line": 80,
+        "sha256": "5bfd762bc0118d8426114a80e442875ac9a824819ec5bb37b1d94c79d85e797d",
+        "start_line": 51,
+        "text": "const MIN_SIZE = .01;\nconst clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));\nconst snap = (value: number, enabled: boolean) => enabled ? Math.round(value * 200) / 200 : value;\n\n/** Convert pointer displacement into a normalized, in-page region. */\nexport function dragRegionRect(rect: RegionRect, handle: RegionHandle, dx: number, dy: number, snapping = true): RegionRect {\n  if (handle === 'move') return {\n    ...rect,\n    x: clamp(snap(rect.x + dx, snapping), 0, 1 - rect.width),\n    y: clamp(snap(rect.y + dy, snapping), 0, 1 - rect.height),\n  };\n  let left = rect.x;\n  let top = rect.y;\n  let right = rect.x + rect.width;\n  let bottom = rect.y + rect.height;\n  if (handle.endsWith('w')) left = clamp(snap(left + dx, snapping), 0, right - MIN_SIZE);\n  else right = clamp(snap(right + dx, snapping), left + MIN_SIZE, 1);\n  if (handle.startsWith('n')) top = clamp(snap(top + dy, snapping), 0, bottom - MIN_SIZE);\n  else if (handle.startsWith('s')) bottom = clamp(snap(bottom + dy, snapping), top + MIN_SIZE, 1);\n  return { x: left, y: top, width: Math.max(MIN_SIZE, right - left), height: Math.max(MIN_SIZE, bottom - top) };\n}\n\nexport function editRegionRectField(rect: RegionRect, field: keyof RegionRect, value: number): RegionRect {\n  const min = field === 'width' || field === 'height' ? MIN_SIZE : 0;\n  const max = field === 'x' ? 1 - rect.width : field === 'y' ? 1 - rect.height\n    : field === 'width' ? 1 - rect.x : 1 - rect.y;\n  return { ...rect, [field]: clamp(value, min, max) };\n}\n\n"
+      }
+    }
+  },
+  "wave": {
+    "full_file_sha256": "0c806a02e217986849b8de59333b08cb1356cb63cddc824cef7d5ad9ab26ae7d",
+    "path": "wave/crates/echo-domain/src/source_edit.rs",
+    "snippets": {
+      "caps": {
+        "end_exclusive_line": 19,
+        "sha256": "c5184beebf4d6a48eeb01c8c082b12e1015a0ed71654f3078bf67d23b34f95d0",
+        "start_line": 16,
+        "text": "pub const MAX_EDIT_SEGMENTS: usize = 128;\n/// Maximum inserted silence after one source segment.\npub const MAX_EDIT_GAP_MILLIS: u64 = 3_600_000;\n"
+      },
+      "fold": {
+        "end_exclusive_line": 349,
+        "sha256": "ad87dcdd9023a9bb278c67a25fd07eb32ead017f0f87f9eb419c073ce0171401",
+        "start_line": 335,
+        "text": "    pub fn output_duration_millis(&self) -> u64 {\n        self.segments.iter().fold(0_u64, |duration, segment| {\n            let source_duration = if segment.state() == EditSegmentState::Hidden {\n                0\n            } else {\n                segment.source_end_millis() - segment.source_start_millis()\n            };\n            duration\n                .saturating_add(source_duration)\n                .saturating_add(segment.gap_after_millis())\n        })\n    }\n}\n\n"
+      },
+      "segment": {
+        "end_exclusive_line": 178,
+        "sha256": "0c6138553379b28d17afe3b3b1fd4bf486a94fd8778e067241349914573a0cdb",
+        "start_line": 142,
+        "text": "    pub fn new(\n        source_start_millis: u64,\n        source_end_millis: u64,\n        state: EditSegmentState,\n        gain_centibels: i16,\n        fade_in_millis: u64,\n        fade_out_millis: u64,\n        fade_curves: FadeCurves,\n        gap_after_millis: u64,\n    ) -> Result<Self, EditTimelineError> {\n        if source_start_millis >= source_end_millis {\n            return Err(EditTimelineError::InvalidSegmentRange);\n        }\n        if !(MIN_GAIN_CENTIBELS..=MAX_GAIN_CENTIBELS).contains(&gain_centibels) {\n            return Err(EditTimelineError::GainOutOfRange);\n        }\n        if fade_in_millis.saturating_add(fade_out_millis) > source_end_millis - source_start_millis\n        {\n            return Err(EditTimelineError::OverlappingFades);\n        }\n        if gap_after_millis > MAX_EDIT_GAP_MILLIS {\n            return Err(EditTimelineError::GapOutOfRange);\n        }\n        Ok(Self {\n            source_start_millis,\n            source_end_millis,\n            state,\n            gain_centibels,\n            fade_in_millis,\n            fade_out_millis,\n            fade_in_curve: fade_curves.fade_in,\n            fade_out_curve: fade_curves.fade_out,\n            gap_after_millis,\n        })\n    }\n\n"
+      },
+      "timeline": {
+        "end_exclusive_line": 293,
+        "sha256": "e32a047ef3acb2d6e530a8480abfbf8ee8e8aa3fe6ca5388e1910ab3c132ad54",
+        "start_line": 263,
+        "text": "    pub fn new(\n        trim_start_millis: u64,\n        trim_end_millis: u64,\n        segments: Vec<EditSegment>,\n    ) -> Result<Self, EditTimelineError> {\n        if trim_start_millis >= trim_end_millis {\n            return Err(EditTimelineError::InvalidTrimRange);\n        }\n        if segments.is_empty() || segments.len() > MAX_EDIT_SEGMENTS {\n            return Err(EditTimelineError::InvalidSegmentCount);\n        }\n        if segments.first().map(EditSegment::source_start_millis) != Some(trim_start_millis)\n            || segments.last().map(EditSegment::source_end_millis) != Some(trim_end_millis)\n            || segments\n                .windows(2)\n                .any(|pair| pair[0].source_end_millis() != pair[1].source_start_millis())\n        {\n            return Err(EditTimelineError::DiscontinuousSegments);\n        }\n        let timeline = Self {\n            trim_start_millis,\n            trim_end_millis,\n            segments,\n        };\n        if timeline.output_duration_millis() == 0 {\n            return Err(EditTimelineError::EmptyOutput);\n        }\n        Ok(timeline)\n    }\n\n"
+      }
+    }
+  },
+  "wave_gain": {
+    "full_file_sha256": "dff1e23cfd84003daa0311263b3739bba980aca5e6670b54ad7650604f66219f",
+    "path": "wave/crates/echo-domain/src/adjustment.rs",
+    "snippets": {
+      "gain": {
+        "end_exclusive_line": 20,
+        "sha256": "b3ecf4952c55d2f01b8d457ae0880de7378c7e341890fc08652f80ead0861daf",
+        "start_line": 17,
+        "text": "pub const MIN_GAIN_CENTIBELS: i16 = -2_400;\n/// Highest supported output gain in hundredths of one decibel.\npub const MAX_GAIN_CENTIBELS: i16 = 1_200;\n"
+      }
+    }
+  }
+}

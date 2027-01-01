@@ -1,0 +1,4096 @@
+{
+  "RSS": "UNAVAILABLE_NOT_MEASURED_OR_ENFORCED",
+  "admission_runs_per_mode": 1,
+  "binary_receipt_sha256": "562c35b0cc73c3b5539d46e62b099ab6b6a7e1ac718919203a3ee500558cea37",
+  "binary_sha256": "eddb846f28b9c2b74a06285c2ffffb220454ef6af308badff7d01e9ae4639f29",
+  "candidate_cases": 3,
+  "cold_samples": 3,
+  "manifest_sha256": "bec2c247af0d44411f761cc0e67ba1020073f5dd65c6a090f2e656514a8e3417",
+  "records": [
+    {
+      "admission": {
+        "compact": {
+          "direct_exit": 0,
+          "mode": "compact",
+          "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+          "phase": {
+            "build_ms": 0.10141699999999787,
+            "input_bytes": 2104,
+            "kernel_ms": 1.5945,
+            "machine_ms": 0.1531249999999993,
+            "materialize_ms": 0.3340829999999997,
+            "mode": "power-compact",
+            "module_load_ms": 1.133458000000001,
+            "output_bytes": 8472,
+            "parse_ms": 1.1773750000000014,
+            "power_ms": 1.9096670000000024,
+            "products": 6,
+            "read_ms": 0.04124999999999801,
+            "samples": [
+              {
+                "build_ms": 0.10141699999999787,
+                "kernel_ms": 1.5945,
+                "machine_ms": 0.1531249999999993,
+                "materialize_ms": 0.3340829999999997,
+                "power_ms": 1.9096670000000024,
+                "serialize_ms": 0.5030000000000001,
+                "setup_ms": 0.11933300000000102
+              }
+            ],
+            "serialize_ms": 0.5030000000000001,
+            "setup_ms": 0.11933300000000102,
+            "write_ms": 0.03770799999999852
+          },
+          "repeat": 1,
+          "timeout_seconds": 10.0,
+          "wall_ms": 47.152167
+        },
+        "instrumented": {
+          "direct_exit": 0,
+          "mode": "instrumented",
+          "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+          "phase": {
+            "build_ms": 0.07475000000000165,
+            "input_bytes": 2104,
+            "kernel_ms": 1.6077089999999998,
+            "machine_ms": 0.1729169999999982,
+            "materialize_ms": 0.5747080000000011,
+            "mode": "power-instrumented",
+            "module_load_ms": 1.2171249999999993,
+            "output_bytes": 8472,
+            "parse_ms": 1.2270830000000004,
+            "power_ms": 1.9031670000000034,
+            "products": 6,
+            "read_ms": 0.0417500000000004,
+            "samples": [
+              {
+                "build_ms": 0.07475000000000165,
+                "kernel_ms": 1.6077089999999998,
+                "machine_ms": 0.1729169999999982,
+                "materialize_ms": 0.5747080000000011,
+                "power_ms": 1.9031670000000034,
+                "serialize_ms": 0.49524999999999864,
+                "setup_ms": 0.11349999999999838
+              }
+            ],
+            "serialize_ms": 0.49524999999999864,
+            "setup_ms": 0.11349999999999838,
+            "write_ms": 0.03062500000000057
+          },
+          "repeat": 1,
+          "timeout_seconds": 10.0,
+          "wall_ms": 47.746208
+        },
+        "original": {
+          "direct_exit": 0,
+          "mode": "original",
+          "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+          "phase": {
+            "input_bytes": 2104,
+            "machine_ms": 0.1499580000000016,
+            "materialize_ms": 0.48825000000000074,
+            "mode": "power-original",
+            "module_load_ms": 0.8336660000000009,
+            "output_bytes": 8472,
+            "parse_ms": 1.0855000000000032,
+            "power_ms": 1.844334,
+            "products": 6,
+            "read_ms": 0.03545899999999946,
+            "samples": [
+              {
+                "machine_ms": 0.1499580000000016,
+                "materialize_ms": 0.48825000000000074,
+                "power_ms": 1.844334,
+                "serialize_ms": 0.47441700000000253
+              }
+            ],
+            "serialize_ms": 0.47441700000000253,
+            "write_ms": 0.02758400000000094
+          },
+          "repeat": 1,
+          "timeout_seconds": 10.0,
+          "wall_ms": 46.647084
+        },
+        "rust": {
+          "direct_exit": 0,
+          "mode": "rust",
+          "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+          "phase": {
+            "input_bytes": 2104,
+            "mode": "power",
+            "output_bytes": 8472,
+            "parse_ms": 0.010750000000000001,
+            "products": 6,
+            "read_ms": 0.013,
+            "samples": [
+              {
+                "build_ms": 0.000541,
+                "kernel_ms": 0.229292,
+                "materialize_ms": 0.0025840000000000004,
+                "serialize_ms": 0.003042,
+                "setup_ms": 0.001667
+              }
+            ],
+            "write_ms": 0.0067079999999999996
+          },
+          "repeat": 1,
+          "timeout_seconds": 10.0,
+          "wall_ms": 5.403583
+        }
+      },
+      "case": {
+        "basis": {
+          "kind": "SYNTHETIC_SPARSE",
+          "recipe": "one next cyclic successor per row"
+        },
+        "distinct_edges": 256,
+        "goal_size": 52,
+        "initial_distinct_image_rows": 256,
+        "input_bytes": 2104,
+        "input_sha256": "0332988de2f76f9f2a470caaa220e7e1d172c9758d7f07ff6f660c3f30fb1faa",
+        "length_decimal": "17",
+        "listed_edges": 256,
+        "n": 256,
+        "name": "synthetic-ring-256"
+      },
+      "cold": {
+        "compact": [
+          {
+            "direct_exit": 0,
+            "mode": "compact",
+            "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+            "phase": {
+              "build_ms": 0.0782500000000006,
+              "input_bytes": 2104,
+              "kernel_ms": 1.6111249999999977,
+              "machine_ms": 0.14991699999999852,
+              "materialize_ms": 0.34654199999999946,
+              "mode": "power-compact",
+              "module_load_ms": 1.0379170000000002,
+              "output_bytes": 8472,
+              "parse_ms": 1.061833,
+              "power_ms": 1.8938749999999978,
+              "products": 6,
+              "read_ms": 0.03675000000000139,
+              "samples": [
+                {
+                  "build_ms": 0.0782500000000006,
+                  "kernel_ms": 1.6111249999999977,
+                  "machine_ms": 0.14991699999999852,
+                  "materialize_ms": 0.34654199999999946,
+                  "power_ms": 1.8938749999999978,
+                  "serialize_ms": 0.5199999999999996,
+                  "setup_ms": 0.11558399999999835
+                }
+              ],
+              "serialize_ms": 0.5199999999999996,
+              "setup_ms": 0.11558399999999835,
+              "write_ms": 0.02658399999999972
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 46.413208
+          },
+          {
+            "direct_exit": 0,
+            "mode": "compact",
+            "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+            "phase": {
+              "build_ms": 0.07399999999999807,
+              "input_bytes": 2104,
+              "kernel_ms": 1.5332919999999994,
+              "machine_ms": 0.14891700000000085,
+              "materialize_ms": 0.3393750000000004,
+              "mode": "power-compact",
+              "module_load_ms": 1.2119999999999997,
+              "output_bytes": 8472,
+              "parse_ms": 1.0796659999999996,
+              "power_ms": 1.7996250000000025,
+              "products": 6,
+              "read_ms": 0.049458000000001334,
+              "samples": [
+                {
+                  "build_ms": 0.07399999999999807,
+                  "kernel_ms": 1.5332919999999994,
+                  "machine_ms": 0.14891700000000085,
+                  "materialize_ms": 0.3393750000000004,
+                  "power_ms": 1.7996250000000025,
+                  "serialize_ms": 0.581709,
+                  "setup_ms": 0.10999999999999943
+                }
+              ],
+              "serialize_ms": 0.581709,
+              "setup_ms": 0.10999999999999943,
+              "write_ms": 0.021915999999997382
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 46.353959
+          },
+          {
+            "direct_exit": 0,
+            "mode": "compact",
+            "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+            "phase": {
+              "build_ms": 0.09095800000000054,
+              "input_bytes": 2104,
+              "kernel_ms": 1.649916000000001,
+              "machine_ms": 0.27904200000000046,
+              "materialize_ms": 0.34166700000000105,
+              "mode": "power-compact",
+              "module_load_ms": 1.0818329999999996,
+              "output_bytes": 8472,
+              "parse_ms": 1.2205830000000013,
+              "power_ms": 1.995207999999998,
+              "products": 6,
+              "read_ms": 0.043292000000000996,
+              "samples": [
+                {
+                  "build_ms": 0.09095800000000054,
+                  "kernel_ms": 1.649916000000001,
+                  "machine_ms": 0.27904200000000046,
+                  "materialize_ms": 0.34166700000000105,
+                  "power_ms": 1.995207999999998,
+                  "serialize_ms": 0.5175839999999994,
+                  "setup_ms": 0.12987500000000196
+                }
+              ],
+              "serialize_ms": 0.5175839999999994,
+              "setup_ms": 0.12987500000000196,
+              "write_ms": 0.037584000000002504
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 45.456584
+          }
+        ],
+        "instrumented": [
+          {
+            "direct_exit": 0,
+            "mode": "instrumented",
+            "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+            "phase": {
+              "build_ms": 0.07316600000000051,
+              "input_bytes": 2104,
+              "kernel_ms": 1.5760419999999975,
+              "machine_ms": 0.149084000000002,
+              "materialize_ms": 0.4767079999999986,
+              "mode": "power-instrumented",
+              "module_load_ms": 1.0569580000000016,
+              "output_bytes": 8472,
+              "parse_ms": 1.0828329999999973,
+              "power_ms": 1.8540419999999997,
+              "products": 6,
+              "read_ms": 0.05695800000000162,
+              "samples": [
+                {
+                  "build_ms": 0.07316600000000051,
+                  "kernel_ms": 1.5760419999999975,
+                  "machine_ms": 0.149084000000002,
+                  "materialize_ms": 0.4767079999999986,
+                  "power_ms": 1.8540419999999997,
+                  "serialize_ms": 0.47020900000000054,
+                  "setup_ms": 0.1194589999999991
+                }
+              ],
+              "serialize_ms": 0.47020900000000054,
+              "setup_ms": 0.1194589999999991,
+              "write_ms": 0.026416000000001105
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 44.929959
+          },
+          {
+            "direct_exit": 0,
+            "mode": "instrumented",
+            "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+            "phase": {
+              "build_ms": 0.07404199999999861,
+              "input_bytes": 2104,
+              "kernel_ms": 1.5516669999999984,
+              "machine_ms": 0.14487499999999898,
+              "materialize_ms": 0.4497080000000011,
+              "mode": "power-instrumented",
+              "module_load_ms": 1.1650420000000032,
+              "output_bytes": 8472,
+              "parse_ms": 1.0806250000000013,
+              "power_ms": 1.8117090000000005,
+              "products": 6,
+              "read_ms": 0.04537499999999994,
+              "samples": [
+                {
+                  "build_ms": 0.07404199999999861,
+                  "kernel_ms": 1.5516669999999984,
+                  "machine_ms": 0.14487499999999898,
+                  "materialize_ms": 0.4497080000000011,
+                  "power_ms": 1.8117090000000005,
+                  "serialize_ms": 0.5577089999999991,
+                  "setup_ms": 0.11416699999999835
+                }
+              ],
+              "serialize_ms": 0.5577089999999991,
+              "setup_ms": 0.11416699999999835,
+              "write_ms": 0.02208299999999852
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 46.812375
+          },
+          {
+            "direct_exit": 0,
+            "mode": "instrumented",
+            "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+            "phase": {
+              "build_ms": 0.07562499999999872,
+              "input_bytes": 2104,
+              "kernel_ms": 1.5750829999999993,
+              "machine_ms": 0.14879099999999923,
+              "materialize_ms": 0.4587089999999989,
+              "mode": "power-instrumented",
+              "module_load_ms": 1.1893749999999983,
+              "output_bytes": 8472,
+              "parse_ms": 1.1690830000000005,
+              "power_ms": 1.8540830000000028,
+              "products": 6,
+              "read_ms": 0.05508299999999977,
+              "samples": [
+                {
+                  "build_ms": 0.07562499999999872,
+                  "kernel_ms": 1.5750829999999993,
+                  "machine_ms": 0.14879099999999923,
+                  "materialize_ms": 0.4587089999999989,
+                  "power_ms": 1.8540830000000028,
+                  "serialize_ms": 0.4657909999999994,
+                  "setup_ms": 0.11674999999999969
+                }
+              ],
+              "serialize_ms": 0.4657909999999994,
+              "setup_ms": 0.11674999999999969,
+              "write_ms": 0.02716699999999861
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 47.354208
+          }
+        ],
+        "original": [
+          {
+            "direct_exit": 0,
+            "mode": "original",
+            "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+            "phase": {
+              "input_bytes": 2104,
+              "machine_ms": 0.15224999999999866,
+              "materialize_ms": 0.5342909999999996,
+              "mode": "power-original",
+              "module_load_ms": 0.8199160000000028,
+              "output_bytes": 8472,
+              "parse_ms": 1.1278330000000025,
+              "power_ms": 1.8608329999999995,
+              "products": 6,
+              "read_ms": 0.03458299999999781,
+              "samples": [
+                {
+                  "machine_ms": 0.15224999999999866,
+                  "materialize_ms": 0.5342909999999996,
+                  "power_ms": 1.8608329999999995,
+                  "serialize_ms": 0.4917090000000002
+                }
+              ],
+              "serialize_ms": 0.4917090000000002,
+              "write_ms": 0.02479200000000148
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 45.696708
+          },
+          {
+            "direct_exit": 0,
+            "mode": "original",
+            "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+            "phase": {
+              "input_bytes": 2104,
+              "machine_ms": 0.14937499999999915,
+              "materialize_ms": 0.4764170000000014,
+              "mode": "power-original",
+              "module_load_ms": 0.7308749999999975,
+              "output_bytes": 8472,
+              "parse_ms": 1.180374999999998,
+              "power_ms": 1.8137500000000024,
+              "products": 6,
+              "read_ms": 0.03383299999999778,
+              "samples": [
+                {
+                  "machine_ms": 0.14937499999999915,
+                  "materialize_ms": 0.4764170000000014,
+                  "power_ms": 1.8137500000000024,
+                  "serialize_ms": 0.479375000000001
+                }
+              ],
+              "serialize_ms": 0.479375000000001,
+              "write_ms": 0.024708000000000396
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 46.44425
+          },
+          {
+            "direct_exit": 0,
+            "mode": "original",
+            "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+            "phase": {
+              "input_bytes": 2104,
+              "machine_ms": 0.1389579999999988,
+              "materialize_ms": 0.5557499999999997,
+              "mode": "power-original",
+              "module_load_ms": 0.7047920000000012,
+              "output_bytes": 8472,
+              "parse_ms": 1.0386659999999992,
+              "power_ms": 1.9442500000000003,
+              "products": 6,
+              "read_ms": 0.03020800000000179,
+              "samples": [
+                {
+                  "machine_ms": 0.1389579999999988,
+                  "materialize_ms": 0.5557499999999997,
+                  "power_ms": 1.9442500000000003,
+                  "serialize_ms": 0.5605829999999976
+                }
+              ],
+              "serialize_ms": 0.5605829999999976,
+              "write_ms": 0.03770800000000207
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 45.985458
+          }
+        ],
+        "rust": [
+          {
+            "direct_exit": 0,
+            "mode": "rust",
+            "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+            "phase": {
+              "input_bytes": 2104,
+              "mode": "power",
+              "output_bytes": 8472,
+              "parse_ms": 0.010541,
+              "products": 6,
+              "read_ms": 0.01025,
+              "samples": [
+                {
+                  "build_ms": 0.000583,
+                  "kernel_ms": 0.22145800000000002,
+                  "materialize_ms": 0.0025,
+                  "serialize_ms": 0.001917,
+                  "setup_ms": 0.001708
+                }
+              ],
+              "write_ms": 0.0085
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 5.483416
+          },
+          {
+            "direct_exit": 0,
+            "mode": "rust",
+            "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+            "phase": {
+              "input_bytes": 2104,
+              "mode": "power",
+              "output_bytes": 8472,
+              "parse_ms": 0.010416,
+              "products": 6,
+              "read_ms": 0.012458,
+              "samples": [
+                {
+                  "build_ms": 0.0005,
+                  "kernel_ms": 0.22354100000000002,
+                  "materialize_ms": 0.0025,
+                  "serialize_ms": 0.001666,
+                  "setup_ms": 0.00175
+                }
+              ],
+              "write_ms": 0.008
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 5.757333
+          },
+          {
+            "direct_exit": 0,
+            "mode": "rust",
+            "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+            "phase": {
+              "input_bytes": 2104,
+              "mode": "power",
+              "output_bytes": 8472,
+              "parse_ms": 0.010292,
+              "products": 6,
+              "read_ms": 0.01225,
+              "samples": [
+                {
+                  "build_ms": 0.000541,
+                  "kernel_ms": 0.2255,
+                  "materialize_ms": 0.0024159999999999997,
+                  "serialize_ms": 0.0029579999999999997,
+                  "setup_ms": 0.001708
+                }
+              ],
+              "write_ms": 0.007500000000000001
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 4.758292
+          }
+        ]
+      },
+      "oracle_ms": 20.480416,
+      "proof": {
+        "input_sha256": "0332988de2f76f9f2a470caaa220e7e1d172c9758d7f07ff6f660c3f30fb1faa",
+        "kind": "power",
+        "labels_counts": {
+          "0": 204,
+          "1": 0,
+          "2": 0,
+          "3": 52,
+          "4": 0
+        },
+        "length_decimal": "17",
+        "matrix_exact": true,
+        "n": 256,
+        "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+        "products": 6,
+        "reachable_entries": 256
+      },
+      "status": "COMPLETE_EXACT_PROCESS_OUTPUTS",
+      "summary": {
+        "by_mode": {
+          "compact": {
+            "cold_internal": {
+              "build_ms": {
+                "max_ms": 0.09095800000000054,
+                "median_ms": 0.0782500000000006,
+                "min_ms": 0.07399999999999807,
+                "n": 3
+              },
+              "kernel_ms": {
+                "max_ms": 1.649916000000001,
+                "median_ms": 1.6111249999999977,
+                "min_ms": 1.5332919999999994,
+                "n": 3
+              },
+              "machine_ms": {
+                "max_ms": 0.27904200000000046,
+                "median_ms": 0.14991699999999852,
+                "min_ms": 0.14891700000000085,
+                "n": 3
+              },
+              "materialize_ms": {
+                "max_ms": 0.34654199999999946,
+                "median_ms": 0.34166700000000105,
+                "min_ms": 0.3393750000000004,
+                "n": 3
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 0.9210840000000005,
+                "median_ms": 0.866541999999999,
+                "min_ms": 0.8592510000000004,
+                "n": 3
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 3.0090420000000044,
+                "median_ms": 2.821417999999994,
+                "min_ms": 2.7872929999999982,
+                "n": 3
+              },
+              "power_ms": {
+                "max_ms": 1.995207999999998,
+                "median_ms": 1.8938749999999978,
+                "min_ms": 1.7996250000000025,
+                "n": 3
+              },
+              "serialize_ms": {
+                "max_ms": 0.581709,
+                "median_ms": 0.5199999999999996,
+                "min_ms": 0.5175839999999994,
+                "n": 3
+              },
+              "setup_ms": {
+                "max_ms": 0.12987500000000196,
+                "median_ms": 0.11558399999999835,
+                "min_ms": 0.10999999999999943,
+                "n": 3
+              }
+            },
+            "cold_wall_median_ms": 46.353959,
+            "cold_wall_ms": [
+              46.413208,
+              46.353959,
+              45.456584
+            ],
+            "warm_discard_first": {
+              "build_ms": 0.07545799999999758,
+              "kernel_ms": 1.513458,
+              "machine_ms": 0.1602080000000008,
+              "materialize_ms": 0.3216659999999969,
+              "power_ms": 1.7959579999999988,
+              "serialize_ms": 0.4601249999999979,
+              "setup_ms": 0.10995899999999992
+            },
+            "warm_read_parse_module_ms": {
+              "module_load_ms": 1.1574589999999993,
+              "parse_ms": 1.255665999999998,
+              "read_ms": 0.046791999999999945,
+              "write_ms": 0.05649999999999977
+            },
+            "warm_retained": {
+              "build_ms": {
+                "max_ms": 0.04920800000000014,
+                "median_ms": 0.024709000000001424,
+                "min_ms": 0.02204200000000256,
+                "n": 5
+              },
+              "kernel_ms": {
+                "max_ms": 1.3609580000000001,
+                "median_ms": 1.1496670000000009,
+                "min_ms": 1.1213750000000005,
+                "n": 5
+              },
+              "machine_ms": {
+                "max_ms": 0.06829199999999958,
+                "median_ms": 0.04933399999999466,
+                "min_ms": 0.04562500000000114,
+                "n": 5
+              },
+              "materialize_ms": {
+                "max_ms": 0.30783300000000224,
+                "median_ms": 0.12720900000000057,
+                "min_ms": 0.0966669999999965,
+                "n": 5
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 0.48116600000000176,
+                "median_ms": 0.3644999999999925,
+                "min_ms": 0.250667,
+                "n": 5
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 2.016373999999999,
+                "median_ms": 1.784249999999986,
+                "min_ms": 1.5412509999999955,
+                "n": 5
+              },
+              "power_ms": {
+                "max_ms": 1.5072079999999985,
+                "median_ms": 1.2605830000000005,
+                "min_ms": 1.2190410000000007,
+                "n": 5
+              },
+              "serialize_ms": {
+                "max_ms": 0.267832999999996,
+                "median_ms": 0.17333299999999952,
+                "min_ms": 0.1234579999999994,
+                "n": 5
+              },
+              "setup_ms": {
+                "max_ms": 0.08924999999999983,
+                "median_ms": 0.07220799999999628,
+                "min_ms": 0.07008299999999679,
+                "n": 5
+              }
+            },
+            "warm_whole_process_wall_ms": 56.176583
+          },
+          "instrumented": {
+            "cold_internal": {
+              "build_ms": {
+                "max_ms": 0.07562499999999872,
+                "median_ms": 0.07404199999999861,
+                "min_ms": 0.07316600000000051,
+                "n": 3
+              },
+              "kernel_ms": {
+                "max_ms": 1.5760419999999975,
+                "median_ms": 1.5750829999999993,
+                "min_ms": 1.5516669999999984,
+                "n": 3
+              },
+              "machine_ms": {
+                "max_ms": 0.149084000000002,
+                "median_ms": 0.14879099999999923,
+                "min_ms": 0.14487499999999898,
+                "n": 3
+              },
+              "materialize_ms": {
+                "max_ms": 0.4767079999999986,
+                "median_ms": 0.4587089999999989,
+                "min_ms": 0.4497080000000011,
+                "n": 3
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 1.0074170000000002,
+                "median_ms": 0.9469169999999991,
+                "min_ms": 0.9244999999999983,
+                "n": 3
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 2.8921679999999945,
+                "median_ms": 2.864667999999998,
+                "min_ms": 2.8407489999999953,
+                "n": 3
+              },
+              "power_ms": {
+                "max_ms": 1.8540830000000028,
+                "median_ms": 1.8540419999999997,
+                "min_ms": 1.8117090000000005,
+                "n": 3
+              },
+              "serialize_ms": {
+                "max_ms": 0.5577089999999991,
+                "median_ms": 0.47020900000000054,
+                "min_ms": 0.4657909999999994,
+                "n": 3
+              },
+              "setup_ms": {
+                "max_ms": 0.1194589999999991,
+                "median_ms": 0.11674999999999969,
+                "min_ms": 0.11416699999999835,
+                "n": 3
+              }
+            },
+            "cold_wall_median_ms": 46.812375,
+            "cold_wall_ms": [
+              44.929959,
+              46.812375,
+              47.354208
+            ],
+            "warm_discard_first": {
+              "build_ms": 0.08608300000000213,
+              "kernel_ms": 1.6330829999999992,
+              "machine_ms": 0.15179199999999682,
+              "materialize_ms": 0.5327079999999995,
+              "power_ms": 1.9429170000000013,
+              "serialize_ms": 0.5005829999999989,
+              "setup_ms": 0.12595899999999816
+            },
+            "warm_read_parse_module_ms": {
+              "module_load_ms": 1.2766669999999998,
+              "parse_ms": 1.3077499999999986,
+              "read_ms": 0.049707999999998975,
+              "write_ms": 0.027124999999998067
+            },
+            "warm_retained": {
+              "build_ms": {
+                "max_ms": 0.04820799999999892,
+                "median_ms": 0.022582999999997355,
+                "min_ms": 0.021499999999996078,
+                "n": 5
+              },
+              "kernel_ms": {
+                "max_ms": 1.4349580000000017,
+                "median_ms": 1.276250000000001,
+                "min_ms": 1.1225829999999988,
+                "n": 5
+              },
+              "machine_ms": {
+                "max_ms": 0.0779999999999994,
+                "median_ms": 0.04899999999999949,
+                "min_ms": 0.042833000000001675,
+                "n": 5
+              },
+              "materialize_ms": {
+                "max_ms": 0.3281659999999995,
+                "median_ms": 0.2417080000000027,
+                "min_ms": 0.22870800000000457,
+                "n": 5
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 0.5012500000000024,
+                "median_ms": 0.39904200000000145,
+                "min_ms": 0.36266700000000895,
+                "n": 5
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 2.0491670000000006,
+                "median_ms": 1.8225000000000016,
+                "min_ms": 1.6263330000000096,
+                "n": 5
+              },
+              "power_ms": {
+                "max_ms": 1.5434999999999945,
+                "median_ms": 1.3841249999999974,
+                "min_ms": 1.225082999999998,
+                "n": 5
+              },
+              "serialize_ms": {
+                "max_ms": 0.1730840000000029,
+                "median_ms": 0.15470900000000398,
+                "min_ms": 0.12583400000000466,
+                "n": 5
+              },
+              "setup_ms": {
+                "max_ms": 0.10324999999999918,
+                "median_ms": 0.07645899999999983,
+                "min_ms": 0.07462500000000105,
+                "n": 5
+              }
+            },
+            "warm_whole_process_wall_ms": 56.428375
+          },
+          "original": {
+            "cold_internal": {
+              "machine_ms": {
+                "max_ms": 0.15224999999999866,
+                "median_ms": 0.14937499999999915,
+                "min_ms": 0.1389579999999988,
+                "n": 3
+              },
+              "materialize_ms": {
+                "max_ms": 0.5557499999999997,
+                "median_ms": 0.5342909999999996,
+                "min_ms": 0.4764170000000014,
+                "n": 3
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 1.1163329999999974,
+                "median_ms": 1.0259999999999998,
+                "min_ms": 0.9557920000000024,
+                "n": 3
+              },
+              "power_ms": {
+                "max_ms": 1.9442500000000003,
+                "median_ms": 1.8608329999999995,
+                "min_ms": 1.8137500000000024,
+                "n": 3
+              },
+              "serialize_ms": {
+                "max_ms": 0.5605829999999976,
+                "median_ms": 0.4917090000000002,
+                "min_ms": 0.479375000000001,
+                "n": 3
+              }
+            },
+            "cold_wall_median_ms": 45.985458,
+            "cold_wall_ms": [
+              45.696708,
+              46.44425,
+              45.985458
+            ],
+            "warm_discard_first": {
+              "machine_ms": 0.1552080000000018,
+              "materialize_ms": 0.5015840000000011,
+              "power_ms": 1.7615000000000016,
+              "serialize_ms": 0.46716599999999886
+            },
+            "warm_read_parse_module_ms": {
+              "module_load_ms": 0.7392909999999979,
+              "parse_ms": 1.037582999999998,
+              "read_ms": 0.03166699999999878,
+              "write_ms": 0.03379200000000537
+            },
+            "warm_retained": {
+              "machine_ms": {
+                "max_ms": 0.06920799999999971,
+                "median_ms": 0.04970800000000253,
+                "min_ms": 0.04241599999999579,
+                "n": 5
+              },
+              "materialize_ms": {
+                "max_ms": 0.4534589999999987,
+                "median_ms": 0.22725000000000506,
+                "min_ms": 0.19733300000000042,
+                "n": 5
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 0.6582089999999958,
+                "median_ms": 0.382792000000002,
+                "min_ms": 0.3391239999999982,
+                "n": 5
+              },
+              "power_ms": {
+                "max_ms": 1.5692500000000038,
+                "median_ms": 1.403333,
+                "min_ms": 1.2332079999999976,
+                "n": 5
+              },
+              "serialize_ms": {
+                "max_ms": 0.2047499999999971,
+                "median_ms": 0.15845900000000057,
+                "min_ms": 0.1294159999999991,
+                "n": 5
+              }
+            },
+            "warm_whole_process_wall_ms": 56.507167
+          },
+          "rust": {
+            "cold_internal": {
+              "build_ms": {
+                "max_ms": 0.000583,
+                "median_ms": 0.000541,
+                "min_ms": 0.0005,
+                "n": 3
+              },
+              "kernel_ms": {
+                "max_ms": 0.2255,
+                "median_ms": 0.22354100000000002,
+                "min_ms": 0.22145800000000002,
+                "n": 3
+              },
+              "materialize_ms": {
+                "max_ms": 0.0025,
+                "median_ms": 0.0025,
+                "min_ms": 0.0024159999999999997,
+                "n": 3
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 0.0053739999999999994,
+                "median_ms": 0.004417,
+                "min_ms": 0.0041659999999999996,
+                "n": 3
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 0.233123,
+                "median_ms": 0.22995700000000002,
+                "min_ms": 0.228166,
+                "n": 3
+              },
+              "serialize_ms": {
+                "max_ms": 0.0029579999999999997,
+                "median_ms": 0.001917,
+                "min_ms": 0.001666,
+                "n": 3
+              },
+              "setup_ms": {
+                "max_ms": 0.00175,
+                "median_ms": 0.001708,
+                "min_ms": 0.001708,
+                "n": 3
+              }
+            },
+            "cold_wall_median_ms": 5.483416,
+            "cold_wall_ms": [
+              5.483416,
+              5.757333,
+              4.758292
+            ],
+            "warm_discard_first": {
+              "build_ms": 0.000542,
+              "kernel_ms": 0.225333,
+              "materialize_ms": 0.002541,
+              "serialize_ms": 0.0029579999999999997,
+              "setup_ms": 0.001709
+            },
+            "warm_read_parse_module_ms": {
+              "parse_ms": 0.010375,
+              "read_ms": 0.010291,
+              "write_ms": 0.008792
+            },
+            "warm_retained": {
+              "build_ms": {
+                "max_ms": 0.0005,
+                "median_ms": 0.000417,
+                "min_ms": 0.00041600000000000003,
+                "n": 5
+              },
+              "kernel_ms": {
+                "max_ms": 0.264791,
+                "median_ms": 0.22599999999999998,
+                "min_ms": 0.21295799999999998,
+                "n": 5
+              },
+              "materialize_ms": {
+                "max_ms": 0.001833,
+                "median_ms": 0.001583,
+                "min_ms": 0.0015409999999999998,
+                "n": 5
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 0.004791,
+                "median_ms": 0.003333,
+                "min_ms": 0.0024159999999999997,
+                "n": 5
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 0.268875,
+                "median_ms": 0.22924999999999998,
+                "min_ms": 0.21862399999999999,
+                "n": 5
+              },
+              "serialize_ms": {
+                "max_ms": 0.0029579999999999997,
+                "median_ms": 0.00175,
+                "min_ms": 0.00075,
+                "n": 5
+              },
+              "setup_ms": {
+                "max_ms": 0.000375,
+                "median_ms": 0.000334,
+                "min_ms": 0.00033299999999999996,
+                "n": 5
+              }
+            },
+            "warm_whole_process_wall_ms": 6.486458
+          }
+        },
+        "warm_conditional_ratios": {
+          "compact_over_rust_kernel_ms": {
+            "js_ms": 1.1496670000000009,
+            "ratio": 5.08702212389381,
+            "rust_ms": 0.22599999999999998
+          },
+          "compact_over_rust_output_materialize_and_serialize_ms": {
+            "js_ms": 0.3644999999999925,
+            "ratio": 109.36093609360711,
+            "rust_ms": 0.003333
+          },
+          "compact_over_rust_phase_sum_with_normalized_output_ms": {
+            "js_ms": 1.784249999999986,
+            "ratio": 7.7829880043619895,
+            "rust_ms": 0.22924999999999998
+          },
+          "instrumented_over_rust_kernel_ms": {
+            "js_ms": 1.276250000000001,
+            "ratio": 5.647123893805315,
+            "rust_ms": 0.22599999999999998
+          },
+          "instrumented_over_rust_output_materialize_and_serialize_ms": {
+            "js_ms": 0.39904200000000145,
+            "ratio": 119.72457245724615,
+            "rust_ms": 0.003333
+          },
+          "instrumented_over_rust_phase_sum_with_normalized_output_ms": {
+            "js_ms": 1.8225000000000016,
+            "ratio": 7.949836423118874,
+            "rust_ms": 0.22924999999999998
+          }
+        }
+      },
+      "warm": {
+        "compact": {
+          "direct_exit": 0,
+          "mode": "compact",
+          "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+          "phase": {
+            "build_ms": 0.024709000000001424,
+            "input_bytes": 2104,
+            "kernel_ms": 1.2722909999999956,
+            "machine_ms": 0.05054200000000009,
+            "materialize_ms": 0.0966669999999965,
+            "mode": "power-compact",
+            "module_load_ms": 1.1574589999999993,
+            "output_bytes": 8472,
+            "parse_ms": 1.255665999999998,
+            "power_ms": 1.3752910000000043,
+            "products": 6,
+            "read_ms": 0.046791999999999945,
+            "samples": [
+              {
+                "build_ms": 0.07545799999999758,
+                "kernel_ms": 1.513458,
+                "machine_ms": 0.1602080000000008,
+                "materialize_ms": 0.3216659999999969,
+                "power_ms": 1.7959579999999988,
+                "serialize_ms": 0.4601249999999979,
+                "setup_ms": 0.10995899999999992
+              },
+              {
+                "build_ms": 0.04920800000000014,
+                "kernel_ms": 1.3609580000000001,
+                "machine_ms": 0.06829199999999958,
+                "materialize_ms": 0.26404099999999886,
+                "power_ms": 1.5072079999999985,
+                "serialize_ms": 0.18462500000000048,
+                "setup_ms": 0.08924999999999983
+              },
+              {
+                "build_ms": 0.02204200000000256,
+                "kernel_ms": 1.1213750000000005,
+                "machine_ms": 0.04562500000000114,
+                "materialize_ms": 0.11862500000000153,
+                "power_ms": 1.2190410000000007,
+                "serialize_ms": 0.16416599999999804,
+                "setup_ms": 0.07008299999999679
+              },
+              {
+                "build_ms": 0.029374999999998153,
+                "kernel_ms": 1.1496670000000009,
+                "machine_ms": 0.048917000000002986,
+                "materialize_ms": 0.30783300000000224,
+                "power_ms": 1.2605830000000005,
+                "serialize_ms": 0.17333299999999952,
+                "setup_ms": 0.0777920000000023
+              },
+              {
+                "build_ms": 0.02224999999999966,
+                "kernel_ms": 1.1487079999999992,
+                "machine_ms": 0.04933399999999466,
+                "materialize_ms": 0.12720900000000057,
+                "power_ms": 1.2503329999999977,
+                "serialize_ms": 0.1234579999999994,
+                "setup_ms": 0.07029200000000202
+              },
+              {
+                "build_ms": 0.024709000000001424,
+                "kernel_ms": 1.2722909999999956,
+                "machine_ms": 0.05054200000000009,
+                "materialize_ms": 0.0966669999999965,
+                "power_ms": 1.3752910000000043,
+                "serialize_ms": 0.267832999999996,
+                "setup_ms": 0.07220799999999628
+              }
+            ],
+            "serialize_ms": 0.267832999999996,
+            "setup_ms": 0.07220799999999628,
+            "write_ms": 0.05649999999999977
+          },
+          "repeat": 6,
+          "timeout_seconds": 10.0,
+          "wall_ms": 56.176583
+        },
+        "instrumented": {
+          "direct_exit": 0,
+          "mode": "instrumented",
+          "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+          "phase": {
+            "build_ms": 0.022582999999997355,
+            "input_bytes": 2104,
+            "kernel_ms": 1.4349580000000017,
+            "machine_ms": 0.04899999999999949,
+            "materialize_ms": 0.2732079999999968,
+            "mode": "power-instrumented",
+            "module_load_ms": 1.2766669999999998,
+            "output_bytes": 8472,
+            "parse_ms": 1.3077499999999986,
+            "power_ms": 1.5434999999999945,
+            "products": 6,
+            "read_ms": 0.049707999999998975,
+            "samples": [
+              {
+                "build_ms": 0.08608300000000213,
+                "kernel_ms": 1.6330829999999992,
+                "machine_ms": 0.15179199999999682,
+                "materialize_ms": 0.5327079999999995,
+                "power_ms": 1.9429170000000013,
+                "serialize_ms": 0.5005829999999989,
+                "setup_ms": 0.12595899999999816
+              },
+              {
+                "build_ms": 0.04820799999999892,
+                "kernel_ms": 1.3184590000000007,
+                "machine_ms": 0.0779999999999994,
+                "materialize_ms": 0.3281659999999995,
+                "power_ms": 1.4763330000000003,
+                "serialize_ms": 0.1730840000000029,
+                "setup_ms": 0.10324999999999918
+              },
+              {
+                "build_ms": 0.02241599999999977,
+                "kernel_ms": 1.1837499999999999,
+                "machine_ms": 0.043250000000000455,
+                "materialize_ms": 0.2417080000000027,
+                "power_ms": 1.2877919999999996,
+                "serialize_ms": 0.16716700000000273,
+                "setup_ms": 0.07462500000000105
+              },
+              {
+                "build_ms": 0.025458000000000425,
+                "kernel_ms": 1.276250000000001,
+                "machine_ms": 0.05470799999999798,
+                "materialize_ms": 0.23491599999999835,
+                "power_ms": 1.3841249999999974,
+                "serialize_ms": 0.15470900000000398,
+                "setup_ms": 0.07645899999999983
+              },
+              {
+                "build_ms": 0.021499999999996078,
+                "kernel_ms": 1.1225829999999988,
+                "machine_ms": 0.042833000000001675,
+                "materialize_ms": 0.22870800000000457,
+                "power_ms": 1.225082999999998,
+                "serialize_ms": 0.13395900000000438,
+                "setup_ms": 0.07675000000000409
+              },
+              {
+                "build_ms": 0.022582999999997355,
+                "kernel_ms": 1.4349580000000017,
+                "machine_ms": 0.04899999999999949,
+                "materialize_ms": 0.2732079999999968,
+                "power_ms": 1.5434999999999945,
+                "serialize_ms": 0.12583400000000466,
+                "setup_ms": 0.07500000000000284
+              }
+            ],
+            "serialize_ms": 0.12583400000000466,
+            "setup_ms": 0.07500000000000284,
+            "write_ms": 0.027124999999998067
+          },
+          "repeat": 6,
+          "timeout_seconds": 10.0,
+          "wall_ms": 56.428375
+        },
+        "original": {
+          "direct_exit": 0,
+          "mode": "original",
+          "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+          "phase": {
+            "input_bytes": 2104,
+            "machine_ms": 0.04970800000000253,
+            "materialize_ms": 0.19733300000000042,
+            "mode": "power-original",
+            "module_load_ms": 0.7392909999999979,
+            "output_bytes": 8472,
+            "parse_ms": 1.037582999999998,
+            "power_ms": 1.5692500000000038,
+            "products": 6,
+            "read_ms": 0.03166699999999878,
+            "samples": [
+              {
+                "machine_ms": 0.1552080000000018,
+                "materialize_ms": 0.5015840000000011,
+                "power_ms": 1.7615000000000016,
+                "serialize_ms": 0.46716599999999886
+              },
+              {
+                "machine_ms": 0.06920799999999971,
+                "materialize_ms": 0.4534589999999987,
+                "power_ms": 1.5049589999999995,
+                "serialize_ms": 0.2047499999999971
+              },
+              {
+                "machine_ms": 0.04725000000000179,
+                "materialize_ms": 0.2548330000000014,
+                "power_ms": 1.2359170000000006,
+                "serialize_ms": 0.1765420000000013
+              },
+              {
+                "machine_ms": 0.05220900000000128,
+                "materialize_ms": 0.22433300000000145,
+                "power_ms": 1.403333,
+                "serialize_ms": 0.15845900000000057
+              },
+              {
+                "machine_ms": 0.04241599999999579,
+                "materialize_ms": 0.22725000000000506,
+                "power_ms": 1.2332079999999976,
+                "serialize_ms": 0.1294159999999991
+              },
+              {
+                "machine_ms": 0.04970800000000253,
+                "materialize_ms": 0.19733300000000042,
+                "power_ms": 1.5692500000000038,
+                "serialize_ms": 0.14179099999999778
+              }
+            ],
+            "serialize_ms": 0.14179099999999778,
+            "write_ms": 0.03379200000000537
+          },
+          "repeat": 6,
+          "timeout_seconds": 10.0,
+          "wall_ms": 56.507167
+        },
+        "rust": {
+          "direct_exit": 0,
+          "mode": "rust",
+          "output_sha256": "560ef19afd3592d70305fcc4c7014e704662f4891bd9e8e60ef630162a84e4ab",
+          "phase": {
+            "input_bytes": 2104,
+            "mode": "power",
+            "output_bytes": 8472,
+            "parse_ms": 0.010375,
+            "products": 6,
+            "read_ms": 0.010291,
+            "samples": [
+              {
+                "build_ms": 0.000542,
+                "kernel_ms": 0.225333,
+                "materialize_ms": 0.002541,
+                "serialize_ms": 0.0029579999999999997,
+                "setup_ms": 0.001709
+              },
+              {
+                "build_ms": 0.0005,
+                "kernel_ms": 0.21295799999999998,
+                "materialize_ms": 0.001833,
+                "serialize_ms": 0.0029579999999999997,
+                "setup_ms": 0.000375
+              },
+              {
+                "build_ms": 0.000417,
+                "kernel_ms": 0.22599999999999998,
+                "materialize_ms": 0.001708,
+                "serialize_ms": 0.00075,
+                "setup_ms": 0.000375
+              },
+              {
+                "build_ms": 0.000417,
+                "kernel_ms": 0.264791,
+                "materialize_ms": 0.001583,
+                "serialize_ms": 0.00175,
+                "setup_ms": 0.000334
+              },
+              {
+                "build_ms": 0.000417,
+                "kernel_ms": 0.22041699999999997,
+                "materialize_ms": 0.0015409999999999998,
+                "serialize_ms": 0.000875,
+                "setup_ms": 0.00033299999999999996
+              },
+              {
+                "build_ms": 0.00041600000000000003,
+                "kernel_ms": 0.244,
+                "materialize_ms": 0.0015409999999999998,
+                "serialize_ms": 0.001792,
+                "setup_ms": 0.00033299999999999996
+              }
+            ],
+            "write_ms": 0.008792
+          },
+          "repeat": 6,
+          "timeout_seconds": 10.0,
+          "wall_ms": 6.486458
+        }
+      }
+    },
+    {
+      "admission": {
+        "compact": {
+          "direct_exit": 0,
+          "mode": "compact",
+          "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+          "phase": {
+            "build_ms": 1.5831660000000056,
+            "input_bytes": 132152,
+            "kernel_ms": 0.774792000000005,
+            "machine_ms": 6.231709000000002,
+            "materialize_ms": 0.3499580000000009,
+            "mode": "power-compact",
+            "module_load_ms": 1.405708999999998,
+            "output_bytes": 8472,
+            "parse_ms": 6.256541000000002,
+            "power_ms": 2.6482499999999973,
+            "products": 6,
+            "read_ms": 1.4286669999999972,
+            "samples": [
+              {
+                "build_ms": 1.5831660000000056,
+                "kernel_ms": 0.774792000000005,
+                "machine_ms": 6.231709000000002,
+                "materialize_ms": 0.3499580000000009,
+                "power_ms": 2.6482499999999973,
+                "serialize_ms": 0.498541000000003,
+                "setup_ms": 0.12491699999999639
+              }
+            ],
+            "serialize_ms": 0.498541000000003,
+            "setup_ms": 0.12491699999999639,
+            "write_ms": 0.05466599999999744
+          },
+          "repeat": 1,
+          "timeout_seconds": 10.0,
+          "wall_ms": 60.732292
+        },
+        "instrumented": {
+          "direct_exit": 0,
+          "mode": "instrumented",
+          "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+          "phase": {
+            "build_ms": 1.465167000000001,
+            "input_bytes": 132152,
+            "kernel_ms": 0.7366659999999996,
+            "machine_ms": 5.748958999999999,
+            "materialize_ms": 11.713000000000001,
+            "mode": "power-instrumented",
+            "module_load_ms": 1.029083,
+            "output_bytes": 8472,
+            "parse_ms": 5.9325410000000005,
+            "power_ms": 2.431416999999996,
+            "products": 6,
+            "read_ms": 1.2292079999999999,
+            "samples": [
+              {
+                "build_ms": 1.465167000000001,
+                "kernel_ms": 0.7366659999999996,
+                "machine_ms": 5.748958999999999,
+                "materialize_ms": 11.713000000000001,
+                "power_ms": 2.431416999999996,
+                "serialize_ms": 0.5289999999999964,
+                "setup_ms": 0.1151660000000021
+              }
+            ],
+            "serialize_ms": 0.5289999999999964,
+            "setup_ms": 0.1151660000000021,
+            "write_ms": 0.046458999999998696
+          },
+          "repeat": 1,
+          "timeout_seconds": 10.0,
+          "wall_ms": 69.418334
+        },
+        "original": {
+          "direct_exit": 0,
+          "mode": "original",
+          "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+          "phase": {
+            "input_bytes": 132152,
+            "machine_ms": 6.219332999999999,
+            "materialize_ms": 12.009041000000003,
+            "mode": "power-original",
+            "module_load_ms": 0.7236249999999984,
+            "output_bytes": 8472,
+            "parse_ms": 6.307000000000002,
+            "power_ms": 2.3922079999999966,
+            "products": 6,
+            "read_ms": 1.2092920000000014,
+            "samples": [
+              {
+                "machine_ms": 6.219332999999999,
+                "materialize_ms": 12.009041000000003,
+                "power_ms": 2.3922079999999966,
+                "serialize_ms": 0.5328750000000042
+              }
+            ],
+            "serialize_ms": 0.5328750000000042,
+            "write_ms": 0.03187499999999943
+          },
+          "repeat": 1,
+          "timeout_seconds": 10.0,
+          "wall_ms": 70.580041
+        },
+        "rust": {
+          "direct_exit": 0,
+          "mode": "rust",
+          "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+          "phase": {
+            "input_bytes": 132152,
+            "mode": "power",
+            "output_bytes": 8472,
+            "parse_ms": 0.13020800000000002,
+            "products": 6,
+            "read_ms": 1.106708,
+            "samples": [
+              {
+                "build_ms": 0.082041,
+                "kernel_ms": 0.089875,
+                "materialize_ms": 0.001375,
+                "serialize_ms": 0.002125,
+                "setup_ms": 0.004792
+              }
+            ],
+            "write_ms": 0.007625
+          },
+          "repeat": 1,
+          "timeout_seconds": 10.0,
+          "wall_ms": 6.729708
+        }
+      },
+      "case": {
+        "basis": {
+          "kind": "SYNTHETIC_DENSE_REPEATED",
+          "recipe": "two 128-node complete directed components including self edges"
+        },
+        "distinct_edges": 32768,
+        "goal_size": 52,
+        "initial_distinct_image_rows": 2,
+        "input_bytes": 132152,
+        "input_sha256": "e48abc243a25c697e6a381ae69675227da290274dd37d7500c410f29a692ed2d",
+        "length_decimal": "17",
+        "listed_edges": 32768,
+        "n": 256,
+        "name": "synthetic-dense-block-256"
+      },
+      "cold": {
+        "compact": [
+          {
+            "direct_exit": 0,
+            "mode": "compact",
+            "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+            "phase": {
+              "build_ms": 1.5644589999999994,
+              "input_bytes": 132152,
+              "kernel_ms": 0.7545000000000002,
+              "machine_ms": 5.897333,
+              "materialize_ms": 0.3312090000000012,
+              "mode": "power-compact",
+              "module_load_ms": 1.157,
+              "output_bytes": 8472,
+              "parse_ms": 6.060167,
+              "power_ms": 2.5311670000000035,
+              "products": 6,
+              "read_ms": 1.3740829999999988,
+              "samples": [
+                {
+                  "build_ms": 1.5644589999999994,
+                  "kernel_ms": 0.7545000000000002,
+                  "machine_ms": 5.897333,
+                  "materialize_ms": 0.3312090000000012,
+                  "power_ms": 2.5311670000000035,
+                  "serialize_ms": 0.4832499999999982,
+                  "setup_ms": 0.11291600000000557
+                }
+              ],
+              "serialize_ms": 0.4832499999999982,
+              "setup_ms": 0.11291600000000557,
+              "write_ms": 0.03458299999999781
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 59.65225
+          },
+          {
+            "direct_exit": 0,
+            "mode": "compact",
+            "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+            "phase": {
+              "build_ms": 1.688709000000003,
+              "input_bytes": 132152,
+              "kernel_ms": 0.8159589999999994,
+              "machine_ms": 6.209292000000001,
+              "materialize_ms": 0.42345900000000114,
+              "mode": "power-compact",
+              "module_load_ms": 1.132083999999999,
+              "output_bytes": 8472,
+              "parse_ms": 5.963249999999999,
+              "power_ms": 2.747,
+              "products": 6,
+              "read_ms": 1.1997919999999986,
+              "samples": [
+                {
+                  "build_ms": 1.688709000000003,
+                  "kernel_ms": 0.8159589999999994,
+                  "machine_ms": 6.209292000000001,
+                  "materialize_ms": 0.42345900000000114,
+                  "power_ms": 2.747,
+                  "serialize_ms": 0.5015000000000001,
+                  "setup_ms": 0.11420799999999787
+                }
+              ],
+              "serialize_ms": 0.5015000000000001,
+              "setup_ms": 0.11420799999999787,
+              "write_ms": 0.03054199999999696
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 60.329875
+          },
+          {
+            "direct_exit": 0,
+            "mode": "compact",
+            "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+            "phase": {
+              "build_ms": 1.6893749999999983,
+              "input_bytes": 132152,
+              "kernel_ms": 0.7590000000000003,
+              "machine_ms": 5.889958,
+              "materialize_ms": 0.337333000000001,
+              "mode": "power-compact",
+              "module_load_ms": 1.072582999999998,
+              "output_bytes": 8472,
+              "parse_ms": 6.259625,
+              "power_ms": 2.706959000000005,
+              "products": 6,
+              "read_ms": 1.2029579999999989,
+              "samples": [
+                {
+                  "build_ms": 1.6893749999999983,
+                  "kernel_ms": 0.7590000000000003,
+                  "machine_ms": 5.889958,
+                  "materialize_ms": 0.337333000000001,
+                  "power_ms": 2.706959000000005,
+                  "serialize_ms": 0.47358299999999787,
+                  "setup_ms": 0.13962500000000233
+                }
+              ],
+              "serialize_ms": 0.47358299999999787,
+              "setup_ms": 0.13962500000000233,
+              "write_ms": 0.029375000000001705
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 59.457041
+          }
+        ],
+        "instrumented": [
+          {
+            "direct_exit": 0,
+            "mode": "instrumented",
+            "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+            "phase": {
+              "build_ms": 1.5342079999999996,
+              "input_bytes": 132152,
+              "kernel_ms": 0.7399589999999989,
+              "machine_ms": 6.028041999999996,
+              "materialize_ms": 11.760083000000002,
+              "mode": "power-instrumented",
+              "module_load_ms": 1.1400830000000006,
+              "output_bytes": 8472,
+              "parse_ms": 6.309000000000001,
+              "power_ms": 2.5307499999999976,
+              "products": 6,
+              "read_ms": 1.3022920000000013,
+              "samples": [
+                {
+                  "build_ms": 1.5342079999999996,
+                  "kernel_ms": 0.7399589999999989,
+                  "machine_ms": 6.028041999999996,
+                  "materialize_ms": 11.760083000000002,
+                  "power_ms": 2.5307499999999976,
+                  "serialize_ms": 0.5294999999999987,
+                  "setup_ms": 0.11658400000000313
+                }
+              ],
+              "serialize_ms": 0.5294999999999987,
+              "setup_ms": 0.11658400000000313,
+              "write_ms": 0.030666000000003635
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 71.927708
+          },
+          {
+            "direct_exit": 0,
+            "mode": "instrumented",
+            "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+            "phase": {
+              "build_ms": 1.4684579999999983,
+              "input_bytes": 132152,
+              "kernel_ms": 0.7265000000000015,
+              "machine_ms": 5.7749169999999985,
+              "materialize_ms": 11.561917000000001,
+              "mode": "power-instrumented",
+              "module_load_ms": 1.088791999999998,
+              "output_bytes": 8472,
+              "parse_ms": 5.93675,
+              "power_ms": 2.4235830000000007,
+              "products": 6,
+              "read_ms": 1.2241660000000003,
+              "samples": [
+                {
+                  "build_ms": 1.4684579999999983,
+                  "kernel_ms": 0.7265000000000015,
+                  "machine_ms": 5.7749169999999985,
+                  "materialize_ms": 11.561917000000001,
+                  "power_ms": 2.4235830000000007,
+                  "serialize_ms": 0.49229199999999906,
+                  "setup_ms": 0.11341699999999832
+                }
+              ],
+              "serialize_ms": 0.49229199999999906,
+              "setup_ms": 0.11341699999999832,
+              "write_ms": 0.03774999999999551
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 71.200167
+          },
+          {
+            "direct_exit": 0,
+            "mode": "instrumented",
+            "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+            "phase": {
+              "build_ms": 1.568957999999995,
+              "input_bytes": 132152,
+              "kernel_ms": 0.7449170000000009,
+              "machine_ms": 6.133749999999996,
+              "materialize_ms": 12.195416999999999,
+              "mode": "power-instrumented",
+              "module_load_ms": 1.3092919999999992,
+              "output_bytes": 8472,
+              "parse_ms": 6.237333,
+              "power_ms": 2.5812080000000037,
+              "products": 6,
+              "read_ms": 1.2615830000000017,
+              "samples": [
+                {
+                  "build_ms": 1.568957999999995,
+                  "kernel_ms": 0.7449170000000009,
+                  "machine_ms": 6.133749999999996,
+                  "materialize_ms": 12.195416999999999,
+                  "power_ms": 2.5812080000000037,
+                  "serialize_ms": 0.502915999999999,
+                  "setup_ms": 0.12754200000000537
+                }
+              ],
+              "serialize_ms": 0.502915999999999,
+              "setup_ms": 0.12754200000000537,
+              "write_ms": 0.03004200000000168
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 72.214208
+          }
+        ],
+        "original": [
+          {
+            "direct_exit": 0,
+            "mode": "original",
+            "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+            "phase": {
+              "input_bytes": 132152,
+              "machine_ms": 6.356082999999998,
+              "materialize_ms": 11.960832999999994,
+              "mode": "power-original",
+              "module_load_ms": 0.7132499999999986,
+              "output_bytes": 8472,
+              "parse_ms": 6.027917000000002,
+              "power_ms": 2.5948330000000013,
+              "products": 6,
+              "read_ms": 1.2375419999999977,
+              "samples": [
+                {
+                  "machine_ms": 6.356082999999998,
+                  "materialize_ms": 11.960832999999994,
+                  "power_ms": 2.5948330000000013,
+                  "serialize_ms": 0.5449169999999981
+                }
+              ],
+              "serialize_ms": 0.5449169999999981,
+              "write_ms": 0.03495800000000315
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 72.162625
+          },
+          {
+            "direct_exit": 0,
+            "mode": "original",
+            "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+            "phase": {
+              "input_bytes": 132152,
+              "machine_ms": 5.886042,
+              "materialize_ms": 12.039458000000003,
+              "mode": "power-original",
+              "module_load_ms": 0.7559579999999997,
+              "output_bytes": 8472,
+              "parse_ms": 5.985250000000001,
+              "power_ms": 2.5110829999999993,
+              "products": 6,
+              "read_ms": 1.2097499999999997,
+              "samples": [
+                {
+                  "machine_ms": 5.886042,
+                  "materialize_ms": 12.039458000000003,
+                  "power_ms": 2.5110829999999993,
+                  "serialize_ms": 0.531958000000003
+                }
+              ],
+              "serialize_ms": 0.531958000000003,
+              "write_ms": 0.03062500000000057
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 70.238667
+          },
+          {
+            "direct_exit": 0,
+            "mode": "original",
+            "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+            "phase": {
+              "input_bytes": 132152,
+              "machine_ms": 5.776040999999996,
+              "materialize_ms": 12.147041999999999,
+              "mode": "power-original",
+              "module_load_ms": 0.935457999999997,
+              "output_bytes": 8472,
+              "parse_ms": 6.299624999999999,
+              "power_ms": 2.377749999999999,
+              "products": 6,
+              "read_ms": 1.3811660000000003,
+              "samples": [
+                {
+                  "machine_ms": 5.776040999999996,
+                  "materialize_ms": 12.147041999999999,
+                  "power_ms": 2.377749999999999,
+                  "serialize_ms": 0.5294579999999982
+                }
+              ],
+              "serialize_ms": 0.5294579999999982,
+              "write_ms": 0.03862500000000324
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 72.622917
+          }
+        ],
+        "rust": [
+          {
+            "direct_exit": 0,
+            "mode": "rust",
+            "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+            "phase": {
+              "input_bytes": 132152,
+              "mode": "power",
+              "output_bytes": 8472,
+              "parse_ms": 0.134292,
+              "products": 6,
+              "read_ms": 1.0458749999999999,
+              "samples": [
+                {
+                  "build_ms": 0.10691600000000001,
+                  "kernel_ms": 0.092917,
+                  "materialize_ms": 0.0013340000000000001,
+                  "serialize_ms": 0.00275,
+                  "setup_ms": 0.006292
+                }
+              ],
+              "write_ms": 0.007166
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 6.541292
+          },
+          {
+            "direct_exit": 0,
+            "mode": "rust",
+            "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+            "phase": {
+              "input_bytes": 132152,
+              "mode": "power",
+              "output_bytes": 8472,
+              "parse_ms": 0.115958,
+              "products": 6,
+              "read_ms": 0.850958,
+              "samples": [
+                {
+                  "build_ms": 0.081834,
+                  "kernel_ms": 0.102625,
+                  "materialize_ms": 0.0014169999999999999,
+                  "serialize_ms": 0.001792,
+                  "setup_ms": 0.00175
+                }
+              ],
+              "write_ms": 0.007
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 5.642
+          },
+          {
+            "direct_exit": 0,
+            "mode": "rust",
+            "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+            "phase": {
+              "input_bytes": 132152,
+              "mode": "power",
+              "output_bytes": 8472,
+              "parse_ms": 0.119709,
+              "products": 6,
+              "read_ms": 0.8415,
+              "samples": [
+                {
+                  "build_ms": 0.08174999999999999,
+                  "kernel_ms": 0.08608299999999999,
+                  "materialize_ms": 0.001375,
+                  "serialize_ms": 0.001625,
+                  "setup_ms": 0.001666
+                }
+              ],
+              "write_ms": 0.006375
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 5.943917
+          }
+        ]
+      },
+      "oracle_ms": 80.425833,
+      "proof": {
+        "input_sha256": "e48abc243a25c697e6a381ae69675227da290274dd37d7500c410f29a692ed2d",
+        "kind": "power",
+        "labels_counts": {
+          "0": 0,
+          "1": 256,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "length_decimal": "17",
+        "matrix_exact": true,
+        "n": 256,
+        "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+        "products": 6,
+        "reachable_entries": 32768
+      },
+      "status": "COMPLETE_EXACT_PROCESS_OUTPUTS",
+      "summary": {
+        "by_mode": {
+          "compact": {
+            "cold_internal": {
+              "build_ms": {
+                "max_ms": 1.6893749999999983,
+                "median_ms": 1.688709000000003,
+                "min_ms": 1.5644589999999994,
+                "n": 3
+              },
+              "kernel_ms": {
+                "max_ms": 0.8159589999999994,
+                "median_ms": 0.7590000000000003,
+                "min_ms": 0.7545000000000002,
+                "n": 3
+              },
+              "machine_ms": {
+                "max_ms": 6.209292000000001,
+                "median_ms": 5.897333,
+                "min_ms": 5.889958,
+                "n": 3
+              },
+              "materialize_ms": {
+                "max_ms": 0.42345900000000114,
+                "median_ms": 0.337333000000001,
+                "min_ms": 0.3312090000000012,
+                "n": 3
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 0.9249590000000012,
+                "median_ms": 0.8144589999999994,
+                "min_ms": 0.8109159999999989,
+                "n": 3
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 9.753127000000003,
+                "median_ms": 9.288874,
+                "min_ms": 9.143667000000004,
+                "n": 3
+              },
+              "power_ms": {
+                "max_ms": 2.747,
+                "median_ms": 2.706959000000005,
+                "min_ms": 2.5311670000000035,
+                "n": 3
+              },
+              "serialize_ms": {
+                "max_ms": 0.5015000000000001,
+                "median_ms": 0.4832499999999982,
+                "min_ms": 0.47358299999999787,
+                "n": 3
+              },
+              "setup_ms": {
+                "max_ms": 0.13962500000000233,
+                "median_ms": 0.11420799999999787,
+                "min_ms": 0.11291600000000557,
+                "n": 3
+              }
+            },
+            "cold_wall_median_ms": 59.65225,
+            "cold_wall_ms": [
+              59.65225,
+              60.329875,
+              59.457041
+            ],
+            "warm_discard_first": {
+              "build_ms": 1.6246250000000018,
+              "kernel_ms": 0.7697080000000014,
+              "machine_ms": 6.50525,
+              "materialize_ms": 0.3824169999999967,
+              "power_ms": 2.6556659999999965,
+              "serialize_ms": 0.48954200000000014,
+              "setup_ms": 0.12179100000000176
+            },
+            "warm_read_parse_module_ms": {
+              "module_load_ms": 1.225125000000002,
+              "parse_ms": 6.069709,
+              "read_ms": 1.277000000000001,
+              "write_ms": 0.04816700000000651
+            },
+            "warm_retained": {
+              "build_ms": {
+                "max_ms": 1.2572090000000031,
+                "median_ms": 0.942541999999996,
+                "min_ms": 0.7438750000000027,
+                "n": 5
+              },
+              "kernel_ms": {
+                "max_ms": 0.6545419999999922,
+                "median_ms": 0.6454999999999984,
+                "min_ms": 0.617874999999998,
+                "n": 5
+              },
+              "machine_ms": {
+                "max_ms": 5.957042000000001,
+                "median_ms": 5.697249999999997,
+                "min_ms": 4.905250000000002,
+                "n": 5
+              },
+              "materialize_ms": {
+                "max_ms": 0.17795799999999673,
+                "median_ms": 0.14687500000000853,
+                "min_ms": 0.10633299999999224,
+                "n": 5
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 0.3712489999999917,
+                "median_ms": 0.3119999999999976,
+                "min_ms": 0.24254199999998605,
+                "n": 5
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 7.941040999999991,
+                "median_ms": 7.74495899999998,
+                "min_ms": 7.127708000000034,
+                "n": 5
+              },
+              "power_ms": {
+                "max_ms": 1.966124999999991,
+                "median_ms": 1.698166999999998,
+                "min_ms": 1.4751660000000015,
+                "n": 5
+              },
+              "serialize_ms": {
+                "max_ms": 0.21833300000000122,
+                "median_ms": 0.193290999999995,
+                "min_ms": 0.12225000000000819,
+                "n": 5
+              },
+              "setup_ms": {
+                "max_ms": 0.11399999999999721,
+                "median_ms": 0.07612500000000466,
+                "min_ms": 0.07254100000000108,
+                "n": 5
+              }
+            },
+            "warm_whole_process_wall_ms": 101.320792
+          },
+          "instrumented": {
+            "cold_internal": {
+              "build_ms": {
+                "max_ms": 1.568957999999995,
+                "median_ms": 1.5342079999999996,
+                "min_ms": 1.4684579999999983,
+                "n": 3
+              },
+              "kernel_ms": {
+                "max_ms": 0.7449170000000009,
+                "median_ms": 0.7399589999999989,
+                "min_ms": 0.7265000000000015,
+                "n": 3
+              },
+              "machine_ms": {
+                "max_ms": 6.133749999999996,
+                "median_ms": 6.028041999999996,
+                "min_ms": 5.7749169999999985,
+                "n": 3
+              },
+              "materialize_ms": {
+                "max_ms": 12.195416999999999,
+                "median_ms": 11.760083000000002,
+                "min_ms": 11.561917000000001,
+                "n": 3
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 12.698332999999998,
+                "median_ms": 12.289583,
+                "min_ms": 12.054209,
+                "n": 3
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 21.273499999999995,
+                "median_ms": 20.708375999999998,
+                "min_ms": 20.137500999999997,
+                "n": 3
+              },
+              "power_ms": {
+                "max_ms": 2.5812080000000037,
+                "median_ms": 2.5307499999999976,
+                "min_ms": 2.4235830000000007,
+                "n": 3
+              },
+              "serialize_ms": {
+                "max_ms": 0.5294999999999987,
+                "median_ms": 0.502915999999999,
+                "min_ms": 0.49229199999999906,
+                "n": 3
+              },
+              "setup_ms": {
+                "max_ms": 0.12754200000000537,
+                "median_ms": 0.11658400000000313,
+                "min_ms": 0.11341699999999832,
+                "n": 3
+              }
+            },
+            "cold_wall_median_ms": 71.927708,
+            "cold_wall_ms": [
+              71.927708,
+              71.200167,
+              72.214208
+            ],
+            "warm_discard_first": {
+              "build_ms": 1.6085829999999959,
+              "kernel_ms": 0.7906249999999986,
+              "machine_ms": 6.320000000000004,
+              "materialize_ms": 11.871249999999996,
+              "power_ms": 2.6757909999999967,
+              "serialize_ms": 0.501375000000003,
+              "setup_ms": 0.12583300000000008
+            },
+            "warm_read_parse_module_ms": {
+              "module_load_ms": 1.0716249999999974,
+              "parse_ms": 6.148500000000002,
+              "read_ms": 1.2307500000000005,
+              "write_ms": 0.03954199999998309
+            },
+            "warm_retained": {
+              "build_ms": {
+                "max_ms": 1.3362079999999992,
+                "median_ms": 0.8056669999999997,
+                "min_ms": 0.7282500000000027,
+                "n": 5
+              },
+              "kernel_ms": {
+                "max_ms": 0.8642090000000024,
+                "median_ms": 0.6372500000000088,
+                "min_ms": 0.6132090000000119,
+                "n": 5
+              },
+              "machine_ms": {
+                "max_ms": 5.8735829999999964,
+                "median_ms": 5.163166000000004,
+                "min_ms": 4.623207999999991,
+                "n": 5
+              },
+              "materialize_ms": {
+                "max_ms": 10.968750000000014,
+                "median_ms": 9.867083999999991,
+                "min_ms": 9.296582999999998,
+                "n": 5
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 11.101624999999999,
+                "median_ms": 10.023541999999992,
+                "min_ms": 9.515791000000007,
+                "n": 5
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 18.641042,
+                "median_ms": 16.212998999999982,
+                "min_ms": 16.169791999999987,
+                "n": 5
+              },
+              "power_ms": {
+                "max_ms": 2.0374589999999984,
+                "median_ms": 1.5531669999999949,
+                "min_ms": 1.4837500000000006,
+                "n": 5
+              },
+              "serialize_ms": {
+                "max_ms": 0.42704099999998846,
+                "median_ms": 0.196124999999995,
+                "min_ms": 0.1328749999999843,
+                "n": 5
+              },
+              "setup_ms": {
+                "max_ms": 0.09904099999999971,
+                "median_ms": 0.07387500000000102,
+                "min_ms": 0.07308300000001111,
+                "n": 5
+              }
+            },
+            "warm_whole_process_wall_ms": 157.893375
+          },
+          "original": {
+            "cold_internal": {
+              "machine_ms": {
+                "max_ms": 6.356082999999998,
+                "median_ms": 5.886042,
+                "min_ms": 5.776040999999996,
+                "n": 3
+              },
+              "materialize_ms": {
+                "max_ms": 12.147041999999999,
+                "median_ms": 12.039458000000003,
+                "min_ms": 11.960832999999994,
+                "n": 3
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 12.676499999999997,
+                "median_ms": 12.571416000000006,
+                "min_ms": 12.505749999999992,
+                "n": 3
+              },
+              "power_ms": {
+                "max_ms": 2.5948330000000013,
+                "median_ms": 2.5110829999999993,
+                "min_ms": 2.377749999999999,
+                "n": 3
+              },
+              "serialize_ms": {
+                "max_ms": 0.5449169999999981,
+                "median_ms": 0.531958000000003,
+                "min_ms": 0.5294579999999982,
+                "n": 3
+              }
+            },
+            "cold_wall_median_ms": 72.162625,
+            "cold_wall_ms": [
+              72.162625,
+              70.238667,
+              72.622917
+            ],
+            "warm_discard_first": {
+              "machine_ms": 6.252374999999997,
+              "materialize_ms": 11.948708999999994,
+              "power_ms": 2.577458,
+              "serialize_ms": 0.5024999999999977
+            },
+            "warm_read_parse_module_ms": {
+              "module_load_ms": 0.7100830000000009,
+              "parse_ms": 6.2485420000000005,
+              "read_ms": 1.2867079999999973,
+              "write_ms": 0.05216699999999719
+            },
+            "warm_retained": {
+              "machine_ms": {
+                "max_ms": 5.780332999999999,
+                "median_ms": 5.360958000000004,
+                "min_ms": 4.444125,
+                "n": 5
+              },
+              "materialize_ms": {
+                "max_ms": 10.456542000000006,
+                "median_ms": 9.463082999999997,
+                "min_ms": 9.188416000000004,
+                "n": 5
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 10.669208000000005,
+                "median_ms": 9.616124999999997,
+                "min_ms": 9.404791000000003,
+                "n": 5
+              },
+              "power_ms": {
+                "max_ms": 2.042584000000005,
+                "median_ms": 1.6170840000000055,
+                "min_ms": 1.4622079999999897,
+                "n": 5
+              },
+              "serialize_ms": {
+                "max_ms": 0.21637499999999932,
+                "median_ms": 0.20470899999999403,
+                "min_ms": 0.15304199999999923,
+                "n": 5
+              }
+            },
+            "warm_whole_process_wall_ms": 158.518542
+          },
+          "rust": {
+            "cold_internal": {
+              "build_ms": {
+                "max_ms": 0.10691600000000001,
+                "median_ms": 0.081834,
+                "min_ms": 0.08174999999999999,
+                "n": 3
+              },
+              "kernel_ms": {
+                "max_ms": 0.102625,
+                "median_ms": 0.092917,
+                "min_ms": 0.08608299999999999,
+                "n": 3
+              },
+              "materialize_ms": {
+                "max_ms": 0.0014169999999999999,
+                "median_ms": 0.001375,
+                "min_ms": 0.0013340000000000001,
+                "n": 3
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 0.004084,
+                "median_ms": 0.003209,
+                "min_ms": 0.003,
+                "n": 3
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 0.210209,
+                "median_ms": 0.189418,
+                "min_ms": 0.17249899999999999,
+                "n": 3
+              },
+              "serialize_ms": {
+                "max_ms": 0.00275,
+                "median_ms": 0.001792,
+                "min_ms": 0.001625,
+                "n": 3
+              },
+              "setup_ms": {
+                "max_ms": 0.006292,
+                "median_ms": 0.00175,
+                "min_ms": 0.001666,
+                "n": 3
+              }
+            },
+            "cold_wall_median_ms": 5.943917,
+            "cold_wall_ms": [
+              6.541292,
+              5.642,
+              5.943917
+            ],
+            "warm_discard_first": {
+              "build_ms": 0.081708,
+              "kernel_ms": 0.094125,
+              "materialize_ms": 0.001375,
+              "serialize_ms": 0.002333,
+              "setup_ms": 0.002375
+            },
+            "warm_read_parse_module_ms": {
+              "parse_ms": 0.125375,
+              "read_ms": 0.981125,
+              "write_ms": 0.009415999999999999
+            },
+            "warm_retained": {
+              "build_ms": {
+                "max_ms": 0.08158299999999999,
+                "median_ms": 0.08125,
+                "min_ms": 0.08125,
+                "n": 5
+              },
+              "kernel_ms": {
+                "max_ms": 0.085875,
+                "median_ms": 0.082583,
+                "min_ms": 0.079125,
+                "n": 5
+              },
+              "materialize_ms": {
+                "max_ms": 0.00125,
+                "median_ms": 0.0011250000000000001,
+                "min_ms": 0.001083,
+                "n": 5
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 0.00375,
+                "median_ms": 0.001876,
+                "min_ms": 0.001749,
+                "n": 5
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 0.170375,
+                "median_ms": 0.165917,
+                "min_ms": 0.162458,
+                "n": 5
+              },
+              "serialize_ms": {
+                "max_ms": 0.0025,
+                "median_ms": 0.000709,
+                "min_ms": 0.000625,
+                "n": 5
+              },
+              "setup_ms": {
+                "max_ms": 0.00041600000000000003,
+                "median_ms": 0.000334,
+                "min_ms": 0.00029099999999999997,
+                "n": 5
+              }
+            },
+            "warm_whole_process_wall_ms": 7.142125
+          }
+        },
+        "warm_conditional_ratios": {
+          "compact_over_rust_kernel_ms": {
+            "js_ms": 0.6454999999999984,
+            "ratio": 7.8163786735768666,
+            "rust_ms": 0.082583
+          },
+          "compact_over_rust_output_materialize_and_serialize_ms": {
+            "js_ms": 0.3119999999999976,
+            "ratio": 166.31130063965756,
+            "rust_ms": 0.001876
+          },
+          "compact_over_rust_phase_sum_with_normalized_output_ms": {
+            "js_ms": 7.74495899999998,
+            "ratio": 46.679719377761046,
+            "rust_ms": 0.165917
+          },
+          "instrumented_over_rust_kernel_ms": {
+            "js_ms": 0.6372500000000088,
+            "ratio": 7.716479178523531,
+            "rust_ms": 0.082583
+          },
+          "instrumented_over_rust_output_materialize_and_serialize_ms": {
+            "js_ms": 10.023541999999992,
+            "ratio": 5343.039445628993,
+            "rust_ms": 0.001876
+          },
+          "instrumented_over_rust_phase_sum_with_normalized_output_ms": {
+            "js_ms": 16.212998999999982,
+            "ratio": 97.71752743841789,
+            "rust_ms": 0.165917
+          }
+        }
+      },
+      "warm": {
+        "compact": {
+          "direct_exit": 0,
+          "mode": "compact",
+          "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+          "phase": {
+            "build_ms": 0.814707999999996,
+            "input_bytes": 132152,
+            "kernel_ms": 0.6545419999999922,
+            "machine_ms": 5.957042000000001,
+            "materialize_ms": 0.10633299999999224,
+            "mode": "power-compact",
+            "module_load_ms": 1.225125000000002,
+            "output_bytes": 8472,
+            "parse_ms": 6.069709,
+            "power_ms": 1.5645839999999964,
+            "products": 6,
+            "read_ms": 1.277000000000001,
+            "samples": [
+              {
+                "build_ms": 1.6246250000000018,
+                "kernel_ms": 0.7697080000000014,
+                "machine_ms": 6.50525,
+                "materialize_ms": 0.3824169999999967,
+                "power_ms": 2.6556659999999965,
+                "serialize_ms": 0.48954200000000014,
+                "setup_ms": 0.12179100000000176
+              },
+              {
+                "build_ms": 1.1959170000000015,
+                "kernel_ms": 0.617874999999998,
+                "machine_ms": 5.642000000000003,
+                "materialize_ms": 0.17795799999999673,
+                "power_ms": 1.9363340000000022,
+                "serialize_ms": 0.193290999999995,
+                "setup_ms": 0.11399999999999721
+              },
+              {
+                "build_ms": 0.942541999999996,
+                "kernel_ms": 0.6525829999999999,
+                "machine_ms": 5.848083000000003,
+                "materialize_ms": 0.14962500000000034,
+                "power_ms": 1.698166999999998,
+                "serialize_ms": 0.21833300000000122,
+                "setup_ms": 0.07708300000000179
+              },
+              {
+                "build_ms": 0.7438750000000027,
+                "kernel_ms": 0.6454999999999984,
+                "machine_ms": 5.697249999999997,
+                "materialize_ms": 0.1147500000000008,
+                "power_ms": 1.4751660000000015,
+                "serialize_ms": 0.19724999999999682,
+                "setup_ms": 0.07254100000000108
+              },
+              {
+                "build_ms": 1.2572090000000031,
+                "kernel_ms": 0.6235830000000107,
+                "machine_ms": 4.905250000000002,
+                "materialize_ms": 0.14687500000000853,
+                "power_ms": 1.966124999999991,
+                "serialize_ms": 0.12225000000000819,
+                "setup_ms": 0.07254100000000108
+              },
+              {
+                "build_ms": 0.814707999999996,
+                "kernel_ms": 0.6545419999999922,
+                "machine_ms": 5.957042000000001,
+                "materialize_ms": 0.10633299999999224,
+                "power_ms": 1.5645839999999964,
+                "serialize_ms": 0.1362089999999938,
+                "setup_ms": 0.07612500000000466
+              }
+            ],
+            "serialize_ms": 0.1362089999999938,
+            "setup_ms": 0.07612500000000466,
+            "write_ms": 0.04816700000000651
+          },
+          "repeat": 6,
+          "timeout_seconds": 10.0,
+          "wall_ms": 101.320792
+        },
+        "instrumented": {
+          "direct_exit": 0,
+          "mode": "instrumented",
+          "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+          "phase": {
+            "build_ms": 0.7282500000000027,
+            "input_bytes": 132152,
+            "kernel_ms": 0.8642090000000024,
+            "machine_ms": 5.8735829999999964,
+            "materialize_ms": 10.968750000000014,
+            "mode": "power-instrumented",
+            "module_load_ms": 1.0716249999999974,
+            "output_bytes": 8472,
+            "parse_ms": 6.148500000000002,
+            "power_ms": 1.6846669999999904,
+            "products": 6,
+            "read_ms": 1.2307500000000005,
+            "samples": [
+              {
+                "build_ms": 1.6085829999999959,
+                "kernel_ms": 0.7906249999999986,
+                "machine_ms": 6.320000000000004,
+                "materialize_ms": 11.871249999999996,
+                "power_ms": 2.6757909999999967,
+                "serialize_ms": 0.501375000000003,
+                "setup_ms": 0.12583300000000008
+              },
+              {
+                "build_ms": 0.8056669999999997,
+                "kernel_ms": 0.6331660000000028,
+                "machine_ms": 5.459916999999997,
+                "materialize_ms": 10.260125000000002,
+                "power_ms": 1.5531669999999949,
+                "serialize_ms": 0.42704099999998846,
+                "setup_ms": 0.09904099999999971
+              },
+              {
+                "build_ms": 0.752082999999999,
+                "kernel_ms": 0.64224999999999,
+                "machine_ms": 5.163166000000004,
+                "materialize_ms": 9.384749999999997,
+                "power_ms": 1.4837500000000006,
+                "serialize_ms": 0.196124999999995,
+                "setup_ms": 0.0746249999999975
+              },
+              {
+                "build_ms": 1.3362079999999992,
+                "kernel_ms": 0.6132090000000119,
+                "machine_ms": 4.647083999999992,
+                "materialize_ms": 9.296582999999998,
+                "power_ms": 2.0374589999999984,
+                "serialize_ms": 0.21920800000000895,
+                "setup_ms": 0.07308300000001111
+              },
+              {
+                "build_ms": 0.811916999999994,
+                "kernel_ms": 0.6372500000000088,
+                "machine_ms": 4.623207999999991,
+                "materialize_ms": 9.867083999999991,
+                "power_ms": 1.5434170000000051,
+                "serialize_ms": 0.15645800000000065,
+                "setup_ms": 0.07387500000000102
+              },
+              {
+                "build_ms": 0.7282500000000027,
+                "kernel_ms": 0.8642090000000024,
+                "machine_ms": 5.8735829999999964,
+                "materialize_ms": 10.968750000000014,
+                "power_ms": 1.6846669999999904,
+                "serialize_ms": 0.1328749999999843,
+                "setup_ms": 0.07337499999999864
+              }
+            ],
+            "serialize_ms": 0.1328749999999843,
+            "setup_ms": 0.07337499999999864,
+            "write_ms": 0.03954199999998309
+          },
+          "repeat": 6,
+          "timeout_seconds": 10.0,
+          "wall_ms": 157.893375
+        },
+        "original": {
+          "direct_exit": 0,
+          "mode": "original",
+          "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+          "phase": {
+            "input_bytes": 132152,
+            "machine_ms": 5.780332999999999,
+            "materialize_ms": 9.463082999999997,
+            "mode": "power-original",
+            "module_load_ms": 0.7100830000000009,
+            "output_bytes": 8472,
+            "parse_ms": 6.2485420000000005,
+            "power_ms": 1.6170840000000055,
+            "products": 6,
+            "read_ms": 1.2867079999999973,
+            "samples": [
+              {
+                "machine_ms": 6.252374999999997,
+                "materialize_ms": 11.948708999999994,
+                "power_ms": 2.577458,
+                "serialize_ms": 0.5024999999999977
+              },
+              {
+                "machine_ms": 5.360958000000004,
+                "materialize_ms": 10.456542000000006,
+                "power_ms": 1.6205830000000034,
+                "serialize_ms": 0.2126659999999987
+              },
+              {
+                "machine_ms": 5.697709000000003,
+                "materialize_ms": 9.206541000000001,
+                "power_ms": 1.490957999999992,
+                "serialize_ms": 0.20470899999999403
+              },
+              {
+                "machine_ms": 4.7993339999999876,
+                "materialize_ms": 9.188416000000004,
+                "power_ms": 2.042584000000005,
+                "serialize_ms": 0.21637499999999932
+              },
+              {
+                "machine_ms": 4.444125,
+                "materialize_ms": 10.09983299999999,
+                "power_ms": 1.4622079999999897,
+                "serialize_ms": 0.15349999999999397
+              },
+              {
+                "machine_ms": 5.780332999999999,
+                "materialize_ms": 9.463082999999997,
+                "power_ms": 1.6170840000000055,
+                "serialize_ms": 0.15304199999999923
+              }
+            ],
+            "serialize_ms": 0.15304199999999923,
+            "write_ms": 0.05216699999999719
+          },
+          "repeat": 6,
+          "timeout_seconds": 10.0,
+          "wall_ms": 158.518542
+        },
+        "rust": {
+          "direct_exit": 0,
+          "mode": "rust",
+          "output_sha256": "551b3c39403b1a8d6e38c3bc0af7e7b843ab9603c78bfed05f50a56028788880",
+          "phase": {
+            "input_bytes": 132152,
+            "mode": "power",
+            "output_bytes": 8472,
+            "parse_ms": 0.125375,
+            "products": 6,
+            "read_ms": 0.981125,
+            "samples": [
+              {
+                "build_ms": 0.081708,
+                "kernel_ms": 0.094125,
+                "materialize_ms": 0.001375,
+                "serialize_ms": 0.002333,
+                "setup_ms": 0.002375
+              },
+              {
+                "build_ms": 0.08158299999999999,
+                "kernel_ms": 0.082625,
+                "materialize_ms": 0.00125,
+                "serialize_ms": 0.0025,
+                "setup_ms": 0.00041600000000000003
+              },
+              {
+                "build_ms": 0.081417,
+                "kernel_ms": 0.081166,
+                "materialize_ms": 0.001167,
+                "serialize_ms": 0.000709,
+                "setup_ms": 0.000334
+              },
+              {
+                "build_ms": 0.08125,
+                "kernel_ms": 0.079125,
+                "materialize_ms": 0.001083,
+                "serialize_ms": 0.0006659999999999999,
+                "setup_ms": 0.000334
+              },
+              {
+                "build_ms": 0.08125,
+                "kernel_ms": 0.085875,
+                "materialize_ms": 0.0011250000000000001,
+                "serialize_ms": 0.001834,
+                "setup_ms": 0.00029099999999999997
+              },
+              {
+                "build_ms": 0.08125,
+                "kernel_ms": 0.082583,
+                "materialize_ms": 0.0011250000000000001,
+                "serialize_ms": 0.000625,
+                "setup_ms": 0.000334
+              }
+            ],
+            "write_ms": 0.009415999999999999
+          },
+          "repeat": 6,
+          "timeout_seconds": 10.0,
+          "wall_ms": 7.142125
+        }
+      }
+    },
+    {
+      "admission": {
+        "compact": {
+          "direct_exit": 0,
+          "mode": "compact",
+          "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+          "phase": {
+            "build_ms": 0.25591700000000017,
+            "input_bytes": 16228,
+            "kernel_ms": 16.555166999999997,
+            "machine_ms": 0.7530830000000002,
+            "materialize_ms": 1.0238750000000039,
+            "mode": "power-compact",
+            "module_load_ms": 1.1369170000000004,
+            "output_bytes": 32849,
+            "parse_ms": 2.2033330000000007,
+            "power_ms": 17.129083,
+            "products": 6,
+            "read_ms": 0.05708399999999969,
+            "samples": [
+              {
+                "build_ms": 0.25591700000000017,
+                "kernel_ms": 16.555166999999997,
+                "machine_ms": 0.7530830000000002,
+                "materialize_ms": 1.0238750000000039,
+                "power_ms": 17.129083,
+                "serialize_ms": 1.0996659999999991,
+                "setup_ms": 0.22195800000000077
+              }
+            ],
+            "serialize_ms": 1.0996659999999991,
+            "setup_ms": 0.22195800000000077,
+            "write_ms": 0.05916599999999761
+          },
+          "repeat": 1,
+          "timeout_seconds": 10.0,
+          "wall_ms": 65.243917
+        },
+        "instrumented": {
+          "direct_exit": 0,
+          "mode": "instrumented",
+          "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+          "phase": {
+            "build_ms": 0.2765000000000022,
+            "input_bytes": 16228,
+            "kernel_ms": 16.581542,
+            "machine_ms": 0.8771249999999995,
+            "materialize_ms": 17.855125,
+            "mode": "power-instrumented",
+            "module_load_ms": 1.1965420000000009,
+            "output_bytes": 32849,
+            "parse_ms": 2.403791000000002,
+            "power_ms": 17.191541,
+            "products": 6,
+            "read_ms": 0.04749999999999943,
+            "samples": [
+              {
+                "build_ms": 0.2765000000000022,
+                "kernel_ms": 16.581542,
+                "machine_ms": 0.8771249999999995,
+                "materialize_ms": 17.855125,
+                "power_ms": 17.191541,
+                "serialize_ms": 1.540541999999995,
+                "setup_ms": 0.22308299999999903
+              }
+            ],
+            "serialize_ms": 1.540541999999995,
+            "setup_ms": 0.22308299999999903,
+            "write_ms": 0.061790999999999485
+          },
+          "repeat": 1,
+          "timeout_seconds": 10.0,
+          "wall_ms": 83.257583
+        },
+        "original": {
+          "direct_exit": 0,
+          "mode": "original",
+          "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+          "phase": {
+            "input_bytes": 16228,
+            "machine_ms": 0.8991250000000015,
+            "materialize_ms": 17.932874999999996,
+            "mode": "power-original",
+            "module_load_ms": 0.7643340000000016,
+            "output_bytes": 32849,
+            "parse_ms": 2.3483330000000002,
+            "power_ms": 17.188915999999995,
+            "products": 6,
+            "read_ms": 0.04245900000000091,
+            "samples": [
+              {
+                "machine_ms": 0.8991250000000015,
+                "materialize_ms": 17.932874999999996,
+                "power_ms": 17.188915999999995,
+                "serialize_ms": 0.9630830000000046
+              }
+            ],
+            "serialize_ms": 0.9630830000000046,
+            "write_ms": 0.06183300000000003
+          },
+          "repeat": 1,
+          "timeout_seconds": 10.0,
+          "wall_ms": 82.22525
+        },
+        "rust": {
+          "direct_exit": 0,
+          "mode": "rust",
+          "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+          "phase": {
+            "input_bytes": 16228,
+            "mode": "power",
+            "output_bytes": 32849,
+            "parse_ms": 0.025208,
+            "products": 6,
+            "read_ms": 0.013833,
+            "samples": [
+              {
+                "build_ms": 0.006042,
+                "kernel_ms": 0.705125,
+                "materialize_ms": 0.003583,
+                "serialize_ms": 0.011708,
+                "setup_ms": 0.0035
+              }
+            ],
+            "write_ms": 0.020584
+          },
+          "repeat": 1,
+          "timeout_seconds": 10.0,
+          "wall_ms": 5.603833
+        }
+      },
+      "case": {
+        "basis": {
+          "action_order": [
+            "present0",
+            "present1",
+            "enabled0",
+            "enabled1",
+            "bypassed0",
+            "bypassed1",
+            "increment_one"
+          ],
+          "goal": "present && amount == 100",
+          "kind": "ARCHIVED_SCOPED_SOURCE_QUALIFIED_NORMAL_SUBRELATION",
+          "live_source_sha256": "f151dd4a960c2879a9abb07b1143e15372155014611c97a929c8a645a8017177",
+          "normal_closure_checked": true,
+          "prior_artifact_sha256": "fff0a7cf69e84484c06b56bb7a494be7b698cd0795c9a7cc1e61d205b653c7c7",
+          "prior_trusted_relation_receipt": "5e993f31288d8e7eb827caba02e1bf2de11a10901a954130e4187c0daefa9235",
+          "projection": "forget action names, retain directed normal-return edges only; typed terminal has no successor",
+          "states_sha256": "2b8e1ae575dfbcaa4dcfc82c4fd94642a2be4687b68e806626af2abfcd7a9426",
+          "terminal_excluded": [
+            [
+              "0:100",
+              "increment_one"
+            ],
+            [
+              "4:100",
+              "increment_one"
+            ],
+            [
+              "5:100",
+              "increment_one"
+            ],
+            [
+              "6:100",
+              "increment_one"
+            ],
+            [
+              "7:100",
+              "increment_one"
+            ]
+          ],
+          "universal_scope": "exact length 17 all admitted normal paths from each canonical structural state, not all product histories; terminal and failure observability absent; not a safety/liveness claim",
+          "upstream_scope": "ISOLATED_DECLARED_SOURCE_SCOPE_NO_PRODUCTION_PROOF"
+        },
+        "distinct_edges": 2520,
+        "goal_size": 4,
+        "initial_distinct_image_rows": 504,
+        "input_bytes": 16228,
+        "input_sha256": "9fb79896e477b1f3f0e7cbb7003a813996e3835fe56f366287b9710cf749041b",
+        "length_decimal": "17",
+        "listed_edges": 3530,
+        "n": 505,
+        "name": "qualified-shadow-normal-505"
+      },
+      "cold": {
+        "compact": [
+          {
+            "direct_exit": 0,
+            "mode": "compact",
+            "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+            "phase": {
+              "build_ms": 0.26112499999999983,
+              "input_bytes": 16228,
+              "kernel_ms": 16.226708999999996,
+              "machine_ms": 0.7629169999999981,
+              "materialize_ms": 1.025666000000001,
+              "mode": "power-compact",
+              "module_load_ms": 1.1467910000000003,
+              "output_bytes": 32849,
+              "parse_ms": 2.258958,
+              "power_ms": 16.815542000000004,
+              "products": 6,
+              "read_ms": 0.04787500000000122,
+              "samples": [
+                {
+                  "build_ms": 0.26112499999999983,
+                  "kernel_ms": 16.226708999999996,
+                  "machine_ms": 0.7629169999999981,
+                  "materialize_ms": 1.025666000000001,
+                  "power_ms": 16.815542000000004,
+                  "serialize_ms": 0.9877499999999984,
+                  "setup_ms": 0.23383300000000062
+                }
+              ],
+              "serialize_ms": 0.9877499999999984,
+              "setup_ms": 0.23383300000000062,
+              "write_ms": 0.052792000000003725
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 64.193958
+          },
+          {
+            "direct_exit": 0,
+            "mode": "compact",
+            "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+            "phase": {
+              "build_ms": 0.32045800000000213,
+              "input_bytes": 16228,
+              "kernel_ms": 16.716625,
+              "machine_ms": 0.9047920000000005,
+              "materialize_ms": 0.8171670000000049,
+              "mode": "power-compact",
+              "module_load_ms": 1.1921250000000008,
+              "output_bytes": 32849,
+              "parse_ms": 2.2702920000000013,
+              "power_ms": 17.397709,
+              "products": 6,
+              "read_ms": 0.04979099999999903,
+              "samples": [
+                {
+                  "build_ms": 0.32045800000000213,
+                  "kernel_ms": 16.716625,
+                  "machine_ms": 0.9047920000000005,
+                  "materialize_ms": 0.8171670000000049,
+                  "power_ms": 17.397709,
+                  "serialize_ms": 0.9542919999999953,
+                  "setup_ms": 0.2343340000000005
+                }
+              ],
+              "serialize_ms": 0.9542919999999953,
+              "setup_ms": 0.2343340000000005,
+              "write_ms": 0.05158300000000082
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 66.090959
+          },
+          {
+            "direct_exit": 0,
+            "mode": "compact",
+            "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+            "phase": {
+              "build_ms": 0.2607089999999985,
+              "input_bytes": 16228,
+              "kernel_ms": 16.532917,
+              "machine_ms": 0.8277079999999977,
+              "materialize_ms": 0.8800829999999991,
+              "mode": "power-compact",
+              "module_load_ms": 1.1371249999999975,
+              "output_bytes": 32849,
+              "parse_ms": 2.2297499999999992,
+              "power_ms": 17.111167000000002,
+              "products": 6,
+              "read_ms": 0.04745899999999992,
+              "samples": [
+                {
+                  "build_ms": 0.2607089999999985,
+                  "kernel_ms": 16.532917,
+                  "machine_ms": 0.8277079999999977,
+                  "materialize_ms": 0.8800829999999991,
+                  "power_ms": 17.111167000000002,
+                  "serialize_ms": 1.0210419999999942,
+                  "setup_ms": 0.22370800000000202
+                }
+              ],
+              "serialize_ms": 1.0210419999999942,
+              "setup_ms": 0.22370800000000202,
+              "write_ms": 0.06058299999999406
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 64.793334
+          }
+        ],
+        "instrumented": [
+          {
+            "direct_exit": 0,
+            "mode": "instrumented",
+            "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+            "phase": {
+              "build_ms": 0.28141700000000114,
+              "input_bytes": 16228,
+              "kernel_ms": 16.755957999999996,
+              "machine_ms": 0.8007500000000007,
+              "materialize_ms": 17.671667,
+              "mode": "power-instrumented",
+              "module_load_ms": 1.2405409999999968,
+              "output_bytes": 32849,
+              "parse_ms": 2.465208999999998,
+              "power_ms": 17.380125000000003,
+              "products": 6,
+              "read_ms": 0.044624999999999915,
+              "samples": [
+                {
+                  "build_ms": 0.28141700000000114,
+                  "kernel_ms": 16.755957999999996,
+                  "machine_ms": 0.8007500000000007,
+                  "materialize_ms": 17.671667,
+                  "power_ms": 17.380125000000003,
+                  "serialize_ms": 1.3167079999999984,
+                  "setup_ms": 0.23474999999999824
+                }
+              ],
+              "serialize_ms": 1.3167079999999984,
+              "setup_ms": 0.23474999999999824,
+              "write_ms": 0.056458000000006336
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 82.364583
+          },
+          {
+            "direct_exit": 0,
+            "mode": "instrumented",
+            "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+            "phase": {
+              "build_ms": 0.2759999999999998,
+              "input_bytes": 16228,
+              "kernel_ms": 16.851666,
+              "machine_ms": 0.9270840000000007,
+              "materialize_ms": 17.793584000000003,
+              "mode": "power-instrumented",
+              "module_load_ms": 1.0587920000000004,
+              "output_bytes": 32849,
+              "parse_ms": 2.3986669999999997,
+              "power_ms": 17.477041,
+              "products": 6,
+              "read_ms": 0.039125000000002075,
+              "samples": [
+                {
+                  "build_ms": 0.2759999999999998,
+                  "kernel_ms": 16.851666,
+                  "machine_ms": 0.9270840000000007,
+                  "materialize_ms": 17.793584000000003,
+                  "power_ms": 17.477041,
+                  "serialize_ms": 1.5710419999999985,
+                  "setup_ms": 0.24991699999999994
+                }
+              ],
+              "serialize_ms": 1.5710419999999985,
+              "setup_ms": 0.24991699999999994,
+              "write_ms": 0.07675000000000409
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 82.832
+          },
+          {
+            "direct_exit": 0,
+            "mode": "instrumented",
+            "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+            "phase": {
+              "build_ms": 0.2970000000000006,
+              "input_bytes": 16228,
+              "kernel_ms": 16.787125,
+              "machine_ms": 0.8204589999999996,
+              "materialize_ms": 17.908792,
+              "mode": "power-instrumented",
+              "module_load_ms": 1.066791000000002,
+              "output_bytes": 32849,
+              "parse_ms": 2.139125,
+              "power_ms": 17.410208000000004,
+              "products": 6,
+              "read_ms": 0.03766699999999901,
+              "samples": [
+                {
+                  "build_ms": 0.2970000000000006,
+                  "kernel_ms": 16.787125,
+                  "machine_ms": 0.8204589999999996,
+                  "materialize_ms": 17.908792,
+                  "power_ms": 17.410208000000004,
+                  "serialize_ms": 1.3814160000000015,
+                  "setup_ms": 0.22258400000000123
+                }
+              ],
+              "serialize_ms": 1.3814160000000015,
+              "setup_ms": 0.22258400000000123,
+              "write_ms": 0.0691670000000002
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 81.935375
+          }
+        ],
+        "original": [
+          {
+            "direct_exit": 0,
+            "mode": "original",
+            "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+            "phase": {
+              "input_bytes": 16228,
+              "machine_ms": 0.8004580000000026,
+              "materialize_ms": 17.844666000000004,
+              "mode": "power-original",
+              "module_load_ms": 0.9306250000000027,
+              "output_bytes": 32849,
+              "parse_ms": 2.3761249999999983,
+              "power_ms": 16.858916,
+              "products": 6,
+              "read_ms": 0.04779200000000117,
+              "samples": [
+                {
+                  "machine_ms": 0.8004580000000026,
+                  "materialize_ms": 17.844666000000004,
+                  "power_ms": 16.858916,
+                  "serialize_ms": 1.0399169999999955
+                }
+              ],
+              "serialize_ms": 1.0399169999999955,
+              "write_ms": 0.04041700000000503
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 81.524875
+          },
+          {
+            "direct_exit": 0,
+            "mode": "original",
+            "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+            "phase": {
+              "input_bytes": 16228,
+              "machine_ms": 0.7910000000000004,
+              "materialize_ms": 17.769583000000004,
+              "mode": "power-original",
+              "module_load_ms": 0.6912500000000001,
+              "output_bytes": 32849,
+              "parse_ms": 2.1978329999999993,
+              "power_ms": 17.402041999999998,
+              "products": 6,
+              "read_ms": 0.04041699999999793,
+              "samples": [
+                {
+                  "machine_ms": 0.7910000000000004,
+                  "materialize_ms": 17.769583000000004,
+                  "power_ms": 17.402041999999998,
+                  "serialize_ms": 0.9919999999999973
+                }
+              ],
+              "serialize_ms": 0.9919999999999973,
+              "write_ms": 0.052333000000004404
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 81.2305
+          },
+          {
+            "direct_exit": 0,
+            "mode": "original",
+            "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+            "phase": {
+              "input_bytes": 16228,
+              "machine_ms": 0.7853750000000019,
+              "materialize_ms": 17.901083,
+              "mode": "power-original",
+              "module_load_ms": 0.7324170000000017,
+              "output_bytes": 32849,
+              "parse_ms": 2.2787080000000017,
+              "power_ms": 17.282334000000002,
+              "products": 6,
+              "read_ms": 0.0437909999999988,
+              "samples": [
+                {
+                  "machine_ms": 0.7853750000000019,
+                  "materialize_ms": 17.901083,
+                  "power_ms": 17.282334000000002,
+                  "serialize_ms": 0.9851250000000036
+                }
+              ],
+              "serialize_ms": 0.9851250000000036,
+              "write_ms": 0.05729199999999679
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 81.09625
+          }
+        ],
+        "rust": [
+          {
+            "direct_exit": 0,
+            "mode": "rust",
+            "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+            "phase": {
+              "input_bytes": 16228,
+              "mode": "power",
+              "output_bytes": 32849,
+              "parse_ms": 0.023667,
+              "products": 6,
+              "read_ms": 0.013583,
+              "samples": [
+                {
+                  "build_ms": 0.005917,
+                  "kernel_ms": 0.6670419999999999,
+                  "materialize_ms": 0.0035,
+                  "serialize_ms": 0.011167,
+                  "setup_ms": 0.003375
+                }
+              ],
+              "write_ms": 0.021667000000000002
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 5.130208
+          },
+          {
+            "direct_exit": 0,
+            "mode": "rust",
+            "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+            "phase": {
+              "input_bytes": 16228,
+              "mode": "power",
+              "output_bytes": 32849,
+              "parse_ms": 0.025,
+              "products": 6,
+              "read_ms": 0.015291999999999998,
+              "samples": [
+                {
+                  "build_ms": 0.006458,
+                  "kernel_ms": 0.651083,
+                  "materialize_ms": 0.003708,
+                  "serialize_ms": 0.014,
+                  "setup_ms": 0.005834000000000001
+                }
+              ],
+              "write_ms": 0.017458
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 5.552292
+          },
+          {
+            "direct_exit": 0,
+            "mode": "rust",
+            "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+            "phase": {
+              "input_bytes": 16228,
+              "mode": "power",
+              "output_bytes": 32849,
+              "parse_ms": 0.025375,
+              "products": 6,
+              "read_ms": 0.015125,
+              "samples": [
+                {
+                  "build_ms": 0.006083,
+                  "kernel_ms": 0.690916,
+                  "materialize_ms": 0.003709,
+                  "serialize_ms": 0.01225,
+                  "setup_ms": 0.003208
+                }
+              ],
+              "write_ms": 0.019708
+            },
+            "repeat": 1,
+            "timeout_seconds": 10.0,
+            "wall_ms": 5.555208
+          }
+        ]
+      },
+      "oracle_ms": 113.746834,
+      "proof": {
+        "input_sha256": "9fb79896e477b1f3f0e7cbb7003a813996e3835fe56f366287b9710cf749041b",
+        "kind": "power",
+        "labels_counts": {
+          "0": 416,
+          "1": 89,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "length_decimal": "17",
+        "matrix_exact": true,
+        "n": 505,
+        "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+        "products": 6,
+        "reachable_entries": 39520
+      },
+      "status": "COMPLETE_EXACT_PROCESS_OUTPUTS",
+      "summary": {
+        "by_mode": {
+          "compact": {
+            "cold_internal": {
+              "build_ms": {
+                "max_ms": 0.32045800000000213,
+                "median_ms": 0.26112499999999983,
+                "min_ms": 0.2607089999999985,
+                "n": 3
+              },
+              "kernel_ms": {
+                "max_ms": 16.716625,
+                "median_ms": 16.532917,
+                "min_ms": 16.226708999999996,
+                "n": 3
+              },
+              "machine_ms": {
+                "max_ms": 0.9047920000000005,
+                "median_ms": 0.8277079999999977,
+                "min_ms": 0.7629169999999981,
+                "n": 3
+              },
+              "materialize_ms": {
+                "max_ms": 1.025666000000001,
+                "median_ms": 0.8800829999999991,
+                "min_ms": 0.8171670000000049,
+                "n": 3
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 2.0134159999999994,
+                "median_ms": 1.9011249999999933,
+                "min_ms": 1.7714590000000001,
+                "n": 3
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 19.947668000000004,
+                "median_ms": 19.746166999999993,
+                "min_ms": 19.497999999999994,
+                "n": 3
+              },
+              "power_ms": {
+                "max_ms": 17.397709,
+                "median_ms": 17.111167000000002,
+                "min_ms": 16.815542000000004,
+                "n": 3
+              },
+              "serialize_ms": {
+                "max_ms": 1.0210419999999942,
+                "median_ms": 0.9877499999999984,
+                "min_ms": 0.9542919999999953,
+                "n": 3
+              },
+              "setup_ms": {
+                "max_ms": 0.2343340000000005,
+                "median_ms": 0.23383300000000062,
+                "min_ms": 0.22370800000000202,
+                "n": 3
+              }
+            },
+            "cold_wall_median_ms": 64.793334,
+            "cold_wall_ms": [
+              64.193958,
+              66.090959,
+              64.793334
+            ],
+            "warm_discard_first": {
+              "build_ms": 0.259249999999998,
+              "kernel_ms": 16.248375,
+              "machine_ms": 0.7675830000000019,
+              "materialize_ms": 0.7944590000000034,
+              "power_ms": 16.834709,
+              "serialize_ms": 1.0854580000000027,
+              "setup_ms": 0.21558399999999978
+            },
+            "warm_read_parse_module_ms": {
+              "module_load_ms": 1.1777499999999996,
+              "parse_ms": 2.2583340000000014,
+              "read_ms": 0.049583999999999406,
+              "write_ms": 0.04862499999998704
+            },
+            "warm_retained": {
+              "build_ms": {
+                "max_ms": 0.5618750000000006,
+                "median_ms": 0.13979199999999992,
+                "min_ms": 0.12237499999999102,
+                "n": 5
+              },
+              "kernel_ms": {
+                "max_ms": 15.966917000000002,
+                "median_ms": 14.914541,
+                "min_ms": 14.708208999999997,
+                "n": 5
+              },
+              "machine_ms": {
+                "max_ms": 0.627625000000009,
+                "median_ms": 0.45000000000000284,
+                "min_ms": 0.40637499999999704,
+                "n": 5
+              },
+              "materialize_ms": {
+                "max_ms": 0.48995800000000145,
+                "median_ms": 0.35149999999998727,
+                "min_ms": 0.25737499999999613,
+                "n": 5
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 0.9768740000000022,
+                "median_ms": 0.7934170000000051,
+                "min_ms": 0.6637499999999932,
+                "n": 5
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 17.813457000000007,
+                "median_ms": 16.799459000000013,
+                "min_ms": 16.42250100000001,
+                "n": 5
+              },
+              "power_ms": {
+                "max_ms": 16.375041000000003,
+                "median_ms": 15.643666999999994,
+                "min_ms": 15.013708000000008,
+                "n": 5
+              },
+              "serialize_ms": {
+                "max_ms": 0.5282919999999933,
+                "median_ms": 0.4680000000000035,
+                "min_ms": 0.3122500000000059,
+                "n": 5
+              },
+              "setup_ms": {
+                "max_ms": 0.22383300000000617,
+                "median_ms": 0.16916600000000415,
+                "min_ms": 0.1668330000000111,
+                "n": 5
+              }
+            },
+            "warm_whole_process_wall_ms": 151.43
+          },
+          "instrumented": {
+            "cold_internal": {
+              "build_ms": {
+                "max_ms": 0.2970000000000006,
+                "median_ms": 0.28141700000000114,
+                "min_ms": 0.2759999999999998,
+                "n": 3
+              },
+              "kernel_ms": {
+                "max_ms": 16.851666,
+                "median_ms": 16.787125,
+                "min_ms": 16.755957999999996,
+                "n": 3
+              },
+              "machine_ms": {
+                "max_ms": 0.9270840000000007,
+                "median_ms": 0.8204589999999996,
+                "min_ms": 0.8007500000000007,
+                "n": 3
+              },
+              "materialize_ms": {
+                "max_ms": 17.908792,
+                "median_ms": 17.793584000000003,
+                "min_ms": 17.671667,
+                "n": 3
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 19.364626,
+                "median_ms": 19.290208,
+                "min_ms": 18.988374999999998,
+                "n": 3
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 37.669293,
+                "median_ms": 37.417376000000004,
+                "min_ms": 37.061249999999994,
+                "n": 3
+              },
+              "power_ms": {
+                "max_ms": 17.477041,
+                "median_ms": 17.410208000000004,
+                "min_ms": 17.380125000000003,
+                "n": 3
+              },
+              "serialize_ms": {
+                "max_ms": 1.5710419999999985,
+                "median_ms": 1.3814160000000015,
+                "min_ms": 1.3167079999999984,
+                "n": 3
+              },
+              "setup_ms": {
+                "max_ms": 0.24991699999999994,
+                "median_ms": 0.23474999999999824,
+                "min_ms": 0.22258400000000123,
+                "n": 3
+              }
+            },
+            "cold_wall_median_ms": 82.364583,
+            "cold_wall_ms": [
+              82.364583,
+              82.832,
+              81.935375
+            ],
+            "warm_discard_first": {
+              "build_ms": 0.2911670000000015,
+              "kernel_ms": 16.225499999999997,
+              "machine_ms": 0.8217919999999985,
+              "materialize_ms": 17.876875,
+              "power_ms": 16.836667,
+              "serialize_ms": 1.1757909999999967,
+              "setup_ms": 0.22424999999999784
+            },
+            "warm_read_parse_module_ms": {
+              "module_load_ms": 1.2829160000000002,
+              "parse_ms": 2.3612499999999983,
+              "read_ms": 0.0474160000000019,
+              "write_ms": 0.08562499999999318
+            },
+            "warm_retained": {
+              "build_ms": {
+                "max_ms": 0.1672500000000099,
+                "median_ms": 0.1405419999999964,
+                "min_ms": 0.11466699999999719,
+                "n": 5
+              },
+              "kernel_ms": {
+                "max_ms": 15.569290999999993,
+                "median_ms": 15.053334,
+                "min_ms": 14.809875000000005,
+                "n": 5
+              },
+              "machine_ms": {
+                "max_ms": 0.4655830000000023,
+                "median_ms": 0.4517499999999899,
+                "min_ms": 0.435040999999984,
+                "n": 5
+              },
+              "materialize_ms": {
+                "max_ms": 15.072416999999987,
+                "median_ms": 14.71412500000001,
+                "min_ms": 13.841999999999985,
+                "n": 5
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 15.599000999999987,
+                "median_ms": 15.253457999999995,
+                "min_ms": 14.322624999999988,
+                "n": 5
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 31.46816799999999,
+                "median_ms": 30.785832,
+                "min_ms": 30.257833000000005,
+                "n": 5
+              },
+              "power_ms": {
+                "max_ms": 15.942499999999981,
+                "median_ms": 15.423457999999997,
+                "min_ms": 15.116958000000011,
+                "n": 5
+              },
+              "serialize_ms": {
+                "max_ms": 0.5412919999999986,
+                "median_ms": 0.4806250000000034,
+                "min_ms": 0.3231659999999863,
+                "n": 5
+              },
+              "setup_ms": {
+                "max_ms": 0.19933300000000287,
+                "median_ms": 0.1795410000000004,
+                "min_ms": 0.16720800000001645,
+                "n": 5
+              }
+            },
+            "warm_whole_process_wall_ms": 239.309875
+          },
+          "original": {
+            "cold_internal": {
+              "machine_ms": {
+                "max_ms": 0.8004580000000026,
+                "median_ms": 0.7910000000000004,
+                "min_ms": 0.7853750000000019,
+                "n": 3
+              },
+              "materialize_ms": {
+                "max_ms": 17.901083,
+                "median_ms": 17.844666000000004,
+                "min_ms": 17.769583000000004,
+                "n": 3
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 18.886208000000003,
+                "median_ms": 18.884583,
+                "min_ms": 18.761583,
+                "n": 3
+              },
+              "power_ms": {
+                "max_ms": 17.402041999999998,
+                "median_ms": 17.282334000000002,
+                "min_ms": 16.858916,
+                "n": 3
+              },
+              "serialize_ms": {
+                "max_ms": 1.0399169999999955,
+                "median_ms": 0.9919999999999973,
+                "min_ms": 0.9851250000000036,
+                "n": 3
+              }
+            },
+            "cold_wall_median_ms": 81.2305,
+            "cold_wall_ms": [
+              81.524875,
+              81.2305,
+              81.09625
+            ],
+            "warm_discard_first": {
+              "machine_ms": 0.8249590000000033,
+              "materialize_ms": 17.484333,
+              "power_ms": 16.98075,
+              "serialize_ms": 1.0143750000000011
+            },
+            "warm_read_parse_module_ms": {
+              "module_load_ms": 0.8290419999999976,
+              "parse_ms": 2.3249579999999987,
+              "read_ms": 0.051415999999999684,
+              "write_ms": 0.07008399999998005
+            },
+            "warm_retained": {
+              "machine_ms": {
+                "max_ms": 0.6262920000000065,
+                "median_ms": 0.47041699999999764,
+                "min_ms": 0.39937499999999204,
+                "n": 5
+              },
+              "materialize_ms": {
+                "max_ms": 14.562875000000005,
+                "median_ms": 14.232624999999985,
+                "min_ms": 14.004208000000006,
+                "n": 5
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 15.431208000000012,
+                "median_ms": 14.598791999999975,
+                "min_ms": 14.296208000000007,
+                "n": 5
+              },
+              "power_ms": {
+                "max_ms": 16.064417000000006,
+                "median_ms": 15.429249999999996,
+                "min_ms": 15.05729199999999,
+                "n": 5
+              },
+              "serialize_ms": {
+                "max_ms": 1.1800000000000068,
+                "median_ms": 0.3764589999999828,
+                "min_ms": 0.2920000000000016,
+                "n": 5
+              }
+            },
+            "warm_whole_process_wall_ms": 238.706
+          },
+          "rust": {
+            "cold_internal": {
+              "build_ms": {
+                "max_ms": 0.006458,
+                "median_ms": 0.006083,
+                "min_ms": 0.005917,
+                "n": 3
+              },
+              "kernel_ms": {
+                "max_ms": 0.690916,
+                "median_ms": 0.6670419999999999,
+                "min_ms": 0.651083,
+                "n": 3
+              },
+              "materialize_ms": {
+                "max_ms": 0.003709,
+                "median_ms": 0.003708,
+                "min_ms": 0.0035,
+                "n": 3
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 0.017708,
+                "median_ms": 0.015959,
+                "min_ms": 0.014667,
+                "n": 3
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 0.716166,
+                "median_ms": 0.6910009999999999,
+                "min_ms": 0.681083,
+                "n": 3
+              },
+              "serialize_ms": {
+                "max_ms": 0.014,
+                "median_ms": 0.01225,
+                "min_ms": 0.011167,
+                "n": 3
+              },
+              "setup_ms": {
+                "max_ms": 0.005834000000000001,
+                "median_ms": 0.003375,
+                "min_ms": 0.003208,
+                "n": 3
+              }
+            },
+            "cold_wall_median_ms": 5.552292,
+            "cold_wall_ms": [
+              5.130208,
+              5.552292,
+              5.555208
+            ],
+            "warm_discard_first": {
+              "build_ms": 0.008167,
+              "kernel_ms": 0.682542,
+              "materialize_ms": 0.0035,
+              "serialize_ms": 0.010917000000000001,
+              "setup_ms": 0.0030410000000000003
+            },
+            "warm_read_parse_module_ms": {
+              "parse_ms": 0.024624999999999998,
+              "read_ms": 0.01875,
+              "write_ms": 0.019125
+            },
+            "warm_retained": {
+              "build_ms": {
+                "max_ms": 0.0037500000000000003,
+                "median_ms": 0.003708,
+                "min_ms": 0.0036669999999999997,
+                "n": 5
+              },
+              "kernel_ms": {
+                "max_ms": 0.699625,
+                "median_ms": 0.6734589999999999,
+                "min_ms": 0.637917,
+                "n": 5
+              },
+              "materialize_ms": {
+                "max_ms": 0.0030410000000000003,
+                "median_ms": 0.002792,
+                "min_ms": 0.002792,
+                "n": 5
+              },
+              "output_materialize_and_serialize_ms": {
+                "max_ms": 0.014458,
+                "median_ms": 0.011417,
+                "min_ms": 0.005417,
+                "n": 5
+              },
+              "phase_sum_with_normalized_output_ms": {
+                "max_ms": 0.7156250000000001,
+                "median_ms": 0.6922919999999999,
+                "min_ms": 0.6569579999999999,
+                "n": 5
+              },
+              "serialize_ms": {
+                "max_ms": 0.011625,
+                "median_ms": 0.008624999999999999,
+                "min_ms": 0.0026249999999999997,
+                "n": 5
+              },
+              "setup_ms": {
+                "max_ms": 0.000958,
+                "median_ms": 0.000916,
+                "min_ms": 0.000833,
+                "n": 5
+              }
+            },
+            "warm_whole_process_wall_ms": 9.129
+          }
+        },
+        "warm_conditional_ratios": {
+          "compact_over_rust_kernel_ms": {
+            "js_ms": 14.914541,
+            "ratio": 22.14617519403557,
+            "rust_ms": 0.6734589999999999
+          },
+          "compact_over_rust_output_materialize_and_serialize_ms": {
+            "js_ms": 0.7934170000000051,
+            "ratio": 69.49435052991198,
+            "rust_ms": 0.011417
+          },
+          "compact_over_rust_phase_sum_with_normalized_output_ms": {
+            "js_ms": 16.799459000000013,
+            "ratio": 24.266435261421503,
+            "rust_ms": 0.6922919999999999
+          },
+          "instrumented_over_rust_kernel_ms": {
+            "js_ms": 15.053334,
+            "ratio": 22.35226494857148,
+            "rust_ms": 0.6734589999999999
+          },
+          "instrumented_over_rust_output_materialize_and_serialize_ms": {
+            "js_ms": 15.253457999999995,
+            "ratio": 1336.030305684505,
+            "rust_ms": 0.011417
+          },
+          "instrumented_over_rust_phase_sum_with_normalized_output_ms": {
+            "js_ms": 30.785832,
+            "ratio": 44.46943197379141,
+            "rust_ms": 0.6922919999999999
+          }
+        }
+      },
+      "warm": {
+        "compact": {
+          "direct_exit": 0,
+          "mode": "compact",
+          "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+          "phase": {
+            "build_ms": 0.12237499999999102,
+            "input_bytes": 16228,
+            "kernel_ms": 15.577957999999995,
+            "machine_ms": 0.40637499999999704,
+            "materialize_ms": 0.35149999999998727,
+            "mode": "power-compact",
+            "module_load_ms": 1.1777499999999996,
+            "output_bytes": 32849,
+            "parse_ms": 2.2583340000000014,
+            "power_ms": 15.884375000000006,
+            "products": 6,
+            "read_ms": 0.049583999999999406,
+            "samples": [
+              {
+                "build_ms": 0.259249999999998,
+                "kernel_ms": 16.248375,
+                "machine_ms": 0.7675830000000019,
+                "materialize_ms": 0.7944590000000034,
+                "power_ms": 16.834709,
+                "serialize_ms": 1.0854580000000027,
+                "setup_ms": 0.21558399999999978
+              },
+              {
+                "build_ms": 0.16395799999999383,
+                "kernel_ms": 15.966917000000002,
+                "machine_ms": 0.4818750000000023,
+                "materialize_ms": 0.48995800000000145,
+                "power_ms": 16.375041000000003,
+                "serialize_ms": 0.4869160000000008,
+                "setup_ms": 0.22383300000000617
+              },
+              {
+                "build_ms": 0.13979199999999992,
+                "kernel_ms": 14.914541,
+                "machine_ms": 0.4414589999999947,
+                "materialize_ms": 0.31979200000000674,
+                "power_ms": 15.242624999999997,
+                "serialize_ms": 0.5282919999999933,
+                "setup_ms": 0.16916600000000415
+              },
+              {
+                "build_ms": 0.5618750000000006,
+                "kernel_ms": 14.880459000000002,
+                "machine_ms": 0.45000000000000284,
+                "materialize_ms": 0.25737499999999613,
+                "power_ms": 15.643666999999994,
+                "serialize_ms": 0.4680000000000035,
+                "setup_ms": 0.18175000000000807
+              },
+              {
+                "build_ms": 0.12641699999998934,
+                "kernel_ms": 14.708208999999997,
+                "machine_ms": 0.627625000000009,
+                "materialize_ms": 0.44112499999999955,
+                "power_ms": 15.013708000000008,
+                "serialize_ms": 0.3522920000000056,
+                "setup_ms": 0.1668330000000111
+              },
+              {
+                "build_ms": 0.12237499999999102,
+                "kernel_ms": 15.577957999999995,
+                "machine_ms": 0.40637499999999704,
+                "materialize_ms": 0.35149999999998727,
+                "power_ms": 15.884375000000006,
+                "serialize_ms": 0.3122500000000059,
+                "setup_ms": 0.16745900000000802
+              }
+            ],
+            "serialize_ms": 0.3122500000000059,
+            "setup_ms": 0.16745900000000802,
+            "write_ms": 0.04862499999998704
+          },
+          "repeat": 6,
+          "timeout_seconds": 10.0,
+          "wall_ms": 151.43
+        },
+        "instrumented": {
+          "direct_exit": 0,
+          "mode": "instrumented",
+          "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+          "phase": {
+            "build_ms": 0.11583300000000918,
+            "input_bytes": 16228,
+            "kernel_ms": 14.809875000000005,
+            "machine_ms": 0.435040999999984,
+            "materialize_ms": 14.930292000000009,
+            "mode": "power-instrumented",
+            "module_load_ms": 1.2829160000000002,
+            "output_bytes": 32849,
+            "parse_ms": 2.3612499999999983,
+            "power_ms": 15.116958000000011,
+            "products": 6,
+            "read_ms": 0.0474160000000019,
+            "samples": [
+              {
+                "build_ms": 0.2911670000000015,
+                "kernel_ms": 16.225499999999997,
+                "machine_ms": 0.8217919999999985,
+                "materialize_ms": 17.876875,
+                "power_ms": 16.836667,
+                "serialize_ms": 1.1757909999999967,
+                "setup_ms": 0.22424999999999784
+              },
+              {
+                "build_ms": 0.15091699999999975,
+                "kernel_ms": 15.053334,
+                "machine_ms": 0.4655830000000023,
+                "materialize_ms": 15.072416999999987,
+                "power_ms": 15.423457999999997,
+                "serialize_ms": 0.5265839999999997,
+                "setup_ms": 0.19933300000000287
+              },
+              {
+                "build_ms": 0.1405419999999964,
+                "kernel_ms": 15.142208999999994,
+                "machine_ms": 0.4561250000000001,
+                "materialize_ms": 14.71412500000001,
+                "power_ms": 15.483208000000005,
+                "serialize_ms": 0.5412919999999986,
+                "setup_ms": 0.1795410000000004
+              },
+              {
+                "build_ms": 0.1672500000000099,
+                "kernel_ms": 15.569290999999993,
+                "machine_ms": 0.4517499999999899,
+                "materialize_ms": 13.841999999999985,
+                "power_ms": 15.942499999999981,
+                "serialize_ms": 0.4806250000000034,
+                "setup_ms": 0.18316599999999994
+              },
+              {
+                "build_ms": 0.11466699999999719,
+                "kernel_ms": 15.043417000000005,
+                "machine_ms": 0.4424579999999878,
+                "materialize_ms": 14.11666599999998,
+                "power_ms": 15.346292000000005,
+                "serialize_ms": 0.37341700000001765,
+                "setup_ms": 0.16720800000001645
+              },
+              {
+                "build_ms": 0.11583300000000918,
+                "kernel_ms": 14.809875000000005,
+                "machine_ms": 0.435040999999984,
+                "materialize_ms": 14.930292000000009,
+                "power_ms": 15.116958000000011,
+                "serialize_ms": 0.3231659999999863,
+                "setup_ms": 0.1716250000000059
+              }
+            ],
+            "serialize_ms": 0.3231659999999863,
+            "setup_ms": 0.1716250000000059,
+            "write_ms": 0.08562499999999318
+          },
+          "repeat": 6,
+          "timeout_seconds": 10.0,
+          "wall_ms": 239.309875
+        },
+        "original": {
+          "direct_exit": 0,
+          "mode": "original",
+          "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+          "phase": {
+            "input_bytes": 16228,
+            "machine_ms": 0.39937499999999204,
+            "materialize_ms": 14.004208000000006,
+            "mode": "power-original",
+            "module_load_ms": 0.8290419999999976,
+            "output_bytes": 32849,
+            "parse_ms": 2.3249579999999987,
+            "power_ms": 15.429249999999996,
+            "products": 6,
+            "read_ms": 0.051415999999999684,
+            "samples": [
+              {
+                "machine_ms": 0.8249590000000033,
+                "materialize_ms": 17.484333,
+                "power_ms": 16.98075,
+                "serialize_ms": 1.0143750000000011
+              },
+              {
+                "machine_ms": 0.47749999999999915,
+                "materialize_ms": 14.562875000000005,
+                "power_ms": 15.694541000000008,
+                "serialize_ms": 0.5142500000000041
+              },
+              {
+                "machine_ms": 0.6262920000000065,
+                "materialize_ms": 14.251208000000005,
+                "power_ms": 15.291167000000002,
+                "serialize_ms": 1.1800000000000068
+              },
+              {
+                "machine_ms": 0.47041699999999764,
+                "materialize_ms": 14.232624999999985,
+                "power_ms": 16.064417000000006,
+                "serialize_ms": 0.36616699999999014
+              },
+              {
+                "machine_ms": 0.4009580000000028,
+                "materialize_ms": 14.048124999999999,
+                "power_ms": 15.05729199999999,
+                "serialize_ms": 0.3764589999999828
+              },
+              {
+                "machine_ms": 0.39937499999999204,
+                "materialize_ms": 14.004208000000006,
+                "power_ms": 15.429249999999996,
+                "serialize_ms": 0.2920000000000016
+              }
+            ],
+            "serialize_ms": 0.2920000000000016,
+            "write_ms": 0.07008399999998005
+          },
+          "repeat": 6,
+          "timeout_seconds": 10.0,
+          "wall_ms": 238.706
+        },
+        "rust": {
+          "direct_exit": 0,
+          "mode": "rust",
+          "output_sha256": "81b92d420491ed28bd938b466909872556ba5d205d5846b3263821ac7598a584",
+          "phase": {
+            "input_bytes": 16228,
+            "mode": "power",
+            "output_bytes": 32849,
+            "parse_ms": 0.024624999999999998,
+            "products": 6,
+            "read_ms": 0.01875,
+            "samples": [
+              {
+                "build_ms": 0.008167,
+                "kernel_ms": 0.682542,
+                "materialize_ms": 0.0035,
+                "serialize_ms": 0.010917000000000001,
+                "setup_ms": 0.0030410000000000003
+              },
+              {
+                "build_ms": 0.0036669999999999997,
+                "kernel_ms": 0.6734589999999999,
+                "materialize_ms": 0.0030410000000000003,
+                "serialize_ms": 0.011167,
+                "setup_ms": 0.000958
+              },
+              {
+                "build_ms": 0.0036669999999999997,
+                "kernel_ms": 0.637917,
+                "materialize_ms": 0.002833,
+                "serialize_ms": 0.011625,
+                "setup_ms": 0.000916
+              },
+              {
+                "build_ms": 0.0037500000000000003,
+                "kernel_ms": 0.688833,
+                "materialize_ms": 0.002792,
+                "serialize_ms": 0.0026249999999999997,
+                "setup_ms": 0.000875
+              },
+              {
+                "build_ms": 0.0037500000000000003,
+                "kernel_ms": 0.699625,
+                "materialize_ms": 0.002792,
+                "serialize_ms": 0.008624999999999999,
+                "setup_ms": 0.000833
+              },
+              {
+                "build_ms": 0.003708,
+                "kernel_ms": 0.6629579999999999,
+                "materialize_ms": 0.002792,
+                "serialize_ms": 0.008584,
+                "setup_ms": 0.000917
+              }
+            ],
+            "write_ms": 0.019125
+          },
+          "repeat": 6,
+          "timeout_seconds": 10.0,
+          "wall_ms": 9.129
+        }
+      }
+    }
+  ],
+  "rustc_version": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "status": "ALL_THREE_COMPLETE_EXACT",
+  "warm_discarded_first": 1,
+  "warm_retained": 5,
+  "window_seconds": 90
+}
