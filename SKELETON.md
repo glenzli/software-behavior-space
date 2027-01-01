@@ -338,3 +338,8 @@
 
 - [CLI](scripts/assessment.py)与[静态分派及证据封装](src/assessment/entry.py)检查[固定提供者名册](experiments/assessment-entry/providers.json)、独立请求类型、时钟、观察、目标、源回执及当前依赖指纹；不允许调用者选择可执行模块。
 - 阶段 50 驱动命令和阶段 52 单次完成的原核证明与报告内容保持不变，互不替代。封装校验绑定当前原核并逐字段复验，源码漂移拒绝原证据而非反驳命题。见[数学条件](docs/assessment-entry.md)、[报告](experiments/assessment-entry/REPORT.md)、[专项测试](test/assessment/test_entry.py)。
+
+## 原始 TypeScript 字节、有限调用域与完整短路路径
+
+- [CLI](scripts/typescript_qualification.mjs)经[源与固定解析器准入](src/typescript_qualification/admission.mjs)、[窄 AST 资格](src/typescript_qualification/frontend.mjs)读取原始字节、确定独立声明调用域、生成完整短路路径和助手进入/返回源跨度，不运行应用或改写旧抽取器。
+- [调用关系](src/typescript_qualification/compile.mjs)复用 scalar BIL，逐点核对短路 journal、外层 RETURN 与域外/不支持的 OPEN；[历史绑定](src/typescript_qualification/archive.mjs)区分旧孤立外层返回与条件内层路径，[证书](src/typescript_qualification/certificate.mjs)复查完整 AST 和关系，不提升真实运行资格。见[规则](docs/typescript-qualification.md)、[报告](experiments/typescript-qualification/REPORT.md)、[专项测试](test/typescript-qualification.test.mjs)。

@@ -1,0 +1,85 @@
+{
+  "format": "sbs.typescript-qualification-suite/1",
+  "cases": [
+    {
+      "id": "paint-selection",
+      "request": {
+        "format": "sbs.typescript-raw-qualification-request/1",
+        "source": {
+          "language": "TypeScript",
+          "file": "src/ui/tools.ts",
+          "sha256": "414a3f1e5a298022df530d62b6e4bdc1a9f643305f96ff317fa8c1003715afae"
+        },
+        "entry": "isSelectionTool",
+        "caller": {
+          "id": "paint-selection-declared",
+          "contract": "ISOLATED_ES2022_EXACT_PRIMITIVE_STRING_OR_NULL_CALL_V1",
+          "parameter": "tool",
+          "values": [
+            "move",
+            "transform",
+            "select",
+            "lasso",
+            "subject",
+            "mask",
+            "crop",
+            "brush",
+            "erase",
+            "clone",
+            "heal",
+            "repair",
+            "sample",
+            "hand",
+            "text",
+            "path",
+            "fill",
+            "wand",
+            "range"
+          ]
+        }
+      }
+    },
+    {
+      "id": "paint-mixed-carrier",
+      "request": {
+        "format": "sbs.typescript-raw-qualification-request/1",
+        "source": {
+          "language": "TypeScript",
+          "file": "src/ui/tools.ts",
+          "sha256": "414a3f1e5a298022df530d62b6e4bdc1a9f643305f96ff317fa8c1003715afae"
+        },
+        "entry": "isSelectionTool",
+        "caller": {
+          "id": "paint-selection-mixed-declared",
+          "contract": "ISOLATED_ES2022_EXACT_PRIMITIVE_STRING_OR_NULL_CALL_V1",
+          "parameter": "tool",
+          "values": [
+            "select",
+            "unknown-tool",
+            null
+          ]
+        }
+      }
+    },
+    {
+      "id": "paint-dom-unsupported",
+      "request": {
+        "format": "sbs.typescript-raw-qualification-request/1",
+        "source": {
+          "language": "TypeScript",
+          "file": "src/ui/tools.ts",
+          "sha256": "414a3f1e5a298022df530d62b6e4bdc1a9f643305f96ff317fa8c1003715afae"
+        },
+        "entry": "textInput",
+        "caller": {
+          "id": "paint-null-dom-declared",
+          "contract": "ISOLATED_ES2022_EXACT_PRIMITIVE_STRING_OR_NULL_CALL_V1",
+          "parameter": "target",
+          "values": [
+            null
+          ]
+        }
+      }
+    }
+  ]
+}
