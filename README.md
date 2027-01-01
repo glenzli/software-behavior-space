@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第三十九期 · 一个已核验的新边，究竟增加了多少操作词](experiments/word-delta/REPORT.md)** · [局部变化与词数差](docs/word-delta.md) · [增量词数核验入口](scripts/word_delta.py) · [归档证书](experiments/word-delta/receipts/proof.json)
 - **[第三十八期 · 哪些状态不必进入行为空间](experiments/state-erasure/REPORT.md)** · [有限域消去资格](docs/state-erasure.md) · [投影核验入口](scripts/state_erasure.mjs) · [归档证书](experiments/state-erasure/receipts/proof.json)
 - **[第三十七期 · 只修一条证据分支，最坏费用可以不涨吗](experiments/strategy-rebind/REPORT.md)** · [策略修复与分支余量](docs/strategy-rebind.md) · [局部复验入口](scripts/strategy_rebind.py) · [归档证书](experiments/strategy-rebind/receipts/proof.json)
 - **[第三十六期 · 同一策略何时首次失去保障](experiments/horizon-rank/REPORT.md)** · [双时钟与最短秩](docs/horizon-rank.md) · [时域前沿入口](scripts/horizon_rank.py) · [归档证书](experiments/horizon-rank/receipts/proof.json)
@@ -52,6 +53,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 一个已核验的新边，究竟增加了多少操作词
+
+冻结 Storybook driver 的一个新增受控源点在两个上下文分别变为通过和已知违约。旧固定安全策略的 954 个四动作词仍然保留，新声明的最大安全策略精确有 960 个；旧乐观上界 974，不把未决词当成已安全。局部核对允许位置与稀疏有符号词数差，但不将混合变化净差当成新增词集合。
+
+```sh
+python3 -I -S -B scripts/word_delta.py --check experiments/word-delta/receipts/proof.json
+```
+
+[第三十九期报告](experiments/word-delta/REPORT.md)区分旧安全性与最大性、确定性词与路径计数，列出源重绑与计算成本。小模型未测得整体时间优势，真实运行 UNKNOWN。
 
 ## 哪些状态不必进入行为空间
 

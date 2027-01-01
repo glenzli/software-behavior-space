@@ -257,3 +257,8 @@
 
 - [CLI](scripts/state_erasure.mjs)由[归档准入](src/state_erasure/admission.mjs)固定实际头文件字节、AST、串行夹具与捕获收据。[源资格](src/state_erasure/source.mjs)复用现有 AST 前端，只核对受限类型、引用与操作链；通用语言语义未获证。
 - [逐边核验](src/state_erasure/finite.mjs)独立对照原始 before/after/return 和完整声明关系；[投影及见证](src/state_erasure/projections.mjs)复用已有最小商与区分器。[证书](src/state_erasure/certificate.mjs)绑定作用域、身份、时钟、工具与实际原件记录。见[数学条件](docs/state-erasure.md)、[报告](experiments/state-erasure/REPORT.md)和[专项测试](test/state-erasure.test.mjs)。生产并发、析构和真实内存效果不在本期证明的范围内。
+
+## 确定性词数的局部变化
+
+- [CLI](scripts/word_delta.py)通过[归档源产品重绑](src/word_delta/admission.py)核对 driver 的源点、时钟、必需动作、完整产品行；[局部允许位置](src/word_delta/impact.py)复用已核验的全载体稳定事实，不将安全子集当成最大稳定集合。
+- [有符号词数差](src/word_delta/count.py)核验确定性标签边、旧前缀和后缀表、变化后缀影响域；只有标签和后继全部保留才给出新增不同词数。[证书](src/word_delta/certificate.py)分开已知安全词与未知后缀的乐观上界。见[数学条件](docs/word-delta.md)、[报告](experiments/word-delta/REPORT.md)、[专项测试](test/word_delta/)。
