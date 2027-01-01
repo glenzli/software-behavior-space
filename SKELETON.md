@@ -156,3 +156,9 @@
 - [第二十期入口](scripts/renew.mjs)接受[完整输入序列](experiments/renew/series.mjs)。[会话](experiments/renew/session.mjs)控制证书、初态读数和探针的生命周期，并可逐步从头重建对照。
 - [历史动作的依赖](experiments/renew/history/dependencies.mjs)与[局部要求](experiments/renew/history/guard.mjs)决定哪些边需要重判。[合同切面](experiments/renew/compiled/index.mjs)分别检查网格、IR 与[原件绑定](experiments/renew/compiled/bindings.mjs)。
 - [图差分](src/region/maintain.mjs)和[距离修复](src/region/repair.mjs)处理两类终结与观察投影，不读取应用字段。[配对计时](experiments/renew/measure.mjs)与[复核](experiments/renew/audit.mjs)分开。参见[推导](docs/renew.md)与[实验报告](experiments/renew/report.md)。
+
+## 迁移资格与独立核验
+
+- [第二十一期入口](scripts/qualify.mjs)依次衔接[源和旧证据封存](experiments/qualification/seal.mjs)、[静态解释](experiments/qualification/static/index.mjs)、[选择与推断](experiments/qualification/plan.mjs)、[受限进程中的原件裁判](experiments/qualification/judge/index.mjs)与[对照](experiments/qualification/audit.mjs)。[一步投影](experiments/qualification/region.mjs)只需清单和选择性复采。
+- [独立核验器](src/attest/index.mjs)自行核查[局部递推](src/attest/equation.mjs)，必要时走原全验。[配对计量](experiments/qualification/review.mjs)与[补采](experiments/qualification/fill.mjs)的成本分开。见[数学条件](docs/qualification.md)与[报告](experiments/qualification/REPORT.md)。
+- [不透明布尔函数](experiments/qualification/opaque/index.mjs)只处理有显式纯性前提的单调用点。[事后核对](experiments/qualification/opaque/verify.mjs)把代表回执和其余行分开使用。

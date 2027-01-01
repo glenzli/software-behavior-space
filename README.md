@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第二十一期 · 新版原件运行前，哪些结论能带过去](experiments/qualification/REPORT.md)** · [预登记](experiments/qualification/PROTOCOL.md) · [隔离迁移和复核](scripts/qualify.mjs) · [子证书与取证下界](docs/qualification.md)
 - **[第二十期 · 版本变了，哪些保证还在](experiments/renew/report.md)** · [顺序维护](scripts/renew.mjs) · [可复放输入](experiments/renew/series.mjs) · [复用与撤回条件](docs/renew.md)
 - **[第十九期 · 看到哪些值，就敢作出保证](experiments/region/report.md)** · [换需求](experiments/region/requests/) · [局部条件与最少读数](docs/region.md) · [证据复验](experiments/region/verify.mjs)
 - **[第十八期 · 四个状态能约束实现吗，最早的快照能保多少步](experiments/refinement/report.md)** · [从设计开始](experiments/refinement/design.json) · [从一条需求开始](experiments/refinement/retention.json) · [数学推导](docs/refinement.md)
@@ -34,6 +35,18 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 新版本需要重跑哪些输入
+
+在 Node.js 24 下离线复核 Storybook 的源码切片、迁移清单、原件裁判和七组子证书，再核查揭盲后专门补测的未知行。
+
+```sh
+node scripts/qualify.mjs --verify
+node experiments/qualification/fill.mjs --verify
+node experiments/qualification/opaque/verify.mjs --verify
+```
+
+真实提交上有 12 行返回值变化，分页入口本身的文本完全相同。两个受控版本还检验了依赖重绑、代表输入和拒答。原件调用数与实际耗时分开统计。[第二十一期报告](experiments/qualification/REPORT.md)给出运行原件所需的固定源码、编译器和分阶段命令。
 
 ## 连续变更后，还能相信哪条结论
 
