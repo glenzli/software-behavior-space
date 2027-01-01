@@ -426,3 +426,8 @@
 
 - [持久 CLI](scripts/sbs_current.py)仅在阶段50已获原 owner 单次 issue/check 的当前事务提供可选 `--actionable`；[纯展示消费者](src/assessment/actionable.py)不改原报告、原证和既有 batch 路由，区分主需求决定、精确补证点、合法匹配和已验后果。
 - 有限条件终端支持只消费当前已声明产品，不借未来结果、不推早期 OPEN 尾、不授予实际探针。已证主需求停止补证，语义支持与允许采证代价分开。见[规则](docs/assessment-actionable.md)、[报告](experiments/assessment-actionable/REPORT.md)、[派生视图](experiments/assessment-actionable/receipts/views.json)、[专项测试](test/assessment/test_actionable.py)。实际运行 UNKNOWN。
+
+## 当前原始证据记录与版本维护
+
+- [持久 CLI](scripts/sbs_current.py)新增明确 maintain 操作；[维护 owner](src/assessment/current_maintenance.py)独立复验原 current raw 单项/批 owner 后发版本记录，固定原要求、完整 caller、来源/clock/解释语义与观察权。inspect 仅核对所给记录和字节身份，不把自封印当作来源或当前证明。
+- compare 独立核验旧/新证及最终输入身份，以 typed 参数值纯对齐区分已判定、增删、未资格化与观测缺口；不同声明域不代替原域结论，不运输 source/actor/action/旧回执或赋予实际探针。见[规则](docs/assessment-maintenance.md)、[报告](experiments/assessment-maintenance/REPORT.md)、[专项测试](test/assessment/test_current_maintenance.py)。实际运行 UNKNOWN。

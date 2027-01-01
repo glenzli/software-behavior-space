@@ -28,7 +28,26 @@ def main():
     i=s.add_parser('impact',allow_abbrev=False);g=i.add_mutually_exclusive_group(required=True)
     g.add_argument('--scan',action='store_true');g.add_argument('--scenario');m=i.add_mutually_exclusive_group()
     m.add_argument('--proof',action='store_true');m.add_argument('--check')
+    z=s.add_parser('maintain',allow_abbrev=False);m=z.add_subparsers(dest='operation',required=True)
+    for operation in ('intake','inspect','compare'):
+        u=m.add_parser(operation,allow_abbrev=False)
+        for name in ('workspace','request','qualification','proof'):u.add_argument('--'+name,required=True)
+        if operation!='intake':u.add_argument('--record',required=True)
+        if operation=='compare':
+            for name in ('workspace','request','qualification','proof'):u.add_argument('--old-'+name,required=True)
+        if operation!='inspect':u.add_argument('--check')
     x=p.parse_args()
+    if x.command=='maintain':
+        from src.assessment import current_maintenance as cm
+        if x.operation=='intake':
+            if x.check:return cm.check_record(x.workspace,x.request,x.qualification,x.proof,documents(x.check,cm.LIMIT))
+            return cm.intake(x.workspace,x.request,x.qualification,x.proof)
+        record=documents(x.record,cm.LIMIT)
+        if x.operation=='inspect':return cm.inspect(x.workspace,x.request,x.qualification,x.proof,record)
+        result=cm.compare(record,x.old_workspace,x.old_request,x.old_qualification,x.old_proof,
+                          x.workspace,x.request,x.qualification,x.proof)
+        if x.check:need(canonical(result)==canonical(documents(x.check,cm.LIMIT)),'MAINTENANCE_COMPARISON_REPLAY')
+        return result
     if x.command=='providers':return registry.inventory()
     if x.command=='qualify':return registry.select(x.provider).qualify(x.workspace,documents(x.source_request))
     if x.command=='impact':
