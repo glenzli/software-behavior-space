@@ -1,0 +1,530 @@
+{
+  "format": "sbs.shadow-region-certificate-experiment/1",
+  "artifactDigest": "9608c2d929dbff6162950d4f3106ada10a18a66822aec7bbfbcafcd168889b60",
+  "sourceAuthority": {
+    "sourceChecks": [
+      {
+        "file": "apps/desktop/src/edit_display_scope_task.hpp",
+        "blob": "b50e9580439bcc1406e1eee589d0e4be748a33a2",
+        "sha256": "faa18be85c1f3043e78076400e057b1675a97af6be9a9f3aa9629a5d670df0ab"
+      },
+      {
+        "file": "apps/desktop/src/edit_mask_coverage_contract.hpp",
+        "blob": "c33263e1522ee291e1a1f5ffac78d3d06edc172a",
+        "sha256": "f9569ff5ea97072223e3c3f0aceccda8016ba6d4bea7fbf763b87db6f1f1f343"
+      },
+      {
+        "file": "apps/desktop/src/edit_preview_contract.hpp",
+        "blob": "040a12300b347fe250294b89470108d8cfe5692e",
+        "sha256": "bf8d6265254477addb88256493fe02b4b53f9e7dc760f86c05394a2839f194a2"
+      },
+      {
+        "file": "apps/desktop/src/edit_work_scheduler.cpp",
+        "blob": "80baaf671fd35d7ebc397b107ec03a961e2efcdc",
+        "sha256": "584bc36dedffefb4f1c835dd1850d64cffc7b040e846dec0a686c23e5d80d16a"
+      },
+      {
+        "file": "apps/desktop/src/edit_work_scheduler.hpp",
+        "blob": "86db44f833255b0aa83dfd687bdcecd7fb61c187",
+        "sha256": "903b77e57445b6430e897f9e78b4eb2a66250077c0dd573b7fd6dece920b95b3"
+      },
+      {
+        "file": "apps/desktop/src/preview_diagnostics.hpp",
+        "blob": "6000f9e942992f54d3c6c6bac729e89a35797e8a",
+        "sha256": "9c2017ccfed9063b9dc9dd327d73dde0e83b290c8d43713fa49eb4d8d8911f69"
+      }
+    ],
+    "seals": {
+      "freeze": "8ded9c794cb16ea63388a6fabade9344ded6fce980184da766ac8266472939ff",
+      "plan": "af4a3fd199beaa001d2dc2ea6f3ad05e8ef6f07fb39cb3b6618f13f9d71006ee",
+      "run": "720e960405644ed4f3b19af1fbf25464d714bf864e22066f521a0a1620fbf9e1",
+      "audit": "0ee40eaac4e14df7af2da842d9e892edf6eda2ea35a53cfb2ceaac0a2b5c56e9"
+    },
+    "irDigest": "ecdae42b61acbfe045e5922ffa1cd4631ce2d46623d0810c190ae937fe314fde",
+    "inputs": 512,
+    "nativePaired": 512,
+    "admittedTrue": 1
+  },
+  "cases": [
+    {
+      "name": "original",
+      "kind": "archived",
+      "fineCounts": {
+        "safe": 512
+      },
+      "graphDigest": "947093c54cef263cab40a52710f7afb6b82b1a30653e09ba5140fc85318533de",
+      "missingEdges": 0,
+      "explicitUnknownEdges": 0,
+      "exactFieldLeast": 0,
+      "fieldMinimum": [
+        []
+      ],
+      "forwardOracleDigest": "04638f9d0e913407ad34fb03106b1106e4d2003a5875941d79812bd49b1a4c63",
+      "existingCertificateDigest": "a453eca59860604fb3295c552093dc6e255749c7a446795a83efb07019b64e08",
+      "partitions": [
+        {
+          "seedFields": [
+            "active",
+            "scope_pending"
+          ],
+          "initialClasses": 4,
+          "intervalVerdicts": {
+            "safe": 512
+          },
+          "levels": [
+            4
+          ],
+          "minimumClasses": 4,
+          "splits": [],
+          "fineCertificateMatched": true,
+          "labeledExact": true,
+          "unlabeledExact": true
+        },
+        {
+          "seedFields": [],
+          "initialClasses": 1,
+          "intervalVerdicts": {
+            "safe": 512
+          },
+          "levels": [
+            1
+          ],
+          "minimumClasses": 1,
+          "splits": [],
+          "fineCertificateMatched": true,
+          "labeledExact": true,
+          "unlabeledExact": true
+        }
+      ],
+      "independentCheck": [
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 0
+        },
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 0
+        }
+      ],
+      "controls": null
+    },
+    {
+      "name": "blocked",
+      "kind": "archived",
+      "fineCounts": {
+        "bad": 1,
+        "safe": 511
+      },
+      "graphDigest": "8a4276086f54cfc0567fe6b1f2c4cd6846d78fd3fddc8ad059920a3a84b7efff",
+      "missingEdges": 0,
+      "explicitUnknownEdges": 0,
+      "exactFieldLeast": 9,
+      "fieldMinimum": [
+        [
+          "active",
+          "state_task_running",
+          "preview_running",
+          "preview_scheduled",
+          "detail_running",
+          "detail_scheduled",
+          "warmup_running",
+          "scope_running",
+          "scope_pending"
+        ]
+      ],
+      "forwardOracleDigest": "919a8c9f494ee855feebc49bfdf9cad56bd636091c4fbe644b7bf1d8b3718a24",
+      "existingCertificateDigest": "77a48622c400d099e5381cc0c908f09a5ea3f20187018f0039f5a18d6bce1cf4",
+      "partitions": [
+        {
+          "seedFields": [
+            "active",
+            "scope_pending"
+          ],
+          "initialClasses": 4,
+          "intervalVerdicts": {
+            "UNRESOLVED_ABSTRACTION": 128,
+            "safe": 384
+          },
+          "levels": [
+            4,
+            5
+          ],
+          "minimumClasses": 5,
+          "splits": [
+            {
+              "terminal": "bad",
+              "token": "bad",
+              "yes": "cell_257",
+              "no": "cell_259"
+            }
+          ],
+          "fineCertificateMatched": true,
+          "labeledExact": true,
+          "unlabeledExact": true
+        },
+        {
+          "seedFields": [],
+          "initialClasses": 1,
+          "intervalVerdicts": {
+            "UNRESOLVED_ABSTRACTION": 512
+          },
+          "levels": [
+            1,
+            2
+          ],
+          "minimumClasses": 2,
+          "splits": [
+            {
+              "terminal": "bad",
+              "token": "bad",
+              "yes": "cell_257",
+              "no": "cell_1"
+            }
+          ],
+          "fineCertificateMatched": true,
+          "labeledExact": true,
+          "unlabeledExact": true
+        }
+      ],
+      "independentCheck": [
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 1
+        },
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 1
+        }
+      ],
+      "controls": null
+    },
+    {
+      "name": "allowed",
+      "kind": "archived",
+      "fineCounts": {
+        "bad": 511,
+        "safe": 1
+      },
+      "graphDigest": "15de2fa386e240104712f10f0a8d8d924484e6266ee34122ea42bfdc6cbbc124",
+      "missingEdges": 0,
+      "explicitUnknownEdges": 0,
+      "exactFieldLeast": 9,
+      "fieldMinimum": [
+        [
+          "active",
+          "state_task_running",
+          "preview_running",
+          "preview_scheduled",
+          "detail_running",
+          "detail_scheduled",
+          "warmup_running",
+          "scope_running",
+          "scope_pending"
+        ]
+      ],
+      "forwardOracleDigest": "d5e5ca10c5d9662c58203bd2d0e377a9f2ef22af2216afb00a98b88beb58967d",
+      "existingCertificateDigest": "8c0b5d48b02ce4fdd9673500f382cfac7515a0376d56f6f00319a047c24f418e",
+      "partitions": [
+        {
+          "seedFields": [
+            "active",
+            "scope_pending"
+          ],
+          "initialClasses": 4,
+          "intervalVerdicts": {
+            "UNRESOLVED_ABSTRACTION": 128,
+            "bad": 384
+          },
+          "levels": [
+            4,
+            5
+          ],
+          "minimumClasses": 5,
+          "splits": [
+            {
+              "terminal": "bad",
+              "token": "bad",
+              "yes": "cell_259",
+              "no": "cell_257"
+            }
+          ],
+          "fineCertificateMatched": true,
+          "labeledExact": true,
+          "unlabeledExact": true
+        },
+        {
+          "seedFields": [],
+          "initialClasses": 1,
+          "intervalVerdicts": {
+            "UNRESOLVED_ABSTRACTION": 512
+          },
+          "levels": [
+            1,
+            2
+          ],
+          "minimumClasses": 2,
+          "splits": [
+            {
+              "terminal": "bad",
+              "token": "bad",
+              "yes": "cell_1",
+              "no": "cell_257"
+            }
+          ],
+          "fineCertificateMatched": true,
+          "labeledExact": true,
+          "unlabeledExact": true
+        }
+      ],
+      "independentCheck": [
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 511
+        },
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 511
+        }
+      ],
+      "controls": null
+    },
+    {
+      "name": "missing-bad-and-pass",
+      "kind": "controlled-evidence-attrition",
+      "fineCounts": {
+        "safe": 510,
+        "unknown": 2
+      },
+      "graphDigest": "93c5778aabbeed14467d5ed69633b7d3f104e4ed8eb88b464e2b1d9a84c48154",
+      "missingEdges": 2,
+      "explicitUnknownEdges": 0,
+      "exactFieldLeast": 8,
+      "fieldMinimum": [
+        [
+          "state_task_running",
+          "preview_running",
+          "preview_scheduled",
+          "detail_running",
+          "detail_scheduled",
+          "warmup_running",
+          "scope_running",
+          "scope_pending"
+        ]
+      ],
+      "forwardOracleDigest": "e3908782f98554d02b24185ef41ae757a64076d6c0146cc608c627eb7fd30899",
+      "existingCertificateDigest": "9f8a260bb784b0b2a311c89ceeb6da96e3b8ca16fbb9c1cbad9042cba14d69d0",
+      "partitions": [
+        {
+          "seedFields": [
+            "active",
+            "scope_pending"
+          ],
+          "initialClasses": 4,
+          "intervalVerdicts": {
+            "UNRESOLVED_ABSTRACTION": 256,
+            "safe": 256
+          },
+          "levels": [
+            4,
+            5,
+            6
+          ],
+          "minimumClasses": 6,
+          "splits": [
+            {
+              "terminal": "unknown",
+              "token": "unknown",
+              "yes": "cell_1",
+              "no": "cell_3"
+            },
+            {
+              "terminal": "unknown",
+              "token": "unknown",
+              "yes": "cell_257",
+              "no": "cell_259"
+            }
+          ],
+          "fineCertificateMatched": true,
+          "labeledExact": true,
+          "unlabeledExact": true
+        },
+        {
+          "seedFields": [],
+          "initialClasses": 1,
+          "intervalVerdicts": {
+            "UNRESOLVED_ABSTRACTION": 512
+          },
+          "levels": [
+            1,
+            2
+          ],
+          "minimumClasses": 2,
+          "splits": [
+            {
+              "terminal": "unknown",
+              "token": "unknown",
+              "yes": "cell_1",
+              "no": "cell_2"
+            }
+          ],
+          "fineCertificateMatched": true,
+          "labeledExact": true,
+          "unlabeledExact": true
+        }
+      ],
+      "independentCheck": [
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 2
+        },
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 2
+        }
+      ],
+      "controls": [
+        {
+          "id": "cell_257",
+          "type": "missing",
+          "original": "bad",
+          "reason": "deliberately withhold sole known bad edge"
+        },
+        {
+          "id": "cell_1",
+          "type": "missing",
+          "original": "pass",
+          "reason": "deliberately withhold known pass evidence"
+        }
+      ]
+    },
+    {
+      "name": "ambiguous-and-missing",
+      "kind": "controlled-evidence-attrition",
+      "fineCounts": {
+        "bad": 1,
+        "safe": 509,
+        "unknown": 2
+      },
+      "graphDigest": "ac37934bd139545df3e1a55db37f7e0c3c7a6a6144879bad4a12c22871fb2854",
+      "missingEdges": 1,
+      "explicitUnknownEdges": 1,
+      "exactFieldLeast": 9,
+      "fieldMinimum": [
+        [
+          "active",
+          "state_task_running",
+          "preview_running",
+          "preview_scheduled",
+          "detail_running",
+          "detail_scheduled",
+          "warmup_running",
+          "scope_running",
+          "scope_pending"
+        ]
+      ],
+      "forwardOracleDigest": "3c11eb4e1fde327ba52ce215c6a90e0673b47262102921d6474b1bb5cdc3629b",
+      "existingCertificateDigest": "9d9750640eae04f92adbb34e04c18af40a87cc4f237e8ae1a3b902e85a878dcc",
+      "partitions": [
+        {
+          "seedFields": [
+            "active",
+            "scope_pending"
+          ],
+          "initialClasses": 4,
+          "intervalVerdicts": {
+            "UNRESOLVED_ABSTRACTION": 256,
+            "safe": 256
+          },
+          "levels": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "minimumClasses": 7,
+          "splits": [
+            {
+              "terminal": "bad",
+              "token": "bad",
+              "yes": "cell_257",
+              "no": "cell_259"
+            },
+            {
+              "terminal": "unknown",
+              "token": "unknown",
+              "yes": "cell_1",
+              "no": "cell_3"
+            },
+            {
+              "terminal": "unknown",
+              "token": "unknown",
+              "yes": "cell_259",
+              "no": "cell_261"
+            }
+          ],
+          "fineCertificateMatched": true,
+          "labeledExact": true,
+          "unlabeledExact": true
+        },
+        {
+          "seedFields": [],
+          "initialClasses": 1,
+          "intervalVerdicts": {
+            "UNRESOLVED_ABSTRACTION": 512
+          },
+          "levels": [
+            1,
+            2,
+            3
+          ],
+          "minimumClasses": 3,
+          "splits": [
+            {
+              "terminal": "bad",
+              "token": "bad",
+              "yes": "cell_257",
+              "no": "cell_1"
+            },
+            {
+              "terminal": "unknown",
+              "token": "unknown",
+              "yes": "cell_1",
+              "no": "cell_2"
+            }
+          ],
+          "fineCertificateMatched": true,
+          "labeledExact": true,
+          "unlabeledExact": true
+        }
+      ],
+      "independentCheck": [
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 3
+        },
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 3
+        }
+      ],
+      "controls": [
+        {
+          "id": "cell_1",
+          "type": "missing",
+          "original": "pass",
+          "reason": "deliberately withhold known pass evidence"
+        },
+        {
+          "id": "cell_259",
+          "type": "ambiguous",
+          "original": "pass",
+          "competing": [
+            "pass",
+            "bad"
+          ],
+          "reason": "deliberately conflict two unqualified hypothetical records, qualification UNKNOWN"
+        }
+      ]
+    }
+  ]
+}

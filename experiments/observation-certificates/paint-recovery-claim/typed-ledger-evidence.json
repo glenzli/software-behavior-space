@@ -1,0 +1,160 @@
+{
+  "format": "sbs.epoch-linear-consumption/1",
+  "sourceEvidenceSha256": "36cdfc8fed06893b9fa721690a3bd8dc90e92dccc5d43c1cc458b8087d83006c",
+  "claim": "at most one successful take in a fixed slot epoch, and each successful take has matching current ticket",
+  "subject": {
+    "owner": {
+      "kind": "runtime-object-identity",
+      "symbol": "μ",
+      "notDerivedFrom": "u32 ticket"
+    },
+    "slot": {
+      "kind": "single-Option-location",
+      "symbol": "slot"
+    },
+    "epoch": {
+      "kind": "symbolic-admission-boundary",
+      "symbol": "ε",
+      "notDerivedFrom": "numeric equality or value reuse"
+    }
+  },
+  "observedKey": {
+    "kind": "native-u32",
+    "expected": "request.ticket",
+    "actual": "current Some.ticket",
+    "comparison": "exact equality",
+    "authorizationScope": "current-slot value match only; generation authorization not claimed"
+  },
+  "causalLedger": {
+    "grant": {
+      "eventKind": "initial_present_credit",
+      "id": "(μ,slot,ε,initial-present)",
+      "capacity": 1,
+      "source": "hypothesis on epoch initial Some"
+    },
+    "initialAbsentCredit": 0,
+    "take": {
+      "eventKind": "success_take",
+      "id": "(μ,slot,ε,operation-occurrence)",
+      "source": "atomic predicate and Option.take",
+      "credits": 1,
+      "causalAnchor": "same subject initial-present credit",
+      "linearization": [
+        "acquire μ",
+        "read occupancy/ticket under guard",
+        "take on accepted branch",
+        "release guard"
+      ]
+    },
+    "downstreamBridge": null,
+    "conflationForbidden": [
+      "take success ⇏ commit success",
+      "u32 equality ⇏ same epoch",
+      "new grant ⇏ old grant"
+    ]
+  },
+  "domain": {
+    "initial": [
+      "none",
+      "present"
+    ],
+    "query": [
+      "same",
+      "different"
+    ],
+    "lock": [
+      "normal",
+      "poison"
+    ],
+    "horizon": "arbitrary finite sequence of calls to same μ in same ε without outside slot replenishment"
+  },
+  "frame": {
+    "rejection": "no slot write by this operation",
+    "success": "Some→None and owned payload moved to caller"
+  },
+  "assumptions": [
+    "std Mutex and MutexGuard exclusive lock/deref and std Option/Result primitive semantics",
+    "exact AST source and ordinary Rust 2021 standard bindings; procedural macro expansion in whole Paint binary unverified",
+    "no outside mutation/replenishment within epoch, no unsafe corruption/process abort"
+  ],
+  "unknownEdges": [
+    "outside writers and refill, ticket ABA/wrap, generation authentication, arbitrary callbacks",
+    "full app proc-macro expansion and runtime caller schedule, downstream update.commit and publication",
+    "fairness, eventual success, timing and performance"
+  ],
+  "sourcePins": {
+    "revision": "6f740969ae0c6188e6845a9d62995f7890981669",
+    "path": "src-tauri/src/recovery.rs",
+    "function": {
+      "start": 4308,
+      "end": 4621,
+      "line": 136,
+      "sha256": "d4b9a7647d7ac6235a17e7926c919f991014162762e9ae15c86097d5c5ab180b"
+    },
+    "lock": {
+      "start": 4399,
+      "end": 4462,
+      "startLine": 137,
+      "endLine": 137,
+      "sha256": "85e95bf9cfaec4843f220593de480fe4ccc751b09488a58a1088037f09d79c8c",
+      "text": "let mut slot = slot.lock().map_err(|error| error.to_string())?;"
+    },
+    "guard": {
+      "start": 4470,
+      "end": 4519,
+      "startLine": 138,
+      "endLine": 138,
+      "sha256": "0bfb1bbe9858dd89628d655ba9c9db44048806308ba4082eb05ff3a0aaa43808",
+      "text": "slot.as_ref().is_none_or(|(id, _)| *id != ticket)"
+    },
+    "remove": {
+      "start": 4593,
+      "end": 4619,
+      "startLine": 141,
+      "endLine": 141,
+      "sha256": "aba201de340d53bbb55a7d5970c247bfaca777995a14fdfc34854d8dc8b33634",
+      "text": "Ok(slot.take().unwrap().1)"
+    },
+    "astDigest": "7ae01bc657988fa7b201a9c3b30b78e122c046440f5c4f5ce5a66a4928e751ba"
+  },
+  "evidenceLevel": {
+    "static": "closed narrow syn AST recognition with source-span pins",
+    "symbolic": "exact eight equality/occupancy/lock cells plus induction on all finite prefixes",
+    "native": "isolated verbatim generic function; bounded checks corroborate primitives and mutation",
+    "wholeApplication": "UNKNOWN"
+  },
+  "verification": {
+    "totalCases": 8,
+    "upperOnOneStep": 1,
+    "conservationEveryRow": true,
+    "arbitraryFinitePrefixUpper": 1,
+    "scope": "arbitrary finite sequence of calls to same μ in same ε without outside slot replenishment",
+    "downstreamClaim": false
+  },
+  "negativeTests": [
+    {
+      "name": "inverted-real-guard",
+      "rejected": true
+    },
+    {
+      "name": "duplicate-cell",
+      "rejected": true
+    },
+    {
+      "name": "cross-epoch-identity",
+      "rejected": true
+    },
+    {
+      "name": "downstream-success-conflation",
+      "rejected": true
+    },
+    {
+      "name": "missing-causal-anchor",
+      "rejected": true
+    },
+    {
+      "name": "double-credit-consumption",
+      "rejected": true
+    }
+  ]
+}

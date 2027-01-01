@@ -1,0 +1,657 @@
+{
+  "cases": {
+    "Hall_only_not_actual_injection": {
+      "feasible": true,
+      "matching_calls": 0,
+      "obligations": {
+        "capacity": {
+          "basis": "row-product",
+          "max_independent": {
+            "A": 2,
+            "B": 2
+          },
+          "robust": false,
+          "violations": {
+            "A": 2,
+            "B": 2
+          }
+        },
+        "identity_unknown_candidates": [],
+        "identity_violating_candidates": [],
+        "numeric_bound_exceeds": [],
+        "numeric_max_upper": "0",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "p": "A",
+        "q": "A"
+      },
+      "status": "NOT_CERTIFIED_ON_DECLARED_UPPER",
+      "supported": [
+        [
+          "p",
+          "A"
+        ],
+        [
+          "p",
+          "B"
+        ],
+        [
+          "q",
+          "A"
+        ],
+        [
+          "q",
+          "B"
+        ]
+      ]
+    },
+    "capacity_eliminates_unfeasible_numeric_edge": {
+      "feasible": true,
+      "matching_calls": 4,
+      "obligations": {
+        "capacity": {
+          "basis": "qualified-capacity",
+          "max_independent": null,
+          "robust": true
+        },
+        "identity_unknown_candidates": [],
+        "identity_violating_candidates": [],
+        "numeric_bound_exceeds": [],
+        "numeric_max_upper": "0",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "value200": "A",
+        "value600": "B"
+      },
+      "status": "PROVED_ON_DECLARED_UPPER_IF_PREMISES",
+      "supported": [
+        [
+          "value200",
+          "A"
+        ],
+        [
+          "value600",
+          "B"
+        ]
+      ]
+    },
+    "inconsistent_qualified_injection": {
+      "feasible": false,
+      "matching_calls": 1,
+      "status": "INCONSISTENT_CAPACITY",
+      "supported": []
+    },
+    "numeric_edge_without_correlation": {
+      "feasible": true,
+      "matching_calls": 0,
+      "obligations": {
+        "capacity": {
+          "basis": "row-product",
+          "max_independent": {
+            "A": 2,
+            "B": 1
+          },
+          "robust": false,
+          "violations": {
+            "A": 2
+          }
+        },
+        "identity_unknown_candidates": [],
+        "identity_violating_candidates": [],
+        "numeric_bound_exceeds": [
+          [
+            "value600",
+            "A"
+          ]
+        ],
+        "numeric_max_upper": "400",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "value200": "A",
+        "value600": "A"
+      },
+      "status": "NOT_CERTIFIED_ON_DECLARED_UPPER",
+      "supported": [
+        [
+          "value200",
+          "A"
+        ],
+        [
+          "value600",
+          "A"
+        ],
+        [
+          "value600",
+          "B"
+        ]
+      ]
+    },
+    "paint_consume_to_one_commit_call": {
+      "feasible": true,
+      "matching_calls": 0,
+      "obligations": {
+        "capacity": {
+          "basis": "row-product",
+          "max_independent": {
+            "T0": 1
+          },
+          "robust": true,
+          "violations": {}
+        },
+        "identity_unknown_candidates": [],
+        "identity_violating_candidates": [],
+        "numeric_bound_exceeds": [],
+        "numeric_max_upper": "0",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "P0": "T0"
+      },
+      "status": "PROVED_ON_DECLARED_UPPER_IF_PREMISES",
+      "supported": [
+        [
+          "P0",
+          "T0"
+        ]
+      ]
+    },
+    "paint_fixed_epoch": {
+      "feasible": true,
+      "matching_calls": 0,
+      "obligations": {
+        "capacity": {
+          "basis": "row-product",
+          "max_independent": {
+            "G0": 1
+          },
+          "robust": true,
+          "violations": {}
+        },
+        "identity_unknown_candidates": [],
+        "identity_violating_candidates": [],
+        "numeric_bound_exceeds": [],
+        "numeric_max_upper": "0",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "T0": "G0"
+      },
+      "status": "PROVED_ON_DECLARED_UPPER_IF_PREMISES",
+      "supported": [
+        [
+          "T0",
+          "G0"
+        ]
+      ]
+    },
+    "paint_same_epoch_double_take": {
+      "feasible": true,
+      "matching_calls": 0,
+      "obligations": {
+        "capacity": {
+          "basis": "row-product",
+          "max_independent": {
+            "G0": 2
+          },
+          "robust": false,
+          "violations": {
+            "G0": 2
+          }
+        },
+        "identity_unknown_candidates": [],
+        "identity_violating_candidates": [],
+        "numeric_bound_exceeds": [],
+        "numeric_max_upper": "0",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "T0": "G0",
+        "T1": "G0"
+      },
+      "status": "NOT_CERTIFIED_ON_DECLARED_UPPER",
+      "supported": [
+        [
+          "T0",
+          "G0"
+        ],
+        [
+          "T1",
+          "G0"
+        ]
+      ]
+    },
+    "paint_unqualified_durable_effect": {
+      "feasible": null,
+      "status": "UNKNOWN_UNQUALIFIED_COVERAGE",
+      "supported": null
+    },
+    "qualified_injection_without_unique_assignment": {
+      "feasible": true,
+      "matching_calls": 5,
+      "obligations": {
+        "capacity": {
+          "basis": "qualified-capacity",
+          "max_independent": null,
+          "robust": true
+        },
+        "identity_unknown_candidates": [],
+        "identity_violating_candidates": [],
+        "numeric_bound_exceeds": [],
+        "numeric_max_upper": "0",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "p": "B",
+        "q": "A"
+      },
+      "status": "PROVED_ON_DECLARED_UPPER_IF_PREMISES",
+      "supported": [
+        [
+          "p",
+          "A"
+        ],
+        [
+          "p",
+          "B"
+        ],
+        [
+          "q",
+          "A"
+        ],
+        [
+          "q",
+          "B"
+        ]
+      ]
+    },
+    "storybook_retry_different_effect_roles": {
+      "feasible": true,
+      "matching_calls": 0,
+      "obligations": {
+        "capacity": {
+          "basis": "row-product",
+          "max_independent": {
+            "v0": 1,
+            "v1": 1
+          },
+          "robust": true,
+          "violations": {}
+        },
+        "identity_unknown_candidates": [],
+        "identity_violating_candidates": [],
+        "numeric_bound_exceeds": [],
+        "numeric_max_upper": "0",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "accepted": "v1",
+        "rejected": "v0"
+      },
+      "status": "PROVED_ON_DECLARED_UPPER_IF_PREMISES",
+      "supported": [
+        [
+          "accepted",
+          "v1"
+        ],
+        [
+          "rejected",
+          "v0"
+        ]
+      ]
+    },
+    "storybook_same_revision_changed_payload_unknown": {
+      "feasible": true,
+      "matching_calls": 0,
+      "obligations": {
+        "capacity": {
+          "basis": "row-product",
+          "max_independent": {
+            "v0": 1,
+            "v1": 1
+          },
+          "robust": true,
+          "violations": {}
+        },
+        "identity_unknown_candidates": [
+          [
+            "accepted",
+            "v1"
+          ]
+        ],
+        "identity_violating_candidates": [],
+        "numeric_bound_exceeds": [],
+        "numeric_max_upper": "0",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "accepted": "v1",
+        "rejected": "v0"
+      },
+      "status": "NOT_CERTIFIED_ON_DECLARED_UPPER",
+      "supported": [
+        [
+          "accepted",
+          "v1"
+        ],
+        [
+          "rejected",
+          "v0"
+        ]
+      ]
+    },
+    "ticket_ABA_ambiguous": {
+      "feasible": true,
+      "matching_calls": 0,
+      "obligations": {
+        "capacity": {
+          "basis": "row-product",
+          "max_independent": {
+            "new": 2,
+            "old": 2
+          },
+          "robust": false,
+          "violations": {
+            "new": 2,
+            "old": 2
+          }
+        },
+        "identity_unknown_candidates": [],
+        "identity_violating_candidates": [
+          [
+            "success0",
+            "new"
+          ],
+          [
+            "success1",
+            "old"
+          ]
+        ],
+        "numeric_bound_exceeds": [],
+        "numeric_max_upper": "0",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "success0": "old",
+        "success1": "old"
+      },
+      "status": "NOT_CERTIFIED_ON_DECLARED_UPPER",
+      "supported": [
+        [
+          "success0",
+          "new"
+        ],
+        [
+          "success0",
+          "old"
+        ],
+        [
+          "success1",
+          "new"
+        ],
+        [
+          "success1",
+          "old"
+        ]
+      ]
+    },
+    "ticket_ABA_capacity_does_not_resolve_identity": {
+      "feasible": true,
+      "matching_calls": 5,
+      "obligations": {
+        "capacity": {
+          "basis": "qualified-capacity",
+          "max_independent": null,
+          "robust": true
+        },
+        "identity_unknown_candidates": [],
+        "identity_violating_candidates": [
+          [
+            "success0",
+            "new"
+          ],
+          [
+            "success1",
+            "old"
+          ]
+        ],
+        "numeric_bound_exceeds": [],
+        "numeric_max_upper": "0",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "success0": "new",
+        "success1": "old"
+      },
+      "status": "NOT_CERTIFIED_ON_DECLARED_UPPER",
+      "supported": [
+        [
+          "success0",
+          "new"
+        ],
+        [
+          "success0",
+          "old"
+        ],
+        [
+          "success1",
+          "new"
+        ],
+        [
+          "success1",
+          "old"
+        ]
+      ]
+    },
+    "ticket_epochs_qualified": {
+      "feasible": true,
+      "matching_calls": 0,
+      "obligations": {
+        "capacity": {
+          "basis": "row-product",
+          "max_independent": {
+            "new": 1,
+            "old": 1
+          },
+          "robust": true,
+          "violations": {}
+        },
+        "identity_unknown_candidates": [],
+        "identity_violating_candidates": [],
+        "numeric_bound_exceeds": [],
+        "numeric_max_upper": "0",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "success0": "old",
+        "success1": "new"
+      },
+      "status": "PROVED_ON_DECLARED_UPPER_IF_PREMISES",
+      "supported": [
+        [
+          "success0",
+          "old"
+        ],
+        [
+          "success1",
+          "new"
+        ]
+      ]
+    },
+    "wave_history_latest_anchor_100": {
+      "feasible": true,
+      "matching_calls": 0,
+      "obligations": {
+        "capacity": {
+          "basis": "row-product",
+          "max_independent": {
+            "past": 2,
+            "saved": 1
+          },
+          "robust": true,
+          "violations": {}
+        },
+        "identity_unknown_candidates": [],
+        "identity_violating_candidates": [],
+        "numeric_bound_exceeds": [
+          [
+            "undo1",
+            "past"
+          ],
+          [
+            "undo2",
+            "past"
+          ]
+        ],
+        "numeric_max_upper": "400",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "redo1": "saved",
+        "undo1": "past",
+        "undo2": "past"
+      },
+      "status": "NOT_CERTIFIED_ON_DECLARED_UPPER",
+      "supported": [
+        [
+          "redo1",
+          "saved"
+        ],
+        [
+          "undo1",
+          "past"
+        ],
+        [
+          "undo2",
+          "past"
+        ]
+      ]
+    },
+    "wave_history_latest_anchor_400": {
+      "feasible": true,
+      "matching_calls": 0,
+      "obligations": {
+        "capacity": {
+          "basis": "row-product",
+          "max_independent": {
+            "past": 2,
+            "saved": 1
+          },
+          "robust": true,
+          "violations": {}
+        },
+        "identity_unknown_candidates": [],
+        "identity_violating_candidates": [],
+        "numeric_bound_exceeds": [],
+        "numeric_max_upper": "400",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "redo1": "saved",
+        "undo1": "past",
+        "undo2": "past"
+      },
+      "status": "PROVED_ON_DECLARED_UPPER_IF_PREMISES",
+      "supported": [
+        [
+          "redo1",
+          "saved"
+        ],
+        [
+          "undo1",
+          "past"
+        ],
+        [
+          "undo2",
+          "past"
+        ]
+      ]
+    },
+    "wave_noop_same_revision": {
+      "feasible": true,
+      "matching_calls": 0,
+      "obligations": {
+        "capacity": {
+          "basis": "row-product",
+          "max_independent": {
+            "r2": 2
+          },
+          "robust": true,
+          "violations": {}
+        },
+        "identity_unknown_candidates": [],
+        "identity_violating_candidates": [],
+        "numeric_bound_exceeds": [],
+        "numeric_max_upper": "0",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "save1": "r2",
+        "save2": "r2"
+      },
+      "status": "PROVED_ON_DECLARED_UPPER_IF_PREMISES",
+      "supported": [
+        [
+          "save1",
+          "r2"
+        ],
+        [
+          "save2",
+          "r2"
+        ]
+      ]
+    },
+    "wave_two_changed_appends_same_revision_forbidden_if_noABA": {
+      "feasible": true,
+      "matching_calls": 0,
+      "obligations": {
+        "capacity": {
+          "basis": "row-product",
+          "max_independent": {
+            "r2": 2
+          },
+          "robust": false,
+          "violations": {
+            "r2": 2
+          }
+        },
+        "identity_unknown_candidates": [],
+        "identity_violating_candidates": [],
+        "numeric_bound_exceeds": [],
+        "numeric_max_upper": "0",
+        "numeric_unknown": []
+      },
+      "one_model_assignment": {
+        "append1": "r2",
+        "append2": "r2"
+      },
+      "status": "NOT_CERTIFIED_ON_DECLARED_UPPER",
+      "supported": [
+        [
+          "append1",
+          "r2"
+        ],
+        [
+          "append2",
+          "r2"
+        ]
+      ]
+    }
+  },
+  "counts": {
+    "candidate_edges": 1866,
+    "explicit_feasible_assignment_worlds": 1637,
+    "malformed_rejections": 5,
+    "matching_calls": 510,
+    "oracle_graphs": 560,
+    "scoped_fixtures": 18
+  },
+  "wrap": {
+    "captured": 7,
+    "first_alias_global_advance": 4294967296,
+    "last_safe_global_advance": 4294967295,
+    "modulus": 4294967296
+  }
+}

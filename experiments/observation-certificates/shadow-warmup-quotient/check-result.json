@@ -1,0 +1,170 @@
+{
+  "format": "sbs.shadow-region-independent-check/1",
+  "artifactDigest": "9608c2d929dbff6162950d4f3106ada10a18a66822aec7bbfbcafcd168889b60",
+  "sourceAuthority": {
+    "sourceChecks": [
+      {
+        "file": "apps/desktop/src/edit_display_scope_task.hpp",
+        "blob": "b50e9580439bcc1406e1eee589d0e4be748a33a2",
+        "sha256": "faa18be85c1f3043e78076400e057b1675a97af6be9a9f3aa9629a5d670df0ab"
+      },
+      {
+        "file": "apps/desktop/src/edit_mask_coverage_contract.hpp",
+        "blob": "c33263e1522ee291e1a1f5ffac78d3d06edc172a",
+        "sha256": "f9569ff5ea97072223e3c3f0aceccda8016ba6d4bea7fbf763b87db6f1f1f343"
+      },
+      {
+        "file": "apps/desktop/src/edit_preview_contract.hpp",
+        "blob": "040a12300b347fe250294b89470108d8cfe5692e",
+        "sha256": "bf8d6265254477addb88256493fe02b4b53f9e7dc760f86c05394a2839f194a2"
+      },
+      {
+        "file": "apps/desktop/src/edit_work_scheduler.cpp",
+        "blob": "80baaf671fd35d7ebc397b107ec03a961e2efcdc",
+        "sha256": "584bc36dedffefb4f1c835dd1850d64cffc7b040e846dec0a686c23e5d80d16a"
+      },
+      {
+        "file": "apps/desktop/src/edit_work_scheduler.hpp",
+        "blob": "86db44f833255b0aa83dfd687bdcecd7fb61c187",
+        "sha256": "903b77e57445b6430e897f9e78b4eb2a66250077c0dd573b7fd6dece920b95b3"
+      },
+      {
+        "file": "apps/desktop/src/preview_diagnostics.hpp",
+        "blob": "6000f9e942992f54d3c6c6bac729e89a35797e8a",
+        "sha256": "9c2017ccfed9063b9dc9dd327d73dde0e83b290c8d43713fa49eb4d8d8911f69"
+      }
+    ],
+    "seals": {
+      "freeze": "8ded9c794cb16ea63388a6fabade9344ded6fce980184da766ac8266472939ff",
+      "plan": "af4a3fd199beaa001d2dc2ea6f3ad05e8ef6f07fb39cb3b6618f13f9d71006ee",
+      "run": "720e960405644ed4f3b19af1fbf25464d714bf864e22066f521a0a1620fbf9e1",
+      "audit": "0ee40eaac4e14df7af2da842d9e892edf6eda2ea35a53cfb2ceaac0a2b5c56e9"
+    },
+    "irDigest": "ecdae42b61acbfe045e5922ffa1cd4631ce2d46623d0810c190ae937fe314fde",
+    "inputs": 512,
+    "nativePaired": 512,
+    "admittedTrue": 1
+  },
+  "checked": {
+    "original": {
+      "counts": {
+        "safe": 512
+      },
+      "local": [
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 0
+        },
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 0
+        }
+      ]
+    },
+    "blocked": {
+      "counts": {
+        "bad": 1,
+        "safe": 511
+      },
+      "local": [
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 1
+        },
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 1
+        }
+      ]
+    },
+    "allowed": {
+      "counts": {
+        "bad": 511,
+        "safe": 1
+      },
+      "local": [
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 511
+        },
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 511
+        }
+      ]
+    },
+    "missing-bad-and-pass": {
+      "counts": {
+        "safe": 510,
+        "unknown": 2
+      },
+      "local": [
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 2
+        },
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 2
+        }
+      ]
+    },
+    "ambiguous-and-missing": {
+      "counts": {
+        "bad": 1,
+        "safe": 509,
+        "unknown": 2
+      },
+      "local": [
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 3
+        },
+        {
+          "checkedEdgeObligations": 1024,
+          "finiteWitnesses": 3
+        }
+      ]
+    }
+  },
+  "negativeControls": [
+    {
+      "name": "tamper definitive distance",
+      "rejected": true,
+      "reason": "terminal lower inequality"
+    },
+    {
+      "name": "merge bad with safe into valid dense partition",
+      "rejected": true,
+      "reason": "terminal lower inequality"
+    },
+    {
+      "name": "invent finite path from proven safe block",
+      "rejected": true,
+      "reason": "missing strictly descending witness"
+    },
+    {
+      "name": "missing evidence silently pass",
+      "rejected": true,
+      "reason": "missing evidence forged as known\n\n1 !== 0\n"
+    },
+    {
+      "name": "conflicting evidence selected pass",
+      "rejected": true,
+      "reason": "competing evidence not unknown\n\n'pass' !== 'unknown'\n"
+    },
+    {
+      "name": "duplicate admitted action",
+      "rejected": true,
+      "reason": "ambiguous/duplicate admitted action"
+    },
+    {
+      "name": "invalid repeated production horizon",
+      "rejected": true,
+      "reason": "Expected values to be strictly equal:\n\n2 !== 1\n"
+    }
+  ],
+  "compiler": false,
+  "nativeRerun": false,
+  "fineBFSInCertificateChecker": false
+}

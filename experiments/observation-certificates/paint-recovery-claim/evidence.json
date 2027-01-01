@@ -1,0 +1,750 @@
+{
+  "format": "sbs.source-effect-qualification/1",
+  "version": {
+    "sourceRevision": "6f740969ae0c6188e6845a9d62995f7890981669",
+    "sourcePath": "src-tauri/src/recovery.rs",
+    "sourceFileSha256": "eac2405df23cf1240ed5f7d0c7e4250ebf577c9db61b5a4e70816b5e736b356d",
+    "originalFunctionSha256": "d4b9a7647d7ac6235a17e7926c919f991014162762e9ae15c86097d5c5ab180b",
+    "mutantFunctionSha256": "24ba50201bd0dd135a6654b72ea9b160914da1b784f91b1d92e9c07c476038bc",
+    "crateRootSha256": "af3274a13c413ba42df8ab7a5fc82c10ad6d8a7ce0111e3f9c77fe658fa39e20",
+    "cargoManifestSha256": "3acd9836effa3db327738bdd9f91f80c19415ec32f576b29803fc18940f21306",
+    "extractorBaseRevision": "901d34b28f851c343c8d77e24d93ca81cadbe2df",
+    "baseParserSha256": "6ef09ea1d415e6442f0e484e9fa6c701d6758fbdf9aefccb7c6d6194678ac6df",
+    "extendedParserSha256": "6a881cddeac2f9aad6b2e951d60d2819a853e62b4c5adfb703df3f7f9bc87424",
+    "parserBinarySha256": "e9b4a4ab3c74a04143eabf84accccd1bfdaee927e648a9a175313f66a02b7d5d",
+    "probeSourceSha256": "8bf0ebeaa165179c827d15e0ba0121d87273c08326ea6d5bd3632400766bd0fd",
+    "probeBinarySha256": "0e0be37aaf2444306cec26a6d7647b346239772fcba11997acc1969962d71887",
+    "probeReceiptSha256": "d4906363e8c9b3a8bb365f2945c630700d1435edeee17a417bdb0d247a11c5ee"
+  },
+  "scope": "exact isolated function source only; theorem conditional on fixed slot epoch and standard primitives",
+  "original": {
+    "status": "QUALIFIED_FIXED_EPOCH",
+    "operator": "ne",
+    "proof": {
+      "source": {
+        "start": 4308,
+        "end": 4621,
+        "line": 136,
+        "sha256": "d4b9a7647d7ac6235a17e7926c919f991014162762e9ae15c86097d5c5ab180b"
+      },
+      "bindings": {
+        "mutexImport": [
+          "std",
+          "sync",
+          "Mutex"
+        ],
+        "uniqueUnconditionalModule": {
+          "name": "recovery",
+          "attrs": [],
+          "external": true,
+          "line": 7
+        },
+        "prelude": "Rust 2021 ordinary standard prelude; no no_implicit_prelude in exact crate root and module",
+        "caveat": "no full-app compiler execution; native isolated compiled test binds real std types"
+      },
+      "subject": {
+        "resource": "caller-supplied concrete std::sync::Mutex<Option<(u32,T)>> instance",
+        "identity": "the same mutex instance, not merely equal numeric tickets",
+        "slot": "one Option payload",
+        "epoch": "from one initialization or existing slot state to before the next external replacement",
+        "horizon": "arbitrary finite sequences of this operation on that mutex within one fixed epoch",
+        "environment": [
+          "standard Rust 2021 bindings; std Mutex/MutexGuard/Option/Result primitives",
+          "no other writes/replenishment of this slot within horizon; thread scheduling arbitrary",
+          "ordinary execution excluding process abort, memory corruption/unsafe foreign mutation and allocator failure",
+          "poisoned lock failure returns error; no fairness or eventual progress assertion"
+        ]
+      },
+      "observedKey": {
+        "representation": "exact u32",
+        "expected": "ticket",
+        "actual": "id",
+        "equality": "same current ticket only",
+        "authorization": "no cross-generation authorization claim"
+      },
+      "linearization": {
+        "mutex": "slot",
+        "guardLocal": "slot",
+        "lock": {
+          "start": 4399,
+          "end": 4462,
+          "startLine": 137,
+          "endLine": 137,
+          "sha256": "85e95bf9cfaec4843f220593de480fe4ccc751b09488a58a1088037f09d79c8c",
+          "text": "let mut slot = slot.lock().map_err(|error| error.to_string())?;"
+        },
+        "compare": {
+          "start": 4470,
+          "end": 4519,
+          "startLine": 138,
+          "endLine": 138,
+          "sha256": "0bfb1bbe9858dd89628d655ba9c9db44048806308ba4082eb05ff3a0aaa43808",
+          "text": "slot.as_ref().is_none_or(|(id, _)| *id != ticket)"
+        },
+        "remove": {
+          "start": 4593,
+          "end": 4619,
+          "startLine": 141,
+          "endLine": 141,
+          "sha256": "aba201de340d53bbb55a7d5970c247bfaca777995a14fdfc34854d8dc8b33634",
+          "text": "Ok(slot.take().unwrap().1)"
+        },
+        "lockPoison": "return Err before accessing slot",
+        "guardLifetime": "lexical entire successful/rejection path"
+      },
+      "graph": {
+        "nodes": [
+          "entry",
+          "lock",
+          "poison-reject",
+          "read-occupancy-and-ticket",
+          "guard-reject",
+          "take",
+          "return-owned-payload"
+        ],
+        "edges": [
+          [
+            "entry",
+            "lock"
+          ],
+          [
+            "lock",
+            "poison-reject",
+            "poison"
+          ],
+          [
+            "lock",
+            "read-occupancy-and-ticket",
+            "normal"
+          ],
+          [
+            "read-occupancy-and-ticket",
+            "guard-reject",
+            "empty or stored ne requested"
+          ],
+          [
+            "read-occupancy-and-ticket",
+            "take",
+            "present and predicate false"
+          ],
+          [
+            "take",
+            "return-owned-payload"
+          ]
+        ],
+        "reads": [
+          {
+            "location": "slot.occupancy",
+            "at": "read-occupancy-and-ticket"
+          },
+          {
+            "location": "slot.ticket",
+            "at": "read-occupancy-and-ticket"
+          },
+          {
+            "location": "request.ticket",
+            "at": "read-occupancy-and-ticket"
+          },
+          {
+            "location": "slot.payload",
+            "at": "take"
+          }
+        ],
+        "writes": [
+          {
+            "location": "slot",
+            "effect": "replace Some with None and move payload",
+            "at": "take"
+          }
+        ],
+        "effects": [
+          {
+            "event_kind": "success_take",
+            "effect": "owned payload leaves slot",
+            "at": "take"
+          }
+        ],
+        "frame": "normal mismatch/empty and lock poison produce no slot write by this operation"
+      },
+      "claim": "For a fixed slot epoch, each successful take uses the same ticket as the currently stored value and total successful takes ≤ 1.",
+      "countBound": {
+        "event_kind": "success_take",
+        "initialCredit": "0 if None, 1 if Some",
+        "bound": 1,
+        "horizon": "arbitrary finite sequences of this operation on that mutex within one fixed epoch"
+      },
+      "unknownEdges": [
+        "outside writer/new grant/reinitialization",
+        "ticket wrap/ABA and authorization generation",
+        "downstream update.commit/publish success or failure; not interchangeable with success_take",
+        "arbitrary with_session callback, reentrancy external effects and other functions",
+        "whole application call schedule, fairness and global progress"
+      ]
+    },
+    "rows": [
+      {
+        "state": "none",
+        "query": "same",
+        "lock": "normal",
+        "result": "reject",
+        "next": "none",
+        "writes": false,
+        "successIncrement": 0
+      },
+      {
+        "state": "none",
+        "query": "same",
+        "lock": "poison",
+        "result": "reject",
+        "next": "none",
+        "writes": false,
+        "successIncrement": 0
+      },
+      {
+        "state": "none",
+        "query": "different",
+        "lock": "normal",
+        "result": "reject",
+        "next": "none",
+        "writes": false,
+        "successIncrement": 0
+      },
+      {
+        "state": "none",
+        "query": "different",
+        "lock": "poison",
+        "result": "reject",
+        "next": "none",
+        "writes": false,
+        "successIncrement": 0
+      },
+      {
+        "state": "present",
+        "query": "same",
+        "lock": "normal",
+        "result": "success_take",
+        "next": "none",
+        "writes": true,
+        "successIncrement": 1
+      },
+      {
+        "state": "present",
+        "query": "same",
+        "lock": "poison",
+        "result": "reject",
+        "next": "present",
+        "writes": false,
+        "successIncrement": 0
+      },
+      {
+        "state": "present",
+        "query": "different",
+        "lock": "normal",
+        "result": "reject",
+        "next": "present",
+        "writes": false,
+        "successIncrement": 0
+      },
+      {
+        "state": "present",
+        "query": "different",
+        "lock": "poison",
+        "result": "reject",
+        "next": "present",
+        "writes": false,
+        "successIncrement": 0
+      }
+    ],
+    "independent": {
+      "exactLocalContract": true,
+      "counterexamples": [],
+      "allCreditConservation": true,
+      "symbolicClasses": "For an initial ticket κ, every u32 input is exactly κ or not κ; membership stable until slot is consumed. Lock result is normal or poison.",
+      "legalHorizon": "arbitrary finite sequences of this operation on that mutex within one fixed epoch",
+      "induction": "successCount + currentCredit = initialCredit ∈ {0,1} from local conservation, hence all finite prefixes; lock serializes normal calls to same resource.",
+      "transitions": [
+        {
+          "cell": [
+            "none",
+            "same",
+            "normal"
+          ],
+          "creditBefore": 0,
+          "creditAfter": 0,
+          "event": 0
+        },
+        {
+          "cell": [
+            "none",
+            "same",
+            "poison"
+          ],
+          "creditBefore": 0,
+          "creditAfter": 0,
+          "event": 0
+        },
+        {
+          "cell": [
+            "none",
+            "different",
+            "normal"
+          ],
+          "creditBefore": 0,
+          "creditAfter": 0,
+          "event": 0
+        },
+        {
+          "cell": [
+            "none",
+            "different",
+            "poison"
+          ],
+          "creditBefore": 0,
+          "creditAfter": 0,
+          "event": 0
+        },
+        {
+          "cell": [
+            "present",
+            "same",
+            "normal"
+          ],
+          "creditBefore": 1,
+          "creditAfter": 0,
+          "event": 1
+        },
+        {
+          "cell": [
+            "present",
+            "same",
+            "poison"
+          ],
+          "creditBefore": 1,
+          "creditAfter": 1,
+          "event": 0
+        },
+        {
+          "cell": [
+            "present",
+            "different",
+            "normal"
+          ],
+          "creditBefore": 1,
+          "creditAfter": 1,
+          "event": 0
+        },
+        {
+          "cell": [
+            "present",
+            "different",
+            "poison"
+          ],
+          "creditBefore": 1,
+          "creditAfter": 1,
+          "event": 0
+        }
+      ]
+    }
+  },
+  "mutant": {
+    "status": "PREMISE_FAIL",
+    "operator": "eq",
+    "proof": {
+      "source": {
+        "start": 4308,
+        "end": 4621,
+        "line": 136,
+        "sha256": "24ba50201bd0dd135a6654b72ea9b160914da1b784f91b1d92e9c07c476038bc"
+      },
+      "bindings": {
+        "mutexImport": [
+          "std",
+          "sync",
+          "Mutex"
+        ],
+        "uniqueUnconditionalModule": {
+          "name": "recovery",
+          "attrs": [],
+          "external": true,
+          "line": 7
+        },
+        "prelude": "Rust 2021 ordinary standard prelude; no no_implicit_prelude in exact crate root and module",
+        "caveat": "no full-app compiler execution; native isolated compiled test binds real std types"
+      },
+      "subject": {
+        "resource": "caller-supplied concrete std::sync::Mutex<Option<(u32,T)>> instance",
+        "identity": "the same mutex instance, not merely equal numeric tickets",
+        "slot": "one Option payload",
+        "epoch": "from one initialization or existing slot state to before the next external replacement",
+        "horizon": "arbitrary finite sequences of this operation on that mutex within one fixed epoch",
+        "environment": [
+          "standard Rust 2021 bindings; std Mutex/MutexGuard/Option/Result primitives",
+          "no other writes/replenishment of this slot within horizon; thread scheduling arbitrary",
+          "ordinary execution excluding process abort, memory corruption/unsafe foreign mutation and allocator failure",
+          "poisoned lock failure returns error; no fairness or eventual progress assertion"
+        ]
+      },
+      "observedKey": {
+        "representation": "exact u32",
+        "expected": "ticket",
+        "actual": "id",
+        "equality": "inverted (not a qualification)",
+        "authorization": "no cross-generation authorization claim"
+      },
+      "linearization": {
+        "mutex": "slot",
+        "guardLocal": "slot",
+        "lock": {
+          "start": 4399,
+          "end": 4462,
+          "startLine": 137,
+          "endLine": 137,
+          "sha256": "85e95bf9cfaec4843f220593de480fe4ccc751b09488a58a1088037f09d79c8c",
+          "text": "let mut slot = slot.lock().map_err(|error| error.to_string())?;"
+        },
+        "compare": {
+          "start": 4470,
+          "end": 4519,
+          "startLine": 138,
+          "endLine": 138,
+          "sha256": "b4b5bc4e7ed37d4e6288f8fb1703b2ca454a06fa666a814cbd43836f4c10a4e3",
+          "text": "slot.as_ref().is_none_or(|(id, _)| *id == ticket)"
+        },
+        "remove": {
+          "start": 4593,
+          "end": 4619,
+          "startLine": 141,
+          "endLine": 141,
+          "sha256": "aba201de340d53bbb55a7d5970c247bfaca777995a14fdfc34854d8dc8b33634",
+          "text": "Ok(slot.take().unwrap().1)"
+        },
+        "lockPoison": "return Err before accessing slot",
+        "guardLifetime": "lexical entire successful/rejection path"
+      },
+      "graph": {
+        "nodes": [
+          "entry",
+          "lock",
+          "poison-reject",
+          "read-occupancy-and-ticket",
+          "guard-reject",
+          "take",
+          "return-owned-payload"
+        ],
+        "edges": [
+          [
+            "entry",
+            "lock"
+          ],
+          [
+            "lock",
+            "poison-reject",
+            "poison"
+          ],
+          [
+            "lock",
+            "read-occupancy-and-ticket",
+            "normal"
+          ],
+          [
+            "read-occupancy-and-ticket",
+            "guard-reject",
+            "empty or stored eq requested"
+          ],
+          [
+            "read-occupancy-and-ticket",
+            "take",
+            "present and predicate false"
+          ],
+          [
+            "take",
+            "return-owned-payload"
+          ]
+        ],
+        "reads": [
+          {
+            "location": "slot.occupancy",
+            "at": "read-occupancy-and-ticket"
+          },
+          {
+            "location": "slot.ticket",
+            "at": "read-occupancy-and-ticket"
+          },
+          {
+            "location": "request.ticket",
+            "at": "read-occupancy-and-ticket"
+          },
+          {
+            "location": "slot.payload",
+            "at": "take"
+          }
+        ],
+        "writes": [
+          {
+            "location": "slot",
+            "effect": "replace Some with None and move payload",
+            "at": "take"
+          }
+        ],
+        "effects": [
+          {
+            "event_kind": "success_take",
+            "effect": "owned payload leaves slot",
+            "at": "take"
+          }
+        ],
+        "frame": "normal mismatch/empty and lock poison produce no slot write by this operation"
+      },
+      "claim": "For a fixed slot epoch, each successful take uses the same ticket as the currently stored value and total successful takes ≤ 1.",
+      "countBound": {
+        "event_kind": "success_take",
+        "initialCredit": "0 if None, 1 if Some",
+        "bound": 1,
+        "horizon": "arbitrary finite sequences of this operation on that mutex within one fixed epoch"
+      },
+      "unknownEdges": [
+        "outside writer/new grant/reinitialization",
+        "ticket wrap/ABA and authorization generation",
+        "downstream update.commit/publish success or failure; not interchangeable with success_take",
+        "arbitrary with_session callback, reentrancy external effects and other functions",
+        "whole application call schedule, fairness and global progress"
+      ]
+    },
+    "rows": [
+      {
+        "state": "none",
+        "query": "same",
+        "lock": "normal",
+        "result": "reject",
+        "next": "none",
+        "writes": false,
+        "successIncrement": 0
+      },
+      {
+        "state": "none",
+        "query": "same",
+        "lock": "poison",
+        "result": "reject",
+        "next": "none",
+        "writes": false,
+        "successIncrement": 0
+      },
+      {
+        "state": "none",
+        "query": "different",
+        "lock": "normal",
+        "result": "reject",
+        "next": "none",
+        "writes": false,
+        "successIncrement": 0
+      },
+      {
+        "state": "none",
+        "query": "different",
+        "lock": "poison",
+        "result": "reject",
+        "next": "none",
+        "writes": false,
+        "successIncrement": 0
+      },
+      {
+        "state": "present",
+        "query": "same",
+        "lock": "normal",
+        "result": "reject",
+        "next": "present",
+        "writes": false,
+        "successIncrement": 0
+      },
+      {
+        "state": "present",
+        "query": "same",
+        "lock": "poison",
+        "result": "reject",
+        "next": "present",
+        "writes": false,
+        "successIncrement": 0
+      },
+      {
+        "state": "present",
+        "query": "different",
+        "lock": "normal",
+        "result": "success_take",
+        "next": "none",
+        "writes": true,
+        "successIncrement": 1
+      },
+      {
+        "state": "present",
+        "query": "different",
+        "lock": "poison",
+        "result": "reject",
+        "next": "present",
+        "writes": false,
+        "successIncrement": 0
+      }
+    ],
+    "independent": {
+      "exactLocalContract": false,
+      "counterexamples": [
+        {
+          "expected": {
+            "state": "present",
+            "query": "same",
+            "lock": "normal",
+            "result": "success_take",
+            "next": "none",
+            "writes": true,
+            "successIncrement": 1
+          },
+          "actual": {
+            "state": "present",
+            "query": "same",
+            "lock": "normal",
+            "result": "reject",
+            "next": "present",
+            "writes": false,
+            "successIncrement": 0
+          }
+        },
+        {
+          "expected": {
+            "state": "present",
+            "query": "different",
+            "lock": "normal",
+            "result": "reject",
+            "next": "present",
+            "writes": false,
+            "successIncrement": 0
+          },
+          "actual": {
+            "state": "present",
+            "query": "different",
+            "lock": "normal",
+            "result": "success_take",
+            "next": "none",
+            "writes": true,
+            "successIncrement": 1
+          }
+        }
+      ],
+      "allCreditConservation": true,
+      "symbolicClasses": "For an initial ticket κ, every u32 input is exactly κ or not κ; membership stable until slot is consumed. Lock result is normal or poison.",
+      "legalHorizon": "arbitrary finite sequences of this operation on that mutex within one fixed epoch",
+      "induction": "successCount + currentCredit = initialCredit ∈ {0,1} from local conservation, hence all finite prefixes; lock serializes normal calls to same resource.",
+      "transitions": [
+        {
+          "cell": [
+            "none",
+            "same",
+            "normal"
+          ],
+          "creditBefore": 0,
+          "creditAfter": 0,
+          "event": 0
+        },
+        {
+          "cell": [
+            "none",
+            "same",
+            "poison"
+          ],
+          "creditBefore": 0,
+          "creditAfter": 0,
+          "event": 0
+        },
+        {
+          "cell": [
+            "none",
+            "different",
+            "normal"
+          ],
+          "creditBefore": 0,
+          "creditAfter": 0,
+          "event": 0
+        },
+        {
+          "cell": [
+            "none",
+            "different",
+            "poison"
+          ],
+          "creditBefore": 0,
+          "creditAfter": 0,
+          "event": 0
+        },
+        {
+          "cell": [
+            "present",
+            "same",
+            "normal"
+          ],
+          "creditBefore": 1,
+          "creditAfter": 1,
+          "event": 0
+        },
+        {
+          "cell": [
+            "present",
+            "same",
+            "poison"
+          ],
+          "creditBefore": 1,
+          "creditAfter": 1,
+          "event": 0
+        },
+        {
+          "cell": [
+            "present",
+            "different",
+            "normal"
+          ],
+          "creditBefore": 1,
+          "creditAfter": 0,
+          "event": 1
+        },
+        {
+          "cell": [
+            "present",
+            "different",
+            "poison"
+          ],
+          "creditBefore": 1,
+          "creditAfter": 1,
+          "event": 0
+        }
+      ]
+    }
+  },
+  "unsupported": {
+    "status": "UNKNOWN",
+    "reason": "unsupported function signature"
+  },
+  "nativeProbe": {
+    "singleCases": 12,
+    "sequences": 484,
+    "calls": 1704,
+    "concurrentCalls": 16,
+    "concurrentSuccesses": 1,
+    "poisonRejected": true,
+    "mutantMatchRejected": true,
+    "mutantWrongKeyConsumed": true,
+    "separateEpochSuccesses": 2
+  },
+  "negativeBoundary": {
+    "observedSeparateEpochSuccesses": 2,
+    "whyNotContradiction": "new slot grant resets credit; no cross-epoch proof"
+  },
+  "ast": {
+    "original": "7ae01bc657988fa7b201a9c3b30b78e122c046440f5c4f5ce5a66a4928e751ba",
+    "mutant": "4665e2572bafe23c731b9c20067825d7a30a9133fec2724dd691473c19142f12",
+    "unsupported": "e4b3f4bfb6e95d59cd853459a233749a2d709cab04501ee22e5e83fc5f51c394",
+    "crateRoot": "20c7257c3abe94ebec64fee6fe61a0104e79c557c5d2a7c18609c414128858d4"
+  },
+  "limits": [
+    "AST recognition intentionally incomplete; malformed/unhandled functions remain UNKNOWN",
+    "source pins identify source version, not a proof of actual application runtime schedule",
+    "actual probe compiles verbatim extracted generic Rust function with real std Mutex/Option; not entire Paint build or performance claim",
+    "independent closed transition induction + language primitive contracts, not a formal Rust compiler correctness theorem"
+  ]
+}

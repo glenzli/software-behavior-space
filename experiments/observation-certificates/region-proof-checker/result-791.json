@@ -1,0 +1,221 @@
+{
+  "bounded_authority": "BOUNDED_DISTANCE_PAIR",
+  "controls": {
+    "infinite_with_terminal": "lower direct terminal bad:1",
+    "new_unknown_invalidates_old_rank": "upper no descent bad:1",
+    "omitted_terminal_summary": "summary source/profile mismatch",
+    "partial_cannot_emit_first_actions": "exact ranks required",
+    "too_small_without_descent": "upper no descent bad:0",
+    "vacuous_upper_profile": "summary source/profile mismatch"
+  },
+  "first": [
+    {
+      "bad": "a",
+      "unknown": null
+    },
+    {
+      "bad": "a",
+      "unknown": null
+    },
+    {
+      "bad": "a",
+      "unknown": null
+    },
+    {
+      "bad": "a",
+      "unknown": null
+    }
+  ],
+  "incremental": {
+    "canonical_witness_recomputed": {
+      "bad": "b",
+      "unknown": null
+    },
+    "invalidated": {
+      "changed_profiles": [
+        {
+          "added": [
+            [
+              "unknown",
+              0
+            ]
+          ],
+          "block": 1,
+          "removed": [
+            [
+              "bad",
+              0
+            ]
+          ],
+          "row": 3
+        }
+      ],
+      "failed": [
+        {
+          "row": 3,
+          "terminal": "bad",
+          "type": "upper"
+        },
+        {
+          "row": 3,
+          "terminal": "unknown",
+          "token": [
+            "unknown",
+            0
+          ],
+          "type": "lower"
+        }
+      ],
+      "lower_new_constraints": 1,
+      "old_rank_reusable": false,
+      "upper_affected_rows": 1
+    },
+    "profile_promotion_after_removal": {
+      "new": [
+        [
+          [
+            "bad",
+            0
+          ],
+          [
+            "pass",
+            1
+          ]
+        ]
+      ],
+      "previous": [
+        [
+          [
+            "bad",
+            0
+          ]
+        ]
+      ]
+    },
+    "rank_reusable": {
+      "changed_profiles": [
+        {
+          "added": [],
+          "block": 0,
+          "removed": [
+            [
+              "pass",
+              0
+            ]
+          ],
+          "row": 0
+        }
+      ],
+      "failed": [],
+      "lower_new_constraints": 0,
+      "old_rank_reusable": true,
+      "upper_affected_rows": 1
+    }
+  },
+  "nonempty_antichain_required": true,
+  "proof": {
+    "authority": "EXACT_DISTANCE_PAIR",
+    "rank_sha256": "9d139e7ce06e84131365d5e7a5f2ad55db19bf5a2723649512b84d3796b02444",
+    "summary_sha256": "d4af806604fbf506d378c7cbe03b8a49f732de5d0c46da666b93c687e2592e5e"
+  },
+  "scope": "declared synthetic certificate acceptance/rejection, no BFS/source/production/timing",
+  "summary": {
+    "blocks": [
+      {
+        "block": 0,
+        "may": [
+          [
+            "pass",
+            0
+          ],
+          [
+            "pass",
+            1
+          ]
+        ],
+        "minimal_profiles": [
+          [
+            [
+              "pass",
+              1
+            ]
+          ]
+        ],
+        "population": 2,
+        "profile_counts": [
+          {
+            "count": 1,
+            "tokens": [
+              [
+                "pass",
+                0
+              ],
+              [
+                "pass",
+                1
+              ]
+            ]
+          },
+          {
+            "count": 1,
+            "tokens": [
+              [
+                "pass",
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "block": 1,
+        "may": [
+          [
+            "bad",
+            0
+          ],
+          [
+            "pass",
+            1
+          ]
+        ],
+        "minimal_profiles": [
+          [
+            [
+              "bad",
+              0
+            ]
+          ]
+        ],
+        "population": 2,
+        "profile_counts": [
+          {
+            "count": 1,
+            "tokens": [
+              [
+                "bad",
+                0
+              ]
+            ]
+          },
+          {
+            "count": 1,
+            "tokens": [
+              [
+                "bad",
+                0
+              ],
+              [
+                "pass",
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "normalized_graph_sha256": "23a62adf4e6e3afcd5eaa76fdffcd7d4ba4853dfbdf0710abe32df2d4d663f35",
+    "partition_sha256": "55e96119df52fce37ad0ca0f30f151bb0f27a8b63a235dfa96fb4da7b13ef08c",
+    "schema": "SBS.DistanceProfileSummary.1"
+  }
+}

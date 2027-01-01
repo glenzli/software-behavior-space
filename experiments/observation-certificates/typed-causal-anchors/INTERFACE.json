@@ -1,0 +1,69 @@
+{
+  "name": "SBS causal-anchor certificate adapter v1",
+  "purpose": "A conditional, finite upper-envelope verifier interface; not a source frontend or automatic evidence classifier.",
+  "kernel": {
+    "schema": "causal-anchor/1",
+    "claim": {
+      "H": "nonnegative integer; explicit trace prefix",
+      "horizon_unit": "event; convert other units with separately qualified expansion bound",
+      "need_identity": "bool; caller specifies exact authorization predicate",
+      "error_tolerance": "nonnegative exact rational string or null; caller identifies numerical readout, anchor, metric and units"
+    },
+    "anchors": {
+      "id": "unique causal supply identity, never just represented token",
+      "role": ["linear-grant", "changed-version", "history-anchor", "reusable-observation"],
+      "step": "time index at which supply is available",
+      "capacity": "nonnegative integer; null represents reusable/unbounded; linear-grant exactly 1",
+      "owner": "semantic owner/slot",
+      "epoch": "qualified lifetime; identity not inferred from string equality alone",
+      "observed_key": "representation on wire/readout, may collide",
+      "numeric_anchor": "exact value or reference to separately qualified bound"
+    },
+    "effects": {
+      "id": "unique event/receipt identity",
+      "role": "one specified outcome class; separate attempt, rejection, consume, call, commit, acknowledgement",
+      "step": "linearization or observation time (not wallclock unless qualified)",
+      "owner": "semantic owner",
+      "epoch": "read/write lifetime"
+    },
+    "edges": {
+      "effect": "effect id",
+      "anchor": "candidate causal supply id",
+      "identity": ["proved", "violated", "unknown"],
+      "error_upper": "nonnegative rational upper bound or null"
+    },
+    "worlds": {
+      "row-product": "Cartesian envelope of candidate choices; actual correlation may narrow it",
+      "qualified-capacity": "actual assignment already proved to respect capacities; checker removes edges with no feasible matching; cannot be used to prove that same premise"
+    },
+    "coverage": {
+      "qualified-upper": "adapter has certified every relevant effect and actual event assignment lies in declared envelope",
+      "unqualified": "unknown coverage; no proof transfer"
+    }
+  },
+  "adapter_evidence_required_for_transfer": {
+    "source_pins": ["path, exact whole-file hash, snippet span/hash, frontend IR/source mapping; distinguish static and actual runtime evidence"],
+    "initial_scope": "owner, slot, lifetime, initial state and nonvacuity; specify transfer count and numeric readout",
+    "action_language": "attempt/label/outcome, legal domain, scheduler/environment bounds and horizons",
+    "linearization": "atomic check/write or receipt boundary and source qualification; failure and unknown branches included",
+    "role_trace": "typed outcome event identity; distinguish potential supply, actual receipt, rejected/no-op and effect",
+    "candidate_upper_proof": "why all actual compared pairs/effect assignments included; cross-owner/key collisions cannot be silently filtered",
+    "capacity_bridge_proof": "if using qualified-capacity, source proof all actual assignments capacity bounded independently of matching oracle",
+    "edge_proofs": "authorization relation, semantic effect/frame, numeric bound/error units, temporal causality; unknown fields stay unknown",
+    "lower_witness": "actual qualified sequence including coherent provenance and observed effect, separate from possible model assignment",
+    "invalidation": "source/representation/domain/owner/lifetime/scheduling/dependency/anchor changes which invalidate the corresponding proof"
+  },
+  "results": {
+    "PROVED_ON_DECLARED_UPPER_IF_PREMISES": "all declared candidate worlds satisfy modeled obligations; transfer requires adapter premises",
+    "NOT_CERTIFIED_ON_DECLARED_UPPER": "countermodel or insufficient bound in upper envelope; not automatically a concrete product failure",
+    "UNKNOWN_UNQUALIFIED_COVERAGE": "cannot transfer missing coverage",
+    "INCONSISTENT_EMPTY_ROW": "no candidate assignment for a required event; do not infer vacuous safety",
+    "INCONSISTENT_CAPACITY": "no feasible assignment under claimed capacity; inspect premise/model"
+  },
+  "composition": {
+    "resource_roles": "compose independent receipt bridges in order; do not count consume and downstream publish as duplicate debits against one grant",
+    "numeric_roles": "compose error only across matching intermediate anchor and metric/units; history reuse has no linear capacity",
+    "revision_roles": "no-op/observation may reuse token; changed-version debit has capacity 1 only under no-ABA, exact CAS and changed effect qualification",
+    "unknown": "explicit gaps remain; existential feasible matching is not actual provenance or proof of capacity"
+  }
+}

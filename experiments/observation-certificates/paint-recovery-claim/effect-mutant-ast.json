@@ -1,0 +1,1009 @@
+{
+  "functions": [
+    {
+      "name": "take_session",
+      "attrs": [],
+      "plain": false,
+      "params": [
+        {
+          "name": "slot",
+          "type": "& Mutex < Option < (u32 , T) > >",
+          "attrs": []
+        },
+        {
+          "name": "ticket",
+          "type": "u32",
+          "attrs": []
+        }
+      ],
+      "result": "Result < T , String >",
+      "signature": "fn take_session < T > (slot : & Mutex < Option < (u32 , T) > > , ticket : u32) -> Result < T , String >",
+      "effectBody": [
+        {
+          "span": [
+            4399,
+            4462,
+            137,
+            137
+          ],
+          "form": [
+            "let",
+            {
+              "span": [
+                4403,
+                4411,
+                137,
+                137
+              ],
+              "form": [
+                "id",
+                "slot",
+                true,
+                false
+              ]
+            },
+            {
+              "span": [
+                4414,
+                4461,
+                137,
+                137
+              ],
+              "form": [
+                "try",
+                {
+                  "span": [
+                    4414,
+                    4460,
+                    137,
+                    137
+                  ],
+                  "form": [
+                    "method",
+                    "map_err",
+                    {
+                      "span": [
+                        4414,
+                        4425,
+                        137,
+                        137
+                      ],
+                      "form": [
+                        "method",
+                        "lock",
+                        {
+                          "span": [
+                            4414,
+                            4418,
+                            137,
+                            137
+                          ],
+                          "form": [
+                            "path",
+                            [
+                              "slot"
+                            ]
+                          ]
+                        },
+                        []
+                      ]
+                    },
+                    [
+                      {
+                        "span": [
+                          4434,
+                          4459,
+                          137,
+                          137
+                        ],
+                        "form": [
+                          "closure",
+                          [
+                            {
+                              "span": [
+                                4435,
+                                4440,
+                                137,
+                                137
+                              ],
+                              "form": [
+                                "id",
+                                "error",
+                                false,
+                                false
+                              ]
+                            }
+                          ],
+                          {
+                            "span": [
+                              4442,
+                              4459,
+                              137,
+                              137
+                            ],
+                            "form": [
+                              "method",
+                              "to_string",
+                              {
+                                "span": [
+                                  4442,
+                                  4447,
+                                  137,
+                                  137
+                                ],
+                                "form": [
+                                  "path",
+                                  [
+                                    "error"
+                                  ]
+                                ]
+                              },
+                              []
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "span": [
+            4467,
+            4588,
+            138,
+            140
+          ],
+          "form": [
+            "stmt",
+            {
+              "span": [
+                4467,
+                4588,
+                138,
+                140
+              ],
+              "form": [
+                "if",
+                {
+                  "span": [
+                    4470,
+                    4519,
+                    138,
+                    138
+                  ],
+                  "form": [
+                    "method",
+                    "is_none_or",
+                    {
+                      "span": [
+                        4470,
+                        4483,
+                        138,
+                        138
+                      ],
+                      "form": [
+                        "method",
+                        "as_ref",
+                        {
+                          "span": [
+                            4470,
+                            4474,
+                            138,
+                            138
+                          ],
+                          "form": [
+                            "path",
+                            [
+                              "slot"
+                            ]
+                          ]
+                        },
+                        []
+                      ]
+                    },
+                    [
+                      {
+                        "span": [
+                          4495,
+                          4518,
+                          138,
+                          138
+                        ],
+                        "form": [
+                          "closure",
+                          [
+                            {
+                              "span": [
+                                4496,
+                                4503,
+                                138,
+                                138
+                              ],
+                              "form": [
+                                "tuple",
+                                [
+                                  {
+                                    "span": [
+                                      4497,
+                                      4499,
+                                      138,
+                                      138
+                                    ],
+                                    "form": [
+                                      "id",
+                                      "id",
+                                      false,
+                                      false
+                                    ]
+                                  },
+                                  {
+                                    "span": [
+                                      4501,
+                                      4502,
+                                      138,
+                                      138
+                                    ],
+                                    "form": [
+                                      "wild"
+                                    ]
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          {
+                            "span": [
+                              4505,
+                              4518,
+                              138,
+                              138
+                            ],
+                            "form": [
+                              "eq",
+                              {
+                                "span": [
+                                  4505,
+                                  4508,
+                                  138,
+                                  138
+                                ],
+                                "form": [
+                                  "deref",
+                                  {
+                                    "span": [
+                                      4506,
+                                      4508,
+                                      138,
+                                      138
+                                    ],
+                                    "form": [
+                                      "path",
+                                      [
+                                        "id"
+                                      ]
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "span": [
+                                  4512,
+                                  4518,
+                                  138,
+                                  138
+                                ],
+                                "form": [
+                                  "path",
+                                  [
+                                    "ticket"
+                                  ]
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                },
+                [
+                  {
+                    "span": [
+                      4530,
+                      4582,
+                      139,
+                      139
+                    ],
+                    "form": [
+                      "stmt",
+                      {
+                        "span": [
+                          4530,
+                          4581,
+                          139,
+                          139
+                        ],
+                        "form": [
+                          "return",
+                          {
+                            "span": [
+                              4537,
+                              4581,
+                              139,
+                              139
+                            ],
+                            "form": [
+                              "call",
+                              {
+                                "span": [
+                                  4537,
+                                  4540,
+                                  139,
+                                  139
+                                ],
+                                "form": [
+                                  "path",
+                                  [
+                                    "Err"
+                                  ]
+                                ]
+                              },
+                              [
+                                {
+                                  "span": [
+                                    4541,
+                                    4580,
+                                    139,
+                                    139
+                                  ],
+                                  "form": [
+                                    "method",
+                                    "into",
+                                    {
+                                      "span": [
+                                        4541,
+                                        4573,
+                                        139,
+                                        139
+                                      ],
+                                      "form": [
+                                        "str",
+                                        "自动保存会话已结束。"
+                                      ]
+                                    },
+                                    []
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      },
+                      true
+                    ]
+                  }
+                ],
+                null
+              ]
+            },
+            false
+          ]
+        },
+        {
+          "span": [
+            4593,
+            4619,
+            141,
+            141
+          ],
+          "form": [
+            "stmt",
+            {
+              "span": [
+                4593,
+                4619,
+                141,
+                141
+              ],
+              "form": [
+                "call",
+                {
+                  "span": [
+                    4593,
+                    4595,
+                    141,
+                    141
+                  ],
+                  "form": [
+                    "path",
+                    [
+                      "Ok"
+                    ]
+                  ]
+                },
+                [
+                  {
+                    "span": [
+                      4596,
+                      4618,
+                      141,
+                      141
+                    ],
+                    "form": [
+                      "tupleField",
+                      {
+                        "span": [
+                          4596,
+                          4616,
+                          141,
+                          141
+                        ],
+                        "form": [
+                          "method",
+                          "unwrap",
+                          {
+                            "span": [
+                              4596,
+                              4607,
+                              141,
+                              141
+                            ],
+                            "form": [
+                              "method",
+                              "take",
+                              {
+                                "span": [
+                                  4596,
+                                  4600,
+                                  141,
+                                  141
+                                ],
+                                "form": [
+                                  "path",
+                                  [
+                                    "slot"
+                                  ]
+                                ]
+                              },
+                              []
+                            ]
+                          },
+                          []
+                        ]
+                      },
+                      1
+                    ]
+                  }
+                ]
+              ]
+            },
+            false
+          ]
+        }
+      ],
+      "body": [
+        [
+          "let",
+          null,
+          null,
+          [
+            "opaque",
+            "expression"
+          ]
+        ],
+        [
+          "statement",
+          [
+            "if",
+            [
+              "method",
+              "is_none_or",
+              [
+                "method",
+                "as_ref",
+                [
+                  "path",
+                  [
+                    "slot"
+                  ]
+                ],
+                []
+              ],
+              [
+                [
+                  "opaque",
+                  "closure"
+                ]
+              ]
+            ],
+            [
+              [
+                "statement",
+                [
+                  "return",
+                  [
+                    "opaque",
+                    "function-call"
+                  ]
+                ],
+                true
+              ]
+            ],
+            null
+          ],
+          false
+        ],
+        [
+          "statement",
+          [
+            "opaque",
+            "function-call"
+          ],
+          false
+        ]
+      ],
+      "span": [
+        4308,
+        4621,
+        136
+      ]
+    }
+  ],
+  "constants": [
+    {
+      "name": "MAGIC",
+      "attrs": [],
+      "type": "& [u8 ; 4]",
+      "value": [
+        "opaque",
+        "non-scalar-literal"
+      ],
+      "span": [
+        438,
+        470,
+        23
+      ]
+    },
+    {
+      "name": "HEADER",
+      "attrs": [],
+      "type": "usize",
+      "value": [
+        "integer",
+        "6",
+        ""
+      ],
+      "span": [
+        471,
+        495,
+        24
+      ]
+    },
+    {
+      "name": "MAX_LAYER_ID",
+      "attrs": [],
+      "type": "usize",
+      "value": [
+        "integer",
+        "1024",
+        ""
+      ],
+      "span": [
+        496,
+        529,
+        25
+      ]
+    },
+    {
+      "name": "MAX_PACKET",
+      "attrs": [],
+      "type": "usize",
+      "value": [
+        "add",
+        [
+          "add",
+          [
+            "path",
+            [
+              "HEADER"
+            ]
+          ],
+          [
+            "path",
+            [
+              "MAX_LAYER_ID"
+            ]
+          ]
+        ],
+        [
+          "path",
+          [
+            "MAX_PROJECT_BYTES"
+          ]
+        ]
+      ],
+      "span": [
+        530,
+        598,
+        26
+      ]
+    },
+    {
+      "name": "MAX_PREFIX",
+      "attrs": [],
+      "type": "usize",
+      "value": [
+        "add",
+        [
+          "add",
+          [
+            "path",
+            [
+              "HEADER"
+            ]
+          ],
+          [
+            "path",
+            [
+              "MAX_LAYER_ID"
+            ]
+          ]
+        ],
+        [
+          "integer",
+          "8",
+          ""
+        ]
+      ],
+      "span": [
+        599,
+        651,
+        27
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "aliases": [
+        {
+          "alias": "HashMap",
+          "path": [
+            "std",
+            "collections",
+            "HashMap"
+          ]
+        },
+        {
+          "alias": "File",
+          "path": [
+            "std",
+            "fs",
+            "File"
+          ]
+        },
+        {
+          "alias": "self",
+          "path": [
+            "std",
+            "io",
+            "self"
+          ]
+        },
+        {
+          "alias": "Read",
+          "path": [
+            "std",
+            "io",
+            "Read"
+          ]
+        },
+        {
+          "alias": "Seek",
+          "path": [
+            "std",
+            "io",
+            "Seek"
+          ]
+        },
+        {
+          "alias": "PathBuf",
+          "path": [
+            "std",
+            "path",
+            "PathBuf"
+          ]
+        },
+        {
+          "alias": "AtomicU32",
+          "path": [
+            "std",
+            "sync",
+            "atomic",
+            "AtomicU32"
+          ]
+        },
+        {
+          "alias": "Ordering",
+          "path": [
+            "std",
+            "sync",
+            "atomic",
+            "Ordering"
+          ]
+        },
+        {
+          "alias": "Mutex",
+          "path": [
+            "std",
+            "sync",
+            "Mutex"
+          ]
+        }
+      ],
+      "attrs": [],
+      "span": [
+        0,
+        173,
+        1
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "alias": "self",
+          "path": [
+            "crate",
+            "read_stream",
+            "self"
+          ]
+        },
+        {
+          "alias": "FileRange",
+          "path": [
+            "crate",
+            "read_stream",
+            "FileRange"
+          ]
+        },
+        {
+          "alias": "self",
+          "path": [
+            "crate",
+            "recovery_store",
+            "self"
+          ]
+        },
+        {
+          "alias": "Asset",
+          "path": [
+            "crate",
+            "recovery_store",
+            "Asset"
+          ]
+        },
+        {
+          "alias": "Catalog",
+          "path": [
+            "crate",
+            "recovery_store",
+            "Catalog"
+          ]
+        },
+        {
+          "alias": "Reader",
+          "path": [
+            "crate",
+            "recovery_store",
+            "Reader"
+          ]
+        },
+        {
+          "alias": "Update",
+          "path": [
+            "crate",
+            "recovery_store",
+            "Update"
+          ]
+        },
+        {
+          "alias": "WriteReceipt",
+          "path": [
+            "crate",
+            "recovery_store",
+            "WriteReceipt"
+          ]
+        },
+        {
+          "alias": "file_packet",
+          "path": [
+            "crate",
+            "save_stream",
+            "file_packet"
+          ]
+        },
+        {
+          "alias": "MAX_CHUNK",
+          "path": [
+            "crate",
+            "save_stream",
+            "MAX_CHUNK"
+          ]
+        },
+        {
+          "alias": "MAX_PROJECT_BYTES",
+          "path": [
+            "crate",
+            "MAX_PROJECT_BYTES"
+          ]
+        }
+      ],
+      "attrs": [],
+      "span": [
+        175,
+        366,
+        12
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "alias": "Request",
+          "path": [
+            "tauri",
+            "ipc",
+            "Request"
+          ]
+        },
+        {
+          "alias": "Response",
+          "path": [
+            "tauri",
+            "ipc",
+            "Response"
+          ]
+        },
+        {
+          "alias": "AppHandle",
+          "path": [
+            "tauri",
+            "AppHandle"
+          ]
+        },
+        {
+          "alias": "Manager",
+          "path": [
+            "tauri",
+            "Manager"
+          ]
+        }
+      ],
+      "attrs": [],
+      "span": [
+        367,
+        436,
+        18
+      ]
+    }
+  ],
+  "modules": [],
+  "storage": [
+    {
+      "kind": "struct",
+      "name": "Sessions",
+      "line": 29,
+      "fields": [
+        {
+          "name": "next",
+          "type": "AtomicU32",
+          "line": 31,
+          "attrs": []
+        },
+        {
+          "name": "reader",
+          "type": "Mutex < Option < (u32 , Reader) > >",
+          "line": 32,
+          "attrs": []
+        },
+        {
+          "name": "writer",
+          "type": "Mutex < Option < (u32 , Update) > >",
+          "line": 33,
+          "attrs": []
+        }
+      ]
+    },
+    {
+      "kind": "struct",
+      "name": "ReadTicket",
+      "line": 36,
+      "fields": [
+        {
+          "name": "ticket",
+          "type": "u32",
+          "line": 39,
+          "attrs": []
+        },
+        {
+          "name": "catalog",
+          "type": "Catalog",
+          "line": 40,
+          "attrs": [
+            "serde"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "struct",
+      "name": "WriteTicket",
+      "line": 44,
+      "fields": [
+        {
+          "name": "ticket",
+          "type": "u32",
+          "line": 46,
+          "attrs": []
+        },
+        {
+          "name": "missing",
+          "type": "Vec < usize >",
+          "line": 47,
+          "attrs": []
+        }
+      ]
+    },
+    {
+      "kind": "struct",
+      "name": "AssetSource",
+      "line": 50,
+      "fields": [
+        {
+          "name": "index",
+          "type": "usize",
+          "line": 52,
+          "attrs": []
+        },
+        {
+          "name": "range",
+          "type": "FileRange",
+          "line": 53,
+          "attrs": []
+        }
+      ]
+    }
+  ],
+  "attributes": [],
+  "typeBindings": [
+    "Sessions",
+    "ReadTicket",
+    "WriteTicket",
+    "AssetSource"
+  ],
+  "valueBindings": [
+    "MAGIC",
+    "HEADER",
+    "MAX_LAYER_ID",
+    "MAX_PACKET",
+    "MAX_PREFIX",
+    "draft_path",
+    "validate_prefix",
+    "read_recovery",
+    "read_recovery_snapshot",
+    "with_session",
+    "take_session",
+    "read_recovery_prefix",
+    "read_recovery_asset",
+    "close_recovery_snapshot",
+    "start_recovery_update",
+    "append_recovery_chunk",
+    "commit_recovery_update",
+    "cancel_recovery_update",
+    "clear_recovery"
+  ],
+  "fileAttributeTokens": [],
+  "itemMacros": []
+}

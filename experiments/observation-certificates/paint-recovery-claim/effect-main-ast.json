@@ -1,0 +1,372 @@
+{
+  "functions": [],
+  "constants": [
+    {
+      "name": "MAX_FILE_BYTES",
+      "attrs": [],
+      "type": "usize",
+      "value": [
+        "mul",
+        [
+          "mul",
+          [
+            "integer",
+            "512",
+            ""
+          ],
+          [
+            "integer",
+            "1024",
+            ""
+          ]
+        ],
+        [
+          "integer",
+          "1024",
+          ""
+        ]
+      ],
+      "span": [
+        477,
+        525,
+        23
+      ]
+    },
+    {
+      "name": "MAX_PROJECT_BYTES",
+      "attrs": [],
+      "type": "usize",
+      "value": [
+        "mul",
+        [
+          "mul",
+          [
+            "mul",
+            [
+              "integer",
+              "4",
+              ""
+            ],
+            [
+              "integer",
+              "1024",
+              ""
+            ]
+          ],
+          [
+            "integer",
+            "1024",
+            ""
+          ]
+        ],
+        [
+          "integer",
+          "1024",
+          ""
+        ]
+      ],
+      "span": [
+        526,
+        582,
+        24
+      ]
+    },
+    {
+      "name": "MAX_PSB_BYTES",
+      "attrs": [],
+      "type": "usize",
+      "value": [
+        "mul",
+        [
+          "mul",
+          [
+            "mul",
+            [
+              "integer",
+              "4",
+              ""
+            ],
+            [
+              "integer",
+              "1024",
+              ""
+            ]
+          ],
+          [
+            "integer",
+            "1024",
+            ""
+          ]
+        ],
+        [
+          "integer",
+          "1024",
+          ""
+        ]
+      ],
+      "span": [
+        583,
+        635,
+        25
+      ]
+    },
+    {
+      "name": "MAX_IMAGE_PIXELS",
+      "attrs": [],
+      "type": "usize",
+      "value": [
+        "integer",
+        "64000000",
+        ""
+      ],
+      "span": [
+        636,
+        679,
+        26
+      ]
+    },
+    {
+      "name": "IMAGES",
+      "attrs": [],
+      "type": "& [& str]",
+      "value": [
+        "borrow",
+        [
+          "opaque",
+          "expression"
+        ]
+      ],
+      "span": [
+        680,
+        780,
+        27
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "aliases": [
+        {
+          "alias": "File",
+          "path": [
+            "std",
+            "fs",
+            "File"
+          ]
+        },
+        {
+          "alias": "self",
+          "path": [
+            "std",
+            "io",
+            "self"
+          ]
+        },
+        {
+          "alias": "Write",
+          "path": [
+            "std",
+            "io",
+            "Write"
+          ]
+        },
+        {
+          "alias": "Path",
+          "path": [
+            "std",
+            "path",
+            "Path"
+          ]
+        },
+        {
+          "alias": "PathBuf",
+          "path": [
+            "std",
+            "path",
+            "PathBuf"
+          ]
+        }
+      ],
+      "attrs": [],
+      "span": [
+        200,
+        277,
+        12
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "alias": "InvokeBody",
+          "path": [
+            "tauri",
+            "ipc",
+            "InvokeBody"
+          ]
+        },
+        {
+          "alias": "Request",
+          "path": [
+            "tauri",
+            "ipc",
+            "Request"
+          ]
+        },
+        {
+          "alias": "AppHandle",
+          "path": [
+            "tauri",
+            "AppHandle"
+          ]
+        },
+        {
+          "alias": "Manager",
+          "path": [
+            "tauri",
+            "Manager"
+          ]
+        },
+        {
+          "alias": "WebviewUrl",
+          "path": [
+            "tauri",
+            "WebviewUrl"
+          ]
+        },
+        {
+          "alias": "WebviewWindowBuilder",
+          "path": [
+            "tauri",
+            "WebviewWindowBuilder"
+          ]
+        },
+        {
+          "alias": "WindowEvent",
+          "path": [
+            "tauri",
+            "WindowEvent"
+          ]
+        }
+      ],
+      "attrs": [],
+      "span": [
+        278,
+        396,
+        17
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "alias": "DialogExt",
+          "path": [
+            "tauri_plugin_dialog",
+            "DialogExt"
+          ]
+        },
+        {
+          "alias": "MessageDialogButtons",
+          "path": [
+            "tauri_plugin_dialog",
+            "MessageDialogButtons"
+          ]
+        },
+        {
+          "alias": "MessageDialogKind",
+          "path": [
+            "tauri_plugin_dialog",
+            "MessageDialogKind"
+          ]
+        }
+      ],
+      "attrs": [],
+      "span": [
+        397,
+        475,
+        21
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "name": "codex",
+      "attrs": [],
+      "external": true,
+      "line": 3
+    },
+    {
+      "name": "color",
+      "attrs": [],
+      "external": true,
+      "line": 4
+    },
+    {
+      "name": "local_repair",
+      "attrs": [],
+      "external": true,
+      "line": 5
+    },
+    {
+      "name": "read_stream",
+      "attrs": [],
+      "external": true,
+      "line": 6
+    },
+    {
+      "name": "recovery",
+      "attrs": [],
+      "external": true,
+      "line": 7
+    },
+    {
+      "name": "recovery_store",
+      "attrs": [],
+      "external": true,
+      "line": 8
+    },
+    {
+      "name": "save_stream",
+      "attrs": [],
+      "external": true,
+      "line": 9
+    },
+    {
+      "name": "subject_selection",
+      "attrs": [],
+      "external": true,
+      "line": 10
+    }
+  ],
+  "storage": [],
+  "attributes": [
+    "cfg_attr"
+  ],
+  "typeBindings": [
+    "codex",
+    "color",
+    "local_repair",
+    "read_stream",
+    "recovery",
+    "recovery_store",
+    "save_stream",
+    "subject_selection"
+  ],
+  "valueBindings": [
+    "MAX_FILE_BYTES",
+    "MAX_PROJECT_BYTES",
+    "MAX_PSB_BYTES",
+    "MAX_IMAGE_PIXELS",
+    "IMAGES",
+    "write_atomically",
+    "open_file",
+    "save_file",
+    "file_destination",
+    "open_style_window",
+    "main",
+    "confirm_discard"
+  ],
+  "fileAttributeTokens": [
+    "# ! [cfg_attr (not (debug_assertions) , windows_subsystem = \"windows\")]"
+  ],
+  "itemMacros": []
+}

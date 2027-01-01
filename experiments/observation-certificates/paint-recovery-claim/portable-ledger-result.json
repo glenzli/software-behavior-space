@@ -1,0 +1,37 @@
+{
+  "verification": {
+    "totalCases": 8,
+    "upperOnOneStep": 1,
+    "conservationEveryRow": true,
+    "arbitraryFinitePrefixUpper": 1,
+    "scope": "arbitrary finite sequence of calls to same μ in same ε without outside slot replenishment",
+    "downstreamClaim": false
+  },
+  "negativeTests": [
+    {
+      "name": "inverted-real-guard",
+      "rejected": true
+    },
+    {
+      "name": "duplicate-cell",
+      "rejected": true
+    },
+    {
+      "name": "cross-epoch-identity",
+      "rejected": true
+    },
+    {
+      "name": "downstream-success-conflation",
+      "rejected": true
+    },
+    {
+      "name": "missing-causal-anchor",
+      "rejected": true
+    },
+    {
+      "name": "double-credit-consumption",
+      "rejected": true
+    }
+  ],
+  "sha256": "95f162a702633f67437ee098d0e5334be1077532c87d707c4d03c8b846e78eb3"
+}

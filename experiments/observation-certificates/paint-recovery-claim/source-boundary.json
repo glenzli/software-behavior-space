@@ -1,0 +1,47 @@
+{
+  "source_sha256": "eac2405df23cf1240ed5f7d0c7e4250ebf577c9db61b5a4e70816b5e736b356d",
+  "spans": [
+    {
+      "start": 29,
+      "end": 34,
+      "role": "slot declarations",
+      "sha256": "ed5b6fd46dffb2c04bce11a8dd095ddc655b8d9e4ad7609aa94b7a2302f3dfe4",
+      "exact_text": "#[derive(Default)]\npub(super) struct Sessions {\n    next: AtomicU32,\n    reader: Mutex<Option<(u32, Reader)>>,\n    writer: Mutex<Option<(u32, Update)>>,\n}\n"
+    },
+    {
+      "start": 103,
+      "end": 121,
+      "role": "reader refill new epoch",
+      "sha256": "4826d5e1a4c88653b7adcb5b73dae78c61824a2b7d53ca431ed8d3a98c6e73fe",
+      "exact_text": "#[tauri::command]\npub async fn read_recovery_snapshot(app: AppHandle) -> Result<Option<ReadTicket>, String> {\n    let path = draft_path(&app)?;\n    tauri::async_runtime::spawn_blocking(move || {\n        let sessions = app.state::<Sessions>();\n        let mut slot = sessions.reader.lock().map_err(|error| error.to_string())?;\n        let Some(reader) = Reader::open(path.parent().ok_or(\"自动保存位置无效。\")?)\n            .map_err(|error| error.to_string())?\n        else {\n            return Ok(None);\n        };\n        let ticket = sessions.next.fetch_add(1, Ordering::Relaxed);\n        let catalog = reader.catalog().clone();\n        *slot = Some((ticket, reader));\n        Ok(Some(ReadTicket { ticket, catalog }))\n    })\n    .await\n    .map_err(|error| error.to_string())?\n}\n"
+    },
+    {
+      "start": 123,
+      "end": 134,
+      "role": "arbitrary callback UNKNOWN",
+      "sha256": "b2a2e91d985f00193acf87d82f7b97df0ec300445bb359a66df62ed83538202d",
+      "exact_text": "fn with_session<T, R>(\n    slot: &Mutex<Option<(u32, T)>>,\n    ticket: u32,\n    action: impl FnOnce(&mut T) -> Result<R, String>,\n) -> Result<R, String> {\n    let mut slot = slot.lock().map_err(|error| error.to_string())?;\n    let (_, session) = slot\n        .as_mut()\n        .filter(|(id, _)| *id == ticket)\n        .ok_or(\"自动保存会话已结束。\")?;\n    action(session)\n}\n"
+    },
+    {
+      "start": 136,
+      "end": 142,
+      "role": "qualified take",
+      "sha256": "bf63c31854a7b6e059536ef9a3d5b1454752ab8325e733c099e66611443fd87c",
+      "exact_text": "fn take_session<T>(slot: &Mutex<Option<(u32, T)>>, ticket: u32) -> Result<T, String> {\n    let mut slot = slot.lock().map_err(|error| error.to_string())?;\n    if slot.as_ref().is_none_or(|(id, _)| *id != ticket) {\n        return Err(\"自动保存会话已结束。\".into());\n    }\n    Ok(slot.take().unwrap().1)\n}\n"
+    },
+    {
+      "start": 180,
+      "end": 226,
+      "role": "writer refill new epoch",
+      "sha256": "5b0df6ca6c4ce0fde1b3598e9f94ff5e33026d7011259c1818db692ab1908f99",
+      "exact_text": "pub async fn start_recovery_update(\n    app: AppHandle,\n    selected_id: String,\n    prefix_bytes: usize,\n    assets: Vec<Asset>,\n    sources: Vec<AssetSource>,\n) -> Result<WriteTicket, String> {\n    let path = draft_path(&app)?;\n    tauri::async_runtime::spawn_blocking(move || {\n        let sessions = app.state::<Sessions>();\n        let mut slot = sessions.writer.lock().map_err(|error| error.to_string())?;\n        let mut ranges = HashMap::new();\n        for source in sources {\n            if assets\n                .get(source.index)\n                .is_none_or(|asset| source.range.size != asset.size)\n                || ranges.insert(source.index, source.range).is_some()\n            {\n                return Err(\"自动保存资源来源无效。\".into());\n            }\n        }\n        let mut update = Update::start(\n            path.parent().ok_or(\"自动保存位置无效。\")?,\n            Catalog {\n                selected_id,\n                assets,\n            },\n            prefix_bytes,\n        )\n        .map_err(|error| error.to_string())?;\n        let mut native_sources = HashMap::new();\n        for &index in update.missing() {\n            if let Some(range) = ranges.get(&index) {\n                native_sources.insert(index, read_stream::snapshot_range(&app, range)?);\n            }\n        }\n        update\n            .copy_sources(&native_sources)\n            .map_err(|error| error.to_string())?;\n        let ticket = sessions.next.fetch_add(1, Ordering::Relaxed);\n        let missing = update.missing().to_vec();\n        *slot = Some((ticket, update));\n        Ok(WriteTicket { ticket, missing })\n    })\n    .await\n    .map_err(|error| error.to_string())?\n}\n"
+    },
+    {
+      "start": 240,
+      "end": 249,
+      "role": "downstream commit UNKNOWN",
+      "sha256": "337210f96a62c7972fe1c708d9d197adc5b05e0f35b9769fb1390b2e1701c5fb",
+      "exact_text": "#[tauri::command]\npub async fn commit_recovery_update(app: AppHandle, ticket: u32) -> Result<WriteReceipt, String> {\n    let path = draft_path(&app)?;\n    tauri::async_runtime::spawn_blocking(move || {\n        let update = take_session(&app.state::<Sessions>().writer, ticket)?;\n        update.commit(&path).map_err(|error| error.to_string())\n    })\n    .await\n    .map_err(|error| error.to_string())?\n}\n"
+    }
+  ]
+}
