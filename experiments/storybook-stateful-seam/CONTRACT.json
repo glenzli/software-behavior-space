@@ -1,0 +1,35 @@
+{
+  "format":"sbs.storybook-archived-stateful-seam-contract/1",
+  "sourceEntry":"ProjectHistory",
+  "sourceFragmentPath":"archive/ProjectHistory.fragment.ts",
+  "sourceFragmentSHA":"727da927779c7da55e252eb375de5b9349edb298cfc05cbf3051562d53a82e30",
+  "parentSource":{"file":"app/src/project/history.ts","sha256":"aafbf4a53cac688ce641afd496586c083b66680df117d29002250b2bcfcf3e98","blob":"a76d586be20d5c60a7f7e28d263c6198eda61bc5","revision":"9e3353d39418f1577248dfe74d986099ebd4e16f","fragmentStartLine":27},
+  "carrier":{"length":4,"initialPositions":[0,1,2,3],"entryVector":["A","B","C","D"],"pending":[],"constructorCapacity":50,"comparisonInFixture":"always false for initial distinct insertion; no comparisons in navigation","ownerRole":"ONE_DECLARED_ISOLATED_HISTORY_PER_WORD","epochRole":"ONE_CONSTRUCTED_INITIALIZED_LIFETIME_NO_RESET"},
+  "initialization":{"reset":"A","push":["B","C","D"],"normalUndoCount":"3-i","notCountedInQuery":true},
+  "moves":["undo","redo"],
+  "responses":[
+    {"id":"quiet-ok","cloneEmits":false,"choice":"ok","declaredNormalOrThrow":true},
+    {"id":"quiet-throw","cloneEmits":false,"choice":"fail","declaredNormalOrThrow":true},
+    {"id":"noisy-ok","cloneEmits":true,"choice":"ok","declaredNormalOrThrow":true},
+    {"id":"noisy-throw","cloneEmits":true,"choice":"fail","declaredNormalOrThrow":true},
+    {"id":"open","cloneEmits":false,"choice":null,"declaredNormalOrThrow":false}
+  ],
+  "closedResponseMenu":["quiet-ok","quiet-throw","noisy-ok","noisy-throw"],
+  "extendedResponseMenu":["quiet-ok","quiet-throw","noisy-ok","noisy-throw","open"],
+  "responseContract":"controlled direct synchronous clone on primitive string returns equal string or injected clone-rejected throw; optional one clone-observed journal event before response; no history mutation, sharing, reentry or other effects in known responses; OPEN models unqualified response and has no such continuation/frame evidence",
+  "clock":{"attempt":"declared direct method command","completed":"normal value return, blocked null return, or direct injected throw to qualified caller","prefix":"BIL ordered journal ordinal, not completed method step or wall time"},
+  "reentryOrActualCaller":"NOT_QUALIFIED",
+  "callerContinueContract":"dependent same initialized owner/epoch/full state/pending, explicit synchronous caller continuation after known RETURN or RAISE with catch token; no external or asynchronous intervening state; no continuation after OPEN",
+  "wordCases":[
+    {"id":"same-owner-fail-continue","initialIndex":2,"word":["undo.quiet-throw","undo.quiet-ok"],"catchToken":true,"oldNativeRow":"original.distinct.4.2.undo.before"},
+    {"id":"failure-then-blocked","initialIndex":1,"word":["undo.quiet-throw","undo.quiet-ok"],"catchToken":true,"oldNativeRow":"original.distinct.4.1.undo.before"},
+    {"id":"distinct-event-occurrences","initialIndex":1,"word":["redo.noisy-throw","redo.noisy-ok"],"catchToken":true,"oldNativeRow":"original.distinct.4.1.redo.afterEvent"},
+    {"id":"open-first-no-next-entry","initialIndex":2,"word":["undo.open","undo.quiet-ok"],"catchToken":true,"oldNativeRow":null},
+    {"id":"normal-then-open-attempt","initialIndex":2,"word":["undo.quiet-ok","redo.open"],"catchToken":true,"oldNativeRow":null},
+    {"id":"throw-without-caller-catch-proof","initialIndex":2,"word":["undo.quiet-throw","undo.quiet-ok"],"catchToken":false,"oldNativeRow":null},
+    {"id":"return-to-same-position-with-throw-and-event","initialIndex":1,"word":["redo.quiet-ok","undo.noisy-throw"],"catchToken":true,"oldNativeRow":null}
+  ],
+  "currentRawTSProviderUnchanged":true,
+  "actualRuntime":"UNKNOWN",
+  "actualGateAuthorized":false
+}
