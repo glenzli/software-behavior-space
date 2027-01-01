@@ -284,3 +284,8 @@
 
 - [CLI](scripts/threshold_transfer.py)由[Storybook 归档适配](src/threshold_transfer/storybook.py)重用原生源产品与已校验保守策略，固定完整动作、时钟、载体身份及受控变化，实际运行仍 UNKNOWN。
 - [路径重数与阈值](src/threshold_transfer/count.py)按第四十一期的完整标签关系同步路径历史分组，独立核对相同时域的重数，并以精确足够宽的截断矩计算不同词阈值；不会将未决/阻塞作为确定成功或推出全分支保障。[截断幂](src/threshold_transfer/power.py)检查每层矩阵数值与支持，支持向下截断复用和受控变化的局部脏点积。[证书](src/threshold_transfer/certificate.py)区分来源资格、算术复验和合成对照。见[数学条件](docs/threshold-transfer.md)、[报告](experiments/threshold-transfer/REPORT.md)、[专项测试](test/threshold_transfer/)。
+
+## 类型化依赖端口与当前证据重绑
+
+- [CLI](scripts/certificate_dag.py)由[OCR 归档适配](src/certificate_dag/ocr.py)复用原有四对象与源关系逐点核验，在固定源、时钟、环境、完整状态和实际采证身份中导出局部语义端口、覆盖与见证；并非新运行时语义。
+- [端口类型与方向](src/certificate_dag/ports.py)区分精确值、上下界、未知和当前见证。[有限依赖链](src/certificate_dag/dag.py)核对规则书与消费的投影，语义值复用时独立重绑当前提供者。[贡献索引](src/certificate_dag/aggregates.py)核对当前声明名册、删除极值和替换反例；[证书](src/certificate_dag/certificate.py)检查归档及声明控制，不自动推定隐含依赖或当前权限。见[数学条件](docs/certificate-dag.md)、[报告](experiments/certificate-dag/REPORT.md)、[专项测试](test/certificate_dag/)。

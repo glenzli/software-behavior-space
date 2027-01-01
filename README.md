@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第四十四期 · 证明数值没变，旧见证还能用吗](experiments/certificate-dag/REPORT.md)** · [类型化依赖与局部运输](docs/certificate-dag.md) · [证据修复入口](scripts/certificate_dag.py) · [归档证书](experiments/certificate-dag/receipts/proof.json)
 - **[第四十三期 · 长度一万亿的动作词数阈值，可以不生成那个巨大整数吗](experiments/threshold-transfer/REPORT.md)** · [截断半环与重数资格](docs/threshold-transfer.md) · [阈值核验入口](scripts/threshold_transfer.py) · [归档证书](experiments/threshold-transfer/receipts/proof.json)
 - **[第四十二期 · 同一行为切面怎样从两种语言进入中间层](experiments/qualified-cut/REPORT.md)** · [源码资格与有序效果](docs/qualified-cut.md) · [切面复验入口](scripts/qualified_cut.mjs) · [归档证书](experiments/qualified-cut/receipts/proof.json)
 - **[第四十一期 · 一个联合终点直方图可以回答多少问题](experiments/monitor-histogram/REPORT.md)** · [联合监视器与支持计数](docs/monitor-histogram.md) · [核验入口](scripts/monitor_histogram.py) · [归档证书](experiments/monitor-histogram/receipts/proof.json)
@@ -57,6 +58,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 证明数值没变，旧见证还能用吗
+
+在隔离 OCR 归档的三个采证阶段，前缀都已知发生构造，但仍有两个未清义务；固定两次调用的构造次数从 UNKNOWN 变为1，再保留1。源行和活动关系身份随采证变化，值可以沿用，见证必须重绑。11条规则分别沿用0、3、6条规则体，各阶段完整核对17条实际依赖边。
+
+```sh
+python3 -I -S -B scripts/certificate_dag.py --check experiments/certificate-dag/receipts/proof.json
+```
+
+[第四十四期报告](experiments/certificate-dag/REPORT.md)区分方向性上下界、当前覆盖与具体见证，验证删除极值或反例时的贡献索引维护。旧数值相同不能授予当前源身份、观测或控制权限；实际运行仍是 UNKNOWN。
 
 ## 长度一万亿的动作词数阈值，可以不生成那个巨大整数吗
 
