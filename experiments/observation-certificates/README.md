@@ -488,3 +488,29 @@ cd experiments/observation-certificates/counted-evaluability
 shasum -a 256 -c SHA256SUMS
 python3 -B run.py --verify .
 ```
+
+[实际源边界的增量资格化](incremental-source/REPORT.md)：Wave C++/Rust 两种私有调用者修改由真实Clang AST自动定位，原件关系复用及新wire补资格。相同验证目标两次独立计时，preseed全量2.132/2.106秒、增量0.493/0.489秒；删除拒绝return全量2.119/2.081秒、增量0.924/0.911秒，语义输出逐字一致。主线程第三次重放也与封印逐字一致（耗时随环境浮动）。第二种修改390个规范owner依赖变化、实际值仅8变化，证明依赖失效不等同于行为已变。此为局部实测，不包括旧基线首次建立或应用整体验证。
+
+```sh
+cd experiments/observation-certificates/incremental-source
+shasum -a 256 -c MANIFEST.sha256
+python3 -B run.py | cmp - results.json
+```
+
+[跨版本行为与证明迁移](version-transport/REPORT.md)：统一 scenario/动作字映射和双极性状态对应，forward upper 传旧安全、reverse lower 须完整chunk lift并反射坏，分开旧微步坏和新宏完成端点。旧H预算依实际展开长度重算，不拷贝旧宇宙计数。Paint粗到细336旧unknown解决，controlled stale 312旧safe不能继承，24闭合兼容区域可复用；Rust prepareε/recheck 可传安全、stale 不可。三版本组合、13版本对、90随机partial、101宏层和15,246原图新词重放通过，限定声明模型而非产品全局。
+
+```sh
+cd experiments/observation-certificates/version-transport
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --verify .
+```
+
+[TypeScript 实际共享根的增量影响](ts-impact/REPORT.md)：Paint 109源文件AST扫描发现15个尺寸guard调用和6个常量读取端口。共享 MAX_EDGE 调整影响15调用及4常量读取，下游不透明保持未知；局部 PNG multiplier 仅影响局部，comment-only仅重绑原始source provenance。共享289行及PNG1252个结构数值元组，全部full/inc精确一致；受控共享/局部/注释首轮实测160.4→43.9ms、143.4→48.1ms、140.0→38.5ms，有限原件而非App benchmark。局部变更300个组合值改变但类别总数相同，单纯计数不足。直接复用C++/Rust实验的通用RowCache，root复采static/native/bridge均逐字一致。
+
+```sh
+cd experiments/observation-certificates/ts-impact
+shasum -a 256 -c MANIFEST.sha256
+node static.mjs > /tmp/ts-static.json && cmp static-results.json /tmp/ts-static.json
+node run.mjs > /tmp/ts-impact.json && cmp results.json /tmp/ts-impact.json
+python3 -B bridge.py /tmp/ts-impact.json | cmp - bridge-results.json
+```
