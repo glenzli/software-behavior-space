@@ -1,0 +1,153 @@
+{
+  "format": "sbs.symbolic-roster-monitor-suite/1",
+  "monitors": [
+    {
+      "format": "sbs.symbolic-literal-monitor-request/1",
+      "id": "python-message-seven",
+      "sourceCase": "shadow-orientation",
+      "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+      "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+      "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+      "forbidden": [
+        "and",
+        [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "kind"
+          ],
+          [
+            "lit",
+            "RAISE"
+          ]
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "exception",
+            "message"
+          ],
+          [
+            "lit",
+            "unsupported LibRaw orientation: 7"
+          ]
+        ]
+      ]
+    },
+    {
+      "format": "sbs.symbolic-literal-monitor-request/1",
+      "id": "python-message-first",
+      "sourceCase": "shadow-orientation",
+      "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+      "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+      "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+      "forbidden": [
+        "and",
+        [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "exception",
+            "message"
+          ],
+          [
+            "lit",
+            "unsupported LibRaw orientation: 7"
+          ]
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "kind"
+          ],
+          [
+            "lit",
+            "RAISE"
+          ]
+        ]
+      ]
+    },
+    {
+      "format": "sbs.symbolic-literal-monitor-request/1",
+      "id": "paint-move",
+      "sourceCase": "paint-selection",
+      "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+      "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+      "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+      "forbidden": [
+        "eq",
+        [
+          "read",
+          "params",
+          "tool"
+        ],
+        [
+          "lit",
+          "move"
+        ]
+      ]
+    },
+    {
+      "format": "sbs.symbolic-literal-monitor-request/1",
+      "id": "paint-mixed-tautology",
+      "sourceCase": "paint-mixed-carrier",
+      "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+      "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+      "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+      "forbidden": [
+        "lit",
+        false
+      ]
+    },
+    {
+      "format": "sbs.symbolic-literal-monitor-request/1",
+      "id": "paint-mixed-select",
+      "sourceCase": "paint-mixed-carrier",
+      "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+      "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+      "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+      "forbidden": [
+        "eq",
+        [
+          "read",
+          "params",
+          "tool"
+        ],
+        [
+          "lit",
+          "select"
+        ]
+      ]
+    },
+    {
+      "format": "sbs.symbolic-literal-monitor-request/1",
+      "id": "python-unsupported-tautology",
+      "sourceCase": "shadow-matrix-unsupported",
+      "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+      "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+      "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+      "forbidden": [
+        "lit",
+        false
+      ]
+    },
+    {
+      "format": "sbs.symbolic-literal-monitor-request/1",
+      "id": "paint-dom-tautology",
+      "sourceCase": "paint-dom-unsupported",
+      "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+      "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+      "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+      "forbidden": [
+        "lit",
+        false
+      ]
+    }
+  ]
+}

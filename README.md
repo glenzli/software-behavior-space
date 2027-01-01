@@ -6,6 +6,7 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 
 **[SBS 核心数学规范](docs/sbs-core-spec.md)**：四类核心对象、五种证书操作与严格的观察、约束、保障边界。
 
+- **[第六十期 · 怎样以符号 guard 和参数化事件重构有限调用名册](experiments/symbolic-roster/REPORT.md)** · [有限符号名册与需求细化](docs/symbolic-roster.md) · [核验入口](scripts/symbolic_roster.mjs) · [独立监视器请求](experiments/symbolic-roster/monitor-request.json) · [归档证书](experiments/symbolic-roster/receipts/proof.json)
 - **[第五十九期 · 有状态 C++ 方法怎样接入独立退出与效果约束](experiments/assessment-method/REPORT.md)** · [单次方法评估](docs/assessment-method.md) · [当前固定评估入口](scripts/assessment_catalog.py) · [方法提供者注册](experiments/assessment-method/provider.json) · [归档证书](experiments/assessment-method/receipts/zero-clears-even-empty-proof.json)
 - **[第五十八期 · C++ 归档 AST 怎样接入有状态的方法完成关系](experiments/cpp-qualification/REPORT.md)** · [归档源码资格](docs/cpp-qualification.md) · [源码资格入口](scripts/cpp_qualification.mjs) · [独立请求](experiments/cpp-qualification/request.json) · [归档证书](experiments/cpp-qualification/receipts/proof.json)
 - **[第五十七期 · Rust 查找的语法证据怎样留下精确补证义务](experiments/rust-lookup-obligations/REPORT.md)** · [语法证据与资格缺口](docs/rust-lookup-obligations.md) · [义务核验入口](scripts/rust_lookup_obligations.mjs) · [补证清单](experiments/rust-lookup-obligations/archive/docket.json) · [归档证书](experiments/rust-lookup-obligations/receipts/proof.json)

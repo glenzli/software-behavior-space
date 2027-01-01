@@ -369,3 +369,8 @@
 
 - [CLI](scripts/assessment_catalog.py)及[固定方法提供者选择](src/assessment/entry_catalog.py)接续原三个 provider，同时显式注册 C++ 单次方法范围；[源资格消费](src/assessment/cpp_methods.py)复验 Stage58 与固定归档依赖，不运行方法或应用。
 - [方法名册](src/assessment/method_roster.py)使用 before+params 点、资格化投影后态、类型退出及有序源 journal 装饰，通过现有监视器判定独立全称要求。SERIAL_METHOD_COMPLETION 不与纯函数、驱动尝试或微步时钟混用；OPEN 无完成步，历史外层观测与条件内部效果分开。见[数学条件](docs/assessment-method.md)、[报告](experiments/assessment-method/REPORT.md)、[专项测试](test/assessment/test_method_catalog.py)。Stage56 固定名册未扩展。
+
+## 已资格化有限来源的符号分支名册与字面需求细化
+
+- [CLI](scripts/symbolic_roster.mjs)经[固定准入](src/symbolic_roster/admission.mjs)分别复验 Stage51/54 原源资格；[参数化 tape](src/symbolic_roster/tape.mjs)从原 AST guard 常量构造有序事件结构，[名册](src/symbolic_roster/roster.mjs)重构每个原合格点的装饰行、关系身份和历史引用，并复用 scalar BIL 核验组内值，不扩大原输入域、不合并实际事件。
+- [独立字面前像与监视器](src/symbolic_roster/monitor.mjs)在不改变源 roster 的情况下细化需要的 cell，交给[原监视器桥接](src/symbolic_roster/monitor_runner.py)保留有序三值语义；[证书](src/symbolic_roster/certificate.mjs)复核组与逐点对照、OPEN 及条件下见证。见[数学条件](docs/symbolic-roster.md)、[报告](experiments/symbolic-roster/REPORT.md)、[专项测试](test/symbolic-roster.test.mjs)。计数不是端到端实际运行时间，真实运行 UNKNOWN。
