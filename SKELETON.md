@@ -328,3 +328,8 @@
 
 - [CLI](scripts/python_qualification.mjs)通过[源、工具与解析配置准入](src/python_qualification/admission.mjs)和[静态 AST roster](src/python_qualification/frontend.py)复用第十五期已冻结的 guarded integer table template，不执行应用函数或模块。
 - [调用资格](src/python_qualification/compile.mjs)把独立有限 caller 域的 membership 与正常返回交给已有 scalar BIL，另明确 RAISE、RETURN 和未知 OPEN，跟踪所有源分支及有序局部跨度。[历史绑定](src/python_qualification/archive.mjs)独立核验旧实际隔离观察与条件语义的对应；[证书](src/python_qualification/certificate.mjs)从原件字节和独立请求完整重提取，不让候选自报覆盖。见[数学条件](docs/python-qualification.md)、[报告](experiments/python-qualification/REPORT.md)、[专项测试](test/python-qualification.test.mjs)。
+
+## 已资格化调用名册与独立退出约束
+
+- [CLI](scripts/assess_call.py)由[固定源资格准入](src/assessment/qualified_calls.py)调用阶段 51 原核 AST-only 复验，保持源、作用域、分支、身份、有序事件与旧历史资格分离；不执行应用。
+- [独立名册消费者](src/assessment/roster.py)复用三值监视器，显式区分合格 RETURN/RAISE、源 OPEN 与观察缺口；完整非空输入及语义覆盖才可证全部条件调用合格。报告沿用阶段 50 四对象键，完成时钟与驱动尝试时钟不混用，不推出跨调用保障。见[数学条件](docs/assessment-completion.md)、[报告](experiments/assessment-completion/REPORT.md)、[专项测试](test/assessment/test_qualified_calls.py)。

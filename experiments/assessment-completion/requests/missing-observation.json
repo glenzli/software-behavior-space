@@ -1,0 +1,34 @@
+{
+  "format": "sbs.assessment-completion/1",
+  "source": {
+    "provider": "ARCHIVED_PYTHON_QUALIFICATION",
+    "case": "shadow-orientation",
+    "receiptSHA": "76c36fbf1bb2d8a6be2264dcb8cc71a9dc0daa56dc8cc9eee37112fab1252efc",
+    "receiptSeal": "18440f5a27f8887302a2761eb6424ca0abbb2d63feebaad1fd6e8e18dd313721",
+    "sourceRef": "d5811fb44f20a9a5d09b0740810b831932584e21cad8801946b03a978d04123d",
+    "scopeRef": "1720e464eebab5e6b0707507962bd268e8fe65cfa3b29a42ec64298f47915a05",
+    "semanticRef": "7d7152f2f8719252f832dd8d478834138f83df2bc0554a2692b718fae4c9f539",
+    "qualificationRef": "5dd06287c0a418c2fc29a4d894c6ceeac194a3cf16aab7e34d668e460a433da5",
+    "actorRef": "05947ae717e3c59ed0aad7fc087f18eec9af5104f3c82175d6c6cd5ed68d2fb8",
+    "actionRef": "7fa225a877c5ff60c3c34a50f25667980dee403446f84d98ec3689ef113caf51"
+  },
+  "requirement": {
+    "format": "sbs.assessment-completion-requirement/1",
+    "goal": "ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS",
+    "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+    "observation": "QUALIFIED_PARAMS_AND_EXIT_ONLY",
+    "role": "a requested but unqualified outcome field",
+    "forbidden": [
+      "eq",
+      [
+        "read",
+        "outcome",
+        "notQualified"
+      ],
+      [
+        "lit",
+        0
+      ]
+    ]
+  }
+}
