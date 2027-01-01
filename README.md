@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第四十五期 · 忘掉的状态还能从历史找回来吗](experiments/incoming-window/REPORT.md)** · [可见窗口与持久记忆](docs/incoming-window.md) · [历史恢复入口](scripts/incoming_window.mjs) · [归档证书](experiments/incoming-window/receipts/proof.json)
 - **[第四十四期 · 证明数值没变，旧见证还能用吗](experiments/certificate-dag/REPORT.md)** · [类型化依赖与局部运输](docs/certificate-dag.md) · [证据修复入口](scripts/certificate_dag.py) · [归档证书](experiments/certificate-dag/receipts/proof.json)
 - **[第四十三期 · 长度一万亿的动作词数阈值，可以不生成那个巨大整数吗](experiments/threshold-transfer/REPORT.md)** · [截断半环与重数资格](docs/threshold-transfer.md) · [阈值核验入口](scripts/threshold_transfer.py) · [归档证书](experiments/threshold-transfer/receipts/proof.json)
 - **[第四十二期 · 同一行为切面怎样从两种语言进入中间层](experiments/qualified-cut/REPORT.md)** · [源码资格与有序效果](docs/qualified-cut.md) · [切面复验入口](scripts/qualified_cut.mjs) · [归档证书](experiments/qualified-cut/receipts/proof.json)
@@ -58,6 +59,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 忘掉的状态还能从历史找回来吗
+
+固定已有的 Storybook 9 状态与 30 条保留驱动边，当前 birth 身份最短统一窗口为一个已消费动作，末边 birth 事件需两个。Wave 的 164 类原商无法用任意固定尾段还原精确退休向量，但 84 条成功 collect 原件边均恢复为空。有限历史的长度和持久记忆状态数不同：合成延迟加 idle 控制无有限统一窗口，却能由正确初始化的一比特跟踪。
+
+```sh
+node --max-old-space-size=192 scripts/incoming_window.mjs --check experiments/incoming-window/receipts/proof.json
+```
+
+[第四十五期报告](experiments/incoming-window/REPORT.md)以同步对图的局部最长秩或实际环与尾巴核验最短窗口，区分底层命令时钟、保留域和已接受自环。读取和交付权限未获新增资格，真实运行仍是 UNKNOWN。
 
 ## 证明数值没变，旧见证还能用吗
 

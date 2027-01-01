@@ -289,3 +289,9 @@
 
 - [CLI](scripts/certificate_dag.py)由[OCR 归档适配](src/certificate_dag/ocr.py)复用原有四对象与源关系逐点核验，在固定源、时钟、环境、完整状态和实际采证身份中导出局部语义端口、覆盖与见证；并非新运行时语义。
 - [端口类型与方向](src/certificate_dag/ports.py)区分精确值、上下界、未知和当前见证。[有限依赖链](src/certificate_dag/dag.py)核对规则书与消费的投影，语义值复用时独立重绑当前提供者。[贡献索引](src/certificate_dag/aggregates.py)核对当前声明名册、删除极值和替换反例；[证书](src/certificate_dag/certificate.py)检查归档及声明控制，不自动推定隐含依赖或当前权限。见[数学条件](docs/certificate-dag.md)、[报告](experiments/certificate-dag/REPORT.md)、[专项测试](test/certificate_dag/)。
+
+
+## 有限可见历史和持久记忆
+
+- [CLI](scripts/incoming_window.mjs)由[归档准入](src/incoming_window/admission.mjs)复用 Wave 已资格化关系及观察 DSL，经[Storybook 固定保留域](src/incoming_window/storybook.py)核对产品行和实际起始前缀；不把保留命令或数学读数升级为真实运行权限。
+- [同步对图](src/incoming_window/pairs.mjs)区分当前端点、刚消费的末边、前后读数与证据缺口；[最长秩和环核验](src/incoming_window/rank.mjs)检查实际祖先闭包或合格反例路径，不枚举所有历史词。[初始化记忆](src/incoming_window/memory.mjs)独立检查给定有限更新表的可达产品，非一般记忆最小化；[证书](src/incoming_window/certificate.mjs)绑定源和观察作用域。见[数学条件](docs/incoming-window.md)、[报告](experiments/incoming-window/REPORT.md)、[专项测试](test/incoming-window.test.mjs)。
