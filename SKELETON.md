@@ -173,3 +173,9 @@
 - [第二十三期入口](scripts/recognize.mjs)通过[证书与版本对照](experiments/recognition/pipeline.mjs)连接 [TS 绑定](experiments/recognition/ts/bindings.mjs)、[集合操作识别](experiments/recognition/ts/scan.mjs)及 [Clang 单槽提取](experiments/recognition/shadow/scan.mjs)。[判定内核](src/recognize/index.mjs)只接收源事实和[声明的适用域](experiments/recognition/contract.json)。
 - [投影复核](experiments/recognition/challenge.mjs)用单坐标扰动检查字段差和见证。[整批研究](experiments/recognition/study.mjs)先生成条件结论，再用[独立回调夹具](experiments/recognition/judge/index.mjs)和[人工表](experiments/recognition/manual.json)进行[对照](experiments/recognition/compare.mjs)。见[条件定理](docs/recognition.md)和[实验报告](experiments/recognition/REPORT.md)。
 - [同源存储访问](src/recognize/neighbors.mjs)只枚举候选关联。[条件探针](src/recognize/probes.mjs)计算重入或异常下的在途数、占用和下次准入，由[跨入口对照](experiments/recognition/confront.mjs)匹配[受控原件](experiments/recognition/cross/index.mjs)。真实可达性另证。
+
+## 需求驱动的局部补证
+
+- [第二十四期入口](scripts/evaluate.py)接收源码与独立的约束，由[编排](src/feedback/flow.py)划分重新取证和复用范围。[依赖核对](src/feedback/runtime.py)固定已有前端及 Theory26 规则，[OCR 适配器](src/feedback/ocr.py)管理可执行范围、执行隔离和外部观测。
+- [关系表](src/feedback/relation.py)按完整前态与动作补一条转换，展开新可达状态。[监视器和双距离核验](src/feedback/solve.py)计算保证步数和未决点，[依赖图](src/feedback/ledger.py)记录每次保留与撤回。[数学条件](docs/feedback.md)列出结论需要的覆盖和重复性假设。
+- [离线复验](experiments/feedback/replay.py)只通过命令行提交输入，[独立连续回放](test/feedback/test_witness.py)检查失败后重试的对象身份，[依赖核对](test/feedback/test_ledger.py)重建各轮生效的证据。见[实测结果](experiments/feedback/REPORT.md)。

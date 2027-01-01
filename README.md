@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第二十四期 · 从未知操作到新证据](experiments/feedback/REPORT.md)** · [源码与需求入口](scripts/evaluate.py) · [可修改的约束](experiments/feedback/example-return-identity.json) · [保证步数与补证下界](docs/feedback.md)
 - **[第二十三期 · 哪些代码能套用同一条定理](experiments/recognition/REPORT.md)** · [从源码识别前提](scripts/recognize.mjs) · [身份、消去与序列同构](docs/recognition.md) · [验收约束](experiments/recognition/contract.json)
 - **[第二十二期 · 一次运行里还要看几次](experiments/diagnosis/REPORT.md)** · [交互查询](scripts/diagnose.mjs) · [最少步数与组合条件](docs/diagnosis.md) · [独立证书核验](src/diagnose/check.mjs)
 - **[第二十一期 · 新版原件运行前，哪些结论能带过去](experiments/qualification/REPORT.md)** · [预登记](experiments/qualification/PROTOCOL.md) · [隔离迁移和复核](scripts/qualify.mjs) · [子证书与取证下界](docs/qualification.md)
@@ -37,6 +38,18 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 从一条需求找出下一处需要实测的操作
+
+使用 CPython 3.14，第一条命令可在独立检出目录离线运行。第二条命令读同机已审查的 OCR worker 和一份独立要求，最多补一个未知点。
+
+```sh
+python3 -I -S -B experiments/feedback/replay.py --check experiments/feedback/evidence.json
+python3 -I -S -B scripts/evaluate.py --source ../infer-runtime/workers/ocr_worker.py \
+  --request experiments/feedback/example-return-identity.json --budget 1
+```
+
+每次重新编译源码，输出行为中间表示、约束判定、尚未覆盖的路径和撤回清单。该入口只开放[受控函数切片](experiments/feedback/REPORT.md)中的两个已审核源码结构，使用合成模型对象和真实标准库退出探针。没有调用 OCR 模型或在线服务。归档回执绑定 CPython 3.14.2，其他补丁版本可去掉 `--check` 及其参数重新出具记录。
 
 ## 一段代码能支持什么保证
 

@@ -1,0 +1,14 @@
+{
+  "format": "sbs.evaluate/1",
+  "unit": "action",
+  "initial": ["state_0"],
+  "H": 1,
+  "role": "a returned engine must have the requested detection and recognition identity",
+  "forbidden": [
+    "and",
+    ["eq", ["read", "outcome", "kind"], ["lit", "return"]],
+    ["ne", ["read", "outcome", "value", "id"], ["array", ["read", "params", "detection_model"], ["read", "params", "recognition_model"]]]
+  ],
+  "actions": ["D0/R0/scope-exit-unknown", "D0/R1/ok", "D0/R1/construct-fail"],
+  "environment": "isolated-ocr/1"
+}
