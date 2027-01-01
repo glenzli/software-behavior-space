@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第十九期 · 看到哪些值，就敢作出保证](experiments/region/report.md)** · [换需求](experiments/region/requests/) · [局部条件与最少读数](docs/region.md) · [证据复验](experiments/region/verify.mjs)
 - **[第十八期 · 四个状态能约束实现吗，最早的快照能保多少步](experiments/refinement/report.md)** · [从设计开始](experiments/refinement/design.json) · [从一条需求开始](experiments/refinement/retention.json) · [数学推导](docs/refinement.md)
 - **[第十七期 · 什么值得重跑，什么可以重算](experiments/assurance/report.md)** · [逻辑身份、观察与安全条件](docs/assurance.md) · [修改要求](experiments/assurance/contracts/README.md)
 - [六层设计方向](experiments/observation-certificates/DESIGN-DIRECTION.md) · [观测、组合与证书研究](experiments/observation-certificates/README.md)
@@ -32,6 +33,19 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 只看到部分状态，哪些保证可以成立
+
+在仓库根目录用 Node.js 24 离线运行。第一条命令问两枚按钮都可用时，接下来 20 步中的任一次复制失败能否保住两枚按钮。第二条固定实现，改变时限。第三条看 Shadow 拿到两位调度信号后，还需哪些值才能断定预热会被拒绝。
+
+```sh
+node scripts/region.mjs buttons --at '{"canUndo":true,"canRedo":true}'
+node scripts/region.mjs buttons --curve --horizon 100
+node scripts/region.mjs blocked --at '{"active":true,"scope_pending":false}'
+node scripts/region.mjs --verify
+```
+
+最后一条复核九个问题和两批原件证据。用 `--json` 查看单题的所有并列答案、删项见证和未知路径。[第十九期报告](experiments/region/report.md)给出换合同、重新采集和测量成本的方法。所有结论都有明确的初域、动作、环境和观察边界。
 
 ## 先给出设计，或只给一条需求
 

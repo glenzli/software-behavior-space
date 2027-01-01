@@ -144,3 +144,9 @@
 - [第十八期入口](scripts/refine.mjs)用[独立设计](experiments/refinement/design.json)检查粗状态上的允许转移。[模拟检查](src/refinement/simulation.mjs)处理声明域、正常前缀、反例、效果和进度，设计之外的语义交给适配器。
 - [历史解释器](experiments/refinement/history.mjs)从已封存的语句产生细状态转移。[原类复验](experiments/refinement/native.mjs)把隔离执行与模型分开记录。
 - [保留要求](experiments/refinement/retention.json)只指定事件和作用域。[反向距离和投影](experiments/refinement/retention.mjs)求安全步数和最少观察，另查编辑次数的归纳界。参见[推导](docs/refinement.md)与[结果](experiments/refinement/report.md)。
+
+## 从部分读数到保障区域
+
+- [第十九期入口](scripts/region.mjs)通过[编排](experiments/region/workflow.mjs)接入[顺序图](experiments/region/history/index.mjs)和[单次合同](experiments/region/compiled/index.mjs)。前者恢复退出、复制与后态，后者保留完整合同格与独立原件点。原件复采能力和来源资格各归对应适配器。
+- [逐边监视与候选观察](src/region/compile.mjs)、[最短距离与极小条件](src/region/solve.mjs)、[独立校验](src/region/check.mjs)和[选测](src/region/probes.mjs)只操作带终结标记的有限关系。[读数与时限](experiments/region/readings.mjs)只在已核验的表内查询。
+- [离线复验](experiments/region/verify.mjs)绑定实测记录并对替换要求重判。[模型计时](experiments/region/performance.mjs)和[原件配对](experiments/region/compiled/bench.mjs)分开核对。[数学条件](docs/region.md)和[实验记录](experiments/region/report.md)说明边界。

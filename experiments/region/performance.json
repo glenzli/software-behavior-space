@@ -1,0 +1,59 @@
+{
+  "format": "sbs.region-performance/1",
+  "scope": "固定封存来源、合同和增强后细图。只重判每个起点的终结边可达性。",
+  "excluded": [
+    "Node 启动及模块加载",
+    "原件运行与环境变化",
+    "源码或合同重抽",
+    "随时限重新生成观察字段",
+    "重求投影、局部条件和选测计划"
+  ],
+  "runtime": {
+    "node": "24.13.0",
+    "platform": "darwin",
+    "architecture": "arm64"
+  },
+  "exact": {
+    "graph": {
+      "identity": "58128941bb1c01444ffaf55376ae8746d28654ca418cc88560bd3a6d0a2c1456",
+      "sha256": "4cd08ee99d218f7d95d42cf6985d5b66acde6b6e8733a818d7f6d873cfdce7b8"
+    },
+    "request": "8771ef8cfd05560df05dc018d96e01698b6f0151bc2c484b3f9f5b23bf6041dd",
+    "certificate": "1fea850a1064ff3bb3196d5599a08b6bcca781778db5e1bc2825d2b474a6a63f",
+    "states": 1275,
+    "actions": 4,
+    "solveHorizon": 20,
+    "subsets": 64,
+    "localConditions": 51,
+    "comparedThrough": 100,
+    "comparedStateHorizons": 127500,
+    "dpEdgeReads": 510000,
+    "exhaustedThrough": 4,
+    "exhaustedStateHorizons": 5100,
+    "expandedShortEdges": 528640,
+    "tableDigest": "5c614f60a8e47875877bf2b10a02fd16f54dbd09c816a9914e195b5974d36a12",
+    "checkpoints": [
+      { "horizon": 1, "safe": 1082, "bad": 193, "unknown": 0 },
+      { "horizon": 2, "safe": 991, "bad": 284, "unknown": 0 },
+      { "horizon": 4, "safe": 821, "bad": 454, "unknown": 0 },
+      { "horizon": 20, "safe": 37, "bad": 1238, "unknown": 0 },
+      { "horizon": 49, "safe": 1, "bad": 1274, "unknown": 0 },
+      { "horizon": 50, "safe": 1, "bad": 1274, "unknown": 0 },
+      { "horizon": 100, "safe": 1, "bad": 1274, "unknown": 0 }
+    ]
+  },
+  "ms": {
+    "request": 0.3619999999999983,
+    "firstBuild": 129.97970800000002,
+    "firstSolve": 40.508375,
+    "firstCheck": 32.015083000000004,
+    "warmCheck": [26.644041999999985, 27.427666999999985, 27.308209000000033],
+    "warmCheckMedian": 27.308209000000033,
+    "distanceRuns": [5.90133400000002, 5.8381669999999986, 5.827083000000016],
+    "distanceMedian": 5.8381669999999986,
+    "dpPreparation": 0.9825420000000236,
+    "dpRuns": [8.16820899999999, 7.475333999999975, 6.836916000000031],
+    "dpMedian": 7.475333999999975,
+    "exhaustive": 16.10170899999997
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "sbs.region-request/1",
+  "source": "compiled",
+  "input": {
+    "case": "shadow_warmup",
+    "contract": {
+      "format": "sbs.compile-contract/1",
+      "params": [],
+      "state": [
+        {"name": "active", "type": "bool"},
+        {"name": "state_task_running", "type": "bool"},
+        {"name": "preview_running", "type": "bool"},
+        {"name": "preview_scheduled", "type": "bool"},
+        {"name": "detail_running", "type": "bool"},
+        {"name": "detail_scheduled", "type": "bool"},
+        {"name": "warmup_running", "type": "bool"},
+        {"name": "scope_running", "type": "bool"},
+        {"name": "scope_pending", "type": "bool"}
+      ],
+      "result": "bool",
+      "requires": true,
+      "ensures": [
+        {
+          "id": "admit_now",
+          "expr": ["var", "result"]
+        }
+      ],
+      "observe": {
+        "coarse": {
+          "answer": ["var", "result"]
+        },
+        "fine": {
+          "answer": ["var", "result"]
+        }
+      }
+    }
+  },
+  "query": {
+    "horizon": 1,
+    "observe": [
+      "active",
+      "scope_pending"
+    ]
+  }
+}

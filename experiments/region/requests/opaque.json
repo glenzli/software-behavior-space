@@ -1,0 +1,48 @@
+{
+  "format": "sbs.region-request/1",
+  "source": "history",
+  "input": {
+    "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+    "moves": [
+      "undo",
+      "redo"
+    ],
+    "environments": [
+      "normal",
+      "fail",
+      "opaque"
+    ]
+  },
+  "requirement": {
+    "id": "unchanged_buttons_on_failure",
+    "ensure": [
+      "or",
+      [
+        "ne",
+        ["var", "fact.exit"],
+        ["lit", "throw"]
+      ],
+      [
+        "and",
+        [
+          "eq",
+          ["var", "pre.canUndo"],
+          ["var", "post.canUndo"]
+        ],
+        [
+          "eq",
+          ["var", "pre.canRedo"],
+          ["var", "post.canRedo"]
+        ]
+      ]
+    ]
+  },
+  "query": {
+    "horizon": 20,
+    "observe": [
+      "canUndo",
+      "canRedo"
+    ]
+  },
+  "basis": "auto"
+}
