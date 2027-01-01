@@ -1,0 +1,192 @@
+{
+  "format": "sbs.design/1",
+  "environment": "isolated-ocr/1",
+  "unit": "action",
+  "initial": [
+    "state_0"
+  ],
+  "states": [
+    {
+      "id": "state_0",
+      "values": {
+        "OCR_ENGINE": {
+          "ref": "engine",
+          "id": [
+            "D0",
+            "R0"
+          ]
+        },
+        "OCR_MODEL_IDENTITY": {
+          "tuple": [
+            "D0",
+            "R0"
+          ]
+        }
+      },
+      "enabled": [
+        "load-B"
+      ]
+    },
+    {
+      "id": "state_b",
+      "values": {
+        "OCR_ENGINE": {
+          "ref": "engine",
+          "id": [
+            "D0",
+            "R1"
+          ]
+        },
+        "OCR_MODEL_IDENTITY": {
+          "tuple": [
+            "D0",
+            "R1"
+          ]
+        }
+      },
+      "enabled": [
+        "load-B"
+      ]
+    },
+    {
+      "id": "state_poison",
+      "values": {
+        "OCR_ENGINE": {
+          "ref": "engine",
+          "id": [
+            "D0",
+            "R0"
+          ]
+        },
+        "OCR_MODEL_IDENTITY": {
+          "tuple": [
+            "D0",
+            "R1"
+          ]
+        }
+      },
+      "enabled": [
+        "load-B"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "load-B",
+      "params": {
+        "detection_model": "D0",
+        "recognition_model": "R1"
+      },
+      "choices": {}
+    }
+  ],
+  "rows": [
+    {
+      "stateId": "state_0",
+      "actionId": "load-B",
+      "open": false,
+      "options": [
+        {
+          "id": "commit-after-success",
+          "branches": [
+            {
+              "to": "state_b",
+              "outcome": {
+                "kind": "return",
+                "value": {
+                  "ref": "engine",
+                  "id": [
+                    "D0",
+                    "R1"
+                  ]
+                }
+              }
+            },
+            {
+              "to": "state_0",
+              "outcome": {
+                "kind": "external-throw",
+                "reason": "construct"
+              }
+            }
+          ]
+        },
+        {
+          "id": "publish-before-success",
+          "branches": [
+            {
+              "to": "state_b",
+              "outcome": {
+                "kind": "return",
+                "value": {
+                  "ref": "engine",
+                  "id": [
+                    "D0",
+                    "R1"
+                  ]
+                }
+              }
+            },
+            {
+              "to": "state_poison",
+              "outcome": {
+                "kind": "external-throw",
+                "reason": "construct"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stateId": "state_b",
+      "actionId": "load-B",
+      "open": false,
+      "options": [
+        {
+          "id": "cache-hit",
+          "branches": [
+            {
+              "to": "state_b",
+              "outcome": {
+                "kind": "return",
+                "value": {
+                  "ref": "engine",
+                  "id": [
+                    "D0",
+                    "R1"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stateId": "state_poison",
+      "actionId": "load-B",
+      "open": false,
+      "options": [
+        {
+          "id": "cache-hit",
+          "branches": [
+            {
+              "to": "state_poison",
+              "outcome": {
+                "kind": "return",
+                "value": {
+                  "ref": "engine",
+                  "id": [
+                    "D0",
+                    "R0"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

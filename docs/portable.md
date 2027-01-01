@@ -41,7 +41,7 @@ Python 的一个动作可以是一次函数调用。TypeScript 异步函数在�
 
 对这两个不同的区域，若 \(k(a)=k(b)\)，第二次被拒绝，违反区域独立。若 \(k(a)\ne k(b)\)，第二次也进入，违反整页互斥。两种情形穷尽，即使不看具体键内容也能判定两条要求不可同时成立。若允许排队等待而不算拒绝、第一项可在中间释放，或第二项本就不允许开始，这个结论不再直接成立。
 
-这里的结论是条件性的规格冲突。把其中一条定为产品约定后，才可以讨论某实现是否偏离约定。[整页互斥](../experiments/portable/example-page-exclusive.json)与[区域独立](../experiments/portable/example-region-independent.json)分别计算各版本的结果。入口尚不会自动把任意规格组合成这种二分证明。
+这里的结论是条件性的规格冲突。把其中一条定为产品约定后，才可以讨论某实现是否偏离约定。第二十五期将[整页互斥](../experiments/portable/example-page-exclusive.json)与[区域独立](../experiments/portable/example-region-independent.json)分别计算。第二十六期可直接提交同一组要求，对[显式响应空间或完整源码关系](compatibility.md)生成联合判定和证书。
 
 ## 键重命名与跨版本证据
 

@@ -1,0 +1,387 @@
+{
+  "format": "sbs.design/1",
+  "environment": "isolated-promote/1",
+  "unit": "action",
+  "initial": [
+    "state_0"
+  ],
+  "states": [
+    {
+      "id": "state_0",
+      "values": {
+        "held": [],
+        "queued": []
+      },
+      "enabled": [
+        "start-A",
+        "start-B"
+      ]
+    },
+    {
+      "id": "state_a",
+      "values": {
+        "held": [
+          "A"
+        ],
+        "queued": []
+      },
+      "enabled": [
+        "start-A",
+        "start-B"
+      ]
+    },
+    {
+      "id": "state_b",
+      "values": {
+        "held": [
+          "B"
+        ],
+        "queued": []
+      },
+      "enabled": [
+        "start-A",
+        "start-B"
+      ]
+    },
+    {
+      "id": "state_ab",
+      "values": {
+        "held": [
+          "A",
+          "B"
+        ],
+        "queued": []
+      },
+      "enabled": [
+        "start-A",
+        "start-B"
+      ]
+    },
+    {
+      "id": "state_a_queue_b",
+      "values": {
+        "held": [
+          "A"
+        ],
+        "queued": [
+          "B"
+        ]
+      },
+      "enabled": [
+        "start-A",
+        "start-B"
+      ]
+    },
+    {
+      "id": "state_b_queue_a",
+      "values": {
+        "held": [
+          "B"
+        ],
+        "queued": [
+          "A"
+        ]
+      },
+      "enabled": [
+        "start-A",
+        "start-B"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "start-A",
+      "params": {
+        "op": "start",
+        "job": "A"
+      },
+      "choices": {}
+    },
+    {
+      "id": "start-B",
+      "params": {
+        "op": "start",
+        "job": "B"
+      },
+      "choices": {}
+    }
+  ],
+  "rows": [
+    {
+      "stateId": "state_0",
+      "actionId": "start-A",
+      "open": false,
+      "options": [
+        {
+          "id": "enter",
+          "branches": [
+            {
+              "to": "state_a",
+              "outcome": {
+                "kind": "return",
+                "value": "held"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stateId": "state_0",
+      "actionId": "start-B",
+      "open": false,
+      "options": [
+        {
+          "id": "enter",
+          "branches": [
+            {
+              "to": "state_b",
+              "outcome": {
+                "kind": "return",
+                "value": "held"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stateId": "state_a",
+      "actionId": "start-A",
+      "open": false,
+      "options": [
+        {
+          "id": "busy",
+          "branches": [
+            {
+              "to": "state_a",
+              "outcome": {
+                "kind": "source-throw",
+                "reason": "studio.alreadyQueued"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stateId": "state_a",
+      "actionId": "start-B",
+      "open": false,
+      "options": [
+        {
+          "id": "enter",
+          "branches": [
+            {
+              "to": "state_ab",
+              "outcome": {
+                "kind": "return",
+                "value": "held"
+              }
+            }
+          ]
+        },
+        {
+          "id": "busy",
+          "branches": [
+            {
+              "to": "state_a",
+              "outcome": {
+                "kind": "source-throw",
+                "reason": "studio.alreadyQueued"
+              }
+            }
+          ]
+        },
+        {
+          "id": "queue",
+          "branches": [
+            {
+              "to": "state_a_queue_b",
+              "outcome": {
+                "kind": "return",
+                "value": "queued"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stateId": "state_b",
+      "actionId": "start-A",
+      "open": false,
+      "options": [
+        {
+          "id": "enter",
+          "branches": [
+            {
+              "to": "state_ab",
+              "outcome": {
+                "kind": "return",
+                "value": "held"
+              }
+            }
+          ]
+        },
+        {
+          "id": "busy",
+          "branches": [
+            {
+              "to": "state_b",
+              "outcome": {
+                "kind": "source-throw",
+                "reason": "studio.alreadyQueued"
+              }
+            }
+          ]
+        },
+        {
+          "id": "queue",
+          "branches": [
+            {
+              "to": "state_b_queue_a",
+              "outcome": {
+                "kind": "return",
+                "value": "queued"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stateId": "state_b",
+      "actionId": "start-B",
+      "open": false,
+      "options": [
+        {
+          "id": "busy",
+          "branches": [
+            {
+              "to": "state_b",
+              "outcome": {
+                "kind": "source-throw",
+                "reason": "studio.alreadyQueued"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stateId": "state_ab",
+      "actionId": "start-A",
+      "open": false,
+      "options": [
+        {
+          "id": "busy",
+          "branches": [
+            {
+              "to": "state_ab",
+              "outcome": {
+                "kind": "source-throw",
+                "reason": "studio.alreadyQueued"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stateId": "state_ab",
+      "actionId": "start-B",
+      "open": false,
+      "options": [
+        {
+          "id": "busy",
+          "branches": [
+            {
+              "to": "state_ab",
+              "outcome": {
+                "kind": "source-throw",
+                "reason": "studio.alreadyQueued"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stateId": "state_a_queue_b",
+      "actionId": "start-A",
+      "open": false,
+      "options": [
+        {
+          "id": "busy",
+          "branches": [
+            {
+              "to": "state_a_queue_b",
+              "outcome": {
+                "kind": "source-throw",
+                "reason": "studio.alreadyQueued"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stateId": "state_a_queue_b",
+      "actionId": "start-B",
+      "open": false,
+      "options": [
+        {
+          "id": "keep-queued",
+          "branches": [
+            {
+              "to": "state_a_queue_b",
+              "outcome": {
+                "kind": "return",
+                "value": "queued"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stateId": "state_b_queue_a",
+      "actionId": "start-A",
+      "open": false,
+      "options": [
+        {
+          "id": "keep-queued",
+          "branches": [
+            {
+              "to": "state_b_queue_a",
+              "outcome": {
+                "kind": "return",
+                "value": "queued"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stateId": "state_b_queue_a",
+      "actionId": "start-B",
+      "open": false,
+      "options": [
+        {
+          "id": "busy",
+          "branches": [
+            {
+              "to": "state_b_queue_a",
+              "outcome": {
+                "kind": "source-throw",
+                "reason": "studio.alreadyQueued"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

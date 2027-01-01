@@ -1,0 +1,50 @@
+{
+  "format": "sbs.evaluate/1",
+  "environment": "isolated-ocr/1",
+  "unit": "action",
+  "initial": [
+    "state_0"
+  ],
+  "H": 2,
+  "role": "a returned engine must have the requested detection and recognition identity",
+  "actions": [
+    "load-B"
+  ],
+  "forbidden": [
+    "and",
+    [
+      "eq",
+      [
+        "read",
+        "outcome",
+        "kind"
+      ],
+      [
+        "lit",
+        "return"
+      ]
+    ],
+    [
+      "ne",
+      [
+        "read",
+        "outcome",
+        "value",
+        "id"
+      ],
+      [
+        "array",
+        [
+          "read",
+          "params",
+          "detection_model"
+        ],
+        [
+          "read",
+          "params",
+          "recognition_model"
+        ]
+      ]
+    ]
+  ]
+}

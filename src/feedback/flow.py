@@ -9,7 +9,7 @@ from .solve import solve, validate_request
 
 
 def program():
-    modules = ("__init__", "runtime", "ports", "relation", "ledger", "solve", "flow")
+    modules = ("__init__", "runtime", "ports", "relation", "ledger", "monitor", "solve", "flow")
     return files("scripts/evaluate.py", *(f"src/feedback/{name}.py" for name in modules))
 
 

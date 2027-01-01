@@ -2,6 +2,8 @@
 
 [共享入口](../../scripts/evaluate.py) · [接口与数学条件](../../docs/portable.md) · [十组判定和两项拒绝](evidence.json) · [复验脚本](replay.py)
 
+> 后续进展见[第二十六期](../compatibility/REPORT.md)。多需求入口现在可以计算条件冲突，并能对完整的单步关系复核具体实现。[工作区追踪](../compatibility/workspaces/REPORT.md)限定了跨工作区共享集合的假设。
+
 **同一套求解、补证和撤回逻辑，已经用在 Python 的同步加载函数和 TypeScript 的异步插图回调上。** 每种语言都要单独回答两个问题。当前源码能否推出这份行为关系？执行环境能否支持某个缺口的观测？这两项不能由求解器替前端作保证。
 
 最有用的发现来自同一个版本变化。旧版和新版都可以忠实地“检查、登记、等待、释放”，却满足相反的设计约束。只验证这四个操作的顺序不足以判定实现是否符合预期。
@@ -85,6 +87,8 @@
 完整归档包含 10 个签发情形，6 个条件通过、2 个模型反例、2 个未知，另有 2 个拒绝签发的负对照。签发情形包含不同需求、控制条件及一次普通注释重绑。没有将它们合成通过率。复用限于同一次比较进程的相同来源和环境。每份新结论都需要重新求解，旧侧取得证据的成本另计。
 
 ## 5　如何在本机重放
+
+下列两条含 `--check` 的命令精确绑定第二十五期提交 `cbb0620`，应在该版本的独立检出中核对。第二十六期修改了入口和监视器依赖。当前代码使用 `python3 -I -S -B experiments/compatibility/sources.py` 核验多需求切片，使用 `python3 -I -S -B experiments/portable/ocr.py --check experiments/compatibility/ocr-seal.json` 比较八组原始观测。
 
 归档使用 CPython 3.14.2、Node 24.13.0 和固定字节的 TypeScript 6.0.3。需要个人 Storybook 仓库中的三个历史对象。默认与 SBS 同级，也可设置 `SBS_REPO_ROOT` 指向共同父目录，`SBS_RECOGNITION_TYPESCRIPT` 指向相同散列的 typescript.js 绝对路径。脚本不会下载依赖或加载整套应用。
 

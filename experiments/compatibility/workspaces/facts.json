@@ -1,0 +1,765 @@
+{
+  "format": "sbs.compatibility.workspaces/1",
+  "repo": "storybook-co-editor",
+  "scope": "fixed production source; no lifecycle or application execution",
+  "revisions": [
+    {
+      "id": "book1",
+      "revision": "20acd8960ae4be26166aeda07c6f507dee2dc8bd",
+      "sources": {
+        "route": {
+          "file": "app/src/App.tsx",
+          "blob": "3bce029194cb939b5f230b001b1b122e6abe727f",
+          "sha256": "b350c441c951e3b2d6e3af7a01d9d0c7bb4df0ddf6bc8176a47b5daa3503da6f"
+        },
+        "header": {
+          "file": "app/src/components/EditorHeader.tsx",
+          "blob": "18fa46d6adc4b60eab1bff3118ed49b817aec3ad",
+          "sha256": "9d64f400229287886b6dccdbd97d15edaf5050d153f1c49865006bd81d02870c"
+        },
+        "welcome": {
+          "file": "app/src/WelcomeScreen.tsx",
+          "blob": "321202a60ba466d33e71ec6adbd455bb407affcd",
+          "sha256": "e138833802026160e672b0b6d4e3ae84aa62ec838b16450b916d4289b414ded3"
+        },
+        "editor": {
+          "file": "app/src/EditorScreen.tsx",
+          "blob": "7e4140e6c920b8751b16a01c56cae811d24b73d8",
+          "sha256": "c61ee5f4bfac6415a566cc24c9ee034c6da2ab7214f5889eba6f93645679e71c"
+        },
+        "sidebar": {
+          "file": "app/src/components/RightSidebar.tsx",
+          "blob": "d03cfa0c1545d13fe62c1a44c867a3c538a0dc1d",
+          "sha256": "dadaae9b358adf2a8cd6a23bebb77260ff20a1958cf66b048c810c651822c173"
+        },
+        "dock": {
+          "file": "app/src/components/studio/StudioDock.tsx",
+          "blob": "c5998a815c38a6bf33a1a3ecbab30a2631da6eca",
+          "sha256": "b5e0ac16f75c725b03421af271b5810ef9708b0d34a68ee2ccd33cc5af1ae988"
+        },
+        "panel": {
+          "file": "app/src/components/studio/IllustrationPanel.tsx",
+          "blob": "034b2225e89439b0429ee291d729ae42c9c0085e",
+          "sha256": "90067af7bd7e09c87679765ff5f7938c2956532538e7a605d0754a1bc7f7d4d7"
+        },
+        "queue": {
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "blob": "c005b076c6e1a9ef022a931ddbf4c5df8c5b4ff4",
+          "sha256": "c927dcbea3af0fbe242312c239e7a3377be30ce37212cee1592588b68550638c"
+        },
+        "bridge": {
+          "file": "app/src/storyboard/useStudioBridge.ts",
+          "blob": "de15ce4bf1ee02f992698241503a822e7f0801db",
+          "sha256": "39d4042d075702e5f200fd1ef27638a41097064bfbceb34af8988d521e3e60ae"
+        },
+        "project": {
+          "file": "app/src/ProjectContext.tsx",
+          "blob": "225dd4eafdbca463f402f72210427667cf8fa736",
+          "sha256": "64fa54d78667a0d487741770c81c7c0c06eace54027f318df56082684d04bf92"
+        },
+        "manager": {
+          "file": "app/src-tauri/src/project_manager.rs",
+          "blob": "c640eb94648c3fd27bf5fefec9f06167c049146c",
+          "sha256": "67f52579ac67d22e720434138247e4f21139528773de1eb3199121c438736a8b"
+        },
+        "promotion": {
+          "file": "app/src-tauri/src/codex_image_edit.rs",
+          "blob": "40e5e48ae5d27c5aa9f7e44fdeecac0d4bc2e255",
+          "sha256": "2a4b3303fc399ea163f6371c658f3c013ac8417b329a02fb1fc73ac406534d6e"
+        },
+        "storage": {
+          "file": "app/src-tauri/src/project_storage.rs",
+          "blob": "05703b63011bc24639f194b383ac94c47a0606c4",
+          "sha256": "e2ae85c11d863132d9198b160908366e866f37a847ddbc041913366ce1a6990e"
+        }
+      },
+      "anchors": {
+        "editorRoute": {
+          "source": "route",
+          "from": 6,
+          "to": 16,
+          "sha256": "36657db4e09e339024d6fec8786f6bd8942ce289dc275a681eaee0ac8261d15b"
+        },
+        "closeButton": {
+          "source": "header",
+          "from": 259,
+          "to": 261,
+          "sha256": "71d3143a7365af5e5eaa1f6176e34dfa6b7bb40d0039d585b24773d9a586ba04"
+        },
+        "welcomeOpen": {
+          "source": "welcome",
+          "from": 71,
+          "to": 79,
+          "sha256": "bad2c06b57390695ccbd21f54c6322bf33ba1d7c1d5f6b332c651b32f55484da"
+        },
+        "bridgeProps": {
+          "source": "editor",
+          "from": 325,
+          "to": 339,
+          "sha256": "52a68ff941833fe234fe7aa11a2fa9bb9859c36f23571404cd406e40da0fc7b0"
+        },
+        "mount": {
+          "source": "editor",
+          "from": 1305,
+          "to": 1334,
+          "sha256": "60ab1a52845131956ab6f36fb2790e6e19fe88a4a6251a9a1a4cc5e455e94c81"
+        },
+        "sidebarWidth": {
+          "source": "sidebar",
+          "from": 139,
+          "to": 142,
+          "sha256": "0fa054f9d9cd65fd891a405726902db20be6e0eecbbc36b06a186ad8e3194421"
+        },
+        "sidebarTab": {
+          "source": "sidebar",
+          "from": 208,
+          "to": 212,
+          "sha256": "54d4e1ab03c519e9391614d31c52ccac36c2c2ce7a8b39a83b61cec409082e20"
+        },
+        "sessionKey": {
+          "source": "dock",
+          "from": 45,
+          "to": 47,
+          "sha256": "56a0f21d5cfa8284cebfeddec174ae3a84b6ed1323058772da447c64f087b320"
+        },
+        "liveProps": {
+          "source": "dock",
+          "from": 80,
+          "to": 82,
+          "sha256": "0d306a9411d36457723dc38ff4e591bcfb6cec0835a411cc79c59c26e1146355"
+        },
+        "queueHook": {
+          "source": "dock",
+          "from": 94,
+          "to": 100,
+          "sha256": "cc2ae7bce520a4b350b3a1b86984aa1697c7aba95a15cf25209ca68b954370aa"
+        },
+        "manualButton": {
+          "source": "panel",
+          "from": 188,
+          "to": 191,
+          "sha256": "57000d2063b762d0a06eb3780b6ada2b0467973410b10836f4eb663366a0efcc"
+        },
+        "jobWorkspace": {
+          "source": "queue",
+          "from": 78,
+          "to": 96,
+          "sha256": "4a61bb4c339dcf0a458059a9b0767df44022fd3f0a517402885bc4c07c229ff5"
+        },
+        "key": {
+          "source": "queue",
+          "from": 108,
+          "to": 110,
+          "sha256": "79119d77bf7d02d073a3aff9739a26e1f57db72640752586647a9d78508f2a69"
+        },
+        "workspaceGuard": {
+          "source": "queue",
+          "from": 133,
+          "to": 139,
+          "sha256": "60b3073d15a0d775909ad18f69f0b1eeeed5d89fe07ff93372615c6ff9e569bb"
+        },
+        "snapshotGuard": {
+          "source": "queue",
+          "from": 153,
+          "to": 163,
+          "sha256": "8e2a5a77687e44ec9de9737070bcbd51f51f3dafb67b23605669e27e508d15c7"
+        },
+        "promotionContinue": {
+          "source": "queue",
+          "from": 290,
+          "to": 316,
+          "sha256": "43c946eb62933c1e3a22faee54b1407e87dca13e5764a06712dd305146ebfc12"
+        },
+        "localStore": {
+          "source": "queue",
+          "from": 318,
+          "to": 331,
+          "sha256": "6c3e4136064af11d6da2110ebbf250529a9477f5bdfef40130f212b67536cf9d"
+        },
+        "enqueue": {
+          "source": "queue",
+          "from": 375,
+          "to": 389,
+          "sha256": "7f367f8493d08c58c931086970617271bc51b36453927431a28739fa5646f4d6"
+        },
+        "projectedCommit": {
+          "source": "queue",
+          "from": 500,
+          "to": 515,
+          "sha256": "1bcc34a9ce700bc1cdb7bf73576c06e41088c1d7f7ae3444f77a4fe38bdcd90a"
+        },
+        "drawingCancel": {
+          "source": "queue",
+          "from": 556,
+          "to": 561,
+          "sha256": "d6dc7bc7849c1016d7736fc50af55a9ed9d1d3a2ca477dff7bac08027f38948f"
+        },
+        "unmount": {
+          "source": "queue",
+          "from": 569,
+          "to": 575,
+          "sha256": "97ee9a184cef5bbb65fd759f6c5a14672b9f16bc375c6ebb4c25ce81e7e810c9"
+        },
+        "promote": {
+          "source": "queue",
+          "from": 581,
+          "to": 591,
+          "sha256": "e74b05f1c033b3ba433fc4fffa7d3340ab67b1575eecc579a96d05d7d37359da"
+        },
+        "autoAdmission": {
+          "source": "queue",
+          "from": 606,
+          "to": 631,
+          "sha256": "b1121db89c276613036eb20696efe69bba779a6557403b39fb96a942f5cd1526"
+        },
+        "autoPromote": {
+          "source": "queue",
+          "from": 638,
+          "to": 650,
+          "sha256": "b006e9b3774e6608d3e14edaf1bd9bf90837ca462f517968c9130c5d46b8362e"
+        },
+        "manualPromote": {
+          "source": "queue",
+          "from": 735,
+          "to": 750,
+          "sha256": "29092fa1811232c0c237d61bbef5ed0281f8da1755083865fee959877116aefa"
+        },
+        "workspaceCheck": {
+          "source": "bridge",
+          "from": 38,
+          "to": 46,
+          "sha256": "12d5bfd13a34cd1ac096e42e3a76a13e85957cd4c7e0bcd8cc7ccc0fa8522b4e"
+        },
+        "bridgeContext": {
+          "source": "bridge",
+          "from": 232,
+          "to": 237,
+          "sha256": "82768d3cf312f45d75fe42f61d4bbdafdee8baa29fabdf0d3f6f7d8e34e172b3"
+        },
+        "bridgeApply": {
+          "source": "bridge",
+          "from": 255,
+          "to": 263,
+          "sha256": "a5a261d078233fc22c536bac0a552ecb4747fe5f734e77fae69a187bd45a1b55"
+        },
+        "install": {
+          "source": "project",
+          "from": 79,
+          "to": 99,
+          "sha256": "e9de019c82a3b2329c77d82112240243e8dada30361e78b5e6addb8732461323"
+        },
+        "prepare": {
+          "source": "project",
+          "from": 148,
+          "to": 159,
+          "sha256": "eadf548d8c5b279606dda9e541f0bee6ebd3f1e98b10968f94f830af83bb1a9f"
+        },
+        "nativeSwitchCall": {
+          "source": "project",
+          "from": 203,
+          "to": 237,
+          "sha256": "597d7c17ef436cd6fe252585090d3090d84b695fd2a908c824093fe932fec5d1"
+        },
+        "close": {
+          "source": "project",
+          "from": 286,
+          "to": 290,
+          "sha256": "38bd7abb77e675072755d93564513b39fd13d34d191abd2c559ff52d51fb41c1"
+        },
+        "nativeOpen": {
+          "source": "manager",
+          "from": 61,
+          "to": 84,
+          "sha256": "8f78b03adc37a71772d6a5f0d020e91000b1706baca090356d2b9226cb320f11"
+        },
+        "nativeClose": {
+          "source": "manager",
+          "from": 117,
+          "to": 124,
+          "sha256": "6d5475173f62950da77ccb4ff668a4b2e9f2a34ca8af03f7a113fbf66e6f99d3"
+        },
+        "nativePromote": {
+          "source": "promotion",
+          "from": 2562,
+          "to": 2579,
+          "sha256": "5f142c97041cb51abfe346a4c3194549775874e4fe6c97fd8f80c4d122a0955f"
+        },
+        "nativeWorkspace": {
+          "source": "storage",
+          "from": 20,
+          "to": 27,
+          "sha256": "8a9728261490230c270920208d7f1f046478ae98cf925630b912e13b36035360"
+        }
+      },
+      "lexical": {
+        "promotingMentions": [
+          [
+            329,
+            "initializer"
+          ],
+          [
+            583,
+            "has"
+          ],
+          [
+            584,
+            "add"
+          ],
+          [
+            589,
+            "delete"
+          ],
+          [
+            623,
+            "has"
+          ],
+          [
+            737,
+            "has"
+          ]
+        ],
+        "awaitedPromote": [
+          649,
+          745
+        ]
+      }
+    },
+    {
+      "id": "book2",
+      "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+      "sources": {
+        "route": {
+          "file": "app/src/App.tsx",
+          "blob": "eabb77308d91ee0dae5f821773d2c06b181449a6",
+          "sha256": "0672438629e1b0636bed252e3d28fa3fb38cb9d28c8e7807f154d123da4f0b8d"
+        },
+        "header": {
+          "file": "app/src/components/EditorHeader.tsx",
+          "blob": "95cffd4dd7976e32725c57bc79b5efacee8968c3",
+          "sha256": "a08d1ee797a517e4f45940681444f1298e69611adbecedec2618843ff540e1f0"
+        },
+        "welcome": {
+          "file": "app/src/WelcomeScreen.tsx",
+          "blob": "3358afce19d868d7ee3614141f913f75118d9ed1",
+          "sha256": "d85cf1f8bd57bf2c05ebb915b826c4bc1aecec37c412837097f4f43f02c7b21b"
+        },
+        "editor": {
+          "file": "app/src/EditorScreen.tsx",
+          "blob": "2b85fbfb83737c50ba5c5d9b3482ddb81545dbaa",
+          "sha256": "544a0663a7ea5b8ca482fd0baa55786e96b78279ed4e0255d21ef9923babeff8"
+        },
+        "sidebar": {
+          "file": "app/src/components/RightSidebar.tsx",
+          "blob": "147d691a50acce145dbf7a323d4809c3ad42eafa",
+          "sha256": "42e362660534f0b870203b55346945c37e383a48e0002d3b1bf39aded35aa3e2"
+        },
+        "dock": {
+          "file": "app/src/components/studio/StudioDock.tsx",
+          "blob": "e60f7c327b79a72e5717e76df42720ac78d69d1d",
+          "sha256": "aeb5dee33797a133610a34dc6e6da78741c879e4bd7ed0b3a80184fdedd8d3ed"
+        },
+        "panel": {
+          "file": "app/src/components/studio/IllustrationPanel.tsx",
+          "blob": "75f5bfb01891e0c9e43df643240d3aaa11044650",
+          "sha256": "098d1e54dba2921cc0624bc3fb7d0146b707b6b2481e6504d5cb6cef1dcda750"
+        },
+        "queue": {
+          "file": "app/src/components/studio/useIllustrationQueue.ts",
+          "blob": "9d3ec6cd19b918790cc14124407c6bd29838075d",
+          "sha256": "c9d93aa7c5fb32ca10fa59034d977f6964ad77ceee0ac772d58ddc5994fa1e50"
+        },
+        "bridge": {
+          "file": "app/src/storyboard/useStudioBridge.ts",
+          "blob": "91d2dc18e64694a60e15395a25e42d212fa25453",
+          "sha256": "729dd32706d26a6e52196854c5415f8a69e66e160c13291ac963387c43bcedcd"
+        },
+        "project": {
+          "file": "app/src/ProjectContext.tsx",
+          "blob": "ec5ca578726e030dc4b4e80b85341c42615d5141",
+          "sha256": "ce0c7a85b101595e16e3e0637555ba54bdd923e7d9cff647951ba0d2c394d6a5"
+        },
+        "instance": {
+          "file": "app/src/project/instance.ts",
+          "blob": "567f99489afc29689abfde1c243270c1408b395b",
+          "sha256": "2313807acf36186fdd1093b9ae7ad54764623d8aafce8f71706d81fe6a29985d"
+        },
+        "child": {
+          "file": "app/src-tauri/src/app_instance.rs",
+          "blob": "6517287ed0c0c680ded3384f8223ba8844d56d7c",
+          "sha256": "c0961a7cb8f3200da120cd5cbaec2cbde1c9b00214e530379430e14ae93eae74"
+        },
+        "manager": {
+          "file": "app/src-tauri/src/project_manager.rs",
+          "blob": "032a16e2946bdb46ef73dcc0f29d69fd7921d46d",
+          "sha256": "0ac11d5e2e2123f7d588440bd01d5f29576385f1315b8de84254488ace03a3ec"
+        },
+        "promotion": {
+          "file": "app/src-tauri/src/codex_image_edit.rs",
+          "blob": "1e6ff0a1d1d2ba185d26fe33bdbf35dcdc6b09ee",
+          "sha256": "658a14c75a9666d0a759bb7c21b1890a3ad3f0b3c067a4a8ec096b4551cb3020"
+        },
+        "storage": {
+          "file": "app/src-tauri/src/project_storage.rs",
+          "blob": "a26f39ae463cf6899918caccb39ff138a2e51b75",
+          "sha256": "de9d9e4b3710ff77249eeb0301de26a9b3abd4fdba6422c257ed6a990867c7df"
+        }
+      },
+      "anchors": {
+        "editorRoute": {
+          "source": "route",
+          "from": 12,
+          "to": 24,
+          "sha256": "d39b7d8de7d993bff31afc3dae1ac07f65a1eba67b1be3aa69636510e64937a3"
+        },
+        "closeButton": {
+          "source": "header",
+          "from": 245,
+          "to": 248,
+          "sha256": "4548c97db93464e6328e38a5279a3e9e5f4ea1f0fdc78d7a54a813b0443d29ee"
+        },
+        "welcomeOpen": {
+          "source": "welcome",
+          "from": 78,
+          "to": 90,
+          "sha256": "3da5d627f9feac2f02bf1cef8066c055194cf2a731feaad072894211125bc8c4"
+        },
+        "bridgeProps": {
+          "source": "editor",
+          "from": 455,
+          "to": 469,
+          "sha256": "9c2f374ff238dbc11a678ff8c56357ee531ba89a38b2c3b1cc1d095e4daf9c2d"
+        },
+        "mount": {
+          "source": "editor",
+          "from": 1440,
+          "to": 1487,
+          "sha256": "3ff090fa539a17096557fe8982a6133b8c2217235bbb276a5d775d0ac7a73128"
+        },
+        "sidebarWidth": {
+          "source": "sidebar",
+          "from": 143,
+          "to": 147,
+          "sha256": "b346e4cf9ee0af4da3a7fbbce2540eaa365365c6bc9d449ba91f2278413332d7"
+        },
+        "sidebarTab": {
+          "source": "sidebar",
+          "from": 214,
+          "to": 218,
+          "sha256": "5fc3641fa3e2864bb4a728b902093cb7bb4d85cfbec81a4d1bf1eae6594d18ea"
+        },
+        "sessionKey": {
+          "source": "dock",
+          "from": 88,
+          "to": 90,
+          "sha256": "56a0f21d5cfa8284cebfeddec174ae3a84b6ed1323058772da447c64f087b320"
+        },
+        "liveProps": {
+          "source": "dock",
+          "from": 132,
+          "to": 134,
+          "sha256": "0d306a9411d36457723dc38ff4e591bcfb6cec0835a411cc79c59c26e1146355"
+        },
+        "queueHook": {
+          "source": "dock",
+          "from": 184,
+          "to": 197,
+          "sha256": "9980b0ea06ed1f929c61c3bd844912ffe739fa171f931da53e74f76b23839cb8"
+        },
+        "switchBusy": {
+          "source": "dock",
+          "from": 351,
+          "to": 367,
+          "sha256": "f517f92d0701af237233720da9cd4e11876cf3f2d5ab5b40468769247482ac59"
+        },
+        "pageChat": {
+          "source": "dock",
+          "from": 1168,
+          "to": 1172,
+          "sha256": "bf53bfdaff8bf47de605c2db51af4a1f0a330036d5f6fb4a00890fe56956527c"
+        },
+        "manualButton": {
+          "source": "panel",
+          "from": 808,
+          "to": 813,
+          "sha256": "9de28c5d2127d0f9306440ae86f406233e1df045bd54850d4f1c08b8763ffc32"
+        },
+        "attemptButton": {
+          "source": "panel",
+          "from": 615,
+          "to": 618,
+          "sha256": "3966b5ec1ce154ca8b6b5ec99cb07c9ffc81f72795e059342f19e11357134f82"
+        },
+        "workspaceGuard": {
+          "source": "queue",
+          "from": 205,
+          "to": 209,
+          "sha256": "22e263bf5016ed97abaefc8e9d2b1515f4e3af6e1dedd194231ef59082505fff"
+        },
+        "jobWorkspace": {
+          "source": "queue",
+          "from": 211,
+          "to": 236,
+          "sha256": "22a8f0a28ad2f429791f42257935ff0c5a6b485661bbd70be83e675f846ab20a"
+        },
+        "key": {
+          "source": "queue",
+          "from": 271,
+          "to": 273,
+          "sha256": "8beb272204c3091994a6daa9e0c50a6974772f2aab0f48e15ae3730038402895"
+        },
+        "snapshotGuard": {
+          "source": "queue",
+          "from": 342,
+          "to": 352,
+          "sha256": "8e2a5a77687e44ec9de9737070bcbd51f51f3dafb67b23605669e27e508d15c7"
+        },
+        "preparedContinue": {
+          "source": "queue",
+          "from": 525,
+          "to": 551,
+          "sha256": "533c7413c885836ded69f79b4c072ba624685755e69597e1ca5d23ecebe72374"
+        },
+        "promotionContinue": {
+          "source": "queue",
+          "from": 553,
+          "to": 591,
+          "sha256": "a25852764bc81250f46420f23f7197cdeb33c973a5a2368448f2806b292f0986"
+        },
+        "localStore": {
+          "source": "queue",
+          "from": 593,
+          "to": 611,
+          "sha256": "ab187d8393e2e6e5c21914e59bbbb6dffc460ce6d33b907214e55c3e096e31b8"
+        },
+        "enqueue": {
+          "source": "queue",
+          "from": 662,
+          "to": 683,
+          "sha256": "b9cda72cb28c48013dea3ffd88bc3a97ff975daf7ef97837c69c299bcd926f98"
+        },
+        "projectedCommit": {
+          "source": "queue",
+          "from": 810,
+          "to": 825,
+          "sha256": "211d8bdc246a5ccf001b39f4761bdee3ebf8b8c6446f6228a6ab165ab53c66b7"
+        },
+        "drawingCancel": {
+          "source": "queue",
+          "from": 875,
+          "to": 885,
+          "sha256": "296915a389c70a9eabcf5e46476cd8645a9368585ef6e2c5d58d2f75d693666e"
+        },
+        "unmount": {
+          "source": "queue",
+          "from": 893,
+          "to": 899,
+          "sha256": "97ee9a184cef5bbb65fd759f6c5a14672b9f16bc375c6ebb4c25ce81e7e810c9"
+        },
+        "promote": {
+          "source": "queue",
+          "from": 916,
+          "to": 927,
+          "sha256": "d6eee09bcea3b6984a1be08e8d545c6b0d4d7588eb21fa508807d4f4f75c9411"
+        },
+        "autoAdmission": {
+          "source": "queue",
+          "from": 996,
+          "to": 1019,
+          "sha256": "0459cf8ba910e7859c0f377b4f8de6f65e980b8b1463fbb024fec2b821cba190"
+        },
+        "autoContinue": {
+          "source": "queue",
+          "from": 1034,
+          "to": 1045,
+          "sha256": "6eaadb13be1e983f4370f78e311ad0777950157832a230cad8fdfde176a243cc"
+        },
+        "autoPromote": {
+          "source": "queue",
+          "from": 1158,
+          "to": 1173,
+          "sha256": "a2931701aaa69130e953eee4ee05b87d97cf9cddb80f3774570a9c1301456420"
+        },
+        "manualPromote": {
+          "source": "queue",
+          "from": 1319,
+          "to": 1345,
+          "sha256": "aa87cce79690de16e4f459403386fc20f329178b4990f5aef5b7c7123f256959"
+        },
+        "attemptPromote": {
+          "source": "queue",
+          "from": 1347,
+          "to": 1372,
+          "sha256": "5a7c28e97d4a6fb3d16d5a6a4f0b64e32f25c806a08c88e0bc02ae09a4466e2b"
+        },
+        "baselineStore": {
+          "source": "queue",
+          "from": 1414,
+          "to": 1426,
+          "sha256": "ba14609077b078962c283df50dd3d10c364d03435dd4f8ea3328d7c12cc1dbf1"
+        },
+        "baselineHold": {
+          "source": "queue",
+          "from": 1456,
+          "to": 1484,
+          "sha256": "34dc5b89e364feba28d1ff805103215a6011cd1049b61b5a8e6ca6f35b3f99aa"
+        },
+        "workspaceCheck": {
+          "source": "bridge",
+          "from": 42,
+          "to": 51,
+          "sha256": "f9b08a543351f014e311f9a958fd934cc80e85dfbe93fe0ace692ddcdb88da84"
+        },
+        "bridgeContext": {
+          "source": "bridge",
+          "from": 247,
+          "to": 252,
+          "sha256": "82768d3cf312f45d75fe42f61d4bbdafdee8baa29fabdf0d3f6f7d8e34e172b3"
+        },
+        "bridgeApply": {
+          "source": "bridge",
+          "from": 264,
+          "to": 273,
+          "sha256": "fd8be425e92f4e99e2edfc0984a67b2652a424fd214d260b2478263785cc20fa"
+        },
+        "flushRegistration": {
+          "source": "project",
+          "from": 100,
+          "to": 114,
+          "sha256": "74b870aea4323d47e96a74d41fa0aebc31203877bd49ccf608be14a0e9320233"
+        },
+        "install": {
+          "source": "project",
+          "from": 121,
+          "to": 141,
+          "sha256": "e9de019c82a3b2329c77d82112240243e8dada30361e78b5e6addb8732461323"
+        },
+        "prepare": {
+          "source": "project",
+          "from": 245,
+          "to": 257,
+          "sha256": "aef8917a47cccac12bb9681071376287113a73eca7481dad2e0eed448af6b40d"
+        },
+        "nativeSwitchCall": {
+          "source": "project",
+          "from": 307,
+          "to": 336,
+          "sha256": "cf1f48c6052706778dcf4465167e0d87e47aca4778fffb7d167395cdad651c6b"
+        },
+        "openWindow": {
+          "source": "project",
+          "from": 364,
+          "to": 394,
+          "sha256": "70fa13eb5f4dfd40756bd81b68001b3b54d1e0ae4dabeab452617efd2df8d280"
+        },
+        "openRecent": {
+          "source": "project",
+          "from": 407,
+          "to": 415,
+          "sha256": "68ee5e6773059b0a5d7ffc429431a8943bc0e9575b4eb6b2433770ebdec22f43"
+        },
+        "close": {
+          "source": "project",
+          "from": 460,
+          "to": 470,
+          "sha256": "43f090c283ffd7eea9ec5aa1e1cb6f1f00d73b4386bd871efff9e60e43f9d47b"
+        },
+        "windowBridge": {
+          "source": "instance",
+          "from": 45,
+          "to": 47,
+          "sha256": "c0aa2d268e1d649890936a327719e7568f3f73c98fe54178be3fa4d2aaee5068"
+        },
+        "nativeChild": {
+          "source": "child",
+          "from": 530,
+          "to": 546,
+          "sha256": "a2a18dac5fbe034b9b4ff14af6afafaa8d0ee174914d45ee39e6779139321288"
+        },
+        "nativeLease": {
+          "source": "child",
+          "from": 501,
+          "to": 521,
+          "sha256": "7732ebc25965c241b58c4478f26d6efdbcbf7e6fd982be450d0d8aee9cca3dba"
+        },
+        "nativeOpen": {
+          "source": "manager",
+          "from": 103,
+          "to": 130,
+          "sha256": "fdd6ff6461ccb6768704b47d56cedbb55b73e1e6d633f31c70ac78fdece7afa6"
+        },
+        "nativeClose": {
+          "source": "manager",
+          "from": 228,
+          "to": 246,
+          "sha256": "8e3801339dc6a0ce58e668a887277f0458d2b1664d2cf6843dbdf0bbd9c0c477"
+        },
+        "nativePromote": {
+          "source": "promotion",
+          "from": 3859,
+          "to": 3876,
+          "sha256": "5f142c97041cb51abfe346a4c3194549775874e4fe6c97fd8f80c4d122a0955f"
+        },
+        "nativeWorkspace": {
+          "source": "storage",
+          "from": 21,
+          "to": 28,
+          "sha256": "8a9728261490230c270920208d7f1f046478ae98cf925630b912e13b36035360"
+        }
+      },
+      "lexical": {
+        "promotingMentions": [
+          [
+            607,
+            "initializer"
+          ],
+          [
+            918,
+            "has"
+          ],
+          [
+            919,
+            "add"
+          ],
+          [
+            925,
+            "delete"
+          ],
+          [
+            1014,
+            "has"
+          ],
+          [
+            1228,
+            "has"
+          ],
+          [
+            1323,
+            "has"
+          ],
+          [
+            1356,
+            "has"
+          ],
+          [
+            1424,
+            "has"
+          ],
+          [
+            1456,
+            "add"
+          ],
+          [
+            1482,
+            "delete"
+          ]
+        ],
+        "awaitedPromote": [
+          1171,
+          1333,
+          1366
+        ]
+      }
+    }
+  ],
+  "seal": "075df91210e8e1dfceafe379d00fb656e278b58387739da049f0260c939f6fc5"
+}

@@ -1,4 +1,4 @@
-"""Issue or independently replay an SBS evaluation from source bytes and a contract."""
+"""Evaluate a source cut or check compatibility over an explicit design."""
 import argparse
 import json
 from pathlib import Path
@@ -6,7 +6,7 @@ import re
 import sys
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
 class Parser(argparse.ArgumentParser):
@@ -45,28 +45,49 @@ def documents(path, limit=32_768):
 
 def main():
     parser = Parser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--source", required=True, help="reviewed source file or - (adapter selected by the contract)")
-    parser.add_argument("--request", required=True, help="sbs.evaluate/1 JSON")
-    parser.add_argument("--budget", type=int, default=0, help="maximum exact point refinements per evaluation (0..16)")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--source", help="reviewed source file or - (adapter selected by the contract)")
+    mode.add_argument("--design", help="sbs.design/1 JSON, no program execution")
+    parser.add_argument("--request", action="append", required=True,
+                        help="sbs.evaluate/1 JSON, repeat to compare 2..8 scoped requirements")
+    parser.add_argument("--budget", type=int, help="maximum exact point refinements per source evaluation (0..16)")
     parser.add_argument("--before-source", help="optional earlier source, independently qualified")
     parser.add_argument("--before-request", help="optional earlier contract")
-    parser.add_argument("--check", help="compare a prior receipt to a complete fresh issuance")
+    parser.add_argument("--check", help="check a proof against its design or reissue a source evaluation")
     args = parser.parse_args()
-    if list(vars(args).values()).count("-") > 1:
+    if list(vars(args).values()).count("-") + args.request.count("-") > 1:
         raise ValueError("AMBIGUOUS_STDIN")
     if not __debug__ or sys.flags.optimize:
         raise ValueError("OPTIMIZED_RUNTIME")
-    from feedback.flow import evaluate
-    from feedback.runtime import canonical
+    if args.design is not None:
+        if any(x is not None for x in (args.before_source, args.before_request, args.budget)) or len(args.request) > 8:
+            raise ValueError("INVALID_DESIGN_ARGUMENTS")
+        from src.compatibility.certificate import issue, check
+        design = documents(args.design, 262_144)
+        requests = [documents(path) for path in args.request]
+        if args.check is not None:
+            return check(design, requests, documents(args.check, 16_777_216))
+        return issue(design, requests)
+
+    multiple = len(args.request) > 1
+    if multiple and (len(args.request) > 8 or any(
+            x is not None for x in (args.before_source, args.before_request, args.budget))):
+        raise ValueError("INVALID_FIXED_ARGUMENTS")
+    from src.feedback.flow import evaluate
+    from src.feedback.runtime import canonical
 
     raw = read(args.source, 131_072)
-    req = documents(args.request)
-    before = None
-    if args.before_source is not None or args.before_request is not None:
-        before = (raw if args.before_source is None else read(args.before_source, 131_072),
-                  req if args.before_request is None else documents(args.before_request))
     expected = None if args.check is None else documents(args.check, 16_777_216)
-    result = evaluate(raw, req, args.budget, before)
+    if multiple:
+        from src.compatibility.fixed import evaluate_fixed
+        result = evaluate_fixed(raw, [documents(path) for path in args.request])
+    else:
+        req = documents(args.request[0])
+        before = None
+        if args.before_source is not None or args.before_request is not None:
+            before = (raw if args.before_source is None else read(args.before_source, 131_072),
+                      req if args.before_request is None else documents(args.before_request))
+        result = evaluate(raw, req, args.budget if args.budget is not None else 0, before)
     if args.check is not None:
         if canonical(result) != canonical(expected):
             raise ValueError("STALE_OR_DIFFERENT_EVIDENCE")

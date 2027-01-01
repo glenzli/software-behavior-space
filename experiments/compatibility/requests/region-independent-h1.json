@@ -1,0 +1,69 @@
+{
+  "format": "sbs.evaluate/1",
+  "environment": "isolated-promote/1",
+  "unit": "action",
+  "initial": [
+    "state_0"
+  ],
+  "H": 1,
+  "role": "a start from an unheld region must not fail the busy guard",
+  "actions": [
+    "start-A",
+    "start-B"
+  ],
+  "forbidden": [
+    "and",
+    [
+      "eq",
+      [
+        "read",
+        "params",
+        "op"
+      ],
+      [
+        "lit",
+        "start"
+      ]
+    ],
+    [
+      "not",
+      [
+        "contains",
+        [
+          "read",
+          "before",
+          "held"
+        ],
+        [
+          "read",
+          "params",
+          "job"
+        ]
+      ]
+    ],
+    [
+      "eq",
+      [
+        "read",
+        "outcome",
+        "kind"
+      ],
+      [
+        "lit",
+        "source-throw"
+      ]
+    ],
+    [
+      "eq",
+      [
+        "read",
+        "outcome",
+        "reason"
+      ],
+      [
+        "lit",
+        "studio.alreadyQueued"
+      ]
+    ]
+  ]
+}

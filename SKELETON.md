@@ -185,3 +185,9 @@
 - [入口](scripts/evaluate.py)经[适配器接口](src/feedback/ports.py)将原始源码交给对应前端。两个实现共用单步关系、监视器、双距离、预算和依赖图。[共同语义](docs/portable.md)说明状态投影、身份重命名和规格相容条件。
 - [TypeScript 前端](src/feedback/typescript/frontend.mjs)复用第二十三期的绑定、提取和切片定位。[命令解释](src/feedback/promote.py)从 IR 计算后态。[受控执行](src/feedback/typescript/native.mjs)在[独立 Node 进程](src/feedback/typescript/bridge.mjs)中核对键、原件执行次序和取消效果。
 - [跨语言验收](experiments/portable/replay.py)、[Python 证据重签](experiments/portable/ocr.py)和[专项测试](test/portable/)均有复验入口。参见[第二十五期报告](experiments/portable/REPORT.md)。
+
+## 需求兼容性与实现约束
+
+- [统一入口](scripts/evaluate.py)接收显式设计或原始源码。多份需求共享[监视器](src/feedback/monitor.py)。[设计校验](src/compatibility/schema.py)划定响应空间，[实现转换](src/compatibility/fixed.py)把完整 STEP 关系限制为每格一个固定响应。
+- [求解器](src/compatibility/solve.py)计算可保证步数、上界和冲突子集。[发证入口](src/compatibility/certificate.py)绑定工具与输入，[独立检查器](src/compatibility/check.py)另行解释需求并检查局部等式与见证。[投影检查](src/compatibility/projection.py)跟踪响应分组、策略闭包和状态区分下界。
+- [设计穷举对照](experiments/compatibility/replay.py)、[结构复核](experiments/compatibility/structure.py)、[源码重采](experiments/compatibility/sources.py)与[专项测试](test/compatibility/)分开运行。见[数学条件](docs/compatibility.md)和[第二十六期报告](experiments/compatibility/REPORT.md)。

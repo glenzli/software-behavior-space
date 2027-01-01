@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第二十六期 · 哪些要求不能同时满足](experiments/compatibility/REPORT.md)** · [策略、冲突与状态下界](docs/compatibility.md) · [可核验的冲突证书](experiments/compatibility/conflict.json) · [两个工作区共用什么](experiments/compatibility/workspaces/REPORT.md)
 - **[第二十五期 · 同一个入口能验证两种语言吗](experiments/portable/REPORT.md)** · [行为关系接口](src/feedback/ports.py) · [状态消去、键同构与约束冲突](docs/portable.md) · [异步取消约束](experiments/portable/example-cancel-clears.json)
 - **[第二十四期 · 从未知操作到新证据](experiments/feedback/REPORT.md)** · [源码与需求入口](scripts/evaluate.py) · [可修改的约束](experiments/feedback/example-return-identity.json) · [保证步数与补证下界](docs/feedback.md)
 - **[第二十三期 · 哪些代码能套用同一条定理](experiments/recognition/REPORT.md)** · [从源码识别前提](scripts/recognize.mjs) · [身份、消去与序列同构](docs/recognition.md) · [验收约束](experiments/recognition/contract.json)
@@ -40,12 +41,26 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
 
+## 判断多条要求能否同时满足
+
+同页不同区域的第二个请求必须立即进入或被拒绝时，整页互斥和区域独立能否同时实现？用 Python 离线检查下面的二步冲突。去掉第一条命令的 `--check` 和证书路径即可重新求解。把模型换成 `promote-open.json` 或 `promote-queue.json` 可比较未知与可满足的情形。
+
+```sh
+python3 -I -S -B scripts/evaluate.py --design experiments/compatibility/models/promote-binary.json \
+  --request experiments/portable/example-page-exclusive.json \
+  --request experiments/portable/example-region-independent.json \
+  --check experiments/compatibility/conflict.json
+python3 -I -S -B experiments/compatibility/structure.py --check experiments/compatibility/structure.json
+```
+
+第二条命令验证排队策略，检查重复请求能否被区分，并重建两套确定性行为的最小状态数。要考察已有实现在指定环境里满足哪些要求，把 `--design` 换成 `--source` 并保留同一组需求。见[源码与设计对照](experiments/compatibility/REPORT.md)。
+
 ## 从一条需求找出下一处需要实测的操作
 
 使用 CPython 3.14，第一条命令可在独立检出目录离线运行。第二条命令读同机已审查的 OCR worker 和一份独立要求，最多补一个未知点。
 
 ```sh
-python3 -I -S -B experiments/portable/ocr.py --check experiments/portable/ocr-seal.json
+python3 -I -S -B experiments/portable/ocr.py --check experiments/compatibility/ocr-seal.json
 python3 -I -S -B scripts/evaluate.py --source ../infer-runtime/workers/ocr_worker.py \
   --request experiments/feedback/example-return-identity.json --budget 1
 ```
@@ -55,14 +70,14 @@ python3 -I -S -B scripts/evaluate.py --source ../infer-runtime/workers/ocr_worke
 ```sh
 git -C ../storybook-co-editor cat-file blob 9e3353d39418f1577248dfe74d986099ebd4e16f:app/src/components/studio/useIllustrationQueue.ts | \
   python3 -I -S -B scripts/evaluate.py --source - --request experiments/portable/example-cancel-clears.json --budget 4
-python3 -I -S -B experiments/portable/replay.py --check experiments/portable/evidence.json
+python3 -I -S -B experiments/compatibility/sources.py
 ```
 
 入口按需求选取已审查的适配器，每次从源码生成行为中间表示、约束判定、尚未覆盖的路径和撤回清单。归档环境为 CPython 3.14.2 和 Node 24.13.0。采集只运行[受控函数切片](experiments/portable/REPORT.md)，没有调用 OCR 模型、整套应用或在线服务。
 
 ## 一段代码能支持什么保证
 
-用 Node.js 24 查看 Storybook 三个版本、Rhythm 和 Shadow 的固定切片。第二条命令展示为什么同页同区域的两个请求在不同工作区仍可能同时进入。第三条查看 Shadow 任务槽的释放顺序和未核实的调用前提。
+用 Node.js 24 查看 Storybook 三个版本、Rhythm 和 Shadow 的固定切片。第二条命令比较跨工作区请求在合成共享集合中的占用键。实际挂载的集合归属见[工作区追踪](experiments/compatibility/workspaces/REPORT.md)。第三条查看 Shadow 任务槽的释放顺序和未核实的调用前提。
 
 ```sh
 node scripts/recognize.mjs --list

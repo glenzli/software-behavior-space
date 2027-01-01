@@ -68,10 +68,10 @@ D0/R0/scope-exit-unknown → D0/R1/construct-fail → D0/R1/construct-fail
 
 ## 5　如何复验
 
-本期原始归档绑定提交 `ac25ad9` 和 CPython 3.14.2。第二十五期将同一入口移到共享内核，原证据保持不变。当前版本请用下面的命令重签并核对八组观测与判定，再运行专项测试。
+本期原始归档绑定提交 `ac25ad9` 和 CPython 3.14.2。第二十五期将同一入口移到共享内核，第二十六期抽出共用监视器。两次变动都须重新绑定证明，原证据保持不变。当前版本请用下面的命令重签并核对八组观测与判定，再运行专项测试。
 
 ```sh
-python3 -I -S -B experiments/portable/ocr.py --check experiments/portable/ocr-seal.json
+python3 -I -S -B experiments/portable/ocr.py --check experiments/compatibility/ocr-seal.json
 python3 -B -m unittest discover -s test/feedback -v
 ```
 
