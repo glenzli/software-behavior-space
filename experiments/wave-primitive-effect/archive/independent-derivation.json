@@ -1,0 +1,679 @@
+{
+  "actualRuntime": "UNKNOWN",
+  "conditionalPairDerived": [
+    {
+      "branch": "zero",
+      "clearExpressionCount": 1,
+      "clock": "2 qualified outer completions, not primitive count",
+      "finalMembership": [
+        "lit",
+        false
+      ],
+      "guard": [
+        "eq",
+        [
+          "sub",
+          [
+            "var",
+            "readerCount"
+          ],
+          [
+            "lit",
+            1
+          ]
+        ],
+        [
+          "lit",
+          0
+        ]
+      ],
+      "jointVectorEquality": [
+        "isEmpty",
+        [
+          "orderedInput",
+          "retired"
+        ]
+      ],
+      "orderedTape": [
+        {
+          "location": "readerCount",
+          "primitive": "LoadSC",
+          "sourceAnchorRef": "e65a4f6b14e19a9a33ac911e8b04fef7c23c35d1ebecd545b45282d7b364b5ef",
+          "ssaRead": [
+            "sub",
+            [
+              "var",
+              "readerCount"
+            ],
+            [
+              "lit",
+              1
+            ]
+          ]
+        },
+        {
+          "after": [
+            "orderedEmpty"
+          ],
+          "before": [
+            "orderedInput",
+            "retired"
+          ],
+          "location": "retiredVector",
+          "primitive": "ClearOrdered",
+          "sourceAnchorRef": "6e7de2a963e1c38a1d0359e1d912e3e4463b8d165e5fd92b15972ae587dd0de0"
+        },
+        {
+          "location": "retiredVector",
+          "primitive": "ReadEmpty",
+          "result": [
+            "isEmpty",
+            [
+              "orderedEmpty"
+            ]
+          ],
+          "sourceAnchorRef": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "ssaRead": [
+            "orderedEmpty"
+          ]
+        },
+        {
+          "primitive": "NormalReturn",
+          "result": [
+            "isEmpty",
+            [
+              "orderedEmpty"
+            ]
+          ],
+          "sourceAnchorRef": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a"
+        }
+      ],
+      "outcome": [
+        "isEmpty",
+        [
+          "orderedEmpty"
+        ]
+      ],
+      "projectedMayWrite": [
+        "retiredVector"
+      ],
+      "store": {
+        "callback": [
+          "var",
+          "callback"
+        ],
+        "current": [
+          "var",
+          "current"
+        ],
+        "fuel": [
+          "var",
+          "fuel"
+        ],
+        "readerCount": [
+          "sub",
+          [
+            "var",
+            "readerCount"
+          ],
+          [
+            "lit",
+            1
+          ]
+        ],
+        "retiredVector": [
+          "orderedEmpty"
+        ],
+        "slots": [
+          "slotDisengaged",
+          [
+            "var",
+            "slots"
+          ],
+          [
+            "var",
+            "slot"
+          ]
+        ]
+      }
+    },
+    {
+      "branch": "nonzero",
+      "clearExpressionCount": 0,
+      "clock": "2 qualified outer completions, not primitive count",
+      "finalMembership": [
+        "containsLiteral",
+        [
+          "orderedInput",
+          "retired"
+        ],
+        [
+          "var",
+          "literal"
+        ]
+      ],
+      "guard": [
+        "not",
+        [
+          "eq",
+          [
+            "sub",
+            [
+              "var",
+              "readerCount"
+            ],
+            [
+              "lit",
+              1
+            ]
+          ],
+          [
+            "lit",
+            0
+          ]
+        ]
+      ],
+      "jointVectorEquality": [
+        "lit",
+        true
+      ],
+      "orderedTape": [
+        {
+          "location": "readerCount",
+          "primitive": "LoadSC",
+          "sourceAnchorRef": "e65a4f6b14e19a9a33ac911e8b04fef7c23c35d1ebecd545b45282d7b364b5ef",
+          "ssaRead": [
+            "sub",
+            [
+              "var",
+              "readerCount"
+            ],
+            [
+              "lit",
+              1
+            ]
+          ]
+        },
+        {
+          "location": "retiredVector",
+          "primitive": "ReadEmpty",
+          "result": [
+            "isEmpty",
+            [
+              "orderedInput",
+              "retired"
+            ]
+          ],
+          "sourceAnchorRef": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "ssaRead": [
+            "orderedInput",
+            "retired"
+          ]
+        },
+        {
+          "primitive": "NormalReturn",
+          "result": [
+            "isEmpty",
+            [
+              "orderedInput",
+              "retired"
+            ]
+          ],
+          "sourceAnchorRef": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a"
+        }
+      ],
+      "outcome": [
+        "isEmpty",
+        [
+          "orderedInput",
+          "retired"
+        ]
+      ],
+      "projectedMayWrite": [],
+      "store": {
+        "callback": [
+          "var",
+          "callback"
+        ],
+        "current": [
+          "var",
+          "current"
+        ],
+        "fuel": [
+          "var",
+          "fuel"
+        ],
+        "readerCount": [
+          "sub",
+          [
+            "var",
+            "readerCount"
+          ],
+          [
+            "lit",
+            1
+          ]
+        ],
+        "retiredVector": [
+          "orderedInput",
+          "retired"
+        ],
+        "slots": [
+          "slotDisengaged",
+          [
+            "var",
+            "slots"
+          ],
+          [
+            "var",
+            "slot"
+          ]
+        ]
+      }
+    }
+  ],
+  "conditionalReleaseBoundaryTape": [
+    {
+      "anchor": "04b352fa6b774bdf7bee61774512fa457c4d1190f849bac63e30fefe8c8dd99d",
+      "premise": "selected slot engaged and n=occupied>0",
+      "primitive": "QualifiedEngagedCallerGuard"
+    },
+    {
+      "anchor": "52d9f91dccc7541dd0611c3af08331f12180a9bccd471ba097fd731a8c432180",
+      "new": [
+        "sub",
+        [
+          "var",
+          "readerCount"
+        ],
+        [
+          "lit",
+          1
+        ]
+      ],
+      "oldDiscarded": true,
+      "oldRegister": [
+        "var",
+        "readerCount"
+      ],
+      "premise": "uint32 no wrap within qualified caller",
+      "primitive": "RMWUnitSubtractSC"
+    },
+    {
+      "anchor": "8c177d06fd92f667109654eaefd90a9755f86bcb42915ae32fddecce46fa0ac0",
+      "authority": "conditional caller contract, not inferred AST/library internal timing",
+      "postSlots": [
+        "slotDisengaged",
+        [
+          "var",
+          "slots"
+        ],
+        [
+          "var",
+          "slot"
+        ]
+      ],
+      "primitive": "QualifiedResetBoundary"
+    }
+  ],
+  "existingScalarBILGuardUpdatesAndResultMatch": true,
+  "format": "sbs.private-wave-primitive-roster-symbolic-derivation/1",
+  "localCollectDerived": [
+    {
+      "branch": "zero",
+      "clearExpressionCount": 1,
+      "guard": [
+        "eq",
+        [
+          "var",
+          "readerCount"
+        ],
+        [
+          "lit",
+          0
+        ]
+      ],
+      "orderedTape": [
+        {
+          "location": "readerCount",
+          "primitive": "LoadSC",
+          "sourceAnchorRef": "e65a4f6b14e19a9a33ac911e8b04fef7c23c35d1ebecd545b45282d7b364b5ef",
+          "ssaRead": [
+            "var",
+            "readerCount"
+          ]
+        },
+        {
+          "after": [
+            "orderedEmpty"
+          ],
+          "before": [
+            "orderedInput",
+            "retired"
+          ],
+          "location": "retiredVector",
+          "primitive": "ClearOrdered",
+          "sourceAnchorRef": "6e7de2a963e1c38a1d0359e1d912e3e4463b8d165e5fd92b15972ae587dd0de0"
+        },
+        {
+          "location": "retiredVector",
+          "primitive": "ReadEmpty",
+          "result": [
+            "isEmpty",
+            [
+              "orderedEmpty"
+            ]
+          ],
+          "sourceAnchorRef": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "ssaRead": [
+            "orderedEmpty"
+          ]
+        },
+        {
+          "primitive": "NormalReturn",
+          "result": [
+            "isEmpty",
+            [
+              "orderedEmpty"
+            ]
+          ],
+          "sourceAnchorRef": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a"
+        }
+      ],
+      "outcome": [
+        "isEmpty",
+        [
+          "orderedEmpty"
+        ]
+      ],
+      "projectedMayWrite": [
+        "retiredVector"
+      ],
+      "store": {
+        "callback": [
+          "var",
+          "callback"
+        ],
+        "current": [
+          "var",
+          "current"
+        ],
+        "fuel": [
+          "var",
+          "fuel"
+        ],
+        "readerCount": [
+          "var",
+          "readerCount"
+        ],
+        "retiredVector": [
+          "orderedEmpty"
+        ],
+        "slots": [
+          "var",
+          "slots"
+        ]
+      }
+    },
+    {
+      "branch": "nonzero",
+      "clearExpressionCount": 0,
+      "guard": [
+        "not",
+        [
+          "eq",
+          [
+            "var",
+            "readerCount"
+          ],
+          [
+            "lit",
+            0
+          ]
+        ]
+      ],
+      "orderedTape": [
+        {
+          "location": "readerCount",
+          "primitive": "LoadSC",
+          "sourceAnchorRef": "e65a4f6b14e19a9a33ac911e8b04fef7c23c35d1ebecd545b45282d7b364b5ef",
+          "ssaRead": [
+            "var",
+            "readerCount"
+          ]
+        },
+        {
+          "location": "retiredVector",
+          "primitive": "ReadEmpty",
+          "result": [
+            "isEmpty",
+            [
+              "orderedInput",
+              "retired"
+            ]
+          ],
+          "sourceAnchorRef": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "ssaRead": [
+            "orderedInput",
+            "retired"
+          ]
+        },
+        {
+          "primitive": "NormalReturn",
+          "result": [
+            "isEmpty",
+            [
+              "orderedInput",
+              "retired"
+            ]
+          ],
+          "sourceAnchorRef": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a"
+        }
+      ],
+      "outcome": [
+        "isEmpty",
+        [
+          "orderedInput",
+          "retired"
+        ]
+      ],
+      "projectedMayWrite": [],
+      "store": {
+        "callback": [
+          "var",
+          "callback"
+        ],
+        "current": [
+          "var",
+          "current"
+        ],
+        "fuel": [
+          "var",
+          "fuel"
+        ],
+        "readerCount": [
+          "var",
+          "readerCount"
+        ],
+        "retiredVector": [
+          "orderedInput",
+          "retired"
+        ],
+        "slots": [
+          "var",
+          "slots"
+        ]
+      }
+    }
+  ],
+  "negativeControls": {
+    "emptyReadReorderedBeforeClearChangesReturn": {
+      "derived": [
+        "not",
+        [
+          "var",
+          "retiredNonempty"
+        ]
+      ],
+      "expected": [
+        "lit",
+        true
+      ]
+    },
+    "qualifiedCallerTypedAST": "ABSENT",
+    "unknownPrimitive": "unqualified primitive; no complete response or frame claimed"
+  },
+  "newActualRows": 0,
+  "noNewSourceCompilerOrGenericEvaluator": true,
+  "oldGenericLowerBoundary": {
+    "reason": "unsupported literal at byte 2345",
+    "status": "UNKNOWN"
+  },
+  "publishQualifiedSemanticRows": 0,
+  "publishTypedSyntaxCensus": 12,
+  "repeatedSeam": "OPEN",
+  "scopeRef": "25a7c85a746a7640d40d898161cc2844128901de0edbfe47518322490bc918dc",
+  "sourceAuthority": "reuse old exact typed AST qualification and explicit standard primitive retained-frame premises; source response, effects and frame must remain qualified before symbolic derivation",
+  "sourceBranchCounts": {
+    "nonzero": 248,
+    "zero": 104
+  },
+  "sourceJournalEventsCounted": 2216,
+  "sourcePins": {
+    "experiments/cpp-qualification/receipts/proof.json": "69c315c0f3ab255c2655096927fd89600737091e0ce343039030adbbaa269bcb",
+    "experiments/raii-release/receipts/proof.json": "707f67fb2e8bacb1cbfa82e57168480ee7609754f2fb84ec92500cb8690fc2c1",
+    "experiments/state-erasure/archive/ast.raw.jsonseq.gz": "cf0af57d8b156d762ed4894fb6360d2e09b0d7f362e384cfe1e928b3b6c24dcc",
+    "experiments/state-erasure/archive/original.hpp": "639210ea0fb3bff98c36f75cf378796ca79344388be4780fa89bae55968c83ec",
+    "experiments/state-erasure/archive/probe.cpp": "0a496cfec95a17a701b31f5b78d5428501d6925e953f8264856bd5f20078ad53",
+    "experiments/state-erasure/archive/source-ir.json": "ac4d782dd7e0252c7e679693f4fe07228044c951cda08ca5bb453b09bda63768",
+    "src/behavior/clang.mjs": "26e1435561826182f87e775df3a12d7f891b2bf4ec9d0ab2707ec5763bdd1f86",
+    "src/behavior/ir.mjs": "4b967c8c81815d60caa431374947b6d599751931e00b19a8d741852858a55910",
+    "src/compile/ir.mjs": "88579aa37087e1ddd178ef6465496ffebe90e9cfb517ac8fd57b8c456d7624b6",
+    "src/cpp_qualification/compile.mjs": "a593a376ad064c59931d42227b4f8c8b96499992d525bb4c423f36cd921e7381",
+    "src/cpp_qualification/frontend.mjs": "91a1d2cb3352024e902c529f30ae53f425d8ce9aba70ffd05032935a00bcf65c",
+    "src/qualified_cut/compile.mjs": "7e6493dee40450cdea31d9965d6721c2c4960ccb5cf541cd42f37ff666062b2f",
+    "src/qualified_cut/frontends.mjs": "7bcbc2d64c3c5a222190a635bc93b3aaddb08974eab4732dfe532b19fe03aaa4",
+    "src/raii_release/frontend.mjs": "4142f264acaf7f6678bddbc2e267dee4f32116045b6814e4f5923f61bce0e354",
+    "src/raii_release/relation.mjs": "64d85db573add3bc40394f2b5e41a009c858a7ceedf404981ada247fb44ea44a"
+  },
+  "staticOriginalUnofferedOpen": 152,
+  "staticPairRowsChecked": 352,
+  "typedAstPatternLedger": {
+    "clear": {
+      "args": [],
+      "operation": "clear",
+      "ownerFieldPathFromReceiver": [
+        "PlaybackSessionHandoff.retired_"
+      ],
+      "receiverCasts": [],
+      "receiverType": "std::vector<std::shared_ptr<echo::audio::PlaybackStream>>",
+      "returnType": "void",
+      "sourceRef": "6e7de2a963e1c38a1d0359e1d912e3e4463b8d165e5fd92b15972ae587dd0de0"
+    },
+    "control": {
+      "guardLiteral": "0",
+      "guardLiteralCast": "IntegralCast",
+      "guardOpcode": "==",
+      "guardRef": "e65a4f6b14e19a9a33ac911e8b04fef7c23c35d1ebecd545b45282d7b364b5ef",
+      "guardType": "bool",
+      "hasElse": false,
+      "ifRef": "57fcc3f273430c94d3f13e289cd6fec44fe864202cf6cdc6c2d40c9c7820d9ed",
+      "returnChildren": [
+        "CXXMemberCallExpr"
+      ],
+      "returnRef": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a"
+    },
+    "empty": {
+      "args": [],
+      "operation": "empty",
+      "ownerFieldPathFromReceiver": [
+        "PlaybackSessionHandoff.retired_"
+      ],
+      "receiverCasts": [
+        [
+          "NoOp",
+          "const std::vector<std::shared_ptr<echo::audio::PlaybackStream>>"
+        ]
+      ],
+      "receiverType": "std::vector<std::shared_ptr<echo::audio::PlaybackStream>>",
+      "returnType": "bool",
+      "sourceRef": "ddecf159d39093ab07291e1c0d3fdf33b17f09816830a151b7e51935f88a6092"
+    },
+    "fetch_sub": {
+      "args": [
+        {
+          "casts": [
+            [
+              "IntegralCast",
+              "unsigned int"
+            ]
+          ],
+          "kind": "IntegerLiteral",
+          "literal": "1",
+          "type": "int"
+        },
+        {
+          "casts": [
+            [
+              "LValueToRValue",
+              "std::memory_order"
+            ]
+          ],
+          "declName": "memory_order_seq_cst",
+          "kind": "DeclRefExpr",
+          "type": "const std::memory_order"
+        }
+      ],
+      "operation": "fetch_sub",
+      "ownerFieldPathFromReceiver": [
+        "PlaybackSessionHandoff.readers_",
+        "PlaybackSessionHandoff::Read.owner_"
+      ],
+      "receiverCasts": [
+        [
+          "UncheckedDerivedToBase",
+          "std::__atomic_base<unsigned int>"
+        ]
+      ],
+      "receiverType": "std::atomic<std::uint32_t>",
+      "returnType": "unsigned int",
+      "sourceRef": "52d9f91dccc7541dd0611c3af08331f12180a9bccd471ba097fd731a8c432180"
+    },
+    "load": {
+      "args": [
+        {
+          "casts": [
+            [
+              "LValueToRValue",
+              "std::memory_order"
+            ]
+          ],
+          "declName": "memory_order_seq_cst",
+          "kind": "DeclRefExpr",
+          "type": "const std::memory_order"
+        }
+      ],
+      "operation": "load",
+      "ownerFieldPathFromReceiver": [
+        "PlaybackSessionHandoff.readers_"
+      ],
+      "receiverCasts": [
+        [
+          "UncheckedDerivedToBase",
+          "const std::__atomic_base<unsigned int, false>"
+        ]
+      ],
+      "receiverType": "std::atomic<std::uint32_t>",
+      "returnType": "unsigned int",
+      "sourceRef": "73045fbb1a9f21de6982b69e33a8e9da63df60a617d4145973554480a16ef8ac"
+    },
+    "releaseCallerBoundary": {
+      "authority": "EXACT_PINNED_REVIEWED_CALLER_SOURCE_TEXT_AND_OLD_FIXTURE_CONTRACT_NOT_TYPED_CALLER_AST",
+      "guardRef": "04b352fa6b774bdf7bee61774512fa457c4d1190f849bac63e30fefe8c8dd99d",
+      "oldSourceOwnerAlias": "Read.owner_ reference initializer resolves exact constructor owner parameter; same outer readers_ declaration in add/sub/collect",
+      "ownerInitRef": "430dfd7b6cac277d1f6faf661fae75b00f7a9db35d01b27c1a81d0472e17cf6b",
+      "resetRef": "8c177d06fd92f667109654eaefd90a9755f86bcb42915ae32fddecce46fa0ac0",
+      "typedCallerAST": "ABSENT_PINNED_TEXT_AND_CONDITIONAL_STANDARD_OPTIONAL_RULE"
+    }
+  }
+}

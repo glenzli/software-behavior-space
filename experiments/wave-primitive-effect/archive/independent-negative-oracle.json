@@ -1,0 +1,1321 @@
+{
+  "actualRuntime": "UNKNOWN",
+  "actualSourceRowsAdded": 0,
+  "astMutationControls": [
+    {
+      "anchorName": "loadReceiver",
+      "anchorRef": "48178e88159dd88577501f563c76b078915bb080efe0e45ac9628a8bea37e025",
+      "astInnerPath": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "authority": "IN_MEMORY_AST_NEGATIVE_NO_NEW_SOURCE_QUALIFICATION",
+      "expected": "REJECT_EXACT_TYPED_SOURCE_ADMISSION",
+      "expectedLegacyPredicate": "CPPQUAL_DIRECT_THIS_FIELD",
+      "id": "load_same_field_different_receiver",
+      "mutationPropertyPath": [
+        "kind"
+      ],
+      "newValue": "DeclRefExpr",
+      "oldValue": "CXXThisExpr",
+      "originalNodeDigest": "fd06ec2f6d27a15c7197dc42b9ef4ed921895074a75a1d035878cefdf2e5e5c4",
+      "originalNodeKind": "CXXThisExpr",
+      "semanticReason": "Same field declaration and type cannot certify different owner expression; source read location binding breaks",
+      "syntheticMutatedNodeDigest": "d33087d20ebe7c420d27f8c6e3cff2e74c5a17f8b5764c2f4bd48694c844b749"
+    },
+    {
+      "anchorName": "clearReceiver",
+      "anchorRef": "40a1a34f189e79465c8436553b6d826925460d0f5bfe57e5927f5588a8154738",
+      "astInnerPath": [
+        5,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "authority": "IN_MEMORY_AST_NEGATIVE_NO_NEW_SOURCE_QUALIFICATION",
+      "expected": "REJECT_EXACT_TYPED_SOURCE_ADMISSION",
+      "expectedLegacyPredicate": "CPPQUAL_DIRECT_THIS_FIELD",
+      "id": "clear_same_field_different_receiver",
+      "mutationPropertyPath": [
+        "kind"
+      ],
+      "newValue": "DeclRefExpr",
+      "oldValue": "CXXThisExpr",
+      "originalNodeDigest": "53e8cbac833b40aa8ed786473bfe5c3ee249a25f56be8f575899f918b978befb",
+      "originalNodeKind": "CXXThisExpr",
+      "semanticReason": "Clear of some other owner is not this.retired_ write; no same-frame transfer",
+      "syntheticMutatedNodeDigest": "7c986cb09afc1736d051326e583345392db101d3f957f4b7f74ac88f04f93948"
+    },
+    {
+      "anchorName": "emptyReceiver",
+      "anchorRef": "3bd69b2c4c022f0e5e17e013492900e3c0b2f0afc4dd40adb6876690d0d88209",
+      "astInnerPath": [
+        5,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "authority": "IN_MEMORY_AST_NEGATIVE_NO_NEW_SOURCE_QUALIFICATION",
+      "expected": "REJECT_EXACT_TYPED_SOURCE_ADMISSION",
+      "expectedLegacyPredicate": "CPPQUAL_DIRECT_THIS_FIELD",
+      "id": "empty_same_field_different_receiver",
+      "mutationPropertyPath": [
+        "kind"
+      ],
+      "newValue": "DeclRefExpr",
+      "oldValue": "CXXThisExpr",
+      "originalNodeDigest": "7e6da75ec7e7dabd2a41cd295871d8d432068988fb81a3fb8ac129d0b6775709",
+      "originalNodeKind": "CXXThisExpr",
+      "semanticReason": "Cannot infer same vector after clear when final read has another receiver",
+      "syntheticMutatedNodeDigest": "7b8a81b935e676f09b831609f61fe247722bb0f1ce56a49c66ae726991e69886"
+    },
+    {
+      "anchorName": "loadReceiver",
+      "anchorRef": "48178e88159dd88577501f563c76b078915bb080efe0e45ac9628a8bea37e025",
+      "astInnerPath": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "authority": "IN_MEMORY_AST_NEGATIVE_NO_NEW_SOURCE_QUALIFICATION",
+      "expected": "REJECT_EXACT_TYPED_SOURCE_ADMISSION",
+      "expectedLegacyPredicate": "CPPQUAL_DIRECT_THIS_FIELD",
+      "id": "load_wrong_field_declaration",
+      "mutationPropertyPath": [
+        "referencedMemberDecl"
+      ],
+      "newValue": "0x7a2025e510",
+      "oldValue": "0x7a2025e370",
+      "originalNodeDigest": "3a4ae207466de65a3ffc3ee3a2ec59bd84d7b3bec7457e7257bd028d9b729c24",
+      "originalNodeKind": "MemberExpr",
+      "semanticReason": "Even if surface name and type unchanged, incorrect field declaration invalidates exact location",
+      "syntheticMutatedNodeDigest": "7b5f04f8ec6c1bd1e155d35592dde0d4273d628b6dd65aae242941f22516f99b"
+    },
+    {
+      "anchorName": "order",
+      "anchorRef": "407ffabb6ab87a544591695225e2923b67e50d54cab9c7dae45af05f649dcfb8",
+      "astInnerPath": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "authority": "IN_MEMORY_AST_NEGATIVE_NO_NEW_SOURCE_QUALIFICATION",
+      "expected": "REJECT_EXACT_TYPED_SOURCE_ADMISSION",
+      "expectedLegacyPredicate": "CPPQUAL_SEQ_CST_DECLARATION",
+      "id": "load_unqualified_order",
+      "mutationPropertyPath": [
+        "referencedDecl",
+        "name"
+      ],
+      "newValue": "memory_order_relaxed",
+      "oldValue": "memory_order_seq_cst",
+      "originalNodeDigest": "b5eed8d5761e536ef997604a27a8f80112d660f5092fdff69b50d66cb897a146",
+      "originalNodeKind": "DeclRefExpr",
+      "semanticReason": "Different synchronization semantics are not the old SC rule",
+      "syntheticMutatedNodeDigest": "371c9aa0067a1b2e21f028254070114706a41f7ad710df8f1c99ef7b9f1f0c5a"
+    },
+    {
+      "anchorName": "zero",
+      "anchorRef": "e365ac3bfd295f79623b0929a7710948b631507d3a61545e28135b2ae3ea097a",
+      "astInnerPath": [
+        5,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "authority": "IN_MEMORY_AST_NEGATIVE_NO_NEW_SOURCE_QUALIFICATION",
+      "expected": "REJECT_EXACT_TYPED_SOURCE_ADMISSION",
+      "expectedLegacyPredicate": "CPPQUAL_COLLECT_ZERO_GUARD",
+      "id": "guard_nonzero_literal",
+      "mutationPropertyPath": [
+        "value"
+      ],
+      "newValue": "1",
+      "oldValue": "0",
+      "originalNodeDigest": "c6bab4a94f6b6af0b62a3cc1543df863bc2f56584bf26007bede20cfa1921e89",
+      "originalNodeKind": "IntegerLiteral",
+      "semanticReason": "Zero branch guard changed; old two-clause rule not justified",
+      "syntheticMutatedNodeDigest": "854b455ba4abe4b2f769ba5860f4f324e1433ede5b46468a9d3ac288a08164f9"
+    },
+    {
+      "anchorName": "guard",
+      "anchorRef": "e65a4f6b14e19a9a33ac911e8b04fef7c23c35d1ebecd545b45282d7b364b5ef",
+      "astInnerPath": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "authority": "IN_MEMORY_AST_NEGATIVE_NO_NEW_SOURCE_QUALIFICATION",
+      "expected": "REJECT_EXACT_TYPED_SOURCE_ADMISSION",
+      "expectedLegacyPredicate": "CPPQUAL_COLLECT_ZERO_GUARD",
+      "id": "guard_changed_opcode",
+      "mutationPropertyPath": [
+        "opcode"
+      ],
+      "newValue": "!=",
+      "oldValue": "==",
+      "originalNodeDigest": "b4b8e8ffa15753d1afd9b451908725e3ee051dc8131a85de78e4776b063cb5ad",
+      "originalNodeKind": "BinaryOperator",
+      "semanticReason": "Nonzero branch cannot be interpreted as clear iff zero",
+      "syntheticMutatedNodeDigest": "d8bcdffbbdcf9be0810ff37a92278ba87d5e879b5c0eb6ba88220f7a62c6f276"
+    },
+    {
+      "anchorName": "if",
+      "anchorRef": "57fcc3f273430c94d3f13e289cd6fec44fe864202cf6cdc6c2d40c9c7820d9ed",
+      "astInnerPath": [
+        5,
+        0,
+        0
+      ],
+      "authority": "IN_MEMORY_AST_NEGATIVE_NO_NEW_SOURCE_QUALIFICATION",
+      "expected": "REJECT_EXACT_TYPED_SOURCE_ADMISSION",
+      "expectedLegacyPredicate": "CPPQUAL_COLLECT_CONTROL",
+      "id": "if_extra_else",
+      "mutationPropertyPath": [
+        "hasElse"
+      ],
+      "newValue": true,
+      "oldValue": "<ABSENT>",
+      "originalNodeDigest": "f6d7cc80d52a6c5d49787189b134b6a6a7f2c957a6b895b286e674dd2f2b1703",
+      "originalNodeKind": "IfStmt",
+      "semanticReason": "Additional branch cannot be silently treated as preserving else; needs independent complete response roster",
+      "syntheticMutatedNodeDigest": "0b695076d11d1bddda4a60f4205a19a1afe9c16b12863e65de207dd09d034957"
+    },
+    {
+      "anchorName": "body",
+      "anchorRef": "93fdacd25153b0a6b4f910cdff68a296765545b44171c25982571fb1e750efc6",
+      "astInnerPath": [
+        5,
+        0
+      ],
+      "authority": "IN_MEMORY_AST_NEGATIVE_NO_NEW_SOURCE_QUALIFICATION",
+      "expected": "REJECT_EXACT_TYPED_SOURCE_ADMISSION",
+      "expectedLegacyPredicate": "CPPQUAL_COLLECT_METHOD_SHAPE",
+      "id": "body_return_before_if",
+      "mutationPropertyPath": [
+        "inner"
+      ],
+      "newValue": {
+        "digest": "0c13b07f712b66f89f893d5562352729e32f554ab028ad128c3e9a3c44e9785f",
+        "recipe": "see id/meaning"
+      },
+      "oldValue": {
+        "digest": "6a2d7869af62bdbdc538f3313098a31c3e1e198dfc2457b1fdabfd2ed3ff2b95"
+      },
+      "originalNodeDigest": "5ccfd023fc720ce27a61841934ade7c4043ac186082424f2f6f53d1e82405996",
+      "originalNodeKind": "CompoundStmt",
+      "semanticReason": "Reverse the two statements; old guard/effect/return skeleton unsupported even if same node set",
+      "syntheticMutatedNodeDigest": "df1a9d068d19f365e7b379ede732456bfe56561c75ad7e54e3087f6dd56129b2"
+    },
+    {
+      "anchorName": "load",
+      "anchorRef": "73045fbb1a9f21de6982b69e33a8e9da63df60a617d4145973554480a16ef8ac",
+      "astInnerPath": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "authority": "IN_MEMORY_AST_NEGATIVE_NO_NEW_SOURCE_QUALIFICATION",
+      "expected": "REJECT_EXACT_TYPED_SOURCE_ADMISSION",
+      "expectedLegacyPredicate": "CPPQUAL_PHYSICAL_SOURCE_RANGE",
+      "id": "unqualified_macro_span",
+      "mutationPropertyPath": [
+        "range",
+        "begin",
+        "expansionLoc"
+      ],
+      "newValue": {
+        "offset": 2027
+      },
+      "oldValue": "<ABSENT>",
+      "originalNodeDigest": "c25f041f826e8fb50c9acbbf06310eb548b7ef50a17fb4c9bf2c835fce611367",
+      "originalNodeKind": "CXXMemberCallExpr",
+      "semanticReason": "Physical anchor for exact inline AST is no longer a supported source binding",
+      "syntheticMutatedNodeDigest": "5fb1bbd7791ea7a078af528245b9d308fe8f3b53823e4b96b4a5a4d8b3402bd1"
+    },
+    {
+      "anchorName": "ownerInitParameter",
+      "anchorRef": "430dfd7b6cac277d1f6faf661fae75b00f7a9db35d01b27c1a81d0472e17cf6b",
+      "astInnerPath": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "authority": "IN_MEMORY_AST_NEGATIVE_NO_NEW_SOURCE_QUALIFICATION",
+      "expected": "REJECT_EXACT_TYPED_SOURCE_ADMISSION",
+      "expectedLegacyPredicate": "RAII_RELEASE_OWNER_REFERENCE_BINDING",
+      "id": "ctor_owner_reference_retargeted",
+      "mutationPropertyPath": [
+        "referencedDecl",
+        "id"
+      ],
+      "newValue": "SYNTHETIC_DIFFERENT_OWNER_PARAM",
+      "oldValue": "0x7a2023df48",
+      "originalNodeDigest": "f19a9f7451a5421796a2ead4418debc73984605937bf16b27c83e2976ffcdff5",
+      "originalNodeKind": "DeclRefExpr",
+      "semanticReason": "Same reference type not proof constructor bound exact owner argument",
+      "syntheticMutatedNodeDigest": "43e160a4120ac914c4ecd145c9ec7aa52b16c30a50b76a08978c56e09412874f"
+    },
+    {
+      "anchorName": "copyDeleted",
+      "anchorRef": "027fbba282e11bf76d6e5322c9d073d9e9e3475b85f471d0c61e31c2dbc9f241",
+      "astInnerPath": [
+        2,
+        4
+      ],
+      "authority": "IN_MEMORY_AST_NEGATIVE_NO_NEW_SOURCE_QUALIFICATION",
+      "expected": "REJECT_EXACT_TYPED_SOURCE_ADMISSION",
+      "expectedLegacyPredicate": "RAII_RELEASE_COPY_MOVE_LIFETIME",
+      "id": "dtor_copy_allowed",
+      "mutationPropertyPath": [
+        "explicitlyDeleted"
+      ],
+      "newValue": false,
+      "oldValue": true,
+      "originalNodeDigest": "131610bedd373069cd71dd249a512d32dd90b9d574674d555d5b60d0ac6b0941",
+      "originalNodeKind": "CXXConstructorDecl",
+      "semanticReason": "Deleted copy premise gone; slot unique live token/lifetime not certified",
+      "syntheticMutatedNodeDigest": "13c7370bfc460144fb26fad1546854382cfcd635f44161c1e14c7fe2cff9d216"
+    },
+    {
+      "anchorName": "releaseOwner",
+      "anchorRef": "6c90ace69e3c33f53d044f79e73e19902f5835053bee974e9f09567fdae2c935",
+      "astInnerPath": [
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "authority": "IN_MEMORY_AST_NEGATIVE_NO_NEW_SOURCE_QUALIFICATION",
+      "expected": "REJECT_EXACT_TYPED_SOURCE_ADMISSION",
+      "expectedLegacyPredicate": "RAII_RELEASE_DIRECT_READ_THIS_OWNER",
+      "id": "dtor_owner_other_read_object",
+      "mutationPropertyPath": [
+        "kind"
+      ],
+      "newValue": "DeclRefExpr",
+      "oldValue": "CXXThisExpr",
+      "originalNodeDigest": "5ea4a5acb0f4d132b995be0a15cfa0ea0b92c1be6683ae3fdb59338d3fa3d7d6",
+      "originalNodeKind": "CXXThisExpr",
+      "semanticReason": "Nested Read.this binding lost; exact outer owner field cannot be used",
+      "syntheticMutatedNodeDigest": "44ddfd2b62353082696ee1b5ce41d423131f79b81c62a81da5594a3cb668a2c3"
+    },
+    {
+      "anchorName": "releaseOne",
+      "anchorRef": "db94af5644c59c922c6a48c8c9cd24c76c1bbfab4055be0b383ac5cd41025fe6",
+      "astInnerPath": [
+        2,
+        3,
+        0,
+        0,
+        1,
+        0
+      ],
+      "authority": "IN_MEMORY_AST_NEGATIVE_NO_NEW_SOURCE_QUALIFICATION",
+      "expected": "REJECT_EXACT_TYPED_SOURCE_ADMISSION",
+      "expectedLegacyPredicate": "RAII_RELEASE_UNIT_DECREMENT",
+      "id": "dtor_unit_2_not_1",
+      "mutationPropertyPath": [
+        "value"
+      ],
+      "newValue": "2",
+      "oldValue": "1",
+      "originalNodeDigest": "fb861f94747e376ee30a0edeedc3549b70218e054c226d55d55f779e8817a3bc",
+      "originalNodeKind": "IntegerLiteral",
+      "semanticReason": "Different RMW delta invalidates natural n−1 relation",
+      "syntheticMutatedNodeDigest": "3cf68150c1fd4f66df56ad56af340a48a84b610d7d7967f4a678ec2c455f9eac"
+    },
+    {
+      "anchorName": "destructorBody",
+      "anchorRef": "0a061da4063eb4303dc4e0beac58a3b1de2c87c09578ddd9cad5884365673948",
+      "astInnerPath": [
+        2,
+        3,
+        0
+      ],
+      "authority": "IN_MEMORY_AST_NEGATIVE_NO_NEW_SOURCE_QUALIFICATION",
+      "expected": "REJECT_EXACT_TYPED_SOURCE_ADMISSION",
+      "expectedLegacyPredicate": "RAII_RELEASE_DTOR_CTOR_SHAPE",
+      "id": "dtor_effect_omitted",
+      "mutationPropertyPath": [
+        "inner"
+      ],
+      "newValue": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "recipe": "see id/meaning"
+      },
+      "oldValue": {
+        "digest": "6c966655ce8d19b21f75c18470cac8b8cf154a95b10bf050078870cf083cd914"
+      },
+      "originalNodeDigest": "5ea8710bfee2993fcf0750937025ff98c0e1ef0fb09b3cc61b33a700ec9e54be",
+      "originalNodeKind": "CompoundStmt",
+      "semanticReason": "Delete the sole fetch_sub statement; cannot emit old RMW",
+      "syntheticMutatedNodeDigest": "e2304f4f9fecdfb9d67ef6849f723d5232750c47b3684160db8e6ea23c04ebfa"
+    }
+  ],
+  "astRawSHA": "5f6657f4081ba374297f7a6d70680708a0269aff079e7b8b3427bcfb1d56be9c",
+  "authority": "INDEPENDENT_EXPECTED_NEGATIVE_ORACLE_STATIC_ARCHIVE_ONLY; EXACT_PRODUCTION_PINS_REJECT_MUTATED_AST_BEFORE_MEANING",
+  "format": "PRIVATE_WAVE_PRIMITIVE_NEGATIVE_ORACLE_V1_NO_SOURCE_EXECUTION",
+  "mutantCheckerExecuted": false,
+  "newSourceQualificationIssued": false,
+  "oldPublishSyntaxSites": [
+    {
+      "kind": "IfStmt",
+      "role": "site0",
+      "spanRef": "9ca8d86aaf80d726eae6f7566c4dc2cfb9bb8c77ff42aa91d07033520cd9a573",
+      "text": "if (current_ != session) {\n            if (current_)\n                retired_.push_back(std::move(current_));\n            current_ = std::move(session);\n            callback_.store(current_.get(), std::memory_order_seq_cst);\n        }"
+    },
+    {
+      "kind": "CXXOperatorCallExpr",
+      "role": "site1",
+      "spanRef": "5a40a69f263aebffd0be260d45b170da81af8189073cdbd5115356737fe89184",
+      "text": "current_ != session"
+    },
+    {
+      "kind": "IfStmt",
+      "role": "site2",
+      "spanRef": "2cd2c0a88db28417e7a1e2c271a8880f945d0047ab185ed44b8d3c47c1d35bdf",
+      "text": "if (current_)\n                retired_.push_back(std::move(current_))"
+    },
+    {
+      "kind": "CXXMemberCallExpr",
+      "role": "site3",
+      "spanRef": "5a71f3071d2cddb965eaad6a6c5ed2fff36b9e3999ce240cded10936c01e1a06",
+      "text": "current_"
+    },
+    {
+      "kind": "CXXMemberCallExpr",
+      "role": "site4",
+      "spanRef": "2f27097168af7c0870cd3bde93af144603302f323f16a5c0d80afcd0b6946237",
+      "text": "retired_.push_back(std::move(current_))"
+    },
+    {
+      "kind": "CallExpr",
+      "role": "site5",
+      "spanRef": "b88292dd2efc29a9635fff24937f7b219c45f8a84761a595de36a67b6bad38f7",
+      "text": "std::move(current_)"
+    },
+    {
+      "kind": "CXXOperatorCallExpr",
+      "role": "site6",
+      "spanRef": "79724421d6526abf5a1b8640c856e768fdd7d0ea72b4d57c9587e749b6eaecc2",
+      "text": "current_ = std::move(session)"
+    },
+    {
+      "kind": "CallExpr",
+      "role": "site7",
+      "spanRef": "f790acea9cc795c309c8e609d06d6d6ba504ef2067a6ca6e1c7292a91823d0ad",
+      "text": "std::move(session)"
+    },
+    {
+      "kind": "CXXMemberCallExpr",
+      "role": "site8",
+      "spanRef": "744349f4a2b1b8858aa7601595d2ae015a64515b0af2264245a0e3b53c5b38e7",
+      "text": "callback_.store(current_.get(), std::memory_order_seq_cst)"
+    },
+    {
+      "kind": "CXXMemberCallExpr",
+      "role": "site9",
+      "spanRef": "126117b60d82e2baf14fa6075531ebc57669327719ab6f4fd93752cd558f4648",
+      "text": "current_.get()"
+    },
+    {
+      "kind": "ReturnStmt",
+      "role": "site10",
+      "spanRef": "9a680489d739c03de7c36cc009af79a485a9978c77ea394603cda8c4efe1559d",
+      "text": "return collectRetired()"
+    },
+    {
+      "kind": "CXXMemberCallExpr",
+      "role": "site11",
+      "spanRef": "aad283e41873c076977ffce07a1bb4fd30983b98e3af45c229056ebbc755dc4a",
+      "text": "collectRetired()"
+    }
+  ],
+  "originalOracleByteSHA": "2ca17853ce44eb90b91cefbe926a3fa9f059cabb53b294f904e8cc2821daf664",
+  "originalOracleSeal": "913ab2d4cc5a72b6f8767644c22456ff3d1bcc7d892b28a083816c70df66cafb",
+  "projection": "EXACT_CONTROL_AND_WITNESS_FIELDS_WITH_FILESYSTEM_LOCATORS_NORMALIZED",
+  "relativeAndLogicalPins": {
+    "experiments/cpp-qualification/receipts/proof.json": "69c315c0f3ab255c2655096927fd89600737091e0ce343039030adbbaa269bcb",
+    "experiments/raii-release/receipts/proof.json": "707f67fb2e8bacb1cbfa82e57168480ee7609754f2fb84ec92500cb8690fc2c1",
+    "experiments/state-erasure/archive/ast.raw.jsonseq.gz": "cf0af57d8b156d762ed4894fb6360d2e09b0d7f362e384cfe1e928b3b6c24dcc",
+    "experiments/state-erasure/archive/original.hpp": "639210ea0fb3bff98c36f75cf378796ca79344388be4780fa89bae55968c83ec",
+    "experiments/state-erasure/archive/probe.cpp": "0a496cfec95a17a701b31f5b78d5428501d6925e953f8264856bd5f20078ad53",
+    "independent-structure-result-bytes": "a7d7c383ac374643fae8bf5c05a1d2e12f6dbcf5d5fc6169f7bd826598897cec",
+    "independent-theory-report-bytes": "71341420be6857c17e0cfa09a641edfd3cc8a32631d1383d4f40a2173c04a755",
+    "src/cpp_qualification/frontend.mjs": "91a1d2cb3352024e902c529f30ae53f425d8ce9aba70ffd05032935a00bcf65c",
+    "src/raii_release/frontend.mjs": "4142f264acaf7f6678bddbc2e267dee4f32116045b6814e4f5923f61bce0e354",
+    "src/raii_release/relation.mjs": "64d85db573add3bc40394f2b5e41a009c858a7ceedf404981ada247fb44ea44a"
+  },
+  "stage58Seal": "dc9fa2d9c6ff84a24c44331850b0e4f9608a455528275dba6a336c3b11f9a235",
+  "stage72ScopeRef": "25a7c85a746a7640d40d898161cc2844128901de0edbfe47518322490bc918dc",
+  "stage72Seal": "2b7d746c7c208b404b307926ae1e6001b086fcb28d8f2a6e01236c3c145f8d2c",
+  "symbolicAuthorityControls": [
+    {
+      "authority": "HYPOTHETICAL_WEAKENED_SCOPE_NO_ACTUAL_WITNESS",
+      "expected": {
+        "actualClock": null,
+        "actualUpper": "OPEN",
+        "conditionalGuardIfLoadIndependentlyObserved": "eq(r,0), false at r=1",
+        "conditionalProjectedTransferIfRemainingFrameAndNormalPrimitivesQualified": {
+          "clear": 0,
+          "finalRetired": [
+            "A"
+          ],
+          "return": false
+        },
+        "oldFixedPairRuleAvailable": false
+      },
+      "id": "guard_uses_r_not_entry_N",
+      "premiseOrTapeChange": "remove qualified serial no-interference/current store load binding; reset mid n=0, hypothetical observed load r=1",
+      "reason": "n_mid=0 from prior reset no longer forces current observed r; no new same-source completion by changed scope",
+      "referenceStateIndices": [
+        "25"
+      ]
+    },
+    {
+      "authority": "NO_SAME_WORLD_PAIR_QUALIFICATION",
+      "expected": {
+        "lowerNewCompleted": [],
+        "naturalSameOwnerDecrement": false,
+        "pairCompletedClock": null,
+        "upper": "OPEN"
+      },
+      "id": "alias_hidden_distinct_owner",
+      "premiseOrTapeChange": "same projected n values but decrement bound to another resource; no qualified owner seam",
+      "reason": "FieldDecl equality or value equality alone is insufficient; old parent scope proof historical only",
+      "referenceStateIndices": [
+        "25"
+      ]
+    },
+    {
+      "authority": "SYNTHETIC_WRONG_TAPE_NOT_ACTUAL_SOURCE",
+      "expected": {
+        "expected": "REJECT_ORDERED_TRANSFER_NOT_OLD_SOURCE",
+        "hypotheticalFinalRetired": [],
+        "hypotheticalReturn": false,
+        "oldQualifiedReturn": true
+      },
+      "id": "read_empty_before_clear",
+      "premiseOrTapeChange": "reorder zero branch tape READ(load), READ(empty), WRITE(clear), EXIT(return cached empty)",
+      "reason": "IsEmpty must consume current SSA V after qualified clear, not input V",
+      "referenceStateIndices": [
+        "25"
+      ]
+    },
+    {
+      "authority": "OLD_QUALIFIED_EVENT_WITNESS_NOT_ACTUAL_RUNTIME",
+      "expected": {
+        "expected": "REJECT_EVENT_COVERAGE",
+        "oldQualifiedBeforeAfterEqual": true,
+        "oldQualifiedReturn": true,
+        "requiredClearExpressionCount": 1,
+        "wrongCount": 0
+      },
+      "id": "drop_empty_clear_event",
+      "premiseOrTapeChange": "omit WRITE clear when V already empty",
+      "reason": "endpoint/return unchanged does not remove source expression occurrence",
+      "referenceStateIndices": [
+        "1"
+      ]
+    },
+    {
+      "authority": "SYNTHETIC_INCOMPLETE_ROSTER",
+      "expected": {
+        "closedCollectRoster": false,
+        "newFullPairClaim": false,
+        "oldUnrepresentedBranchCount": 248,
+        "unrepresentedResponse": "OPEN"
+      },
+      "id": "missing_false_branch",
+      "premiseOrTapeChange": "remove nonzero branch from independent roster",
+      "reason": "Nonzero branch covered even when chosen goal only observes zero branch; reduced source roster not exact",
+      "referenceStateIndices": [
+        "59"
+      ]
+    },
+    {
+      "authority": "HYPOTHETICAL_UNQUALIFIED_LIBRARY_RESPONSE",
+      "expected": {
+        "actualLowerNew": [],
+        "clearCompletionUnproved": true,
+        "completeWriteEventUnproved": true,
+        "fullFinalState": null,
+        "fullMethodClock": null,
+        "knownLocalPrefixIfLoadQualified": [
+          "READ(load=0)",
+          "guard true"
+        ],
+        "upper": "OPEN"
+      },
+      "id": "unknown_clear_last_owner",
+      "premiseOrTapeChange": "retained external A/B/no deleter/no reentry response premise no longer established at clear",
+      "reason": "Call-entry may be recorded if independently reached, not normal clear write/return. noexcept does not prove terminates/normal completion",
+      "referenceStateIndices": [
+        "25"
+      ]
+    },
+    {
+      "authority": "HYPOTHETICAL_UNQUALIFIED_LIBRARY_RESPONSE",
+      "expected": {
+        "fullMethodClock": null,
+        "knownLocalPrefixIfLoadQualified": [
+          "READ(load=1)",
+          "guard false"
+        ],
+        "orderedVectorFrameNotProved": true,
+        "result": null,
+        "upper": "OPEN"
+      },
+      "id": "unknown_empty_false_branch",
+      "premiseOrTapeChange": "nonzero so no clear, but empty caller response/frame unqualified",
+      "reason": "Not syntactically writing vector in else is not proof unknown external empty response is read-only/no interference",
+      "referenceStateIndices": [
+        "59"
+      ]
+    },
+    {
+      "authority": "HYPOTHETICAL_UPPER_FOOTPRINT_ASSUMPTION_NOT_WAVE_SOURCE_FACT",
+      "expected": {
+        "V": "UNKNOWN_TYPED_VALUE_OR_OPEN_IF_OUTSIDE_CARRIER",
+        "actualLowerNew": [],
+        "conditionalUpperRelation": "HAVOC_V_PRESERVE_QUALIFIED_COMPLEMENT",
+        "fullMethodClock": null,
+        "normalCompletionProved": false,
+        "preservedFields": [
+          "readers",
+          "current",
+          "callback",
+          "slots",
+          "fuel"
+        ]
+      },
+      "id": "independent_bounded_unknown_footprint",
+      "premiseOrTapeChange": "hypothetical opaque primitive after a qualified prefix; independent complete may-write upper only V; owner/epoch and all complement identity/frame proved but termination unknown",
+      "reason": "Frame may prove conditional endpoint complement but not precise V, effects or completion. Without complete carrier response coverage still OPEN",
+      "referenceStateIndices": [
+        "25"
+      ]
+    },
+    {
+      "authority": "HYPOTHETICAL_UNQUALIFIED_ALIAS_EFFECTS",
+      "expected": {
+        "actualLowerNew": [],
+        "fullMethodClock": null,
+        "qualifiedComplementFrame": [],
+        "unknownPotentialWritesAndLifetimes": "ALL_RELEVANT_REACHABLE_RESOURCES",
+        "upper": "OPEN"
+      },
+      "id": "unbounded_unknown_alias_footprint",
+      "premiseOrTapeChange": "opaque call/cleanup with hidden ownership or reentry not bounded",
+      "reason": "Lexical field absence is not complete may-write; never use small guessed havoc or old closed252 values",
+      "referenceStateIndices": [
+        "59"
+      ]
+    },
+    {
+      "authority": "HYPOTHETICAL_UNQUALIFIED_CLEANUP",
+      "expected": {
+        "actualLowerNew": [],
+        "completeMethodOrWrapperExit": null,
+        "conditionalReturnExpressionValue": true,
+        "knownCompletedExpressionPrefixOnly": true,
+        "targetClock": null,
+        "upper": "OPEN"
+      },
+      "id": "unknown_cleanup_after_return_expression",
+      "premiseOrTapeChange": "known ordered clear/empty value, but return or enclosing scope cleanup/dtor normal response not qualified",
+      "reason": "Return expression computed is not RETURN_TO_CALLER boundary if relevant cleanup response unknown; preserve earlier prefix",
+      "referenceStateIndices": [
+        "25"
+      ]
+    },
+    {
+      "authority": "HYPOTHETICAL_PARTIAL_CALLER_AUTHORITY",
+      "expected": {
+        "conditionalRmwNew": 0,
+        "conditionalRmwOld": 1,
+        "pairComposition": "NOT_QUALIFIED",
+        "releaseMethodClock": null,
+        "slotAbsentAtCompletion": null
+      },
+      "id": "dtor_body_not_slot_completion",
+      "premiseOrTapeChange": "typed destructor RMW proven only in its conditional reached-body scope, optional reset caller completion not qualified",
+      "reason": "Cannot convert body microstep into complete optional reset/slot lifetime boundary",
+      "referenceStateIndices": [
+        "25"
+      ]
+    },
+    {
+      "authority": "HYPOTHETICAL_MODULAR_RULE_NOT_ADMITTED_CALL",
+      "expected": {
+        "actualClock": null,
+        "naturalNonnegativeUnwrappedTransfer": false,
+        "oldOriginalResponse": "OPEN",
+        "originalOffer": false,
+        "wrapModulo2Pow32": 4294967295
+      },
+      "id": "raw_absent_slot_underflow",
+      "premiseOrTapeChange": "raw uint32 fetch_sub at n=0 hypothetical, not admitted live token",
+      "reason": "No wrap n−1 only under engaged slot/positive count/no interference; do not forge source reject",
+      "referenceStateIndices": [
+        "0"
+      ]
+    },
+    {
+      "authority": "OLD_CONDITIONAL_DIAGONAL_WITNESSES_NOT_ACTUAL_INTERFERENCE",
+      "expected": {
+        "actualQualifiedWithinEachOrderedEqual": true,
+        "expected": "REJECT_UNQUALIFIED_CROSS_CONTEXT_LOWER",
+        "lengthsEqual": true,
+        "setsEqual": true,
+        "spuriousCrossOrderedEqual": false
+      },
+      "id": "equal_endpoints_cross_order_marginals",
+      "premiseOrTapeChange": "same n,b,offer,slot and membership set/length, cross before of148 with final of152",
+      "reason": "Preserve exact full ordered sequence per paired context and identity; products of marginals invent BAD",
+      "referenceStateIndices": [
+        "148",
+        "152"
+      ]
+    },
+    {
+      "authority": "OLD_QUALIFIED_CONDITIONAL_PAIR_POINTS",
+      "expected": {
+        "expected": "DO_NOT_QUOTIENT_FOR_EVENT_MONITOR",
+        "orderedClearCount": [
+          1,
+          0
+        ],
+        "sameRetiredEndpoint": true,
+        "sameReturn": true
+      },
+      "id": "event_count_not_endpoint",
+      "premiseOrTapeChange": "both qualified pair final V empty and return true, zero vs nonzero collect",
+      "reason": "V-only projection is exact for some goals but insufficient for event count",
+      "referenceStateIndices": [
+        "1",
+        "6"
+      ]
+    },
+    {
+      "authority": "ACTUAL_OLD_SOURCE_FRONTIER_NOT_NEW_DERIVATION",
+      "expected": {
+        "expected": "REJECT_SYNTAX_ONLY_EFFECT_ORDER",
+        "oldResponse": "OPEN",
+        "qualifiedSemanticRows": 0,
+        "requiredDependency": "qualify current_.get() result before store invocation; evaluate move argument, independently qualify callee transfer",
+        "syntaxSites": 12
+      },
+      "id": "publish_census_not_evaluation",
+      "premiseOrTapeChange": "use preorder site8 store as effect before child site9 get, or treat std::move site5 as completed ownership transfer",
+      "reason": "Nested operand evaluation cannot be inferred as preorder effect; outer false still calls collect and may have cleanup",
+      "referenceStateIndices": []
+    }
+  ],
+  "witnesses": {
+    "0": {
+      "Rminus": [],
+      "Rplus": {
+        "carrierClosed": false,
+        "kind": "OPEN"
+      },
+      "before": {
+        "callback": "N",
+        "current": "N",
+        "fuel": 3,
+        "readers": 0,
+        "retired": [],
+        "slots": [
+          "X",
+          "X"
+        ]
+      },
+      "clock": null,
+      "pointRef": "7c7a3908e12b3f996e10b0178500caaf5b355fa1e318b4df33baf5ee27da5c4e",
+      "stateRef": "4bf97c985ae7eb58b3768c30e0d0b76a4578d2b5b041a3e6574a9bb34ad6e4d1",
+      "status": "OPEN_OUTSIDE_DECLARED_FIXTURE_ACTION_DOMAIN"
+    },
+    "1": {
+      "before": {
+        "callback": "N",
+        "current": "N",
+        "fuel": 3,
+        "readers": 1,
+        "retired": [],
+        "slots": [
+          "N",
+          "X"
+        ]
+      },
+      "beforeStateRef": "6232c0e11561d86dbfbd72f6174c9a4214d3050db5cc71f03e2cea0d29b8bb62",
+      "clearExpressionCount": 1,
+      "collectRelationRef": "57f96723f1d53cfd06ae40c28b1e1f20716f6fab643c4dcea4b03f2be60b1dde",
+      "final": {
+        "callback": "N",
+        "current": "N",
+        "fuel": 3,
+        "readers": 0,
+        "retired": [],
+        "slots": [
+          "X",
+          "X"
+        ]
+      },
+      "finalStateRef": "4bf97c985ae7eb58b3768c30e0d0b76a4578d2b5b041a3e6574a9bb34ad6e4d1",
+      "jointRelationRef": "92109ec179e0cc892619b5cb537a2343c72ab88169a96a2860e1457cb5b3e489",
+      "middle": {
+        "callback": "N",
+        "current": "N",
+        "fuel": 3,
+        "readers": 0,
+        "retired": [],
+        "slots": [
+          "X",
+          "X"
+        ]
+      },
+      "middleStateRef": "4bf97c985ae7eb58b3768c30e0d0b76a4578d2b5b041a3e6574a9bb34ad6e4d1",
+      "orderedCollectJournal": [
+        {
+          "anchor": "e65a4f6b14e19a9a33ac911e8b04fef7c23c35d1ebecd545b45282d7b364b5ef",
+          "kind": "READ",
+          "locationRef": "3bccc1ecdbd39d805a3a9cdd1b3d2c0ac77034522505a11258212e17a54894c2",
+          "observed": 0,
+          "operation": "atomic load",
+          "order": "SeqCst"
+        },
+        {
+          "after": [],
+          "anchor": "6e7de2a963e1c38a1d0359e1d912e3e4463b8d165e5fd92b15972ae587dd0de0",
+          "before": [],
+          "kind": "WRITE",
+          "locationRef": "cb48dda8388fafa8529fdb39ea3f2eb196e3cd2fd684dea1910ac09e2b609956",
+          "operation": "vector clear",
+          "order": "serial source order"
+        },
+        {
+          "anchor": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "kind": "READ",
+          "locationRef": "cb48dda8388fafa8529fdb39ea3f2eb196e3cd2fd684dea1910ac09e2b609956",
+          "observedNonempty": false,
+          "operation": "vector empty",
+          "order": "serial source order"
+        },
+        {
+          "anchor": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "kind": "EXIT",
+          "value": true
+        }
+      ],
+      "pointRef": "4d09d7f76acd6fddaa6402b6968283da4568f455e0a3dc7dcec5f8dd493cd6ba",
+      "releaseRelationRef": "3ac211869a71c763aa3002e7859142afabb67413b90633824bd8ff4dcf05e284",
+      "return": true
+    },
+    "148": {
+      "before": {
+        "callback": "A",
+        "current": "A",
+        "fuel": 0,
+        "readers": 2,
+        "retired": [
+          "A",
+          "B"
+        ],
+        "slots": [
+          "N",
+          "N"
+        ]
+      },
+      "beforeStateRef": "88d36f7836faa2d8fd270a15ebc8c4a949129487ce6dfa6f6c9d7c75b38ebee2",
+      "clearExpressionCount": 0,
+      "collectRelationRef": "c906cf2f219a2d5579c3b8091ce9fa798bd8cdc1b91fe0c16cab32e5e7e20d0b",
+      "final": {
+        "callback": "A",
+        "current": "A",
+        "fuel": 0,
+        "readers": 1,
+        "retired": [
+          "A",
+          "B"
+        ],
+        "slots": [
+          "X",
+          "N"
+        ]
+      },
+      "finalStateRef": "55a08c687679c2453c49ea1d4bba0678d73061d53cf939c8dd17e9e25a3fbefa",
+      "jointRelationRef": "5356410c811f1fe078a549b56526eb486ec679a9735632eda6894ebfaafb80f7",
+      "middle": {
+        "callback": "A",
+        "current": "A",
+        "fuel": 0,
+        "readers": 1,
+        "retired": [
+          "A",
+          "B"
+        ],
+        "slots": [
+          "X",
+          "N"
+        ]
+      },
+      "middleStateRef": "55a08c687679c2453c49ea1d4bba0678d73061d53cf939c8dd17e9e25a3fbefa",
+      "orderedCollectJournal": [
+        {
+          "anchor": "e65a4f6b14e19a9a33ac911e8b04fef7c23c35d1ebecd545b45282d7b364b5ef",
+          "kind": "READ",
+          "locationRef": "3bccc1ecdbd39d805a3a9cdd1b3d2c0ac77034522505a11258212e17a54894c2",
+          "observed": 1,
+          "operation": "atomic load",
+          "order": "SeqCst"
+        },
+        {
+          "anchor": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "kind": "READ",
+          "locationRef": "cb48dda8388fafa8529fdb39ea3f2eb196e3cd2fd684dea1910ac09e2b609956",
+          "observedNonempty": true,
+          "operation": "vector empty",
+          "order": "serial source order"
+        },
+        {
+          "anchor": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "kind": "EXIT",
+          "value": false
+        }
+      ],
+      "pointRef": "5f1f8d8a5a560c0fbb58d7b939a091f9f8c6c2dffd227a243ffe7b758ceab9f7",
+      "releaseRelationRef": "bff6b9845447f5ff4e11897982ad81c05e0d3ed72213482d8ae2e3b7032ac78d",
+      "return": false
+    },
+    "152": {
+      "before": {
+        "callback": "B",
+        "current": "B",
+        "fuel": 0,
+        "readers": 2,
+        "retired": [
+          "B",
+          "A"
+        ],
+        "slots": [
+          "N",
+          "N"
+        ]
+      },
+      "beforeStateRef": "55fa4db85b11b9787bcce5ae6edbe39af5b0f526274226932f39f8d0cf502ab8",
+      "clearExpressionCount": 0,
+      "collectRelationRef": "c8117a2e3922e2fe65f13955b6fb56d81c67f5a5c2f8a618954d0a4adb9a40dd",
+      "final": {
+        "callback": "B",
+        "current": "B",
+        "fuel": 0,
+        "readers": 1,
+        "retired": [
+          "B",
+          "A"
+        ],
+        "slots": [
+          "X",
+          "N"
+        ]
+      },
+      "finalStateRef": "43b00d6298f7d0af9324f22b43b9556fa7708b5f36a5b67f4549b0b9cac32f8a",
+      "jointRelationRef": "e5c5023066d4842fa8a0264f84b03c8add912c441381b15f525808ede982adad",
+      "middle": {
+        "callback": "B",
+        "current": "B",
+        "fuel": 0,
+        "readers": 1,
+        "retired": [
+          "B",
+          "A"
+        ],
+        "slots": [
+          "X",
+          "N"
+        ]
+      },
+      "middleStateRef": "43b00d6298f7d0af9324f22b43b9556fa7708b5f36a5b67f4549b0b9cac32f8a",
+      "orderedCollectJournal": [
+        {
+          "anchor": "e65a4f6b14e19a9a33ac911e8b04fef7c23c35d1ebecd545b45282d7b364b5ef",
+          "kind": "READ",
+          "locationRef": "3bccc1ecdbd39d805a3a9cdd1b3d2c0ac77034522505a11258212e17a54894c2",
+          "observed": 1,
+          "operation": "atomic load",
+          "order": "SeqCst"
+        },
+        {
+          "anchor": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "kind": "READ",
+          "locationRef": "cb48dda8388fafa8529fdb39ea3f2eb196e3cd2fd684dea1910ac09e2b609956",
+          "observedNonempty": true,
+          "operation": "vector empty",
+          "order": "serial source order"
+        },
+        {
+          "anchor": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "kind": "EXIT",
+          "value": false
+        }
+      ],
+      "pointRef": "8dfbb39dd0def1d22b75c7dec8734d710b58eed89e645f13df122c675b3c8f45",
+      "releaseRelationRef": "75a17c80d8fcaef173ddbfeaa31da683eaceefb9078eac8d436a61575628f131",
+      "return": false
+    },
+    "25": {
+      "before": {
+        "callback": "B",
+        "current": "B",
+        "fuel": 1,
+        "readers": 1,
+        "retired": [
+          "A"
+        ],
+        "slots": [
+          "N",
+          "X"
+        ]
+      },
+      "beforeStateRef": "0475e8f833ddd10b4b921b513402b472fddc3b9cf0d5efeaa0485a9e11fa2961",
+      "clearExpressionCount": 1,
+      "collectRelationRef": "3212fe145a1cc9b858c5d2a25e15fbfd40bee5dae9fe4c0c459b42f9d9e990af",
+      "final": {
+        "callback": "B",
+        "current": "B",
+        "fuel": 1,
+        "readers": 0,
+        "retired": [],
+        "slots": [
+          "X",
+          "X"
+        ]
+      },
+      "finalStateRef": "0ff51b8b4437580d263b1219ba131fcfb231dfc589ce5e86baeff098829e201f",
+      "jointRelationRef": "6728b18d3f3e405adaba5261fc064d0ecf1bbe2845be4c69c9f0dfe004cb0c88",
+      "middle": {
+        "callback": "B",
+        "current": "B",
+        "fuel": 1,
+        "readers": 0,
+        "retired": [
+          "A"
+        ],
+        "slots": [
+          "X",
+          "X"
+        ]
+      },
+      "middleStateRef": "cfd01d694772494bed569dbc71f8016bee9ae591a161845d14e0213c5fec295a",
+      "orderedCollectJournal": [
+        {
+          "anchor": "e65a4f6b14e19a9a33ac911e8b04fef7c23c35d1ebecd545b45282d7b364b5ef",
+          "kind": "READ",
+          "locationRef": "3bccc1ecdbd39d805a3a9cdd1b3d2c0ac77034522505a11258212e17a54894c2",
+          "observed": 0,
+          "operation": "atomic load",
+          "order": "SeqCst"
+        },
+        {
+          "after": [],
+          "anchor": "6e7de2a963e1c38a1d0359e1d912e3e4463b8d165e5fd92b15972ae587dd0de0",
+          "before": [
+            "A"
+          ],
+          "kind": "WRITE",
+          "locationRef": "cb48dda8388fafa8529fdb39ea3f2eb196e3cd2fd684dea1910ac09e2b609956",
+          "operation": "vector clear",
+          "order": "serial source order"
+        },
+        {
+          "anchor": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "kind": "READ",
+          "locationRef": "cb48dda8388fafa8529fdb39ea3f2eb196e3cd2fd684dea1910ac09e2b609956",
+          "observedNonempty": false,
+          "operation": "vector empty",
+          "order": "serial source order"
+        },
+        {
+          "anchor": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "kind": "EXIT",
+          "value": true
+        }
+      ],
+      "pointRef": "20881f12e3636e01b5eaf3c0041158a383e29741450f678aa564b7507695895f",
+      "releaseRelationRef": "6b21431ee600268e136c3c9a554f04705ac31e0dcc123483039b45c1c96ba394",
+      "return": true
+    },
+    "34": {
+      "Rminus": [],
+      "Rplus": {
+        "carrierClosed": false,
+        "kind": "OPEN"
+      },
+      "before": {
+        "callback": "B",
+        "current": "B",
+        "fuel": 1,
+        "readers": 1,
+        "retired": [
+          "A"
+        ],
+        "slots": [
+          "X",
+          "N"
+        ]
+      },
+      "clock": null,
+      "pointRef": "94871317fe9c5129c6440a3307569505cb36a96d5d35cd44a994d2b910a7a2a2",
+      "stateRef": "322e30588beb5e2ef730d5054ce27253760abb5f2041631355879e4634603fed",
+      "status": "OPEN_OUTSIDE_DECLARED_FIXTURE_ACTION_DOMAIN"
+    },
+    "59": {
+      "before": {
+        "callback": "B",
+        "current": "B",
+        "fuel": 1,
+        "readers": 2,
+        "retired": [
+          "A"
+        ],
+        "slots": [
+          "N",
+          "N"
+        ]
+      },
+      "beforeStateRef": "aa979986ba5876fa25678497a0f6c261cc4abc9e783fc976be97940e873930ef",
+      "clearExpressionCount": 0,
+      "collectRelationRef": "304c9b4326453404383a1bd16ac79d6942fcc2882f9d3e1163907d1c14e1fc92",
+      "final": {
+        "callback": "B",
+        "current": "B",
+        "fuel": 1,
+        "readers": 1,
+        "retired": [
+          "A"
+        ],
+        "slots": [
+          "X",
+          "N"
+        ]
+      },
+      "finalStateRef": "322e30588beb5e2ef730d5054ce27253760abb5f2041631355879e4634603fed",
+      "jointRelationRef": "99b30295bf7f2085e7141eb238e2b669e61d8bf0fb8ba90d99ad16678f0c9983",
+      "middle": {
+        "callback": "B",
+        "current": "B",
+        "fuel": 1,
+        "readers": 1,
+        "retired": [
+          "A"
+        ],
+        "slots": [
+          "X",
+          "N"
+        ]
+      },
+      "middleStateRef": "322e30588beb5e2ef730d5054ce27253760abb5f2041631355879e4634603fed",
+      "orderedCollectJournal": [
+        {
+          "anchor": "e65a4f6b14e19a9a33ac911e8b04fef7c23c35d1ebecd545b45282d7b364b5ef",
+          "kind": "READ",
+          "locationRef": "3bccc1ecdbd39d805a3a9cdd1b3d2c0ac77034522505a11258212e17a54894c2",
+          "observed": 1,
+          "operation": "atomic load",
+          "order": "SeqCst"
+        },
+        {
+          "anchor": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "kind": "READ",
+          "locationRef": "cb48dda8388fafa8529fdb39ea3f2eb196e3cd2fd684dea1910ac09e2b609956",
+          "observedNonempty": true,
+          "operation": "vector empty",
+          "order": "serial source order"
+        },
+        {
+          "anchor": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "kind": "EXIT",
+          "value": false
+        }
+      ],
+      "pointRef": "68e7fa12bf4cc0dfd2c20bda4c0511343b7096e80b1e4756f5aa6028f8824c4d",
+      "releaseRelationRef": "401801774fa54a1892d1851a681efeb76c989efd76effe2a12f7d032831be1fd",
+      "return": false
+    },
+    "6": {
+      "before": {
+        "callback": "N",
+        "current": "N",
+        "fuel": 3,
+        "readers": 2,
+        "retired": [],
+        "slots": [
+          "N",
+          "N"
+        ]
+      },
+      "beforeStateRef": "9cac85374b67a4c520cdf34cdb95e8785f0530643be18285650cee3d4da3912f",
+      "clearExpressionCount": 0,
+      "collectRelationRef": "1a339e60ba4f846078e1023f0cd25becb4668cb905b62804022346991d0e6f7d",
+      "final": {
+        "callback": "N",
+        "current": "N",
+        "fuel": 3,
+        "readers": 1,
+        "retired": [],
+        "slots": [
+          "X",
+          "N"
+        ]
+      },
+      "finalStateRef": "cc5a367cfbad5fe60521aa9974b796e37d44c387b12ac660d3e03549f744cc79",
+      "jointRelationRef": "409197e6e9f7e83e3e9d55c0c68154612f282168471bf87e2d58ec7cc4e531d3",
+      "middle": {
+        "callback": "N",
+        "current": "N",
+        "fuel": 3,
+        "readers": 1,
+        "retired": [],
+        "slots": [
+          "X",
+          "N"
+        ]
+      },
+      "middleStateRef": "cc5a367cfbad5fe60521aa9974b796e37d44c387b12ac660d3e03549f744cc79",
+      "orderedCollectJournal": [
+        {
+          "anchor": "e65a4f6b14e19a9a33ac911e8b04fef7c23c35d1ebecd545b45282d7b364b5ef",
+          "kind": "READ",
+          "locationRef": "3bccc1ecdbd39d805a3a9cdd1b3d2c0ac77034522505a11258212e17a54894c2",
+          "observed": 1,
+          "operation": "atomic load",
+          "order": "SeqCst"
+        },
+        {
+          "anchor": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "kind": "READ",
+          "locationRef": "cb48dda8388fafa8529fdb39ea3f2eb196e3cd2fd684dea1910ac09e2b609956",
+          "observedNonempty": false,
+          "operation": "vector empty",
+          "order": "serial source order"
+        },
+        {
+          "anchor": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "kind": "EXIT",
+          "value": true
+        }
+      ],
+      "pointRef": "41d0741f54cf8f13876b52e703b3379d49897a84daf40e2d7b7b10f360bd7b17",
+      "releaseRelationRef": "24671342545e2040a34763d25c7145ea6afcf308554d7d4ab70adefed778cb95",
+      "return": true
+    },
+    "61": {
+      "before": {
+        "callback": "A",
+        "current": "A",
+        "fuel": 1,
+        "readers": 2,
+        "retired": [
+          "B"
+        ],
+        "slots": [
+          "N",
+          "N"
+        ]
+      },
+      "beforeStateRef": "b31d0fbc4488248d46a3e375a47172f08bdc3b73ce3cfbea1512675385be18cf",
+      "clearExpressionCount": 0,
+      "collectRelationRef": "40818b5373fbfbbb880bd38821c165416e26e72f6f9c1b40d81708d84a0b6c2a",
+      "final": {
+        "callback": "A",
+        "current": "A",
+        "fuel": 1,
+        "readers": 1,
+        "retired": [
+          "B"
+        ],
+        "slots": [
+          "X",
+          "N"
+        ]
+      },
+      "finalStateRef": "a55f10670c579c5db8ffbea9a17354d4a065d2e848a737cea3e5b1620ebe80e4",
+      "jointRelationRef": "1088f6b24c7339cc144b892255b7ab34a34dd1b8564bfe5d225bfbd33429b798",
+      "middle": {
+        "callback": "A",
+        "current": "A",
+        "fuel": 1,
+        "readers": 1,
+        "retired": [
+          "B"
+        ],
+        "slots": [
+          "X",
+          "N"
+        ]
+      },
+      "middleStateRef": "a55f10670c579c5db8ffbea9a17354d4a065d2e848a737cea3e5b1620ebe80e4",
+      "orderedCollectJournal": [
+        {
+          "anchor": "e65a4f6b14e19a9a33ac911e8b04fef7c23c35d1ebecd545b45282d7b364b5ef",
+          "kind": "READ",
+          "locationRef": "3bccc1ecdbd39d805a3a9cdd1b3d2c0ac77034522505a11258212e17a54894c2",
+          "observed": 1,
+          "operation": "atomic load",
+          "order": "SeqCst"
+        },
+        {
+          "anchor": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "kind": "READ",
+          "locationRef": "cb48dda8388fafa8529fdb39ea3f2eb196e3cd2fd684dea1910ac09e2b609956",
+          "observedNonempty": true,
+          "operation": "vector empty",
+          "order": "serial source order"
+        },
+        {
+          "anchor": "44f828a464d95356d45b2ba9cd22cd68b0203685008e803212b58e877c9f7b0a",
+          "kind": "EXIT",
+          "value": false
+        }
+      ],
+      "pointRef": "c3d37ce2f366283045bca22fccb1f5c7e4d9eb94f6cf6f22084a350f6f0ebb21",
+      "releaseRelationRef": "e8044629efe9fad43c1832227e1f767566f77c80aca6bff6ceaa38759516a20a",
+      "return": false
+    }
+  }
+}

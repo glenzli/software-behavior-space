@@ -471,3 +471,8 @@
 
 - [版本化原子资格](src/assessment/wave_goal_projection/joint_atoms.py)复用原已验完整 ordered frame、同一 source/owner/epoch/clock 和完整 paired contexts，独立于前后边际或 b 位，明确 J 在 clear 和 nonclear 域上的精确代数等式；实际未提供动作和后续 OPEN 不代入完成关系。
 - [显式窄联合 owner](src/assessment/wave_goal_projection/joint.py)每次公开复验由原固定来源 checker 一次重新资格，保留 Stage76 原证及 FULL/WEIGHTED 边界。仅对达域 nonclear 精确成员原子按同一 before stateRef 定向检查，保持 slot/pointRef 扇出；不支持的读明确需细化。见[规则](docs/assessment-wave-joint.md)、[报告](experiments/assessment-wave-joint/REPORT.md)、[专项测试](test/assessment/test_wave_joint_observation.py)。实际运行 UNKNOWN，后续 seam OPEN。
+
+## 已资格化 typed AST 的有序 primitive 符号派生
+
+- [归档来源与派生 owner](src/primitive_effect/wave.mjs)复用原 Wave typed AST 检查和原已验 retained-owner 条件来源、caller contract，不扩大当前 source 或调用者资格。[小型 primitive tape](src/primitive_effect/tape.mjs)按已验有序事件推 symbolic store、SSA guard、完整 projected frame/normal boundary，未知 primitive/response 保持 OPEN。
+- [离线复验](scripts/wave_primitive_effect.mjs)先生成完整符号关系与版本化观察 roles，再核对原352条件 pair/2216有序事件及旧六标量点；原152未 offer、publish、真实运行仍 OPEN/UNKNOWN。各 branch 的表达式支持不等于全局或 source 资格的必要读集合。见[规则](docs/wave-primitive-effect.md)、[报告](experiments/wave-primitive-effect/REPORT.md)、[专项测试](test/wave-primitive-effect.test.mjs)。
