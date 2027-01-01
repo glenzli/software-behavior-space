@@ -1,0 +1,350 @@
+{
+  "scope": "finite declared model only, no application reachability/completeness claim",
+  "one_step": {
+    "certificate": {
+      "features": [
+        "four",
+        "left"
+      ],
+      "cost": 3,
+      "cores": [
+        [
+          "3",
+          "4"
+        ],
+        [
+          "2",
+          "4"
+        ],
+        [
+          "1",
+          "3"
+        ]
+      ],
+      "policy": [
+        {
+          "states": [
+            "1",
+            "2"
+          ],
+          "action": "a"
+        },
+        {
+          "states": [
+            "3"
+          ],
+          "action": "b"
+        },
+        {
+          "states": [
+            "4"
+          ],
+          "action": "c"
+        }
+      ],
+      "rounds": 4
+    },
+    "all_minimal_cores": [
+      [
+        "1",
+        "3"
+      ],
+      [
+        "1",
+        "4"
+      ],
+      [
+        "2",
+        "4"
+      ],
+      [
+        "3",
+        "4"
+      ]
+    ],
+    "direct_feasible_feature_sets": [
+      [
+        3,
+        [
+          "four",
+          "left"
+        ]
+      ],
+      [
+        3,
+        [
+          "four",
+          "right"
+        ]
+      ],
+      [
+        4,
+        [
+          "constant",
+          "four",
+          "left"
+        ]
+      ],
+      [
+        4,
+        [
+          "constant",
+          "four",
+          "right"
+        ]
+      ],
+      [
+        4,
+        [
+          "four",
+          "left",
+          "right"
+        ]
+      ],
+      [
+        5,
+        [
+          "constant",
+          "four",
+          "left",
+          "right"
+        ]
+      ]
+    ],
+    "compared_feature_sets": 16
+  },
+  "belief_game": {
+    "plain": {
+      "certificate": {
+        "verdict": "loses",
+        "start": [
+          "A",
+          "P"
+        ],
+        "trap": [
+          [
+            "A",
+            "P"
+          ],
+          [
+            "C",
+            "Q"
+          ],
+          [
+            "D"
+          ],
+          [
+            "P"
+          ],
+          [
+            "Q"
+          ]
+        ]
+      },
+      "direct_minimum_guaranteed_depth": null,
+      "belief_count": 8,
+      "concrete_translation": {
+        "edge_rows_checked": 18,
+        "micro_paths_checked": 23,
+        "unsafe_witnesses": {
+          "Q:probe": [
+            "delay",
+            "probe",
+            "old_publish"
+          ],
+          "C:retry": [
+            "delay",
+            "retry",
+            "unsafe"
+          ],
+          "P:retry": [
+            "delay",
+            "retry",
+            "old_publish"
+          ],
+          "Q:retry": [
+            "delay",
+            "retry",
+            "unsafe"
+          ]
+        }
+      }
+    },
+    "atomic_fence": {
+      "certificate": {
+        "verdict": "wins",
+        "start": [
+          "A",
+          "P"
+        ],
+        "nodes": [
+          {
+            "belief": [
+              "A",
+              "P"
+            ],
+            "rank": 3,
+            "action": "fence",
+            "successors": {
+              "present": [
+                "C"
+              ],
+              "absent": [
+                "A"
+              ]
+            }
+          },
+          {
+            "belief": [
+              "A"
+            ],
+            "rank": 2,
+            "action": "retry",
+            "successors": {
+              "present": [
+                "C"
+              ]
+            }
+          },
+          {
+            "belief": [
+              "C"
+            ],
+            "rank": 1,
+            "action": "confirm",
+            "successors": {
+              "confirmed": [
+                "G"
+              ]
+            }
+          },
+          {
+            "belief": [
+              "G"
+            ],
+            "rank": 0,
+            "terminal": true
+          }
+        ]
+      },
+      "direct_minimum_guaranteed_depth": 3,
+      "belief_count": 8,
+      "concrete_translation": {
+        "edge_rows_checked": 24,
+        "micro_paths_checked": 31,
+        "unsafe_witnesses": {
+          "Q:probe": [
+            "delay",
+            "probe",
+            "old_publish"
+          ],
+          "C:retry": [
+            "delay",
+            "retry",
+            "unsafe"
+          ],
+          "P:retry": [
+            "delay",
+            "retry",
+            "old_publish"
+          ],
+          "Q:retry": [
+            "delay",
+            "retry",
+            "unsafe"
+          ],
+          "Q:fence": [
+            "old_publish",
+            "unsafe"
+          ]
+        }
+      }
+    },
+    "atomic_dedup": {
+      "certificate": {
+        "verdict": "wins",
+        "start": [
+          "A",
+          "P"
+        ],
+        "nodes": [
+          {
+            "belief": [
+              "A",
+              "P"
+            ],
+            "rank": 2,
+            "action": "dedup",
+            "successors": {
+              "present": [
+                "C"
+              ]
+            }
+          },
+          {
+            "belief": [
+              "C"
+            ],
+            "rank": 1,
+            "action": "confirm",
+            "successors": {
+              "confirmed": [
+                "G"
+              ]
+            }
+          },
+          {
+            "belief": [
+              "G"
+            ],
+            "rank": 0,
+            "terminal": true
+          }
+        ]
+      },
+      "direct_minimum_guaranteed_depth": 2,
+      "belief_count": 5,
+      "concrete_translation": {
+        "edge_rows_checked": 18,
+        "micro_paths_checked": 13,
+        "unsafe_witnesses": {}
+      }
+    }
+  },
+  "correlation": {
+    "exact_correct": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "coarse_spurious": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "exact_inverted": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "identical_interface_marginals": true,
+    "forged_join_witnesses_rejected": 2
+  },
+  "negative_certificate_tests": 10,
+  "no_runtime_comparison_claim": true
+}

@@ -1,0 +1,8 @@
+{
+  "format":"sbs.boolean-deny-pattern/1",
+  "params":["raw_ai_denoise_present","raw_ai_denoise_enabled","raw_ai_denoise_bypassed"],
+  "requires":"all exact bool assignments",
+  "deny_when":{"raw_ai_denoise_present":true,"raw_ai_denoise_enabled":true,"raw_ai_denoise_bypassed":false},
+  "otherwise":true,
+  "observe":"return"
+}

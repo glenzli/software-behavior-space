@@ -1,0 +1,1025 @@
+{
+  "artifact_pins": {
+    "obligation-closure/check.mjs": "35469fe02941f8dda767094d34bc7b8405038b72d11635d0fe2da43501ad3026",
+    "obligation-closure/results.json": "4e3caaf2dc596f6fcea54504330e49890d669ef3aedf100bb2406fb5792c4001",
+    "paint-composition/check.mjs": "01cc8c56ba96f3ec57e09388c924c4d7a612c0faa87cb8b15aeea0c17dd19342",
+    "paint-composition/results.json": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37",
+    "stale-prefix-calculus/results.json": "aac5c69f96997a319aa7d15c072709b9ebfa21619f001c88cd00d9db6f69906f",
+    "storybook-causal/evidence.json": "63a061563e7af7ba73a1211d55dc977e4121bea4e666505c0473e946944e6d68",
+    "storybook-effect-contract/results.json": "c40d71575e8a272c0c7a39054c3e4ff16acba272a8f30c8620cb0ccf7d0213bf"
+  },
+  "models": {
+    "paint": {
+      "actions": [
+        {
+          "name": "apply-old",
+          "outcomes": [
+            {
+              "fields": {
+                "events": [
+                  "union",
+                  [
+                    "get",
+                    "prefix"
+                  ],
+                  [
+                    "lit",
+                    "eventset",
+                    [
+                      "requested_commit"
+                    ]
+                  ]
+                ],
+                "postWord": [
+                  "get",
+                  "oldPlan"
+                ],
+                "terminal": [
+                  "lit",
+                  "symbol",
+                  "normal"
+                ]
+              },
+              "when": [
+                "lit",
+                "bool",
+                true
+              ]
+            }
+          ]
+        },
+        {
+          "name": "abort",
+          "outcomes": [
+            {
+              "fields": {
+                "events": [
+                  "get",
+                  "prefix"
+                ],
+                "postWord": [
+                  "get",
+                  "currentWord"
+                ],
+                "terminal": [
+                  "lit",
+                  "symbol",
+                  "rejected"
+                ]
+              },
+              "when": [
+                "lit",
+                "bool",
+                true
+              ]
+            }
+          ]
+        }
+      ],
+      "base_types": {
+        "captureWord": "word",
+        "currentWord": "word",
+        "earlyRefSame": "bool",
+        "foreignCommitted": "bool",
+        "lateRefSame": "bool",
+        "metadataBit": "bool",
+        "oldPlan": "word",
+        "previewCommitted": "bool"
+      },
+      "cut": "after-preview-and-callbacks-before-requested-application",
+      "derived": [
+        {
+          "expr": [
+            "contains",
+            [
+              "get",
+              "currentWord"
+            ],
+            [
+              "lit",
+              "symbol",
+              "a"
+            ]
+          ],
+          "field": "hasA",
+          "type": "bool"
+        },
+        {
+          "expr": [
+            "contains",
+            [
+              "get",
+              "currentWord"
+            ],
+            [
+              "lit",
+              "symbol",
+              "b"
+            ]
+          ],
+          "field": "hasB",
+          "type": "bool"
+        },
+        {
+          "expr": [
+            "len",
+            [
+              "get",
+              "currentWord"
+            ]
+          ],
+          "field": "layerCount",
+          "type": "int"
+        },
+        {
+          "expr": [
+            "members",
+            [
+              "get",
+              "currentWord"
+            ]
+          ],
+          "field": "memberMask",
+          "type": "word"
+        },
+        {
+          "expr": [
+            "moveAbove",
+            [
+              "get",
+              "currentWord"
+            ],
+            [
+              "lit",
+              "symbol",
+              "a"
+            ],
+            [
+              "lit",
+              "symbol",
+              "b"
+            ]
+          ],
+          "field": "freshWord",
+          "type": "maybe_word"
+        },
+        {
+          "expr": [
+            "eq",
+            [
+              "get",
+              "oldPlan"
+            ],
+            [
+              "get",
+              "freshWord"
+            ]
+          ],
+          "field": "compatible",
+          "type": "bool"
+        },
+        {
+          "expr": [
+            "union",
+            [
+              "if",
+              [
+                "get",
+                "previewCommitted"
+              ],
+              [
+                "lit",
+                "eventset",
+                [
+                  "preview_commit"
+                ]
+              ],
+              [
+                "lit",
+                "eventset",
+                []
+              ]
+            ],
+            [
+              "if",
+              [
+                "get",
+                "foreignCommitted"
+              ],
+              [
+                "lit",
+                "eventset",
+                [
+                  "foreign_commit"
+                ]
+              ],
+              [
+                "lit",
+                "eventset",
+                []
+              ]
+            ]
+          ],
+          "field": "prefix",
+          "type": "eventset"
+        }
+      ],
+      "domain_generator": "paint-words-length0to3-from-abcd",
+      "eligible_observations": {
+        "currentWord": 6,
+        "earlyRefSame": 1,
+        "foreignCommitted": 1,
+        "hasA": 1,
+        "hasB": 1,
+        "lateRefSame": 1,
+        "layerCount": 2,
+        "memberMask": 4,
+        "metadataBit": 1,
+        "previewCommitted": 1
+      },
+      "outcome_types": {
+        "events": "eventset",
+        "postWord": "word",
+        "terminal": "symbol"
+      },
+      "premises": [
+        "immutable-logical-capture-and-unchanged-retained-payload",
+        "authentic-prepared-move",
+        "ordinary-unlocked-unique-ID-words",
+        "no-hidden-effects-or-reentry-through-requested-commit",
+        "abort-is-declared-alternative-not-implemented-fix"
+      ],
+      "scope": "declared finite ordinary unique-ID words; not production coverage",
+      "source_revision": "6f740969ae0c6188e6845a9d62995f7890981669"
+    },
+    "storybook": {
+      "actions": [
+        {
+          "name": "continue-keep",
+          "outcomes": [
+            {
+              "fields": {
+                "clearedAssignment": [
+                  "get",
+                  "clearGuard"
+                ],
+                "events": [
+                  "lit",
+                  "eventset",
+                  [
+                    "write_request"
+                  ]
+                ],
+                "predictionClear": [
+                  "lit",
+                  "bool",
+                  false
+                ],
+                "predictionReturn": [
+                  "lit",
+                  "bool",
+                  false
+                ],
+                "returned": [
+                  "get",
+                  "postNativeEqS"
+                ]
+              },
+              "when": [
+                "lit",
+                "bool",
+                true
+              ]
+            }
+          ]
+        },
+        {
+          "name": "continue-clear",
+          "outcomes": [
+            {
+              "fields": {
+                "clearedAssignment": [
+                  "get",
+                  "clearGuard"
+                ],
+                "events": [
+                  "lit",
+                  "eventset",
+                  [
+                    "write_request"
+                  ]
+                ],
+                "predictionClear": [
+                  "lit",
+                  "bool",
+                  true
+                ],
+                "predictionReturn": [
+                  "lit",
+                  "bool",
+                  false
+                ],
+                "returned": [
+                  "get",
+                  "postNativeEqS"
+                ]
+              },
+              "when": [
+                "lit",
+                "bool",
+                true
+              ]
+            }
+          ]
+        },
+        {
+          "name": "return-keep",
+          "outcomes": [
+            {
+              "fields": {
+                "clearedAssignment": [
+                  "get",
+                  "clearGuard"
+                ],
+                "events": [
+                  "lit",
+                  "eventset",
+                  [
+                    "write_request"
+                  ]
+                ],
+                "predictionClear": [
+                  "lit",
+                  "bool",
+                  false
+                ],
+                "predictionReturn": [
+                  "lit",
+                  "bool",
+                  true
+                ],
+                "returned": [
+                  "get",
+                  "postNativeEqS"
+                ]
+              },
+              "when": [
+                "lit",
+                "bool",
+                true
+              ]
+            }
+          ]
+        },
+        {
+          "name": "return-clear",
+          "outcomes": [
+            {
+              "fields": {
+                "clearedAssignment": [
+                  "get",
+                  "clearGuard"
+                ],
+                "events": [
+                  "lit",
+                  "eventset",
+                  [
+                    "write_request"
+                  ]
+                ],
+                "predictionClear": [
+                  "lit",
+                  "bool",
+                  true
+                ],
+                "predictionReturn": [
+                  "lit",
+                  "bool",
+                  true
+                ],
+                "returned": [
+                  "get",
+                  "postNativeEqS"
+                ]
+              },
+              "when": [
+                "lit",
+                "bool",
+                true
+              ]
+            }
+          ]
+        }
+      ],
+      "base_types": {
+        "eqES": "bool",
+        "eqNE": "bool",
+        "eqNS": "bool",
+        "initialKindRaw": "bool",
+        "localEqS": "bool",
+        "metadataBit": "bool"
+      },
+      "cut": "before-nativeState-guard-with-normal-ack-and-falsy-deferred",
+      "derived": [
+        {
+          "expr": [
+            "if",
+            [
+              "get",
+              "eqNE"
+            ],
+            [
+              "lit",
+              "bool",
+              true
+            ],
+            [
+              "get",
+              "eqNS"
+            ]
+          ],
+          "field": "postNativeEqS",
+          "type": "bool"
+        },
+        {
+          "expr": [
+            "and",
+            [
+              "get",
+              "eqNE"
+            ],
+            [
+              "get",
+              "localEqS"
+            ]
+          ],
+          "field": "clearGuard",
+          "type": "bool"
+        },
+        {
+          "expr": [
+            "or",
+            [
+              "get",
+              "eqNE"
+            ],
+            [
+              "get",
+              "eqNS"
+            ]
+          ],
+          "field": "eitherIdentity",
+          "type": "bool"
+        }
+      ],
+      "domain_generator": "storybook-consistent-reference-equality-types",
+      "eligible_observations": {
+        "clearGuard": 1,
+        "eitherIdentity": 1,
+        "eqES": 1,
+        "eqNE": 1,
+        "eqNS": 1,
+        "initialKindRaw": 1,
+        "localEqS": 1,
+        "metadataBit": 1
+      },
+      "outcome_types": {
+        "clearedAssignment": "bool",
+        "events": "eventset",
+        "predictionClear": "bool",
+        "predictionReturn": "bool",
+        "returned": "bool"
+      },
+      "premises": [
+        "await-and-verify-completed-normally",
+        "finally-local-deferred-falsy",
+        "ordinary-sync-data-semantics",
+        "no-unmodeled-reentry"
+      ],
+      "scope": "conditional frozen normal no-deferred continuation equality types; not production coverage",
+      "source_revision": "9e3353d39418f1577248dfe74d986099ebd4e16f"
+    }
+  },
+  "queries": [
+    {
+      "actions": [
+        "apply-old",
+        "abort"
+      ],
+      "admitted_observations": [
+        "earlyRefSame",
+        "lateRefSame",
+        "hasA",
+        "hasB",
+        "layerCount",
+        "memberMask",
+        "currentWord",
+        "previewCommitted",
+        "foreignCommitted",
+        "metadataBit"
+      ],
+      "id": "paint-preserve-and-serve",
+      "initial_observation": [
+        "earlyRefSame"
+      ],
+      "model": "paint",
+      "requirement": [
+        "if",
+        [
+          "get",
+          "compatible"
+        ],
+        [
+          "and",
+          [
+            "eq",
+            [
+              "get",
+              "o.terminal"
+            ],
+            [
+              "lit",
+              "symbol",
+              "normal"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.postWord"
+            ],
+            [
+              "get",
+              "freshWord"
+            ]
+          ],
+          [
+            "contains",
+            [
+              "get",
+              "o.events"
+            ],
+            [
+              "lit",
+              "symbol",
+              "requested_commit"
+            ]
+          ]
+        ],
+        [
+          "and",
+          [
+            "eq",
+            [
+              "get",
+              "o.terminal"
+            ],
+            [
+              "lit",
+              "symbol",
+              "rejected"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.postWord"
+            ],
+            [
+              "get",
+              "currentWord"
+            ]
+          ],
+          [
+            "not",
+            [
+              "contains",
+              [
+                "get",
+                "o.events"
+              ],
+              [
+                "lit",
+                "symbol",
+                "requested_commit"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "actions": [
+        "apply-old",
+        "abort"
+      ],
+      "admitted_observations": [
+        "earlyRefSame",
+        "lateRefSame",
+        "hasA",
+        "hasB",
+        "layerCount",
+        "previewCommitted",
+        "foreignCommitted",
+        "metadataBit"
+      ],
+      "id": "paint-preserve-and-serve-raw",
+      "initial_observation": [
+        "earlyRefSame"
+      ],
+      "model": "paint",
+      "requirement": [
+        "if",
+        [
+          "get",
+          "compatible"
+        ],
+        [
+          "and",
+          [
+            "eq",
+            [
+              "get",
+              "o.terminal"
+            ],
+            [
+              "lit",
+              "symbol",
+              "normal"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.postWord"
+            ],
+            [
+              "get",
+              "freshWord"
+            ]
+          ],
+          [
+            "contains",
+            [
+              "get",
+              "o.events"
+            ],
+            [
+              "lit",
+              "symbol",
+              "requested_commit"
+            ]
+          ]
+        ],
+        [
+          "and",
+          [
+            "eq",
+            [
+              "get",
+              "o.terminal"
+            ],
+            [
+              "lit",
+              "symbol",
+              "rejected"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.postWord"
+            ],
+            [
+              "get",
+              "currentWord"
+            ]
+          ],
+          [
+            "not",
+            [
+              "contains",
+              [
+                "get",
+                "o.events"
+              ],
+              [
+                "lit",
+                "symbol",
+                "requested_commit"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "actions": [
+        "apply-old",
+        "abort"
+      ],
+      "admitted_observations": [
+        "earlyRefSame",
+        "lateRefSame",
+        "hasA",
+        "hasB",
+        "layerCount",
+        "memberMask",
+        "currentWord",
+        "previewCommitted",
+        "foreignCommitted",
+        "metadataBit"
+      ],
+      "id": "paint-atomic-error",
+      "initial_observation": [
+        "earlyRefSame"
+      ],
+      "model": "paint",
+      "requirement": [
+        "and",
+        [
+          "if",
+          [
+            "get",
+            "compatible"
+          ],
+          [
+            "and",
+            [
+              "eq",
+              [
+                "get",
+                "o.terminal"
+              ],
+              [
+                "lit",
+                "symbol",
+                "normal"
+              ]
+            ],
+            [
+              "eq",
+              [
+                "get",
+                "o.postWord"
+              ],
+              [
+                "get",
+                "freshWord"
+              ]
+            ],
+            [
+              "contains",
+              [
+                "get",
+                "o.events"
+              ],
+              [
+                "lit",
+                "symbol",
+                "requested_commit"
+              ]
+            ]
+          ],
+          [
+            "and",
+            [
+              "eq",
+              [
+                "get",
+                "o.terminal"
+              ],
+              [
+                "lit",
+                "symbol",
+                "rejected"
+              ]
+            ],
+            [
+              "eq",
+              [
+                "get",
+                "o.postWord"
+              ],
+              [
+                "get",
+                "currentWord"
+              ]
+            ],
+            [
+              "not",
+              [
+                "contains",
+                [
+                  "get",
+                  "o.events"
+                ],
+                [
+                  "lit",
+                  "symbol",
+                  "requested_commit"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "if",
+          [
+            "eq",
+            [
+              "get",
+              "o.terminal"
+            ],
+            [
+              "lit",
+              "symbol",
+              "rejected"
+            ]
+          ],
+          [
+            "not",
+            [
+              "contains",
+              [
+                "get",
+                "o.events"
+              ],
+              [
+                "lit",
+                "symbol",
+                "preview_commit"
+              ]
+            ]
+          ],
+          [
+            "lit",
+            "bool",
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "actions": [
+        "continue-keep",
+        "return-keep"
+      ],
+      "admitted_observations": [
+        "eqES",
+        "eqNE",
+        "eqNS",
+        "localEqS",
+        "initialKindRaw",
+        "metadataBit"
+      ],
+      "id": "storybook-return-raw",
+      "initial_observation": [
+        "eqNE"
+      ],
+      "model": "storybook",
+      "requirement": [
+        "eq",
+        [
+          "get",
+          "o.returned"
+        ],
+        [
+          "get",
+          "o.predictionReturn"
+        ]
+      ]
+    },
+    {
+      "actions": [
+        "continue-keep",
+        "return-keep"
+      ],
+      "admitted_observations": [
+        "eqES",
+        "eqNE",
+        "eqNS",
+        "localEqS",
+        "initialKindRaw",
+        "metadataBit",
+        "eitherIdentity",
+        "clearGuard"
+      ],
+      "id": "storybook-return-derived",
+      "initial_observation": [
+        "eqNE"
+      ],
+      "model": "storybook",
+      "requirement": [
+        "eq",
+        [
+          "get",
+          "o.returned"
+        ],
+        [
+          "get",
+          "o.predictionReturn"
+        ]
+      ]
+    },
+    {
+      "actions": [
+        "continue-keep",
+        "continue-clear",
+        "return-keep",
+        "return-clear"
+      ],
+      "admitted_observations": [
+        "eqES",
+        "eqNE",
+        "eqNS",
+        "localEqS",
+        "initialKindRaw",
+        "metadataBit"
+      ],
+      "id": "storybook-joint-raw",
+      "initial_observation": [
+        "eqNE"
+      ],
+      "model": "storybook",
+      "requirement": [
+        "and",
+        [
+          "eq",
+          [
+            "get",
+            "o.returned"
+          ],
+          [
+            "get",
+            "o.predictionReturn"
+          ]
+        ],
+        [
+          "eq",
+          [
+            "get",
+            "o.clearedAssignment"
+          ],
+          [
+            "get",
+            "o.predictionClear"
+          ]
+        ]
+      ]
+    },
+    {
+      "actions": [
+        "continue-keep",
+        "continue-clear",
+        "return-keep",
+        "return-clear"
+      ],
+      "admitted_observations": [
+        "eqES",
+        "eqNE",
+        "eqNS",
+        "localEqS",
+        "initialKindRaw",
+        "metadataBit",
+        "eitherIdentity",
+        "clearGuard"
+      ],
+      "id": "storybook-joint-derived",
+      "initial_observation": [
+        "eitherIdentity"
+      ],
+      "model": "storybook",
+      "requirement": [
+        "and",
+        [
+          "eq",
+          [
+            "get",
+            "o.returned"
+          ],
+          [
+            "get",
+            "o.predictionReturn"
+          ]
+        ],
+        [
+          "eq",
+          [
+            "get",
+            "o.clearedAssignment"
+          ],
+          [
+            "get",
+            "o.predictionClear"
+          ]
+        ]
+      ]
+    }
+  ],
+  "schema": "sbs-finite-residual-refinement-v1"
+}

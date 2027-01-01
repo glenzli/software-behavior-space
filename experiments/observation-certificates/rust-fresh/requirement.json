@@ -1,0 +1,9 @@
+{
+  "format":"sbs-owned-record-action/1",
+  "record":"RawFoundationDenoise",
+  "fields":{"present":"bool","bypassed":"bool","enabled":"bool","model":["RawNindPublicBayerRelease5_6_0"],"amount_percent":"u8"},
+  "action":{"present":"bool"},
+  "post":{"present":["action","present"],"bypassed":["and",["action","present"],["pre","bypassed"]],"enabled":["and",["action","present"],["pre","enabled"]],"model":["pre","model"],"amount_percent":["pre","amount_percent"]},
+  "effects":[],
+  "domain":"all structural values of projected record and action, not only valid/deserializable Recipes"
+}

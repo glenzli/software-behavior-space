@@ -1,0 +1,938 @@
+{
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "file": "apps/desktop/src/edit_preview_contract.hpp",
+  "fixed_live_source_changed": true,
+  "isolated_source_unchanged": true,
+  "limitations": "exact isolated source fragment only, no full TU preprocessing or app runtime; compiler syntax/constexpr only; declared bool parameter domain",
+  "negative_controls": {
+    "bitwise": "unsupported cast",
+    "compiler_rejects_wrong_truth_table": "Clang isolated syntax/constant evaluation rejected source",
+    "forged_ir": "stale/forged certificate or changed source/IR/contract",
+    "integer_cast": "non-bool conversion/operator",
+    "multiple_statements": "not single side-effect-free return",
+    "recursive_call": "unsupported AST node CallExpr",
+    "stale_fixed_as_live": "stale/forged certificate or changed source/IR/contract",
+    "stale_original_after_mutation": "stale/forged certificate or changed source/IR/contract",
+    "unsupported_contract": "unsupported contract schema"
+  },
+  "variants": {
+    "demorgan": {
+      "ast_certificate": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "kind": "DeclRefExpr",
+                            "name": "raw_ai_denoise_present",
+                            "span": [
+                              204,
+                              226
+                            ],
+                            "type": "const bool"
+                          }
+                        ],
+                        "kind": "ImplicitCastExpr",
+                        "span": [
+                          204,
+                          226
+                        ],
+                        "type": "bool"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "kind": "DeclRefExpr",
+                            "name": "raw_ai_denoise_enabled",
+                            "span": [
+                              230,
+                              252
+                            ],
+                            "type": "const bool"
+                          }
+                        ],
+                        "kind": "ImplicitCastExpr",
+                        "span": [
+                          230,
+                          252
+                        ],
+                        "type": "bool"
+                      }
+                    ],
+                    "kind": "BinaryOperator",
+                    "opcode": "&&",
+                    "span": [
+                      204,
+                      252
+                    ],
+                    "type": "bool"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "kind": "DeclRefExpr",
+                            "name": "raw_ai_denoise_bypassed",
+                            "span": [
+                              257,
+                              280
+                            ],
+                            "type": "const bool"
+                          }
+                        ],
+                        "kind": "ImplicitCastExpr",
+                        "span": [
+                          257,
+                          280
+                        ],
+                        "type": "bool"
+                      }
+                    ],
+                    "kind": "UnaryOperator",
+                    "opcode": "!",
+                    "span": [
+                      256,
+                      280
+                    ],
+                    "type": "bool"
+                  }
+                ],
+                "kind": "BinaryOperator",
+                "opcode": "&&",
+                "span": [
+                  204,
+                  280
+                ],
+                "type": "bool"
+              }
+            ],
+            "kind": "ParenExpr",
+            "span": [
+              203,
+              281
+            ],
+            "type": "bool"
+          }
+        ],
+        "kind": "UnaryOperator",
+        "opcode": "!",
+        "span": [
+          202,
+          281
+        ],
+        "type": "bool"
+      },
+      "ast_certificate_sha256": "db4ccaf57f1fc48f8c0c86626da9b85a35325568664852179e64787dd53b4b37",
+      "contract_sha256": "29fd8f40f5473c8798fe502c580bbdbc0400da5908063572556e0efa71c0dd11",
+      "ir": {
+        "effects": [],
+        "expr": [
+          "not",
+          [
+            "and",
+            [
+              "and",
+              [
+                "var",
+                "raw_ai_denoise_present"
+              ],
+              [
+                "var",
+                "raw_ai_denoise_enabled"
+              ]
+            ],
+            [
+              "not",
+              [
+                "var",
+                "raw_ai_denoise_bypassed"
+              ]
+            ]
+          ]
+        ],
+        "params": {
+          "raw_ai_denoise_bypassed": "bool",
+          "raw_ai_denoise_enabled": "bool",
+          "raw_ai_denoise_present": "bool"
+        },
+        "result": "bool"
+      },
+      "ir_sha256": "120382f946021bdc1b9786fe89333f2adf3c73a130dab1cbf607d89bed520b64",
+      "result": {
+        "compiler_constexpr_rows": 8,
+        "counterexample": null,
+        "coverage": 8,
+        "paired_classes": {
+          "00": 1,
+          "11": 7
+        },
+        "relation": [
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": true
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": true
+            }
+          },
+          {
+            "actual": false,
+            "allowed": false,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": true
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": true
+            }
+          }
+        ],
+        "verdict": "PROVED"
+      },
+      "source_identity": {
+        "edit": "demorgan",
+        "facet": "controlled private edit",
+        "parent_source_sha256": "00e0aa090daa0996e3f12364ab84829cd1ffc56f1a522a54d95afac8e3c0221a"
+      },
+      "source_sha256": "abd8ac1973075646cee7267ee0ff9c93ef1bec9575e95b9e690677bd06124292"
+    },
+    "drop_bypass": {
+      "ast_certificate": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "kind": "DeclRefExpr",
+                    "name": "raw_ai_denoise_present",
+                    "span": [
+                      203,
+                      225
+                    ],
+                    "type": "const bool"
+                  }
+                ],
+                "kind": "ImplicitCastExpr",
+                "span": [
+                  203,
+                  225
+                ],
+                "type": "bool"
+              }
+            ],
+            "kind": "UnaryOperator",
+            "opcode": "!",
+            "span": [
+              202,
+              225
+            ],
+            "type": "bool"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "kind": "DeclRefExpr",
+                    "name": "raw_ai_denoise_enabled",
+                    "span": [
+                      230,
+                      252
+                    ],
+                    "type": "const bool"
+                  }
+                ],
+                "kind": "ImplicitCastExpr",
+                "span": [
+                  230,
+                  252
+                ],
+                "type": "bool"
+              }
+            ],
+            "kind": "UnaryOperator",
+            "opcode": "!",
+            "span": [
+              229,
+              252
+            ],
+            "type": "bool"
+          }
+        ],
+        "kind": "BinaryOperator",
+        "opcode": "||",
+        "span": [
+          202,
+          252
+        ],
+        "type": "bool"
+      },
+      "ast_certificate_sha256": "09ea73970a4e387ae6c0e7d02c31108c7f33eac41a994e6ab049485c050f6f98",
+      "contract_sha256": "29fd8f40f5473c8798fe502c580bbdbc0400da5908063572556e0efa71c0dd11",
+      "ir": {
+        "effects": [],
+        "expr": [
+          "or",
+          [
+            "not",
+            [
+              "var",
+              "raw_ai_denoise_present"
+            ]
+          ],
+          [
+            "not",
+            [
+              "var",
+              "raw_ai_denoise_enabled"
+            ]
+          ]
+        ],
+        "params": {
+          "raw_ai_denoise_bypassed": "bool",
+          "raw_ai_denoise_enabled": "bool",
+          "raw_ai_denoise_present": "bool"
+        },
+        "result": "bool"
+      },
+      "ir_sha256": "42800071cb2c57ef50d4cd8c61522137ff3f7bcad53ec355a5be581a8dab1263",
+      "result": {
+        "compiler_constexpr_rows": 8,
+        "counterexample": {
+          "actual": false,
+          "allowed": true,
+          "input": {
+            "raw_ai_denoise_bypassed": true,
+            "raw_ai_denoise_enabled": true,
+            "raw_ai_denoise_present": true
+          }
+        },
+        "coverage": 8,
+        "paired_classes": {
+          "00": 1,
+          "01": 1,
+          "11": 6
+        },
+        "relation": [
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": true
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": true
+            }
+          },
+          {
+            "actual": false,
+            "allowed": false,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": true
+            }
+          },
+          {
+            "actual": false,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": true
+            }
+          }
+        ],
+        "verdict": "REFUTED"
+      },
+      "source_identity": {
+        "edit": "drop_bypass",
+        "facet": "controlled private edit",
+        "parent_source_sha256": "00e0aa090daa0996e3f12364ab84829cd1ffc56f1a522a54d95afac8e3c0221a"
+      },
+      "source_sha256": "a6f60c0496a6cf77e81c761a1984f359a7636c71c21dd911f76d99565a1ec73b"
+    },
+    "fresh_live": {
+      "ast_certificate": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "kind": "DeclRefExpr",
+                        "name": "raw_ai_denoise_present",
+                        "span": [
+                          203,
+                          225
+                        ],
+                        "type": "const bool"
+                      }
+                    ],
+                    "kind": "ImplicitCastExpr",
+                    "span": [
+                      203,
+                      225
+                    ],
+                    "type": "bool"
+                  }
+                ],
+                "kind": "UnaryOperator",
+                "opcode": "!",
+                "span": [
+                  202,
+                  225
+                ],
+                "type": "bool"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "kind": "DeclRefExpr",
+                        "name": "raw_ai_denoise_enabled",
+                        "span": [
+                          230,
+                          252
+                        ],
+                        "type": "const bool"
+                      }
+                    ],
+                    "kind": "ImplicitCastExpr",
+                    "span": [
+                      230,
+                      252
+                    ],
+                    "type": "bool"
+                  }
+                ],
+                "kind": "UnaryOperator",
+                "opcode": "!",
+                "span": [
+                  229,
+                  252
+                ],
+                "type": "bool"
+              }
+            ],
+            "kind": "BinaryOperator",
+            "opcode": "||",
+            "span": [
+              202,
+              252
+            ],
+            "type": "bool"
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "kind": "DeclRefExpr",
+                "name": "raw_ai_denoise_bypassed",
+                "span": [
+                  256,
+                  279
+                ],
+                "type": "const bool"
+              }
+            ],
+            "kind": "ImplicitCastExpr",
+            "span": [
+              256,
+              279
+            ],
+            "type": "bool"
+          }
+        ],
+        "kind": "BinaryOperator",
+        "opcode": "||",
+        "span": [
+          202,
+          279
+        ],
+        "type": "bool"
+      },
+      "ast_certificate_sha256": "4d513ae84758686ee8d75805ce5a6971c328a671f9aede439c7f15219474a049",
+      "contract_sha256": "29fd8f40f5473c8798fe502c580bbdbc0400da5908063572556e0efa71c0dd11",
+      "ir": {
+        "effects": [],
+        "expr": [
+          "or",
+          [
+            "or",
+            [
+              "not",
+              [
+                "var",
+                "raw_ai_denoise_present"
+              ]
+            ],
+            [
+              "not",
+              [
+                "var",
+                "raw_ai_denoise_enabled"
+              ]
+            ]
+          ],
+          [
+            "var",
+            "raw_ai_denoise_bypassed"
+          ]
+        ],
+        "params": {
+          "raw_ai_denoise_bypassed": "bool",
+          "raw_ai_denoise_enabled": "bool",
+          "raw_ai_denoise_present": "bool"
+        },
+        "result": "bool"
+      },
+      "ir_sha256": "f660dbf1012c2abb02bcce14d3c2a4f5c77b0bd23e23393417eec12d79bf809f",
+      "result": {
+        "compiler_constexpr_rows": 8,
+        "counterexample": null,
+        "coverage": 8,
+        "paired_classes": {
+          "00": 1,
+          "11": 7
+        },
+        "relation": [
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": true
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": true
+            }
+          },
+          {
+            "actual": false,
+            "allowed": false,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": true
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": true
+            }
+          }
+        ],
+        "verdict": "PROVED"
+      },
+      "source_identity": {
+        "facet": "live-isolated",
+        "file_sha256": "6838e1cf54a05c396ec044a948f6ead1ec4604b9a5c537905e8f2848867e4b7b",
+        "head_revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+        "lines": [
+          96,
+          102
+        ]
+      },
+      "source_sha256": "00e0aa090daa0996e3f12364ab84829cd1ffc56f1a522a54d95afac8e3c0221a"
+    },
+    "original": {
+      "ast_certificate": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "kind": "DeclRefExpr",
+                        "name": "raw_ai_denoise_present",
+                        "span": [
+                          203,
+                          225
+                        ],
+                        "type": "const bool"
+                      }
+                    ],
+                    "kind": "ImplicitCastExpr",
+                    "span": [
+                      203,
+                      225
+                    ],
+                    "type": "bool"
+                  }
+                ],
+                "kind": "UnaryOperator",
+                "opcode": "!",
+                "span": [
+                  202,
+                  225
+                ],
+                "type": "bool"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "kind": "DeclRefExpr",
+                        "name": "raw_ai_denoise_enabled",
+                        "span": [
+                          230,
+                          252
+                        ],
+                        "type": "const bool"
+                      }
+                    ],
+                    "kind": "ImplicitCastExpr",
+                    "span": [
+                      230,
+                      252
+                    ],
+                    "type": "bool"
+                  }
+                ],
+                "kind": "UnaryOperator",
+                "opcode": "!",
+                "span": [
+                  229,
+                  252
+                ],
+                "type": "bool"
+              }
+            ],
+            "kind": "BinaryOperator",
+            "opcode": "||",
+            "span": [
+              202,
+              252
+            ],
+            "type": "bool"
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "kind": "DeclRefExpr",
+                "name": "raw_ai_denoise_bypassed",
+                "span": [
+                  256,
+                  279
+                ],
+                "type": "const bool"
+              }
+            ],
+            "kind": "ImplicitCastExpr",
+            "span": [
+              256,
+              279
+            ],
+            "type": "bool"
+          }
+        ],
+        "kind": "BinaryOperator",
+        "opcode": "||",
+        "span": [
+          202,
+          279
+        ],
+        "type": "bool"
+      },
+      "ast_certificate_sha256": "4d513ae84758686ee8d75805ce5a6971c328a671f9aede439c7f15219474a049",
+      "contract_sha256": "29fd8f40f5473c8798fe502c580bbdbc0400da5908063572556e0efa71c0dd11",
+      "ir": {
+        "effects": [],
+        "expr": [
+          "or",
+          [
+            "or",
+            [
+              "not",
+              [
+                "var",
+                "raw_ai_denoise_present"
+              ]
+            ],
+            [
+              "not",
+              [
+                "var",
+                "raw_ai_denoise_enabled"
+              ]
+            ]
+          ],
+          [
+            "var",
+            "raw_ai_denoise_bypassed"
+          ]
+        ],
+        "params": {
+          "raw_ai_denoise_bypassed": "bool",
+          "raw_ai_denoise_enabled": "bool",
+          "raw_ai_denoise_present": "bool"
+        },
+        "result": "bool"
+      },
+      "ir_sha256": "f660dbf1012c2abb02bcce14d3c2a4f5c77b0bd23e23393417eec12d79bf809f",
+      "result": {
+        "compiler_constexpr_rows": 8,
+        "counterexample": null,
+        "coverage": 8,
+        "paired_classes": {
+          "00": 1,
+          "11": 7
+        },
+        "relation": [
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": false
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": true
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": false,
+              "raw_ai_denoise_present": true
+            }
+          },
+          {
+            "actual": false,
+            "allowed": false,
+            "input": {
+              "raw_ai_denoise_bypassed": false,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": true
+            }
+          },
+          {
+            "actual": true,
+            "allowed": true,
+            "input": {
+              "raw_ai_denoise_bypassed": true,
+              "raw_ai_denoise_enabled": true,
+              "raw_ai_denoise_present": true
+            }
+          }
+        ],
+        "verdict": "PROVED"
+      },
+      "source_identity": {
+        "blob": "040a12300b347fe250294b89470108d8cfe5692e",
+        "facet": "fixed",
+        "file_sha256": "bf8d6265254477addb88256493fe02b4b53f9e7dc760f86c05394a2839f194a2",
+        "lines": [
+          90,
+          96
+        ],
+        "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423"
+      },
+      "source_sha256": "00e0aa090daa0996e3f12364ab84829cd1ffc56f1a522a54d95afac8e3c0221a"
+    }
+  }
+}

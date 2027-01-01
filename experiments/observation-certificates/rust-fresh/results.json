@@ -1,0 +1,794 @@
+{
+  "changed_contract": {
+    "ir": {
+      "action": {
+        "present": "bool"
+      },
+      "blocks": {
+        "bb0": {
+          "steps": [
+            [
+              "set-owned-field",
+              "present",
+              [
+                "action",
+                "present"
+              ]
+            ]
+          ],
+          "term": [
+            "branch",
+            [
+              "action",
+              "present"
+            ],
+            "bb2",
+            "bb1"
+          ]
+        },
+        "bb1": {
+          "steps": [
+            [
+              "set-owned-field",
+              "bypassed",
+              [
+                "lit",
+                false
+              ]
+            ],
+            [
+              "set-owned-field",
+              "enabled",
+              [
+                "lit",
+                false
+              ]
+            ]
+          ],
+          "term": [
+            "jump",
+            "bb2"
+          ]
+        },
+        "bb2": {
+          "steps": [
+            [
+              "return-owned-copy"
+            ]
+          ],
+          "term": [
+            "return"
+          ]
+        }
+      },
+      "effects": [],
+      "entry": "bb0",
+      "enum": {
+        "RawFoundationDenoiseModel": [
+          "RawNindPublicBayerRelease5_6_0"
+        ]
+      },
+      "frame_fields": [
+        "model",
+        "amount_percent"
+      ],
+      "record": {
+        "amount_percent": "u8",
+        "bypassed": "bool",
+        "enabled": "bool",
+        "model": "RawFoundationDenoiseModel",
+        "present": "bool"
+      }
+    },
+    "ir_sha256": "eccf5546b2392e56ea27018f44a4e54b37243f17407f5badd2bb25af4960d8cb",
+    "method_sha256": "e7a100ffe75596b04044f6068f03befd795651bc70a62eba9943421de7e85309",
+    "requirement_sha256": "db429b860de7289aad71121b98526924090e80c96650920dc5ef688723b4a3db",
+    "result": {
+      "checked_support_representatives": 16,
+      "compiler_constexpr_rows": 64,
+      "counterexample": {
+        "action": false,
+        "actual": {
+          "amount_percent": 100,
+          "bypassed": false,
+          "enabled": false,
+          "model": "RawNindPublicBayerRelease5_6_0",
+          "present": false
+        },
+        "pre": {
+          "amount_percent": 100,
+          "bypassed": false,
+          "enabled": true,
+          "model": "RawNindPublicBayerRelease5_6_0",
+          "present": true
+        },
+        "required": {
+          "amount_percent": 100,
+          "bypassed": false,
+          "enabled": true,
+          "model": "RawNindPublicBayerRelease5_6_0",
+          "present": false
+        }
+      },
+      "counts": {
+        "different": 1024,
+        "equal": 3072
+      },
+      "direct_ir_enumeration": 4096,
+      "frame_points_per_representative": 256,
+      "frame_quotient_counts": {
+        "different": 1024,
+        "equal": 3072
+      },
+      "full_structural_points": 4096,
+      "verdict": "REFUTED"
+    },
+    "runtime_mir": "    debug self => _1;\n    debug present => _2;\n    let mut _0: RawFoundationDenoise;\n\n    bb0: {\n        (_1.0: bool) = copy _2;\n        switchInt(copy _2) -> [0: bb1, otherwise: bb2];\n    }\n\n    bb1: {\n        (_1.1: bool) = const false;\n        (_1.2: bool) = const false;\n        goto -> bb2;\n    }\n\n    bb2: {\n        _0 = copy _1;\n        return;\n    }\n",
+    "runtime_mir_sha256": "33eb178a139c276870b68054733be1c292decf1815b6d36f2d964c5f35a58925",
+    "source_identity": {
+      "blob": "c2ebaa6b7906cc84b0dd2370c895733844be75cb",
+      "facet": "historical-fixed",
+      "file": "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+      "method_lines": [
+        158,
+        166
+      ],
+      "method_sha256": "e7a100ffe75596b04044f6068f03befd795651bc70a62eba9943421de7e85309",
+      "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+      "source_sha256": "f151dd4a960c2879a9abb07b1143e15372155014611c97a929c8a645a8017177",
+      "storage_ast": {
+        "model": {
+          "kind": "enum",
+          "line": 23,
+          "name": "RawFoundationDenoiseModel",
+          "variants": [
+            {
+              "fields": [],
+              "line": 31,
+              "name": "RawNindPublicBayerRelease5_6_0"
+            }
+          ]
+        },
+        "record": {
+          "fields": [
+            {
+              "attrs": [
+                "serde"
+              ],
+              "line": 82,
+              "name": "present",
+              "type": "bool"
+            },
+            {
+              "attrs": [
+                "serde"
+              ],
+              "line": 84,
+              "name": "bypassed",
+              "type": "bool"
+            },
+            {
+              "attrs": [],
+              "line": 86,
+              "name": "enabled",
+              "type": "bool"
+            },
+            {
+              "attrs": [],
+              "line": 87,
+              "name": "model",
+              "type": "RawFoundationDenoiseModel"
+            },
+            {
+              "attrs": [
+                "serde"
+              ],
+              "line": 88,
+              "name": "amount_percent",
+              "type": "u8"
+            }
+          ],
+          "kind": "struct",
+          "line": 68,
+          "name": "RawFoundationDenoise"
+        }
+      },
+      "syn_projection_sha256": "cb224502a8fbc953cf3cc97f3bfbe367ad5dfb8bf8c3ad9cda2b72096f12f617"
+    }
+  },
+  "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "limits": "actual source storage syn AST, exact isolated Rust method runtime MIR; no method AST from syn, no full crate/serde validation, no app/native executable, complete structural domain only",
+  "negative_controls": {
+    "compiler_rejects_wrong_relation": "isolated Rust parser/compiler refused source/semantic assertion",
+    "forged_IR": "stale or forged source/IR/contract/coverage certificate",
+    "outside_typed_domain": "outside exact typed input domain",
+    "stale_after_contract_change": "stale or forged source/IR/contract/coverage certificate",
+    "stale_after_mutation": "stale or forged source/IR/contract/coverage certificate",
+    "stale_fixed_as_live": "stale or forged source/IR/contract/coverage certificate",
+    "unsupported_amount_write": "unsupported runtime MIR instruction: (_1.4: u8) = const 0_u8;",
+    "unsupported_call": "unexpected MIR params, locals, or owner effects",
+    "unsupported_contract_field": "unsupported requirements domain/schema"
+  },
+  "syn_parser_sha256": "4020d50cd1b4ee1ab078bfcfbbc1c0b82a897cbe499efc67d5fe764719982fc7",
+  "variants": {
+    "drop_enabled": {
+      "ir": {
+        "action": {
+          "present": "bool"
+        },
+        "blocks": {
+          "bb0": {
+            "steps": [
+              [
+                "set-owned-field",
+                "present",
+                [
+                  "action",
+                  "present"
+                ]
+              ]
+            ],
+            "term": [
+              "branch",
+              [
+                "action",
+                "present"
+              ],
+              "bb2",
+              "bb1"
+            ]
+          },
+          "bb1": {
+            "steps": [
+              [
+                "set-owned-field",
+                "bypassed",
+                [
+                  "lit",
+                  false
+                ]
+              ]
+            ],
+            "term": [
+              "jump",
+              "bb2"
+            ]
+          },
+          "bb2": {
+            "steps": [
+              [
+                "return-owned-copy"
+              ]
+            ],
+            "term": [
+              "return"
+            ]
+          }
+        },
+        "effects": [],
+        "entry": "bb0",
+        "enum": {
+          "RawFoundationDenoiseModel": [
+            "RawNindPublicBayerRelease5_6_0"
+          ]
+        },
+        "frame_fields": [
+          "model",
+          "amount_percent"
+        ],
+        "record": {
+          "amount_percent": "u8",
+          "bypassed": "bool",
+          "enabled": "bool",
+          "model": "RawFoundationDenoiseModel",
+          "present": "bool"
+        }
+      },
+      "ir_sha256": "1f4e56886b80ee0c12c0e1b05208d5423c64140a9fe3d16b1ef9a9c3c4cc4815",
+      "method_sha256": "0da6c357f37cd8110bb1c6add904de13ebb068b577e4a7540285fe1372f82b12",
+      "requirement_sha256": "b0fa12cea596aa2efe99066812e99795b3c2cfc825cd8b019d253b6a82e6cd6f",
+      "result": {
+        "checked_support_representatives": 16,
+        "compiler_constexpr_rows": 64,
+        "counterexample": {
+          "action": false,
+          "actual": {
+            "amount_percent": 100,
+            "bypassed": false,
+            "enabled": true,
+            "model": "RawNindPublicBayerRelease5_6_0",
+            "present": false
+          },
+          "pre": {
+            "amount_percent": 100,
+            "bypassed": false,
+            "enabled": true,
+            "model": "RawNindPublicBayerRelease5_6_0",
+            "present": true
+          },
+          "required": {
+            "amount_percent": 100,
+            "bypassed": false,
+            "enabled": false,
+            "model": "RawNindPublicBayerRelease5_6_0",
+            "present": false
+          }
+        },
+        "counts": {
+          "different": 1024,
+          "equal": 3072
+        },
+        "direct_ir_enumeration": 4096,
+        "frame_points_per_representative": 256,
+        "frame_quotient_counts": {
+          "different": 1024,
+          "equal": 3072
+        },
+        "full_structural_points": 4096,
+        "verdict": "REFUTED"
+      },
+      "runtime_mir": "    debug self => _1;\n    debug present => _2;\n    let mut _0: RawFoundationDenoise;\n\n    bb0: {\n        (_1.0: bool) = copy _2;\n        switchInt(copy _2) -> [0: bb1, otherwise: bb2];\n    }\n\n    bb1: {\n        (_1.1: bool) = const false;\n        goto -> bb2;\n    }\n\n    bb2: {\n        _0 = copy _1;\n        return;\n    }\n",
+      "runtime_mir_sha256": "a513775b78f2ac51158eba2315dc4f501fab7831254d27cf2448aa9190066bf1",
+      "source_identity": {
+        "edit": "drop enabled clear",
+        "facet": "controlled edit",
+        "parent_method_sha256": "e7a100ffe75596b04044f6068f03befd795651bc70a62eba9943421de7e85309"
+      }
+    },
+    "equivalent_reorder": {
+      "ir": {
+        "action": {
+          "present": "bool"
+        },
+        "blocks": {
+          "bb0": {
+            "steps": [
+              [
+                "set-owned-field",
+                "present",
+                [
+                  "action",
+                  "present"
+                ]
+              ]
+            ],
+            "term": [
+              "branch",
+              [
+                "action",
+                "present"
+              ],
+              "bb2",
+              "bb1"
+            ]
+          },
+          "bb1": {
+            "steps": [
+              [
+                "set-owned-field",
+                "enabled",
+                [
+                  "lit",
+                  false
+                ]
+              ],
+              [
+                "set-owned-field",
+                "bypassed",
+                [
+                  "lit",
+                  false
+                ]
+              ]
+            ],
+            "term": [
+              "jump",
+              "bb2"
+            ]
+          },
+          "bb2": {
+            "steps": [
+              [
+                "return-owned-copy"
+              ]
+            ],
+            "term": [
+              "return"
+            ]
+          }
+        },
+        "effects": [],
+        "entry": "bb0",
+        "enum": {
+          "RawFoundationDenoiseModel": [
+            "RawNindPublicBayerRelease5_6_0"
+          ]
+        },
+        "frame_fields": [
+          "model",
+          "amount_percent"
+        ],
+        "record": {
+          "amount_percent": "u8",
+          "bypassed": "bool",
+          "enabled": "bool",
+          "model": "RawFoundationDenoiseModel",
+          "present": "bool"
+        }
+      },
+      "ir_sha256": "98c3b46ef654b136ccef0128de01da0f1fc8d59c597bbec0bcf18a2a5f76f033",
+      "method_sha256": "2cc8e08c28034bd921470d188a9ac86a82fcf8190a302d4c81e44df4377f2333",
+      "requirement_sha256": "b0fa12cea596aa2efe99066812e99795b3c2cfc825cd8b019d253b6a82e6cd6f",
+      "result": {
+        "checked_support_representatives": 16,
+        "compiler_constexpr_rows": 64,
+        "counterexample": null,
+        "counts": {
+          "different": 0,
+          "equal": 4096
+        },
+        "direct_ir_enumeration": 4096,
+        "frame_points_per_representative": 256,
+        "frame_quotient_counts": {
+          "different": 0,
+          "equal": 4096
+        },
+        "full_structural_points": 4096,
+        "verdict": "PROVED"
+      },
+      "runtime_mir": "    debug self => _1;\n    debug present => _2;\n    let mut _0: RawFoundationDenoise;\n\n    bb0: {\n        (_1.0: bool) = copy _2;\n        switchInt(copy _2) -> [0: bb1, otherwise: bb2];\n    }\n\n    bb1: {\n        (_1.2: bool) = const false;\n        (_1.1: bool) = const false;\n        goto -> bb2;\n    }\n\n    bb2: {\n        _0 = copy _1;\n        return;\n    }\n",
+      "runtime_mir_sha256": "f519c893f0306fa4ecad873f58c9794921c440076f37da69ab2f6466b2ae1a71",
+      "source_identity": {
+        "edit": "reorder independent assignments",
+        "facet": "controlled edit",
+        "parent_method_sha256": "e7a100ffe75596b04044f6068f03befd795651bc70a62eba9943421de7e85309"
+      }
+    },
+    "fixed": {
+      "ir": {
+        "action": {
+          "present": "bool"
+        },
+        "blocks": {
+          "bb0": {
+            "steps": [
+              [
+                "set-owned-field",
+                "present",
+                [
+                  "action",
+                  "present"
+                ]
+              ]
+            ],
+            "term": [
+              "branch",
+              [
+                "action",
+                "present"
+              ],
+              "bb2",
+              "bb1"
+            ]
+          },
+          "bb1": {
+            "steps": [
+              [
+                "set-owned-field",
+                "bypassed",
+                [
+                  "lit",
+                  false
+                ]
+              ],
+              [
+                "set-owned-field",
+                "enabled",
+                [
+                  "lit",
+                  false
+                ]
+              ]
+            ],
+            "term": [
+              "jump",
+              "bb2"
+            ]
+          },
+          "bb2": {
+            "steps": [
+              [
+                "return-owned-copy"
+              ]
+            ],
+            "term": [
+              "return"
+            ]
+          }
+        },
+        "effects": [],
+        "entry": "bb0",
+        "enum": {
+          "RawFoundationDenoiseModel": [
+            "RawNindPublicBayerRelease5_6_0"
+          ]
+        },
+        "frame_fields": [
+          "model",
+          "amount_percent"
+        ],
+        "record": {
+          "amount_percent": "u8",
+          "bypassed": "bool",
+          "enabled": "bool",
+          "model": "RawFoundationDenoiseModel",
+          "present": "bool"
+        }
+      },
+      "ir_sha256": "eccf5546b2392e56ea27018f44a4e54b37243f17407f5badd2bb25af4960d8cb",
+      "method_sha256": "e7a100ffe75596b04044f6068f03befd795651bc70a62eba9943421de7e85309",
+      "requirement_sha256": "b0fa12cea596aa2efe99066812e99795b3c2cfc825cd8b019d253b6a82e6cd6f",
+      "result": {
+        "checked_support_representatives": 16,
+        "compiler_constexpr_rows": 64,
+        "counterexample": null,
+        "counts": {
+          "different": 0,
+          "equal": 4096
+        },
+        "direct_ir_enumeration": 4096,
+        "frame_points_per_representative": 256,
+        "frame_quotient_counts": {
+          "different": 0,
+          "equal": 4096
+        },
+        "full_structural_points": 4096,
+        "verdict": "PROVED"
+      },
+      "runtime_mir": "    debug self => _1;\n    debug present => _2;\n    let mut _0: RawFoundationDenoise;\n\n    bb0: {\n        (_1.0: bool) = copy _2;\n        switchInt(copy _2) -> [0: bb1, otherwise: bb2];\n    }\n\n    bb1: {\n        (_1.1: bool) = const false;\n        (_1.2: bool) = const false;\n        goto -> bb2;\n    }\n\n    bb2: {\n        _0 = copy _1;\n        return;\n    }\n",
+      "runtime_mir_sha256": "33eb178a139c276870b68054733be1c292decf1815b6d36f2d964c5f35a58925",
+      "source_identity": {
+        "blob": "c2ebaa6b7906cc84b0dd2370c895733844be75cb",
+        "facet": "historical-fixed",
+        "file": "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+        "method_lines": [
+          158,
+          166
+        ],
+        "method_sha256": "e7a100ffe75596b04044f6068f03befd795651bc70a62eba9943421de7e85309",
+        "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+        "source_sha256": "f151dd4a960c2879a9abb07b1143e15372155014611c97a929c8a645a8017177",
+        "storage_ast": {
+          "model": {
+            "kind": "enum",
+            "line": 23,
+            "name": "RawFoundationDenoiseModel",
+            "variants": [
+              {
+                "fields": [],
+                "line": 31,
+                "name": "RawNindPublicBayerRelease5_6_0"
+              }
+            ]
+          },
+          "record": {
+            "fields": [
+              {
+                "attrs": [
+                  "serde"
+                ],
+                "line": 82,
+                "name": "present",
+                "type": "bool"
+              },
+              {
+                "attrs": [
+                  "serde"
+                ],
+                "line": 84,
+                "name": "bypassed",
+                "type": "bool"
+              },
+              {
+                "attrs": [],
+                "line": 86,
+                "name": "enabled",
+                "type": "bool"
+              },
+              {
+                "attrs": [],
+                "line": 87,
+                "name": "model",
+                "type": "RawFoundationDenoiseModel"
+              },
+              {
+                "attrs": [
+                  "serde"
+                ],
+                "line": 88,
+                "name": "amount_percent",
+                "type": "u8"
+              }
+            ],
+            "kind": "struct",
+            "line": 68,
+            "name": "RawFoundationDenoise"
+          }
+        },
+        "syn_projection_sha256": "cb224502a8fbc953cf3cc97f3bfbe367ad5dfb8bf8c3ad9cda2b72096f12f617"
+      }
+    },
+    "live": {
+      "ir": {
+        "action": {
+          "present": "bool"
+        },
+        "blocks": {
+          "bb0": {
+            "steps": [
+              [
+                "set-owned-field",
+                "present",
+                [
+                  "action",
+                  "present"
+                ]
+              ]
+            ],
+            "term": [
+              "branch",
+              [
+                "action",
+                "present"
+              ],
+              "bb2",
+              "bb1"
+            ]
+          },
+          "bb1": {
+            "steps": [
+              [
+                "set-owned-field",
+                "bypassed",
+                [
+                  "lit",
+                  false
+                ]
+              ],
+              [
+                "set-owned-field",
+                "enabled",
+                [
+                  "lit",
+                  false
+                ]
+              ]
+            ],
+            "term": [
+              "jump",
+              "bb2"
+            ]
+          },
+          "bb2": {
+            "steps": [
+              [
+                "return-owned-copy"
+              ]
+            ],
+            "term": [
+              "return"
+            ]
+          }
+        },
+        "effects": [],
+        "entry": "bb0",
+        "enum": {
+          "RawFoundationDenoiseModel": [
+            "RawNindPublicBayerRelease5_6_0"
+          ]
+        },
+        "frame_fields": [
+          "model",
+          "amount_percent"
+        ],
+        "record": {
+          "amount_percent": "u8",
+          "bypassed": "bool",
+          "enabled": "bool",
+          "model": "RawFoundationDenoiseModel",
+          "present": "bool"
+        }
+      },
+      "ir_sha256": "eccf5546b2392e56ea27018f44a4e54b37243f17407f5badd2bb25af4960d8cb",
+      "method_sha256": "e7a100ffe75596b04044f6068f03befd795651bc70a62eba9943421de7e85309",
+      "requirement_sha256": "b0fa12cea596aa2efe99066812e99795b3c2cfc825cd8b019d253b6a82e6cd6f",
+      "result": {
+        "checked_support_representatives": 16,
+        "compiler_constexpr_rows": 64,
+        "counterexample": null,
+        "counts": {
+          "different": 0,
+          "equal": 4096
+        },
+        "direct_ir_enumeration": 4096,
+        "frame_points_per_representative": 256,
+        "frame_quotient_counts": {
+          "different": 0,
+          "equal": 4096
+        },
+        "full_structural_points": 4096,
+        "verdict": "PROVED"
+      },
+      "runtime_mir": "    debug self => _1;\n    debug present => _2;\n    let mut _0: RawFoundationDenoise;\n\n    bb0: {\n        (_1.0: bool) = copy _2;\n        switchInt(copy _2) -> [0: bb1, otherwise: bb2];\n    }\n\n    bb1: {\n        (_1.1: bool) = const false;\n        (_1.2: bool) = const false;\n        goto -> bb2;\n    }\n\n    bb2: {\n        _0 = copy _1;\n        return;\n    }\n",
+      "runtime_mir_sha256": "33eb178a139c276870b68054733be1c292decf1815b6d36f2d964c5f35a58925",
+      "source_identity": {
+        "facet": "live",
+        "file": "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+        "method_lines": [
+          158,
+          166
+        ],
+        "method_sha256": "e7a100ffe75596b04044f6068f03befd795651bc70a62eba9943421de7e85309",
+        "source_sha256": "f151dd4a960c2879a9abb07b1143e15372155014611c97a929c8a645a8017177",
+        "storage_ast": {
+          "model": {
+            "kind": "enum",
+            "line": 23,
+            "name": "RawFoundationDenoiseModel",
+            "variants": [
+              {
+                "fields": [],
+                "line": 31,
+                "name": "RawNindPublicBayerRelease5_6_0"
+              }
+            ]
+          },
+          "record": {
+            "fields": [
+              {
+                "attrs": [
+                  "serde"
+                ],
+                "line": 82,
+                "name": "present",
+                "type": "bool"
+              },
+              {
+                "attrs": [
+                  "serde"
+                ],
+                "line": 84,
+                "name": "bypassed",
+                "type": "bool"
+              },
+              {
+                "attrs": [],
+                "line": 86,
+                "name": "enabled",
+                "type": "bool"
+              },
+              {
+                "attrs": [],
+                "line": 87,
+                "name": "model",
+                "type": "RawFoundationDenoiseModel"
+              },
+              {
+                "attrs": [
+                  "serde"
+                ],
+                "line": 88,
+                "name": "amount_percent",
+                "type": "u8"
+              }
+            ],
+            "kind": "struct",
+            "line": 68,
+            "name": "RawFoundationDenoise"
+          }
+        },
+        "syn_projection_sha256": "cb224502a8fbc953cf3cc97f3bfbe367ad5dfb8bf8c3ad9cda2b72096f12f617"
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "scope": "actual isolated Rust owned-frame helper, already checked same typed IR and contract; fixed source extraction includes local pins/AST/MIR compiler; proof validation includes reduced and full direct IR count and 64 compiler constexpr checks; no app runtime, SMT or pipeline speedup claim",
+  "counts": {
+    "full_points": 4096,
+    "frame_points": 16,
+    "representative_multiplicity": 256
+  },
+  "source_identity_sha256": "2c72b6770f44dac9aa967beff5362ce47811a04d9906cb042bd9a0df8953e915",
+  "fresh_source_extraction": {
+    "samples_ms": [
+      87.714417,
+      84.473083,
+      83.630833,
+      85.133125,
+      87.49275
+    ],
+    "median_ms": 85.133125,
+    "min_ms": 83.630833,
+    "max_ms": 87.714417
+  },
+  "full_IR_count": {
+    "samples_ms": [
+      14.609375,
+      14.293625,
+      14.543084,
+      14.348167,
+      14.335084,
+      14.288417,
+      14.325459,
+      14.3295,
+      14.280083,
+      14.281625,
+      14.312167,
+      14.857167,
+      14.620209,
+      14.34025,
+      14.669625
+    ],
+    "median_ms": 14.335084,
+    "min_ms": 14.280083,
+    "max_ms": 14.857167
+  },
+  "frame_count": {
+    "samples_ms": [
+      0.087917,
+      0.061708,
+      0.058417,
+      0.067583,
+      0.057833,
+      0.058,
+      0.062,
+      0.057958,
+      0.058125,
+      0.058083,
+      0.05875,
+      0.063625,
+      0.0585,
+      0.063875,
+      0.058791
+    ],
+    "median_ms": 0.05875,
+    "min_ms": 0.057833,
+    "max_ms": 0.087917
+  },
+  "combined_proof_validation_on_existing_source": {
+    "samples_ms": [
+      56.682666,
+      56.465042,
+      56.453833,
+      57.164708,
+      57.377667
+    ],
+    "median_ms": 56.682666,
+    "min_ms": 56.453833,
+    "max_ms": 57.377667
+  },
+  "timing_order": "numbered 15 randomized paired query-only samples, 5 fresh extraction and 5 proof validation samples; no answer memoization; Python process warm; not independent cold process benchmark"
+}

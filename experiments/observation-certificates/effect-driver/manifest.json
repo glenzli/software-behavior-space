@@ -1,0 +1,447 @@
+{
+  "format": "sbs-query-manifest/1",
+  "queries": [
+    {
+      "id": "python-basic",
+      "source": "python-original",
+      "requirement": "R1-basic",
+      "solver": "auto",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      }
+    },
+    {
+      "id": "js-journal",
+      "source": "js-wrong-guard",
+      "requirement": "R2-journal",
+      "solver": "auto",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      }
+    },
+    {
+      "id": "c-parity",
+      "source": "c-original",
+      "requirement": "R3-parity",
+      "solver": "auto",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      }
+    },
+    {
+      "id": "paint-scale",
+      "source": "paint-scales",
+      "requirement": "scale-only",
+      "solver": "auto",
+      "budget": {
+        "representatives": 256,
+        "finite_points": 256
+      }
+    },
+    {
+      "id": "paint-uniform",
+      "source": "paint-scales",
+      "requirement": "incorrect-uniform",
+      "solver": "auto",
+      "budget": {
+        "representatives": 256,
+        "finite_points": 256
+      }
+    },
+    {
+      "id": "durable-query",
+      "source": "python-original",
+      "requirement": "U-durable",
+      "solver": "auto",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      }
+    },
+    {
+      "id": "explicit-unavailable-smt",
+      "source": "python-original",
+      "requirement": "R1-basic",
+      "solver": "smt-bv",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      }
+    },
+    {
+      "id": "unregistered-source",
+      "source": "unregistered-source",
+      "requirement": "R1-basic",
+      "solver": "auto",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      }
+    },
+    {
+      "id": "paint-budget",
+      "source": "paint-scales",
+      "requirement": "position-turn",
+      "solver": "auto",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      }
+    },
+    {
+      "id": "wave-full",
+      "source": "wave-guard",
+      "solver": "auto",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 256
+      },
+      "requirement": "dynamics-equivalence"
+    },
+    {
+      "id": "wave-stricter",
+      "source": "wave-guard",
+      "solver": "auto",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 256
+      },
+      "inline_requirement": {
+        "kind": "axis-guard-equivalence/1",
+        "box": {
+          "threshold": [
+            -32768,
+            32767
+          ],
+          "attack": [
+            0,
+            65535
+          ],
+          "release": [
+            0,
+            65535
+          ]
+        },
+        "reference": {
+          "threshold": [
+            -6000,
+            0
+          ],
+          "attack": [
+            1,
+            199
+          ],
+          "release": [
+            20,
+            2000
+          ]
+        },
+        "observe": "source-and-contract-result"
+      }
+    },
+    {
+      "id": "wave-conditional",
+      "source": "wave-guard",
+      "solver": "auto",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 256
+      },
+      "inline_requirement": {
+        "kind": "axis-guard-equivalence/1",
+        "box": {
+          "threshold": [
+            1,
+            32767
+          ],
+          "attack": [
+            0,
+            65535
+          ],
+          "release": [
+            0,
+            65535
+          ]
+        },
+        "reference": {
+          "threshold": [
+            -6000,
+            0
+          ],
+          "attack": [
+            1,
+            199
+          ],
+          "release": [
+            20,
+            2000
+          ]
+        },
+        "observe": "source-and-contract-result"
+      }
+    },
+    {
+      "id": "wave-small",
+      "source": "wave-guard",
+      "solver": "auto",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 256
+      },
+      "inline_requirement": {
+        "kind": "axis-guard-equivalence/1",
+        "box": {
+          "threshold": [
+            -1,
+            1
+          ],
+          "attack": [
+            199,
+            201
+          ],
+          "release": [
+            19,
+            21
+          ]
+        },
+        "reference": {
+          "threshold": [
+            -6000,
+            0
+          ],
+          "attack": [
+            1,
+            200
+          ],
+          "release": [
+            20,
+            2000
+          ]
+        },
+        "observe": "source-and-contract-result"
+      }
+    },
+    {
+      "id": "wave-small-bad",
+      "source": "wave-guard",
+      "solver": "auto",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 256
+      },
+      "inline_requirement": {
+        "kind": "axis-guard-equivalence/1",
+        "box": {
+          "threshold": [
+            -1,
+            1
+          ],
+          "attack": [
+            199,
+            201
+          ],
+          "release": [
+            19,
+            21
+          ]
+        },
+        "reference": {
+          "threshold": [
+            -6000,
+            0
+          ],
+          "attack": [
+            1,
+            199
+          ],
+          "release": [
+            20,
+            2000
+          ]
+        },
+        "observe": "source-and-contract-result"
+      }
+    },
+    {
+      "id": "wave-smt",
+      "source": "wave-guard",
+      "solver": "smt-bv",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 256
+      },
+      "requirement": "dynamics-equivalence"
+    },
+    {
+      "id": "wave-budget",
+      "source": "wave-guard",
+      "solver": "auto",
+      "budget": {
+        "representatives": 1,
+        "finite_points": 256
+      },
+      "requirement": "dynamics-equivalence"
+    },
+    {
+      "id": "wave-cross-axis",
+      "source": "wave-guard",
+      "solver": "auto",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 256
+      },
+      "inline_requirement": {
+        "kind": "axis-guard-equivalence/1",
+        "box": {
+          "threshold": [
+            -32768,
+            32767
+          ],
+          "attack": [
+            0,
+            65535
+          ],
+          "release": [
+            0,
+            65535
+          ]
+        },
+        "reference": {
+          "threshold": [
+            -6000,
+            0
+          ],
+          "attack": [
+            1,
+            200
+          ],
+          "release": [
+            20,
+            2000
+          ]
+        },
+        "observe": "source-and-contract-result",
+        "relation": [
+          "le",
+          [
+            "var",
+            "attack"
+          ],
+          [
+            "var",
+            "release"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "effect-Q1",
+      "source": "storybook-effect-fixed",
+      "solver": "auto",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      },
+      "requirement": "Q1"
+    },
+    {
+      "id": "effect-Q2",
+      "source": "storybook-effect-fixed",
+      "solver": "auto",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      },
+      "requirement": "Q2"
+    },
+    {
+      "id": "effect-Q3",
+      "source": "storybook-effect-fixed",
+      "solver": "auto",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      },
+      "requirement": "Q3"
+    },
+    {
+      "id": "effect-Q4",
+      "source": "storybook-effect-fixed",
+      "solver": "auto",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      },
+      "requirement": "Q4"
+    },
+    {
+      "id": "effect-Q5",
+      "source": "storybook-effect-fixed",
+      "solver": "auto",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      },
+      "requirement": "Q5"
+    },
+    {
+      "id": "effect-Q6",
+      "source": "storybook-effect-fixed",
+      "solver": "auto",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      },
+      "requirement": "Q6"
+    },
+    {
+      "id": "effect-live",
+      "source": "storybook-effect-live",
+      "solver": "auto",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      },
+      "requirement": "Q1"
+    },
+    {
+      "id": "effect-missing-premise",
+      "source": "storybook-effect-fixed",
+      "solver": "auto",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      },
+      "inline_requirement": {
+        "scope": "assumed_native_environment",
+        "cut": "first_attempt",
+        "claim": "no_success_mid_winner",
+        "premises": [
+          "P1",
+          "P2",
+          "P4",
+          "P5"
+        ]
+      }
+    },
+    {
+      "id": "effect-extra-field",
+      "source": "storybook-effect-fixed",
+      "solver": "auto",
+      "budget": {
+        "representatives": 8,
+        "finite_points": 8
+      },
+      "inline_requirement": {
+        "scope": "controlled_ts_fixture",
+        "cut": "first_attempt",
+        "claim": "no_success_mid_winner",
+        "premises": [],
+        "observed_native_commit_id": true
+      }
+    }
+  ]
+}

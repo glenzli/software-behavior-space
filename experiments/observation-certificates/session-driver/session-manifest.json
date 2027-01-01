@@ -1,0 +1,571 @@
+{
+  "format": "sbs-qualification-session/1",
+  "operations": [
+    {
+      "id": "fixed-qualification",
+      "op": "qualify",
+      "handle": "fixed",
+      "source": "rust-shadow-fixed"
+    },
+    {
+      "id": "original-frame",
+      "op": "query",
+      "handle": "fixed",
+      "requirement": "recipe-presence",
+      "mode": "frame",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 1
+      },
+      "strict": false
+    },
+    {
+      "id": "original-full",
+      "op": "query",
+      "handle": "fixed",
+      "requirement": "recipe-presence",
+      "mode": "strict-full",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 4096
+      },
+      "strict": false
+    },
+    {
+      "id": "preserve-enabled-frame",
+      "op": "query",
+      "handle": "fixed",
+      "requirement": {
+        "format": "sbs-owned-record-action/1",
+        "record": "RawFoundationDenoise",
+        "fields": {
+          "present": "bool",
+          "bypassed": "bool",
+          "enabled": "bool",
+          "model": [
+            "RawNindPublicBayerRelease5_6_0"
+          ],
+          "amount_percent": "u8"
+        },
+        "action": {
+          "present": "bool"
+        },
+        "post": {
+          "present": [
+            "action",
+            "present"
+          ],
+          "bypassed": [
+            "and",
+            [
+              "action",
+              "present"
+            ],
+            [
+              "pre",
+              "bypassed"
+            ]
+          ],
+          "enabled": [
+            "pre",
+            "enabled"
+          ],
+          "model": [
+            "pre",
+            "model"
+          ],
+          "amount_percent": [
+            "pre",
+            "amount_percent"
+          ]
+        },
+        "effects": [],
+        "domain": "all structural values of projected record and action, not only valid/deserializable Recipes"
+      },
+      "mode": "frame",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 1
+      },
+      "strict": false
+    },
+    {
+      "id": "preserve-enabled-full",
+      "op": "query",
+      "handle": "fixed",
+      "requirement": {
+        "format": "sbs-owned-record-action/1",
+        "record": "RawFoundationDenoise",
+        "fields": {
+          "present": "bool",
+          "bypassed": "bool",
+          "enabled": "bool",
+          "model": [
+            "RawNindPublicBayerRelease5_6_0"
+          ],
+          "amount_percent": "u8"
+        },
+        "action": {
+          "present": "bool"
+        },
+        "post": {
+          "present": [
+            "action",
+            "present"
+          ],
+          "bypassed": [
+            "and",
+            [
+              "action",
+              "present"
+            ],
+            [
+              "pre",
+              "bypassed"
+            ]
+          ],
+          "enabled": [
+            "pre",
+            "enabled"
+          ],
+          "model": [
+            "pre",
+            "model"
+          ],
+          "amount_percent": [
+            "pre",
+            "amount_percent"
+          ]
+        },
+        "effects": [],
+        "domain": "all structural values of projected record and action, not only valid/deserializable Recipes"
+      },
+      "mode": "strict-full",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 4096
+      },
+      "strict": false
+    },
+    {
+      "id": "clear-bypass-frame",
+      "op": "query",
+      "handle": "fixed",
+      "requirement": {
+        "format": "sbs-owned-record-action/1",
+        "record": "RawFoundationDenoise",
+        "fields": {
+          "present": "bool",
+          "bypassed": "bool",
+          "enabled": "bool",
+          "model": [
+            "RawNindPublicBayerRelease5_6_0"
+          ],
+          "amount_percent": "u8"
+        },
+        "action": {
+          "present": "bool"
+        },
+        "post": {
+          "present": [
+            "action",
+            "present"
+          ],
+          "bypassed": [
+            "lit",
+            false
+          ],
+          "enabled": [
+            "and",
+            [
+              "action",
+              "present"
+            ],
+            [
+              "pre",
+              "enabled"
+            ]
+          ],
+          "model": [
+            "pre",
+            "model"
+          ],
+          "amount_percent": [
+            "pre",
+            "amount_percent"
+          ]
+        },
+        "effects": [],
+        "domain": "all structural values of projected record and action, not only valid/deserializable Recipes"
+      },
+      "mode": "frame",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 1
+      },
+      "strict": false
+    },
+    {
+      "id": "clear-bypass-full",
+      "op": "query",
+      "handle": "fixed",
+      "requirement": {
+        "format": "sbs-owned-record-action/1",
+        "record": "RawFoundationDenoise",
+        "fields": {
+          "present": "bool",
+          "bypassed": "bool",
+          "enabled": "bool",
+          "model": [
+            "RawNindPublicBayerRelease5_6_0"
+          ],
+          "amount_percent": "u8"
+        },
+        "action": {
+          "present": "bool"
+        },
+        "post": {
+          "present": [
+            "action",
+            "present"
+          ],
+          "bypassed": [
+            "lit",
+            false
+          ],
+          "enabled": [
+            "and",
+            [
+              "action",
+              "present"
+            ],
+            [
+              "pre",
+              "enabled"
+            ]
+          ],
+          "model": [
+            "pre",
+            "model"
+          ],
+          "amount_percent": [
+            "pre",
+            "amount_percent"
+          ]
+        },
+        "effects": [],
+        "domain": "all structural values of projected record and action, not only valid/deserializable Recipes"
+      },
+      "mode": "strict-full",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 4096
+      },
+      "strict": false
+    },
+    {
+      "id": "enable-false-frame",
+      "op": "query",
+      "handle": "fixed",
+      "requirement": {
+        "format": "sbs-owned-record-action/1",
+        "record": "RawFoundationDenoise",
+        "fields": {
+          "present": "bool",
+          "bypassed": "bool",
+          "enabled": "bool",
+          "model": [
+            "RawNindPublicBayerRelease5_6_0"
+          ],
+          "amount_percent": "u8"
+        },
+        "action": {
+          "present": "bool"
+        },
+        "post": {
+          "present": [
+            "action",
+            "present"
+          ],
+          "bypassed": [
+            "and",
+            [
+              "action",
+              "present"
+            ],
+            [
+              "pre",
+              "bypassed"
+            ]
+          ],
+          "enabled": [
+            "lit",
+            false
+          ],
+          "model": [
+            "pre",
+            "model"
+          ],
+          "amount_percent": [
+            "pre",
+            "amount_percent"
+          ]
+        },
+        "effects": [],
+        "domain": "all structural values of projected record and action, not only valid/deserializable Recipes"
+      },
+      "mode": "frame",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 1
+      },
+      "strict": false
+    },
+    {
+      "id": "enable-false-full",
+      "op": "query",
+      "handle": "fixed",
+      "requirement": {
+        "format": "sbs-owned-record-action/1",
+        "record": "RawFoundationDenoise",
+        "fields": {
+          "present": "bool",
+          "bypassed": "bool",
+          "enabled": "bool",
+          "model": [
+            "RawNindPublicBayerRelease5_6_0"
+          ],
+          "amount_percent": "u8"
+        },
+        "action": {
+          "present": "bool"
+        },
+        "post": {
+          "present": [
+            "action",
+            "present"
+          ],
+          "bypassed": [
+            "and",
+            [
+              "action",
+              "present"
+            ],
+            [
+              "pre",
+              "bypassed"
+            ]
+          ],
+          "enabled": [
+            "lit",
+            false
+          ],
+          "model": [
+            "pre",
+            "model"
+          ],
+          "amount_percent": [
+            "pre",
+            "amount_percent"
+          ]
+        },
+        "effects": [],
+        "domain": "all structural values of projected record and action, not only valid/deserializable Recipes"
+      },
+      "mode": "strict-full",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 4096
+      },
+      "strict": false
+    },
+    {
+      "id": "strict-rehash-frame",
+      "op": "query",
+      "handle": "fixed",
+      "requirement": "recipe-presence",
+      "mode": "frame",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 1
+      },
+      "strict": true
+    },
+    {
+      "id": "bad-receipt",
+      "op": "query",
+      "handle": "fixed",
+      "requirement": "recipe-presence",
+      "mode": "frame",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 1
+      },
+      "strict": false,
+      "receipt": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "under-budget",
+      "op": "query",
+      "handle": "fixed",
+      "requirement": "recipe-presence",
+      "mode": "frame",
+      "budget": {
+        "representatives": 15,
+        "finite_points": 1
+      },
+      "strict": false
+    },
+    {
+      "id": "under-full-budget",
+      "op": "query",
+      "handle": "fixed",
+      "requirement": "recipe-presence",
+      "mode": "strict-full",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 4095
+      },
+      "strict": false
+    },
+    {
+      "id": "drop-qualification",
+      "op": "qualify",
+      "handle": "drop",
+      "source": "rust-shadow-drop-enabled"
+    },
+    {
+      "id": "drop-frame",
+      "op": "query",
+      "handle": "drop",
+      "requirement": "recipe-presence",
+      "mode": "frame",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 1
+      },
+      "strict": false
+    },
+    {
+      "id": "drop-full",
+      "op": "query",
+      "handle": "drop",
+      "requirement": "recipe-presence",
+      "mode": "strict-full",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 4096
+      },
+      "strict": false
+    },
+    {
+      "id": "reorder-qualification",
+      "op": "qualify",
+      "handle": "reorder",
+      "source": "rust-shadow-reorder"
+    },
+    {
+      "id": "reorder-frame",
+      "op": "query",
+      "handle": "reorder",
+      "requirement": "recipe-presence",
+      "mode": "frame",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 1
+      },
+      "strict": false
+    },
+    {
+      "id": "unsupported-qualification",
+      "op": "qualify",
+      "handle": "unsupported",
+      "source": "rust-shadow-unsupported"
+    },
+    {
+      "id": "unsupported-query",
+      "op": "query",
+      "handle": "unsupported",
+      "requirement": "recipe-presence",
+      "mode": "frame",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 1
+      },
+      "strict": false
+    },
+    {
+      "id": "drop-retire",
+      "op": "retire",
+      "handle": "drop"
+    },
+    {
+      "id": "retired-query",
+      "op": "query",
+      "handle": "drop",
+      "requirement": "recipe-presence",
+      "mode": "frame",
+      "budget": {
+        "representatives": 16,
+        "finite_points": 1
+      },
+      "strict": false
+    },
+    {
+      "id": "legacy-python",
+      "op": "legacy",
+      "query": {
+        "id": "legacy-python",
+        "source": "python-original",
+        "requirement": "R1-basic",
+        "solver": "auto",
+        "budget": {
+          "representatives": 8,
+          "finite_points": 8
+        }
+      }
+    },
+    {
+      "id": "legacy-paint",
+      "op": "legacy",
+      "query": {
+        "id": "legacy-paint",
+        "source": "paint-scales",
+        "requirement": "scale-only",
+        "solver": "auto",
+        "budget": {
+          "representatives": 256,
+          "finite_points": 256
+        }
+      }
+    },
+    {
+      "id": "legacy-wave",
+      "op": "legacy",
+      "query": {
+        "id": "legacy-wave",
+        "source": "wave-guard",
+        "solver": "auto",
+        "budget": {
+          "representatives": 16,
+          "finite_points": 256
+        },
+        "requirement": "dynamics-equivalence"
+      }
+    },
+    {
+      "id": "legacy-effect",
+      "op": "legacy",
+      "query": {
+        "id": "legacy-effect",
+        "source": "storybook-effect-fixed",
+        "solver": "auto",
+        "budget": {
+          "representatives": 8,
+          "finite_points": 8
+        },
+        "requirement": "Q1"
+      }
+    }
+  ]
+}

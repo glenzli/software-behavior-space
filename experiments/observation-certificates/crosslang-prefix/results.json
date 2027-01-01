@@ -1,0 +1,795 @@
+{
+  "source": {
+    "storybook": {
+      "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+      "head": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+      "source_count": 3,
+      "history_sha256": "aafbf4a53cac688ce641afd496586c083b66680df117d29002250b2bcfcf3e98",
+      "control_sha256": "4ac054c7f9b82c57106d7dac7ef003e57cef5734d75e0118a19a1e81ae03b275",
+      "undo_span_sha256": "3c6163846a0b820c4fd0fbe09063f4768f08513931f4e2b8a62b076292f818a2",
+      "redo_span_sha256": "b01e58d0a0a02301f3be027e58527677760a93d66198080500ce7b27a8565fa1",
+      "getter_span_sha256": "dd01db79d49315c2cad32ca29f6c817b3cef28d72ecc27cb82f778c2898de369"
+    },
+    "rust": {
+      "revision_strict": "3e85289ca69ce948787da2349b33685f1e4731e7",
+      "revision_prepare": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+      "strict_suffix_sha256": "2fade851749c46df6e1f25dabf42629e6193826ba3454fc0c60ef2318b754aea",
+      "prepare_body_sha256": "92e4bd88f071d9b71e644233d92fb61164b515fe91ca215c72f984799a245613",
+      "transaction_sha256": "ac220329a0de130cd849037305cad103eee3af30093257c1c3ed22fd902e544c",
+      "atomic_checks_sha256": "c18a9e41baa4b3f697fd785c7898d7ffbcefadef51080469915dd8225a787579",
+      "expectation_sha256": "bcd895d9a240775169097f6c6ef81dce0fd16c96f9d356a07599e484352d21a2",
+      "schema_sha256": "dfb7111de8e68d357f57d8f07e343f6fabbaa52303d70252d5a4addc52c42dfb",
+      "frozen_source_count": 7,
+      "order": {
+        "strict": [
+          "prepare",
+          "commit",
+          "ack"
+        ],
+        "prepare": [
+          "prepare",
+          "ack",
+          "commit"
+        ]
+      }
+    }
+  },
+  "archive": {
+    "source_plan_seals": [
+      "ba4ce7c061c98ee72920b6be35847052349fa13d8286cdd2a4cc8e9d6b4c4f92",
+      "e2669a02479f77d545d28b3fc703fa34a2a7e683be4e8d3bb23b852b39991ee3"
+    ],
+    "evidence_seals": [
+      "8eeccf5c23fd20b5d4572e3fbe0568165db1458149607068c98c156ba08d703a",
+      "4ca7584acc5bf60c67c7b530037c702ee0dc87d8ed78471863746d2cfa1807df"
+    ],
+    "program_hashes_verified": 20
+  },
+  "storybook": {
+    "rows": 230,
+    "frames": 558,
+    "program_digests": {
+      "original:undo": "ff2893465865898da2384c32747f239b06b964c8daa42538466ccdb69de1b281",
+      "original:redo": "e2c7103272d19850ab08cee59b83287134ce100ba1563c5a1998e8d025c7f458",
+      "control:undo": "536273c40740d80f5082054f6859acdf75f14a3b682a58cbd799a015f4f1fa91",
+      "control:redo": "efff514345dd1dfdfd55157dbd8d1c667128272013d7377ba8a62767387608ce"
+    },
+    "witnesses": {
+      "original.distinct.3.2.undo.before#retry": [
+        {
+          "before": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 2,
+            "canUndo": true,
+            "canRedo": false
+          },
+          "after": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 1,
+            "canUndo": true,
+            "canRedo": true
+          },
+          "status": "throw",
+          "value": null,
+          "calls": [
+            {
+              "name": "clone",
+              "args": [
+                "B"
+              ],
+              "cursorAtCall": 1
+            }
+          ],
+          "events": [],
+          "reason": "clone-rejected"
+        },
+        {
+          "before": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 1,
+            "canUndo": true,
+            "canRedo": true
+          },
+          "after": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 0,
+            "canUndo": false,
+            "canRedo": true
+          },
+          "status": "returned",
+          "value": "A",
+          "calls": [
+            {
+              "name": "clone",
+              "args": [
+                "A"
+              ],
+              "cursorAtCall": 0
+            }
+          ],
+          "events": []
+        }
+      ],
+      "original.distinct.3.2.undo.before#baseline": [
+        {
+          "before": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 2,
+            "canUndo": true,
+            "canRedo": false
+          },
+          "after": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 1,
+            "canUndo": true,
+            "canRedo": true
+          },
+          "status": "returned",
+          "value": "B",
+          "calls": [
+            {
+              "name": "clone",
+              "args": [
+                "B"
+              ],
+              "cursorAtCall": 1
+            }
+          ],
+          "events": []
+        }
+      ],
+      "original.distinct.3.2.undo.afterEvent#retry": [
+        {
+          "before": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 2,
+            "canUndo": true,
+            "canRedo": false
+          },
+          "after": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 1,
+            "canUndo": true,
+            "canRedo": true
+          },
+          "status": "throw",
+          "value": null,
+          "calls": [
+            {
+              "name": "clone",
+              "args": [
+                "B"
+              ],
+              "cursorAtCall": 1
+            }
+          ],
+          "events": [
+            {
+              "event": "clone-observed",
+              "values": [
+                "B"
+              ]
+            }
+          ],
+          "reason": "clone-rejected"
+        },
+        {
+          "before": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 1,
+            "canUndo": true,
+            "canRedo": true
+          },
+          "after": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 0,
+            "canUndo": false,
+            "canRedo": true
+          },
+          "status": "returned",
+          "value": "A",
+          "calls": [
+            {
+              "name": "clone",
+              "args": [
+                "A"
+              ],
+              "cursorAtCall": 0
+            }
+          ],
+          "events": [
+            {
+              "event": "clone-observed",
+              "values": [
+                "A"
+              ]
+            }
+          ]
+        }
+      ],
+      "original.distinct.3.2.undo.afterEvent#baseline": [
+        {
+          "before": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 2,
+            "canUndo": true,
+            "canRedo": false
+          },
+          "after": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 1,
+            "canUndo": true,
+            "canRedo": true
+          },
+          "status": "returned",
+          "value": "B",
+          "calls": [
+            {
+              "name": "clone",
+              "args": [
+                "B"
+              ],
+              "cursorAtCall": 1
+            }
+          ],
+          "events": [
+            {
+              "event": "clone-observed",
+              "values": [
+                "B"
+              ]
+            }
+          ]
+        }
+      ],
+      "control.distinct.3.2.undo.before#retry": [
+        {
+          "before": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 2,
+            "canUndo": true,
+            "canRedo": false
+          },
+          "after": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 2,
+            "canUndo": true,
+            "canRedo": false
+          },
+          "status": "throw",
+          "value": null,
+          "calls": [
+            {
+              "name": "clone",
+              "args": [
+                "B"
+              ],
+              "cursorAtCall": 2
+            }
+          ],
+          "events": [],
+          "reason": "clone-rejected"
+        },
+        {
+          "before": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 2,
+            "canUndo": true,
+            "canRedo": false
+          },
+          "after": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 1,
+            "canUndo": true,
+            "canRedo": true
+          },
+          "status": "returned",
+          "value": "B",
+          "calls": [
+            {
+              "name": "clone",
+              "args": [
+                "B"
+              ],
+              "cursorAtCall": 2
+            }
+          ],
+          "events": []
+        }
+      ],
+      "control.distinct.3.2.undo.before#baseline": [
+        {
+          "before": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 2,
+            "canUndo": true,
+            "canRedo": false
+          },
+          "after": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 1,
+            "canUndo": true,
+            "canRedo": true
+          },
+          "status": "returned",
+          "value": "B",
+          "calls": [
+            {
+              "name": "clone",
+              "args": [
+                "B"
+              ],
+              "cursorAtCall": 2
+            }
+          ],
+          "events": []
+        }
+      ],
+      "control.distinct.3.2.undo.afterEvent#retry": [
+        {
+          "before": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 2,
+            "canUndo": true,
+            "canRedo": false
+          },
+          "after": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 2,
+            "canUndo": true,
+            "canRedo": false
+          },
+          "status": "throw",
+          "value": null,
+          "calls": [
+            {
+              "name": "clone",
+              "args": [
+                "B"
+              ],
+              "cursorAtCall": 2
+            }
+          ],
+          "events": [
+            {
+              "event": "clone-observed",
+              "values": [
+                "B"
+              ]
+            }
+          ],
+          "reason": "clone-rejected"
+        },
+        {
+          "before": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 2,
+            "canUndo": true,
+            "canRedo": false
+          },
+          "after": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 1,
+            "canUndo": true,
+            "canRedo": true
+          },
+          "status": "returned",
+          "value": "B",
+          "calls": [
+            {
+              "name": "clone",
+              "args": [
+                "B"
+              ],
+              "cursorAtCall": 2
+            }
+          ],
+          "events": [
+            {
+              "event": "clone-observed",
+              "values": [
+                "B"
+              ]
+            }
+          ]
+        }
+      ],
+      "control.distinct.3.2.undo.afterEvent#baseline": [
+        {
+          "before": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 2,
+            "canUndo": true,
+            "canRedo": false
+          },
+          "after": {
+            "entries": [
+              "A",
+              "B",
+              "C"
+            ],
+            "index": 1,
+            "canUndo": true,
+            "canRedo": true
+          },
+          "status": "returned",
+          "value": "B",
+          "calls": [
+            {
+              "name": "clone",
+              "args": [
+                "B"
+              ],
+              "cursorAtCall": 2
+            }
+          ],
+          "events": [
+            {
+              "event": "clone-observed",
+              "values": [
+                "B"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rust": {
+    "rows": 11,
+    "frames": 23,
+    "program_digests": {
+      "strict": "cc47230069dee5a08f7b37a9ba49320537e3b1dfcb2da4dafa6958b632681084",
+      "prepare": "6808bb5df45af642198e6cdc0ce0bfd243feb9ab96c17340c44e11ea14fc1d04"
+    },
+    "witnesses": {
+      "strict:receipt": {
+        "first": {
+          "status": "fail",
+          "value": null,
+          "reason": "receipt-rejected",
+          "state": {
+            "head": "a",
+            "ownA": true,
+            "ownB": false,
+            "external": false,
+            "parentA": "e",
+            "parentB": "none"
+          },
+          "attempted": [
+            "e"
+          ],
+          "events": [
+            {
+              "event": "own-commit",
+              "values": [
+                "a",
+                "e"
+              ]
+            }
+          ]
+        },
+        "between": null,
+        "retry": {
+          "status": "fail",
+          "value": null,
+          "reason": "cas-conflict",
+          "state": {
+            "head": "a",
+            "ownA": true,
+            "ownB": false,
+            "external": false,
+            "parentA": "e",
+            "parentB": "none"
+          },
+          "attempted": [
+            "e"
+          ],
+          "events": []
+        }
+      },
+      "strict:loss": {
+        "first": {
+          "status": "fail",
+          "value": null,
+          "reason": "response-lost",
+          "state": {
+            "head": "a",
+            "ownA": true,
+            "ownB": false,
+            "external": false,
+            "parentA": "e",
+            "parentB": "none"
+          },
+          "attempted": [
+            "e"
+          ],
+          "events": [
+            {
+              "event": "own-commit",
+              "values": [
+                "a",
+                "e"
+              ]
+            }
+          ]
+        },
+        "between": null,
+        "retry": {
+          "status": "fail",
+          "value": null,
+          "reason": "cas-conflict",
+          "state": {
+            "head": "a",
+            "ownA": true,
+            "ownB": false,
+            "external": false,
+            "parentA": "e",
+            "parentB": "none"
+          },
+          "attempted": [
+            "e"
+          ],
+          "events": []
+        }
+      },
+      "prepare:receipt": {
+        "first": {
+          "status": "fail",
+          "value": null,
+          "reason": "receipt-rejected",
+          "state": {
+            "head": "e",
+            "ownA": false,
+            "ownB": false,
+            "external": false,
+            "parentA": "none",
+            "parentB": "none"
+          },
+          "attempted": [],
+          "events": []
+        },
+        "between": null,
+        "retry": {
+          "status": "return",
+          "value": "b",
+          "state": {
+            "head": "b",
+            "ownA": false,
+            "ownB": true,
+            "external": false,
+            "parentA": "none",
+            "parentB": "e"
+          },
+          "attempted": [
+            "e"
+          ],
+          "events": [
+            {
+              "event": "own-commit",
+              "values": [
+                "b",
+                "e"
+              ]
+            }
+          ]
+        }
+      },
+      "prepare:loss": {
+        "first": {
+          "status": "fail",
+          "value": null,
+          "reason": "response-lost",
+          "state": {
+            "head": "a",
+            "ownA": true,
+            "ownB": false,
+            "external": false,
+            "parentA": "e",
+            "parentB": "none"
+          },
+          "attempted": [
+            "e"
+          ],
+          "events": [
+            {
+              "event": "own-commit",
+              "values": [
+                "a",
+                "e"
+              ]
+            }
+          ]
+        },
+        "between": null,
+        "retry": {
+          "status": "fail",
+          "value": null,
+          "reason": "cas-conflict",
+          "state": {
+            "head": "a",
+            "ownA": true,
+            "ownB": false,
+            "external": false,
+            "parentA": "e",
+            "parentB": "none"
+          },
+          "attempted": [
+            "e"
+          ],
+          "events": []
+        }
+      },
+      "prepare:aba": {
+        "first": {
+          "status": "fail",
+          "value": null,
+          "reason": "response-lost",
+          "state": {
+            "head": "a",
+            "ownA": true,
+            "ownB": false,
+            "external": false,
+            "parentA": "e",
+            "parentB": "none"
+          },
+          "attempted": [
+            "e"
+          ],
+          "events": [
+            {
+              "event": "own-commit",
+              "values": [
+                "a",
+                "e"
+              ]
+            }
+          ]
+        },
+        "between": {
+          "status": "return",
+          "value": "e",
+          "state": {
+            "head": "e",
+            "ownA": true,
+            "ownB": false,
+            "external": false,
+            "parentA": "e",
+            "parentB": "none"
+          },
+          "attempted": [],
+          "events": [
+            {
+              "event": "working-ref-reset",
+              "values": [
+                "e"
+              ]
+            }
+          ]
+        },
+        "retry": {
+          "status": "return",
+          "value": "b",
+          "state": {
+            "head": "b",
+            "ownA": true,
+            "ownB": true,
+            "external": false,
+            "parentA": "e",
+            "parentB": "e"
+          },
+          "attempted": [
+            "e"
+          ],
+          "events": [
+            {
+              "event": "own-commit",
+              "values": [
+                "b",
+                "e"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "negative_tests": 7,
+  "projection_conflict": {
+    "TS_same_exit_and_state_preserves_different_events": true,
+    "Rust_same_fail_tag_different_durable_state": true
+  },
+  "scope": "bounded declared source slice; exact archived independent fixture projections; no production reachability/general frontend/native rebuild/timing claim"
+}

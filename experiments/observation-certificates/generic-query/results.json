@@ -1,0 +1,4889 @@
+{
+  "manifest_sha256": "80d3ca316e1e0a08b67e8eb7e5266c377c05e4183ecc830d7c831971b4a46708",
+  "negative_tests": {
+    "changed_cut": "scope/cut mismatch; fresh adapter required",
+    "duplicate_row_id": "duplicate/invalid row ID",
+    "empty_suffix_scope": "nonempty requirement rejects; explicit safety-only permits vacuous suffix",
+    "forged_lower_bound_packing": "insufficient lower bound",
+    "forged_optimal_cost": "invalid projection policy",
+    "forged_selected_fields": "invalid projection policy",
+    "incomplete_lower_bound_branch": "invalid exhaustive branch",
+    "integer_is_not_bool": "boolean type",
+    "missing_action_is_not_unavailable": "missing or extra action relation",
+    "nonpair_core": "three-way incompatibility; all admitted observations constant",
+    "nontrivial_hitting_branch_control": {
+      "minimum": 2,
+      "verified_proof_nodes": 3
+    },
+    "one_good_one_bad_suffix": "counterexample; not existentially safe",
+    "stale_changed_requirement": "stale proof binding",
+    "typed_nonboolean_requirement": "logic type/arity",
+    "u8_overflow": "int domain",
+    "unknown_projection": "admitted observation costs",
+    "unknown_requirement_operator": "unsupported requirement operator arbitrary_call",
+    "unverified_production_claim": "unverified source or production claim"
+  },
+  "regression_summary": {
+    "accepted_paint_storybook_queries_replayed": 7,
+    "rust_changed_requirement_counterexample_rows": 1024,
+    "rust_fixed_structural_rows": 4096,
+    "rust_prediction_raw_cost": 3,
+    "supplied_24_field_example": {
+      "final_lower_bound_proof_nodes": 1,
+      "independent_disjoint_pair_lower_bound": 12,
+      "optimal_cost": 12,
+      "powerset_candidates_not_enumerated": 16777216,
+      "search_nodes_total": 13
+    }
+  },
+  "relations": {
+    "paint": {
+      "actions": 2,
+      "digest": "e918671e6ffd3ec255e6c08e4bebd1094a00db721b2db80c981b35316da7ac64",
+      "meta": {
+        "coverage": "exact-on-declared-domain",
+        "cut": "after-preview-and-callbacks-before-requested-application",
+        "id": "paint",
+        "origin": "registered-source-summary",
+        "provenance": {
+          "archive": "c1aaba3d90d7bb153f3c1a418fb0493493087334bfee72dc568993493b6294f1",
+          "lowering_outcomes_rechecked": 672,
+          "premises": [
+            "immutable-logical-capture-and-unchanged-retained-payload",
+            "authentic-prepared-move",
+            "ordinary-unlocked-unique-ID-words",
+            "no-hidden-effects-or-reentry-through-requested-commit",
+            "abort-is-declared-alternative-not-implemented-fix"
+          ],
+          "source_revision": "6f740969ae0c6188e6845a9d62995f7890981669",
+          "underlying_artifacts": {
+            "obligation-closure/check.mjs": "35469fe02941f8dda767094d34bc7b8405038b72d11635d0fe2da43501ad3026",
+            "obligation-closure/results.json": "4e3caaf2dc596f6fcea54504330e49890d669ef3aedf100bb2406fb5792c4001",
+            "paint-composition/check.mjs": "01cc8c56ba96f3ec57e09388c924c4d7a612c0faa87cb8b15aeea0c17dd19342",
+            "paint-composition/results.json": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37",
+            "stale-prefix-calculus/results.json": "aac5c69f96997a319aa7d15c072709b9ebfa21619f001c88cd00d9db6f69906f",
+            "storybook-causal/evidence.json": "63a061563e7af7ba73a1211d55dc977e4121bea4e666505c0473e946944e6d68",
+            "storybook-effect-contract/results.json": "c40d71575e8a272c0c7a39054c3e4ff16acba272a8f30c8620cb0ccf7d0213bf"
+          }
+        },
+        "scope": "declared finite ordinary unique-ID words; not production coverage"
+      },
+      "rows": 336
+    },
+    "rust": {
+      "actions": 9,
+      "digest": "5d10da7aee81dbf6e01fc8856c93fd9db941a7109e20d3a790b1991dafb9e0dc",
+      "meta": {
+        "coverage": "exact-on-declared-domain",
+        "cut": "owned-record-return",
+        "id": "rust",
+        "origin": "registered-source-summary",
+        "provenance": {
+          "archive": "a8814cec619f3228d22ff07b61e0b891049f04ca0a15112196e30488539c5915",
+          "ir_sha256": "eccf5546b2392e56ea27018f44a4e54b37243f17407f5badd2bb25af4960d8cb",
+          "method_sha256": "e7a100ffe75596b04044f6068f03befd795651bc70a62eba9943421de7e85309",
+          "premises": [
+            "isolated owned scalar projection",
+            "frozen source facet",
+            "complete acyclic typed bool field MIR",
+            "no external effects"
+          ],
+          "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+          "runtime_mir_sha256": "33eb178a139c276870b68054733be1c292decf1815b6d36f2d964c5f35a58925"
+        },
+        "scope": "archived isolated Rust owned-record structural domain only; no production or serde validity"
+      },
+      "rows": 4096
+    },
+    "storybook": {
+      "actions": 4,
+      "digest": "c6002a8c164f72f76eb4784d88ac6ef07f723e323ea339af69c5db612f5870bb",
+      "meta": {
+        "coverage": "exact-on-declared-domain",
+        "cut": "before-nativeState-guard-with-normal-ack-and-falsy-deferred",
+        "id": "storybook",
+        "origin": "registered-source-summary",
+        "provenance": {
+          "archive": "c1aaba3d90d7bb153f3c1a418fb0493493087334bfee72dc568993493b6294f1",
+          "lowering_outcomes_rechecked": 160,
+          "premises": [
+            "await-and-verify-completed-normally",
+            "finally-local-deferred-falsy",
+            "ordinary-sync-data-semantics",
+            "no-unmodeled-reentry"
+          ],
+          "source_revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+          "underlying_artifacts": {
+            "obligation-closure/check.mjs": "35469fe02941f8dda767094d34bc7b8405038b72d11635d0fe2da43501ad3026",
+            "obligation-closure/results.json": "4e3caaf2dc596f6fcea54504330e49890d669ef3aedf100bb2406fb5792c4001",
+            "paint-composition/check.mjs": "01cc8c56ba96f3ec57e09388c924c4d7a612c0faa87cb8b15aeea0c17dd19342",
+            "paint-composition/results.json": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37",
+            "stale-prefix-calculus/results.json": "aac5c69f96997a319aa7d15c072709b9ebfa21619f001c88cd00d9db6f69906f",
+            "storybook-causal/evidence.json": "63a061563e7af7ba73a1211d55dc977e4121bea4e666505c0473e946944e6d68",
+            "storybook-effect-contract/results.json": "c40d71575e8a272c0c7a39054c3e4ff16acba272a8f30c8620cb0ccf7d0213bf"
+          }
+        },
+        "scope": "conditional frozen normal no-deferred continuation equality types; not production coverage"
+      },
+      "rows": 40
+    },
+    "supplied-pairs": {
+      "actions": 2,
+      "digest": "5b21a1914e3f050a255e72d3edd023efa90eb706d915d53a2b370a33893c81b6",
+      "meta": {
+        "coverage": "exact-on-declared-domain",
+        "cut": "prediction",
+        "id": "supplied-pairs",
+        "origin": "supplied-finite-model",
+        "provenance": {},
+        "scope": "supplied finite model only"
+      },
+      "rows": 13
+    },
+    "supplied-partial": {
+      "actions": 2,
+      "digest": "2344b9f496cdb29e6dcd57e629f7ef9dd340212d3ecc45877b67d1af69d691ae",
+      "meta": {
+        "coverage": "partial",
+        "cut": "prediction",
+        "id": "supplied-partial",
+        "origin": "supplied-finite-model",
+        "provenance": {},
+        "scope": "supplied finite model only"
+      },
+      "rows": 2
+    }
+  },
+  "results": {
+    "missing-adapter-unknown": {
+      "reason": "source adapter not closed: no registered adapter unregistered",
+      "status": "UNKNOWN"
+    },
+    "paint-atomic-error": {
+      "allowed_digest": "b0afcf0d0e8976e57105e20a18c797afd9f3b89952510912580c3c5b1d4a5f0f",
+      "certificate": {
+        "empty_rows": 156,
+        "full": {
+          "admitted_fibers": 336,
+          "admitted_field_cost": 19,
+          "rows": 336
+        },
+        "status": "NO_ACTION_IN_DECLARED_ROW",
+        "witness": {
+          "allowed": [],
+          "bad": {
+            "abort": {
+              "bad_outcome": {
+                "events": [
+                  "foreign_commit",
+                  "preview_commit"
+                ],
+                "postWord": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "terminal": "rejected"
+              }
+            },
+            "apply-old": {
+              "bad_outcome": {
+                "events": [
+                  "foreign_commit",
+                  "preview_commit",
+                  "requested_commit"
+                ],
+                "postWord": [
+                  "b",
+                  "a"
+                ],
+                "terminal": "normal"
+              }
+            }
+          },
+          "evidence": "paint-composition/reentryAfterFreshnessCheck: old-apply lower only",
+          "id": "paint-150",
+          "input": {
+            "captureWord": [
+              "a",
+              "b"
+            ],
+            "compatible": false,
+            "currentWord": [
+              "a",
+              "b",
+              "c"
+            ],
+            "earlyRefSame": true,
+            "foreignCommitted": true,
+            "freshWord": [
+              "b",
+              "a",
+              "c"
+            ],
+            "hasA": true,
+            "hasB": true,
+            "lateRefSame": false,
+            "layerCount": 3,
+            "memberMask": [
+              "a",
+              "b",
+              "c"
+            ],
+            "metadataBit": false,
+            "oldPlan": [
+              "b",
+              "a"
+            ],
+            "prefix": [
+              "foreign_commit",
+              "preview_commit"
+            ],
+            "previewCommitted": true
+          }
+        }
+      },
+      "coverage": "exact-on-declared-domain",
+      "cut": "after-preview-and-callbacks-before-requested-application",
+      "independent_small_subset_oracle": {
+        "minimum": null,
+        "subsets": 1024,
+        "ties": []
+      },
+      "outcomes": 672,
+      "query_digest": "d27834c791e6194324a7b2a94c0b9d05db8fb49d7e37cc84cd16ac66934aeaeb",
+      "relation_digest": "e918671e6ffd3ec255e6c08e4bebd1094a00db721b2db80c981b35316da7ac64",
+      "replayed": true,
+      "rows": 336,
+      "scope": "declared finite ordinary unique-ID words; not production coverage",
+      "source_provenance": {
+        "archive": "c1aaba3d90d7bb153f3c1a418fb0493493087334bfee72dc568993493b6294f1",
+        "lowering_outcomes_rechecked": 672,
+        "premises": [
+          "immutable-logical-capture-and-unchanged-retained-payload",
+          "authentic-prepared-move",
+          "ordinary-unlocked-unique-ID-words",
+          "no-hidden-effects-or-reentry-through-requested-commit",
+          "abort-is-declared-alternative-not-implemented-fix"
+        ],
+        "source_revision": "6f740969ae0c6188e6845a9d62995f7890981669",
+        "underlying_artifacts": {
+          "obligation-closure/check.mjs": "35469fe02941f8dda767094d34bc7b8405038b72d11635d0fe2da43501ad3026",
+          "obligation-closure/results.json": "4e3caaf2dc596f6fcea54504330e49890d669ef3aedf100bb2406fb5792c4001",
+          "paint-composition/check.mjs": "01cc8c56ba96f3ec57e09388c924c4d7a612c0faa87cb8b15aeea0c17dd19342",
+          "paint-composition/results.json": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37",
+          "stale-prefix-calculus/results.json": "aac5c69f96997a319aa7d15c072709b9ebfa21619f001c88cd00d9db6f69906f",
+          "storybook-causal/evidence.json": "63a061563e7af7ba73a1211d55dc977e4121bea4e666505c0473e946944e6d68",
+          "storybook-effect-contract/results.json": "c40d71575e8a272c0c7a39054c3e4ff16acba272a8f30c8620cb0ccf7d0213bf"
+        }
+      },
+      "status": "NO_ACTION_IN_DECLARED_ROW"
+    },
+    "paint-preserve-and-serve": {
+      "allowed_digest": "1eceb758ceb3e3a243dab602922ee339a0a108cb8b029e190f6ad29a4692b608",
+      "certificate": {
+        "constraints": [
+          [
+            "currentWord",
+            "layerCount",
+            "memberMask"
+          ],
+          [
+            "currentWord",
+            "hasB",
+            "memberMask"
+          ],
+          [
+            "currentWord",
+            "hasA",
+            "memberMask"
+          ]
+        ],
+        "cost": 4,
+        "fibers": 11,
+        "full": {
+          "admitted_fibers": 336,
+          "admitted_field_cost": 19,
+          "rows": 336
+        },
+        "hitting_certificate": {
+          "cost": 4,
+          "lower_tree": {
+            "branch": [
+              "currentWord",
+              "hasA",
+              "memberMask"
+            ],
+            "children": {
+              "currentWord": {
+                "prune_packing": []
+              },
+              "hasA": {
+                "branch": [
+                  "currentWord",
+                  "hasB",
+                  "memberMask"
+                ],
+                "children": {
+                  "currentWord": {
+                    "prune_packing": []
+                  },
+                  "hasB": {
+                    "prune_packing": [
+                      [
+                        "currentWord",
+                        "layerCount",
+                        "memberMask"
+                      ]
+                    ]
+                  },
+                  "memberMask": {
+                    "prune_packing": []
+                  }
+                }
+              },
+              "memberMask": {
+                "prune_packing": []
+              }
+            }
+          },
+          "selected": [
+            "hasA",
+            "hasB",
+            "layerCount"
+          ],
+          "stats": {
+            "search_nodes": 7,
+            "search_pruned": 5
+          }
+        },
+        "policy": {
+          "[false,false,0]": "abort",
+          "[false,false,1]": "abort",
+          "[false,false,2]": "abort",
+          "[false,true,1]": "abort",
+          "[false,true,2]": "abort",
+          "[false,true,3]": "abort",
+          "[true,false,1]": "abort",
+          "[true,false,2]": "abort",
+          "[true,false,3]": "abort",
+          "[true,true,2]": "apply-old",
+          "[true,true,3]": "abort"
+        },
+        "proof_nodes": 7,
+        "search_nodes_total": 19,
+        "selected": [
+          "hasA",
+          "hasB",
+          "layerCount"
+        ],
+        "solver_calls": 4,
+        "status": "MINIMUM_IN_DECLARED_MODEL",
+        "trace": [
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "apply-old"
+                ],
+                "bad": {
+                  "abort": {
+                    "bad_outcome": {
+                      "events": [
+                        "foreign_commit",
+                        "preview_commit"
+                      ],
+                      "postWord": [
+                        "a",
+                        "b"
+                      ],
+                      "terminal": "rejected"
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "paint-046",
+                "input": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": true,
+                  "currentWord": [
+                    "a",
+                    "b"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": true,
+                  "freshWord": [
+                    "b",
+                    "a"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "b"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [
+                    "foreign_commit",
+                    "preview_commit"
+                  ],
+                  "previewCommitted": true
+                }
+              },
+              {
+                "allowed": [
+                  "abort"
+                ],
+                "bad": {
+                  "apply-old": {
+                    "bad_outcome": {
+                      "events": [
+                        "foreign_commit",
+                        "preview_commit",
+                        "requested_commit"
+                      ],
+                      "postWord": [
+                        "b",
+                        "a"
+                      ],
+                      "terminal": "normal"
+                    }
+                  }
+                },
+                "evidence": "paint-composition/reentryAfterFreshnessCheck: old-apply lower only",
+                "id": "paint-150",
+                "input": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": false,
+                  "currentWord": [
+                    "a",
+                    "b",
+                    "c"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": true,
+                  "freshWord": [
+                    "b",
+                    "a",
+                    "c"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 3,
+                  "memberMask": [
+                    "a",
+                    "b",
+                    "c"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [
+                    "foreign_commit",
+                    "preview_commit"
+                  ],
+                  "previewCommitted": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "currentWord",
+              "layerCount",
+              "memberMask"
+            ],
+            "fields": [
+              "earlyRefSame"
+            ],
+            "observation": [
+              true
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "apply-old"
+                ],
+                "bad": {
+                  "abort": {
+                    "bad_outcome": {
+                      "events": [],
+                      "postWord": [
+                        "a",
+                        "b"
+                      ],
+                      "terminal": "rejected"
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "paint-040",
+                "input": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": true,
+                  "currentWord": [
+                    "a",
+                    "b"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": [
+                    "b",
+                    "a"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "b"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              },
+              {
+                "allowed": [
+                  "abort"
+                ],
+                "bad": {
+                  "apply-old": {
+                    "bad_outcome": {
+                      "events": [
+                        "requested_commit"
+                      ],
+                      "postWord": [
+                        "b",
+                        "a"
+                      ],
+                      "terminal": "normal"
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "paint-056",
+                "input": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": false,
+                  "currentWord": [
+                    "a",
+                    "c"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": null,
+                  "hasA": true,
+                  "hasB": false,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "c"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              }
+            ],
+            "distinguishers": [
+              "currentWord",
+              "hasB",
+              "memberMask"
+            ],
+            "fields": [
+              "layerCount"
+            ],
+            "observation": [
+              2
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "apply-old"
+                ],
+                "bad": {
+                  "abort": {
+                    "bad_outcome": {
+                      "events": [],
+                      "postWord": [
+                        "a",
+                        "b"
+                      ],
+                      "terminal": "rejected"
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "paint-040",
+                "input": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": true,
+                  "currentWord": [
+                    "a",
+                    "b"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": [
+                    "b",
+                    "a"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "b"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              },
+              {
+                "allowed": [
+                  "abort"
+                ],
+                "bad": {
+                  "apply-old": {
+                    "bad_outcome": {
+                      "events": [
+                        "requested_commit"
+                      ],
+                      "postWord": [
+                        "b",
+                        "a"
+                      ],
+                      "terminal": "normal"
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "paint-080",
+                "input": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": false,
+                  "currentWord": [
+                    "b",
+                    "c"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": null,
+                  "hasA": false,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "b",
+                    "c"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              }
+            ],
+            "distinguishers": [
+              "currentWord",
+              "hasA",
+              "memberMask"
+            ],
+            "fields": [
+              "hasB",
+              "layerCount"
+            ],
+            "observation": [
+              true,
+              2
+            ]
+          }
+        ]
+      },
+      "coverage": "exact-on-declared-domain",
+      "cut": "after-preview-and-callbacks-before-requested-application",
+      "independent_small_subset_oracle": {
+        "minimum": 4,
+        "subsets": 1024,
+        "ties": [
+          [
+            "memberMask"
+          ],
+          [
+            "hasA",
+            "hasB",
+            "layerCount"
+          ]
+        ]
+      },
+      "outcomes": 672,
+      "query_digest": "2d06e7fbd985e1e60c2a96a36c97d32f73e560e6f5a0cea8a851423722dc0d3a",
+      "relation_digest": "e918671e6ffd3ec255e6c08e4bebd1094a00db721b2db80c981b35316da7ac64",
+      "replayed": true,
+      "rows": 336,
+      "scope": "declared finite ordinary unique-ID words; not production coverage",
+      "source_provenance": {
+        "archive": "c1aaba3d90d7bb153f3c1a418fb0493493087334bfee72dc568993493b6294f1",
+        "lowering_outcomes_rechecked": 672,
+        "premises": [
+          "immutable-logical-capture-and-unchanged-retained-payload",
+          "authentic-prepared-move",
+          "ordinary-unlocked-unique-ID-words",
+          "no-hidden-effects-or-reentry-through-requested-commit",
+          "abort-is-declared-alternative-not-implemented-fix"
+        ],
+        "source_revision": "6f740969ae0c6188e6845a9d62995f7890981669",
+        "underlying_artifacts": {
+          "obligation-closure/check.mjs": "35469fe02941f8dda767094d34bc7b8405038b72d11635d0fe2da43501ad3026",
+          "obligation-closure/results.json": "4e3caaf2dc596f6fcea54504330e49890d669ef3aedf100bb2406fb5792c4001",
+          "paint-composition/check.mjs": "01cc8c56ba96f3ec57e09388c924c4d7a612c0faa87cb8b15aeea0c17dd19342",
+          "paint-composition/results.json": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37",
+          "stale-prefix-calculus/results.json": "aac5c69f96997a319aa7d15c072709b9ebfa21619f001c88cd00d9db6f69906f",
+          "storybook-causal/evidence.json": "63a061563e7af7ba73a1211d55dc977e4121bea4e666505c0473e946944e6d68",
+          "storybook-effect-contract/results.json": "c40d71575e8a272c0c7a39054c3e4ff16acba272a8f30c8620cb0ccf7d0213bf"
+        }
+      },
+      "status": "MINIMUM_IN_DECLARED_MODEL"
+    },
+    "paint-preserve-and-serve-raw": {
+      "allowed_digest": "1eceb758ceb3e3a243dab602922ee339a0a108cb8b029e190f6ad29a4692b608",
+      "certificate": {
+        "constraints": [
+          [
+            "layerCount"
+          ],
+          [
+            "hasB"
+          ],
+          [
+            "hasA"
+          ]
+        ],
+        "cost": 4,
+        "fibers": 11,
+        "full": {
+          "admitted_fibers": 96,
+          "admitted_field_cost": 9,
+          "rows": 336
+        },
+        "hitting_certificate": {
+          "cost": 4,
+          "lower_tree": {
+            "prune_packing": [
+              [
+                "layerCount"
+              ],
+              [
+                "hasA"
+              ],
+              [
+                "hasB"
+              ]
+            ]
+          },
+          "selected": [
+            "hasA",
+            "hasB",
+            "layerCount"
+          ],
+          "stats": {
+            "search_nodes": 1,
+            "search_pruned": 1
+          }
+        },
+        "policy": {
+          "[false,false,0]": "abort",
+          "[false,false,1]": "abort",
+          "[false,false,2]": "abort",
+          "[false,true,1]": "abort",
+          "[false,true,2]": "abort",
+          "[false,true,3]": "abort",
+          "[true,false,1]": "abort",
+          "[true,false,2]": "abort",
+          "[true,false,3]": "abort",
+          "[true,true,2]": "apply-old",
+          "[true,true,3]": "abort"
+        },
+        "proof_nodes": 1,
+        "search_nodes_total": 4,
+        "selected": [
+          "hasA",
+          "hasB",
+          "layerCount"
+        ],
+        "solver_calls": 4,
+        "status": "MINIMUM_IN_DECLARED_MODEL",
+        "trace": [
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "apply-old"
+                ],
+                "bad": {
+                  "abort": {
+                    "bad_outcome": {
+                      "events": [
+                        "foreign_commit",
+                        "preview_commit"
+                      ],
+                      "postWord": [
+                        "a",
+                        "b"
+                      ],
+                      "terminal": "rejected"
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "paint-046",
+                "input": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": true,
+                  "currentWord": [
+                    "a",
+                    "b"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": true,
+                  "freshWord": [
+                    "b",
+                    "a"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "b"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [
+                    "foreign_commit",
+                    "preview_commit"
+                  ],
+                  "previewCommitted": true
+                }
+              },
+              {
+                "allowed": [
+                  "abort"
+                ],
+                "bad": {
+                  "apply-old": {
+                    "bad_outcome": {
+                      "events": [
+                        "foreign_commit",
+                        "preview_commit",
+                        "requested_commit"
+                      ],
+                      "postWord": [
+                        "b",
+                        "a"
+                      ],
+                      "terminal": "normal"
+                    }
+                  }
+                },
+                "evidence": "paint-composition/reentryAfterFreshnessCheck: old-apply lower only",
+                "id": "paint-150",
+                "input": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": false,
+                  "currentWord": [
+                    "a",
+                    "b",
+                    "c"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": true,
+                  "freshWord": [
+                    "b",
+                    "a",
+                    "c"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 3,
+                  "memberMask": [
+                    "a",
+                    "b",
+                    "c"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [
+                    "foreign_commit",
+                    "preview_commit"
+                  ],
+                  "previewCommitted": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "layerCount"
+            ],
+            "fields": [
+              "earlyRefSame"
+            ],
+            "observation": [
+              true
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "apply-old"
+                ],
+                "bad": {
+                  "abort": {
+                    "bad_outcome": {
+                      "events": [],
+                      "postWord": [
+                        "a",
+                        "b"
+                      ],
+                      "terminal": "rejected"
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "paint-040",
+                "input": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": true,
+                  "currentWord": [
+                    "a",
+                    "b"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": [
+                    "b",
+                    "a"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "b"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              },
+              {
+                "allowed": [
+                  "abort"
+                ],
+                "bad": {
+                  "apply-old": {
+                    "bad_outcome": {
+                      "events": [
+                        "requested_commit"
+                      ],
+                      "postWord": [
+                        "b",
+                        "a"
+                      ],
+                      "terminal": "normal"
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "paint-056",
+                "input": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": false,
+                  "currentWord": [
+                    "a",
+                    "c"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": null,
+                  "hasA": true,
+                  "hasB": false,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "c"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              }
+            ],
+            "distinguishers": [
+              "hasB"
+            ],
+            "fields": [
+              "layerCount"
+            ],
+            "observation": [
+              2
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "apply-old"
+                ],
+                "bad": {
+                  "abort": {
+                    "bad_outcome": {
+                      "events": [],
+                      "postWord": [
+                        "a",
+                        "b"
+                      ],
+                      "terminal": "rejected"
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "paint-040",
+                "input": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": true,
+                  "currentWord": [
+                    "a",
+                    "b"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": [
+                    "b",
+                    "a"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "b"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              },
+              {
+                "allowed": [
+                  "abort"
+                ],
+                "bad": {
+                  "apply-old": {
+                    "bad_outcome": {
+                      "events": [
+                        "requested_commit"
+                      ],
+                      "postWord": [
+                        "b",
+                        "a"
+                      ],
+                      "terminal": "normal"
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "paint-080",
+                "input": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": false,
+                  "currentWord": [
+                    "b",
+                    "c"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": null,
+                  "hasA": false,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "b",
+                    "c"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              }
+            ],
+            "distinguishers": [
+              "hasA"
+            ],
+            "fields": [
+              "hasB",
+              "layerCount"
+            ],
+            "observation": [
+              true,
+              2
+            ]
+          }
+        ]
+      },
+      "coverage": "exact-on-declared-domain",
+      "cut": "after-preview-and-callbacks-before-requested-application",
+      "independent_small_subset_oracle": {
+        "minimum": 4,
+        "subsets": 256,
+        "ties": [
+          [
+            "hasA",
+            "hasB",
+            "layerCount"
+          ]
+        ]
+      },
+      "outcomes": 672,
+      "query_digest": "147aa45df5f367dad7bf8431f7719717c5396fb6a51228d6f653885b121a5a41",
+      "relation_digest": "e918671e6ffd3ec255e6c08e4bebd1094a00db721b2db80c981b35316da7ac64",
+      "replayed": true,
+      "rows": 336,
+      "scope": "declared finite ordinary unique-ID words; not production coverage",
+      "source_provenance": {
+        "archive": "c1aaba3d90d7bb153f3c1a418fb0493493087334bfee72dc568993493b6294f1",
+        "lowering_outcomes_rechecked": 672,
+        "premises": [
+          "immutable-logical-capture-and-unchanged-retained-payload",
+          "authentic-prepared-move",
+          "ordinary-unlocked-unique-ID-words",
+          "no-hidden-effects-or-reentry-through-requested-commit",
+          "abort-is-declared-alternative-not-implemented-fix"
+        ],
+        "source_revision": "6f740969ae0c6188e6845a9d62995f7890981669",
+        "underlying_artifacts": {
+          "obligation-closure/check.mjs": "35469fe02941f8dda767094d34bc7b8405038b72d11635d0fe2da43501ad3026",
+          "obligation-closure/results.json": "4e3caaf2dc596f6fcea54504330e49890d669ef3aedf100bb2406fb5792c4001",
+          "paint-composition/check.mjs": "01cc8c56ba96f3ec57e09388c924c4d7a612c0faa87cb8b15aeea0c17dd19342",
+          "paint-composition/results.json": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37",
+          "stale-prefix-calculus/results.json": "aac5c69f96997a319aa7d15c072709b9ebfa21619f001c88cd00d9db6f69906f",
+          "storybook-causal/evidence.json": "63a061563e7af7ba73a1211d55dc977e4121bea4e666505c0473e946944e6d68",
+          "storybook-effect-contract/results.json": "c40d71575e8a272c0c7a39054c3e4ff16acba272a8f30c8620cb0ccf7d0213bf"
+        }
+      },
+      "status": "MINIMUM_IN_DECLARED_MODEL"
+    },
+    "partial-unknown": {
+      "reason": "relation coverage not exact; exact minimum unavailable",
+      "status": "UNKNOWN"
+    },
+    "rust-changed-contract": {
+      "allowed_digest": "620413b709139f628c2fed5da5ad67c524ac525367511f170d390f4c042b63dc",
+      "certificate": {
+        "empty_rows": 1024,
+        "full": {
+          "admitted_fibers": 4096,
+          "admitted_field_cost": 13,
+          "rows": 4096
+        },
+        "status": "NO_ACTION_IN_DECLARED_ROW",
+        "witness": {
+          "allowed": [],
+          "bad": {
+            "validate": {
+              "bad_outcome": {
+                "amount_percent": 100,
+                "bypassed": false,
+                "enabled": false,
+                "events": [],
+                "model": "RawNindPublicBayerRelease5_6_0",
+                "predBypassed": false,
+                "predEnabled": false,
+                "predPresent": false,
+                "present": false
+              }
+            }
+          },
+          "evidence": "rust-fresh changed-contract controlled witness; compiler MIR/const evidence, not native runtime",
+          "id": "rust-2660",
+          "input": {
+            "amount_percent": 100,
+            "bypassed": false,
+            "enabled": true,
+            "model": "RawNindPublicBayerRelease5_6_0",
+            "present": true,
+            "requestedPresent": false
+          }
+        }
+      },
+      "coverage": "exact-on-declared-domain",
+      "cut": "owned-record-return",
+      "independent_small_subset_oracle": {
+        "minimum": null,
+        "subsets": 64,
+        "ties": []
+      },
+      "outcomes": 4096,
+      "query_digest": "cc18048b3e62dfb8e580c600d19598d7067d74a09531c805c0cf0b8978306fa4",
+      "relation_digest": "5d10da7aee81dbf6e01fc8856c93fd9db941a7109e20d3a790b1991dafb9e0dc",
+      "replayed": true,
+      "rows": 4096,
+      "scope": "archived isolated Rust owned-record structural domain only; no production or serde validity",
+      "source_provenance": {
+        "archive": "a8814cec619f3228d22ff07b61e0b891049f04ca0a15112196e30488539c5915",
+        "ir_sha256": "eccf5546b2392e56ea27018f44a4e54b37243f17407f5badd2bb25af4960d8cb",
+        "method_sha256": "e7a100ffe75596b04044f6068f03befd795651bc70a62eba9943421de7e85309",
+        "premises": [
+          "isolated owned scalar projection",
+          "frozen source facet",
+          "complete acyclic typed bool field MIR",
+          "no external effects"
+        ],
+        "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+        "runtime_mir_sha256": "33eb178a139c276870b68054733be1c292decf1815b6d36f2d964c5f35a58925"
+      },
+      "status": "NO_ACTION_IN_DECLARED_ROW"
+    },
+    "rust-record-policy": {
+      "allowed_digest": "b92ba3770bf70b5817e385c7b5eec032d08288c298a80093c82f0c1edb77230b",
+      "certificate": {
+        "constraints": [],
+        "cost": 0,
+        "fibers": 1,
+        "full": {
+          "admitted_fibers": 4096,
+          "admitted_field_cost": 13,
+          "rows": 4096
+        },
+        "hitting_certificate": {
+          "cost": 0,
+          "lower_tree": {
+            "prune_packing": []
+          },
+          "selected": [],
+          "stats": {
+            "search_nodes": 1,
+            "search_pruned": 1
+          }
+        },
+        "policy": {
+          "[]": "validate"
+        },
+        "proof_nodes": 1,
+        "search_nodes_total": 2,
+        "selected": [],
+        "solver_calls": 2,
+        "status": "MINIMUM_IN_DECLARED_MODEL",
+        "trace": [
+          {
+            "adequate": true,
+            "fields": [
+              "requestedPresent"
+            ],
+            "seek_cheaper": true
+          }
+        ]
+      },
+      "coverage": "exact-on-declared-domain",
+      "cut": "owned-record-return",
+      "independent_small_subset_oracle": {
+        "minimum": 0,
+        "subsets": 64,
+        "ties": [
+          []
+        ]
+      },
+      "outcomes": 4096,
+      "query_digest": "cc5d558e28d96fb427116a702a99752b618490f48ce573c3cd48de9e0caad647",
+      "relation_digest": "5d10da7aee81dbf6e01fc8856c93fd9db941a7109e20d3a790b1991dafb9e0dc",
+      "replayed": true,
+      "rows": 4096,
+      "scope": "archived isolated Rust owned-record structural domain only; no production or serde validity",
+      "source_provenance": {
+        "archive": "a8814cec619f3228d22ff07b61e0b891049f04ca0a15112196e30488539c5915",
+        "ir_sha256": "eccf5546b2392e56ea27018f44a4e54b37243f17407f5badd2bb25af4960d8cb",
+        "method_sha256": "e7a100ffe75596b04044f6068f03befd795651bc70a62eba9943421de7e85309",
+        "premises": [
+          "isolated owned scalar projection",
+          "frozen source facet",
+          "complete acyclic typed bool field MIR",
+          "no external effects"
+        ],
+        "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+        "runtime_mir_sha256": "33eb178a139c276870b68054733be1c292decf1815b6d36f2d964c5f35a58925"
+      },
+      "status": "MINIMUM_IN_DECLARED_MODEL"
+    },
+    "rust-return-classifier": {
+      "allowed_digest": "fb96350486f3a8f5a5fa3ee9098438befef333270819cc62a6b50274d4339fa0",
+      "certificate": {
+        "constraints": [
+          [
+            "enabled"
+          ],
+          [
+            "requestedPresent"
+          ],
+          [
+            "bypassed"
+          ]
+        ],
+        "cost": 3,
+        "fibers": 8,
+        "full": {
+          "admitted_fibers": 4096,
+          "admitted_field_cost": 13,
+          "rows": 4096
+        },
+        "hitting_certificate": {
+          "cost": 3,
+          "lower_tree": {
+            "prune_packing": [
+              [
+                "bypassed"
+              ],
+              [
+                "enabled"
+              ],
+              [
+                "requestedPresent"
+              ]
+            ]
+          },
+          "selected": [
+            "bypassed",
+            "enabled",
+            "requestedPresent"
+          ],
+          "stats": {
+            "search_nodes": 1,
+            "search_pruned": 1
+          }
+        },
+        "policy": {
+          "[false,false,false]": "predict-000",
+          "[false,false,true]": "predict-100",
+          "[false,true,false]": "predict-000",
+          "[false,true,true]": "predict-101",
+          "[true,false,false]": "predict-000",
+          "[true,false,true]": "predict-110",
+          "[true,true,false]": "predict-000",
+          "[true,true,true]": "predict-111"
+        },
+        "proof_nodes": 1,
+        "search_nodes_total": 4,
+        "selected": [
+          "bypassed",
+          "enabled",
+          "requestedPresent"
+        ],
+        "solver_calls": 4,
+        "status": "MINIMUM_IN_DECLARED_MODEL",
+        "trace": [
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "predict-100"
+                ],
+                "bad": {
+                  "predict-000": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": false,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-001": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": true,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-010": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": false,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-011": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": true,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-101": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": true,
+                      "predPresent": true,
+                      "present": true
+                    }
+                  },
+                  "predict-110": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": false,
+                      "predPresent": true,
+                      "present": true
+                    }
+                  },
+                  "predict-111": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": true,
+                      "predPresent": true,
+                      "present": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "rust-0256",
+                "input": {
+                  "amount_percent": 0,
+                  "bypassed": false,
+                  "enabled": false,
+                  "model": "RawNindPublicBayerRelease5_6_0",
+                  "present": false,
+                  "requestedPresent": true
+                }
+              },
+              {
+                "allowed": [
+                  "predict-101"
+                ],
+                "bad": {
+                  "predict-000": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": true,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": false,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-001": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": true,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": true,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-010": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": true,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": false,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-011": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": true,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": true,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-100": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": true,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": false,
+                      "predPresent": true,
+                      "present": true
+                    }
+                  },
+                  "predict-110": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": true,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": false,
+                      "predPresent": true,
+                      "present": true
+                    }
+                  },
+                  "predict-111": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": true,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": true,
+                      "predPresent": true,
+                      "present": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "rust-0768",
+                "input": {
+                  "amount_percent": 0,
+                  "bypassed": false,
+                  "enabled": true,
+                  "model": "RawNindPublicBayerRelease5_6_0",
+                  "present": false,
+                  "requestedPresent": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "enabled"
+            ],
+            "fields": [
+              "requestedPresent"
+            ],
+            "observation": [
+              true
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "predict-000"
+                ],
+                "bad": {
+                  "predict-001": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": true,
+                      "predPresent": false,
+                      "present": false
+                    }
+                  },
+                  "predict-010": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": false,
+                      "predPresent": false,
+                      "present": false
+                    }
+                  },
+                  "predict-011": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": true,
+                      "predPresent": false,
+                      "present": false
+                    }
+                  },
+                  "predict-100": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": false,
+                      "predPresent": true,
+                      "present": false
+                    }
+                  },
+                  "predict-101": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": true,
+                      "predPresent": true,
+                      "present": false
+                    }
+                  },
+                  "predict-110": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": false,
+                      "predPresent": true,
+                      "present": false
+                    }
+                  },
+                  "predict-111": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": true,
+                      "predPresent": true,
+                      "present": false
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "rust-0000",
+                "input": {
+                  "amount_percent": 0,
+                  "bypassed": false,
+                  "enabled": false,
+                  "model": "RawNindPublicBayerRelease5_6_0",
+                  "present": false,
+                  "requestedPresent": false
+                }
+              },
+              {
+                "allowed": [
+                  "predict-100"
+                ],
+                "bad": {
+                  "predict-000": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": false,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-001": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": true,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-010": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": false,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-011": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": true,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-101": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": true,
+                      "predPresent": true,
+                      "present": true
+                    }
+                  },
+                  "predict-110": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": false,
+                      "predPresent": true,
+                      "present": true
+                    }
+                  },
+                  "predict-111": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": true,
+                      "predPresent": true,
+                      "present": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "rust-0256",
+                "input": {
+                  "amount_percent": 0,
+                  "bypassed": false,
+                  "enabled": false,
+                  "model": "RawNindPublicBayerRelease5_6_0",
+                  "present": false,
+                  "requestedPresent": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "requestedPresent"
+            ],
+            "fields": [
+              "enabled"
+            ],
+            "observation": [
+              false
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "predict-100"
+                ],
+                "bad": {
+                  "predict-000": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": false,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-001": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": true,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-010": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": false,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-011": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": true,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-101": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": true,
+                      "predPresent": true,
+                      "present": true
+                    }
+                  },
+                  "predict-110": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": false,
+                      "predPresent": true,
+                      "present": true
+                    }
+                  },
+                  "predict-111": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": false,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": true,
+                      "predPresent": true,
+                      "present": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "rust-0256",
+                "input": {
+                  "amount_percent": 0,
+                  "bypassed": false,
+                  "enabled": false,
+                  "model": "RawNindPublicBayerRelease5_6_0",
+                  "present": false,
+                  "requestedPresent": true
+                }
+              },
+              {
+                "allowed": [
+                  "predict-110"
+                ],
+                "bad": {
+                  "predict-000": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": true,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": false,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-001": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": true,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": true,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-010": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": true,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": false,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-011": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": true,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": true,
+                      "predPresent": false,
+                      "present": true
+                    }
+                  },
+                  "predict-100": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": true,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": false,
+                      "predPresent": true,
+                      "present": true
+                    }
+                  },
+                  "predict-101": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": true,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": false,
+                      "predEnabled": true,
+                      "predPresent": true,
+                      "present": true
+                    }
+                  },
+                  "predict-111": {
+                    "bad_outcome": {
+                      "amount_percent": 0,
+                      "bypassed": true,
+                      "enabled": false,
+                      "events": [],
+                      "model": "RawNindPublicBayerRelease5_6_0",
+                      "predBypassed": true,
+                      "predEnabled": true,
+                      "predPresent": true,
+                      "present": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "rust-1280",
+                "input": {
+                  "amount_percent": 0,
+                  "bypassed": true,
+                  "enabled": false,
+                  "model": "RawNindPublicBayerRelease5_6_0",
+                  "present": false,
+                  "requestedPresent": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "bypassed"
+            ],
+            "fields": [
+              "enabled",
+              "requestedPresent"
+            ],
+            "observation": [
+              false,
+              true
+            ]
+          }
+        ]
+      },
+      "coverage": "exact-on-declared-domain",
+      "cut": "owned-record-return",
+      "independent_small_subset_oracle": {
+        "minimum": 3,
+        "subsets": 64,
+        "ties": [
+          [
+            "bypassed",
+            "enabled",
+            "requestedPresent"
+          ]
+        ]
+      },
+      "outcomes": 32768,
+      "query_digest": "2206713f506e0e67a2ea2d09889ff1ce67647641cee979a1cd20e5ee08340e0d",
+      "relation_digest": "5d10da7aee81dbf6e01fc8856c93fd9db941a7109e20d3a790b1991dafb9e0dc",
+      "replayed": true,
+      "rows": 4096,
+      "scope": "archived isolated Rust owned-record structural domain only; no production or serde validity",
+      "source_provenance": {
+        "archive": "a8814cec619f3228d22ff07b61e0b891049f04ca0a15112196e30488539c5915",
+        "ir_sha256": "eccf5546b2392e56ea27018f44a4e54b37243f17407f5badd2bb25af4960d8cb",
+        "method_sha256": "e7a100ffe75596b04044f6068f03befd795651bc70a62eba9943421de7e85309",
+        "premises": [
+          "isolated owned scalar projection",
+          "frozen source facet",
+          "complete acyclic typed bool field MIR",
+          "no external effects"
+        ],
+        "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+        "runtime_mir_sha256": "33eb178a139c276870b68054733be1c292decf1815b6d36f2d964c5f35a58925"
+      },
+      "status": "MINIMUM_IN_DECLARED_MODEL"
+    },
+    "storybook-joint-derived": {
+      "allowed_digest": "161fcb7046ee76e217400cf373e9530a188b7bd0ca1338cd00a3b7d79f0603fe",
+      "certificate": {
+        "constraints": [
+          [
+            "clearGuard",
+            "localEqS"
+          ],
+          [
+            "eitherIdentity",
+            "eqNS"
+          ]
+        ],
+        "cost": 2,
+        "fibers": 3,
+        "full": {
+          "admitted_fibers": 40,
+          "admitted_field_cost": 8,
+          "rows": 40
+        },
+        "hitting_certificate": {
+          "cost": 2,
+          "lower_tree": {
+            "prune_packing": [
+              [
+                "clearGuard",
+                "localEqS"
+              ],
+              [
+                "eitherIdentity",
+                "eqNS"
+              ]
+            ]
+          },
+          "selected": [
+            "clearGuard",
+            "eitherIdentity"
+          ],
+          "stats": {
+            "search_nodes": 1,
+            "search_pruned": 1
+          }
+        },
+        "policy": {
+          "[false,false]": "continue-keep",
+          "[false,true]": "return-keep",
+          "[true,true]": "return-clear"
+        },
+        "proof_nodes": 1,
+        "search_nodes_total": 3,
+        "selected": [
+          "clearGuard",
+          "eitherIdentity"
+        ],
+        "solver_calls": 3,
+        "status": "MINIMUM_IN_DECLARED_MODEL",
+        "trace": [
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "return-keep"
+                ],
+                "bad": {
+                  "continue-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  },
+                  "continue-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  },
+                  "return-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": true,
+                      "returned": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "storybook-018",
+                "input": {
+                  "clearGuard": false,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": true,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": false,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              },
+              {
+                "allowed": [
+                  "return-clear"
+                ],
+                "bad": {
+                  "continue-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  },
+                  "continue-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  },
+                  "return-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": true
+                    }
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-022",
+                "input": {
+                  "clearGuard": true,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": true,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "clearGuard",
+              "localEqS"
+            ],
+            "fields": [
+              "eitherIdentity"
+            ],
+            "observation": [
+              true
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "continue-keep"
+                ],
+                "bad": {
+                  "continue-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": false
+                    }
+                  },
+                  "return-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": true,
+                      "returned": false
+                    }
+                  },
+                  "return-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": false
+                    }
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-006",
+                "input": {
+                  "clearGuard": false,
+                  "eitherIdentity": false,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": false
+                }
+              },
+              {
+                "allowed": [
+                  "return-keep"
+                ],
+                "bad": {
+                  "continue-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  },
+                  "continue-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  },
+                  "return-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": true,
+                      "returned": true
+                    }
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-014",
+                "input": {
+                  "clearGuard": false,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": true,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "eitherIdentity",
+              "eqNS"
+            ],
+            "fields": [
+              "clearGuard"
+            ],
+            "observation": [
+              false
+            ]
+          }
+        ]
+      },
+      "coverage": "exact-on-declared-domain",
+      "cut": "before-nativeState-guard-with-normal-ack-and-falsy-deferred",
+      "independent_small_subset_oracle": {
+        "minimum": 2,
+        "subsets": 256,
+        "ties": [
+          [
+            "clearGuard",
+            "eitherIdentity"
+          ]
+        ]
+      },
+      "outcomes": 160,
+      "query_digest": "c75b15d5c10e18684206fece434ad1906b9ddf67be45f9935ecbdc869cfd0f8f",
+      "relation_digest": "c6002a8c164f72f76eb4784d88ac6ef07f723e323ea339af69c5db612f5870bb",
+      "replayed": true,
+      "rows": 40,
+      "scope": "conditional frozen normal no-deferred continuation equality types; not production coverage",
+      "source_provenance": {
+        "archive": "c1aaba3d90d7bb153f3c1a418fb0493493087334bfee72dc568993493b6294f1",
+        "lowering_outcomes_rechecked": 160,
+        "premises": [
+          "await-and-verify-completed-normally",
+          "finally-local-deferred-falsy",
+          "ordinary-sync-data-semantics",
+          "no-unmodeled-reentry"
+        ],
+        "source_revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+        "underlying_artifacts": {
+          "obligation-closure/check.mjs": "35469fe02941f8dda767094d34bc7b8405038b72d11635d0fe2da43501ad3026",
+          "obligation-closure/results.json": "4e3caaf2dc596f6fcea54504330e49890d669ef3aedf100bb2406fb5792c4001",
+          "paint-composition/check.mjs": "01cc8c56ba96f3ec57e09388c924c4d7a612c0faa87cb8b15aeea0c17dd19342",
+          "paint-composition/results.json": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37",
+          "stale-prefix-calculus/results.json": "aac5c69f96997a319aa7d15c072709b9ebfa21619f001c88cd00d9db6f69906f",
+          "storybook-causal/evidence.json": "63a061563e7af7ba73a1211d55dc977e4121bea4e666505c0473e946944e6d68",
+          "storybook-effect-contract/results.json": "c40d71575e8a272c0c7a39054c3e4ff16acba272a8f30c8620cb0ccf7d0213bf"
+        }
+      },
+      "status": "MINIMUM_IN_DECLARED_MODEL"
+    },
+    "storybook-joint-raw": {
+      "allowed_digest": "161fcb7046ee76e217400cf373e9530a188b7bd0ca1338cd00a3b7d79f0603fe",
+      "certificate": {
+        "constraints": [
+          [
+            "eqNS"
+          ],
+          [
+            "eqNE"
+          ],
+          [
+            "localEqS"
+          ]
+        ],
+        "cost": 3,
+        "fibers": 8,
+        "full": {
+          "admitted_fibers": 40,
+          "admitted_field_cost": 6,
+          "rows": 40
+        },
+        "hitting_certificate": {
+          "cost": 3,
+          "lower_tree": {
+            "prune_packing": [
+              [
+                "eqNE"
+              ],
+              [
+                "eqNS"
+              ],
+              [
+                "localEqS"
+              ]
+            ]
+          },
+          "selected": [
+            "eqNE",
+            "eqNS",
+            "localEqS"
+          ],
+          "stats": {
+            "search_nodes": 1,
+            "search_pruned": 1
+          }
+        },
+        "policy": {
+          "[false,false,false]": "continue-keep",
+          "[false,false,true]": "continue-keep",
+          "[false,true,false]": "return-keep",
+          "[false,true,true]": "return-keep",
+          "[true,false,false]": "return-keep",
+          "[true,false,true]": "return-clear",
+          "[true,true,false]": "return-keep",
+          "[true,true,true]": "return-clear"
+        },
+        "proof_nodes": 1,
+        "search_nodes_total": 4,
+        "selected": [
+          "eqNE",
+          "eqNS",
+          "localEqS"
+        ],
+        "solver_calls": 4,
+        "status": "MINIMUM_IN_DECLARED_MODEL",
+        "trace": [
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "continue-keep"
+                ],
+                "bad": {
+                  "continue-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": false
+                    }
+                  },
+                  "return-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": true,
+                      "returned": false
+                    }
+                  },
+                  "return-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": false
+                    }
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-006",
+                "input": {
+                  "clearGuard": false,
+                  "eitherIdentity": false,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": false
+                }
+              },
+              {
+                "allowed": [
+                  "return-keep"
+                ],
+                "bad": {
+                  "continue-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  },
+                  "continue-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  },
+                  "return-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": true,
+                      "returned": true
+                    }
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-014",
+                "input": {
+                  "clearGuard": false,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": true,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "eqNS"
+            ],
+            "fields": [
+              "eqNE"
+            ],
+            "observation": [
+              false
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "continue-keep"
+                ],
+                "bad": {
+                  "continue-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": false
+                    }
+                  },
+                  "return-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": true,
+                      "returned": false
+                    }
+                  },
+                  "return-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": false
+                    }
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-006",
+                "input": {
+                  "clearGuard": false,
+                  "eitherIdentity": false,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": false
+                }
+              },
+              {
+                "allowed": [
+                  "return-clear"
+                ],
+                "bad": {
+                  "continue-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  },
+                  "continue-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  },
+                  "return-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": true
+                    }
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-022",
+                "input": {
+                  "clearGuard": true,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": true,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "eqNE"
+            ],
+            "fields": [
+              "eqNS"
+            ],
+            "observation": [
+              false
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "return-keep"
+                ],
+                "bad": {
+                  "continue-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  },
+                  "continue-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  },
+                  "return-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": true,
+                      "returned": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "storybook-018",
+                "input": {
+                  "clearGuard": false,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": true,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": false,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              },
+              {
+                "allowed": [
+                  "return-clear"
+                ],
+                "bad": {
+                  "continue-clear": {
+                    "bad_outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  },
+                  "continue-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  },
+                  "return-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": true
+                    }
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-022",
+                "input": {
+                  "clearGuard": true,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": true,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "localEqS"
+            ],
+            "fields": [
+              "eqNE",
+              "eqNS"
+            ],
+            "observation": [
+              true,
+              false
+            ]
+          }
+        ]
+      },
+      "coverage": "exact-on-declared-domain",
+      "cut": "before-nativeState-guard-with-normal-ack-and-falsy-deferred",
+      "independent_small_subset_oracle": {
+        "minimum": 3,
+        "subsets": 64,
+        "ties": [
+          [
+            "eqNE",
+            "eqNS",
+            "localEqS"
+          ]
+        ]
+      },
+      "outcomes": 160,
+      "query_digest": "8343925d3cc9810297972c4e881ddc9fffc241c1c3ab38a75f68da618df12a5e",
+      "relation_digest": "c6002a8c164f72f76eb4784d88ac6ef07f723e323ea339af69c5db612f5870bb",
+      "replayed": true,
+      "rows": 40,
+      "scope": "conditional frozen normal no-deferred continuation equality types; not production coverage",
+      "source_provenance": {
+        "archive": "c1aaba3d90d7bb153f3c1a418fb0493493087334bfee72dc568993493b6294f1",
+        "lowering_outcomes_rechecked": 160,
+        "premises": [
+          "await-and-verify-completed-normally",
+          "finally-local-deferred-falsy",
+          "ordinary-sync-data-semantics",
+          "no-unmodeled-reentry"
+        ],
+        "source_revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+        "underlying_artifacts": {
+          "obligation-closure/check.mjs": "35469fe02941f8dda767094d34bc7b8405038b72d11635d0fe2da43501ad3026",
+          "obligation-closure/results.json": "4e3caaf2dc596f6fcea54504330e49890d669ef3aedf100bb2406fb5792c4001",
+          "paint-composition/check.mjs": "01cc8c56ba96f3ec57e09388c924c4d7a612c0faa87cb8b15aeea0c17dd19342",
+          "paint-composition/results.json": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37",
+          "stale-prefix-calculus/results.json": "aac5c69f96997a319aa7d15c072709b9ebfa21619f001c88cd00d9db6f69906f",
+          "storybook-causal/evidence.json": "63a061563e7af7ba73a1211d55dc977e4121bea4e666505c0473e946944e6d68",
+          "storybook-effect-contract/results.json": "c40d71575e8a272c0c7a39054c3e4ff16acba272a8f30c8620cb0ccf7d0213bf"
+        }
+      },
+      "status": "MINIMUM_IN_DECLARED_MODEL"
+    },
+    "storybook-return-derived": {
+      "allowed_digest": "2a7d3903b0465a7f03fc5a8ad84874f30e38c388e6837155a767255dea11cc62",
+      "certificate": {
+        "constraints": [
+          [
+            "eitherIdentity",
+            "eqNS"
+          ]
+        ],
+        "cost": 1,
+        "fibers": 2,
+        "full": {
+          "admitted_fibers": 40,
+          "admitted_field_cost": 8,
+          "rows": 40
+        },
+        "hitting_certificate": {
+          "cost": 1,
+          "lower_tree": {
+            "prune_packing": [
+              [
+                "eitherIdentity",
+                "eqNS"
+              ]
+            ]
+          },
+          "selected": [
+            "eitherIdentity"
+          ],
+          "stats": {
+            "search_nodes": 1,
+            "search_pruned": 1
+          }
+        },
+        "policy": {
+          "[false]": "continue-keep",
+          "[true]": "return-keep"
+        },
+        "proof_nodes": 1,
+        "search_nodes_total": 2,
+        "selected": [
+          "eitherIdentity"
+        ],
+        "solver_calls": 2,
+        "status": "MINIMUM_IN_DECLARED_MODEL",
+        "trace": [
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "continue-keep"
+                ],
+                "bad": {
+                  "return-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": false
+                    }
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-006",
+                "input": {
+                  "clearGuard": false,
+                  "eitherIdentity": false,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": false
+                }
+              },
+              {
+                "allowed": [
+                  "return-keep"
+                ],
+                "bad": {
+                  "continue-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-014",
+                "input": {
+                  "clearGuard": false,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": true,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "eitherIdentity",
+              "eqNS"
+            ],
+            "fields": [
+              "eqNE"
+            ],
+            "observation": [
+              false
+            ]
+          }
+        ]
+      },
+      "coverage": "exact-on-declared-domain",
+      "cut": "before-nativeState-guard-with-normal-ack-and-falsy-deferred",
+      "independent_small_subset_oracle": {
+        "minimum": 1,
+        "subsets": 256,
+        "ties": [
+          [
+            "eitherIdentity"
+          ]
+        ]
+      },
+      "outcomes": 80,
+      "query_digest": "73a1a803d1402c024f3dfe31d983ccecd1b535435180a3633b09a0e60a78d88b",
+      "relation_digest": "c6002a8c164f72f76eb4784d88ac6ef07f723e323ea339af69c5db612f5870bb",
+      "replayed": true,
+      "rows": 40,
+      "scope": "conditional frozen normal no-deferred continuation equality types; not production coverage",
+      "source_provenance": {
+        "archive": "c1aaba3d90d7bb153f3c1a418fb0493493087334bfee72dc568993493b6294f1",
+        "lowering_outcomes_rechecked": 160,
+        "premises": [
+          "await-and-verify-completed-normally",
+          "finally-local-deferred-falsy",
+          "ordinary-sync-data-semantics",
+          "no-unmodeled-reentry"
+        ],
+        "source_revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+        "underlying_artifacts": {
+          "obligation-closure/check.mjs": "35469fe02941f8dda767094d34bc7b8405038b72d11635d0fe2da43501ad3026",
+          "obligation-closure/results.json": "4e3caaf2dc596f6fcea54504330e49890d669ef3aedf100bb2406fb5792c4001",
+          "paint-composition/check.mjs": "01cc8c56ba96f3ec57e09388c924c4d7a612c0faa87cb8b15aeea0c17dd19342",
+          "paint-composition/results.json": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37",
+          "stale-prefix-calculus/results.json": "aac5c69f96997a319aa7d15c072709b9ebfa21619f001c88cd00d9db6f69906f",
+          "storybook-causal/evidence.json": "63a061563e7af7ba73a1211d55dc977e4121bea4e666505c0473e946944e6d68",
+          "storybook-effect-contract/results.json": "c40d71575e8a272c0c7a39054c3e4ff16acba272a8f30c8620cb0ccf7d0213bf"
+        }
+      },
+      "status": "MINIMUM_IN_DECLARED_MODEL"
+    },
+    "storybook-return-raw": {
+      "allowed_digest": "2a7d3903b0465a7f03fc5a8ad84874f30e38c388e6837155a767255dea11cc62",
+      "certificate": {
+        "constraints": [
+          [
+            "eqNS"
+          ],
+          [
+            "eqNE"
+          ]
+        ],
+        "cost": 2,
+        "fibers": 4,
+        "full": {
+          "admitted_fibers": 40,
+          "admitted_field_cost": 6,
+          "rows": 40
+        },
+        "hitting_certificate": {
+          "cost": 2,
+          "lower_tree": {
+            "prune_packing": [
+              [
+                "eqNE"
+              ],
+              [
+                "eqNS"
+              ]
+            ]
+          },
+          "selected": [
+            "eqNE",
+            "eqNS"
+          ],
+          "stats": {
+            "search_nodes": 1,
+            "search_pruned": 1
+          }
+        },
+        "policy": {
+          "[false,false]": "continue-keep",
+          "[false,true]": "return-keep",
+          "[true,false]": "return-keep",
+          "[true,true]": "return-keep"
+        },
+        "proof_nodes": 1,
+        "search_nodes_total": 3,
+        "selected": [
+          "eqNE",
+          "eqNS"
+        ],
+        "solver_calls": 3,
+        "status": "MINIMUM_IN_DECLARED_MODEL",
+        "trace": [
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "continue-keep"
+                ],
+                "bad": {
+                  "return-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": false
+                    }
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-006",
+                "input": {
+                  "clearGuard": false,
+                  "eitherIdentity": false,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": false
+                }
+              },
+              {
+                "allowed": [
+                  "return-keep"
+                ],
+                "bad": {
+                  "continue-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-014",
+                "input": {
+                  "clearGuard": false,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": true,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "eqNS"
+            ],
+            "fields": [
+              "eqNE"
+            ],
+            "observation": [
+              false
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "continue-keep"
+                ],
+                "bad": {
+                  "return-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": false
+                    }
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-006",
+                "input": {
+                  "clearGuard": false,
+                  "eitherIdentity": false,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": false
+                }
+              },
+              {
+                "allowed": [
+                  "return-keep"
+                ],
+                "bad": {
+                  "continue-keep": {
+                    "bad_outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    }
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-022",
+                "input": {
+                  "clearGuard": true,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": true,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "eqNE"
+            ],
+            "fields": [
+              "eqNS"
+            ],
+            "observation": [
+              false
+            ]
+          }
+        ]
+      },
+      "coverage": "exact-on-declared-domain",
+      "cut": "before-nativeState-guard-with-normal-ack-and-falsy-deferred",
+      "independent_small_subset_oracle": {
+        "minimum": 2,
+        "subsets": 64,
+        "ties": [
+          [
+            "eqNE",
+            "eqNS"
+          ]
+        ]
+      },
+      "outcomes": 80,
+      "query_digest": "c949b9c1510f88cacf6d4b8506f3b6a27a2ddb5e9d4907425b81a58f32b9aa8d",
+      "relation_digest": "c6002a8c164f72f76eb4784d88ac6ef07f723e323ea339af69c5db612f5870bb",
+      "replayed": true,
+      "rows": 40,
+      "scope": "conditional frozen normal no-deferred continuation equality types; not production coverage",
+      "source_provenance": {
+        "archive": "c1aaba3d90d7bb153f3c1a418fb0493493087334bfee72dc568993493b6294f1",
+        "lowering_outcomes_rechecked": 160,
+        "premises": [
+          "await-and-verify-completed-normally",
+          "finally-local-deferred-falsy",
+          "ordinary-sync-data-semantics",
+          "no-unmodeled-reentry"
+        ],
+        "source_revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+        "underlying_artifacts": {
+          "obligation-closure/check.mjs": "35469fe02941f8dda767094d34bc7b8405038b72d11635d0fe2da43501ad3026",
+          "obligation-closure/results.json": "4e3caaf2dc596f6fcea54504330e49890d669ef3aedf100bb2406fb5792c4001",
+          "paint-composition/check.mjs": "01cc8c56ba96f3ec57e09388c924c4d7a612c0faa87cb8b15aeea0c17dd19342",
+          "paint-composition/results.json": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37",
+          "stale-prefix-calculus/results.json": "aac5c69f96997a319aa7d15c072709b9ebfa21619f001c88cd00d9db6f69906f",
+          "storybook-causal/evidence.json": "63a061563e7af7ba73a1211d55dc977e4121bea4e666505c0473e946944e6d68",
+          "storybook-effect-contract/results.json": "c40d71575e8a272c0c7a39054c3e4ff16acba272a8f30c8620cb0ccf7d0213bf"
+        }
+      },
+      "status": "MINIMUM_IN_DECLARED_MODEL"
+    },
+    "supplied-pairs-minimum": {
+      "allowed_digest": "0d9b78288c5ef2942537706e52240a3859ec2a33d0ff847c69b102c8b10be37a",
+      "certificate": {
+        "constraints": [
+          [
+            "a00",
+            "b00"
+          ],
+          [
+            "a01",
+            "b01"
+          ],
+          [
+            "a02",
+            "b02"
+          ],
+          [
+            "a03",
+            "b03"
+          ],
+          [
+            "a04",
+            "b04"
+          ],
+          [
+            "a05",
+            "b05"
+          ],
+          [
+            "a06",
+            "b06"
+          ],
+          [
+            "a07",
+            "b07"
+          ],
+          [
+            "a08",
+            "b08"
+          ],
+          [
+            "a09",
+            "b09"
+          ],
+          [
+            "a10",
+            "b10"
+          ],
+          [
+            "a11",
+            "b11"
+          ]
+        ],
+        "cost": 12,
+        "fibers": 13,
+        "full": {
+          "admitted_fibers": 13,
+          "admitted_field_cost": 48,
+          "rows": 13
+        },
+        "hitting_certificate": {
+          "cost": 12,
+          "lower_tree": {
+            "prune_packing": [
+              [
+                "a00",
+                "b00"
+              ],
+              [
+                "a01",
+                "b01"
+              ],
+              [
+                "a02",
+                "b02"
+              ],
+              [
+                "a03",
+                "b03"
+              ],
+              [
+                "a04",
+                "b04"
+              ],
+              [
+                "a05",
+                "b05"
+              ],
+              [
+                "a06",
+                "b06"
+              ],
+              [
+                "a07",
+                "b07"
+              ],
+              [
+                "a08",
+                "b08"
+              ],
+              [
+                "a09",
+                "b09"
+              ],
+              [
+                "a10",
+                "b10"
+              ],
+              [
+                "a11",
+                "b11"
+              ]
+            ]
+          },
+          "selected": [
+            "a00",
+            "a01",
+            "a02",
+            "a03",
+            "a04",
+            "a05",
+            "a06",
+            "a07",
+            "a08",
+            "a09",
+            "a10",
+            "a11"
+          ],
+          "stats": {
+            "search_nodes": 1,
+            "search_pruned": 1
+          }
+        },
+        "policy": {
+          "[false,false,false,false,false,false,false,false,false,false,false,false]": "zero",
+          "[false,false,false,false,false,false,false,false,false,false,false,true]": "one",
+          "[false,false,false,false,false,false,false,false,false,false,true,false]": "one",
+          "[false,false,false,false,false,false,false,false,false,true,false,false]": "one",
+          "[false,false,false,false,false,false,false,false,true,false,false,false]": "one",
+          "[false,false,false,false,false,false,false,true,false,false,false,false]": "one",
+          "[false,false,false,false,false,false,true,false,false,false,false,false]": "one",
+          "[false,false,false,false,false,true,false,false,false,false,false,false]": "one",
+          "[false,false,false,false,true,false,false,false,false,false,false,false]": "one",
+          "[false,false,false,true,false,false,false,false,false,false,false,false]": "one",
+          "[false,false,true,false,false,false,false,false,false,false,false,false]": "one",
+          "[false,true,false,false,false,false,false,false,false,false,false,false]": "one",
+          "[true,false,false,false,false,false,false,false,false,false,false,false]": "one"
+        },
+        "proof_nodes": 1,
+        "search_nodes_total": 13,
+        "selected": [
+          "a00",
+          "a01",
+          "a02",
+          "a03",
+          "a04",
+          "a05",
+          "a06",
+          "a07",
+          "a08",
+          "a09",
+          "a10",
+          "a11"
+        ],
+        "solver_calls": 13,
+        "status": "MINIMUM_IN_DECLARED_MODEL",
+        "trace": [
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "zero"
+                ],
+                "bad": {
+                  "one": {
+                    "bad_outcome": {
+                      "pred": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row00",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": false
+                }
+              },
+              {
+                "allowed": [
+                  "one"
+                ],
+                "bad": {
+                  "zero": {
+                    "bad_outcome": {
+                      "pred": false
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row01",
+                "input": {
+                  "a00": true,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": true,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "a00",
+              "b00"
+            ],
+            "fields": [],
+            "observation": []
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "zero"
+                ],
+                "bad": {
+                  "one": {
+                    "bad_outcome": {
+                      "pred": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row00",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": false
+                }
+              },
+              {
+                "allowed": [
+                  "one"
+                ],
+                "bad": {
+                  "zero": {
+                    "bad_outcome": {
+                      "pred": false
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row02",
+                "input": {
+                  "a00": false,
+                  "a01": true,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": true,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "a01",
+              "b01"
+            ],
+            "fields": [
+              "a00"
+            ],
+            "observation": [
+              false
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "zero"
+                ],
+                "bad": {
+                  "one": {
+                    "bad_outcome": {
+                      "pred": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row00",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": false
+                }
+              },
+              {
+                "allowed": [
+                  "one"
+                ],
+                "bad": {
+                  "zero": {
+                    "bad_outcome": {
+                      "pred": false
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row03",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": true,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": true,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "a02",
+              "b02"
+            ],
+            "fields": [
+              "a00",
+              "a01"
+            ],
+            "observation": [
+              false,
+              false
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "zero"
+                ],
+                "bad": {
+                  "one": {
+                    "bad_outcome": {
+                      "pred": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row00",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": false
+                }
+              },
+              {
+                "allowed": [
+                  "one"
+                ],
+                "bad": {
+                  "zero": {
+                    "bad_outcome": {
+                      "pred": false
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row04",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": true,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": true,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "a03",
+              "b03"
+            ],
+            "fields": [
+              "a00",
+              "a01",
+              "a02"
+            ],
+            "observation": [
+              false,
+              false,
+              false
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "zero"
+                ],
+                "bad": {
+                  "one": {
+                    "bad_outcome": {
+                      "pred": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row00",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": false
+                }
+              },
+              {
+                "allowed": [
+                  "one"
+                ],
+                "bad": {
+                  "zero": {
+                    "bad_outcome": {
+                      "pred": false
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row05",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": true,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": true,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "a04",
+              "b04"
+            ],
+            "fields": [
+              "a00",
+              "a01",
+              "a02",
+              "a03"
+            ],
+            "observation": [
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "zero"
+                ],
+                "bad": {
+                  "one": {
+                    "bad_outcome": {
+                      "pred": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row00",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": false
+                }
+              },
+              {
+                "allowed": [
+                  "one"
+                ],
+                "bad": {
+                  "zero": {
+                    "bad_outcome": {
+                      "pred": false
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row06",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": true,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": true,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "a05",
+              "b05"
+            ],
+            "fields": [
+              "a00",
+              "a01",
+              "a02",
+              "a03",
+              "a04"
+            ],
+            "observation": [
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "zero"
+                ],
+                "bad": {
+                  "one": {
+                    "bad_outcome": {
+                      "pred": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row00",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": false
+                }
+              },
+              {
+                "allowed": [
+                  "one"
+                ],
+                "bad": {
+                  "zero": {
+                    "bad_outcome": {
+                      "pred": false
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row07",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": true,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": true,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "a06",
+              "b06"
+            ],
+            "fields": [
+              "a00",
+              "a01",
+              "a02",
+              "a03",
+              "a04",
+              "a05"
+            ],
+            "observation": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "zero"
+                ],
+                "bad": {
+                  "one": {
+                    "bad_outcome": {
+                      "pred": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row00",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": false
+                }
+              },
+              {
+                "allowed": [
+                  "one"
+                ],
+                "bad": {
+                  "zero": {
+                    "bad_outcome": {
+                      "pred": false
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row08",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": true,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": true,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "a07",
+              "b07"
+            ],
+            "fields": [
+              "a00",
+              "a01",
+              "a02",
+              "a03",
+              "a04",
+              "a05",
+              "a06"
+            ],
+            "observation": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "zero"
+                ],
+                "bad": {
+                  "one": {
+                    "bad_outcome": {
+                      "pred": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row00",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": false
+                }
+              },
+              {
+                "allowed": [
+                  "one"
+                ],
+                "bad": {
+                  "zero": {
+                    "bad_outcome": {
+                      "pred": false
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row09",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": true,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": true,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "a08",
+              "b08"
+            ],
+            "fields": [
+              "a00",
+              "a01",
+              "a02",
+              "a03",
+              "a04",
+              "a05",
+              "a06",
+              "a07"
+            ],
+            "observation": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "zero"
+                ],
+                "bad": {
+                  "one": {
+                    "bad_outcome": {
+                      "pred": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row00",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": false
+                }
+              },
+              {
+                "allowed": [
+                  "one"
+                ],
+                "bad": {
+                  "zero": {
+                    "bad_outcome": {
+                      "pred": false
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row10",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": true,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": true,
+                  "b10": false,
+                  "b11": false,
+                  "desired": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "a09",
+              "b09"
+            ],
+            "fields": [
+              "a00",
+              "a01",
+              "a02",
+              "a03",
+              "a04",
+              "a05",
+              "a06",
+              "a07",
+              "a08"
+            ],
+            "observation": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "zero"
+                ],
+                "bad": {
+                  "one": {
+                    "bad_outcome": {
+                      "pred": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row00",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": false
+                }
+              },
+              {
+                "allowed": [
+                  "one"
+                ],
+                "bad": {
+                  "zero": {
+                    "bad_outcome": {
+                      "pred": false
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row11",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": true,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": true,
+                  "b11": false,
+                  "desired": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "a10",
+              "b10"
+            ],
+            "fields": [
+              "a00",
+              "a01",
+              "a02",
+              "a03",
+              "a04",
+              "a05",
+              "a06",
+              "a07",
+              "a08",
+              "a09"
+            ],
+            "observation": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          {
+            "adequate": false,
+            "core": [
+              {
+                "allowed": [
+                  "zero"
+                ],
+                "bad": {
+                  "one": {
+                    "bad_outcome": {
+                      "pred": true
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row00",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": false,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": false,
+                  "desired": false
+                }
+              },
+              {
+                "allowed": [
+                  "one"
+                ],
+                "bad": {
+                  "zero": {
+                    "bad_outcome": {
+                      "pred": false
+                    }
+                  }
+                },
+                "evidence": null,
+                "id": "row12",
+                "input": {
+                  "a00": false,
+                  "a01": false,
+                  "a02": false,
+                  "a03": false,
+                  "a04": false,
+                  "a05": false,
+                  "a06": false,
+                  "a07": false,
+                  "a08": false,
+                  "a09": false,
+                  "a10": false,
+                  "a11": true,
+                  "b00": false,
+                  "b01": false,
+                  "b02": false,
+                  "b03": false,
+                  "b04": false,
+                  "b05": false,
+                  "b06": false,
+                  "b07": false,
+                  "b08": false,
+                  "b09": false,
+                  "b10": false,
+                  "b11": true,
+                  "desired": true
+                }
+              }
+            ],
+            "distinguishers": [
+              "a11",
+              "b11"
+            ],
+            "fields": [
+              "a00",
+              "a01",
+              "a02",
+              "a03",
+              "a04",
+              "a05",
+              "a06",
+              "a07",
+              "a08",
+              "a09",
+              "a10"
+            ],
+            "observation": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          }
+        ]
+      },
+      "coverage": "exact-on-declared-domain",
+      "cut": "prediction",
+      "full_subset_space": 16777216,
+      "outcomes": 26,
+      "query_digest": "3ed7e0e9ba733106c96b4da74e1dead76f745dac76f764be83f8210fb88db371",
+      "relation_digest": "5b21a1914e3f050a255e72d3edd023efa90eb706d915d53a2b370a33893c81b6",
+      "replayed": true,
+      "rows": 13,
+      "scope": "supplied finite model only",
+      "source_provenance": {},
+      "status": "MINIMUM_IN_DECLARED_MODEL"
+    }
+  },
+  "scope_limitation": "exact finite declared relation only; absent source/callback/production coverage UNKNOWN; no timing or complete-program claim"
+}

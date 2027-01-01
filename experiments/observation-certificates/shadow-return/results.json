@@ -1,0 +1,413 @@
+{
+  "revision": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+  "head": "cbc18af56eeef1a584e92fabc4081fe6d8af2423",
+  "provenance": [
+    {
+      "file": "apps/desktop/src/edit_persistence_coordinator.cpp",
+      "fixed_sha256": "4521abacd4b423ac7458641f9f38c5f815b9a8fed6fd7388493b937871c81f7a",
+      "head_sha256": "4521abacd4b423ac7458641f9f38c5f815b9a8fed6fd7388493b937871c81f7a",
+      "live_sha256": "8fe63d7e9ba26589f16d2dfd4b5661ea489c425edda280aefd14c05a0861f3ea"
+    },
+    {
+      "file": "apps/desktop/src/edit_task_runner.cpp",
+      "fixed_sha256": "8f3071bb0a74c84abba6d0e5cb52f81c411c37bc80b07b237cdb23a386aa7b20",
+      "head_sha256": "8f3071bb0a74c84abba6d0e5cb52f81c411c37bc80b07b237cdb23a386aa7b20",
+      "live_sha256": "1389d31c86bbf8fcce69657c2b515fa4108b2e5978e9ef43cd946883ec79a5e9"
+    }
+  ],
+  "exact_target_methods_fixed_head_live": {
+    "apply": "8f00a5561e5e990832dd3e20129b523ec4bcbc8de9410ef78f9dfa3a09f00ffc",
+    "finish": "b72f7bb643347b879c4bf7d7e6f8f852b3601dd368caba01ef2ad62ba3ede7e1",
+    "worker": "68d144cee10f23bc987e99d2684d5fbca7fd11de4672df5b0311dbb618515d13"
+  },
+  "archived_slice_hashes_checked": 6,
+  "archived_source_files_checked": 42,
+  "archived_program_files_checked": 10,
+  "archive_seals_verified": true,
+  "archive_plan_sha256": "8e75aae313e89df560a9add0bee4bcb5e3a27c92b7c706ce2ca32c840c752bae",
+  "archive_evidence_sha256": "c09a26bf22631f5ebb27aceb2a46b4f3a8700ce9b2ec543a8f6b036321a5c09f",
+  "scope": "exact frozen control slice, same generation, autosave, no newer draft for 5 archived rows, stable identity/revision, no pending actions/subscribers/reentry, relevant helpers terminate as specified; stop at status call; accepted path marker not durable proof",
+  "conditional_producer_rows": [
+    {
+      "photoMatches": false,
+      "pathMatches": false,
+      "snapshotChanged": false,
+      "tag": "reject",
+      "returned": false,
+      "accepted": false,
+      "prefix": [
+        "mismatch"
+      ],
+      "caller": "saved",
+      "required": "reject"
+    },
+    {
+      "photoMatches": false,
+      "pathMatches": false,
+      "snapshotChanged": true,
+      "tag": "reject",
+      "returned": false,
+      "accepted": false,
+      "prefix": [
+        "mismatch"
+      ],
+      "caller": "saved",
+      "required": "reject"
+    },
+    {
+      "photoMatches": false,
+      "pathMatches": true,
+      "snapshotChanged": false,
+      "tag": "reject",
+      "returned": false,
+      "accepted": false,
+      "prefix": [
+        "mismatch"
+      ],
+      "caller": "saved",
+      "required": "reject"
+    },
+    {
+      "photoMatches": false,
+      "pathMatches": true,
+      "snapshotChanged": true,
+      "tag": "reject",
+      "returned": false,
+      "accepted": false,
+      "prefix": [
+        "mismatch"
+      ],
+      "caller": "saved",
+      "required": "reject"
+    },
+    {
+      "photoMatches": true,
+      "pathMatches": false,
+      "snapshotChanged": false,
+      "tag": "reject",
+      "returned": false,
+      "accepted": false,
+      "prefix": [
+        "mismatch"
+      ],
+      "caller": "saved",
+      "required": "reject"
+    },
+    {
+      "photoMatches": true,
+      "pathMatches": false,
+      "snapshotChanged": true,
+      "tag": "reject",
+      "returned": false,
+      "accepted": false,
+      "prefix": [
+        "mismatch"
+      ],
+      "caller": "saved",
+      "required": "reject"
+    },
+    {
+      "photoMatches": true,
+      "pathMatches": true,
+      "snapshotChanged": false,
+      "tag": "accepted_clean",
+      "returned": false,
+      "accepted": true,
+      "prefix": [],
+      "caller": "saved",
+      "required": "saved"
+    },
+    {
+      "photoMatches": true,
+      "pathMatches": true,
+      "snapshotChanged": true,
+      "tag": "accepted_dirty",
+      "returned": true,
+      "accepted": true,
+      "prefix": [],
+      "caller": "followup",
+      "required": "followup"
+    }
+  ],
+  "conditional_no_newer_controller_rows": [
+    {
+      "errorEmpty": false,
+      "photoMatches": false,
+      "pathMatches": false,
+      "accepted": false,
+      "status": "returned-error",
+      "violation": false
+    },
+    {
+      "errorEmpty": false,
+      "photoMatches": false,
+      "pathMatches": true,
+      "accepted": false,
+      "status": "returned-error",
+      "violation": false
+    },
+    {
+      "errorEmpty": false,
+      "photoMatches": true,
+      "pathMatches": false,
+      "accepted": false,
+      "status": "returned-error",
+      "violation": false
+    },
+    {
+      "errorEmpty": false,
+      "photoMatches": true,
+      "pathMatches": true,
+      "accepted": false,
+      "status": "returned-error",
+      "violation": false
+    },
+    {
+      "errorEmpty": true,
+      "photoMatches": false,
+      "pathMatches": false,
+      "accepted": false,
+      "status": [
+        "mismatch",
+        "saved"
+      ],
+      "violation": true
+    },
+    {
+      "errorEmpty": true,
+      "photoMatches": false,
+      "pathMatches": true,
+      "accepted": false,
+      "status": [
+        "mismatch",
+        "saved"
+      ],
+      "violation": true
+    },
+    {
+      "errorEmpty": true,
+      "photoMatches": true,
+      "pathMatches": false,
+      "accepted": false,
+      "status": [
+        "mismatch",
+        "saved"
+      ],
+      "violation": true
+    },
+    {
+      "errorEmpty": true,
+      "photoMatches": true,
+      "pathMatches": true,
+      "accepted": true,
+      "status": [
+        "saved"
+      ],
+      "violation": false
+    }
+  ],
+  "archived_native_fixture_matches": [
+    "std-empty",
+    "std-message",
+    "wrong-photo",
+    "wrong-path",
+    "exact"
+  ],
+  "archived_violations": [
+    "std-empty",
+    "wrong-photo",
+    "wrong-path"
+  ],
+  "projection_fibers": {
+    "False": [
+      "reject",
+      "saved"
+    ],
+    "True": [
+      "followup"
+    ]
+  },
+  "minimum_return_tags_for_required_actions": 3,
+  "candidate_tag_fibers": {
+    "reject": [
+      "reject"
+    ],
+    "accepted_clean": [
+      "saved"
+    ],
+    "accepted_dirty": [
+      "followup"
+    ]
+  },
+  "mutation": {
+    "private": "replace || with &&",
+    "sha256": "be707decf88ff74866972a015fead578f0cc1d69dbb4a8255ad7dbc773cea1a8",
+    "newly_accepted_wrong_identity_rows": [
+      {
+        "photoMatches": false,
+        "pathMatches": true,
+        "snapshotChanged": false,
+        "tag": "accepted_clean",
+        "returned": false,
+        "accepted": true,
+        "prefix": [],
+        "caller": "saved",
+        "required": "reject"
+      },
+      {
+        "photoMatches": false,
+        "pathMatches": true,
+        "snapshotChanged": true,
+        "tag": "accepted_dirty",
+        "returned": true,
+        "accepted": true,
+        "prefix": [],
+        "caller": "followup",
+        "required": "reject"
+      },
+      {
+        "photoMatches": true,
+        "pathMatches": false,
+        "snapshotChanged": false,
+        "tag": "accepted_clean",
+        "returned": false,
+        "accepted": true,
+        "prefix": [],
+        "caller": "saved",
+        "required": "reject"
+      },
+      {
+        "photoMatches": true,
+        "pathMatches": false,
+        "snapshotChanged": true,
+        "tag": "accepted_dirty",
+        "returned": true,
+        "accepted": true,
+        "prefix": [],
+        "caller": "followup",
+        "required": "reject"
+      }
+    ]
+  },
+  "rejected_forged_certificates": 3,
+  "native_rebuild": false,
+  "production_reachability_proved": false,
+  "source_mapping_certificate": {
+    "apply_sha256": "8f00a5561e5e990832dd3e20129b523ec4bcbc8de9410ef78f9dfa3a09f00ffc",
+    "finish_sha256": "b72f7bb643347b879c4bf7d7e6f8f852b3601dd368caba01ef2ad62ba3ede7e1",
+    "mapping": {
+      "mismatch_guard": "||",
+      "reject_return": false,
+      "accept_return": "snapshotChanged",
+      "early_status": "mismatch",
+      "accept_marker": "reaches accepted tail/setPhotoVariants",
+      "apply_source_sha256": "8f00a5561e5e990832dd3e20129b523ec4bcbc8de9410ef78f9dfa3a09f00ffc",
+      "follow_up_guard": "return_bool",
+      "false_arm": "continue_to_saved_under_scope",
+      "error_guard": "!result.error.isEmpty()",
+      "finish_source_sha256": "b72f7bb643347b879c4bf7d7e6f8f852b3601dd368caba01ef2ad62ba3ede7e1"
+    },
+    "rows": [
+      {
+        "photoMatches": false,
+        "pathMatches": false,
+        "snapshotChanged": false,
+        "tag": "reject",
+        "returned": false,
+        "accepted": false,
+        "prefix": [
+          "mismatch"
+        ],
+        "caller": "saved",
+        "required": "reject"
+      },
+      {
+        "photoMatches": false,
+        "pathMatches": false,
+        "snapshotChanged": true,
+        "tag": "reject",
+        "returned": false,
+        "accepted": false,
+        "prefix": [
+          "mismatch"
+        ],
+        "caller": "saved",
+        "required": "reject"
+      },
+      {
+        "photoMatches": false,
+        "pathMatches": true,
+        "snapshotChanged": false,
+        "tag": "reject",
+        "returned": false,
+        "accepted": false,
+        "prefix": [
+          "mismatch"
+        ],
+        "caller": "saved",
+        "required": "reject"
+      },
+      {
+        "photoMatches": false,
+        "pathMatches": true,
+        "snapshotChanged": true,
+        "tag": "reject",
+        "returned": false,
+        "accepted": false,
+        "prefix": [
+          "mismatch"
+        ],
+        "caller": "saved",
+        "required": "reject"
+      },
+      {
+        "photoMatches": true,
+        "pathMatches": false,
+        "snapshotChanged": false,
+        "tag": "reject",
+        "returned": false,
+        "accepted": false,
+        "prefix": [
+          "mismatch"
+        ],
+        "caller": "saved",
+        "required": "reject"
+      },
+      {
+        "photoMatches": true,
+        "pathMatches": false,
+        "snapshotChanged": true,
+        "tag": "reject",
+        "returned": false,
+        "accepted": false,
+        "prefix": [
+          "mismatch"
+        ],
+        "caller": "saved",
+        "required": "reject"
+      },
+      {
+        "photoMatches": true,
+        "pathMatches": true,
+        "snapshotChanged": false,
+        "tag": "accepted_clean",
+        "returned": false,
+        "accepted": true,
+        "prefix": [],
+        "caller": "saved",
+        "required": "saved"
+      },
+      {
+        "photoMatches": true,
+        "pathMatches": true,
+        "snapshotChanged": true,
+        "tag": "accepted_dirty",
+        "returned": true,
+        "accepted": true,
+        "prefix": [],
+        "caller": "followup",
+        "required": "followup"
+      }
+    ]
+  }
+}

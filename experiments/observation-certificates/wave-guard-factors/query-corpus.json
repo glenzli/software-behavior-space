@@ -1,0 +1,4298 @@
+{
+  "format": "wave-param-guard-query-corpus/1",
+  "variants": {
+    "base": {
+      "types": {
+        "threshold": "i16",
+        "attack": "u16",
+        "release": "u16"
+      },
+      "source": {
+        "threshold": [
+          -6000,
+          0
+        ],
+        "attack": [
+          1,
+          200
+        ],
+        "release": [
+          20,
+          2000
+        ]
+      },
+      "reference": {
+        "threshold": [
+          -6000,
+          0
+        ],
+        "attack": [
+          1,
+          200
+        ],
+        "release": [
+          20,
+          2000
+        ]
+      },
+      "kind": "historical_archived_contract"
+    },
+    "attack_mutation": {
+      "types": {
+        "threshold": "i16",
+        "attack": "u16",
+        "release": "u16"
+      },
+      "source": {
+        "threshold": [
+          -6000,
+          0
+        ],
+        "attack": [
+          1,
+          201
+        ],
+        "release": [
+          20,
+          2000
+        ]
+      },
+      "reference": {
+        "threshold": [
+          -6000,
+          0
+        ],
+        "attack": [
+          1,
+          200
+        ],
+        "release": [
+          20,
+          2000
+        ]
+      },
+      "kind": "controlled_virtual_guard_edit_not_repository"
+    },
+    "compressor_refactor": {
+      "types": {
+        "threshold_centibels": "i16",
+        "ratio_tenths": "u16",
+        "attack_millis": "u16",
+        "release_millis": "u16",
+        "makeup_centibels": "i16"
+      },
+      "source": {
+        "threshold_centibels": [
+          -6000,
+          0
+        ],
+        "attack_millis": [
+          1,
+          200
+        ],
+        "release_millis": [
+          20,
+          2000
+        ],
+        "ratio_tenths": [
+          10,
+          200
+        ],
+        "makeup_centibels": [
+          0,
+          2400
+        ]
+      },
+      "reference": {
+        "threshold_centibels": [
+          -6000,
+          0
+        ],
+        "ratio_tenths": [
+          10,
+          200
+        ],
+        "attack_millis": [
+          1,
+          200
+        ],
+        "release_millis": [
+          20,
+          2000
+        ],
+        "makeup_centibels": [
+          0,
+          2400
+        ]
+      },
+      "kind": "real_old_inline_vs_new_helper"
+    }
+  },
+  "queries": [
+    {
+      "id": "base_full_diff",
+      "variant": "base",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 281472599114456,
+          "01": 0,
+          "10": 0,
+          "11": 2377596200
+        },
+        "domain": 281474976710656,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_full_source_only",
+      "variant": "base",
+      "kind": "source_only",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 281472599114456,
+          "01": 0,
+          "10": 0,
+          "11": 2377596200
+        },
+        "domain": 281474976710656,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_full_ref_only",
+      "variant": "base",
+      "kind": "ref_only",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 281472599114456,
+          "01": 0,
+          "10": 0,
+          "11": 2377596200
+        },
+        "domain": 281474976710656,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_full_source_accept",
+      "variant": "base",
+      "kind": "source_accept",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 2377596200,
+        "joint_counts": {
+          "00": 281472599114456,
+          "01": 0,
+          "10": 0,
+          "11": 2377596200
+        },
+        "domain": 281474976710656,
+        "witness": {
+          "threshold": -6000,
+          "attack": 1,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "base_full_source_reject",
+      "variant": "base",
+      "kind": "source_reject",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 281472599114456,
+        "joint_counts": {
+          "00": 281472599114456,
+          "01": 0,
+          "10": 0,
+          "11": 2377596200
+        },
+        "domain": 281474976710656,
+        "witness": {
+          "threshold": -32768,
+          "attack": 0,
+          "release": 0
+        }
+      }
+    },
+    {
+      "id": "base_full_same_accept",
+      "variant": "base",
+      "kind": "same_accept",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 2377596200,
+        "joint_counts": {
+          "00": 281472599114456,
+          "01": 0,
+          "10": 0,
+          "11": 2377596200
+        },
+        "domain": 281474976710656,
+        "witness": {
+          "threshold": -6000,
+          "attack": 1,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "base_q00",
+      "variant": "base",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          32762,
+          32767
+        ],
+        "attack": [
+          184,
+          204
+        ],
+        "release": [
+          1995,
+          2004
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 1260,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 1260,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q01",
+      "variant": "base",
+      "kind": "source_only",
+      "query": {
+        "threshold": [
+          -32768,
+          -32756
+        ],
+        "attack": [
+          196,
+          209
+        ],
+        "release": [
+          1986,
+          2011
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 4732,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 4732,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q02",
+      "variant": "base",
+      "kind": "ref_only",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          8
+        ],
+        "release": [
+          0,
+          5
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 3538944,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 3538944,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q03",
+      "variant": "base",
+      "kind": "same_accept",
+      "query": {
+        "threshold": [
+          -32768,
+          -32764
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 21474836480,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 21474836480,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q04",
+      "variant": "base",
+      "kind": "source_accept",
+      "query": {
+        "threshold": [
+          -15,
+          11
+        ],
+        "attack": [
+          195,
+          212
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 190176,
+        "joint_counts": {
+          "00": 31660320,
+          "01": 0,
+          "10": 0,
+          "11": 190176
+        },
+        "domain": 31850496,
+        "witness": {
+          "threshold": -15,
+          "attack": 195,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "base_q05",
+      "variant": "base",
+      "kind": "source_reject",
+      "query": {
+        "threshold": [
+          0,
+          6
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          18,
+          27
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 4585920,
+        "joint_counts": {
+          "00": 4585920,
+          "01": 0,
+          "10": 0,
+          "11": 1600
+        },
+        "domain": 4587520,
+        "witness": {
+          "threshold": 0,
+          "attack": 0,
+          "release": 18
+        }
+      }
+    },
+    {
+      "id": "base_q06",
+      "variant": "base",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          -8,
+          10
+        ],
+        "attack": [
+          1,
+          17
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 20865035,
+          "01": 0,
+          "10": 0,
+          "11": 303093
+        },
+        "domain": 21168128,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q07",
+      "variant": "base",
+      "kind": "source_only",
+      "query": {
+        "threshold": [
+          -32768,
+          -32767
+        ],
+        "attack": [
+          191,
+          205
+        ],
+        "release": [
+          0,
+          11
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 360,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 360,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q08",
+      "variant": "base",
+      "kind": "ref_only",
+      "query": {
+        "threshold": [
+          32757,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          14,
+          32
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 13697024,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 13697024,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q09",
+      "variant": "base",
+      "kind": "same_accept",
+      "query": {
+        "threshold": [
+          -6001,
+          -5987
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          8,
+          28
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 25200,
+        "joint_counts": {
+          "00": 20618640,
+          "01": 0,
+          "10": 0,
+          "11": 25200
+        },
+        "domain": 20643840,
+        "witness": {
+          "threshold": -6000,
+          "attack": 1,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "base_q10",
+      "variant": "base",
+      "kind": "source_accept",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          1991,
+          2013
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 12002000,
+        "joint_counts": {
+          "00": 98772245808,
+          "01": 0,
+          "10": 0,
+          "11": 12002000
+        },
+        "domain": 98784247808,
+        "witness": {
+          "threshold": -6000,
+          "attack": 1,
+          "release": 1991
+        }
+      }
+    },
+    {
+      "id": "base_q11",
+      "variant": "base",
+      "kind": "source_reject",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          186,
+          203
+        ],
+        "release": [
+          12,
+          26
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 17064615,
+        "joint_counts": {
+          "00": 17064615,
+          "01": 0,
+          "10": 0,
+          "11": 630105
+        },
+        "domain": 17694720,
+        "witness": {
+          "threshold": -32768,
+          "attack": 186,
+          "release": 12
+        }
+      }
+    },
+    {
+      "id": "base_q12",
+      "variant": "base",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          -6013,
+          -5988
+        ],
+        "attack": [
+          65535,
+          65535
+        ],
+        "release": [
+          1991,
+          2003
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 338,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 338,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q13",
+      "variant": "base",
+      "kind": "source_only",
+      "query": {
+        "threshold": [
+          -13,
+          16
+        ],
+        "attack": [
+          65535,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 1966080,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 1966080,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q14",
+      "variant": "base",
+      "kind": "ref_only",
+      "query": {
+        "threshold": [
+          -11,
+          2
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 60124787744,
+          "01": 0,
+          "10": 0,
+          "11": 4754400
+        },
+        "domain": 60129542144,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q15",
+      "variant": "base",
+      "kind": "same_accept",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          65535,
+          65535
+        ],
+        "release": [
+          0,
+          9
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 655360,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 655360,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q16",
+      "variant": "base",
+      "kind": "source_accept",
+      "query": {
+        "threshold": [
+          -32768,
+          -32753
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 68719476736,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 68719476736,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q17",
+      "variant": "base",
+      "kind": "source_reject",
+      "query": {
+        "threshold": [
+          -6013,
+          -5986
+        ],
+        "attack": [
+          65529,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 12845056,
+        "joint_counts": {
+          "00": 12845056,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 12845056,
+        "witness": {
+          "threshold": -6013,
+          "attack": 65529,
+          "release": 0
+        }
+      }
+    },
+    {
+      "id": "base_q18",
+      "variant": "base",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          -32768,
+          -32761
+        ],
+        "attack": [
+          0,
+          8
+        ],
+        "release": [
+          19,
+          29
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 792,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 792,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q19",
+      "variant": "base",
+      "kind": "source_only",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          1992,
+          2008
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 73003642232,
+          "01": 0,
+          "10": 0,
+          "11": 10801800
+        },
+        "domain": 73014444032,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q20",
+      "variant": "base",
+      "kind": "ref_only",
+      "query": {
+        "threshold": [
+          0,
+          2
+        ],
+        "attack": [
+          65530,
+          65535
+        ],
+        "release": [
+          1995,
+          2008
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 252,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 252,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q21",
+      "variant": "base",
+      "kind": "same_accept",
+      "query": {
+        "threshold": [
+          0,
+          16
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          65532,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 4456448,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 4456448,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q22",
+      "variant": "base",
+      "kind": "source_accept",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          190,
+          207
+        ],
+        "release": [
+          1991,
+          2006
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 660110,
+        "joint_counts": {
+          "00": 18214258,
+          "01": 0,
+          "10": 0,
+          "11": 660110
+        },
+        "domain": 18874368,
+        "witness": {
+          "threshold": -6000,
+          "attack": 190,
+          "release": 1991
+        }
+      }
+    },
+    {
+      "id": "base_q23",
+      "variant": "base",
+      "kind": "source_reject",
+      "query": {
+        "threshold": [
+          -13,
+          13
+        ],
+        "attack": [
+          187,
+          201
+        ],
+        "release": [
+          65520,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 6480,
+        "joint_counts": {
+          "00": 6480,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 6480,
+        "witness": {
+          "threshold": -13,
+          "attack": 187,
+          "release": 65520
+        }
+      }
+    },
+    {
+      "id": "base_q24",
+      "variant": "base",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          -13,
+          7
+        ],
+        "attack": [
+          65527,
+          65535
+        ],
+        "release": [
+          0,
+          13
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 2646,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 2646,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q25",
+      "variant": "base",
+      "kind": "source_only",
+      "query": {
+        "threshold": [
+          -6007,
+          -5998
+        ],
+        "attack": [
+          65520,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 10485760,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 10485760,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q26",
+      "variant": "base",
+      "kind": "ref_only",
+      "query": {
+        "threshold": [
+          -12,
+          10
+        ],
+        "attack": [
+          195,
+          211
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 25470058,
+          "01": 0,
+          "10": 0,
+          "11": 154518
+        },
+        "domain": 25624576,
+        "witness": null
+      }
+    },
+    {
+      "id": "base_q27",
+      "variant": "base",
+      "kind": "same_accept",
+      "query": {
+        "threshold": [
+          -6004,
+          -6000
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          11,
+          35
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 3200,
+        "joint_counts": {
+          "00": 8188800,
+          "01": 0,
+          "10": 0,
+          "11": 3200
+        },
+        "domain": 8192000,
+        "witness": {
+          "threshold": -6000,
+          "attack": 1,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "base_q28",
+      "variant": "base",
+      "kind": "source_accept",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          1
+        ],
+        "release": [
+          10,
+          34
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 90015,
+        "joint_counts": {
+          "00": 3186785,
+          "01": 0,
+          "10": 0,
+          "11": 90015
+        },
+        "domain": 3276800,
+        "witness": {
+          "threshold": -6000,
+          "attack": 1,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "base_q29",
+      "variant": "base",
+      "kind": "source_reject",
+      "query": {
+        "threshold": [
+          -15,
+          0
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          8,
+          24
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 17809792,
+        "joint_counts": {
+          "00": 17809792,
+          "01": 0,
+          "10": 0,
+          "11": 16000
+        },
+        "domain": 17825792,
+        "witness": {
+          "threshold": -15,
+          "attack": 0,
+          "release": 8
+        }
+      }
+    },
+    {
+      "id": "base_q31",
+      "variant": "base",
+      "kind": "source_only",
+      "query": {
+        "threshold": [
+          -9,
+          8
+        ],
+        "attack": [
+          198,
+          208
+        ],
+        "release": [
+          9,
+          27
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 3522,
+          "01": 0,
+          "10": 0,
+          "11": 240
+        },
+        "domain": 3762,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_full_diff",
+      "variant": "attack_mutation",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 11887981,
+        "joint_counts": {
+          "00": 281472587226475,
+          "01": 0,
+          "10": 11887981,
+          "11": 2377596200
+        },
+        "domain": 281474976710656,
+        "witness": {
+          "threshold": -6000,
+          "attack": 201,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_full_source_only",
+      "variant": "attack_mutation",
+      "kind": "source_only",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 11887981,
+        "joint_counts": {
+          "00": 281472587226475,
+          "01": 0,
+          "10": 11887981,
+          "11": 2377596200
+        },
+        "domain": 281474976710656,
+        "witness": {
+          "threshold": -6000,
+          "attack": 201,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_full_ref_only",
+      "variant": "attack_mutation",
+      "kind": "ref_only",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 281472587226475,
+          "01": 0,
+          "10": 11887981,
+          "11": 2377596200
+        },
+        "domain": 281474976710656,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_full_source_accept",
+      "variant": "attack_mutation",
+      "kind": "source_accept",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 2389484181,
+        "joint_counts": {
+          "00": 281472587226475,
+          "01": 0,
+          "10": 11887981,
+          "11": 2377596200
+        },
+        "domain": 281474976710656,
+        "witness": {
+          "threshold": -6000,
+          "attack": 201,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_full_source_reject",
+      "variant": "attack_mutation",
+      "kind": "source_reject",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 281472587226475,
+        "joint_counts": {
+          "00": 281472587226475,
+          "01": 0,
+          "10": 11887981,
+          "11": 2377596200
+        },
+        "domain": 281474976710656,
+        "witness": {
+          "threshold": -32768,
+          "attack": 0,
+          "release": 0
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_full_same_accept",
+      "variant": "attack_mutation",
+      "kind": "same_accept",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 2377596200,
+        "joint_counts": {
+          "00": 281472587226475,
+          "01": 0,
+          "10": 11887981,
+          "11": 2377596200
+        },
+        "domain": 281474976710656,
+        "witness": {
+          "threshold": -6000,
+          "attack": 1,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_conditional_0",
+      "variant": "attack_mutation",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          200,
+          201
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 11887981,
+        "joint_counts": {
+          "00": 8566158630,
+          "01": 0,
+          "10": 11887981,
+          "11": 11887981
+        },
+        "domain": 8589934592,
+        "witness": {
+          "threshold": -6000,
+          "attack": 201,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_conditional_1",
+      "variant": "attack_mutation",
+      "kind": "source_only",
+      "query": {
+        "threshold": [
+          -6000,
+          0
+        ],
+        "attack": [
+          201,
+          201
+        ],
+        "release": [
+          20,
+          2000
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 11887981,
+        "joint_counts": {
+          "00": 0,
+          "01": 0,
+          "10": 11887981,
+          "11": 0
+        },
+        "domain": 11887981,
+        "witness": {
+          "threshold": -6000,
+          "attack": 201,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_conditional_2",
+      "variant": "attack_mutation",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          1,
+          32767
+        ],
+        "attack": [
+          201,
+          201
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 2147418112,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 2147418112,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_conditional_3",
+      "variant": "attack_mutation",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          1,
+          200
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 856615863000,
+          "01": 0,
+          "10": 0,
+          "11": 2377596200
+        },
+        "domain": 858993459200,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_conditional_4",
+      "variant": "attack_mutation",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          201,
+          201
+        ],
+        "release": [
+          0,
+          19
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 1310720,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 1310720,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q00",
+      "variant": "attack_mutation",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          -3,
+          0
+        ],
+        "attack": [
+          187,
+          207
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 7924,
+        "joint_counts": {
+          "00": 5386164,
+          "01": 0,
+          "10": 7924,
+          "11": 110936
+        },
+        "domain": 5505024,
+        "witness": {
+          "threshold": -3,
+          "attack": 201,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_q01",
+      "variant": "attack_mutation",
+      "kind": "source_only",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          65521,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 64424509440,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 64424509440,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q02",
+      "variant": "attack_mutation",
+      "kind": "ref_only",
+      "query": {
+        "threshold": [
+          -10,
+          9
+        ],
+        "attack": [
+          0,
+          9
+        ],
+        "release": [
+          65531,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 1000,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 1000,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q03",
+      "variant": "attack_mutation",
+      "kind": "same_accept",
+      "query": {
+        "threshold": [
+          -6012,
+          -5996
+        ],
+        "attack": [
+          188,
+          213
+        ],
+        "release": [
+          1988,
+          2011
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 845,
+        "joint_counts": {
+          "00": 9698,
+          "01": 0,
+          "10": 65,
+          "11": 845
+        },
+        "domain": 10608,
+        "witness": {
+          "threshold": -6000,
+          "attack": 188,
+          "release": 1988
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_q04",
+      "variant": "attack_mutation",
+      "kind": "source_accept",
+      "query": {
+        "threshold": [
+          -32768,
+          -32758
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          20,
+          35
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 11534336,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 11534336,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q05",
+      "variant": "attack_mutation",
+      "kind": "source_reject",
+      "query": {
+        "threshold": [
+          -6004,
+          -5999
+        ],
+        "attack": [
+          0,
+          15
+        ],
+        "release": [
+          1986,
+          2012
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 2142,
+        "joint_counts": {
+          "00": 2142,
+          "01": 0,
+          "10": 0,
+          "11": 450
+        },
+        "domain": 2592,
+        "witness": {
+          "threshold": -6004,
+          "attack": 0,
+          "release": 1986
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_q06",
+      "variant": "attack_mutation",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          0,
+          13
+        ],
+        "attack": [
+          0,
+          1
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 1833027,
+          "01": 0,
+          "10": 0,
+          "11": 1981
+        },
+        "domain": 1835008,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q07",
+      "variant": "attack_mutation",
+      "kind": "source_only",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          4
+        ],
+        "release": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 327680,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 327680,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q08",
+      "variant": "attack_mutation",
+      "kind": "ref_only",
+      "query": {
+        "threshold": [
+          -6010,
+          -5989
+        ],
+        "attack": [
+          200,
+          201
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 2836040,
+          "01": 0,
+          "10": 23772,
+          "11": 23772
+        },
+        "domain": 2883584,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q09",
+      "variant": "attack_mutation",
+      "kind": "same_accept",
+      "query": {
+        "threshold": [
+          -6,
+          6
+        ],
+        "attack": [
+          198,
+          202
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 41601,
+        "joint_counts": {
+          "00": 4204372,
+          "01": 0,
+          "10": 13867,
+          "11": 41601
+        },
+        "domain": 4259840,
+        "witness": {
+          "threshold": -6,
+          "attack": 198,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_q10",
+      "variant": "attack_mutation",
+      "kind": "source_accept",
+      "query": {
+        "threshold": [
+          -6008,
+          -5994
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          1992,
+          2014
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 12663,
+        "joint_counts": {
+          "00": 22597257,
+          "01": 0,
+          "10": 63,
+          "11": 12600
+        },
+        "domain": 22609920,
+        "witness": {
+          "threshold": -6000,
+          "attack": 201,
+          "release": 1992
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_q11",
+      "variant": "attack_mutation",
+      "kind": "source_reject",
+      "query": {
+        "threshold": [
+          -4,
+          15
+        ],
+        "attack": [
+          65522,
+          65535
+        ],
+        "release": [
+          65524,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 3360,
+        "joint_counts": {
+          "00": 3360,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 3360,
+        "witness": {
+          "threshold": -4,
+          "attack": 65522,
+          "release": 65524
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_q12",
+      "variant": "attack_mutation",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          -6008,
+          -5984
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 33677,
+        "joint_counts": {
+          "00": 107367413323,
+          "01": 0,
+          "10": 33677,
+          "11": 6735400
+        },
+        "domain": 107374182400,
+        "witness": {
+          "threshold": -6000,
+          "attack": 201,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_q13",
+      "variant": "attack_mutation",
+      "kind": "source_only",
+      "query": {
+        "threshold": [
+          -32768,
+          -32763
+        ],
+        "attack": [
+          65534,
+          65535
+        ],
+        "release": [
+          15,
+          24
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 120,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 120,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q14",
+      "variant": "attack_mutation",
+      "kind": "ref_only",
+      "query": {
+        "threshold": [
+          -5,
+          5
+        ],
+        "attack": [
+          198,
+          209
+        ],
+        "release": [
+          1990,
+          2000
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 1188,
+          "01": 0,
+          "10": 66,
+          "11": 198
+        },
+        "domain": 1452,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q15",
+      "variant": "attack_mutation",
+      "kind": "same_accept",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          17
+        ],
+        "release": [
+          8,
+          35
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 1632272,
+        "joint_counts": {
+          "00": 31397872,
+          "01": 0,
+          "10": 0,
+          "11": 1632272
+        },
+        "domain": 33030144,
+        "witness": {
+          "threshold": -6000,
+          "attack": 1,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_q16",
+      "variant": "attack_mutation",
+      "kind": "source_accept",
+      "query": {
+        "threshold": [
+          -32768,
+          -32759
+        ],
+        "attack": [
+          1,
+          2
+        ],
+        "release": [
+          65535,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 20,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 20,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q17",
+      "variant": "attack_mutation",
+      "kind": "source_reject",
+      "query": {
+        "threshold": [
+          -6003,
+          -5984
+        ],
+        "attack": [
+          0,
+          7
+        ],
+        "release": [
+          19,
+          31
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 652,
+        "joint_counts": {
+          "00": 652,
+          "01": 0,
+          "10": 0,
+          "11": 1428
+        },
+        "domain": 2080,
+        "witness": {
+          "threshold": -6003,
+          "attack": 0,
+          "release": 19
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_q18",
+      "variant": "attack_mutation",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          16
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 72824236336,
+          "01": 0,
+          "10": 0,
+          "11": 190207696
+        },
+        "domain": 73014444032,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q19",
+      "variant": "attack_mutation",
+      "kind": "source_only",
+      "query": {
+        "threshold": [
+          32759,
+          32767
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 38654705664,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 38654705664,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q20",
+      "variant": "attack_mutation",
+      "kind": "ref_only",
+      "query": {
+        "threshold": [
+          32753,
+          32767
+        ],
+        "attack": [
+          1,
+          8
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 7864320,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 7864320,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q21",
+      "variant": "attack_mutation",
+      "kind": "same_accept",
+      "query": {
+        "threshold": [
+          0,
+          11
+        ],
+        "attack": [
+          1,
+          15
+        ],
+        "release": [
+          17,
+          26
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 105,
+        "joint_counts": {
+          "00": 1695,
+          "01": 0,
+          "10": 0,
+          "11": 105
+        },
+        "domain": 1800,
+        "witness": {
+          "threshold": 0,
+          "attack": 1,
+          "release": 20
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_q22",
+      "variant": "attack_mutation",
+      "kind": "source_accept",
+      "query": {
+        "threshold": [
+          -5,
+          16
+        ],
+        "attack": [
+          65529,
+          65535
+        ],
+        "release": [
+          0,
+          4
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 770,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 770,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q23",
+      "variant": "attack_mutation",
+      "kind": "source_reject",
+      "query": {
+        "threshold": [
+          32767,
+          32767
+        ],
+        "attack": [
+          187,
+          208
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 1441792,
+        "joint_counts": {
+          "00": 1441792,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 1441792,
+        "witness": {
+          "threshold": 32767,
+          "attack": 187,
+          "release": 0
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_q24",
+      "variant": "attack_mutation",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          -32768,
+          -32753
+        ],
+        "attack": [
+          196,
+          211
+        ],
+        "release": [
+          2000,
+          2014
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 3840,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 3840,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q25",
+      "variant": "attack_mutation",
+      "kind": "source_only",
+      "query": {
+        "threshold": [
+          -32768,
+          -32763
+        ],
+        "attack": [
+          200,
+          215
+        ],
+        "release": [
+          17,
+          27
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 1056,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 1056,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q26",
+      "variant": "attack_mutation",
+      "kind": "ref_only",
+      "query": {
+        "threshold": [
+          -6016,
+          -5989
+        ],
+        "attack": [
+          65523,
+          65535
+        ],
+        "release": [
+          1999,
+          2015
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 6188,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 6188,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q27",
+      "variant": "attack_mutation",
+      "kind": "same_accept",
+      "query": {
+        "threshold": [
+          -15,
+          0
+        ],
+        "attack": [
+          0,
+          12
+        ],
+        "release": [
+          65526,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 2080,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 2080,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q28",
+      "variant": "attack_mutation",
+      "kind": "source_accept",
+      "query": {
+        "threshold": [
+          -32768,
+          32767
+        ],
+        "attack": [
+          0,
+          1
+        ],
+        "release": [
+          0,
+          15
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 2097152,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 2097152,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q29",
+      "variant": "attack_mutation",
+      "kind": "source_reject",
+      "query": {
+        "threshold": [
+          -6008,
+          -5986
+        ],
+        "attack": [
+          194,
+          212
+        ],
+        "release": [
+          0,
+          65535
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 28401512,
+        "joint_counts": {
+          "00": 28401512,
+          "01": 0,
+          "10": 29715,
+          "11": 208005
+        },
+        "domain": 28639232,
+        "witness": {
+          "threshold": -6008,
+          "attack": 194,
+          "release": 0
+        }
+      }
+    },
+    {
+      "id": "attack_mutation_q30",
+      "variant": "attack_mutation",
+      "kind": "diff",
+      "query": {
+        "threshold": [
+          -6014,
+          -5993
+        ],
+        "attack": [
+          0,
+          16
+        ],
+        "release": [
+          1988,
+          2008
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 6190,
+          "01": 0,
+          "10": 0,
+          "11": 1664
+        },
+        "domain": 7854,
+        "witness": null
+      }
+    },
+    {
+      "id": "attack_mutation_q31",
+      "variant": "attack_mutation",
+      "kind": "source_only",
+      "query": {
+        "threshold": [
+          -6001,
+          -5999
+        ],
+        "attack": [
+          0,
+          65535
+        ],
+        "release": [
+          1989,
+          2010
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 24,
+        "joint_counts": {
+          "00": 4320552,
+          "01": 0,
+          "10": 24,
+          "11": 4800
+        },
+        "domain": 4325376,
+        "witness": {
+          "threshold": -6000,
+          "attack": 201,
+          "release": 1989
+        }
+      }
+    },
+    {
+      "id": "compressor_refactor_full_diff",
+      "variant": "compressor_refactor",
+      "kind": "diff",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          32767
+        ],
+        "ratio_tenths": [
+          0,
+          65535
+        ],
+        "attack_millis": [
+          0,
+          65535
+        ],
+        "release_millis": [
+          0,
+          65535
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 1208925818524284955751976,
+          "01": 0,
+          "10": 0,
+          "11": 1090344218954200
+        },
+        "domain": 1208925819614629174706176,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_full_source_only",
+      "variant": "compressor_refactor",
+      "kind": "source_only",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          32767
+        ],
+        "ratio_tenths": [
+          0,
+          65535
+        ],
+        "attack_millis": [
+          0,
+          65535
+        ],
+        "release_millis": [
+          0,
+          65535
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 1208925818524284955751976,
+          "01": 0,
+          "10": 0,
+          "11": 1090344218954200
+        },
+        "domain": 1208925819614629174706176,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_full_ref_only",
+      "variant": "compressor_refactor",
+      "kind": "ref_only",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          32767
+        ],
+        "ratio_tenths": [
+          0,
+          65535
+        ],
+        "attack_millis": [
+          0,
+          65535
+        ],
+        "release_millis": [
+          0,
+          65535
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 1208925818524284955751976,
+          "01": 0,
+          "10": 0,
+          "11": 1090344218954200
+        },
+        "domain": 1208925819614629174706176,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_full_source_accept",
+      "variant": "compressor_refactor",
+      "kind": "source_accept",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          32767
+        ],
+        "ratio_tenths": [
+          0,
+          65535
+        ],
+        "attack_millis": [
+          0,
+          65535
+        ],
+        "release_millis": [
+          0,
+          65535
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 1090344218954200,
+        "joint_counts": {
+          "00": 1208925818524284955751976,
+          "01": 0,
+          "10": 0,
+          "11": 1090344218954200
+        },
+        "domain": 1208925819614629174706176,
+        "witness": {
+          "threshold_centibels": -6000,
+          "ratio_tenths": 10,
+          "attack_millis": 1,
+          "release_millis": 20,
+          "makeup_centibels": 0
+        }
+      }
+    },
+    {
+      "id": "compressor_refactor_full_source_reject",
+      "variant": "compressor_refactor",
+      "kind": "source_reject",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          32767
+        ],
+        "ratio_tenths": [
+          0,
+          65535
+        ],
+        "attack_millis": [
+          0,
+          65535
+        ],
+        "release_millis": [
+          0,
+          65535
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 1208925818524284955751976,
+        "joint_counts": {
+          "00": 1208925818524284955751976,
+          "01": 0,
+          "10": 0,
+          "11": 1090344218954200
+        },
+        "domain": 1208925819614629174706176,
+        "witness": {
+          "threshold_centibels": -32768,
+          "ratio_tenths": 0,
+          "attack_millis": 0,
+          "release_millis": 0,
+          "makeup_centibels": -32768
+        }
+      }
+    },
+    {
+      "id": "compressor_refactor_full_same_accept",
+      "variant": "compressor_refactor",
+      "kind": "same_accept",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          32767
+        ],
+        "ratio_tenths": [
+          0,
+          65535
+        ],
+        "attack_millis": [
+          0,
+          65535
+        ],
+        "release_millis": [
+          0,
+          65535
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 1090344218954200,
+        "joint_counts": {
+          "00": 1208925818524284955751976,
+          "01": 0,
+          "10": 0,
+          "11": 1090344218954200
+        },
+        "domain": 1208925819614629174706176,
+        "witness": {
+          "threshold_centibels": -6000,
+          "ratio_tenths": 10,
+          "attack_millis": 1,
+          "release_millis": 20,
+          "makeup_centibels": 0
+        }
+      }
+    },
+    {
+      "id": "compressor_refactor_q00",
+      "variant": "compressor_refactor",
+      "kind": "diff",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          -32757
+        ],
+        "ratio_tenths": [
+          200,
+          216
+        ],
+        "attack_millis": [
+          65526,
+          65535
+        ],
+        "release_millis": [
+          1992,
+          2000
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 1203240960,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 1203240960,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q01",
+      "variant": "compressor_refactor",
+      "kind": "source_only",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          32767
+        ],
+        "ratio_tenths": [
+          65533,
+          65535
+        ],
+        "attack_millis": [
+          0,
+          1
+        ],
+        "release_millis": [
+          0,
+          1
+        ],
+        "makeup_centibels": [
+          2393,
+          2403
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 8650752,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 8650752,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q02",
+      "variant": "compressor_refactor",
+      "kind": "ref_only",
+      "query": {
+        "threshold_centibels": [
+          -6006,
+          -5997
+        ],
+        "ratio_tenths": [
+          0,
+          65535
+        ],
+        "attack_millis": [
+          192,
+          214
+        ],
+        "release_millis": [
+          1996,
+          2008
+        ],
+        "makeup_centibels": [
+          -32768,
+          -32763
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 1175715840,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 1175715840,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q03",
+      "variant": "compressor_refactor",
+      "kind": "same_accept",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          32767
+        ],
+        "ratio_tenths": [
+          191,
+          208
+        ],
+        "attack_millis": [
+          0,
+          17
+        ],
+        "release_millis": [
+          13,
+          36
+        ],
+        "makeup_centibels": [
+          -32768,
+          -32757
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 6115295232,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 6115295232,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q04",
+      "variant": "compressor_refactor",
+      "kind": "source_accept",
+      "query": {
+        "threshold_centibels": [
+          -15,
+          10
+        ],
+        "ratio_tenths": [
+          0,
+          17
+        ],
+        "attack_millis": [
+          185,
+          212
+        ],
+        "release_millis": [
+          1994,
+          2012
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 34420736,
+        "joint_counts": {
+          "00": 16282470400,
+          "01": 0,
+          "10": 0,
+          "11": 34420736
+        },
+        "domain": 16316891136,
+        "witness": {
+          "threshold_centibels": -15,
+          "ratio_tenths": 10,
+          "attack_millis": 185,
+          "release_millis": 1994,
+          "makeup_centibels": 0
+        }
+      }
+    },
+    {
+      "id": "compressor_refactor_q05",
+      "variant": "compressor_refactor",
+      "kind": "source_reject",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          32767
+        ],
+        "ratio_tenths": [
+          65533,
+          65535
+        ],
+        "attack_millis": [
+          198,
+          204
+        ],
+        "release_millis": [
+          18,
+          35
+        ],
+        "makeup_centibels": [
+          -15,
+          6
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 544997376,
+        "joint_counts": {
+          "00": 544997376,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 544997376,
+        "witness": {
+          "threshold_centibels": -32768,
+          "ratio_tenths": 65533,
+          "attack_millis": 198,
+          "release_millis": 18,
+          "makeup_centibels": -15
+        }
+      }
+    },
+    {
+      "id": "compressor_refactor_q06",
+      "variant": "compressor_refactor",
+      "kind": "diff",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          -32763
+        ],
+        "ratio_tenths": [
+          193,
+          203
+        ],
+        "attack_millis": [
+          0,
+          6
+        ],
+        "release_millis": [
+          0,
+          65535
+        ],
+        "makeup_centibels": [
+          32753,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 454164480,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 454164480,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q07",
+      "variant": "compressor_refactor",
+      "kind": "source_only",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          32767
+        ],
+        "ratio_tenths": [
+          188,
+          206
+        ],
+        "attack_millis": [
+          65534,
+          65535
+        ],
+        "release_millis": [
+          1989,
+          2003
+        ],
+        "makeup_centibels": [
+          2387,
+          2407
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 784465920,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 784465920,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q08",
+      "variant": "compressor_refactor",
+      "kind": "ref_only",
+      "query": {
+        "threshold_centibels": [
+          0,
+          14
+        ],
+        "ratio_tenths": [
+          7,
+          16
+        ],
+        "attack_millis": [
+          65533,
+          65535
+        ],
+        "release_millis": [
+          16,
+          23
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 235929600,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 235929600,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q09",
+      "variant": "compressor_refactor",
+      "kind": "same_accept",
+      "query": {
+        "threshold_centibels": [
+          -6014,
+          -5994
+        ],
+        "ratio_tenths": [
+          191,
+          214
+        ],
+        "attack_millis": [
+          0,
+          3
+        ],
+        "release_millis": [
+          1986,
+          2002
+        ],
+        "makeup_centibels": [
+          -5,
+          2
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 9450,
+        "joint_counts": {
+          "00": 264726,
+          "01": 0,
+          "10": 0,
+          "11": 9450
+        },
+        "domain": 274176,
+        "witness": {
+          "threshold_centibels": -6000,
+          "ratio_tenths": 191,
+          "attack_millis": 1,
+          "release_millis": 1986,
+          "makeup_centibels": 0
+        }
+      }
+    },
+    {
+      "id": "compressor_refactor_q10",
+      "variant": "compressor_refactor",
+      "kind": "source_accept",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          -32753
+        ],
+        "ratio_tenths": [
+          0,
+          65535
+        ],
+        "attack_millis": [
+          65535,
+          65535
+        ],
+        "release_millis": [
+          0,
+          65535
+        ],
+        "makeup_centibels": [
+          -3,
+          2
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 412316860416,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 412316860416,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q11",
+      "variant": "compressor_refactor",
+      "kind": "source_reject",
+      "query": {
+        "threshold_centibels": [
+          -6014,
+          -5999
+        ],
+        "ratio_tenths": [
+          0,
+          22
+        ],
+        "attack_millis": [
+          0,
+          14
+        ],
+        "release_millis": [
+          65525,
+          65535
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 3979345920,
+        "joint_counts": {
+          "00": 3979345920,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 3979345920,
+        "witness": {
+          "threshold_centibels": -6014,
+          "ratio_tenths": 0,
+          "attack_millis": 0,
+          "release_millis": 65525,
+          "makeup_centibels": -32768
+        }
+      }
+    },
+    {
+      "id": "compressor_refactor_q12",
+      "variant": "compressor_refactor",
+      "kind": "diff",
+      "query": {
+        "threshold_centibels": [
+          -15,
+          7
+        ],
+        "ratio_tenths": [
+          198,
+          210
+        ],
+        "attack_millis": [
+          185,
+          215
+        ],
+        "release_millis": [
+          16,
+          34
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 11513950976,
+          "01": 0,
+          "10": 0,
+          "11": 27659520
+        },
+        "domain": 11541610496,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q13",
+      "variant": "compressor_refactor",
+      "kind": "source_only",
+      "query": {
+        "threshold_centibels": [
+          -6012,
+          -5998
+        ],
+        "ratio_tenths": [
+          0,
+          20
+        ],
+        "attack_millis": [
+          0,
+          65535
+        ],
+        "release_millis": [
+          0,
+          65535
+        ],
+        "makeup_centibels": [
+          2387,
+          2412
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 35175599109840,
+          "01": 0,
+          "10": 0,
+          "11": 183044400
+        },
+        "domain": 35175782154240,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q14",
+      "variant": "compressor_refactor",
+      "kind": "ref_only",
+      "query": {
+        "threshold_centibels": [
+          -6,
+          8
+        ],
+        "ratio_tenths": [
+          187,
+          201
+        ],
+        "attack_millis": [
+          188,
+          206
+        ],
+        "release_millis": [
+          7,
+          30
+        ],
+        "makeup_centibels": [
+          2387,
+          2414
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 2676604,
+          "01": 0,
+          "10": 0,
+          "11": 196196
+        },
+        "domain": 2872800,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q15",
+      "variant": "compressor_refactor",
+      "kind": "same_accept",
+      "query": {
+        "threshold_centibels": [
+          -6016,
+          -5991
+        ],
+        "ratio_tenths": [
+          0,
+          9
+        ],
+        "attack_millis": [
+          0,
+          65535
+        ],
+        "release_millis": [
+          20,
+          29
+        ],
+        "makeup_centibels": [
+          2388,
+          2404
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 2896691200,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 2896691200,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q16",
+      "variant": "compressor_refactor",
+      "kind": "source_accept",
+      "query": {
+        "threshold_centibels": [
+          32757,
+          32767
+        ],
+        "ratio_tenths": [
+          0,
+          65535
+        ],
+        "attack_millis": [
+          0,
+          13
+        ],
+        "release_millis": [
+          0,
+          65535
+        ],
+        "makeup_centibels": [
+          2389,
+          2407
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 12567074308096,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 12567074308096,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q17",
+      "variant": "compressor_refactor",
+      "kind": "source_reject",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          -32754
+        ],
+        "ratio_tenths": [
+          10,
+          21
+        ],
+        "attack_millis": [
+          0,
+          14
+        ],
+        "release_millis": [
+          0,
+          65535
+        ],
+        "makeup_centibels": [
+          -16,
+          6
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 4069785600,
+        "joint_counts": {
+          "00": 4069785600,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 4069785600,
+        "witness": {
+          "threshold_centibels": -32768,
+          "ratio_tenths": 10,
+          "attack_millis": 0,
+          "release_millis": 0,
+          "makeup_centibels": -16
+        }
+      }
+    },
+    {
+      "id": "compressor_refactor_q18",
+      "variant": "compressor_refactor",
+      "kind": "diff",
+      "query": {
+        "threshold_centibels": [
+          -6005,
+          -5989
+        ],
+        "ratio_tenths": [
+          7,
+          16
+        ],
+        "attack_millis": [
+          0,
+          65535
+        ],
+        "release_millis": [
+          0,
+          65535
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 47850666133610720,
+          "01": 0,
+          "10": 0,
+          "11": 79907200800
+        },
+        "domain": 47850746040811520,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q19",
+      "variant": "compressor_refactor",
+      "kind": "source_only",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          32767
+        ],
+        "ratio_tenths": [
+          0,
+          17
+        ],
+        "attack_millis": [
+          0,
+          65535
+        ],
+        "release_millis": [
+          20,
+          27
+        ],
+        "makeup_centibels": [
+          2392,
+          2414
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 14224240369152,
+          "01": 0,
+          "10": 0,
+          "11": 691315200
+        },
+        "domain": 14224931684352,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q20",
+      "variant": "compressor_refactor",
+      "kind": "ref_only",
+      "query": {
+        "threshold_centibels": [
+          -4,
+          16
+        ],
+        "ratio_tenths": [
+          65522,
+          65535
+        ],
+        "attack_millis": [
+          0,
+          16
+        ],
+        "release_millis": [
+          2000,
+          2003
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 1310195712,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 1310195712,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q21",
+      "variant": "compressor_refactor",
+      "kind": "same_accept",
+      "query": {
+        "threshold_centibels": [
+          0,
+          6
+        ],
+        "ratio_tenths": [
+          0,
+          65535
+        ],
+        "attack_millis": [
+          197,
+          201
+        ],
+        "release_millis": [
+          1995,
+          2000
+        ],
+        "makeup_centibels": [
+          2385,
+          2408
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 73344,
+        "joint_counts": {
+          "00": 330228096,
+          "01": 0,
+          "10": 0,
+          "11": 73344
+        },
+        "domain": 330301440,
+        "witness": {
+          "threshold_centibels": 0,
+          "ratio_tenths": 10,
+          "attack_millis": 197,
+          "release_millis": 1995,
+          "makeup_centibels": 2385
+        }
+      }
+    },
+    {
+      "id": "compressor_refactor_q22",
+      "variant": "compressor_refactor",
+      "kind": "source_accept",
+      "query": {
+        "threshold_centibels": [
+          -6000,
+          -5998
+        ],
+        "ratio_tenths": [
+          65524,
+          65535
+        ],
+        "attack_millis": [
+          184,
+          216
+        ],
+        "release_millis": [
+          0,
+          65535
+        ],
+        "makeup_centibels": [
+          -32768,
+          -32756
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 1012137984,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 1012137984,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q23",
+      "variant": "compressor_refactor",
+      "kind": "source_reject",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          32767
+        ],
+        "ratio_tenths": [
+          0,
+          16
+        ],
+        "attack_millis": [
+          0,
+          2
+        ],
+        "release_millis": [
+          0,
+          2
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 657129996288,
+        "joint_counts": {
+          "00": 657129996288,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 657129996288,
+        "witness": {
+          "threshold_centibels": -32768,
+          "ratio_tenths": 0,
+          "attack_millis": 0,
+          "release_millis": 0,
+          "makeup_centibels": -32768
+        }
+      }
+    },
+    {
+      "id": "compressor_refactor_q24",
+      "variant": "compressor_refactor",
+      "kind": "diff",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          32767
+        ],
+        "ratio_tenths": [
+          0,
+          65535
+        ],
+        "attack_millis": [
+          192,
+          215
+        ],
+        "release_millis": [
+          17,
+          29
+        ],
+        "makeup_centibels": [
+          -5,
+          2
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 10719928899246,
+          "01": 0,
+          "10": 0,
+          "11": 309471570
+        },
+        "domain": 10720238370816,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q25",
+      "variant": "compressor_refactor",
+      "kind": "source_only",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          32767
+        ],
+        "ratio_tenths": [
+          5,
+          12
+        ],
+        "attack_millis": [
+          189,
+          211
+        ],
+        "release_millis": [
+          0,
+          7
+        ],
+        "makeup_centibels": [
+          32767,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 96468992,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 96468992,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q26",
+      "variant": "compressor_refactor",
+      "kind": "ref_only",
+      "query": {
+        "threshold_centibels": [
+          -6010,
+          -5994
+        ],
+        "ratio_tenths": [
+          0,
+          0
+        ],
+        "attack_millis": [
+          0,
+          15
+        ],
+        "release_millis": [
+          1992,
+          2014
+        ],
+        "makeup_centibels": [
+          -11,
+          11
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 143888,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 143888,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q27",
+      "variant": "compressor_refactor",
+      "kind": "same_accept",
+      "query": {
+        "threshold_centibels": [
+          -8,
+          3
+        ],
+        "ratio_tenths": [
+          184,
+          215
+        ],
+        "attack_millis": [
+          184,
+          209
+        ],
+        "release_millis": [
+          1994,
+          2006
+        ],
+        "makeup_centibels": [
+          32766,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 259584,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 259584,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q28",
+      "variant": "compressor_refactor",
+      "kind": "source_accept",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          -32760
+        ],
+        "ratio_tenths": [
+          0,
+          65535
+        ],
+        "attack_millis": [
+          188,
+          211
+        ],
+        "release_millis": [
+          8,
+          33
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 24120536334336,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 24120536334336,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q29",
+      "variant": "compressor_refactor",
+      "kind": "source_reject",
+      "query": {
+        "threshold_centibels": [
+          -32768,
+          32767
+        ],
+        "ratio_tenths": [
+          0,
+          17
+        ],
+        "attack_millis": [
+          0,
+          6
+        ],
+        "release_millis": [
+          10,
+          29
+        ],
+        "makeup_centibels": [
+          -32768,
+          -32760
+        ]
+      },
+      "expected": {
+        "result": "sat",
+        "query_count": 1486356480,
+        "joint_counts": {
+          "00": 1486356480,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 1486356480,
+        "witness": {
+          "threshold_centibels": -32768,
+          "ratio_tenths": 0,
+          "attack_millis": 0,
+          "release_millis": 10,
+          "makeup_centibels": -32768
+        }
+      }
+    },
+    {
+      "id": "compressor_refactor_q30",
+      "variant": "compressor_refactor",
+      "kind": "diff",
+      "query": {
+        "threshold_centibels": [
+          -1,
+          9
+        ],
+        "ratio_tenths": [
+          198,
+          207
+        ],
+        "attack_millis": [
+          192,
+          203
+        ],
+        "release_millis": [
+          0,
+          65535
+        ],
+        "makeup_centibels": [
+          -32768,
+          32767
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 5669099986146,
+          "01": 0,
+          "10": 0,
+          "11": 256844574
+        },
+        "domain": 5669356830720,
+        "witness": null
+      }
+    },
+    {
+      "id": "compressor_refactor_q31",
+      "variant": "compressor_refactor",
+      "kind": "source_only",
+      "query": {
+        "threshold_centibels": [
+          -6016,
+          -5986
+        ],
+        "ratio_tenths": [
+          8,
+          22
+        ],
+        "attack_millis": [
+          65524,
+          65535
+        ],
+        "release_millis": [
+          1994,
+          2012
+        ],
+        "makeup_centibels": [
+          -32768,
+          -32768
+        ]
+      },
+      "expected": {
+        "result": "unsat",
+        "query_count": 0,
+        "joint_counts": {
+          "00": 106020,
+          "01": 0,
+          "10": 0,
+          "11": 0
+        },
+        "domain": 106020,
+        "witness": null
+      }
+    }
+  ],
+  "note": "Only verdict/witness comparable to ordinary SMT; counts are analytical extras. All domains typed and finite. No timings in artifact."
+}

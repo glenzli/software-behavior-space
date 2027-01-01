@@ -1,0 +1,543 @@
+{
+  "scale-only": {
+    "ensures": [
+      {
+        "id": "effective-x",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "effective.sx"
+          ],
+          [
+            "var",
+            "arg.sx"
+          ]
+        ]
+      },
+      {
+        "id": "effective-y",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "effective.sy"
+          ],
+          [
+            "var",
+            "arg.sy"
+          ]
+        ]
+      },
+      {
+        "id": "canonical-scale",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "post.scale"
+          ],
+          [
+            "ite",
+            [
+              "eq",
+              [
+                "var",
+                "arg.sx"
+              ],
+              [
+                "lit",
+                1
+              ]
+            ],
+            [
+              "lit",
+              "UNDEF"
+            ],
+            [
+              "var",
+              "arg.sx"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "canonical-scale-y",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "post.scaleY"
+          ],
+          [
+            "ite",
+            [
+              "eq",
+              [
+                "var",
+                "arg.sx"
+              ],
+              [
+                "var",
+                "arg.sy"
+              ]
+            ],
+            [
+              "lit",
+              "UNDEF"
+            ],
+            [
+              "var",
+              "arg.sy"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "frame-x",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.x"
+          ],
+          [
+            "var",
+            "post.x"
+          ]
+        ]
+      },
+      {
+        "id": "frame-y",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.y"
+          ],
+          [
+            "var",
+            "post.y"
+          ]
+        ]
+      },
+      {
+        "id": "frame-turn",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.turn"
+          ],
+          [
+            "var",
+            "post.turn"
+          ]
+        ]
+      },
+      {
+        "id": "frame-flipX",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.flipX"
+          ],
+          [
+            "var",
+            "post.flipX"
+          ]
+        ]
+      },
+      {
+        "id": "frame-flipY",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.flipY"
+          ],
+          [
+            "var",
+            "post.flipY"
+          ]
+        ]
+      },
+      {
+        "id": "frame-angle",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.angle"
+          ],
+          [
+            "var",
+            "post.angle"
+          ]
+        ]
+      },
+      {
+        "id": "frame-perspective",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.perspective"
+          ],
+          [
+            "var",
+            "post.perspective"
+          ]
+        ]
+      },
+      {
+        "id": "frame-mesh",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.mesh"
+          ],
+          [
+            "var",
+            "post.mesh"
+          ]
+        ]
+      },
+      {
+        "id": "frame-puppet",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.puppet"
+          ],
+          [
+            "var",
+            "post.puppet"
+          ]
+        ]
+      }
+    ],
+    "observe": {
+      "state": [],
+      "outputs": [
+        [
+          "var",
+          "effective.sx"
+        ],
+        [
+          "var",
+          "effective.sy"
+        ],
+        [
+          "var",
+          "post.scale"
+        ],
+        [
+          "var",
+          "post.scaleY"
+        ]
+      ]
+    }
+  },
+  "position-turn": {
+    "ensures": [
+      {
+        "id": "effective-x",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "effective.sx"
+          ],
+          [
+            "var",
+            "arg.sx"
+          ]
+        ]
+      },
+      {
+        "id": "effective-y",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "effective.sy"
+          ],
+          [
+            "var",
+            "arg.sy"
+          ]
+        ]
+      },
+      {
+        "id": "canonical-scale",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "post.scale"
+          ],
+          [
+            "ite",
+            [
+              "eq",
+              [
+                "var",
+                "arg.sx"
+              ],
+              [
+                "lit",
+                1
+              ]
+            ],
+            [
+              "lit",
+              "UNDEF"
+            ],
+            [
+              "var",
+              "arg.sx"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "canonical-scale-y",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "post.scaleY"
+          ],
+          [
+            "ite",
+            [
+              "eq",
+              [
+                "var",
+                "arg.sx"
+              ],
+              [
+                "var",
+                "arg.sy"
+              ]
+            ],
+            [
+              "lit",
+              "UNDEF"
+            ],
+            [
+              "var",
+              "arg.sy"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "frame-x",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.x"
+          ],
+          [
+            "var",
+            "post.x"
+          ]
+        ]
+      },
+      {
+        "id": "frame-y",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.y"
+          ],
+          [
+            "var",
+            "post.y"
+          ]
+        ]
+      },
+      {
+        "id": "frame-turn",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.turn"
+          ],
+          [
+            "var",
+            "post.turn"
+          ]
+        ]
+      },
+      {
+        "id": "frame-flipX",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.flipX"
+          ],
+          [
+            "var",
+            "post.flipX"
+          ]
+        ]
+      },
+      {
+        "id": "frame-flipY",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.flipY"
+          ],
+          [
+            "var",
+            "post.flipY"
+          ]
+        ]
+      },
+      {
+        "id": "frame-angle",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.angle"
+          ],
+          [
+            "var",
+            "post.angle"
+          ]
+        ]
+      },
+      {
+        "id": "frame-perspective",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.perspective"
+          ],
+          [
+            "var",
+            "post.perspective"
+          ]
+        ]
+      },
+      {
+        "id": "frame-mesh",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.mesh"
+          ],
+          [
+            "var",
+            "post.mesh"
+          ]
+        ]
+      },
+      {
+        "id": "frame-puppet",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "pre.puppet"
+          ],
+          [
+            "var",
+            "post.puppet"
+          ]
+        ]
+      }
+    ],
+    "observe": {
+      "state": [
+        "x",
+        "y",
+        "turn"
+      ],
+      "outputs": [
+        [
+          "var",
+          "effective.sx"
+        ],
+        [
+          "var",
+          "effective.sy"
+        ],
+        [
+          "var",
+          "post.scale"
+        ],
+        [
+          "var",
+          "post.scaleY"
+        ],
+        [
+          "var",
+          "post.x"
+        ],
+        [
+          "var",
+          "post.y"
+        ],
+        [
+          "var",
+          "post.turn"
+        ]
+      ]
+    }
+  },
+  "incorrect-uniform": {
+    "ensures": [
+      {
+        "id": "uniform",
+        "expr": [
+          "eq",
+          [
+            "var",
+            "effective.sx"
+          ],
+          [
+            "var",
+            "effective.sy"
+          ]
+        ]
+      }
+    ],
+    "observe": {
+      "state": [],
+      "outputs": [
+        [
+          "var",
+          "effective.sx"
+        ],
+        [
+          "var",
+          "effective.sy"
+        ],
+        [
+          "var",
+          "post.scale"
+        ],
+        [
+          "var",
+          "post.scaleY"
+        ]
+      ]
+    }
+  }
+}

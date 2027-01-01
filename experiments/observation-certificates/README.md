@@ -1,0 +1,310 @@
+# 观测选择与组合验证：独立研究实验
+
+2027-01-01，基于 [第十六期实验](../retry/report.md) 和 [原有数学定义](../../docs/retry.md) 的两路 Dot 研究，使用 GPT-6.2 Sol Max。保留独立验证的数学备忘及可运行有限模型，不改变现有业务代码、IR 或 CLI。
+
+- [数学基础（中文）](theory.md)：观测索引的逐步商、共同中间见证、最低成本观测集、知识状态博弈、异步因果身份、精化证书；给出假设、证明、反例及实际源码对应。
+- [行为 IR 与验证架构](architecture.md)：源语言转换义务、异步身份、约束硬编译、证书检查、直接符号求解对照。
+- [可执行实验报告](report.md)：有限状态模型、独立枚举和证书负对照。数据为 [results.json](results.json)。
+
+## 复算
+
+```sh
+cd experiments/observation-certificates
+PYTHONHASHSEED=0 python3 -B kernel.py | cmp - results.json
+```
+
+在本地原始隔离目录和当前归档目录均复算一致。无额外依赖。10 个故意错误的证书均被拒绝。4 个状态、4 项候选观测中得到两个不同的等成本最优方案；在有限异步模型中，普通重试无全保证的安全且有限步完成策略，而原子隔离和原子去重分别给出 3 步、2 步的保证（各为明确的不同能力设计）。
+
+边界：这些结论针对声明的有限模型和相应数学假设。数学备忘尚非 Lean 机核证明；实际源代码到 IR 的覆盖证书、产品级可达性、相同任务强度的直接 SMT 与 SBS 性能对比仍需后续独立验证。不能由此推出 Shadow 整体正确性或运行速度优势。
+
+## 真实源代码的窄范围验证
+
+[Shadow 返回值与需求的充分性](shadow-return/report.md)：以 Phase16 固定源码与实际隔离探针为依据，检查真实方法的返回、控制分支和效果顺序。5 条历史隔离实验全部一致，其中 3 条拒绝回执后仍显示保存成功。仅观察布尔返回值时，声明的三类处置无法无损编码为两类；它对实际后续控制流的抽象可以完全准确，却仍不满足更高层需求。注意：真实生产调度的可达性没有完成证明，私有变异反例也不是原件运行结果。
+
+```sh
+cd experiments/observation-certificates/shadow-return
+PYTHONHASHSEED=0 python3 -B check.py | cmp - results.json
+```
+
+本检查依赖指定的 Shadow 和 SBS 本地源码及历史归档，不会修改或运行应用。
+
+## 模块的安全编辑空间与增量复验
+
+[组合残余与共同接口合同](residual/theory.md)：以已验证的前缀、后缀与整体目标计算最大允许的局部关系，给出对任意安全编辑均不损失许可能力的唯一最粗独立接口划分。共同接口 envelope 使满足同一局部合同的多个修改可组合；分别基于旧邻居验证并不意味着能合并。进展、启用及源覆盖仍需另证。
+
+```sh
+cd experiments/observation-certificates/residual
+PYTHONHASHSEED=0 python3 -B check_residual.py | cmp - check.log
+```
+
+独立有限检查覆盖 65,536 个残余等价、64 个端口划分、196,608 个代数恒等式及 4 组反例。此为数学有限样例复核，非产品证明或 Lean 机核验收。
+
+## 跨语言共享的有序效果验证
+
+[Storybook TypeScript 与 Shadow Rust 的共同效果内核](crosslang-prefix/report.md)：同一类型化行为验证器复核 230 条 TS 场景的 558 个执行帧和 11 条 Rust 场景的 23 个数据库观察帧，结果全部一致；7 个错误凭证全部拒绝。有限程序失败只截断后续，不能撤销已发布效果；重新排序仅能保证某种指定失败不再触发后面的效果，不能直接推出操作原子性或成功轨迹等价。真实源代码、隔离实验和显式环境条件分别绑定；这不是通用语言前端或生产全域证明。
+
+```sh
+cd experiments/observation-certificates/crosslang-prefix
+PYTHONHASHSEED=0 python3 -B check.py | cmp - results.json
+```
+
+## 自动 AST → 行为 IR：受限 Python 语言前端
+
+[自动转换与独立证书检查](python-auto-lower/report.md)：真实 Phase15 的合成 Python fixture（不是 Shadow 产品代码），自动遍历 AST 和 symbol table，保留源码字节范围、类型、顺序写入、分支与新建局部列表；独立检查器不调用转换器。8 条已归档场景、5 种支持的变异共 40 条新场景均与受限 CPython 实跑一致，9 类未支持语法、2 个非法输入和 6 个错误证书全部拒绝。完全有限域内，不观测返回日志时 8→2 类，观测日志时 8→4 类。动态调用、别名、外部效果与通用 Python 不能由此外推；纯 JS 与 C 仍需要独立证据。
+
+```sh
+cd experiments/observation-certificates/python-auto-lower
+PYTHONHASHSEED=0 python3 -B check.py | cmp - results.json
+```
+
+## 求解规模的可证明节省条件
+
+[因素、分隔符与增量验证](factor-verification/theory.md)：经验证的因素图树分解宽度 $w$、变量域大小 $d$ 时，显式表方法可在 $O((N+m)d^{w+1})$ 内精确判定有限存在查询，无需枚举全态积。共享同一隐变量的见证保证拼接保真；双向校准支持同一基础约束的多个局部需求。独立测试的等值链 16 个布尔量对应 65,536 个全赋值与 62 个局部表赋值检查；另核验随机因素、共享选择、奇偶边际和非同量词顺序。此为操作量的结构性对照，不是速度倍数或击败 SMT 的声明；真实代码、语义覆盖、约束图和分解要建立独立证据。
+
+```sh
+cd experiments/observation-certificates/factor-verification
+PYTHONHASHSEED=0 python3 -B check_factors.py | cmp - check.log
+```
+
+## 普通 JavaScript 与 C17 的独立前端
+
+[普通 JS 与 C 的自动转换可行性](js-c-auto-lower/report.md)：采用新写的同语义小型合成 fixture，不复用 TypeScript 或 C++ 的语言模式。实际 JS ScriptKind.JS 与 Clang C17 语法树转换为共同 IR。5 种对应变异的 40 条 Node.js 原生执行、40 条独立 C AST 语义计算全部与中间层吻合；原始 8 输入还与 Python 已验收 IR 一致。C 仅进行语法分析、容量证明和独立语义 oracle，未进行 C 二进制执行；不能声称原生运行通过或通用语言覆盖。被拒绝的动态语义、越界等必须明确保留未知。
+
+```sh
+cd experiments/observation-certificates/js-c-auto-lower
+node js.mjs | cmp - js-results.json
+PYTHONHASHSEED=0 python3 -B check.py | cmp - results.json
+```
+
+## 自动转换、独立约束编译与验证证书的端到端联通
+
+[三语言验证流程](integrated-obligation/REPORT.md)：核心直接读取已验收 Python、JS、C 有限 IR，独立编译声明式需求，再生成完整关系、观测商、证明/反例/未知证书。17 份证书独立复核（11 成立、4 反例、2 未知），8 份伪造证书拒绝。相同程序在不同需求下得到 2、4、8 类；错误守卫满足粗需求却违反精细日志约束。验证监视器也必须保真，不能只保留程序观测。当前完整枚举 8 个初态，未证明节省初次求解成本；下一步是查询特定支撑与符号覆盖。
+
+```sh
+cd experiments/observation-certificates/integrated-obligation
+PYTHONHASHSEED=0 python3 -B check.py | cmp - results.json
+```
+
+## Wave 真实 Rust guard：独立因素与公平耗时实验
+
+[真实源码及数学因素推导](wave-guard-factors/wave-guard-bridge.md)：三轴独立 typed guard 在完整 2^48 域的真假联合计数可由各轴交集数量直接得出，O(k) 算术操作，无需 27 格。真实旧 inline→新 helper 的共同 Compressor 五轴域 2^80 判定完全相同；受控虚拟 attack 上限 +1 找到 11,887,981 个差异输入及真见证。324 条历史原件输出复算、128 个缩域验证与 118 条同域查询已锁定。未新运行原件或 SMT；现实全链路的成本必须与直接 SMT 公平比较。脚本会生成 122 个 SMT-LIB 文件（哈希清单在 evidence.json），为避免覆盖原证据，请在临时目录重放。
+
+```sh
+tmp=$(mktemp -d)
+cp experiments/observation-certificates/wave-guard-factors/audit_wave.py "$tmp/"
+(cd "$tmp" && python3 -B audit_wave.py > audit.log)
+cmp "$tmp/evidence.json" experiments/observation-certificates/wave-guard-factors/evidence.json
+```
+
+## 初始行为空间的非枚举证明：静态支撑证书
+
+[符号 SSA DAG 和查询支撑闭包](static-support/REPORT.md)：对已验收的有限纯 IR，独立 checker 核对符号节点、分支控制依赖、所有约束真假及投影后态的闭包，证明每个保留状态代表整个布尔纤维；不需要先枚举全域。此前 15 项原始/变异查询判定一致；合成 15 bit 域 32,768 个状态与仅 4 个代表的结论一致，23 bit 的 8,388,608 个状态为符号覆盖（未全枚举）。4 个错误证书拒绝，后继闭包和 guard-only 两例说明依赖不能凭变量读写猜测。实验额外状态是合成 IR，不是生产源码，单轮耗时另存，非通用性能优势证明。
+
+```sh
+cd experiments/observation-certificates/static-support
+PYTHONHASHSEED=0 python3 -B check.py | cmp - results.json
+```
+
+## Storybook 真实异步状态更新：延迟事件与因果关联
+
+[有状态 CAS 与延迟事件的稀疏关系](storybook-causal/stateful-deferred-calculus.md)：固定源码版本下的有效时间戳延迟回调是右偏最大值，给定共同上下文后的独立候选位置可精确线性计算所有可能 winner，无需枚举历史组合。CAS 结果和真正原生事件必须保留关联；独立边际拼接会制造伪路径。时间戳、对象引用、持久写入身份分别建模。实际冻结 TS 切片 128 个流/1124 事件、48 个积模型的 340 个源切片流、12 个首轮 CAS 分支复核；依赖受控模拟，Rust 原生未执行，部分当前 live 文件与固定版不同。不将条件结论说成生产全域证明。复验在临时目录运行，避免覆盖证据。
+
+```sh
+tmp=$(mktemp -d)
+cp experiments/observation-certificates/storybook-causal/audit_native_sync.mjs "$tmp/"
+node "$tmp/audit_native_sync.mjs" > "$tmp/audit.log"
+cmp "$tmp/evidence.json" experiments/observation-certificates/storybook-causal/evidence.json
+```
+
+## Paint 真实源码：状态覆写、属性保持与需求支撑
+
+[实际 geometry.ts 自动 AST 转换与独立验证](paint-support/REPORT.md)：真实图层缩放函数及两个读值 helper，限定普通数据记录、有限标记数值和精确作用域。20,736 个旧状态×动作组合的独立原生 Node 与 IR 全结果哈希相同。符号支撑证书仅需 9 个动作代表（旧状态零坐标），同时证明九个未改属性保持及有效缩放；增加 x/y/turn 观测则为 144 个代表。故意错误的等比需求反例成立，隐藏 turn 证书被拒。全枚举用于独立 corroboration，不是符号证明步骤。不包含整个 Paint、任意 JS 对象或几何正确性。
+
+```sh
+cd experiments/observation-certificates/paint-support
+node source.mjs | cmp - source-results.json
+PYTHONHASHSEED=0 python3 -B check.py | cmp - results.json
+```
+
+## 可执行入口：声明式验证任务与证据失效
+
+[最小自动 query driver](query-driver/REPORT.md)：基于已经独立验收的 Python/JS/C 和 Paint adapter，按明确能力和预算选择静态支撑或直接有限关系。九个声明式查询得到 3 PROVED、2 REFUTED、4 UNKNOWN；无缩减时不用抽象，未注册语义或求解器明确未知。观测/需求变化触发 2→4、9→144 代表重算，旧证书即使重新计算哈希也被独立 checker 拒绝。源、IR、需求、域、adapter 和 checker 证据绑定。现在是可运行入口，不是任意陌生源码自动转换；待补 effectful/Wave adapter 与前端验证。
+
+```sh
+cd experiments/observation-certificates/query-driver
+PYTHONHASHSEED=0 python3 -B driver.py --self-test | cmp - results.json
+python3 -B driver.py --manifest manifest.json --summary
+```
+
+## 降维规则的适用性与证明极性
+
+[共同逻辑接口、上下界与证书条件](rule-selection/rule-selection.md)：作用域内 L⊆R⊆U，区分覆盖、真见证、观测 fiber 的 may/must 坏集合；对关系组成、投影、补、残余和 ∀∃ 义务分别推导正确极性。只在上界无可能坏时证明安全，只在实际坏见证可 lift 或下界必坏时反证，否则未知/细化。具体规则按前提选择上、下或精确，禁止独立拼接不同共享身份。结合 Paint、Wave、Storybook、Shadow 固定证据与独立有限 sanity checks；不声称新通用验证器或产品证明。
+
+```sh
+cd experiments/observation-certificates/rule-selection
+PYTHONHASHSEED=0 python3 -B check_rules.py | cmp - results.json
+```
+
+## Wave 真实 guard 接入声明式查询驱动
+
+[同一入口的第四种真实能力](wave-driver/REPORT.md)：沿用已验收的 Rust 语义切片与独立合同，显式型域下以局部成对真值 interval factors 证明全域等价，生产端乘积计数、独立检查端局部切段与 AND-pair DP。2^48 点全域仅处理9局部区间；独立需求的 attack 上限控制变为199，精确反例11,887,981点；受限区间仍能证明。两份27点直接 IR 比较一致，源/需求变化自动拒绝旧证书。合计17查询中6证明、4反例、7未知；请求未注册 SMT、跨轴约束、预算不足均未知。非重跑原生 Rust/SMT或全产品证明。
+
+```sh
+cd experiments/observation-certificates/wave-driver
+PYTHONHASHSEED=0 python3 -B driver.py --self-test | cmp - results.json
+python3 -B driver.py --manifest manifest.json --summary
+```
+
+## Storybook 可机检的因果效果约束证书
+
+[固定源码的关系与差分负环证书](storybook-effect-contract/effect-contract.md)：同一工作区/代、实际尝试及效果/投递 identity、受约束的时序与 prefix/terminal cut。给定真实同代单调环境，成功 CAS 与中间版本 deferred 的两支顺序均被两边负环证明排除；生产端的实际效果 identity 未证，未知。受控 TS 切片请求已发后仍产生工作区异常，真实反驳限定 scope 内的错误⇒未发请求，绝非原生 durable 反例。12条归档切片、672整数序验证，13个证书/边界负控；checker 仅 narrow dialect，不是通用生产验证器。
+
+```sh
+cd experiments/observation-certificates/storybook-effect-contract
+PYTHONHASHSEED=0 python3 -B check.py | cmp - results.json
+```
+
+## 同一查询入口：实际 Storybook 异步效果与证据层级
+
+[带作用域和极性的第四阶段驱动](effect-driver/REPORT.md)：在前述入口中注册窄版 effect checker，固定历史源与当前 live source 分开，同一因果身份和约束负环复核，明确假定P1–P5未证明。26查询总体 6 PROVED、4 REFUTED、13 UNKNOWN、1 PROVED_CONDITIONAL、2 REFUTED_FIXTURE；后两种不计入无条件证明/反证。四个 live 绑定漂移拒绝，历史范围仍可验证。伪造负环、重新密封异 cut 证书以及固定证据冒充 live 均拒绝。真实原生持久写入与生产全域未知。
+
+```sh
+cd experiments/observation-certificates/effect-driver
+PYTHONHASHSEED=0 python3 -B driver.py --self-test | cmp - results.json
+python3 -B driver.py --manifest manifest.json --summary
+```
+
+## 异步证明的条件闭合与依赖失效
+
+[真实 Storybook AST 证明守卫](obligation-closure/obligation-closure.md)：局部 write-set 不触及被保护引用并不充分；还必须保持可重复使用局部 frame 的 guard。冻结源 AST 核对 deferral 只写自身 slot 且 return null，provider 直接截断；清除 publishing 的内存变体在真实受控 TS 两次调用中破坏第二步引用保持。另有更薄的正常回收条件：实际 nativeState 引用 N 等于 E 或 S 时直接返回 S，无需猜测整个 await 历史。三受控执行核验。局部源码、调用契约、动态 guard 与未证干预覆盖为明确的 proof graph，未知 call/循环自证拒绝；生产全域仍未知。
+
+```sh
+cd experiments/observation-certificates/obligation-closure
+node check.mjs | cmp - results.json
+```
+
+
+## 真实 C++ 自动降级与完整有限语义核验
+
+[Shadow RAW 预热策略](cpp-fresh/REPORT.md)：固定源和当前 live 文件分别绑定；Clang 21 AST 自动降级为类型化纯布尔 IR，以独立声明式约束核对全部 8 个输入。四种源版本共 32 个编译期语义断言，等价改写成立，受控删除条件反证，9 项负控拒绝。只覆盖实际隔离声明，不覆盖整个翻译单元或产品运行时。
+
+```sh
+cd experiments/observation-certificates/cpp-fresh
+PYTHONHASHSEED=0 python3 -B check.py | cmp - results.json
+```
+
+## Paint 局部行为组合与提交边界
+
+[树重排余式及跨提交契约](paint-composition/paint-composition.md)：真实 prepare → destination → reorder → edit；在合法唯一所有者、真实捕获等条件下，D(T')=max(D(T₀),h+H_M)，节点计数守恒。4,234 组合实际源码核对独立 oracle，78 对高度类别区分。受控 store 重入显示前置 root identity 检查和最终结构合法仍不能保证保留 intervening update，需闭合 freshness/no-reentry 和效果前缀。非法输入/受控回调反例不称生产可达。
+
+```sh
+cd experiments/observation-certificates/paint-composition
+node check.mjs | cmp - results.json
+```
+
+
+## 统一入口中的真实 C++ 源码能力
+
+[第五阶段查询驱动](cpp-driver/REPORT.md)：在既有适配器上注册 C++ AST 自动降级与独立约束编译，每次查询重新取源、生成 IR，并以全 8 点编译期等价核验。固定/live/等价变体证明，受控变体及独立更换约束反证，不支持语义 UNKNOWN。32 查询总计 9 PROVED、6 REFUTED、14 UNKNOWN、1 PROVED_CONDITIONAL、2 REFUTED_FIXTURE，历史/live 不互相冒充。未证整个 C++ 产品。
+
+```sh
+cd experiments/observation-certificates/cpp-driver
+PYTHONHASHSEED=0 python3 -B driver.py --self-test | cmp - results.json
+```
+
+
+## 跨效果的陈旧捕获与双余式
+
+[跨效果余式和观测纤维定理](stale-prefix-calculus/stale-prefix-calculus.md)：把状态、捕获、身份和效果前缀置于同一 cut，安全分支的全称前像决定旧守卫何时可传播。观测纤维上共同安全动作为空时，区分信息不足和真实单点无动作可选；后者不可能靠继续细化解决。Paint、Storybook 已验收证据绑定，9,280 项有限代数检查和 8 项负控；生产 owner、native durability 未证。
+
+```sh
+cd experiments/observation-certificates/stale-prefix-calculus
+python3 -B check.py | cmp - results.json
+```
+
+
+## 真实 Rust 拥有型记录状态转移
+
+[Shadow 源级 Rust MIR 降级](rust-fresh/REPORT.md)：本机 syn 解析实际类型声明，rustc MIR 解析真实方法的无环 CFG，降级为记录读取、字段写入、分支及返回；独立约束全记录比较。4096 结构点由帧保持缩成 16 代表，精确计数与全 IR 枚举一致，五查询各64编译期断言，9负控。固定/live/等价改写证明，受控删写及更换约束反证。非整个 Rust crate/生产可达性/时间优势结论。
+
+```sh
+cd experiments/observation-certificates/rust-fresh
+PYTHONHASHSEED=0 python3 -B check.py | cmp - results.json
+```
+
+
+## 统一入口 Rust 帧保持求解及分段耗时
+
+[第六阶段查询驱动](rust-driver/REPORT.md)：38 查询 12 PROVED、8 REFUTED、15 UNKNOWN、1 CONDITIONAL、2 FIXTURE，既有适配器回归通过。真实 Rust MIR 16 代表×256，独立完整4096 IR 比较与64个编译期断言，拒绝陈旧/伪造/不足预算。实际同一暖态计数目标 15 对样本中位数全枚举14.335ms、帧缩减0.05875ms；另测源码提取85.133ms、完整验证56.683ms（各5次）。验证仍全枚举，不能声称端到端或应用速度提升。
+
+```sh
+cd experiments/observation-certificates/rust-driver
+PYTHONHASHSEED=0 python3 -B driver.py --self-test | cmp - results.json
+python3 -B bench.py
+```
+
+
+## 帧证书省去重复全域枚举
+
+[真实 Rust 独立结构证书](rust-frame-proof/REPORT.md)：两条 action 特化符号路径证明剩余字段恒等帧及比较支持；独立生产与检查各16代表，全4096仅作离线交叉验证。12项负控包括真实受控隐藏字段读写、源码漂移与旧证明。真实热态12个独立契约同域计数中位数 frame+check 0.3185ms、全IR13.5922ms、含pin核验热查询24.2547ms vs37.7695ms，初始329.682ms；严格工具哈希187.1699ms，默认可信本机 stat lease，非对抗宿主保证。不是整个应用速度。
+
+```sh
+cd experiments/observation-certificates/rust-frame-proof
+PYTHONHASHSEED=0 python3 -B check.py | cmp - results.json
+python3 -B bench.py
+```
+
+## 反例核驱动最低成本观测
+
+[最小观测计算管线](refinement-pipeline/refinement-pipeline.md)：从有限类型化 suffix relation 编译允许动作，再以交空核导出所有充分投影必须命中的特征，求最低成本并复核。Paint 336 模型 rows→11/15 策略观察类，Storybook 40→2/3，强原子拒绝要求出现单点无动作。7 查询、2496 suffix 检查、832 source lowering 校验、15负控。只证声明模型与有限候选字段最低成本，未证生产覆盖或实际加速。
+
+```sh
+cd experiments/observation-certificates/refinement-pipeline
+python3 -B check.py | cmp - results.json
+```
+
+
+## 统一流程：源码资格验证、进程内证书、独立约束和重复查询
+
+[会话驱动 API/CLI](session-driver/REPORT.md)：保留38项既有查询及精确回归，注册 qualify/query/retire，显式 frame/strict-full，两者同域多个约束精确结果相同；过期、漂移、跨handle或伪造证书拒绝/退役，无隐式重试，可信本机 lease 边界。六组不同约束实际中位数 cold338.17ms、热frame28.57ms、重新完整验证240.87ms（包含源/编译开销，非纯算法比较）。原子查询限定具体 Rust 隔离方法，不泛化应用。
+
+```sh
+cd experiments/observation-certificates/session-driver
+PYTHONHASHSEED=0 python3 -B driver.py --session-self-test | cmp - session-results.json
+PYTHONHASHSEED=0 python3 -B driver.py --self-test | cmp - legacy-replay.json
+```
+
+
+## 通用有限关系查询核
+
+[冻结的通用查询入口](generic-query/CHECKPOINT.md)：typed relation、独立要求、允许动作、交空核、分支定界下界证书；已验收 Paint/Storybook 7 个查询确切重放，第三实际 Rust 4096 行，24字段13行的显式合成测试最小成本12，不枚举2^24。18负控；partial/source缺失 UNKNOWN，声明有限模型不等于生产覆盖。模型供应与查询求解区分。
+
+```sh
+cd experiments/observation-certificates/generic-query
+python3 -B query_entry.py --manifest manifest.json --regression-tests --verify results.json
+```
+
+
+## 跨语言真实边界的规范化与观测下沉
+
+[Shadow C++ ↔ FFI ↔ Rust 规范化](ffi-retraction/REPORT.md)：partial N 的幂等、q跨纤维不变的等价条件、最强 may/must 答案、动作闭包及任意有限词插入边界的归纳。真实524288类型原始输入中808成功、505规范态、303改变；C++ 守卫101个原始输入变动但未证UI可达。规范态零强度下两政策存在合法差异，不报产品bug。132310编辑边核对，setter顺序负控表明仅幂等不足。原文切片编译运行，非整个App。
+
+```sh
+cd experiments/observation-certificates/ffi-retraction
+shasum -a 256 -c MANIFEST.sha256
+python3 -B check.py | cmp - results.json
+```
+
+## 同一观测切面下自适应字段选择
+
+[最优条件决策树](adaptive-observation/REPORT.md)：固定字段集合不必最优；同一声明 cut 下 Storybook return+clear 固定成本3、自适应最坏2（1不可能），Paint等权行均值7/3、Rust等权均值2。13查询、448独立有限oracle、19负控；读字段之间切换快照的反例拒绝未经验证外推。自适应字段成本非实测应用性能。
+
+```sh
+cd experiments/observation-certificates/adaptive-observation
+shasum -a 256 -c SHA256SUMS
+python3 -B run.py --generic ../generic-query --verify .
+```
+
+## SBS overall direction
+
+[Six-stage mathematical continuous verification design](DESIGN-DIRECTION.md). Experiments are evaluated against this direction; not claims of full implementation.

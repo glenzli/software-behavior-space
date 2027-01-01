@@ -1,0 +1,1652 @@
+{
+  "records": {
+    "original": {
+      "ir": {
+        "language": "JavaScript",
+        "source_sha256": "46f2040114b987a56457b4625417365541fdea18188d786db3e3b5596f99b0c1",
+        "function": "flush",
+        "params": [
+          {
+            "name": "draft",
+            "type": "bool"
+          },
+          {
+            "name": "dirty",
+            "type": "bool"
+          },
+          {
+            "name": "parity",
+            "type": "bool"
+          }
+        ],
+        "code": [
+          {
+            "source": {
+              "bytes": [
+                41,
+                60
+              ],
+              "sha256": "79b77c01cfb21f24266adce9768d83dcabb58db980219f83c53039bee030ef78",
+              "ast": "FirstStatement"
+            },
+            "op": "fresh_list",
+            "name": "journal",
+            "type": "list_bool",
+            "rhs_source": {
+              "bytes": [
+                57,
+                59
+              ],
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "ast": "ArrayLiteralExpression"
+            }
+          },
+          {
+            "source": {
+              "bytes": [
+                63,
+                104
+              ],
+              "sha256": "413709e0bd5c4faecfb9c7321a0d73f4d57f4a6eda5def42632440c8f6dc534e",
+              "ast": "IfStatement"
+            },
+            "op": "if",
+            "test": {
+              "type": "bool",
+              "source": {
+                "bytes": [
+                  67,
+                  72
+                ],
+                "sha256": "d0c92c764c5647d43d7166efc3e7d350751de063c1388bd2e113fab4865529d3",
+                "ast": "Identifier"
+              },
+              "op": "read",
+              "name": "dirty"
+            },
+            "then": [
+              {
+                "source": {
+                  "bytes": [
+                    80,
+                    100
+                  ],
+                  "sha256": "04e989f130d97d770f4e0cd2e59bc4c852e8cc19daf31ee97dfec8830512c52e",
+                  "ast": "ExpressionStatement"
+                },
+                "op": "append_local",
+                "name": "journal",
+                "value": {
+                  "type": "bool",
+                  "source": {
+                    "bytes": [
+                      93,
+                      98
+                    ],
+                    "sha256": "7743ce348d9284d677a185f33295b92266cc435a5b5f775029b300066d26693a",
+                    "ast": "Identifier"
+                  },
+                  "op": "read",
+                  "name": "draft"
+                },
+                "call_source": {
+                  "bytes": [
+                    80,
+                    99
+                  ],
+                  "sha256": "056eb7ffd5bd57db86a66c464d0e83c1099d3d6fbc29fc65902917b80b2edc8f",
+                  "ast": "CallExpression"
+                },
+                "effect": "local-returned-data"
+              }
+            ],
+            "else": []
+          },
+          {
+            "source": {
+              "bytes": [
+                107,
+                121
+              ],
+              "sha256": "c1fe120417b5110c62ba00f52f031d27d187549acf48daacf6b0da322c7e2fd8",
+              "ast": "ExpressionStatement"
+            },
+            "op": "assign",
+            "name": "dirty",
+            "type": "bool",
+            "value": {
+              "type": "bool",
+              "source": {
+                "bytes": [
+                  115,
+                  120
+                ],
+                "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+                "ast": "FalseKeyword"
+              },
+              "op": "literal",
+              "value": false
+            }
+          },
+          {
+            "source": {
+              "bytes": [
+                124,
+                141
+              ],
+              "sha256": "b06ed393de384b14d5195369a3e7a92e0651ad05ad76a2a872ef76b1781da1e7",
+              "ast": "ExpressionStatement"
+            },
+            "op": "assign",
+            "name": "parity",
+            "type": "bool",
+            "value": {
+              "type": "bool",
+              "source": {
+                "bytes": [
+                  133,
+                  140
+                ],
+                "sha256": "870c3f26845dfb60a938bef85858a3fb4bf07d29d7075f8343095dc7783ba8d3",
+                "ast": "PrefixUnaryExpression"
+              },
+              "op": "not",
+              "arg": {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    134,
+                    140
+                  ],
+                  "sha256": "65966f0faeeff2d783a9e9766d96bafb9ce7ea133ccabd263106f6d7ff1ddd14",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "parity"
+              }
+            }
+          },
+          {
+            "source": {
+              "bytes": [
+                144,
+                191
+              ],
+              "sha256": "04b4dfff48d6122dc5a1b165736ac9cb5be13fa2b118151f090ee3bcc0d522c5",
+              "ast": "ReturnStatement"
+            },
+            "op": "return",
+            "tag": "OK",
+            "fields": [
+              {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    159,
+                    164
+                  ],
+                  "sha256": "7743ce348d9284d677a185f33295b92266cc435a5b5f775029b300066d26693a",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "draft"
+              },
+              {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    166,
+                    171
+                  ],
+                  "sha256": "d0c92c764c5647d43d7166efc3e7d350751de063c1388bd2e113fab4865529d3",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "dirty"
+              },
+              {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    173,
+                    179
+                  ],
+                  "sha256": "65966f0faeeff2d783a9e9766d96bafb9ce7ea133ccabd263106f6d7ff1ddd14",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "parity"
+              }
+            ],
+            "journal": "journal",
+            "type": [
+              "atom",
+              [
+                "tuple_bool",
+                3
+              ],
+              "list_bool"
+            ]
+          }
+        ],
+        "parser": {
+          "version": "6.0.3",
+          "scriptKind": "JS",
+          "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+        }
+      },
+      "rows": [
+        [
+          "OK",
+          [
+            false,
+            false,
+            true
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            false,
+            false,
+            false
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            false,
+            false,
+            true
+          ],
+          [
+            false
+          ]
+        ],
+        [
+          "OK",
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false
+          ]
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            true
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            false
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            true
+          ],
+          [
+            true
+          ]
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true
+          ]
+        ]
+      ]
+    },
+    "omit-append": {
+      "ir": {
+        "language": "JavaScript",
+        "source_sha256": "28faed8f5bf965032ff9b2aa44998ff0931368ecbd683bf4da67b3e910f2a68a",
+        "function": "flush",
+        "params": [
+          {
+            "name": "draft",
+            "type": "bool"
+          },
+          {
+            "name": "dirty",
+            "type": "bool"
+          },
+          {
+            "name": "parity",
+            "type": "bool"
+          }
+        ],
+        "code": [
+          {
+            "source": {
+              "bytes": [
+                41,
+                60
+              ],
+              "sha256": "79b77c01cfb21f24266adce9768d83dcabb58db980219f83c53039bee030ef78",
+              "ast": "FirstStatement"
+            },
+            "op": "fresh_list",
+            "name": "journal",
+            "type": "list_bool",
+            "rhs_source": {
+              "bytes": [
+                57,
+                59
+              ],
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "ast": "ArrayLiteralExpression"
+            }
+          },
+          {
+            "source": {
+              "bytes": [
+                63,
+                85
+              ],
+              "sha256": "9bf476d5cedb20cc6aed01ca428c9a5ebf138f90248574e5be3404406a28d5e2",
+              "ast": "IfStatement"
+            },
+            "op": "if",
+            "test": {
+              "type": "bool",
+              "source": {
+                "bytes": [
+                  67,
+                  72
+                ],
+                "sha256": "d0c92c764c5647d43d7166efc3e7d350751de063c1388bd2e113fab4865529d3",
+                "ast": "Identifier"
+              },
+              "op": "read",
+              "name": "dirty"
+            },
+            "then": [
+              {
+                "source": {
+                  "bytes": [
+                    80,
+                    81
+                  ],
+                  "sha256": "41b805ea7ac014e23556e98bb374702a08344268f92489a02f0880849394a1e4",
+                  "ast": "EmptyStatement"
+                },
+                "op": "pass"
+              }
+            ],
+            "else": []
+          },
+          {
+            "source": {
+              "bytes": [
+                88,
+                102
+              ],
+              "sha256": "c1fe120417b5110c62ba00f52f031d27d187549acf48daacf6b0da322c7e2fd8",
+              "ast": "ExpressionStatement"
+            },
+            "op": "assign",
+            "name": "dirty",
+            "type": "bool",
+            "value": {
+              "type": "bool",
+              "source": {
+                "bytes": [
+                  96,
+                  101
+                ],
+                "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+                "ast": "FalseKeyword"
+              },
+              "op": "literal",
+              "value": false
+            }
+          },
+          {
+            "source": {
+              "bytes": [
+                105,
+                122
+              ],
+              "sha256": "b06ed393de384b14d5195369a3e7a92e0651ad05ad76a2a872ef76b1781da1e7",
+              "ast": "ExpressionStatement"
+            },
+            "op": "assign",
+            "name": "parity",
+            "type": "bool",
+            "value": {
+              "type": "bool",
+              "source": {
+                "bytes": [
+                  114,
+                  121
+                ],
+                "sha256": "870c3f26845dfb60a938bef85858a3fb4bf07d29d7075f8343095dc7783ba8d3",
+                "ast": "PrefixUnaryExpression"
+              },
+              "op": "not",
+              "arg": {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    115,
+                    121
+                  ],
+                  "sha256": "65966f0faeeff2d783a9e9766d96bafb9ce7ea133ccabd263106f6d7ff1ddd14",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "parity"
+              }
+            }
+          },
+          {
+            "source": {
+              "bytes": [
+                125,
+                172
+              ],
+              "sha256": "04b4dfff48d6122dc5a1b165736ac9cb5be13fa2b118151f090ee3bcc0d522c5",
+              "ast": "ReturnStatement"
+            },
+            "op": "return",
+            "tag": "OK",
+            "fields": [
+              {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    140,
+                    145
+                  ],
+                  "sha256": "7743ce348d9284d677a185f33295b92266cc435a5b5f775029b300066d26693a",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "draft"
+              },
+              {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    147,
+                    152
+                  ],
+                  "sha256": "d0c92c764c5647d43d7166efc3e7d350751de063c1388bd2e113fab4865529d3",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "dirty"
+              },
+              {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    154,
+                    160
+                  ],
+                  "sha256": "65966f0faeeff2d783a9e9766d96bafb9ce7ea133ccabd263106f6d7ff1ddd14",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "parity"
+              }
+            ],
+            "journal": "journal",
+            "type": [
+              "atom",
+              [
+                "tuple_bool",
+                3
+              ],
+              "list_bool"
+            ]
+          }
+        ],
+        "parser": {
+          "version": "6.0.3",
+          "scriptKind": "JS",
+          "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+        }
+      },
+      "rows": [
+        [
+          "OK",
+          [
+            false,
+            false,
+            true
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            false,
+            false,
+            false
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            false,
+            false,
+            true
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            false,
+            false,
+            false
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            true
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            false
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            true
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            false
+          ],
+          []
+        ]
+      ]
+    },
+    "wrong-guard": {
+      "ir": {
+        "language": "JavaScript",
+        "source_sha256": "2b4d8069017629aed350c6a9833b1d087a1ebca014068d91d40a286a16f2a9e6",
+        "function": "flush",
+        "params": [
+          {
+            "name": "draft",
+            "type": "bool"
+          },
+          {
+            "name": "dirty",
+            "type": "bool"
+          },
+          {
+            "name": "parity",
+            "type": "bool"
+          }
+        ],
+        "code": [
+          {
+            "source": {
+              "bytes": [
+                41,
+                60
+              ],
+              "sha256": "79b77c01cfb21f24266adce9768d83dcabb58db980219f83c53039bee030ef78",
+              "ast": "FirstStatement"
+            },
+            "op": "fresh_list",
+            "name": "journal",
+            "type": "list_bool",
+            "rhs_source": {
+              "bytes": [
+                57,
+                59
+              ],
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "ast": "ArrayLiteralExpression"
+            }
+          },
+          {
+            "source": {
+              "bytes": [
+                63,
+                104
+              ],
+              "sha256": "088ec9f447df369516fb585e08bf0e05bce567e591ce687465600919d4ba0f49",
+              "ast": "IfStatement"
+            },
+            "op": "if",
+            "test": {
+              "type": "bool",
+              "source": {
+                "bytes": [
+                  67,
+                  72
+                ],
+                "sha256": "7743ce348d9284d677a185f33295b92266cc435a5b5f775029b300066d26693a",
+                "ast": "Identifier"
+              },
+              "op": "read",
+              "name": "draft"
+            },
+            "then": [
+              {
+                "source": {
+                  "bytes": [
+                    80,
+                    100
+                  ],
+                  "sha256": "04e989f130d97d770f4e0cd2e59bc4c852e8cc19daf31ee97dfec8830512c52e",
+                  "ast": "ExpressionStatement"
+                },
+                "op": "append_local",
+                "name": "journal",
+                "value": {
+                  "type": "bool",
+                  "source": {
+                    "bytes": [
+                      93,
+                      98
+                    ],
+                    "sha256": "7743ce348d9284d677a185f33295b92266cc435a5b5f775029b300066d26693a",
+                    "ast": "Identifier"
+                  },
+                  "op": "read",
+                  "name": "draft"
+                },
+                "call_source": {
+                  "bytes": [
+                    80,
+                    99
+                  ],
+                  "sha256": "056eb7ffd5bd57db86a66c464d0e83c1099d3d6fbc29fc65902917b80b2edc8f",
+                  "ast": "CallExpression"
+                },
+                "effect": "local-returned-data"
+              }
+            ],
+            "else": []
+          },
+          {
+            "source": {
+              "bytes": [
+                107,
+                121
+              ],
+              "sha256": "c1fe120417b5110c62ba00f52f031d27d187549acf48daacf6b0da322c7e2fd8",
+              "ast": "ExpressionStatement"
+            },
+            "op": "assign",
+            "name": "dirty",
+            "type": "bool",
+            "value": {
+              "type": "bool",
+              "source": {
+                "bytes": [
+                  115,
+                  120
+                ],
+                "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+                "ast": "FalseKeyword"
+              },
+              "op": "literal",
+              "value": false
+            }
+          },
+          {
+            "source": {
+              "bytes": [
+                124,
+                141
+              ],
+              "sha256": "b06ed393de384b14d5195369a3e7a92e0651ad05ad76a2a872ef76b1781da1e7",
+              "ast": "ExpressionStatement"
+            },
+            "op": "assign",
+            "name": "parity",
+            "type": "bool",
+            "value": {
+              "type": "bool",
+              "source": {
+                "bytes": [
+                  133,
+                  140
+                ],
+                "sha256": "870c3f26845dfb60a938bef85858a3fb4bf07d29d7075f8343095dc7783ba8d3",
+                "ast": "PrefixUnaryExpression"
+              },
+              "op": "not",
+              "arg": {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    134,
+                    140
+                  ],
+                  "sha256": "65966f0faeeff2d783a9e9766d96bafb9ce7ea133ccabd263106f6d7ff1ddd14",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "parity"
+              }
+            }
+          },
+          {
+            "source": {
+              "bytes": [
+                144,
+                191
+              ],
+              "sha256": "04b4dfff48d6122dc5a1b165736ac9cb5be13fa2b118151f090ee3bcc0d522c5",
+              "ast": "ReturnStatement"
+            },
+            "op": "return",
+            "tag": "OK",
+            "fields": [
+              {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    159,
+                    164
+                  ],
+                  "sha256": "7743ce348d9284d677a185f33295b92266cc435a5b5f775029b300066d26693a",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "draft"
+              },
+              {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    166,
+                    171
+                  ],
+                  "sha256": "d0c92c764c5647d43d7166efc3e7d350751de063c1388bd2e113fab4865529d3",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "dirty"
+              },
+              {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    173,
+                    179
+                  ],
+                  "sha256": "65966f0faeeff2d783a9e9766d96bafb9ce7ea133ccabd263106f6d7ff1ddd14",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "parity"
+              }
+            ],
+            "journal": "journal",
+            "type": [
+              "atom",
+              [
+                "tuple_bool",
+                3
+              ],
+              "list_bool"
+            ]
+          }
+        ],
+        "parser": {
+          "version": "6.0.3",
+          "scriptKind": "JS",
+          "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+        }
+      },
+      "rows": [
+        [
+          "OK",
+          [
+            false,
+            false,
+            true
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            false,
+            false,
+            false
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            false,
+            false,
+            true
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            false,
+            false,
+            false
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            true
+          ],
+          [
+            true
+          ]
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true
+          ]
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            true
+          ],
+          [
+            true
+          ]
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true
+          ]
+        ]
+      ]
+    },
+    "sequential-read-after-write": {
+      "ir": {
+        "language": "JavaScript",
+        "source_sha256": "8698a56729c511360f59c4700b37962b07e112a70b76265d4556ac74c59bffd1",
+        "function": "flush",
+        "params": [
+          {
+            "name": "draft",
+            "type": "bool"
+          },
+          {
+            "name": "dirty",
+            "type": "bool"
+          },
+          {
+            "name": "parity",
+            "type": "bool"
+          }
+        ],
+        "code": [
+          {
+            "source": {
+              "bytes": [
+                41,
+                60
+              ],
+              "sha256": "79b77c01cfb21f24266adce9768d83dcabb58db980219f83c53039bee030ef78",
+              "ast": "FirstStatement"
+            },
+            "op": "fresh_list",
+            "name": "journal",
+            "type": "list_bool",
+            "rhs_source": {
+              "bytes": [
+                57,
+                59
+              ],
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "ast": "ArrayLiteralExpression"
+            }
+          },
+          {
+            "source": {
+              "bytes": [
+                63,
+                104
+              ],
+              "sha256": "413709e0bd5c4faecfb9c7321a0d73f4d57f4a6eda5def42632440c8f6dc534e",
+              "ast": "IfStatement"
+            },
+            "op": "if",
+            "test": {
+              "type": "bool",
+              "source": {
+                "bytes": [
+                  67,
+                  72
+                ],
+                "sha256": "d0c92c764c5647d43d7166efc3e7d350751de063c1388bd2e113fab4865529d3",
+                "ast": "Identifier"
+              },
+              "op": "read",
+              "name": "dirty"
+            },
+            "then": [
+              {
+                "source": {
+                  "bytes": [
+                    80,
+                    100
+                  ],
+                  "sha256": "04e989f130d97d770f4e0cd2e59bc4c852e8cc19daf31ee97dfec8830512c52e",
+                  "ast": "ExpressionStatement"
+                },
+                "op": "append_local",
+                "name": "journal",
+                "value": {
+                  "type": "bool",
+                  "source": {
+                    "bytes": [
+                      93,
+                      98
+                    ],
+                    "sha256": "7743ce348d9284d677a185f33295b92266cc435a5b5f775029b300066d26693a",
+                    "ast": "Identifier"
+                  },
+                  "op": "read",
+                  "name": "draft"
+                },
+                "call_source": {
+                  "bytes": [
+                    80,
+                    99
+                  ],
+                  "sha256": "056eb7ffd5bd57db86a66c464d0e83c1099d3d6fbc29fc65902917b80b2edc8f",
+                  "ast": "CallExpression"
+                },
+                "effect": "local-returned-data"
+              }
+            ],
+            "else": []
+          },
+          {
+            "source": {
+              "bytes": [
+                107,
+                121
+              ],
+              "sha256": "c1fe120417b5110c62ba00f52f031d27d187549acf48daacf6b0da322c7e2fd8",
+              "ast": "ExpressionStatement"
+            },
+            "op": "assign",
+            "name": "dirty",
+            "type": "bool",
+            "value": {
+              "type": "bool",
+              "source": {
+                "bytes": [
+                  115,
+                  120
+                ],
+                "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+                "ast": "FalseKeyword"
+              },
+              "op": "literal",
+              "value": false
+            }
+          },
+          {
+            "source": {
+              "bytes": [
+                124,
+                139
+              ],
+              "sha256": "b46f849305ea9c45fe1fd36c4ec9c24c190aea179e46c977145d866e6cb45dae",
+              "ast": "ExpressionStatement"
+            },
+            "op": "assign",
+            "name": "parity",
+            "type": "bool",
+            "value": {
+              "type": "bool",
+              "source": {
+                "bytes": [
+                  133,
+                  138
+                ],
+                "sha256": "d0c92c764c5647d43d7166efc3e7d350751de063c1388bd2e113fab4865529d3",
+                "ast": "Identifier"
+              },
+              "op": "read",
+              "name": "dirty"
+            }
+          },
+          {
+            "source": {
+              "bytes": [
+                142,
+                189
+              ],
+              "sha256": "04b4dfff48d6122dc5a1b165736ac9cb5be13fa2b118151f090ee3bcc0d522c5",
+              "ast": "ReturnStatement"
+            },
+            "op": "return",
+            "tag": "OK",
+            "fields": [
+              {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    157,
+                    162
+                  ],
+                  "sha256": "7743ce348d9284d677a185f33295b92266cc435a5b5f775029b300066d26693a",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "draft"
+              },
+              {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    164,
+                    169
+                  ],
+                  "sha256": "d0c92c764c5647d43d7166efc3e7d350751de063c1388bd2e113fab4865529d3",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "dirty"
+              },
+              {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    171,
+                    177
+                  ],
+                  "sha256": "65966f0faeeff2d783a9e9766d96bafb9ce7ea133ccabd263106f6d7ff1ddd14",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "parity"
+              }
+            ],
+            "journal": "journal",
+            "type": [
+              "atom",
+              [
+                "tuple_bool",
+                3
+              ],
+              "list_bool"
+            ]
+          }
+        ],
+        "parser": {
+          "version": "6.0.3",
+          "scriptKind": "JS",
+          "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+        }
+      },
+      "rows": [
+        [
+          "OK",
+          [
+            false,
+            false,
+            false
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            false,
+            false,
+            false
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false
+          ]
+        ],
+        [
+          "OK",
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false
+          ]
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            false
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            false
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true
+          ]
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true
+          ]
+        ]
+      ]
+    },
+    "two-appends-order": {
+      "ir": {
+        "language": "JavaScript",
+        "source_sha256": "d6dcf793f5c0e6052540c9b1ff1b2a3f04f1e72753263f820035f8472e34161f",
+        "function": "flush",
+        "params": [
+          {
+            "name": "draft",
+            "type": "bool"
+          },
+          {
+            "name": "dirty",
+            "type": "bool"
+          },
+          {
+            "name": "parity",
+            "type": "bool"
+          }
+        ],
+        "code": [
+          {
+            "source": {
+              "bytes": [
+                41,
+                60
+              ],
+              "sha256": "79b77c01cfb21f24266adce9768d83dcabb58db980219f83c53039bee030ef78",
+              "ast": "FirstStatement"
+            },
+            "op": "fresh_list",
+            "name": "journal",
+            "type": "list_bool",
+            "rhs_source": {
+              "bytes": [
+                57,
+                59
+              ],
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "ast": "ArrayLiteralExpression"
+            }
+          },
+          {
+            "source": {
+              "bytes": [
+                63,
+                130
+              ],
+              "sha256": "82272ad82ad8f08ecbdafe068b674f0fc8560e286536eb113787deb63bd32ab9",
+              "ast": "IfStatement"
+            },
+            "op": "if",
+            "test": {
+              "type": "bool",
+              "source": {
+                "bytes": [
+                  67,
+                  72
+                ],
+                "sha256": "d0c92c764c5647d43d7166efc3e7d350751de063c1388bd2e113fab4865529d3",
+                "ast": "Identifier"
+              },
+              "op": "read",
+              "name": "dirty"
+            },
+            "then": [
+              {
+                "source": {
+                  "bytes": [
+                    80,
+                    100
+                  ],
+                  "sha256": "04e989f130d97d770f4e0cd2e59bc4c852e8cc19daf31ee97dfec8830512c52e",
+                  "ast": "ExpressionStatement"
+                },
+                "op": "append_local",
+                "name": "journal",
+                "value": {
+                  "type": "bool",
+                  "source": {
+                    "bytes": [
+                      93,
+                      98
+                    ],
+                    "sha256": "7743ce348d9284d677a185f33295b92266cc435a5b5f775029b300066d26693a",
+                    "ast": "Identifier"
+                  },
+                  "op": "read",
+                  "name": "draft"
+                },
+                "call_source": {
+                  "bytes": [
+                    80,
+                    99
+                  ],
+                  "sha256": "056eb7ffd5bd57db86a66c464d0e83c1099d3d6fbc29fc65902917b80b2edc8f",
+                  "ast": "CallExpression"
+                },
+                "effect": "local-returned-data"
+              },
+              {
+                "source": {
+                  "bytes": [
+                    105,
+                    126
+                  ],
+                  "sha256": "7e5671dd831a03f2af2c783ae19e0249586e501ba29e2aa514d9eb66daa1c056",
+                  "ast": "ExpressionStatement"
+                },
+                "op": "append_local",
+                "name": "journal",
+                "value": {
+                  "type": "bool",
+                  "source": {
+                    "bytes": [
+                      118,
+                      124
+                    ],
+                    "sha256": "257e5d7acd277d3eed1fb977ddf54f8e3795b4e84bf7151ff5982db0bab8245d",
+                    "ast": "PrefixUnaryExpression"
+                  },
+                  "op": "not",
+                  "arg": {
+                    "type": "bool",
+                    "source": {
+                      "bytes": [
+                        119,
+                        124
+                      ],
+                      "sha256": "7743ce348d9284d677a185f33295b92266cc435a5b5f775029b300066d26693a",
+                      "ast": "Identifier"
+                    },
+                    "op": "read",
+                    "name": "draft"
+                  }
+                },
+                "call_source": {
+                  "bytes": [
+                    105,
+                    125
+                  ],
+                  "sha256": "51e059afe93b5d875aa9352d4f2569b450c0ed70daf121c7d3fbfbe96455845e",
+                  "ast": "CallExpression"
+                },
+                "effect": "local-returned-data"
+              }
+            ],
+            "else": []
+          },
+          {
+            "source": {
+              "bytes": [
+                133,
+                147
+              ],
+              "sha256": "c1fe120417b5110c62ba00f52f031d27d187549acf48daacf6b0da322c7e2fd8",
+              "ast": "ExpressionStatement"
+            },
+            "op": "assign",
+            "name": "dirty",
+            "type": "bool",
+            "value": {
+              "type": "bool",
+              "source": {
+                "bytes": [
+                  141,
+                  146
+                ],
+                "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+                "ast": "FalseKeyword"
+              },
+              "op": "literal",
+              "value": false
+            }
+          },
+          {
+            "source": {
+              "bytes": [
+                150,
+                167
+              ],
+              "sha256": "b06ed393de384b14d5195369a3e7a92e0651ad05ad76a2a872ef76b1781da1e7",
+              "ast": "ExpressionStatement"
+            },
+            "op": "assign",
+            "name": "parity",
+            "type": "bool",
+            "value": {
+              "type": "bool",
+              "source": {
+                "bytes": [
+                  159,
+                  166
+                ],
+                "sha256": "870c3f26845dfb60a938bef85858a3fb4bf07d29d7075f8343095dc7783ba8d3",
+                "ast": "PrefixUnaryExpression"
+              },
+              "op": "not",
+              "arg": {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    160,
+                    166
+                  ],
+                  "sha256": "65966f0faeeff2d783a9e9766d96bafb9ce7ea133ccabd263106f6d7ff1ddd14",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "parity"
+              }
+            }
+          },
+          {
+            "source": {
+              "bytes": [
+                170,
+                217
+              ],
+              "sha256": "04b4dfff48d6122dc5a1b165736ac9cb5be13fa2b118151f090ee3bcc0d522c5",
+              "ast": "ReturnStatement"
+            },
+            "op": "return",
+            "tag": "OK",
+            "fields": [
+              {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    185,
+                    190
+                  ],
+                  "sha256": "7743ce348d9284d677a185f33295b92266cc435a5b5f775029b300066d26693a",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "draft"
+              },
+              {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    192,
+                    197
+                  ],
+                  "sha256": "d0c92c764c5647d43d7166efc3e7d350751de063c1388bd2e113fab4865529d3",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "dirty"
+              },
+              {
+                "type": "bool",
+                "source": {
+                  "bytes": [
+                    199,
+                    205
+                  ],
+                  "sha256": "65966f0faeeff2d783a9e9766d96bafb9ce7ea133ccabd263106f6d7ff1ddd14",
+                  "ast": "Identifier"
+                },
+                "op": "read",
+                "name": "parity"
+              }
+            ],
+            "journal": "journal",
+            "type": [
+              "atom",
+              [
+                "tuple_bool",
+                3
+              ],
+              "list_bool"
+            ]
+          }
+        ],
+        "parser": {
+          "version": "6.0.3",
+          "scriptKind": "JS",
+          "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+        }
+      },
+      "rows": [
+        [
+          "OK",
+          [
+            false,
+            false,
+            true
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            false,
+            false,
+            false
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            false,
+            false,
+            true
+          ],
+          [
+            false,
+            true
+          ]
+        ],
+        [
+          "OK",
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            true
+          ]
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            true
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            false
+          ],
+          []
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ],
+        [
+          "OK",
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      ]
+    }
+  },
+  "unsupported": [
+    "alias",
+    "subscript",
+    "prototype-write",
+    "dynamic-call",
+    "untyped-TS-syntax",
+    "exception"
+  ],
+  "forged_rejected": 2,
+  "inputs": [
+    [
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      true
+    ],
+    [
+      false,
+      true,
+      false
+    ],
+    [
+      false,
+      true,
+      true
+    ],
+    [
+      true,
+      false,
+      false
+    ],
+    [
+      true,
+      false,
+      true
+    ],
+    [
+      true,
+      true,
+      false
+    ],
+    [
+      true,
+      true,
+      true
+    ]
+  ]
+}

@@ -1,0 +1,527 @@
+{
+  "canonical_api_words": {
+    "actions": 262,
+    "arbitrary_finite_words": true,
+    "closed_value_edges": 54035,
+    "initial_states": 505,
+    "terminal_error_edges": 78275,
+    "total_edges": 132310
+  },
+  "controls": {
+    "false_product_bug_claim": "never made",
+    "generic_rejections": {
+      "claim_noncanonical_action_output_closed": "rejected",
+      "erase_one_real_api_edge": "rejected",
+      "non_idempotent_roundtrip": "rejected",
+      "omit_canonical_state": "rejected",
+      "promote_warmup_to_exact_all_wire": "rejected",
+      "reordered_passes_strong_channel_preservation": "rejected"
+    },
+    "hidden_getter_mutation": {
+      "would_be_undetected_on_decoded_canonical_points": 505,
+      "would_disagree_on_physical_records_of_2048": 512
+    },
+    "real_private_ingress_reorder": {
+      "also_idempotent": true,
+      "also_same_fixed_image": true,
+      "changed_cpp_observations_on_encoded_results": 101,
+      "changed_outputs": 303,
+      "first_changed": {
+        "counterfactual": [
+          0,
+          0
+        ],
+        "original": [
+          5,
+          0
+        ],
+        "wire": [
+          1,
+          0
+        ]
+      },
+      "mutated_order": [
+        "with_enabled",
+        "with_bypassed",
+        "with_present",
+        "with_amount_percent"
+      ]
+    }
+  },
+  "distinct_policies": {
+    "canonical_eligibility_formula_on_valid_model": "!(enabled && !bypassed)",
+    "native_effectivity_formula_on_valid_model": "enabled && !bypassed && amount_percent > 0",
+    "negated_warmup_vs_effective_on_canonical": {
+      "agreements": 504,
+      "disagreements": [
+        [
+          6,
+          0
+        ]
+      ],
+      "points": 505,
+      "real_api_witness": [
+        [
+          6,
+          100
+        ],
+        6,
+        [
+          "OK",
+          [
+            6,
+            0
+          ]
+        ]
+      ],
+      "separately_compiled_constructor": "added(single_supported_model).with_enabled(true).with_amount_percent(0)",
+      "wire_preimage_points": 2
+    }
+  },
+  "evidence": {
+    "cpp_diagonal_identity": "C++ send projection checked per field, then recv equality, not just end-to-end diagonal",
+    "cpp_independent_both_directions_all_wire_points": 524288,
+    "cpp_native_gate_rows": "11111101",
+    "native_row_streams_sha256": {
+      "counterfactual_set_present_last": "b8386302d7cd2f17fbb1c22a0ff9a2c1dd83992b2687e53b0ee212ab9cc2feba",
+      "pinned_original": "ed19e0c3e1541949eba90b2048a8fb1d99eccd9bf193d740f77814508bfdd640"
+    },
+    "native_sources_sha256": {
+      "probe.cpp": "12a9dc0aae9816eefa15f32096ce93fb2333d6b2f5068b1d059c4b22315ecee8",
+      "probe.rs": "e469a5e6383228aee58caf2152490dc9985805e0aff0b7a0321875d7a905f656",
+      "reordered.rs": "f1cd4a95dee68d2c66e055f38408d1afdefd31d5fa7451a74540f20f05c0594a"
+    },
+    "prior_sealed_comparisons": [
+      "C++ Clang AST table 8/8",
+      "Rust MIR with_present 16/16 Boolean support environments (old separate frame evidence)"
+    ],
+    "source_files": {
+      "c13": [
+        "cpp-fresh/results.json",
+        "2b40593392a510d303c1142ac54a1f6e0d1c8a03d49d1fdc0b85187fc9c058d5"
+      ],
+      "caller": [
+        "apps/desktop/src/edit_detail_render_controller.cpp",
+        "5a1b270c7dd64ddadd0fa160e18a9fea16b08fd23dd2456ec67a7e0c9d838ffe"
+      ],
+      "cc": [
+        "apps/desktop/src/backend/edit_settings_projection.cpp",
+        "8478d572d14096f36ff3fe3aa27e486402d50f5d1b5fe0a537c6a28c00bce597"
+      ],
+      "ct": [
+        "apps/desktop/src/backend/edit_types.hpp",
+        "d2803663d703ebc1119e52e4251dcf0d3afc9b96c568a6dde7581ed17b6ef56e"
+      ],
+      "ffi": [
+        "crates/shadow-desktop-bridge/src/recipe_v1/ffi_adapter.rs",
+        "c40146780ab667a3fa799b2243761eee2ba9d48a2a1d8cb1752e60deb4c996a9"
+      ],
+      "ft": [
+        "crates/shadow-desktop-bridge/src/lib.rs",
+        "a022f7e0cc7c655b9f8954487d4436b1b9fbd437100205eec6be68c5af8d2ce7"
+      ],
+      "gate": [
+        "apps/desktop/src/edit_preview_contract.hpp",
+        "6838e1cf54a05c396ec044a948f6ead1ec4604b9a5c537905e8f2848867e4b7b"
+      ],
+      "r15": [
+        "rust-fresh/results.json",
+        "a8814cec619f3228d22ff07b61e0b891049f04ca0a15112196e30488539c5915"
+      ],
+      "rs": [
+        "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+        "f151dd4a960c2879a9abb07b1143e15372155014611c97a929c8a645a8017177"
+      ]
+    },
+    "spans": {
+      "caller.scheduleDetailWarmup": {
+        "file": "apps/desktop/src/edit_detail_render_controller.cpp",
+        "lines": [
+          359,
+          372
+        ],
+        "sha256": "06030fa1f3bc04b1991c37b3bb4926140896403abc14e81787fc82c7f546cb4b"
+      },
+      "caller.startDetailWarmup": {
+        "file": "apps/desktop/src/edit_detail_render_controller.cpp",
+        "lines": [
+          374,
+          407
+        ],
+        "sha256": "26631eaf21890493fe9ae457c36a43a07fddfaf3003a8f09746ef3a00d7169bf"
+      },
+      "cpp->wire": {
+        "file": "apps/desktop/src/backend/edit_settings_projection.cpp",
+        "lines": [
+          522,
+          526
+        ],
+        "sha256": "15a67b82cd5cc262fc4232d60939a97ba6e81701bb59a4638c1a95e5eefc1b7a"
+      },
+      "cpp-gate": {
+        "file": "apps/desktop/src/edit_preview_contract.hpp",
+        "lines": [
+          96,
+          102
+        ],
+        "sha256": "00e0aa090daa0996e3f12364ab84829cd1ffc56f1a522a54d95afac8e3c0221a"
+      },
+      "cpp-record": {
+        "file": "apps/desktop/src/backend/edit_types.hpp",
+        "lines": [
+          414,
+          422
+        ],
+        "sha256": "7c14097244829209966ac897a7223e2f5e3583c874aff4f08803e7bd399ab77d"
+      },
+      "ffi-field-schema": {
+        "file": "crates/shadow-desktop-bridge/src/lib.rs",
+        "lines": [
+          1753,
+          1778
+        ],
+        "sha256": "4336e542d98d31581e76e61ec39b7fe03b596f08b07a69bc5d276e0c1ce8e8bb"
+      },
+      "full-amount": {
+        "file": "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "96d37c64eb683c45427e1b6c6e02eef6706d997aeb2bb862542cc3137473154b"
+      },
+      "rs.added": {
+        "file": "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+        "lines": [
+          119,
+          127
+        ],
+        "sha256": "4ec637a617c4ded7ceefcf5e15d5f9f44b1113b63cfba3775ac48e2ceaab030e"
+      },
+      "rs.amount_percent": {
+        "file": "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+        "lines": [
+          207,
+          209
+        ],
+        "sha256": "391bae22618674b612dc111a47558e4f71f09d8f963bf2fb6069ef598931ff51"
+      },
+      "rs.is_bypassed": {
+        "file": "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+        "lines": [
+          181,
+          183
+        ],
+        "sha256": "a9d295a969ea56cbbd0775cc3b28dad102cb03d82d399a94056cd0941af29566"
+      },
+      "rs.is_effective": {
+        "file": "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+        "lines": [
+          212,
+          214
+        ],
+        "sha256": "026ad4ca42b1f8b79d34cb2f93a2a7c1a5e0ddb4449aad01187f80412bb1cc76"
+      },
+      "rs.is_enabled": {
+        "file": "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+        "lines": [
+          176,
+          178
+        ],
+        "sha256": "9ba015cfc274f1350b86e48d85b550d407dcf66be3799585955b3d434c04918e"
+      },
+      "rs.is_present": {
+        "file": "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+        "lines": [
+          172,
+          174
+        ],
+        "sha256": "f9487e0411e80e37bf24abc9b7b05c23cc6591bd784884d7197e7b6ba02d87e1"
+      },
+      "rs.model": {
+        "file": "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+        "lines": [
+          185,
+          187
+        ],
+        "sha256": "82f4e999af3f31cf7674e8d8d50bf15dafb91c6e30b8de00fd644e64af128929"
+      },
+      "rs.with_amount_percent": {
+        "file": "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+        "lines": [
+          194,
+          205
+        ],
+        "sha256": "a5f8ef74eb968ee7127617ba43432496241eaa020dfc4873f794b61cc8d4991b"
+      },
+      "rs.with_bypassed": {
+        "file": "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+        "lines": [
+          150,
+          156
+        ],
+        "sha256": "ff03bfaf6982ffc29ecb3ba8801142b78538301660f1b0855ca9b5a42046f75b"
+      },
+      "rs.with_enabled": {
+        "file": "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+        "lines": [
+          140,
+          146
+        ],
+        "sha256": "6fa7c28ecd9b3e216749f84c983ac9d0897be0be2a1d88a3d422fa9cebba737d"
+      },
+      "rs.with_present": {
+        "file": "crates/shadow-domain/src/recipe/raw_foundation_denoise.rs",
+        "lines": [
+          159,
+          166
+        ],
+        "sha256": "7fb42838801f49e94fcf7fec68d91c14863b4c944030073c632830bec5328010"
+      },
+      "rust->ffi outer context": {
+        "file": "crates/shadow-desktop-bridge/src/recipe_v1/ffi_adapter.rs",
+        "lines": [
+          777,
+          814
+        ],
+        "sha256": "184f2af1a9c9413a1a36117da22bb4b80280d36b3ffa2e4f70396bf02f7bae3b"
+      },
+      "rust->wire fields": {
+        "file": "crates/shadow-desktop-bridge/src/recipe_v1/ffi_adapter.rs",
+        "lines": [
+          802,
+          806
+        ],
+        "sha256": "ad6d5e730ea45ac985cd8b11b865cdd3aa8cdbc481a64db04bfb906652253eb8"
+      },
+      "rust->wire model": {
+        "file": "crates/shadow-desktop-bridge/src/recipe_v1/ffi_adapter.rs",
+        "lines": [
+          793,
+          797
+        ],
+        "sha256": "6cf957d138f203cb9ca0538ae7c694fcbf88d4cbf7a733b56505cae2d0dc9ef8"
+      },
+      "wire->cpp": {
+        "file": "apps/desktop/src/backend/edit_settings_projection.cpp",
+        "lines": [
+          688,
+          694
+        ],
+        "sha256": "d1ef38721968e0cd7009d743e8141233095b39f7322ab5df7ad37da956e23ab9"
+      },
+      "wire->rust order": {
+        "file": "crates/shadow-desktop-bridge/src/recipe_v1/ffi_adapter.rs",
+        "lines": [
+          760,
+          775
+        ],
+        "sha256": "9889d71c9e61cec399b26f5a8fa58158feeef8513206ab908a90f10ed67b206c"
+      },
+      "wire-model": {
+        "file": "crates/shadow-desktop-bridge/src/recipe_v1/ffi_adapter.rs",
+        "lines": [
+          52,
+          52
+        ],
+        "sha256": "6765466cef22da41040d860ce090d02a13225f683cd9ef06ccd196301b348f45"
+      }
+    },
+    "tool_versions": [
+      "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "Apple clang version 21.0.0 (clang-2100.3.34.2)"
+    ],
+    "unproved": [
+      "in-process ABI/layout, FFI transport corruption, protocol ordering, whole app reachability, full Foundation or serde, other controller guards and state sources, liveness/performance; projection assumes other fields do not change the isolated return"
+    ]
+  },
+  "normalization": {
+    "cpp_gate_after_normalization": "!enabled || bypassed",
+    "exact_guard_for_equality_before_vs_after": "present || !enabled || bypassed",
+    "exact_wire_transfer": {
+      "b_input": {
+        "changed_inputs": 0,
+        "exactly_factors": true,
+        "first_changed_input": null,
+        "first_mixed_fiber": null,
+        "image_points": 505,
+        "may_true": 202,
+        "mixed": 0,
+        "must_false": 303,
+        "must_true": 202
+      },
+      "e_input": {
+        "changed_inputs": 0,
+        "exactly_factors": true,
+        "first_changed_input": null,
+        "first_mixed_fiber": null,
+        "image_points": 505,
+        "may_true": 202,
+        "mixed": 0,
+        "must_false": 303,
+        "must_true": 202
+      },
+      "effectivity_formula_on_wire": {
+        "changed_inputs": 0,
+        "exactly_factors": true,
+        "first_changed_input": null,
+        "first_mixed_fiber": null,
+        "image_points": 505,
+        "may_true": 100,
+        "mixed": 0,
+        "must_false": 405,
+        "must_true": 100
+      },
+      "g_cpp_warmup": {
+        "changed_inputs": 101,
+        "exactly_factors": false,
+        "first_changed_input": {
+          "after": false,
+          "before": true,
+          "post": [
+            6,
+            0
+          ],
+          "pre": [
+            2,
+            0
+          ]
+        },
+        "first_mixed_fiber": {
+          "post": [
+            6,
+            0
+          ],
+          "raw_false": [
+            6,
+            0
+          ],
+          "raw_true": [
+            2,
+            0
+          ]
+        },
+        "image_points": 505,
+        "may_true": 505,
+        "mixed": 101,
+        "must_false": 0,
+        "must_true": 404
+      },
+      "p_input": {
+        "changed_inputs": 303,
+        "exactly_factors": false,
+        "first_changed_input": {
+          "after": true,
+          "before": false,
+          "post": [
+            5,
+            0
+          ],
+          "pre": [
+            1,
+            0
+          ]
+        },
+        "first_mixed_fiber": {
+          "post": [
+            5,
+            0
+          ],
+          "raw_false": [
+            1,
+            0
+          ],
+          "raw_true": [
+            5,
+            0
+          ]
+        },
+        "image_points": 505,
+        "may_true": 404,
+        "mixed": 303,
+        "must_false": 101,
+        "must_true": 101
+      },
+      "positive_amount": {
+        "changed_inputs": 0,
+        "exactly_factors": true,
+        "first_changed_input": null,
+        "first_mixed_fiber": null,
+        "image_points": 505,
+        "may_true": 500,
+        "mixed": 0,
+        "must_false": 5,
+        "must_true": 500
+      }
+    },
+    "fiber_histogram": {
+      "1": 202,
+      "2": 303
+    },
+    "fixed_image_formula": "present || (!enabled && !bypassed)",
+    "formula": "(present || enabled || bypassed, enabled, bypassed, model, amount)",
+    "original_predicate": "!present || !enabled || bypassed"
+  },
+  "summary": {
+    "canonical_warmup_vs_effective_disagreements": 1,
+    "changed_valid_wire_inputs": 303,
+    "defined_wire_points": 808,
+    "fixed_image": 505,
+    "may_must_for_warmup": {
+      "changed_inputs": 101,
+      "exactly_factors": false,
+      "first_changed_input": {
+        "after": false,
+        "before": true,
+        "post": [
+          6,
+          0
+        ],
+        "pre": [
+          2,
+          0
+        ]
+      },
+      "first_mixed_fiber": {
+        "post": [
+          6,
+          0
+        ],
+        "raw_false": [
+          6,
+          0
+        ],
+        "raw_true": [
+          2,
+          0
+        ]
+      },
+      "image_points": 505,
+      "may_true": 505,
+      "mixed": 101,
+      "must_false": 0,
+      "must_true": 404
+    },
+    "source_api_edges": 132310,
+    "terminal_rejections": {
+      "invalid_amount_valid_model": 1240,
+      "unsupported_model": 522240
+    },
+    "wire_typed_points": 524288
+  },
+  "typed_scope": {
+    "bool_key": "4*present + 2*enabled + bypassed",
+    "errors": "terminal unsupported-model first or invalid-amount; reason text not observed",
+    "record_schema": "reported from accepted syn + exact getter fragments",
+    "source_facet": "live bytes at listed pins; no production event-loop or FFI ABI proof",
+    "successful_state_key": "[bool_key, amount]; unique model 0 implicit",
+    "wire_schema": {
+      "amount_percent": "u8",
+      "bypassed": "bool",
+      "enabled": "bool",
+      "model": "u8",
+      "present": "bool"
+    },
+    "wire_valid": "model == 0 and amount <= 100"
+  }
+}

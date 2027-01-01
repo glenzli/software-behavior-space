@@ -1,0 +1,8187 @@
+{
+  "requirements_sha256": "a778dbbd62e1e6b8d70480826becfcf4ed851f148966afe775c04d4ab0a32b2d",
+  "artifacts": {
+    "python": "c6d91cdec09f884984e79ece04a49b456f645a0f0b08fae9397ef1e67ad2566d",
+    "js-c": "f4134aa8d4d8b0675c9e4616aba6b40d00f8c733c27651de86e71339206b584d",
+    "prior_executor": "9710793af1325c0b77833b87437b2132925e0270728eddd35952fc94b402a325",
+    "effectful_prefix": "4c5e156dfece780074558339c6f146bd1f7af2b2cc5bddd5dab5087b201b4ccc"
+  },
+  "summary": {
+    "python-original:R1-basic": {
+      "verdict": "PROVED",
+      "classes": 2,
+      "refinement_rounds": 0,
+      "counterexample": null,
+      "reason": null
+    },
+    "python-original:R2-journal": {
+      "verdict": "PROVED",
+      "classes": 4,
+      "refinement_rounds": 1,
+      "counterexample": null,
+      "reason": null
+    },
+    "python-original:R3-parity": {
+      "verdict": "PROVED",
+      "classes": 8,
+      "refinement_rounds": 1,
+      "counterexample": null,
+      "reason": null
+    },
+    "js-original:R1-basic": {
+      "verdict": "PROVED",
+      "classes": 2,
+      "refinement_rounds": 0,
+      "counterexample": null,
+      "reason": null
+    },
+    "js-original:R2-journal": {
+      "verdict": "PROVED",
+      "classes": 4,
+      "refinement_rounds": 1,
+      "counterexample": null,
+      "reason": null
+    },
+    "js-original:R3-parity": {
+      "verdict": "PROVED",
+      "classes": 8,
+      "refinement_rounds": 1,
+      "counterexample": null,
+      "reason": null
+    },
+    "js-wrong-guard:R1-basic": {
+      "verdict": "PROVED",
+      "classes": 2,
+      "refinement_rounds": 0,
+      "counterexample": null,
+      "reason": null
+    },
+    "js-wrong-guard:R2-journal": {
+      "verdict": "REFUTED",
+      "classes": 4,
+      "refinement_rounds": 1,
+      "counterexample": {
+        "state": "010",
+        "failed": "exact-local-journal"
+      },
+      "reason": null
+    },
+    "js-wrong-guard:R3-parity": {
+      "verdict": "REFUTED",
+      "classes": 8,
+      "refinement_rounds": 1,
+      "counterexample": {
+        "state": "010",
+        "failed": "exact-local-journal"
+      },
+      "reason": null
+    },
+    "c-original:R1-basic": {
+      "verdict": "PROVED",
+      "classes": 2,
+      "refinement_rounds": 0,
+      "counterexample": null,
+      "reason": null
+    },
+    "c-original:R2-journal": {
+      "verdict": "PROVED",
+      "classes": 4,
+      "refinement_rounds": 1,
+      "counterexample": null,
+      "reason": null
+    },
+    "c-original:R3-parity": {
+      "verdict": "PROVED",
+      "classes": 8,
+      "refinement_rounds": 1,
+      "counterexample": null,
+      "reason": null
+    },
+    "c-wrong-guard:R1-basic": {
+      "verdict": "PROVED",
+      "classes": 2,
+      "refinement_rounds": 0,
+      "counterexample": null,
+      "reason": null
+    },
+    "c-wrong-guard:R2-journal": {
+      "verdict": "REFUTED",
+      "classes": 4,
+      "refinement_rounds": 1,
+      "counterexample": {
+        "state": "010",
+        "failed": "exact-local-journal"
+      },
+      "reason": null
+    },
+    "c-wrong-guard:R3-parity": {
+      "verdict": "REFUTED",
+      "classes": 8,
+      "refinement_rounds": 1,
+      "counterexample": {
+        "state": "010",
+        "failed": "exact-local-journal"
+      },
+      "reason": null
+    },
+    "python-original:U-durable": {
+      "verdict": "UNKNOWN",
+      "classes": null,
+      "refinement_rounds": 0,
+      "counterexample": null,
+      "reason": "unsupported variable durable_receipt"
+    },
+    "python-original:U-empty": {
+      "verdict": "UNKNOWN",
+      "classes": null,
+      "refinement_rounds": 0,
+      "counterexample": null,
+      "reason": "empty declared precondition domain"
+    }
+  },
+  "certificates": {
+    "python-original:R1-basic": {
+      "requirement": "R1-basic",
+      "requirement_sha256": "04307eca1b01337a954cce10c42dac948350db1e06cade4d05b73bd382b5946a",
+      "ir_sha256": "fedebdb95fcaa9ccb3b368da813f7d3d6b4effe28596e1ef65b04deec40bb9a4",
+      "accepted_source_artifact_sha256": "c6d91cdec09f884984e79ece04a49b456f645a0f0b08fae9397ef1e67ad2566d",
+      "verdict": "PROVED",
+      "compiled": {
+        "requires": {
+          "op": "lit",
+          "type": "bool",
+          "value": true
+        },
+        "ensures": [
+          {
+            "id": "return-ok",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "atom",
+                  "name": "result"
+                },
+                {
+                  "op": "lit",
+                  "type": "atom",
+                  "value": "OK"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep-draft",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.draft"
+                },
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "pre.draft"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clear-dirty",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.dirty"
+                },
+                {
+                  "op": "lit",
+                  "type": "bool",
+                  "value": false
+                }
+              ]
+            }
+          }
+        ],
+        "state_observation": [
+          "draft"
+        ],
+        "outputs": [
+          {
+            "op": "var",
+            "type": "atom",
+            "name": "result"
+          },
+          {
+            "op": "var",
+            "type": "bool",
+            "name": "post.draft"
+          }
+        ]
+      },
+      "relation": [
+        {
+          "id": "000",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "001",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "010",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "011",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "100",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "101",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "110",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "111",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        }
+      ],
+      "partition_trace": [
+        [
+          [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        ]
+      ],
+      "refinement_witnesses": [],
+      "quotient_obligations": [
+        {
+          "class": [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          "representative": "000",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          },
+          "successor_class": [
+            "000",
+            "001",
+            "010",
+            "011"
+          ]
+        },
+        {
+          "class": [
+            "100",
+            "101",
+            "110",
+            "111"
+          ],
+          "representative": "100",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          },
+          "successor_class": [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        }
+      ],
+      "counterexample": null
+    },
+    "python-original:R2-journal": {
+      "requirement": "R2-journal",
+      "requirement_sha256": "b5683a45835d1841773f988ef04e35e4108cd39f1911847b9af2a83afa603297",
+      "ir_sha256": "fedebdb95fcaa9ccb3b368da813f7d3d6b4effe28596e1ef65b04deec40bb9a4",
+      "accepted_source_artifact_sha256": "c6d91cdec09f884984e79ece04a49b456f645a0f0b08fae9397ef1e67ad2566d",
+      "verdict": "PROVED",
+      "compiled": {
+        "requires": {
+          "op": "lit",
+          "type": "bool",
+          "value": true
+        },
+        "ensures": [
+          {
+            "id": "return-ok",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "atom",
+                  "name": "result"
+                },
+                {
+                  "op": "lit",
+                  "type": "atom",
+                  "value": "OK"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep-draft",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.draft"
+                },
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "pre.draft"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clear-dirty",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.dirty"
+                },
+                {
+                  "op": "lit",
+                  "type": "bool",
+                  "value": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "exact-local-journal",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "list_bool",
+                  "name": "returned_log"
+                },
+                {
+                  "op": "ite",
+                  "type": "list_bool",
+                  "args": [
+                    {
+                      "op": "var",
+                      "type": "bool",
+                      "name": "pre.dirty"
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": [
+                        {
+                          "op": "var",
+                          "type": "bool",
+                          "name": "pre.draft"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "state_observation": [
+          "draft"
+        ],
+        "outputs": [
+          {
+            "op": "var",
+            "type": "atom",
+            "name": "result"
+          },
+          {
+            "op": "var",
+            "type": "bool",
+            "name": "post.draft"
+          },
+          {
+            "op": "var",
+            "type": "list_bool",
+            "name": "returned_log"
+          }
+        ]
+      },
+      "relation": [
+        {
+          "id": "000",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "001",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "010",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            [
+              false
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "011",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            [
+              false
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "100",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "101",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "110",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            [
+              true
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "111",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            [
+              true
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        }
+      ],
+      "partition_trace": [
+        [
+          [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        ],
+        [
+          [
+            "000",
+            "001"
+          ],
+          [
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101"
+          ],
+          [
+            "110",
+            "111"
+          ]
+        ]
+      ],
+      "refinement_witnesses": [
+        [
+          {
+            "parent": [
+              "000",
+              "001",
+              "010",
+              "011"
+            ],
+            "children": [
+              [
+                "000",
+                "001"
+              ],
+              [
+                "010",
+                "011"
+              ]
+            ],
+            "witness": [
+              "000",
+              "010"
+            ]
+          },
+          {
+            "parent": [
+              "100",
+              "101",
+              "110",
+              "111"
+            ],
+            "children": [
+              [
+                "100",
+                "101"
+              ],
+              [
+                "110",
+                "111"
+              ]
+            ],
+            "witness": [
+              "100",
+              "110"
+            ]
+          }
+        ]
+      ],
+      "quotient_obligations": [
+        {
+          "class": [
+            "000",
+            "001"
+          ],
+          "representative": "000",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "000",
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "010",
+            "011"
+          ],
+          "representative": "010",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "000",
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "100",
+            "101"
+          ],
+          "representative": "100",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "100",
+            "101"
+          ]
+        },
+        {
+          "class": [
+            "110",
+            "111"
+          ],
+          "representative": "110",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "100",
+            "101"
+          ]
+        }
+      ],
+      "counterexample": null
+    },
+    "python-original:R3-parity": {
+      "requirement": "R3-parity",
+      "requirement_sha256": "21b21f04d2bf07b399802e25ad34dd338faa38237f8e797000aa098da33d0185",
+      "ir_sha256": "fedebdb95fcaa9ccb3b368da813f7d3d6b4effe28596e1ef65b04deec40bb9a4",
+      "accepted_source_artifact_sha256": "c6d91cdec09f884984e79ece04a49b456f645a0f0b08fae9397ef1e67ad2566d",
+      "verdict": "PROVED",
+      "compiled": {
+        "requires": {
+          "op": "lit",
+          "type": "bool",
+          "value": true
+        },
+        "ensures": [
+          {
+            "id": "return-ok",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "atom",
+                  "name": "result"
+                },
+                {
+                  "op": "lit",
+                  "type": "atom",
+                  "value": "OK"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep-draft",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.draft"
+                },
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "pre.draft"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clear-dirty",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.dirty"
+                },
+                {
+                  "op": "lit",
+                  "type": "bool",
+                  "value": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "exact-local-journal",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "list_bool",
+                  "name": "returned_log"
+                },
+                {
+                  "op": "ite",
+                  "type": "list_bool",
+                  "args": [
+                    {
+                      "op": "var",
+                      "type": "bool",
+                      "name": "pre.dirty"
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": [
+                        {
+                          "op": "var",
+                          "type": "bool",
+                          "name": "pre.draft"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "toggle-parity",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.parity"
+                },
+                {
+                  "op": "not",
+                  "type": "bool",
+                  "args": [
+                    {
+                      "op": "var",
+                      "type": "bool",
+                      "name": "pre.parity"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "state_observation": [
+          "draft"
+        ],
+        "outputs": [
+          {
+            "op": "var",
+            "type": "atom",
+            "name": "result"
+          },
+          {
+            "op": "var",
+            "type": "list_bool",
+            "name": "returned_log"
+          },
+          {
+            "op": "var",
+            "type": "bool",
+            "name": "post.parity"
+          }
+        ]
+      },
+      "relation": [
+        {
+          "id": "000",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "001",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "010",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              false
+            ],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "011",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              false
+            ],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "100",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "101",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "110",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              true
+            ],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "111",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              true
+            ],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        }
+      ],
+      "partition_trace": [
+        [
+          [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        ],
+        [
+          [
+            "000"
+          ],
+          [
+            "001"
+          ],
+          [
+            "010"
+          ],
+          [
+            "011"
+          ],
+          [
+            "100"
+          ],
+          [
+            "101"
+          ],
+          [
+            "110"
+          ],
+          [
+            "111"
+          ]
+        ]
+      ],
+      "refinement_witnesses": [
+        [
+          {
+            "parent": [
+              "000",
+              "001",
+              "010",
+              "011"
+            ],
+            "children": [
+              [
+                "000"
+              ],
+              [
+                "001"
+              ],
+              [
+                "010"
+              ],
+              [
+                "011"
+              ]
+            ],
+            "witness": [
+              "000",
+              "001"
+            ]
+          },
+          {
+            "parent": [
+              "100",
+              "101",
+              "110",
+              "111"
+            ],
+            "children": [
+              [
+                "100"
+              ],
+              [
+                "101"
+              ],
+              [
+                "110"
+              ],
+              [
+                "111"
+              ]
+            ],
+            "witness": [
+              "100",
+              "101"
+            ]
+          }
+        ]
+      ],
+      "quotient_obligations": [
+        {
+          "class": [
+            "000"
+          ],
+          "representative": "000",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "001"
+          ],
+          "representative": "001",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "000"
+          ]
+        },
+        {
+          "class": [
+            "010"
+          ],
+          "representative": "010",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "011"
+          ],
+          "representative": "011",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "000"
+          ]
+        },
+        {
+          "class": [
+            "100"
+          ],
+          "representative": "100",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "101"
+          ]
+        },
+        {
+          "class": [
+            "101"
+          ],
+          "representative": "101",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "100"
+          ]
+        },
+        {
+          "class": [
+            "110"
+          ],
+          "representative": "110",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "101"
+          ]
+        },
+        {
+          "class": [
+            "111"
+          ],
+          "representative": "111",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "100"
+          ]
+        }
+      ],
+      "counterexample": null
+    },
+    "js-original:R1-basic": {
+      "requirement": "R1-basic",
+      "requirement_sha256": "04307eca1b01337a954cce10c42dac948350db1e06cade4d05b73bd382b5946a",
+      "ir_sha256": "12ce26157a2c9dadf1090447993adc3452503b7663f46e8f5c7bee550c84ebf5",
+      "accepted_source_artifact_sha256": "f4134aa8d4d8b0675c9e4616aba6b40d00f8c733c27651de86e71339206b584d",
+      "verdict": "PROVED",
+      "compiled": {
+        "requires": {
+          "op": "lit",
+          "type": "bool",
+          "value": true
+        },
+        "ensures": [
+          {
+            "id": "return-ok",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "atom",
+                  "name": "result"
+                },
+                {
+                  "op": "lit",
+                  "type": "atom",
+                  "value": "OK"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep-draft",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.draft"
+                },
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "pre.draft"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clear-dirty",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.dirty"
+                },
+                {
+                  "op": "lit",
+                  "type": "bool",
+                  "value": false
+                }
+              ]
+            }
+          }
+        ],
+        "state_observation": [
+          "draft"
+        ],
+        "outputs": [
+          {
+            "op": "var",
+            "type": "atom",
+            "name": "result"
+          },
+          {
+            "op": "var",
+            "type": "bool",
+            "name": "post.draft"
+          }
+        ]
+      },
+      "relation": [
+        {
+          "id": "000",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "001",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "010",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "011",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "100",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "101",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "110",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "111",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        }
+      ],
+      "partition_trace": [
+        [
+          [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        ]
+      ],
+      "refinement_witnesses": [],
+      "quotient_obligations": [
+        {
+          "class": [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          "representative": "000",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          },
+          "successor_class": [
+            "000",
+            "001",
+            "010",
+            "011"
+          ]
+        },
+        {
+          "class": [
+            "100",
+            "101",
+            "110",
+            "111"
+          ],
+          "representative": "100",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          },
+          "successor_class": [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        }
+      ],
+      "counterexample": null
+    },
+    "js-original:R2-journal": {
+      "requirement": "R2-journal",
+      "requirement_sha256": "b5683a45835d1841773f988ef04e35e4108cd39f1911847b9af2a83afa603297",
+      "ir_sha256": "12ce26157a2c9dadf1090447993adc3452503b7663f46e8f5c7bee550c84ebf5",
+      "accepted_source_artifact_sha256": "f4134aa8d4d8b0675c9e4616aba6b40d00f8c733c27651de86e71339206b584d",
+      "verdict": "PROVED",
+      "compiled": {
+        "requires": {
+          "op": "lit",
+          "type": "bool",
+          "value": true
+        },
+        "ensures": [
+          {
+            "id": "return-ok",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "atom",
+                  "name": "result"
+                },
+                {
+                  "op": "lit",
+                  "type": "atom",
+                  "value": "OK"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep-draft",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.draft"
+                },
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "pre.draft"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clear-dirty",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.dirty"
+                },
+                {
+                  "op": "lit",
+                  "type": "bool",
+                  "value": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "exact-local-journal",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "list_bool",
+                  "name": "returned_log"
+                },
+                {
+                  "op": "ite",
+                  "type": "list_bool",
+                  "args": [
+                    {
+                      "op": "var",
+                      "type": "bool",
+                      "name": "pre.dirty"
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": [
+                        {
+                          "op": "var",
+                          "type": "bool",
+                          "name": "pre.draft"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "state_observation": [
+          "draft"
+        ],
+        "outputs": [
+          {
+            "op": "var",
+            "type": "atom",
+            "name": "result"
+          },
+          {
+            "op": "var",
+            "type": "bool",
+            "name": "post.draft"
+          },
+          {
+            "op": "var",
+            "type": "list_bool",
+            "name": "returned_log"
+          }
+        ]
+      },
+      "relation": [
+        {
+          "id": "000",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "001",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "010",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            [
+              false
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "011",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            [
+              false
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "100",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "101",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "110",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            [
+              true
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "111",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            [
+              true
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        }
+      ],
+      "partition_trace": [
+        [
+          [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        ],
+        [
+          [
+            "000",
+            "001"
+          ],
+          [
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101"
+          ],
+          [
+            "110",
+            "111"
+          ]
+        ]
+      ],
+      "refinement_witnesses": [
+        [
+          {
+            "parent": [
+              "000",
+              "001",
+              "010",
+              "011"
+            ],
+            "children": [
+              [
+                "000",
+                "001"
+              ],
+              [
+                "010",
+                "011"
+              ]
+            ],
+            "witness": [
+              "000",
+              "010"
+            ]
+          },
+          {
+            "parent": [
+              "100",
+              "101",
+              "110",
+              "111"
+            ],
+            "children": [
+              [
+                "100",
+                "101"
+              ],
+              [
+                "110",
+                "111"
+              ]
+            ],
+            "witness": [
+              "100",
+              "110"
+            ]
+          }
+        ]
+      ],
+      "quotient_obligations": [
+        {
+          "class": [
+            "000",
+            "001"
+          ],
+          "representative": "000",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "000",
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "010",
+            "011"
+          ],
+          "representative": "010",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "000",
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "100",
+            "101"
+          ],
+          "representative": "100",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "100",
+            "101"
+          ]
+        },
+        {
+          "class": [
+            "110",
+            "111"
+          ],
+          "representative": "110",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "100",
+            "101"
+          ]
+        }
+      ],
+      "counterexample": null
+    },
+    "js-original:R3-parity": {
+      "requirement": "R3-parity",
+      "requirement_sha256": "21b21f04d2bf07b399802e25ad34dd338faa38237f8e797000aa098da33d0185",
+      "ir_sha256": "12ce26157a2c9dadf1090447993adc3452503b7663f46e8f5c7bee550c84ebf5",
+      "accepted_source_artifact_sha256": "f4134aa8d4d8b0675c9e4616aba6b40d00f8c733c27651de86e71339206b584d",
+      "verdict": "PROVED",
+      "compiled": {
+        "requires": {
+          "op": "lit",
+          "type": "bool",
+          "value": true
+        },
+        "ensures": [
+          {
+            "id": "return-ok",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "atom",
+                  "name": "result"
+                },
+                {
+                  "op": "lit",
+                  "type": "atom",
+                  "value": "OK"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep-draft",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.draft"
+                },
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "pre.draft"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clear-dirty",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.dirty"
+                },
+                {
+                  "op": "lit",
+                  "type": "bool",
+                  "value": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "exact-local-journal",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "list_bool",
+                  "name": "returned_log"
+                },
+                {
+                  "op": "ite",
+                  "type": "list_bool",
+                  "args": [
+                    {
+                      "op": "var",
+                      "type": "bool",
+                      "name": "pre.dirty"
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": [
+                        {
+                          "op": "var",
+                          "type": "bool",
+                          "name": "pre.draft"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "toggle-parity",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.parity"
+                },
+                {
+                  "op": "not",
+                  "type": "bool",
+                  "args": [
+                    {
+                      "op": "var",
+                      "type": "bool",
+                      "name": "pre.parity"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "state_observation": [
+          "draft"
+        ],
+        "outputs": [
+          {
+            "op": "var",
+            "type": "atom",
+            "name": "result"
+          },
+          {
+            "op": "var",
+            "type": "list_bool",
+            "name": "returned_log"
+          },
+          {
+            "op": "var",
+            "type": "bool",
+            "name": "post.parity"
+          }
+        ]
+      },
+      "relation": [
+        {
+          "id": "000",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "001",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "010",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              false
+            ],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "011",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              false
+            ],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "100",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "101",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "110",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              true
+            ],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "111",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              true
+            ],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        }
+      ],
+      "partition_trace": [
+        [
+          [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        ],
+        [
+          [
+            "000"
+          ],
+          [
+            "001"
+          ],
+          [
+            "010"
+          ],
+          [
+            "011"
+          ],
+          [
+            "100"
+          ],
+          [
+            "101"
+          ],
+          [
+            "110"
+          ],
+          [
+            "111"
+          ]
+        ]
+      ],
+      "refinement_witnesses": [
+        [
+          {
+            "parent": [
+              "000",
+              "001",
+              "010",
+              "011"
+            ],
+            "children": [
+              [
+                "000"
+              ],
+              [
+                "001"
+              ],
+              [
+                "010"
+              ],
+              [
+                "011"
+              ]
+            ],
+            "witness": [
+              "000",
+              "001"
+            ]
+          },
+          {
+            "parent": [
+              "100",
+              "101",
+              "110",
+              "111"
+            ],
+            "children": [
+              [
+                "100"
+              ],
+              [
+                "101"
+              ],
+              [
+                "110"
+              ],
+              [
+                "111"
+              ]
+            ],
+            "witness": [
+              "100",
+              "101"
+            ]
+          }
+        ]
+      ],
+      "quotient_obligations": [
+        {
+          "class": [
+            "000"
+          ],
+          "representative": "000",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "001"
+          ],
+          "representative": "001",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "000"
+          ]
+        },
+        {
+          "class": [
+            "010"
+          ],
+          "representative": "010",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "011"
+          ],
+          "representative": "011",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "000"
+          ]
+        },
+        {
+          "class": [
+            "100"
+          ],
+          "representative": "100",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "101"
+          ]
+        },
+        {
+          "class": [
+            "101"
+          ],
+          "representative": "101",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "100"
+          ]
+        },
+        {
+          "class": [
+            "110"
+          ],
+          "representative": "110",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "101"
+          ]
+        },
+        {
+          "class": [
+            "111"
+          ],
+          "representative": "111",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "100"
+          ]
+        }
+      ],
+      "counterexample": null
+    },
+    "js-wrong-guard:R1-basic": {
+      "requirement": "R1-basic",
+      "requirement_sha256": "04307eca1b01337a954cce10c42dac948350db1e06cade4d05b73bd382b5946a",
+      "ir_sha256": "abb92eaa85294f82d1e3338769687ebf388ee53c5f8fd377341adb8e8f990a04",
+      "accepted_source_artifact_sha256": "f4134aa8d4d8b0675c9e4616aba6b40d00f8c733c27651de86e71339206b584d",
+      "verdict": "PROVED",
+      "compiled": {
+        "requires": {
+          "op": "lit",
+          "type": "bool",
+          "value": true
+        },
+        "ensures": [
+          {
+            "id": "return-ok",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "atom",
+                  "name": "result"
+                },
+                {
+                  "op": "lit",
+                  "type": "atom",
+                  "value": "OK"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep-draft",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.draft"
+                },
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "pre.draft"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clear-dirty",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.dirty"
+                },
+                {
+                  "op": "lit",
+                  "type": "bool",
+                  "value": false
+                }
+              ]
+            }
+          }
+        ],
+        "state_observation": [
+          "draft"
+        ],
+        "outputs": [
+          {
+            "op": "var",
+            "type": "atom",
+            "name": "result"
+          },
+          {
+            "op": "var",
+            "type": "bool",
+            "name": "post.draft"
+          }
+        ]
+      },
+      "relation": [
+        {
+          "id": "000",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "001",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "010",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "011",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "100",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "101",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "110",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "111",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        }
+      ],
+      "partition_trace": [
+        [
+          [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        ]
+      ],
+      "refinement_witnesses": [],
+      "quotient_obligations": [
+        {
+          "class": [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          "representative": "000",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          },
+          "successor_class": [
+            "000",
+            "001",
+            "010",
+            "011"
+          ]
+        },
+        {
+          "class": [
+            "100",
+            "101",
+            "110",
+            "111"
+          ],
+          "representative": "100",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          },
+          "successor_class": [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        }
+      ],
+      "counterexample": null
+    },
+    "js-wrong-guard:R2-journal": {
+      "requirement": "R2-journal",
+      "requirement_sha256": "b5683a45835d1841773f988ef04e35e4108cd39f1911847b9af2a83afa603297",
+      "ir_sha256": "abb92eaa85294f82d1e3338769687ebf388ee53c5f8fd377341adb8e8f990a04",
+      "accepted_source_artifact_sha256": "f4134aa8d4d8b0675c9e4616aba6b40d00f8c733c27651de86e71339206b584d",
+      "verdict": "REFUTED",
+      "compiled": {
+        "requires": {
+          "op": "lit",
+          "type": "bool",
+          "value": true
+        },
+        "ensures": [
+          {
+            "id": "return-ok",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "atom",
+                  "name": "result"
+                },
+                {
+                  "op": "lit",
+                  "type": "atom",
+                  "value": "OK"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep-draft",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.draft"
+                },
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "pre.draft"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clear-dirty",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.dirty"
+                },
+                {
+                  "op": "lit",
+                  "type": "bool",
+                  "value": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "exact-local-journal",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "list_bool",
+                  "name": "returned_log"
+                },
+                {
+                  "op": "ite",
+                  "type": "list_bool",
+                  "args": [
+                    {
+                      "op": "var",
+                      "type": "bool",
+                      "name": "pre.dirty"
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": [
+                        {
+                          "op": "var",
+                          "type": "bool",
+                          "name": "pre.draft"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "state_observation": [
+          "draft"
+        ],
+        "outputs": [
+          {
+            "op": "var",
+            "type": "atom",
+            "name": "result"
+          },
+          {
+            "op": "var",
+            "type": "bool",
+            "name": "post.draft"
+          },
+          {
+            "op": "var",
+            "type": "list_bool",
+            "name": "returned_log"
+          }
+        ]
+      },
+      "relation": [
+        {
+          "id": "000",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "001",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "010",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false
+          }
+        },
+        {
+          "id": "011",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false
+          }
+        },
+        {
+          "id": "100",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            [
+              true
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false
+          }
+        },
+        {
+          "id": "101",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            [
+              true
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false
+          }
+        },
+        {
+          "id": "110",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            [
+              true
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "111",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            [
+              true
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        }
+      ],
+      "partition_trace": [
+        [
+          [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        ],
+        [
+          [
+            "000",
+            "001"
+          ],
+          [
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101"
+          ],
+          [
+            "110",
+            "111"
+          ]
+        ]
+      ],
+      "refinement_witnesses": [
+        [
+          {
+            "parent": [
+              "000",
+              "001",
+              "010",
+              "011"
+            ],
+            "children": [
+              [
+                "000",
+                "001"
+              ],
+              [
+                "010",
+                "011"
+              ]
+            ],
+            "witness": [
+              "000",
+              "010"
+            ]
+          },
+          {
+            "parent": [
+              "100",
+              "101",
+              "110",
+              "111"
+            ],
+            "children": [
+              [
+                "100",
+                "101"
+              ],
+              [
+                "110",
+                "111"
+              ]
+            ],
+            "witness": [
+              "100",
+              "110"
+            ]
+          }
+        ]
+      ],
+      "quotient_obligations": [
+        {
+          "class": [
+            "000",
+            "001"
+          ],
+          "representative": "000",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "000",
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "010",
+            "011"
+          ],
+          "representative": "010",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false
+          },
+          "successor_class": [
+            "000",
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "100",
+            "101"
+          ],
+          "representative": "100",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false
+          },
+          "successor_class": [
+            "100",
+            "101"
+          ]
+        },
+        {
+          "class": [
+            "110",
+            "111"
+          ],
+          "representative": "110",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "100",
+            "101"
+          ]
+        }
+      ],
+      "counterexample": {
+        "state": "010",
+        "failed": "exact-local-journal"
+      }
+    },
+    "js-wrong-guard:R3-parity": {
+      "requirement": "R3-parity",
+      "requirement_sha256": "21b21f04d2bf07b399802e25ad34dd338faa38237f8e797000aa098da33d0185",
+      "ir_sha256": "abb92eaa85294f82d1e3338769687ebf388ee53c5f8fd377341adb8e8f990a04",
+      "accepted_source_artifact_sha256": "f4134aa8d4d8b0675c9e4616aba6b40d00f8c733c27651de86e71339206b584d",
+      "verdict": "REFUTED",
+      "compiled": {
+        "requires": {
+          "op": "lit",
+          "type": "bool",
+          "value": true
+        },
+        "ensures": [
+          {
+            "id": "return-ok",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "atom",
+                  "name": "result"
+                },
+                {
+                  "op": "lit",
+                  "type": "atom",
+                  "value": "OK"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep-draft",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.draft"
+                },
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "pre.draft"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clear-dirty",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.dirty"
+                },
+                {
+                  "op": "lit",
+                  "type": "bool",
+                  "value": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "exact-local-journal",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "list_bool",
+                  "name": "returned_log"
+                },
+                {
+                  "op": "ite",
+                  "type": "list_bool",
+                  "args": [
+                    {
+                      "op": "var",
+                      "type": "bool",
+                      "name": "pre.dirty"
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": [
+                        {
+                          "op": "var",
+                          "type": "bool",
+                          "name": "pre.draft"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "toggle-parity",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.parity"
+                },
+                {
+                  "op": "not",
+                  "type": "bool",
+                  "args": [
+                    {
+                      "op": "var",
+                      "type": "bool",
+                      "name": "pre.parity"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "state_observation": [
+          "draft"
+        ],
+        "outputs": [
+          {
+            "op": "var",
+            "type": "atom",
+            "name": "result"
+          },
+          {
+            "op": "var",
+            "type": "list_bool",
+            "name": "returned_log"
+          },
+          {
+            "op": "var",
+            "type": "bool",
+            "name": "post.parity"
+          }
+        ]
+      },
+      "relation": [
+        {
+          "id": "000",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "001",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "010",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "011",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "100",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              true
+            ],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "101",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              true
+            ],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "110",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              true
+            ],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "111",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              true
+            ],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        }
+      ],
+      "partition_trace": [
+        [
+          [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        ],
+        [
+          [
+            "000"
+          ],
+          [
+            "001"
+          ],
+          [
+            "010"
+          ],
+          [
+            "011"
+          ],
+          [
+            "100"
+          ],
+          [
+            "101"
+          ],
+          [
+            "110"
+          ],
+          [
+            "111"
+          ]
+        ]
+      ],
+      "refinement_witnesses": [
+        [
+          {
+            "parent": [
+              "000",
+              "001",
+              "010",
+              "011"
+            ],
+            "children": [
+              [
+                "000"
+              ],
+              [
+                "001"
+              ],
+              [
+                "010"
+              ],
+              [
+                "011"
+              ]
+            ],
+            "witness": [
+              "000",
+              "001"
+            ]
+          },
+          {
+            "parent": [
+              "100",
+              "101",
+              "110",
+              "111"
+            ],
+            "children": [
+              [
+                "100"
+              ],
+              [
+                "101"
+              ],
+              [
+                "110"
+              ],
+              [
+                "111"
+              ]
+            ],
+            "witness": [
+              "100",
+              "101"
+            ]
+          }
+        ]
+      ],
+      "quotient_obligations": [
+        {
+          "class": [
+            "000"
+          ],
+          "representative": "000",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "001"
+          ],
+          "representative": "001",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "000"
+          ]
+        },
+        {
+          "class": [
+            "010"
+          ],
+          "representative": "010",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "011"
+          ],
+          "representative": "011",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "000"
+          ]
+        },
+        {
+          "class": [
+            "100"
+          ],
+          "representative": "100",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "101"
+          ]
+        },
+        {
+          "class": [
+            "101"
+          ],
+          "representative": "101",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "100"
+          ]
+        },
+        {
+          "class": [
+            "110"
+          ],
+          "representative": "110",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "101"
+          ]
+        },
+        {
+          "class": [
+            "111"
+          ],
+          "representative": "111",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "100"
+          ]
+        }
+      ],
+      "counterexample": {
+        "state": "010",
+        "failed": "exact-local-journal"
+      }
+    },
+    "c-original:R1-basic": {
+      "requirement": "R1-basic",
+      "requirement_sha256": "04307eca1b01337a954cce10c42dac948350db1e06cade4d05b73bd382b5946a",
+      "ir_sha256": "3c53a807843d4e1cbd7125c6dbd1403540af2e9ae353542fdba9ef33ecd4fa0a",
+      "accepted_source_artifact_sha256": "f4134aa8d4d8b0675c9e4616aba6b40d00f8c733c27651de86e71339206b584d",
+      "verdict": "PROVED",
+      "compiled": {
+        "requires": {
+          "op": "lit",
+          "type": "bool",
+          "value": true
+        },
+        "ensures": [
+          {
+            "id": "return-ok",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "atom",
+                  "name": "result"
+                },
+                {
+                  "op": "lit",
+                  "type": "atom",
+                  "value": "OK"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep-draft",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.draft"
+                },
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "pre.draft"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clear-dirty",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.dirty"
+                },
+                {
+                  "op": "lit",
+                  "type": "bool",
+                  "value": false
+                }
+              ]
+            }
+          }
+        ],
+        "state_observation": [
+          "draft"
+        ],
+        "outputs": [
+          {
+            "op": "var",
+            "type": "atom",
+            "name": "result"
+          },
+          {
+            "op": "var",
+            "type": "bool",
+            "name": "post.draft"
+          }
+        ]
+      },
+      "relation": [
+        {
+          "id": "000",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "001",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "010",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "011",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "100",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "101",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "110",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "111",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        }
+      ],
+      "partition_trace": [
+        [
+          [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        ]
+      ],
+      "refinement_witnesses": [],
+      "quotient_obligations": [
+        {
+          "class": [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          "representative": "000",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          },
+          "successor_class": [
+            "000",
+            "001",
+            "010",
+            "011"
+          ]
+        },
+        {
+          "class": [
+            "100",
+            "101",
+            "110",
+            "111"
+          ],
+          "representative": "100",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          },
+          "successor_class": [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        }
+      ],
+      "counterexample": null
+    },
+    "c-original:R2-journal": {
+      "requirement": "R2-journal",
+      "requirement_sha256": "b5683a45835d1841773f988ef04e35e4108cd39f1911847b9af2a83afa603297",
+      "ir_sha256": "3c53a807843d4e1cbd7125c6dbd1403540af2e9ae353542fdba9ef33ecd4fa0a",
+      "accepted_source_artifact_sha256": "f4134aa8d4d8b0675c9e4616aba6b40d00f8c733c27651de86e71339206b584d",
+      "verdict": "PROVED",
+      "compiled": {
+        "requires": {
+          "op": "lit",
+          "type": "bool",
+          "value": true
+        },
+        "ensures": [
+          {
+            "id": "return-ok",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "atom",
+                  "name": "result"
+                },
+                {
+                  "op": "lit",
+                  "type": "atom",
+                  "value": "OK"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep-draft",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.draft"
+                },
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "pre.draft"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clear-dirty",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.dirty"
+                },
+                {
+                  "op": "lit",
+                  "type": "bool",
+                  "value": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "exact-local-journal",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "list_bool",
+                  "name": "returned_log"
+                },
+                {
+                  "op": "ite",
+                  "type": "list_bool",
+                  "args": [
+                    {
+                      "op": "var",
+                      "type": "bool",
+                      "name": "pre.dirty"
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": [
+                        {
+                          "op": "var",
+                          "type": "bool",
+                          "name": "pre.draft"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "state_observation": [
+          "draft"
+        ],
+        "outputs": [
+          {
+            "op": "var",
+            "type": "atom",
+            "name": "result"
+          },
+          {
+            "op": "var",
+            "type": "bool",
+            "name": "post.draft"
+          },
+          {
+            "op": "var",
+            "type": "list_bool",
+            "name": "returned_log"
+          }
+        ]
+      },
+      "relation": [
+        {
+          "id": "000",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "001",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "010",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            [
+              false
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "011",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            [
+              false
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "100",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "101",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "110",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            [
+              true
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "111",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            [
+              true
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        }
+      ],
+      "partition_trace": [
+        [
+          [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        ],
+        [
+          [
+            "000",
+            "001"
+          ],
+          [
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101"
+          ],
+          [
+            "110",
+            "111"
+          ]
+        ]
+      ],
+      "refinement_witnesses": [
+        [
+          {
+            "parent": [
+              "000",
+              "001",
+              "010",
+              "011"
+            ],
+            "children": [
+              [
+                "000",
+                "001"
+              ],
+              [
+                "010",
+                "011"
+              ]
+            ],
+            "witness": [
+              "000",
+              "010"
+            ]
+          },
+          {
+            "parent": [
+              "100",
+              "101",
+              "110",
+              "111"
+            ],
+            "children": [
+              [
+                "100",
+                "101"
+              ],
+              [
+                "110",
+                "111"
+              ]
+            ],
+            "witness": [
+              "100",
+              "110"
+            ]
+          }
+        ]
+      ],
+      "quotient_obligations": [
+        {
+          "class": [
+            "000",
+            "001"
+          ],
+          "representative": "000",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "000",
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "010",
+            "011"
+          ],
+          "representative": "010",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "000",
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "100",
+            "101"
+          ],
+          "representative": "100",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "100",
+            "101"
+          ]
+        },
+        {
+          "class": [
+            "110",
+            "111"
+          ],
+          "representative": "110",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "100",
+            "101"
+          ]
+        }
+      ],
+      "counterexample": null
+    },
+    "c-original:R3-parity": {
+      "requirement": "R3-parity",
+      "requirement_sha256": "21b21f04d2bf07b399802e25ad34dd338faa38237f8e797000aa098da33d0185",
+      "ir_sha256": "3c53a807843d4e1cbd7125c6dbd1403540af2e9ae353542fdba9ef33ecd4fa0a",
+      "accepted_source_artifact_sha256": "f4134aa8d4d8b0675c9e4616aba6b40d00f8c733c27651de86e71339206b584d",
+      "verdict": "PROVED",
+      "compiled": {
+        "requires": {
+          "op": "lit",
+          "type": "bool",
+          "value": true
+        },
+        "ensures": [
+          {
+            "id": "return-ok",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "atom",
+                  "name": "result"
+                },
+                {
+                  "op": "lit",
+                  "type": "atom",
+                  "value": "OK"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep-draft",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.draft"
+                },
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "pre.draft"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clear-dirty",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.dirty"
+                },
+                {
+                  "op": "lit",
+                  "type": "bool",
+                  "value": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "exact-local-journal",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "list_bool",
+                  "name": "returned_log"
+                },
+                {
+                  "op": "ite",
+                  "type": "list_bool",
+                  "args": [
+                    {
+                      "op": "var",
+                      "type": "bool",
+                      "name": "pre.dirty"
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": [
+                        {
+                          "op": "var",
+                          "type": "bool",
+                          "name": "pre.draft"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "toggle-parity",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.parity"
+                },
+                {
+                  "op": "not",
+                  "type": "bool",
+                  "args": [
+                    {
+                      "op": "var",
+                      "type": "bool",
+                      "name": "pre.parity"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "state_observation": [
+          "draft"
+        ],
+        "outputs": [
+          {
+            "op": "var",
+            "type": "atom",
+            "name": "result"
+          },
+          {
+            "op": "var",
+            "type": "list_bool",
+            "name": "returned_log"
+          },
+          {
+            "op": "var",
+            "type": "bool",
+            "name": "post.parity"
+          }
+        ]
+      },
+      "relation": [
+        {
+          "id": "000",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "001",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "010",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              false
+            ],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "011",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [
+            false
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              false
+            ],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "100",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "101",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "110",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              true
+            ],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "111",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              true
+            ],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        }
+      ],
+      "partition_trace": [
+        [
+          [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        ],
+        [
+          [
+            "000"
+          ],
+          [
+            "001"
+          ],
+          [
+            "010"
+          ],
+          [
+            "011"
+          ],
+          [
+            "100"
+          ],
+          [
+            "101"
+          ],
+          [
+            "110"
+          ],
+          [
+            "111"
+          ]
+        ]
+      ],
+      "refinement_witnesses": [
+        [
+          {
+            "parent": [
+              "000",
+              "001",
+              "010",
+              "011"
+            ],
+            "children": [
+              [
+                "000"
+              ],
+              [
+                "001"
+              ],
+              [
+                "010"
+              ],
+              [
+                "011"
+              ]
+            ],
+            "witness": [
+              "000",
+              "001"
+            ]
+          },
+          {
+            "parent": [
+              "100",
+              "101",
+              "110",
+              "111"
+            ],
+            "children": [
+              [
+                "100"
+              ],
+              [
+                "101"
+              ],
+              [
+                "110"
+              ],
+              [
+                "111"
+              ]
+            ],
+            "witness": [
+              "100",
+              "101"
+            ]
+          }
+        ]
+      ],
+      "quotient_obligations": [
+        {
+          "class": [
+            "000"
+          ],
+          "representative": "000",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "001"
+          ],
+          "representative": "001",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "000"
+          ]
+        },
+        {
+          "class": [
+            "010"
+          ],
+          "representative": "010",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "011"
+          ],
+          "representative": "011",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "000"
+          ]
+        },
+        {
+          "class": [
+            "100"
+          ],
+          "representative": "100",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "101"
+          ]
+        },
+        {
+          "class": [
+            "101"
+          ],
+          "representative": "101",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "100"
+          ]
+        },
+        {
+          "class": [
+            "110"
+          ],
+          "representative": "110",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "101"
+          ]
+        },
+        {
+          "class": [
+            "111"
+          ],
+          "representative": "111",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "100"
+          ]
+        }
+      ],
+      "counterexample": null
+    },
+    "c-wrong-guard:R1-basic": {
+      "requirement": "R1-basic",
+      "requirement_sha256": "04307eca1b01337a954cce10c42dac948350db1e06cade4d05b73bd382b5946a",
+      "ir_sha256": "34b34b9b6f24aa63f197aafc43322369de6744bd25608e1402a400c30ca30e0f",
+      "accepted_source_artifact_sha256": "f4134aa8d4d8b0675c9e4616aba6b40d00f8c733c27651de86e71339206b584d",
+      "verdict": "PROVED",
+      "compiled": {
+        "requires": {
+          "op": "lit",
+          "type": "bool",
+          "value": true
+        },
+        "ensures": [
+          {
+            "id": "return-ok",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "atom",
+                  "name": "result"
+                },
+                {
+                  "op": "lit",
+                  "type": "atom",
+                  "value": "OK"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep-draft",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.draft"
+                },
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "pre.draft"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clear-dirty",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.dirty"
+                },
+                {
+                  "op": "lit",
+                  "type": "bool",
+                  "value": false
+                }
+              ]
+            }
+          }
+        ],
+        "state_observation": [
+          "draft"
+        ],
+        "outputs": [
+          {
+            "op": "var",
+            "type": "atom",
+            "name": "result"
+          },
+          {
+            "op": "var",
+            "type": "bool",
+            "name": "post.draft"
+          }
+        ]
+      },
+      "relation": [
+        {
+          "id": "000",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "001",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "010",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "011",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "100",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "101",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "110",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        },
+        {
+          "id": "111",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          }
+        }
+      ],
+      "partition_trace": [
+        [
+          [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        ]
+      ],
+      "refinement_witnesses": [],
+      "quotient_obligations": [
+        {
+          "class": [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          "representative": "000",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          },
+          "successor_class": [
+            "000",
+            "001",
+            "010",
+            "011"
+          ]
+        },
+        {
+          "class": [
+            "100",
+            "101",
+            "110",
+            "111"
+          ],
+          "representative": "100",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true
+          },
+          "successor_class": [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        }
+      ],
+      "counterexample": null
+    },
+    "c-wrong-guard:R2-journal": {
+      "requirement": "R2-journal",
+      "requirement_sha256": "b5683a45835d1841773f988ef04e35e4108cd39f1911847b9af2a83afa603297",
+      "ir_sha256": "34b34b9b6f24aa63f197aafc43322369de6744bd25608e1402a400c30ca30e0f",
+      "accepted_source_artifact_sha256": "f4134aa8d4d8b0675c9e4616aba6b40d00f8c733c27651de86e71339206b584d",
+      "verdict": "REFUTED",
+      "compiled": {
+        "requires": {
+          "op": "lit",
+          "type": "bool",
+          "value": true
+        },
+        "ensures": [
+          {
+            "id": "return-ok",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "atom",
+                  "name": "result"
+                },
+                {
+                  "op": "lit",
+                  "type": "atom",
+                  "value": "OK"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep-draft",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.draft"
+                },
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "pre.draft"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clear-dirty",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.dirty"
+                },
+                {
+                  "op": "lit",
+                  "type": "bool",
+                  "value": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "exact-local-journal",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "list_bool",
+                  "name": "returned_log"
+                },
+                {
+                  "op": "ite",
+                  "type": "list_bool",
+                  "args": [
+                    {
+                      "op": "var",
+                      "type": "bool",
+                      "name": "pre.dirty"
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": [
+                        {
+                          "op": "var",
+                          "type": "bool",
+                          "name": "pre.draft"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "state_observation": [
+          "draft"
+        ],
+        "outputs": [
+          {
+            "op": "var",
+            "type": "atom",
+            "name": "result"
+          },
+          {
+            "op": "var",
+            "type": "bool",
+            "name": "post.draft"
+          },
+          {
+            "op": "var",
+            "type": "list_bool",
+            "name": "returned_log"
+          }
+        ]
+      },
+      "relation": [
+        {
+          "id": "000",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "001",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "010",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false
+          }
+        },
+        {
+          "id": "011",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            false,
+            []
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false
+          }
+        },
+        {
+          "id": "100",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            [
+              true
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false
+          }
+        },
+        {
+          "id": "101",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            [
+              true
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false
+          }
+        },
+        {
+          "id": "110",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            [
+              true
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        },
+        {
+          "id": "111",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            true,
+            [
+              true
+            ]
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          }
+        }
+      ],
+      "partition_trace": [
+        [
+          [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        ],
+        [
+          [
+            "000",
+            "001"
+          ],
+          [
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101"
+          ],
+          [
+            "110",
+            "111"
+          ]
+        ]
+      ],
+      "refinement_witnesses": [
+        [
+          {
+            "parent": [
+              "000",
+              "001",
+              "010",
+              "011"
+            ],
+            "children": [
+              [
+                "000",
+                "001"
+              ],
+              [
+                "010",
+                "011"
+              ]
+            ],
+            "witness": [
+              "000",
+              "010"
+            ]
+          },
+          {
+            "parent": [
+              "100",
+              "101",
+              "110",
+              "111"
+            ],
+            "children": [
+              [
+                "100",
+                "101"
+              ],
+              [
+                "110",
+                "111"
+              ]
+            ],
+            "witness": [
+              "100",
+              "110"
+            ]
+          }
+        ]
+      ],
+      "quotient_obligations": [
+        {
+          "class": [
+            "000",
+            "001"
+          ],
+          "representative": "000",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "000",
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "010",
+            "011"
+          ],
+          "representative": "010",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false
+          },
+          "successor_class": [
+            "000",
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "100",
+            "101"
+          ],
+          "representative": "100",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false
+          },
+          "successor_class": [
+            "100",
+            "101"
+          ]
+        },
+        {
+          "class": [
+            "110",
+            "111"
+          ],
+          "representative": "110",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true
+          },
+          "successor_class": [
+            "100",
+            "101"
+          ]
+        }
+      ],
+      "counterexample": {
+        "state": "010",
+        "failed": "exact-local-journal"
+      }
+    },
+    "c-wrong-guard:R3-parity": {
+      "requirement": "R3-parity",
+      "requirement_sha256": "21b21f04d2bf07b399802e25ad34dd338faa38237f8e797000aa098da33d0185",
+      "ir_sha256": "34b34b9b6f24aa63f197aafc43322369de6744bd25608e1402a400c30ca30e0f",
+      "accepted_source_artifact_sha256": "f4134aa8d4d8b0675c9e4616aba6b40d00f8c733c27651de86e71339206b584d",
+      "verdict": "REFUTED",
+      "compiled": {
+        "requires": {
+          "op": "lit",
+          "type": "bool",
+          "value": true
+        },
+        "ensures": [
+          {
+            "id": "return-ok",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "atom",
+                  "name": "result"
+                },
+                {
+                  "op": "lit",
+                  "type": "atom",
+                  "value": "OK"
+                }
+              ]
+            }
+          },
+          {
+            "id": "keep-draft",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.draft"
+                },
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "pre.draft"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clear-dirty",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.dirty"
+                },
+                {
+                  "op": "lit",
+                  "type": "bool",
+                  "value": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "exact-local-journal",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "list_bool",
+                  "name": "returned_log"
+                },
+                {
+                  "op": "ite",
+                  "type": "list_bool",
+                  "args": [
+                    {
+                      "op": "var",
+                      "type": "bool",
+                      "name": "pre.dirty"
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": [
+                        {
+                          "op": "var",
+                          "type": "bool",
+                          "name": "pre.draft"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "list",
+                      "type": "list_bool",
+                      "args": []
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "toggle-parity",
+            "term": {
+              "op": "eq",
+              "type": "bool",
+              "args": [
+                {
+                  "op": "var",
+                  "type": "bool",
+                  "name": "post.parity"
+                },
+                {
+                  "op": "not",
+                  "type": "bool",
+                  "args": [
+                    {
+                      "op": "var",
+                      "type": "bool",
+                      "name": "pre.parity"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "state_observation": [
+          "draft"
+        ],
+        "outputs": [
+          {
+            "op": "var",
+            "type": "atom",
+            "name": "result"
+          },
+          {
+            "op": "var",
+            "type": "list_bool",
+            "name": "returned_log"
+          },
+          {
+            "op": "var",
+            "type": "bool",
+            "name": "post.parity"
+          }
+        ]
+      },
+      "relation": [
+        {
+          "id": "000",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "001",
+          "pre": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "010",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "001",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "011",
+          "pre": {
+            "draft": false,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": false,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "000",
+          "result": "OK",
+          "returned_log": [],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "100",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              true
+            ],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "101",
+          "pre": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              true
+            ],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "110",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": false
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": true
+          },
+          "successor": "101",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              true
+            ],
+            true
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        },
+        {
+          "id": "111",
+          "pre": {
+            "draft": true,
+            "dirty": true,
+            "parity": true
+          },
+          "enabled": true,
+          "exit": "return",
+          "post": {
+            "draft": true,
+            "dirty": false,
+            "parity": false
+          },
+          "successor": "100",
+          "result": "OK",
+          "returned_log": [
+            true
+          ],
+          "external_events": [],
+          "outputs": [
+            "OK",
+            [
+              true
+            ],
+            false
+          ],
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          }
+        }
+      ],
+      "partition_trace": [
+        [
+          [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        ],
+        [
+          [
+            "000"
+          ],
+          [
+            "001"
+          ],
+          [
+            "010"
+          ],
+          [
+            "011"
+          ],
+          [
+            "100"
+          ],
+          [
+            "101"
+          ],
+          [
+            "110"
+          ],
+          [
+            "111"
+          ]
+        ]
+      ],
+      "refinement_witnesses": [
+        [
+          {
+            "parent": [
+              "000",
+              "001",
+              "010",
+              "011"
+            ],
+            "children": [
+              [
+                "000"
+              ],
+              [
+                "001"
+              ],
+              [
+                "010"
+              ],
+              [
+                "011"
+              ]
+            ],
+            "witness": [
+              "000",
+              "001"
+            ]
+          },
+          {
+            "parent": [
+              "100",
+              "101",
+              "110",
+              "111"
+            ],
+            "children": [
+              [
+                "100"
+              ],
+              [
+                "101"
+              ],
+              [
+                "110"
+              ],
+              [
+                "111"
+              ]
+            ],
+            "witness": [
+              "100",
+              "101"
+            ]
+          }
+        ]
+      ],
+      "quotient_obligations": [
+        {
+          "class": [
+            "000"
+          ],
+          "representative": "000",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "001"
+          ],
+          "representative": "001",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "000"
+          ]
+        },
+        {
+          "class": [
+            "010"
+          ],
+          "representative": "010",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "001"
+          ]
+        },
+        {
+          "class": [
+            "011"
+          ],
+          "representative": "011",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "000"
+          ]
+        },
+        {
+          "class": [
+            "100"
+          ],
+          "representative": "100",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "101"
+          ]
+        },
+        {
+          "class": [
+            "101"
+          ],
+          "representative": "101",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": false,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "100"
+          ]
+        },
+        {
+          "class": [
+            "110"
+          ],
+          "representative": "110",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "101"
+          ]
+        },
+        {
+          "class": [
+            "111"
+          ],
+          "representative": "111",
+          "enabled": true,
+          "guarantees": {
+            "return-ok": true,
+            "keep-draft": true,
+            "clear-dirty": true,
+            "exact-local-journal": true,
+            "toggle-parity": true
+          },
+          "successor_class": [
+            "100"
+          ]
+        }
+      ],
+      "counterexample": {
+        "state": "010",
+        "failed": "exact-local-journal"
+      }
+    },
+    "python-original:U-durable": {
+      "requirement": "U-durable",
+      "requirement_sha256": "020ec1723217164ee3b0b33f7c472b4c6cace9c6107ec956f848ad02d838adda",
+      "ir_sha256": "fedebdb95fcaa9ccb3b368da813f7d3d6b4effe28596e1ef65b04deec40bb9a4",
+      "accepted_source_artifact_sha256": "c6d91cdec09f884984e79ece04a49b456f645a0f0b08fae9397ef1e67ad2566d",
+      "verdict": "UNKNOWN",
+      "reason": "unsupported variable durable_receipt"
+    },
+    "python-original:U-empty": {
+      "requirement": "U-empty",
+      "requirement_sha256": "d942bcd3db5503efbfb5a7e0867b133c1be17a672f01ab5859609417a4e9f86c",
+      "ir_sha256": "fedebdb95fcaa9ccb3b368da813f7d3d6b4effe28596e1ef65b04deec40bb9a4",
+      "accepted_source_artifact_sha256": "c6d91cdec09f884984e79ece04a49b456f645a0f0b08fae9397ef1e67ad2566d",
+      "verdict": "UNKNOWN",
+      "reason": "empty declared precondition domain"
+    }
+  },
+  "negative_certificates_rejected": 8,
+  "all_proof_rows_crosschecked_archived_source_observations": true,
+  "effectful_interface_scope": {
+    "TS": {
+      "fixture_rows": 230,
+      "frames": 558,
+      "extra_ops": [
+        "call with external environment choice",
+        "throw",
+        "external emit",
+        "persistent cursor write"
+      ]
+    },
+    "Rust": {
+      "fixture_rows": 11,
+      "frames": 23,
+      "extra_ops": [
+        "call with explicit outcome",
+        "atomic durable publication",
+        "fail",
+        "external event"
+      ]
+    },
+    "common_relation_envelope": [
+      "typed prestate",
+      "action/inputs plus environment for effectful ops",
+      "exit sum",
+      "poststate",
+      "ordered effects",
+      "returned data"
+    ],
+    "not_admitted_by_pure_kernel": [
+      "durable state/receipt",
+      "external call/atomic commit semantics",
+      "unbounded process or schedule",
+      "unknown source behavior"
+    ],
+    "scope": "effectful envelope is common; adapters and source capability proofs remain distinct. No universal proof over archived fixture-only relation."
+  },
+  "scope": "complete declared 8-state local synthetic fragment, prior source translation accepted independently; requirement/quotient checker does not reprove frontend semantics or production behavior; no timing claim"
+}

@@ -1,0 +1,605 @@
+{
+  "effect": {
+    "summary": {
+      "PROVED": 0,
+      "REFUTED": 0,
+      "UNKNOWN": 6,
+      "PROVED_CONDITIONAL": 1,
+      "REFUTED_FIXTURE": 2
+    },
+    "queries": [
+      {
+        "id": "effect-Q1",
+        "verdict": "PROVED_CONDITIONAL",
+        "method": "effect-occurrence",
+        "coverage": {
+          "full_points": null,
+          "relative_order_branches": 2,
+          "negative_cycle_edges": 4,
+          "coverage_kind": "necessary upper exclusion for declared conditional environment"
+        },
+        "source_sha": "3fa7eda49cdf1a204c55e524bacfb7cd902dcf062f76f91f03d42f6cf2c686a5",
+        "requirement_sha": "586d90d805c0b907b3d8b8513f038e42bbf758c83623cb57b9ce4f78e9707770",
+        "cache": "new",
+        "reason": null,
+        "effect_scope": "assumed_native_environment",
+        "effect_cut": "first_attempt"
+      },
+      {
+        "id": "effect-Q2",
+        "verdict": "UNKNOWN",
+        "method": "effect-occurrence",
+        "coverage": null,
+        "source_sha": "3fa7eda49cdf1a204c55e524bacfb7cd902dcf062f76f91f03d42f6cf2c686a5",
+        "requirement_sha": "c2e265a6022a936a379fbdfd23ff853d5369a8fd495e00fab2e6123dfd350040",
+        "cache": "new",
+        "reason": "local source anchors do not establish universal environment/instrumentation; no same-scope lower witness",
+        "effect_scope": "native_production",
+        "effect_cut": "first_attempt"
+      },
+      {
+        "id": "effect-Q3",
+        "verdict": "REFUTED_FIXTURE",
+        "method": "effect-occurrence",
+        "coverage": {
+          "full_points": null,
+          "observed_witnesses": 1,
+          "archived_fixture_matrix_rows": 12,
+          "coverage_kind": "same controlled fixture lower witness; not production"
+        },
+        "source_sha": "3fa7eda49cdf1a204c55e524bacfb7cd902dcf062f76f91f03d42f6cf2c686a5",
+        "requirement_sha": "ee73b35260894cdb7d817b008d3ebbb611b025604abf4c6db0778168d1b22f89",
+        "cache": "new",
+        "reason": null,
+        "effect_scope": "controlled_ts_fixture",
+        "effect_cut": "first_attempt"
+      },
+      {
+        "id": "effect-Q4",
+        "verdict": "REFUTED_FIXTURE",
+        "method": "effect-occurrence",
+        "coverage": {
+          "full_points": null,
+          "observed_witnesses": 1,
+          "archived_fixture_matrix_rows": 12,
+          "coverage_kind": "same controlled fixture lower witness; not production"
+        },
+        "source_sha": "3fa7eda49cdf1a204c55e524bacfb7cd902dcf062f76f91f03d42f6cf2c686a5",
+        "requirement_sha": "3767661a62735898017c3d3bb22d57507448d4cbf689bf79fd3045fc8fb90e7f",
+        "cache": "new",
+        "reason": null,
+        "effect_scope": "controlled_ts_fixture",
+        "effect_cut": "actual_terminal_error"
+      },
+      {
+        "id": "effect-Q5",
+        "verdict": "UNKNOWN",
+        "method": "effect-occurrence",
+        "coverage": null,
+        "source_sha": "3fa7eda49cdf1a204c55e524bacfb7cd902dcf062f76f91f03d42f6cf2c686a5",
+        "requirement_sha": "f205c3524d5656d9602bd7b3afa50b35d55700ca508fc8498bcebb8842ba9ca4",
+        "cache": "new",
+        "reason": "open upper permits native commit followed by workspace change, but no genuine shared-effect receipt or production trace",
+        "effect_scope": "native_production",
+        "effect_cut": "actual_terminal_error"
+      },
+      {
+        "id": "effect-Q6",
+        "verdict": "UNKNOWN",
+        "method": "effect-occurrence",
+        "coverage": null,
+        "source_sha": "3fa7eda49cdf1a204c55e524bacfb7cd902dcf062f76f91f03d42f6cf2c686a5",
+        "requirement_sha": "22ef425f43d6aaeb606631c4293ec5ab12eb885f95296c346c52cdb844d27a28",
+        "cache": "new",
+        "reason": "harness STOP_AFTER_FIRST_ATTEMPT is intervention at next call, not nativeSync full-operation terminal semantics",
+        "effect_scope": "controlled_ts_fixture",
+        "effect_cut": "full_operation_terminal"
+      },
+      {
+        "id": "effect-live",
+        "verdict": "UNKNOWN",
+        "method": null,
+        "coverage": null,
+        "source_sha": null,
+        "requirement_sha": null,
+        "cache": "new",
+        "reason": "live source drift against historical six-file closure: app/src-tauri/src/project_manager.rs, app/src-tauri/src/project_operations.rs, app/src-tauri/src/project_storage.rs, app/src/ProjectContext.tsx",
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "effect-missing-premise",
+        "verdict": "UNKNOWN",
+        "method": null,
+        "coverage": null,
+        "source_sha": null,
+        "requirement_sha": null,
+        "cache": "new",
+        "reason": "incomplete or inapplicable conditional premises",
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "effect-extra-field",
+        "verdict": "UNKNOWN",
+        "method": null,
+        "coverage": null,
+        "source_sha": null,
+        "requirement_sha": null,
+        "cache": "new",
+        "reason": "unsupported effect requirement field(s)",
+        "effect_scope": null,
+        "effect_cut": null
+      }
+    ]
+  },
+  "wave": {
+    "summary": {
+      "PROVED": 3,
+      "REFUTED": 2,
+      "UNKNOWN": 3
+    },
+    "queries": [
+      {
+        "id": "wave-full",
+        "verdict": "PROVED",
+        "method": "paired-axis",
+        "coverage": {
+          "full_points": 281474976710656,
+          "checked_local_segments": 9,
+          "global_paired_classes": 2,
+          "joint_counts": {
+            "00": 281472599114456,
+            "01": 0,
+            "10": 0,
+            "11": 2377596200
+          },
+          "counterexample_points": 0,
+          "full_enumeration_points": 0
+        },
+        "source_sha": "bd4d1fc2550f905840d3da1415c17e783df49aca58e8224459256db6a9e7c862",
+        "requirement_sha": "69322f5244adf103cac6aae7ae435032484e4a47ec115f1631f548a6ecd37a2f",
+        "cache": "new",
+        "reason": null,
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "wave-stricter",
+        "verdict": "REFUTED",
+        "method": "paired-axis",
+        "coverage": {
+          "full_points": 281474976710656,
+          "checked_local_segments": 10,
+          "global_paired_classes": 3,
+          "joint_counts": {
+            "00": 281472599114456,
+            "01": 0,
+            "10": 11887981,
+            "11": 2365708219
+          },
+          "counterexample_points": 11887981,
+          "full_enumeration_points": 0
+        },
+        "source_sha": "bd4d1fc2550f905840d3da1415c17e783df49aca58e8224459256db6a9e7c862",
+        "requirement_sha": "4fdf9b888c1065d76c680c9864a958f62df8b7fbf74406e24bdfc840fe7fffe2",
+        "cache": "new",
+        "reason": null,
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "wave-conditional",
+        "verdict": "PROVED",
+        "method": "paired-axis",
+        "coverage": {
+          "full_points": 140733193388032,
+          "checked_local_segments": 8,
+          "global_paired_classes": 1,
+          "joint_counts": {
+            "00": 140733193388032,
+            "01": 0,
+            "10": 0,
+            "11": 0
+          },
+          "counterexample_points": 0,
+          "full_enumeration_points": 0
+        },
+        "source_sha": "bd4d1fc2550f905840d3da1415c17e783df49aca58e8224459256db6a9e7c862",
+        "requirement_sha": "a417cb6816f64da329e7008d8ba40b0345ac94f2ab3c0b8e9cb3458b9c3f00e8",
+        "cache": "new",
+        "reason": null,
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "wave-small",
+        "verdict": "PROVED",
+        "method": "paired-axis",
+        "coverage": {
+          "full_points": 27,
+          "checked_local_segments": 6,
+          "global_paired_classes": 2,
+          "joint_counts": {
+            "00": 19,
+            "01": 0,
+            "10": 0,
+            "11": 8
+          },
+          "counterexample_points": 0,
+          "full_enumeration_points": 0
+        },
+        "source_sha": "bd4d1fc2550f905840d3da1415c17e783df49aca58e8224459256db6a9e7c862",
+        "requirement_sha": "f8ae67f16f4f9e9905df54967a9b0fe3aafb2f38477da30f7c525ac7fe9efb6b",
+        "cache": "new",
+        "reason": null,
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "wave-small-bad",
+        "verdict": "REFUTED",
+        "method": "paired-axis",
+        "coverage": {
+          "full_points": 27,
+          "checked_local_segments": 7,
+          "global_paired_classes": 3,
+          "joint_counts": {
+            "00": 19,
+            "01": 0,
+            "10": 4,
+            "11": 4
+          },
+          "counterexample_points": 4,
+          "full_enumeration_points": 0
+        },
+        "source_sha": "bd4d1fc2550f905840d3da1415c17e783df49aca58e8224459256db6a9e7c862",
+        "requirement_sha": "8ee56048c008d1b2b670f7b53bf7a9f4ec15f078a0afbac73e24081179a010cf",
+        "cache": "new",
+        "reason": null,
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "wave-smt",
+        "verdict": "UNKNOWN",
+        "method": null,
+        "coverage": null,
+        "source_sha": "bd4d1fc2550f905840d3da1415c17e783df49aca58e8224459256db6a9e7c862",
+        "requirement_sha": "69322f5244adf103cac6aae7ae435032484e4a47ec115f1631f548a6ecd37a2f",
+        "cache": "new",
+        "reason": "competitive SMT/BV solver not registered in this driver; no substitution",
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "wave-budget",
+        "verdict": "UNKNOWN",
+        "method": null,
+        "coverage": null,
+        "source_sha": "bd4d1fc2550f905840d3da1415c17e783df49aca58e8224459256db6a9e7c862",
+        "requirement_sha": "69322f5244adf103cac6aae7ae435032484e4a47ec115f1631f548a6ecd37a2f",
+        "cache": "new",
+        "reason": "Wave local-segment budget exceeded",
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "wave-cross-axis",
+        "verdict": "UNKNOWN",
+        "method": null,
+        "coverage": null,
+        "source_sha": null,
+        "requirement_sha": null,
+        "cache": "new",
+        "reason": "unsupported Wave requirement (only product-box axis conjunction with final paired result)",
+        "effect_scope": null,
+        "effect_cut": null
+      }
+    ]
+  },
+  "bounded_direct_enumeration": {
+    "wave-small": {
+      "points": 27,
+      "joint_counts": {
+        "00": 19,
+        "01": 0,
+        "10": 0,
+        "11": 8
+      }
+    },
+    "wave-small-bad": {
+      "points": 27,
+      "joint_counts": {
+        "00": 19,
+        "01": 0,
+        "10": 4,
+        "11": 4
+      }
+    }
+  },
+  "baseline": {
+    "summary": {
+      "PROVED": 3,
+      "REFUTED": 2,
+      "UNKNOWN": 4
+    },
+    "queries": [
+      {
+        "id": "python-basic",
+        "verdict": "PROVED",
+        "method": "static-support",
+        "coverage": {
+          "full_points": 8,
+          "checked_representatives": 2,
+          "points_per_representative": 4
+        },
+        "source_sha": "aaa8b461538d99d7637e05f292800067cbd4f12ba2fa258585c6246a569323aa",
+        "requirement_sha": "04307eca1b01337a954cce10c42dac948350db1e06cade4d05b73bd382b5946a",
+        "cache": "new",
+        "reason": null,
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "js-journal",
+        "verdict": "REFUTED",
+        "method": "static-support",
+        "coverage": {
+          "full_points": 8,
+          "checked_representatives": 4,
+          "points_per_representative": 2
+        },
+        "source_sha": "2b4d8069017629aed350c6a9833b1d087a1ebca014068d91d40a286a16f2a9e6",
+        "requirement_sha": "b5683a45835d1841773f988ef04e35e4108cd39f1911847b9af2a83afa603297",
+        "cache": "new",
+        "reason": null,
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "c-parity",
+        "verdict": "PROVED",
+        "method": "finite-exact",
+        "coverage": {
+          "full_points": 8,
+          "checked_representatives": 8,
+          "exact_quotient_classes": 8
+        },
+        "source_sha": "48fd106802254db0658d202fb8169cb8e416a01856ee6c2060de209aa569b364",
+        "requirement_sha": "21b21f04d2bf07b399802e25ad34dd338faa38237f8e797000aa098da33d0185",
+        "cache": "new",
+        "reason": null,
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "paint-scale",
+        "verdict": "PROVED",
+        "method": "paint-record-support",
+        "coverage": {
+          "full_points": 20736,
+          "checked_representatives": 9,
+          "points_per_representative": 2304
+        },
+        "source_sha": "52f0cb30a751dcbff05d702f8651060833f93302cd877d83f6c93c8eb43e4769",
+        "requirement_sha": "a8f478d62e9660ba4e9ae9ed95112438364ad7acad1896ca86524d6d21bdbc88",
+        "cache": "new",
+        "reason": null,
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "paint-uniform",
+        "verdict": "REFUTED",
+        "method": "paint-record-support",
+        "coverage": {
+          "full_points": 20736,
+          "checked_representatives": 9,
+          "points_per_representative": 2304
+        },
+        "source_sha": "52f0cb30a751dcbff05d702f8651060833f93302cd877d83f6c93c8eb43e4769",
+        "requirement_sha": "ebf5ea2c13d81df3e76b00b86ffced0ab418f44e606576db64058fa7ad5913d8",
+        "cache": "new",
+        "reason": null,
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "durable-query",
+        "verdict": "UNKNOWN",
+        "method": null,
+        "coverage": null,
+        "source_sha": "aaa8b461538d99d7637e05f292800067cbd4f12ba2fa258585c6246a569323aa",
+        "requirement_sha": "020ec1723217164ee3b0b33f7c472b4c6cace9c6107ec956f848ad02d838adda",
+        "cache": "new",
+        "reason": "unsupported requirement variable durable_receipt",
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "explicit-unavailable-smt",
+        "verdict": "UNKNOWN",
+        "method": null,
+        "coverage": null,
+        "source_sha": "aaa8b461538d99d7637e05f292800067cbd4f12ba2fa258585c6246a569323aa",
+        "requirement_sha": "04307eca1b01337a954cce10c42dac948350db1e06cade4d05b73bd382b5946a",
+        "cache": "new",
+        "reason": "competitive SMT/BV solver not registered in this driver; no substitution",
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "unregistered-source",
+        "verdict": "UNKNOWN",
+        "method": null,
+        "coverage": null,
+        "source_sha": null,
+        "requirement_sha": null,
+        "cache": "new",
+        "reason": "source adapter not registered: unregistered-source",
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "paint-budget",
+        "verdict": "UNKNOWN",
+        "method": null,
+        "coverage": null,
+        "source_sha": "52f0cb30a751dcbff05d702f8651060833f93302cd877d83f6c93c8eb43e4769",
+        "requirement_sha": "b7a6a91967c416e4ca8dd04e2166e1f3dd662e049cbfccd990ce689804353087",
+        "cache": "new",
+        "reason": "Paint support representative budget exceeded; no certified fallback registered",
+        "effect_scope": null,
+        "effect_cut": null
+      }
+    ]
+  },
+  "changed": {
+    "summary": {
+      "PROVED": 3,
+      "REFUTED": 2,
+      "UNKNOWN": 4
+    },
+    "queries": [
+      {
+        "id": "python-basic",
+        "verdict": "PROVED",
+        "method": "static-support",
+        "coverage": {
+          "full_points": 8,
+          "checked_representatives": 4,
+          "points_per_representative": 2
+        },
+        "source_sha": "aaa8b461538d99d7637e05f292800067cbd4f12ba2fa258585c6246a569323aa",
+        "requirement_sha": "230bb9bea73ee741d3d06033950e29e3f4824260a30c792411b17b5164be805d",
+        "cache": "invalidated",
+        "reason": null,
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "js-journal",
+        "verdict": "REFUTED",
+        "method": "static-support",
+        "coverage": {
+          "full_points": 8,
+          "checked_representatives": 4,
+          "points_per_representative": 2
+        },
+        "source_sha": "2b4d8069017629aed350c6a9833b1d087a1ebca014068d91d40a286a16f2a9e6",
+        "requirement_sha": "b5683a45835d1841773f988ef04e35e4108cd39f1911847b9af2a83afa603297",
+        "cache": "reused-after-check",
+        "reason": null,
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "c-parity",
+        "verdict": "PROVED",
+        "method": "finite-exact",
+        "coverage": {
+          "full_points": 8,
+          "checked_representatives": 8,
+          "exact_quotient_classes": 8
+        },
+        "source_sha": "48fd106802254db0658d202fb8169cb8e416a01856ee6c2060de209aa569b364",
+        "requirement_sha": "21b21f04d2bf07b399802e25ad34dd338faa38237f8e797000aa098da33d0185",
+        "cache": "reused-after-check",
+        "reason": null,
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "paint-scale",
+        "verdict": "PROVED",
+        "method": "paint-record-support",
+        "coverage": {
+          "full_points": 20736,
+          "checked_representatives": 144,
+          "points_per_representative": 144
+        },
+        "source_sha": "52f0cb30a751dcbff05d702f8651060833f93302cd877d83f6c93c8eb43e4769",
+        "requirement_sha": "b7a6a91967c416e4ca8dd04e2166e1f3dd662e049cbfccd990ce689804353087",
+        "cache": "invalidated",
+        "reason": null,
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "paint-uniform",
+        "verdict": "REFUTED",
+        "method": "paint-record-support",
+        "coverage": {
+          "full_points": 20736,
+          "checked_representatives": 9,
+          "points_per_representative": 2304
+        },
+        "source_sha": "52f0cb30a751dcbff05d702f8651060833f93302cd877d83f6c93c8eb43e4769",
+        "requirement_sha": "ebf5ea2c13d81df3e76b00b86ffced0ab418f44e606576db64058fa7ad5913d8",
+        "cache": "reused-after-check",
+        "reason": null,
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "durable-query",
+        "verdict": "UNKNOWN",
+        "method": null,
+        "coverage": null,
+        "source_sha": "aaa8b461538d99d7637e05f292800067cbd4f12ba2fa258585c6246a569323aa",
+        "requirement_sha": "020ec1723217164ee3b0b33f7c472b4c6cace9c6107ec956f848ad02d838adda",
+        "cache": "invalidated-or-unavailable",
+        "reason": "unsupported requirement variable durable_receipt",
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "explicit-unavailable-smt",
+        "verdict": "UNKNOWN",
+        "method": null,
+        "coverage": null,
+        "source_sha": "aaa8b461538d99d7637e05f292800067cbd4f12ba2fa258585c6246a569323aa",
+        "requirement_sha": "04307eca1b01337a954cce10c42dac948350db1e06cade4d05b73bd382b5946a",
+        "cache": "invalidated-or-unavailable",
+        "reason": "competitive SMT/BV solver not registered in this driver; no substitution",
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "unregistered-source",
+        "verdict": "UNKNOWN",
+        "method": null,
+        "coverage": null,
+        "source_sha": null,
+        "requirement_sha": null,
+        "cache": "invalidated-or-unavailable",
+        "reason": "source adapter not registered: unregistered-source",
+        "effect_scope": null,
+        "effect_cut": null
+      },
+      {
+        "id": "paint-budget",
+        "verdict": "UNKNOWN",
+        "method": null,
+        "coverage": null,
+        "source_sha": "52f0cb30a751dcbff05d702f8651060833f93302cd877d83f6c93c8eb43e4769",
+        "requirement_sha": "b7a6a91967c416e4ca8dd04e2166e1f3dd662e049cbfccd990ce689804353087",
+        "cache": "invalidated-or-unavailable",
+        "reason": "Paint support representative budget exceeded; no certified fallback registered",
+        "effect_scope": null,
+        "effect_cut": null
+      }
+    ]
+  },
+  "tests": {
+    "changed_observation_invalidates": true,
+    "changed_requirement_invalidates": true,
+    "unchanged_proof_checked_on_reuse": true,
+    "forged_resealed_cache_rejected": true,
+    "stale_source_pin_unknown": true,
+    "unavailable_family_isolated": true,
+    "absent_finite_checker_explicit_support_fallback": true
+  },
+  "malformed_requirements_rejected": 3
+}

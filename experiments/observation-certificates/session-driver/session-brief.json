@@ -1,0 +1,370 @@
+{
+  "session_result": {
+    "operations": [
+      {
+        "id": "fixed-qualification",
+        "operation": "qualify",
+        "status": "QUALIFIED",
+        "reason": null,
+        "coverage": null,
+        "method": null
+      },
+      {
+        "id": "original-frame",
+        "operation": "query",
+        "status": "PROVED",
+        "reason": null,
+        "coverage": {
+          "coverage": 4096,
+          "checked_representatives": 16,
+          "full_enumeration_points": 0,
+          "counts": {
+            "equal": 4096,
+            "different": 0
+          },
+          "verdict": "PROVED"
+        },
+        "method": "rust-owned-frame-checked-session"
+      },
+      {
+        "id": "original-full",
+        "operation": "query",
+        "status": "PROVED",
+        "reason": null,
+        "coverage": {
+          "full_points": 4096,
+          "checked_representatives": 16,
+          "points_per_representative": 256,
+          "direct_ir_validation_points": 4096,
+          "compiler_constexpr_rows": 64,
+          "counts": {
+            "equal": 4096,
+            "different": 0
+          },
+          "coverage_kind": "exact owned record frame quotient plus full IR comparator and bounded Rust constexpr check"
+        },
+        "method": "rust-owned-frame-strict-full"
+      },
+      {
+        "id": "preserve-enabled-frame",
+        "operation": "query",
+        "status": "REFUTED",
+        "reason": null,
+        "coverage": {
+          "coverage": 4096,
+          "checked_representatives": 16,
+          "full_enumeration_points": 0,
+          "counts": {
+            "equal": 3072,
+            "different": 1024
+          },
+          "verdict": "REFUTED"
+        },
+        "method": "rust-owned-frame-checked-session"
+      },
+      {
+        "id": "preserve-enabled-full",
+        "operation": "query",
+        "status": "REFUTED",
+        "reason": null,
+        "coverage": {
+          "full_points": 4096,
+          "checked_representatives": 16,
+          "points_per_representative": 256,
+          "direct_ir_validation_points": 4096,
+          "compiler_constexpr_rows": 64,
+          "counts": {
+            "equal": 3072,
+            "different": 1024
+          },
+          "coverage_kind": "exact owned record frame quotient plus full IR comparator and bounded Rust constexpr check"
+        },
+        "method": "rust-owned-frame-strict-full"
+      },
+      {
+        "id": "clear-bypass-frame",
+        "operation": "query",
+        "status": "REFUTED",
+        "reason": null,
+        "coverage": {
+          "coverage": 4096,
+          "checked_representatives": 16,
+          "full_enumeration_points": 0,
+          "counts": {
+            "equal": 3072,
+            "different": 1024
+          },
+          "verdict": "REFUTED"
+        },
+        "method": "rust-owned-frame-checked-session"
+      },
+      {
+        "id": "clear-bypass-full",
+        "operation": "query",
+        "status": "REFUTED",
+        "reason": null,
+        "coverage": {
+          "full_points": 4096,
+          "checked_representatives": 16,
+          "points_per_representative": 256,
+          "direct_ir_validation_points": 4096,
+          "compiler_constexpr_rows": 64,
+          "counts": {
+            "equal": 3072,
+            "different": 1024
+          },
+          "coverage_kind": "exact owned record frame quotient plus full IR comparator and bounded Rust constexpr check"
+        },
+        "method": "rust-owned-frame-strict-full"
+      },
+      {
+        "id": "enable-false-frame",
+        "operation": "query",
+        "status": "REFUTED",
+        "reason": null,
+        "coverage": {
+          "coverage": 4096,
+          "checked_representatives": 16,
+          "full_enumeration_points": 0,
+          "counts": {
+            "equal": 3072,
+            "different": 1024
+          },
+          "verdict": "REFUTED"
+        },
+        "method": "rust-owned-frame-checked-session"
+      },
+      {
+        "id": "enable-false-full",
+        "operation": "query",
+        "status": "REFUTED",
+        "reason": null,
+        "coverage": {
+          "full_points": 4096,
+          "checked_representatives": 16,
+          "points_per_representative": 256,
+          "direct_ir_validation_points": 4096,
+          "compiler_constexpr_rows": 64,
+          "counts": {
+            "equal": 3072,
+            "different": 1024
+          },
+          "coverage_kind": "exact owned record frame quotient plus full IR comparator and bounded Rust constexpr check"
+        },
+        "method": "rust-owned-frame-strict-full"
+      },
+      {
+        "id": "strict-rehash-frame",
+        "operation": "query",
+        "status": "PROVED",
+        "reason": null,
+        "coverage": {
+          "coverage": 4096,
+          "checked_representatives": 16,
+          "full_enumeration_points": 0,
+          "counts": {
+            "equal": 4096,
+            "different": 0
+          },
+          "verdict": "PROVED"
+        },
+        "method": "rust-owned-frame-checked-session"
+      },
+      {
+        "id": "bad-receipt",
+        "operation": "query",
+        "status": "UNKNOWN",
+        "reason": "wrong receipt token for handle",
+        "coverage": null,
+        "method": null
+      },
+      {
+        "id": "under-budget",
+        "operation": "query",
+        "status": "UNKNOWN",
+        "reason": "frame representative budget exceeded",
+        "coverage": null,
+        "method": null
+      },
+      {
+        "id": "under-full-budget",
+        "operation": "query",
+        "status": "UNKNOWN",
+        "reason": "strict full validation budget exceeded",
+        "coverage": null,
+        "method": null
+      },
+      {
+        "id": "drop-qualification",
+        "operation": "qualify",
+        "status": "QUALIFIED",
+        "reason": null,
+        "coverage": null,
+        "method": null
+      },
+      {
+        "id": "drop-frame",
+        "operation": "query",
+        "status": "REFUTED",
+        "reason": null,
+        "coverage": {
+          "coverage": 4096,
+          "checked_representatives": 16,
+          "full_enumeration_points": 0,
+          "counts": {
+            "equal": 3072,
+            "different": 1024
+          },
+          "verdict": "REFUTED"
+        },
+        "method": "rust-owned-frame-checked-session"
+      },
+      {
+        "id": "drop-full",
+        "operation": "query",
+        "status": "REFUTED",
+        "reason": null,
+        "coverage": {
+          "full_points": 4096,
+          "checked_representatives": 16,
+          "points_per_representative": 256,
+          "direct_ir_validation_points": 4096,
+          "compiler_constexpr_rows": 64,
+          "counts": {
+            "equal": 3072,
+            "different": 1024
+          },
+          "coverage_kind": "exact owned record frame quotient plus full IR comparator and bounded Rust constexpr check"
+        },
+        "method": "rust-owned-frame-strict-full"
+      },
+      {
+        "id": "reorder-qualification",
+        "operation": "qualify",
+        "status": "QUALIFIED",
+        "reason": null,
+        "coverage": null,
+        "method": null
+      },
+      {
+        "id": "reorder-frame",
+        "operation": "query",
+        "status": "PROVED",
+        "reason": null,
+        "coverage": {
+          "coverage": 4096,
+          "checked_representatives": 16,
+          "full_enumeration_points": 0,
+          "counts": {
+            "equal": 4096,
+            "different": 0
+          },
+          "verdict": "PROVED"
+        },
+        "method": "rust-owned-frame-checked-session"
+      },
+      {
+        "id": "unsupported-qualification",
+        "operation": "qualify",
+        "status": "UNKNOWN",
+        "reason": "unsupported runtime MIR instruction: (_1.4: u8) = const 0_u8;",
+        "coverage": null,
+        "method": null
+      },
+      {
+        "id": "unsupported-query",
+        "operation": "query",
+        "status": "QUERY_REJECTED",
+        "reason": "no active qualified receipt",
+        "coverage": null,
+        "method": null
+      },
+      {
+        "id": "drop-retire",
+        "operation": "retire",
+        "status": "RETIRED",
+        "reason": null,
+        "coverage": null,
+        "method": null
+      },
+      {
+        "id": "retired-query",
+        "operation": "query",
+        "status": "UNKNOWN",
+        "reason": "receipt retired; qualify a new handle",
+        "coverage": null,
+        "method": null
+      },
+      {
+        "id": "legacy-python",
+        "operation": "legacy",
+        "status": "PROVED",
+        "reason": null,
+        "coverage": {
+          "full_points": 8,
+          "checked_representatives": 2,
+          "points_per_representative": 4
+        },
+        "method": "static-support"
+      },
+      {
+        "id": "legacy-paint",
+        "operation": "legacy",
+        "status": "PROVED",
+        "reason": null,
+        "coverage": {
+          "full_points": 20736,
+          "checked_representatives": 9,
+          "points_per_representative": 2304
+        },
+        "method": "paint-record-support"
+      },
+      {
+        "id": "legacy-wave",
+        "operation": "legacy",
+        "status": "PROVED",
+        "reason": null,
+        "coverage": {
+          "full_points": 281474976710656,
+          "checked_local_segments": 9,
+          "global_paired_classes": 2,
+          "joint_counts": {
+            "00": 281472599114456,
+            "01": 0,
+            "10": 0,
+            "11": 2377596200
+          },
+          "counterexample_points": 0,
+          "full_enumeration_points": 0
+        },
+        "method": "paired-axis"
+      },
+      {
+        "id": "legacy-effect",
+        "operation": "legacy",
+        "status": "PROVED_CONDITIONAL",
+        "reason": null,
+        "coverage": {
+          "full_points": null,
+          "relative_order_branches": 2,
+          "negative_cycle_edges": 4,
+          "coverage_kind": "necessary upper exclusion for declared conditional environment"
+        },
+        "method": "effect-occurrence"
+      }
+    ]
+  },
+  "controls": {
+    "live_qualification": "QUALIFIED",
+    "live_byte_drift": "UNKNOWN",
+    "live_retired_retry": "UNKNOWN",
+    "cross_handle_receipt": "UNKNOWN",
+    "stale_changed_constraint_rejected": true,
+    "forged_internal_receipt": "UNKNOWN",
+    "retired_after_forgery": "UNKNOWN",
+    "actual_pin_check_simulated_drift": "UNKNOWN",
+    "retired_retry": "UNKNOWN",
+    "new_qualification": "QUALIFIED",
+    "new_receipt_query": "PROVED"
+  }
+}

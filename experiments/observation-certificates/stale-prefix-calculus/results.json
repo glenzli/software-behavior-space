@@ -1,0 +1,314 @@
+{
+  "changed_cut_witness": {
+    "band": "above",
+    "baseIsSubmitted": false,
+    "calls": [
+      {
+        "cmd": "update_project_state",
+        "expectedLastModified": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "cmd": "get_active_project_state"
+      }
+    ],
+    "deferred": "above",
+    "exit": "STOP_AFTER_FIRST_ATTEMPT",
+    "outcome": "success",
+    "passesNecessaryNativeMonotonicity": true,
+    "received": [
+      {
+        "accepted": true,
+        "token": "above"
+      }
+    ],
+    "versionKind": null
+  },
+  "finite_algebra_sanity": {
+    "negative_no_policy_certificates": 272,
+    "one_sided_fiber_cases": 8192,
+    "positive_safe_certificates": 2576,
+    "pre_effect_residual_cases": 1024,
+    "prefix_union_cases": 64
+  },
+  "manifest_sha256": "40ccfc70f607244022ed617e1f6b5962453e4a5079db8f2698f8a6515c6983c6",
+  "negative_controls": {
+    "absent_guard": "insufficient: early/fresh and stale both map into same fiber",
+    "changed_effect_cut": "changed effect cut",
+    "late_guard_at_early_cut": "look-ahead / unsupported observation",
+    "missing_deferred_guard": "missing Storybook cut premise",
+    "missing_final_frame_premise": "missing or altered Paint cut premises",
+    "promote_condition_to_production": "Storybook scope promotion",
+    "resealed_stale_proof": "stale/resealed residual certificate or wrong policy",
+    "unproved_no_reentry_claim": "missing or altered Paint cut premises"
+  },
+  "prefix_checks": {
+    "paint_local_error_prefixes": [
+      {
+        "monitor": [],
+        "no_any_local_commit": true,
+        "no_requested_commit": true,
+        "published": 0,
+        "row": "precommit-validation-error-no-preview",
+        "terminal_error": true
+      },
+      {
+        "monitor": [
+          "preview_commit"
+        ],
+        "no_any_local_commit": false,
+        "no_requested_commit": true,
+        "published": 1,
+        "row": "precommit-validation-error-with-preview",
+        "terminal_error": true
+      },
+      {
+        "monitor": [
+          "requested_commit"
+        ],
+        "no_any_local_commit": false,
+        "no_requested_commit": false,
+        "published": 1,
+        "row": "listener-error-after-requested-commit",
+        "terminal_error": true
+      }
+    ],
+    "paint_no_requested_commit_observation": "terminal error and publication count alone insufficient; preview vs requested commit tag separates",
+    "prefix_monoid": "set union for ever-occurred typed local event predicates; not counts, order or rollback equivalence",
+    "storybook_durable_no_effect_on_error": {
+      "reason": "no genuine native durable receipt and fixture is not production lower",
+      "scope": "native_production",
+      "verdict": "UNKNOWN"
+    },
+    "storybook_request_no_effect_on_error": {
+      "prefix_tag": "write_request",
+      "scope": "controlled_ts_fixture",
+      "terminal": "PROJECT_WORKSPACE_CHANGED",
+      "verdict": "REFUTED_FIXTURE"
+    }
+  },
+  "proof_scope": "conditional cut models and already accepted actual controlled lower evidence. No source/Git re-extraction, native/app runtime or generic solver. Full callback/owner closure and true native effects remain unproved.",
+  "query_certificates": {
+    "P-early": {
+      "context_sha256": "9d568749f760c49e8a2f4fb03686757058e91e5005725f2714ba9d0054c78513",
+      "empty_intersection_fibers": [
+        "1"
+      ],
+      "failed_policy_fibers": [
+        "1"
+      ],
+      "fiber_table": {
+        "1": {
+          "common": [],
+          "rows": [
+            "fresh",
+            "stale-after-reentry"
+          ]
+        }
+      },
+      "policy": {
+        "1": "apply-old"
+      },
+      "rows_sha256": "6164851d471b08b34295a7dcd6e09729efdf73bd9ece78eb75c7108f643b4c89",
+      "scope": "declared-cut-model-plus-controlled-fixture",
+      "singleton_impossible_rows": [],
+      "status": "OBSERVATION_INSUFFICIENT_IN_DECLARED_MODEL"
+    },
+    "P-late": {
+      "context_sha256": "f164826e6a360065b8a5ac745a66ba706a029955c41f343c816fe45b8b34ad4e",
+      "empty_intersection_fibers": [],
+      "failed_policy_fibers": [],
+      "fiber_table": {
+        "0": {
+          "common": [
+            "abort"
+          ],
+          "rows": [
+            "stale-after-reentry"
+          ]
+        },
+        "1": {
+          "common": [
+            "apply-old"
+          ],
+          "rows": [
+            "fresh"
+          ]
+        }
+      },
+      "policy": {
+        "0": "abort",
+        "1": "apply-old"
+      },
+      "rows_sha256": "6164851d471b08b34295a7dcd6e09729efdf73bd9ece78eb75c7108f643b4c89",
+      "scope": "declared-cut-model-plus-controlled-fixture",
+      "singleton_impossible_rows": [],
+      "status": "CONDITIONAL_DECLARED_POLICY"
+    },
+    "P-late-atomic-error": {
+      "context_sha256": "2bfdbd1696eda475813edb9781da19253dff619a0677bd8c74d4f9af94521875",
+      "empty_intersection_fibers": [
+        "0,1"
+      ],
+      "failed_policy_fibers": [
+        "0,1"
+      ],
+      "fiber_table": {
+        "0,1": {
+          "common": [],
+          "rows": [
+            "stale-after-reentry"
+          ]
+        },
+        "1,0": {
+          "common": [
+            "apply-old"
+          ],
+          "rows": [
+            "fresh"
+          ]
+        }
+      },
+      "policy": {
+        "0,1": "abort",
+        "1,0": "apply-old"
+      },
+      "rows_sha256": "c1b2a44406ebc66247a909e3003f14f8fa59ff5140d84f1c6d8ec3818b9da2b9",
+      "scope": "declared-cut-model-plus-controlled-fixture",
+      "singleton_impossible_rows": [
+        "stale-after-reentry"
+      ],
+      "status": "NO_SAFE_BRANCH_IN_DECLARED_ACTION_SET"
+    },
+    "S-return": {
+      "context_sha256": "9c16cd79f83cf260c9497a247987307a22e5207ec2d1affb834a74c4dd6c7c9c",
+      "empty_intersection_fibers": [],
+      "failed_policy_fibers": [],
+      "fiber_table": {
+        "0": {
+          "common": [
+            "continue"
+          ],
+          "rows": [
+            "0000",
+            "0001",
+            "1000",
+            "1001"
+          ]
+        },
+        "1": {
+          "common": [
+            "return"
+          ],
+          "rows": [
+            "0100",
+            "0101",
+            "0010",
+            "0011",
+            "1110",
+            "1111"
+          ]
+        }
+      },
+      "policy": {
+        "0": "continue",
+        "1": "return"
+      },
+      "rows_sha256": "66ec99ae5c61299da540e0817ecca47868a8d9c9da7129a828eaa794936c8f7b",
+      "scope": "conditional-frozen-source",
+      "singleton_impossible_rows": [],
+      "status": "PROVED_CONDITIONAL_SOURCE_CLASSIFIER"
+    },
+    "S-return-plus-clear-coarse": {
+      "context_sha256": "255ba1b95a82a7b46db23b320bca2d7cfd347227595d8d46edee9c924ba0f1f3",
+      "empty_intersection_fibers": [
+        "1"
+      ],
+      "failed_policy_fibers": [
+        "1"
+      ],
+      "fiber_table": {
+        "0": {
+          "common": [
+            "continue-keep"
+          ],
+          "rows": [
+            "0000",
+            "0001",
+            "1000",
+            "1001"
+          ]
+        },
+        "1": {
+          "common": [],
+          "rows": [
+            "0100",
+            "0101",
+            "0010",
+            "0011",
+            "1110",
+            "1111"
+          ]
+        }
+      },
+      "policy": {
+        "0": "continue-keep",
+        "1": "return-clear"
+      },
+      "rows_sha256": "172c8f3f8f8a45404556d8f498287eb807aace994634636a7da26204a0977f8a",
+      "scope": "conditional-frozen-source",
+      "singleton_impossible_rows": [],
+      "status": "OBSERVATION_INSUFFICIENT_IN_DECLARED_MODEL"
+    },
+    "S-return-plus-clear-fine": {
+      "context_sha256": "36c061147051bbc2aaa092c23fdfb6af04a63b29320f5b1bceccee2c1094d947",
+      "empty_intersection_fibers": [],
+      "failed_policy_fibers": [],
+      "fiber_table": {
+        "0,0": {
+          "common": [
+            "continue-keep"
+          ],
+          "rows": [
+            "0000",
+            "0001",
+            "1000",
+            "1001"
+          ]
+        },
+        "1,0": {
+          "common": [
+            "return-keep"
+          ],
+          "rows": [
+            "0100",
+            "0010",
+            "0011",
+            "1110"
+          ]
+        },
+        "1,1": {
+          "common": [
+            "return-clear"
+          ],
+          "rows": [
+            "0101",
+            "1111"
+          ]
+        }
+      },
+      "policy": {
+        "0,0": "continue-keep",
+        "1,0": "return-keep",
+        "1,1": "return-clear"
+      },
+      "rows_sha256": "172c8f3f8f8a45404556d8f498287eb807aace994634636a7da26204a0977f8a",
+      "scope": "conditional-frozen-source",
+      "singleton_impossible_rows": [],
+      "status": "PROVED_CONDITIONAL_SOURCE_CLASSIFIER"
+    }
+  },
+  "source_bindings": {
+    "Paint": "6f740969ae0c6188e6845a9d62995f7890981669",
+    "Storybook": "9e3353d39418f1577248dfe74d986099ebd4e16f"
+  }
+}

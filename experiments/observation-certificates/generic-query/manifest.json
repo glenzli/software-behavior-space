@@ -1,0 +1,1891 @@
+{
+  "queries": [
+    {
+      "id": "paint-preserve-and-serve",
+      "query": {
+        "actions": [
+          "apply-old",
+          "abort"
+        ],
+        "costs": {
+          "currentWord": 6,
+          "earlyRefSame": 1,
+          "foreignCommitted": 1,
+          "hasA": 1,
+          "hasB": 1,
+          "lateRefSame": 1,
+          "layerCount": 2,
+          "memberMask": 4,
+          "metadataBit": 1,
+          "previewCommitted": 1
+        },
+        "expected_cut": "after-preview-and-callbacks-before-requested-application",
+        "expected_scope": "declared finite ordinary unique-ID words; not production coverage",
+        "id": "paint-preserve-and-serve",
+        "initial_observations": [
+          "earlyRefSame"
+        ],
+        "relation_id": "paint",
+        "require_nonempty": true,
+        "requirement": [
+          "if",
+          [
+            "get",
+            "compatible"
+          ],
+          [
+            "and",
+            [
+              "eq",
+              [
+                "get",
+                "o.terminal"
+              ],
+              [
+                "lit",
+                "symbol",
+                "normal"
+              ]
+            ],
+            [
+              "eq",
+              [
+                "get",
+                "o.postWord"
+              ],
+              [
+                "get",
+                "freshWord"
+              ]
+            ],
+            [
+              "contains",
+              [
+                "get",
+                "o.events"
+              ],
+              [
+                "lit",
+                "symbol",
+                "requested_commit"
+              ]
+            ]
+          ],
+          [
+            "and",
+            [
+              "eq",
+              [
+                "get",
+                "o.terminal"
+              ],
+              [
+                "lit",
+                "symbol",
+                "rejected"
+              ]
+            ],
+            [
+              "eq",
+              [
+                "get",
+                "o.postWord"
+              ],
+              [
+                "get",
+                "currentWord"
+              ]
+            ],
+            [
+              "not",
+              [
+                "contains",
+                [
+                  "get",
+                  "o.events"
+                ],
+                [
+                  "lit",
+                  "symbol",
+                  "requested_commit"
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "relation": "paint"
+    },
+    {
+      "id": "paint-preserve-and-serve-raw",
+      "query": {
+        "actions": [
+          "apply-old",
+          "abort"
+        ],
+        "costs": {
+          "earlyRefSame": 1,
+          "foreignCommitted": 1,
+          "hasA": 1,
+          "hasB": 1,
+          "lateRefSame": 1,
+          "layerCount": 2,
+          "metadataBit": 1,
+          "previewCommitted": 1
+        },
+        "expected_cut": "after-preview-and-callbacks-before-requested-application",
+        "expected_scope": "declared finite ordinary unique-ID words; not production coverage",
+        "id": "paint-preserve-and-serve-raw",
+        "initial_observations": [
+          "earlyRefSame"
+        ],
+        "relation_id": "paint",
+        "require_nonempty": true,
+        "requirement": [
+          "if",
+          [
+            "get",
+            "compatible"
+          ],
+          [
+            "and",
+            [
+              "eq",
+              [
+                "get",
+                "o.terminal"
+              ],
+              [
+                "lit",
+                "symbol",
+                "normal"
+              ]
+            ],
+            [
+              "eq",
+              [
+                "get",
+                "o.postWord"
+              ],
+              [
+                "get",
+                "freshWord"
+              ]
+            ],
+            [
+              "contains",
+              [
+                "get",
+                "o.events"
+              ],
+              [
+                "lit",
+                "symbol",
+                "requested_commit"
+              ]
+            ]
+          ],
+          [
+            "and",
+            [
+              "eq",
+              [
+                "get",
+                "o.terminal"
+              ],
+              [
+                "lit",
+                "symbol",
+                "rejected"
+              ]
+            ],
+            [
+              "eq",
+              [
+                "get",
+                "o.postWord"
+              ],
+              [
+                "get",
+                "currentWord"
+              ]
+            ],
+            [
+              "not",
+              [
+                "contains",
+                [
+                  "get",
+                  "o.events"
+                ],
+                [
+                  "lit",
+                  "symbol",
+                  "requested_commit"
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "relation": "paint"
+    },
+    {
+      "id": "paint-atomic-error",
+      "query": {
+        "actions": [
+          "apply-old",
+          "abort"
+        ],
+        "costs": {
+          "currentWord": 6,
+          "earlyRefSame": 1,
+          "foreignCommitted": 1,
+          "hasA": 1,
+          "hasB": 1,
+          "lateRefSame": 1,
+          "layerCount": 2,
+          "memberMask": 4,
+          "metadataBit": 1,
+          "previewCommitted": 1
+        },
+        "expected_cut": "after-preview-and-callbacks-before-requested-application",
+        "expected_scope": "declared finite ordinary unique-ID words; not production coverage",
+        "id": "paint-atomic-error",
+        "initial_observations": [
+          "earlyRefSame"
+        ],
+        "relation_id": "paint",
+        "require_nonempty": true,
+        "requirement": [
+          "and",
+          [
+            "if",
+            [
+              "get",
+              "compatible"
+            ],
+            [
+              "and",
+              [
+                "eq",
+                [
+                  "get",
+                  "o.terminal"
+                ],
+                [
+                  "lit",
+                  "symbol",
+                  "normal"
+                ]
+              ],
+              [
+                "eq",
+                [
+                  "get",
+                  "o.postWord"
+                ],
+                [
+                  "get",
+                  "freshWord"
+                ]
+              ],
+              [
+                "contains",
+                [
+                  "get",
+                  "o.events"
+                ],
+                [
+                  "lit",
+                  "symbol",
+                  "requested_commit"
+                ]
+              ]
+            ],
+            [
+              "and",
+              [
+                "eq",
+                [
+                  "get",
+                  "o.terminal"
+                ],
+                [
+                  "lit",
+                  "symbol",
+                  "rejected"
+                ]
+              ],
+              [
+                "eq",
+                [
+                  "get",
+                  "o.postWord"
+                ],
+                [
+                  "get",
+                  "currentWord"
+                ]
+              ],
+              [
+                "not",
+                [
+                  "contains",
+                  [
+                    "get",
+                    "o.events"
+                  ],
+                  [
+                    "lit",
+                    "symbol",
+                    "requested_commit"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "if",
+            [
+              "eq",
+              [
+                "get",
+                "o.terminal"
+              ],
+              [
+                "lit",
+                "symbol",
+                "rejected"
+              ]
+            ],
+            [
+              "not",
+              [
+                "contains",
+                [
+                  "get",
+                  "o.events"
+                ],
+                [
+                  "lit",
+                  "symbol",
+                  "preview_commit"
+                ]
+              ]
+            ],
+            [
+              "lit",
+              "bool",
+              true
+            ]
+          ]
+        ]
+      },
+      "relation": "paint"
+    },
+    {
+      "id": "storybook-return-raw",
+      "query": {
+        "actions": [
+          "continue-keep",
+          "return-keep"
+        ],
+        "costs": {
+          "eqES": 1,
+          "eqNE": 1,
+          "eqNS": 1,
+          "initialKindRaw": 1,
+          "localEqS": 1,
+          "metadataBit": 1
+        },
+        "expected_cut": "before-nativeState-guard-with-normal-ack-and-falsy-deferred",
+        "expected_scope": "conditional frozen normal no-deferred continuation equality types; not production coverage",
+        "id": "storybook-return-raw",
+        "initial_observations": [
+          "eqNE"
+        ],
+        "relation_id": "storybook",
+        "require_nonempty": true,
+        "requirement": [
+          "eq",
+          [
+            "get",
+            "o.returned"
+          ],
+          [
+            "get",
+            "o.predictionReturn"
+          ]
+        ]
+      },
+      "relation": "storybook"
+    },
+    {
+      "id": "storybook-return-derived",
+      "query": {
+        "actions": [
+          "continue-keep",
+          "return-keep"
+        ],
+        "costs": {
+          "clearGuard": 1,
+          "eitherIdentity": 1,
+          "eqES": 1,
+          "eqNE": 1,
+          "eqNS": 1,
+          "initialKindRaw": 1,
+          "localEqS": 1,
+          "metadataBit": 1
+        },
+        "expected_cut": "before-nativeState-guard-with-normal-ack-and-falsy-deferred",
+        "expected_scope": "conditional frozen normal no-deferred continuation equality types; not production coverage",
+        "id": "storybook-return-derived",
+        "initial_observations": [
+          "eqNE"
+        ],
+        "relation_id": "storybook",
+        "require_nonempty": true,
+        "requirement": [
+          "eq",
+          [
+            "get",
+            "o.returned"
+          ],
+          [
+            "get",
+            "o.predictionReturn"
+          ]
+        ]
+      },
+      "relation": "storybook"
+    },
+    {
+      "id": "storybook-joint-raw",
+      "query": {
+        "actions": [
+          "continue-keep",
+          "continue-clear",
+          "return-keep",
+          "return-clear"
+        ],
+        "costs": {
+          "eqES": 1,
+          "eqNE": 1,
+          "eqNS": 1,
+          "initialKindRaw": 1,
+          "localEqS": 1,
+          "metadataBit": 1
+        },
+        "expected_cut": "before-nativeState-guard-with-normal-ack-and-falsy-deferred",
+        "expected_scope": "conditional frozen normal no-deferred continuation equality types; not production coverage",
+        "id": "storybook-joint-raw",
+        "initial_observations": [
+          "eqNE"
+        ],
+        "relation_id": "storybook",
+        "require_nonempty": true,
+        "requirement": [
+          "and",
+          [
+            "eq",
+            [
+              "get",
+              "o.returned"
+            ],
+            [
+              "get",
+              "o.predictionReturn"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.clearedAssignment"
+            ],
+            [
+              "get",
+              "o.predictionClear"
+            ]
+          ]
+        ]
+      },
+      "relation": "storybook"
+    },
+    {
+      "id": "storybook-joint-derived",
+      "query": {
+        "actions": [
+          "continue-keep",
+          "continue-clear",
+          "return-keep",
+          "return-clear"
+        ],
+        "costs": {
+          "clearGuard": 1,
+          "eitherIdentity": 1,
+          "eqES": 1,
+          "eqNE": 1,
+          "eqNS": 1,
+          "initialKindRaw": 1,
+          "localEqS": 1,
+          "metadataBit": 1
+        },
+        "expected_cut": "before-nativeState-guard-with-normal-ack-and-falsy-deferred",
+        "expected_scope": "conditional frozen normal no-deferred continuation equality types; not production coverage",
+        "id": "storybook-joint-derived",
+        "initial_observations": [
+          "eitherIdentity"
+        ],
+        "relation_id": "storybook",
+        "require_nonempty": true,
+        "requirement": [
+          "and",
+          [
+            "eq",
+            [
+              "get",
+              "o.returned"
+            ],
+            [
+              "get",
+              "o.predictionReturn"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.clearedAssignment"
+            ],
+            [
+              "get",
+              "o.predictionClear"
+            ]
+          ]
+        ]
+      },
+      "relation": "storybook"
+    },
+    {
+      "id": "rust-record-policy",
+      "query": {
+        "actions": [
+          "validate"
+        ],
+        "costs": {
+          "amount_percent": 8,
+          "bypassed": 1,
+          "enabled": 1,
+          "model": 1,
+          "present": 1,
+          "requestedPresent": 1
+        },
+        "expected_cut": "owned-record-return",
+        "expected_scope": "archived isolated Rust owned-record structural domain only; no production or serde validity",
+        "id": "rust-record-policy",
+        "initial_observations": [
+          "requestedPresent"
+        ],
+        "relation_id": "rust",
+        "require_nonempty": true,
+        "requirement": [
+          "and",
+          [
+            "eq",
+            [
+              "get",
+              "o.present"
+            ],
+            [
+              "get",
+              "requestedPresent"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.bypassed"
+            ],
+            [
+              "if",
+              [
+                "get",
+                "requestedPresent"
+              ],
+              [
+                "get",
+                "bypassed"
+              ],
+              [
+                "lit",
+                "bool",
+                false
+              ]
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.model"
+            ],
+            [
+              "get",
+              "model"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.amount_percent"
+            ],
+            [
+              "get",
+              "amount_percent"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.events"
+            ],
+            [
+              "lit",
+              "eventset",
+              []
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.enabled"
+            ],
+            [
+              "if",
+              [
+                "get",
+                "requestedPresent"
+              ],
+              [
+                "get",
+                "enabled"
+              ],
+              [
+                "lit",
+                "bool",
+                false
+              ]
+            ]
+          ]
+        ]
+      },
+      "relation": "rust"
+    },
+    {
+      "id": "rust-return-classifier",
+      "query": {
+        "actions": [
+          "predict-000",
+          "predict-001",
+          "predict-010",
+          "predict-011",
+          "predict-100",
+          "predict-101",
+          "predict-110",
+          "predict-111"
+        ],
+        "costs": {
+          "amount_percent": 8,
+          "bypassed": 1,
+          "enabled": 1,
+          "model": 1,
+          "present": 1,
+          "requestedPresent": 1
+        },
+        "expected_cut": "owned-record-return",
+        "expected_scope": "archived isolated Rust owned-record structural domain only; no production or serde validity",
+        "id": "rust-return-classifier",
+        "initial_observations": [
+          "requestedPresent"
+        ],
+        "relation_id": "rust",
+        "require_nonempty": true,
+        "requirement": [
+          "and",
+          [
+            "eq",
+            [
+              "get",
+              "o.present"
+            ],
+            [
+              "get",
+              "o.predPresent"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.bypassed"
+            ],
+            [
+              "get",
+              "o.predBypassed"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.enabled"
+            ],
+            [
+              "get",
+              "o.predEnabled"
+            ]
+          ]
+        ]
+      },
+      "relation": "rust"
+    },
+    {
+      "id": "rust-changed-contract",
+      "query": {
+        "actions": [
+          "validate"
+        ],
+        "costs": {
+          "amount_percent": 8,
+          "bypassed": 1,
+          "enabled": 1,
+          "model": 1,
+          "present": 1,
+          "requestedPresent": 1
+        },
+        "expected_cut": "owned-record-return",
+        "expected_scope": "archived isolated Rust owned-record structural domain only; no production or serde validity",
+        "id": "rust-changed-contract",
+        "initial_observations": [
+          "requestedPresent"
+        ],
+        "relation_id": "rust",
+        "require_nonempty": true,
+        "requirement": [
+          "and",
+          [
+            "eq",
+            [
+              "get",
+              "o.present"
+            ],
+            [
+              "get",
+              "requestedPresent"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.bypassed"
+            ],
+            [
+              "if",
+              [
+                "get",
+                "requestedPresent"
+              ],
+              [
+                "get",
+                "bypassed"
+              ],
+              [
+                "lit",
+                "bool",
+                false
+              ]
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.model"
+            ],
+            [
+              "get",
+              "model"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.amount_percent"
+            ],
+            [
+              "get",
+              "amount_percent"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.events"
+            ],
+            [
+              "lit",
+              "eventset",
+              []
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              "o.enabled"
+            ],
+            [
+              "get",
+              "enabled"
+            ]
+          ]
+        ]
+      },
+      "relation": "rust"
+    },
+    {
+      "id": "supplied-pairs-minimum",
+      "query": {
+        "actions": [
+          "zero",
+          "one"
+        ],
+        "costs": {
+          "a00": 1,
+          "a01": 1,
+          "a02": 1,
+          "a03": 1,
+          "a04": 1,
+          "a05": 1,
+          "a06": 1,
+          "a07": 1,
+          "a08": 1,
+          "a09": 1,
+          "a10": 1,
+          "a11": 1,
+          "b00": 3,
+          "b01": 3,
+          "b02": 3,
+          "b03": 3,
+          "b04": 3,
+          "b05": 3,
+          "b06": 3,
+          "b07": 3,
+          "b08": 3,
+          "b09": 3,
+          "b10": 3,
+          "b11": 3
+        },
+        "expected_cut": "prediction",
+        "expected_scope": "supplied finite model only",
+        "id": "supplied-pairs-minimum",
+        "initial_observations": [],
+        "relation_id": "supplied-pairs",
+        "require_nonempty": true,
+        "requirement": [
+          "eq",
+          [
+            "get",
+            "desired"
+          ],
+          [
+            "get",
+            "o.pred"
+          ]
+        ]
+      },
+      "relation": "supplied-pairs"
+    },
+    {
+      "id": "partial-unknown",
+      "query": {
+        "actions": [
+          "zero",
+          "one"
+        ],
+        "costs": {
+          "a00": 1,
+          "a01": 1,
+          "a02": 1,
+          "a03": 1,
+          "a04": 1,
+          "a05": 1,
+          "a06": 1,
+          "a07": 1,
+          "a08": 1,
+          "a09": 1,
+          "a10": 1,
+          "a11": 1,
+          "b00": 3,
+          "b01": 3,
+          "b02": 3,
+          "b03": 3,
+          "b04": 3,
+          "b05": 3,
+          "b06": 3,
+          "b07": 3,
+          "b08": 3,
+          "b09": 3,
+          "b10": 3,
+          "b11": 3
+        },
+        "expected_cut": "prediction",
+        "expected_scope": "supplied finite model only",
+        "id": "partial-unknown",
+        "initial_observations": [],
+        "relation_id": "supplied-partial",
+        "require_nonempty": true,
+        "requirement": [
+          "eq",
+          [
+            "get",
+            "desired"
+          ],
+          [
+            "get",
+            "o.pred"
+          ]
+        ]
+      },
+      "relation": "supplied-partial"
+    },
+    {
+      "id": "missing-adapter-unknown",
+      "query": {
+        "actions": [
+          "zero",
+          "one"
+        ],
+        "costs": {
+          "a00": 1,
+          "a01": 1,
+          "a02": 1,
+          "a03": 1,
+          "a04": 1,
+          "a05": 1,
+          "a06": 1,
+          "a07": 1,
+          "a08": 1,
+          "a09": 1,
+          "a10": 1,
+          "a11": 1,
+          "b00": 3,
+          "b01": 3,
+          "b02": 3,
+          "b03": 3,
+          "b04": 3,
+          "b05": 3,
+          "b06": 3,
+          "b07": 3,
+          "b08": 3,
+          "b09": 3,
+          "b10": 3,
+          "b11": 3
+        },
+        "expected_cut": "prediction",
+        "expected_scope": "supplied finite model only",
+        "id": "missing-adapter-unknown",
+        "initial_observations": [],
+        "relation_id": "unregistered",
+        "require_nonempty": true,
+        "requirement": [
+          "eq",
+          [
+            "get",
+            "desired"
+          ],
+          [
+            "get",
+            "o.pred"
+          ]
+        ]
+      },
+      "relation": "missing-adapter"
+    }
+  ],
+  "relation_catalog": {
+    "missing-adapter": {
+      "kind": "registered",
+      "name": "unregistered"
+    },
+    "paint": {
+      "kind": "registered",
+      "name": "paint"
+    },
+    "rust": {
+      "kind": "registered",
+      "name": "rust"
+    },
+    "storybook": {
+      "kind": "registered",
+      "name": "storybook"
+    },
+    "supplied-pairs": {
+      "kind": "supplied",
+      "relation": {
+        "actions": [
+          "zero",
+          "one"
+        ],
+        "input_types": {
+          "a00": {
+            "kind": "bool"
+          },
+          "a01": {
+            "kind": "bool"
+          },
+          "a02": {
+            "kind": "bool"
+          },
+          "a03": {
+            "kind": "bool"
+          },
+          "a04": {
+            "kind": "bool"
+          },
+          "a05": {
+            "kind": "bool"
+          },
+          "a06": {
+            "kind": "bool"
+          },
+          "a07": {
+            "kind": "bool"
+          },
+          "a08": {
+            "kind": "bool"
+          },
+          "a09": {
+            "kind": "bool"
+          },
+          "a10": {
+            "kind": "bool"
+          },
+          "a11": {
+            "kind": "bool"
+          },
+          "b00": {
+            "kind": "bool"
+          },
+          "b01": {
+            "kind": "bool"
+          },
+          "b02": {
+            "kind": "bool"
+          },
+          "b03": {
+            "kind": "bool"
+          },
+          "b04": {
+            "kind": "bool"
+          },
+          "b05": {
+            "kind": "bool"
+          },
+          "b06": {
+            "kind": "bool"
+          },
+          "b07": {
+            "kind": "bool"
+          },
+          "b08": {
+            "kind": "bool"
+          },
+          "b09": {
+            "kind": "bool"
+          },
+          "b10": {
+            "kind": "bool"
+          },
+          "b11": {
+            "kind": "bool"
+          },
+          "desired": {
+            "kind": "bool"
+          }
+        },
+        "meta": {
+          "coverage": "exact-on-declared-domain",
+          "cut": "prediction",
+          "id": "supplied-pairs",
+          "origin": "supplied-finite-model",
+          "provenance": {},
+          "scope": "supplied finite model only"
+        },
+        "outcome_types": {
+          "pred": {
+            "kind": "bool"
+          }
+        },
+        "rows": [
+          {
+            "evidence": null,
+            "id": "row00",
+            "input": {
+              "a00": false,
+              "a01": false,
+              "a02": false,
+              "a03": false,
+              "a04": false,
+              "a05": false,
+              "a06": false,
+              "a07": false,
+              "a08": false,
+              "a09": false,
+              "a10": false,
+              "a11": false,
+              "b00": false,
+              "b01": false,
+              "b02": false,
+              "b03": false,
+              "b04": false,
+              "b05": false,
+              "b06": false,
+              "b07": false,
+              "b08": false,
+              "b09": false,
+              "b10": false,
+              "b11": false,
+              "desired": false
+            },
+            "suffixes": {
+              "one": [
+                {
+                  "pred": true
+                }
+              ],
+              "zero": [
+                {
+                  "pred": false
+                }
+              ]
+            }
+          },
+          {
+            "evidence": null,
+            "id": "row01",
+            "input": {
+              "a00": true,
+              "a01": false,
+              "a02": false,
+              "a03": false,
+              "a04": false,
+              "a05": false,
+              "a06": false,
+              "a07": false,
+              "a08": false,
+              "a09": false,
+              "a10": false,
+              "a11": false,
+              "b00": true,
+              "b01": false,
+              "b02": false,
+              "b03": false,
+              "b04": false,
+              "b05": false,
+              "b06": false,
+              "b07": false,
+              "b08": false,
+              "b09": false,
+              "b10": false,
+              "b11": false,
+              "desired": true
+            },
+            "suffixes": {
+              "one": [
+                {
+                  "pred": true
+                }
+              ],
+              "zero": [
+                {
+                  "pred": false
+                }
+              ]
+            }
+          },
+          {
+            "evidence": null,
+            "id": "row02",
+            "input": {
+              "a00": false,
+              "a01": true,
+              "a02": false,
+              "a03": false,
+              "a04": false,
+              "a05": false,
+              "a06": false,
+              "a07": false,
+              "a08": false,
+              "a09": false,
+              "a10": false,
+              "a11": false,
+              "b00": false,
+              "b01": true,
+              "b02": false,
+              "b03": false,
+              "b04": false,
+              "b05": false,
+              "b06": false,
+              "b07": false,
+              "b08": false,
+              "b09": false,
+              "b10": false,
+              "b11": false,
+              "desired": true
+            },
+            "suffixes": {
+              "one": [
+                {
+                  "pred": true
+                }
+              ],
+              "zero": [
+                {
+                  "pred": false
+                }
+              ]
+            }
+          },
+          {
+            "evidence": null,
+            "id": "row03",
+            "input": {
+              "a00": false,
+              "a01": false,
+              "a02": true,
+              "a03": false,
+              "a04": false,
+              "a05": false,
+              "a06": false,
+              "a07": false,
+              "a08": false,
+              "a09": false,
+              "a10": false,
+              "a11": false,
+              "b00": false,
+              "b01": false,
+              "b02": true,
+              "b03": false,
+              "b04": false,
+              "b05": false,
+              "b06": false,
+              "b07": false,
+              "b08": false,
+              "b09": false,
+              "b10": false,
+              "b11": false,
+              "desired": true
+            },
+            "suffixes": {
+              "one": [
+                {
+                  "pred": true
+                }
+              ],
+              "zero": [
+                {
+                  "pred": false
+                }
+              ]
+            }
+          },
+          {
+            "evidence": null,
+            "id": "row04",
+            "input": {
+              "a00": false,
+              "a01": false,
+              "a02": false,
+              "a03": true,
+              "a04": false,
+              "a05": false,
+              "a06": false,
+              "a07": false,
+              "a08": false,
+              "a09": false,
+              "a10": false,
+              "a11": false,
+              "b00": false,
+              "b01": false,
+              "b02": false,
+              "b03": true,
+              "b04": false,
+              "b05": false,
+              "b06": false,
+              "b07": false,
+              "b08": false,
+              "b09": false,
+              "b10": false,
+              "b11": false,
+              "desired": true
+            },
+            "suffixes": {
+              "one": [
+                {
+                  "pred": true
+                }
+              ],
+              "zero": [
+                {
+                  "pred": false
+                }
+              ]
+            }
+          },
+          {
+            "evidence": null,
+            "id": "row05",
+            "input": {
+              "a00": false,
+              "a01": false,
+              "a02": false,
+              "a03": false,
+              "a04": true,
+              "a05": false,
+              "a06": false,
+              "a07": false,
+              "a08": false,
+              "a09": false,
+              "a10": false,
+              "a11": false,
+              "b00": false,
+              "b01": false,
+              "b02": false,
+              "b03": false,
+              "b04": true,
+              "b05": false,
+              "b06": false,
+              "b07": false,
+              "b08": false,
+              "b09": false,
+              "b10": false,
+              "b11": false,
+              "desired": true
+            },
+            "suffixes": {
+              "one": [
+                {
+                  "pred": true
+                }
+              ],
+              "zero": [
+                {
+                  "pred": false
+                }
+              ]
+            }
+          },
+          {
+            "evidence": null,
+            "id": "row06",
+            "input": {
+              "a00": false,
+              "a01": false,
+              "a02": false,
+              "a03": false,
+              "a04": false,
+              "a05": true,
+              "a06": false,
+              "a07": false,
+              "a08": false,
+              "a09": false,
+              "a10": false,
+              "a11": false,
+              "b00": false,
+              "b01": false,
+              "b02": false,
+              "b03": false,
+              "b04": false,
+              "b05": true,
+              "b06": false,
+              "b07": false,
+              "b08": false,
+              "b09": false,
+              "b10": false,
+              "b11": false,
+              "desired": true
+            },
+            "suffixes": {
+              "one": [
+                {
+                  "pred": true
+                }
+              ],
+              "zero": [
+                {
+                  "pred": false
+                }
+              ]
+            }
+          },
+          {
+            "evidence": null,
+            "id": "row07",
+            "input": {
+              "a00": false,
+              "a01": false,
+              "a02": false,
+              "a03": false,
+              "a04": false,
+              "a05": false,
+              "a06": true,
+              "a07": false,
+              "a08": false,
+              "a09": false,
+              "a10": false,
+              "a11": false,
+              "b00": false,
+              "b01": false,
+              "b02": false,
+              "b03": false,
+              "b04": false,
+              "b05": false,
+              "b06": true,
+              "b07": false,
+              "b08": false,
+              "b09": false,
+              "b10": false,
+              "b11": false,
+              "desired": true
+            },
+            "suffixes": {
+              "one": [
+                {
+                  "pred": true
+                }
+              ],
+              "zero": [
+                {
+                  "pred": false
+                }
+              ]
+            }
+          },
+          {
+            "evidence": null,
+            "id": "row08",
+            "input": {
+              "a00": false,
+              "a01": false,
+              "a02": false,
+              "a03": false,
+              "a04": false,
+              "a05": false,
+              "a06": false,
+              "a07": true,
+              "a08": false,
+              "a09": false,
+              "a10": false,
+              "a11": false,
+              "b00": false,
+              "b01": false,
+              "b02": false,
+              "b03": false,
+              "b04": false,
+              "b05": false,
+              "b06": false,
+              "b07": true,
+              "b08": false,
+              "b09": false,
+              "b10": false,
+              "b11": false,
+              "desired": true
+            },
+            "suffixes": {
+              "one": [
+                {
+                  "pred": true
+                }
+              ],
+              "zero": [
+                {
+                  "pred": false
+                }
+              ]
+            }
+          },
+          {
+            "evidence": null,
+            "id": "row09",
+            "input": {
+              "a00": false,
+              "a01": false,
+              "a02": false,
+              "a03": false,
+              "a04": false,
+              "a05": false,
+              "a06": false,
+              "a07": false,
+              "a08": true,
+              "a09": false,
+              "a10": false,
+              "a11": false,
+              "b00": false,
+              "b01": false,
+              "b02": false,
+              "b03": false,
+              "b04": false,
+              "b05": false,
+              "b06": false,
+              "b07": false,
+              "b08": true,
+              "b09": false,
+              "b10": false,
+              "b11": false,
+              "desired": true
+            },
+            "suffixes": {
+              "one": [
+                {
+                  "pred": true
+                }
+              ],
+              "zero": [
+                {
+                  "pred": false
+                }
+              ]
+            }
+          },
+          {
+            "evidence": null,
+            "id": "row10",
+            "input": {
+              "a00": false,
+              "a01": false,
+              "a02": false,
+              "a03": false,
+              "a04": false,
+              "a05": false,
+              "a06": false,
+              "a07": false,
+              "a08": false,
+              "a09": true,
+              "a10": false,
+              "a11": false,
+              "b00": false,
+              "b01": false,
+              "b02": false,
+              "b03": false,
+              "b04": false,
+              "b05": false,
+              "b06": false,
+              "b07": false,
+              "b08": false,
+              "b09": true,
+              "b10": false,
+              "b11": false,
+              "desired": true
+            },
+            "suffixes": {
+              "one": [
+                {
+                  "pred": true
+                }
+              ],
+              "zero": [
+                {
+                  "pred": false
+                }
+              ]
+            }
+          },
+          {
+            "evidence": null,
+            "id": "row11",
+            "input": {
+              "a00": false,
+              "a01": false,
+              "a02": false,
+              "a03": false,
+              "a04": false,
+              "a05": false,
+              "a06": false,
+              "a07": false,
+              "a08": false,
+              "a09": false,
+              "a10": true,
+              "a11": false,
+              "b00": false,
+              "b01": false,
+              "b02": false,
+              "b03": false,
+              "b04": false,
+              "b05": false,
+              "b06": false,
+              "b07": false,
+              "b08": false,
+              "b09": false,
+              "b10": true,
+              "b11": false,
+              "desired": true
+            },
+            "suffixes": {
+              "one": [
+                {
+                  "pred": true
+                }
+              ],
+              "zero": [
+                {
+                  "pred": false
+                }
+              ]
+            }
+          },
+          {
+            "evidence": null,
+            "id": "row12",
+            "input": {
+              "a00": false,
+              "a01": false,
+              "a02": false,
+              "a03": false,
+              "a04": false,
+              "a05": false,
+              "a06": false,
+              "a07": false,
+              "a08": false,
+              "a09": false,
+              "a10": false,
+              "a11": true,
+              "b00": false,
+              "b01": false,
+              "b02": false,
+              "b03": false,
+              "b04": false,
+              "b05": false,
+              "b06": false,
+              "b07": false,
+              "b08": false,
+              "b09": false,
+              "b10": false,
+              "b11": true,
+              "desired": true
+            },
+            "suffixes": {
+              "one": [
+                {
+                  "pred": true
+                }
+              ],
+              "zero": [
+                {
+                  "pred": false
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "supplied-partial": {
+      "kind": "supplied",
+      "relation": {
+        "actions": [
+          "zero",
+          "one"
+        ],
+        "input_types": {
+          "a00": {
+            "kind": "bool"
+          },
+          "a01": {
+            "kind": "bool"
+          },
+          "a02": {
+            "kind": "bool"
+          },
+          "a03": {
+            "kind": "bool"
+          },
+          "a04": {
+            "kind": "bool"
+          },
+          "a05": {
+            "kind": "bool"
+          },
+          "a06": {
+            "kind": "bool"
+          },
+          "a07": {
+            "kind": "bool"
+          },
+          "a08": {
+            "kind": "bool"
+          },
+          "a09": {
+            "kind": "bool"
+          },
+          "a10": {
+            "kind": "bool"
+          },
+          "a11": {
+            "kind": "bool"
+          },
+          "b00": {
+            "kind": "bool"
+          },
+          "b01": {
+            "kind": "bool"
+          },
+          "b02": {
+            "kind": "bool"
+          },
+          "b03": {
+            "kind": "bool"
+          },
+          "b04": {
+            "kind": "bool"
+          },
+          "b05": {
+            "kind": "bool"
+          },
+          "b06": {
+            "kind": "bool"
+          },
+          "b07": {
+            "kind": "bool"
+          },
+          "b08": {
+            "kind": "bool"
+          },
+          "b09": {
+            "kind": "bool"
+          },
+          "b10": {
+            "kind": "bool"
+          },
+          "b11": {
+            "kind": "bool"
+          },
+          "desired": {
+            "kind": "bool"
+          }
+        },
+        "meta": {
+          "coverage": "partial",
+          "cut": "prediction",
+          "id": "supplied-partial",
+          "origin": "supplied-finite-model",
+          "provenance": {},
+          "scope": "supplied finite model only"
+        },
+        "outcome_types": {
+          "pred": {
+            "kind": "bool"
+          }
+        },
+        "rows": [
+          {
+            "evidence": null,
+            "id": "row00",
+            "input": {
+              "a00": false,
+              "a01": false,
+              "a02": false,
+              "a03": false,
+              "a04": false,
+              "a05": false,
+              "a06": false,
+              "a07": false,
+              "a08": false,
+              "a09": false,
+              "a10": false,
+              "a11": false,
+              "b00": false,
+              "b01": false,
+              "b02": false,
+              "b03": false,
+              "b04": false,
+              "b05": false,
+              "b06": false,
+              "b07": false,
+              "b08": false,
+              "b09": false,
+              "b10": false,
+              "b11": false,
+              "desired": false
+            },
+            "suffixes": {
+              "one": [
+                {
+                  "pred": true
+                }
+              ],
+              "zero": [
+                {
+                  "pred": false
+                }
+              ]
+            }
+          },
+          {
+            "evidence": null,
+            "id": "row01",
+            "input": {
+              "a00": true,
+              "a01": false,
+              "a02": false,
+              "a03": false,
+              "a04": false,
+              "a05": false,
+              "a06": false,
+              "a07": false,
+              "a08": false,
+              "a09": false,
+              "a10": false,
+              "a11": false,
+              "b00": true,
+              "b01": false,
+              "b02": false,
+              "b03": false,
+              "b04": false,
+              "b05": false,
+              "b06": false,
+              "b07": false,
+              "b08": false,
+              "b09": false,
+              "b10": false,
+              "b11": false,
+              "desired": true
+            },
+            "suffixes": {
+              "one": [
+                {
+                  "pred": true
+                }
+              ],
+              "zero": [
+                {
+                  "pred": false
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "schema": "sbs-generic-finite-query-v1"
+}

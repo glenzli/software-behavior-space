@@ -1,0 +1,2211 @@
+{
+  "archive_pins": {
+    "obligation-closure/check.mjs": "35469fe02941f8dda767094d34bc7b8405038b72d11635d0fe2da43501ad3026",
+    "obligation-closure/results.json": "4e3caaf2dc596f6fcea54504330e49890d669ef3aedf100bb2406fb5792c4001",
+    "paint-composition/check.mjs": "01cc8c56ba96f3ec57e09388c924c4d7a612c0faa87cb8b15aeea0c17dd19342",
+    "paint-composition/results.json": "34099ed0a4c1bffd1a894eb4d52804bb76b1e8c00cae1c92054bd8c360b92c37",
+    "stale-prefix-calculus/results.json": "aac5c69f96997a319aa7d15c072709b9ebfa21619f001c88cd00d9db6f69906f",
+    "storybook-causal/evidence.json": "63a061563e7af7ba73a1211d55dc977e4121bea4e666505c0473e946944e6d68",
+    "storybook-effect-contract/results.json": "c40d71575e8a272c0c7a39054c3e4ff16acba272a8f30c8620cb0ccf7d0213bf"
+  },
+  "cross_source_evidence": {
+    "changed_cut_excluded": "changed effect cut",
+    "paint_actual_old_apply_alignment": "paint-150",
+    "paint_scope": "controlled reentry lower for old-apply path only; abort branch hypothetical",
+    "storybook_native_durable_requirement": "UNKNOWN; no same-scope durable receipt; existing effect certificate unchanged",
+    "storybook_reference_fixture_rows": 3,
+    "storybook_request_prefix_requirement": false,
+    "storybook_request_scope": "controlled fixture"
+  },
+  "independent_source_lowering_outcomes_checked": {
+    "paint": 672,
+    "storybook": 160
+  },
+  "limits": "exact finite declared relation/projection cost only; source-bound controlled witness alignment, no general production reachability, no runtime speedup or source re-extraction claim",
+  "manifest_sha256": "c83f9bcd8ca23644b269bf95d495970be2b23e54caf44b2ca8ae26c99d40e9de",
+  "negative_tests": {
+    "already_adequate_initial": "global minimization handles revisit of adequate candidate",
+    "changed_effect_cut": "Storybook cut/premise mismatch",
+    "false_minimum_cost": "wrong cost",
+    "forged_core_distinguishers": "forged distinguishing fields",
+    "forged_projection_binding": "unknown field",
+    "forged_source_projection_semantics": "source-bound derived observation/transition mismatch",
+    "forged_source_suffix": "source-bound derived observation/transition mismatch",
+    "one_good_one_bad_suffix": "apply-old excluded despite good outcome",
+    "remove_guard_fields": "invalid policy",
+    "stale_proof_changed_requirement": "forged core witness",
+    "three_way_core": "three rows required; all pairs compatible, admitted field constant",
+    "typed_nonboolean_guard": "logical types/arity",
+    "unadmitted_observation": "unadmitted minimum projection",
+    "unknown_effect_operator": "unsupported expression op callArbitraryExternal",
+    "unproved_no_reentry": "Paint cut/premise mismatch"
+  },
+  "query_results": {
+    "paint-atomic-error": {
+      "allowed_histogram": {
+        "EMPTY": 156,
+        "abort": 156,
+        "apply-old": 24
+      },
+      "certificate": {
+        "empty_row_count": 156,
+        "full": {
+          "all_admitted_fibers": 336,
+          "all_admitted_field_cost": 19,
+          "all_admitted_field_count": 10,
+          "row_count": 336
+        },
+        "interpretation": "no action in declared dictionary satisfies requirement here; projection refinement cannot repair",
+        "minimum_observation": null,
+        "status": "ACTION_SET_INFEASIBLE_IN_DECLARED_MODEL",
+        "witness": {
+          "allowed": [],
+          "disallowed_action_witnesses": {
+            "abort": {
+              "outcome": {
+                "events": [
+                  "foreign_commit",
+                  "preview_commit"
+                ],
+                "postWord": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "terminal": "rejected"
+              },
+              "satisfies_requirement": false
+            },
+            "apply-old": {
+              "outcome": {
+                "events": [
+                  "foreign_commit",
+                  "preview_commit",
+                  "requested_commit"
+                ],
+                "postWord": [
+                  "b",
+                  "a"
+                ],
+                "terminal": "normal"
+              },
+              "satisfies_requirement": false
+            }
+          },
+          "evidence": "paint-composition/reentryAfterFreshnessCheck: old-apply lower only",
+          "id": "paint-150",
+          "values": {
+            "captureWord": [
+              "a",
+              "b"
+            ],
+            "compatible": false,
+            "currentWord": [
+              "a",
+              "b",
+              "c"
+            ],
+            "earlyRefSame": true,
+            "foreignCommitted": true,
+            "freshWord": [
+              "b",
+              "a",
+              "c"
+            ],
+            "hasA": true,
+            "hasB": true,
+            "lateRefSame": false,
+            "layerCount": 3,
+            "memberMask": [
+              "a",
+              "b",
+              "c"
+            ],
+            "metadataBit": false,
+            "oldPlan": [
+              "b",
+              "a"
+            ],
+            "prefix": [
+              "foreign_commit",
+              "preview_commit"
+            ],
+            "previewCommitted": true
+          }
+        }
+      },
+      "descriptor_sha256": "73ab7a83c194b1f9c713beefecdc32118815980608a8b5661f212f289adc3fcf",
+      "relation_sha256": "7dcd887158fe62b2979b09ae79634e249c8f0cae36732930e472ec84f3ee5e6a",
+      "scope": "declared finite ordinary unique-ID words; not production coverage",
+      "suffix_outcomes_checked": 672,
+      "typed_rows": 336
+    },
+    "paint-preserve-and-serve": {
+      "allowed_histogram": {
+        "abort": 312,
+        "apply-old": 24
+      },
+      "certificate": {
+        "all_cost_minimum_ties": [
+          [
+            "memberMask"
+          ],
+          [
+            "hasA",
+            "hasB",
+            "layerCount"
+          ]
+        ],
+        "final_policy": {
+          "[[\"a\",\"b\",\"c\"]]": "abort",
+          "[[\"a\",\"b\",\"d\"]]": "abort",
+          "[[\"a\",\"b\"]]": "apply-old",
+          "[[\"a\",\"c\",\"d\"]]": "abort",
+          "[[\"a\",\"c\"]]": "abort",
+          "[[\"a\",\"d\"]]": "abort",
+          "[[\"a\"]]": "abort",
+          "[[\"b\",\"c\",\"d\"]]": "abort",
+          "[[\"b\",\"c\"]]": "abort",
+          "[[\"b\",\"d\"]]": "abort",
+          "[[\"b\"]]": "abort",
+          "[[\"c\",\"d\"]]": "abort",
+          "[[\"c\"]]": "abort",
+          "[[\"d\"]]": "abort",
+          "[[]]": "abort"
+        },
+        "full": {
+          "all_admitted_fibers": 336,
+          "all_admitted_field_cost": 19,
+          "all_admitted_field_count": 10,
+          "row_count": 336
+        },
+        "independent_subset_candidates": 1024,
+        "minimum_cost": 4,
+        "minimum_fibers": 15,
+        "minimum_observation": [
+          "memberMask"
+        ],
+        "necessary_constraints": [
+          [
+            "currentWord",
+            "layerCount",
+            "memberMask"
+          ],
+          [
+            "currentWord",
+            "hasB",
+            "memberMask"
+          ],
+          [
+            "currentWord",
+            "hasA",
+            "memberMask"
+          ]
+        ],
+        "status": "MINIMUM_CONDITIONAL_MODEL_PROJECTION",
+        "trace": [
+          {
+            "core": [
+              {
+                "allowed": [
+                  "apply-old"
+                ],
+                "disallowed_action_witnesses": {
+                  "abort": {
+                    "outcome": {
+                      "events": [
+                        "foreign_commit",
+                        "preview_commit"
+                      ],
+                      "postWord": [
+                        "a",
+                        "b"
+                      ],
+                      "terminal": "rejected"
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": null,
+                "id": "paint-046",
+                "values": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": true,
+                  "currentWord": [
+                    "a",
+                    "b"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": true,
+                  "freshWord": [
+                    "b",
+                    "a"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "b"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [
+                    "foreign_commit",
+                    "preview_commit"
+                  ],
+                  "previewCommitted": true
+                }
+              },
+              {
+                "allowed": [
+                  "abort"
+                ],
+                "disallowed_action_witnesses": {
+                  "apply-old": {
+                    "outcome": {
+                      "events": [
+                        "foreign_commit",
+                        "preview_commit",
+                        "requested_commit"
+                      ],
+                      "postWord": [
+                        "b",
+                        "a"
+                      ],
+                      "terminal": "normal"
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "paint-composition/reentryAfterFreshnessCheck: old-apply lower only",
+                "id": "paint-150",
+                "values": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": false,
+                  "currentWord": [
+                    "a",
+                    "b",
+                    "c"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": true,
+                  "freshWord": [
+                    "b",
+                    "a",
+                    "c"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 3,
+                  "memberMask": [
+                    "a",
+                    "b",
+                    "c"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [
+                    "foreign_commit",
+                    "preview_commit"
+                  ],
+                  "previewCommitted": true
+                }
+              }
+            ],
+            "distinguishing_fields": [
+              "currentWord",
+              "layerCount",
+              "memberMask"
+            ],
+            "fiber": [
+              true
+            ],
+            "necessity": "any adequate projection must include at least one of these fields",
+            "observation": [
+              "earlyRefSame"
+            ],
+            "passed": false
+          },
+          {
+            "core": [
+              {
+                "allowed": [
+                  "apply-old"
+                ],
+                "disallowed_action_witnesses": {
+                  "abort": {
+                    "outcome": {
+                      "events": [],
+                      "postWord": [
+                        "a",
+                        "b"
+                      ],
+                      "terminal": "rejected"
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": null,
+                "id": "paint-040",
+                "values": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": true,
+                  "currentWord": [
+                    "a",
+                    "b"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": [
+                    "b",
+                    "a"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "b"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              },
+              {
+                "allowed": [
+                  "abort"
+                ],
+                "disallowed_action_witnesses": {
+                  "apply-old": {
+                    "outcome": {
+                      "events": [
+                        "requested_commit"
+                      ],
+                      "postWord": [
+                        "b",
+                        "a"
+                      ],
+                      "terminal": "normal"
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": null,
+                "id": "paint-056",
+                "values": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": false,
+                  "currentWord": [
+                    "a",
+                    "c"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": null,
+                  "hasA": true,
+                  "hasB": false,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "c"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              }
+            ],
+            "distinguishing_fields": [
+              "currentWord",
+              "hasB",
+              "memberMask"
+            ],
+            "fiber": [
+              2
+            ],
+            "necessity": "any adequate projection must include at least one of these fields",
+            "observation": [
+              "layerCount"
+            ],
+            "passed": false
+          },
+          {
+            "core": [
+              {
+                "allowed": [
+                  "apply-old"
+                ],
+                "disallowed_action_witnesses": {
+                  "abort": {
+                    "outcome": {
+                      "events": [],
+                      "postWord": [
+                        "a",
+                        "b"
+                      ],
+                      "terminal": "rejected"
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": null,
+                "id": "paint-040",
+                "values": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": true,
+                  "currentWord": [
+                    "a",
+                    "b"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": [
+                    "b",
+                    "a"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "b"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              },
+              {
+                "allowed": [
+                  "abort"
+                ],
+                "disallowed_action_witnesses": {
+                  "apply-old": {
+                    "outcome": {
+                      "events": [
+                        "requested_commit"
+                      ],
+                      "postWord": [
+                        "b",
+                        "a"
+                      ],
+                      "terminal": "normal"
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": null,
+                "id": "paint-080",
+                "values": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": false,
+                  "currentWord": [
+                    "b",
+                    "c"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": null,
+                  "hasA": false,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "b",
+                    "c"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              }
+            ],
+            "distinguishing_fields": [
+              "currentWord",
+              "hasA",
+              "memberMask"
+            ],
+            "fiber": [
+              true,
+              2
+            ],
+            "necessity": "any adequate projection must include at least one of these fields",
+            "observation": [
+              "hasB",
+              "layerCount"
+            ],
+            "passed": false
+          },
+          {
+            "fiber_count": 15,
+            "observation": [
+              "memberMask"
+            ],
+            "passed": true,
+            "policy": {
+              "[[\"a\",\"b\",\"c\"]]": "abort",
+              "[[\"a\",\"b\",\"d\"]]": "abort",
+              "[[\"a\",\"b\"]]": "apply-old",
+              "[[\"a\",\"c\",\"d\"]]": "abort",
+              "[[\"a\",\"c\"]]": "abort",
+              "[[\"a\",\"d\"]]": "abort",
+              "[[\"a\"]]": "abort",
+              "[[\"b\",\"c\",\"d\"]]": "abort",
+              "[[\"b\",\"c\"]]": "abort",
+              "[[\"b\",\"d\"]]": "abort",
+              "[[\"b\"]]": "abort",
+              "[[\"c\",\"d\"]]": "abort",
+              "[[\"c\"]]": "abort",
+              "[[\"d\"]]": "abort",
+              "[[]]": "abort"
+            }
+          }
+        ]
+      },
+      "descriptor_sha256": "0b7d11432c1b6ac0f060258d5c367101cfb4bd9a9e5d907b16a94d45ed070446",
+      "relation_sha256": "d71497bbc61ba4e70be8774e5f061f9e6a88cade297c3051e7ae97305f97f1eb",
+      "scope": "declared finite ordinary unique-ID words; not production coverage",
+      "suffix_outcomes_checked": 672,
+      "typed_rows": 336
+    },
+    "paint-preserve-and-serve-raw": {
+      "allowed_histogram": {
+        "abort": 312,
+        "apply-old": 24
+      },
+      "certificate": {
+        "all_cost_minimum_ties": [
+          [
+            "hasA",
+            "hasB",
+            "layerCount"
+          ]
+        ],
+        "final_policy": {
+          "[false,false,0]": "abort",
+          "[false,false,1]": "abort",
+          "[false,false,2]": "abort",
+          "[false,true,1]": "abort",
+          "[false,true,2]": "abort",
+          "[false,true,3]": "abort",
+          "[true,false,1]": "abort",
+          "[true,false,2]": "abort",
+          "[true,false,3]": "abort",
+          "[true,true,2]": "apply-old",
+          "[true,true,3]": "abort"
+        },
+        "full": {
+          "all_admitted_fibers": 96,
+          "all_admitted_field_cost": 9,
+          "all_admitted_field_count": 8,
+          "row_count": 336
+        },
+        "independent_subset_candidates": 256,
+        "minimum_cost": 4,
+        "minimum_fibers": 11,
+        "minimum_observation": [
+          "hasA",
+          "hasB",
+          "layerCount"
+        ],
+        "necessary_constraints": [
+          [
+            "layerCount"
+          ],
+          [
+            "hasB"
+          ],
+          [
+            "hasA"
+          ]
+        ],
+        "status": "MINIMUM_CONDITIONAL_MODEL_PROJECTION",
+        "trace": [
+          {
+            "core": [
+              {
+                "allowed": [
+                  "apply-old"
+                ],
+                "disallowed_action_witnesses": {
+                  "abort": {
+                    "outcome": {
+                      "events": [
+                        "foreign_commit",
+                        "preview_commit"
+                      ],
+                      "postWord": [
+                        "a",
+                        "b"
+                      ],
+                      "terminal": "rejected"
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": null,
+                "id": "paint-046",
+                "values": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": true,
+                  "currentWord": [
+                    "a",
+                    "b"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": true,
+                  "freshWord": [
+                    "b",
+                    "a"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "b"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [
+                    "foreign_commit",
+                    "preview_commit"
+                  ],
+                  "previewCommitted": true
+                }
+              },
+              {
+                "allowed": [
+                  "abort"
+                ],
+                "disallowed_action_witnesses": {
+                  "apply-old": {
+                    "outcome": {
+                      "events": [
+                        "foreign_commit",
+                        "preview_commit",
+                        "requested_commit"
+                      ],
+                      "postWord": [
+                        "b",
+                        "a"
+                      ],
+                      "terminal": "normal"
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "paint-composition/reentryAfterFreshnessCheck: old-apply lower only",
+                "id": "paint-150",
+                "values": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": false,
+                  "currentWord": [
+                    "a",
+                    "b",
+                    "c"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": true,
+                  "freshWord": [
+                    "b",
+                    "a",
+                    "c"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 3,
+                  "memberMask": [
+                    "a",
+                    "b",
+                    "c"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [
+                    "foreign_commit",
+                    "preview_commit"
+                  ],
+                  "previewCommitted": true
+                }
+              }
+            ],
+            "distinguishing_fields": [
+              "layerCount"
+            ],
+            "fiber": [
+              true
+            ],
+            "necessity": "any adequate projection must include at least one of these fields",
+            "observation": [
+              "earlyRefSame"
+            ],
+            "passed": false
+          },
+          {
+            "core": [
+              {
+                "allowed": [
+                  "apply-old"
+                ],
+                "disallowed_action_witnesses": {
+                  "abort": {
+                    "outcome": {
+                      "events": [],
+                      "postWord": [
+                        "a",
+                        "b"
+                      ],
+                      "terminal": "rejected"
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": null,
+                "id": "paint-040",
+                "values": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": true,
+                  "currentWord": [
+                    "a",
+                    "b"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": [
+                    "b",
+                    "a"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "b"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              },
+              {
+                "allowed": [
+                  "abort"
+                ],
+                "disallowed_action_witnesses": {
+                  "apply-old": {
+                    "outcome": {
+                      "events": [
+                        "requested_commit"
+                      ],
+                      "postWord": [
+                        "b",
+                        "a"
+                      ],
+                      "terminal": "normal"
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": null,
+                "id": "paint-056",
+                "values": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": false,
+                  "currentWord": [
+                    "a",
+                    "c"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": null,
+                  "hasA": true,
+                  "hasB": false,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "c"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              }
+            ],
+            "distinguishing_fields": [
+              "hasB"
+            ],
+            "fiber": [
+              2
+            ],
+            "necessity": "any adequate projection must include at least one of these fields",
+            "observation": [
+              "layerCount"
+            ],
+            "passed": false
+          },
+          {
+            "core": [
+              {
+                "allowed": [
+                  "apply-old"
+                ],
+                "disallowed_action_witnesses": {
+                  "abort": {
+                    "outcome": {
+                      "events": [],
+                      "postWord": [
+                        "a",
+                        "b"
+                      ],
+                      "terminal": "rejected"
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": null,
+                "id": "paint-040",
+                "values": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": true,
+                  "currentWord": [
+                    "a",
+                    "b"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": [
+                    "b",
+                    "a"
+                  ],
+                  "hasA": true,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "a",
+                    "b"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              },
+              {
+                "allowed": [
+                  "abort"
+                ],
+                "disallowed_action_witnesses": {
+                  "apply-old": {
+                    "outcome": {
+                      "events": [
+                        "requested_commit"
+                      ],
+                      "postWord": [
+                        "b",
+                        "a"
+                      ],
+                      "terminal": "normal"
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": null,
+                "id": "paint-080",
+                "values": {
+                  "captureWord": [
+                    "a",
+                    "b"
+                  ],
+                  "compatible": false,
+                  "currentWord": [
+                    "b",
+                    "c"
+                  ],
+                  "earlyRefSame": true,
+                  "foreignCommitted": false,
+                  "freshWord": null,
+                  "hasA": false,
+                  "hasB": true,
+                  "lateRefSame": false,
+                  "layerCount": 2,
+                  "memberMask": [
+                    "b",
+                    "c"
+                  ],
+                  "metadataBit": false,
+                  "oldPlan": [
+                    "b",
+                    "a"
+                  ],
+                  "prefix": [],
+                  "previewCommitted": false
+                }
+              }
+            ],
+            "distinguishing_fields": [
+              "hasA"
+            ],
+            "fiber": [
+              true,
+              2
+            ],
+            "necessity": "any adequate projection must include at least one of these fields",
+            "observation": [
+              "hasB",
+              "layerCount"
+            ],
+            "passed": false
+          },
+          {
+            "fiber_count": 11,
+            "observation": [
+              "hasA",
+              "hasB",
+              "layerCount"
+            ],
+            "passed": true,
+            "policy": {
+              "[false,false,0]": "abort",
+              "[false,false,1]": "abort",
+              "[false,false,2]": "abort",
+              "[false,true,1]": "abort",
+              "[false,true,2]": "abort",
+              "[false,true,3]": "abort",
+              "[true,false,1]": "abort",
+              "[true,false,2]": "abort",
+              "[true,false,3]": "abort",
+              "[true,true,2]": "apply-old",
+              "[true,true,3]": "abort"
+            }
+          }
+        ]
+      },
+      "descriptor_sha256": "804bb16b8c48a2ad0fa93d8436452e90db690c2ce4bc73b537bb485a3e91912e",
+      "relation_sha256": "d71497bbc61ba4e70be8774e5f061f9e6a88cade297c3051e7ae97305f97f1eb",
+      "scope": "declared finite ordinary unique-ID words; not production coverage",
+      "suffix_outcomes_checked": 672,
+      "typed_rows": 336
+    },
+    "storybook-joint-derived": {
+      "allowed_histogram": {
+        "continue-keep": 16,
+        "return-clear": 8,
+        "return-keep": 16
+      },
+      "certificate": {
+        "all_cost_minimum_ties": [
+          [
+            "clearGuard",
+            "eitherIdentity"
+          ]
+        ],
+        "final_policy": {
+          "[false,false]": "continue-keep",
+          "[false,true]": "return-keep",
+          "[true,true]": "return-clear"
+        },
+        "full": {
+          "all_admitted_fibers": 40,
+          "all_admitted_field_cost": 8,
+          "all_admitted_field_count": 8,
+          "row_count": 40
+        },
+        "independent_subset_candidates": 256,
+        "minimum_cost": 2,
+        "minimum_fibers": 3,
+        "minimum_observation": [
+          "clearGuard",
+          "eitherIdentity"
+        ],
+        "necessary_constraints": [
+          [
+            "clearGuard",
+            "localEqS"
+          ],
+          [
+            "eitherIdentity",
+            "eqNS"
+          ]
+        ],
+        "status": "MINIMUM_CONDITIONAL_MODEL_PROJECTION",
+        "trace": [
+          {
+            "core": [
+              {
+                "allowed": [
+                  "return-keep"
+                ],
+                "disallowed_action_witnesses": {
+                  "continue-clear": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "continue-keep": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "return-clear": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": true,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": null,
+                "id": "storybook-018",
+                "values": {
+                  "clearGuard": false,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": true,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": false,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              },
+              {
+                "allowed": [
+                  "return-clear"
+                ],
+                "disallowed_action_witnesses": {
+                  "continue-clear": {
+                    "outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "continue-keep": {
+                    "outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "return-keep": {
+                    "outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-022",
+                "values": {
+                  "clearGuard": true,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": true,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishing_fields": [
+              "clearGuard",
+              "localEqS"
+            ],
+            "fiber": [
+              true
+            ],
+            "necessity": "any adequate projection must include at least one of these fields",
+            "observation": [
+              "eitherIdentity"
+            ],
+            "passed": false
+          },
+          {
+            "core": [
+              {
+                "allowed": [
+                  "continue-keep"
+                ],
+                "disallowed_action_witnesses": {
+                  "continue-clear": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": false
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "return-clear": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": true,
+                      "returned": false
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "return-keep": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": false
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-006",
+                "values": {
+                  "clearGuard": false,
+                  "eitherIdentity": false,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": false
+                }
+              },
+              {
+                "allowed": [
+                  "return-keep"
+                ],
+                "disallowed_action_witnesses": {
+                  "continue-clear": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "continue-keep": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "return-clear": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": true,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-014",
+                "values": {
+                  "clearGuard": false,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": true,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishing_fields": [
+              "eitherIdentity",
+              "eqNS"
+            ],
+            "fiber": [
+              false
+            ],
+            "necessity": "any adequate projection must include at least one of these fields",
+            "observation": [
+              "clearGuard"
+            ],
+            "passed": false
+          },
+          {
+            "fiber_count": 3,
+            "observation": [
+              "clearGuard",
+              "eitherIdentity"
+            ],
+            "passed": true,
+            "policy": {
+              "[false,false]": "continue-keep",
+              "[false,true]": "return-keep",
+              "[true,true]": "return-clear"
+            }
+          }
+        ]
+      },
+      "descriptor_sha256": "9694d45c689d93899c2e731b9e3c19343f42fd9710825af86d8307ac91651bcf",
+      "relation_sha256": "681ebf5abd4427981e11e513b8cd288362dcb76c23d504d621a211da2e517683",
+      "scope": "conditional frozen normal no-deferred continuation equality types; not production coverage",
+      "suffix_outcomes_checked": 160,
+      "typed_rows": 40
+    },
+    "storybook-joint-raw": {
+      "allowed_histogram": {
+        "continue-keep": 16,
+        "return-clear": 8,
+        "return-keep": 16
+      },
+      "certificate": {
+        "all_cost_minimum_ties": [
+          [
+            "eqNE",
+            "eqNS",
+            "localEqS"
+          ]
+        ],
+        "final_policy": {
+          "[false,false,false]": "continue-keep",
+          "[false,false,true]": "continue-keep",
+          "[false,true,false]": "return-keep",
+          "[false,true,true]": "return-keep",
+          "[true,false,false]": "return-keep",
+          "[true,false,true]": "return-clear",
+          "[true,true,false]": "return-keep",
+          "[true,true,true]": "return-clear"
+        },
+        "full": {
+          "all_admitted_fibers": 40,
+          "all_admitted_field_cost": 6,
+          "all_admitted_field_count": 6,
+          "row_count": 40
+        },
+        "independent_subset_candidates": 64,
+        "minimum_cost": 3,
+        "minimum_fibers": 8,
+        "minimum_observation": [
+          "eqNE",
+          "eqNS",
+          "localEqS"
+        ],
+        "necessary_constraints": [
+          [
+            "eqNS"
+          ],
+          [
+            "eqNE"
+          ],
+          [
+            "localEqS"
+          ]
+        ],
+        "status": "MINIMUM_CONDITIONAL_MODEL_PROJECTION",
+        "trace": [
+          {
+            "core": [
+              {
+                "allowed": [
+                  "continue-keep"
+                ],
+                "disallowed_action_witnesses": {
+                  "continue-clear": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": false
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "return-clear": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": true,
+                      "returned": false
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "return-keep": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": false
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-006",
+                "values": {
+                  "clearGuard": false,
+                  "eitherIdentity": false,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": false
+                }
+              },
+              {
+                "allowed": [
+                  "return-keep"
+                ],
+                "disallowed_action_witnesses": {
+                  "continue-clear": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "continue-keep": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "return-clear": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": true,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-014",
+                "values": {
+                  "clearGuard": false,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": true,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishing_fields": [
+              "eqNS"
+            ],
+            "fiber": [
+              false
+            ],
+            "necessity": "any adequate projection must include at least one of these fields",
+            "observation": [
+              "eqNE"
+            ],
+            "passed": false
+          },
+          {
+            "core": [
+              {
+                "allowed": [
+                  "continue-keep"
+                ],
+                "disallowed_action_witnesses": {
+                  "continue-clear": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": false
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "return-clear": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": true,
+                      "returned": false
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "return-keep": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": false
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-006",
+                "values": {
+                  "clearGuard": false,
+                  "eitherIdentity": false,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": false
+                }
+              },
+              {
+                "allowed": [
+                  "return-clear"
+                ],
+                "disallowed_action_witnesses": {
+                  "continue-clear": {
+                    "outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "continue-keep": {
+                    "outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "return-keep": {
+                    "outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-022",
+                "values": {
+                  "clearGuard": true,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": true,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishing_fields": [
+              "eqNE"
+            ],
+            "fiber": [
+              false
+            ],
+            "necessity": "any adequate projection must include at least one of these fields",
+            "observation": [
+              "eqNS"
+            ],
+            "passed": false
+          },
+          {
+            "core": [
+              {
+                "allowed": [
+                  "return-keep"
+                ],
+                "disallowed_action_witnesses": {
+                  "continue-clear": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "continue-keep": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "return-clear": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": true,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": null,
+                "id": "storybook-018",
+                "values": {
+                  "clearGuard": false,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": true,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": false,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              },
+              {
+                "allowed": [
+                  "return-clear"
+                ],
+                "disallowed_action_witnesses": {
+                  "continue-clear": {
+                    "outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": true,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "continue-keep": {
+                    "outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  },
+                  "return-keep": {
+                    "outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-022",
+                "values": {
+                  "clearGuard": true,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": true,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishing_fields": [
+              "localEqS"
+            ],
+            "fiber": [
+              true,
+              false
+            ],
+            "necessity": "any adequate projection must include at least one of these fields",
+            "observation": [
+              "eqNE",
+              "eqNS"
+            ],
+            "passed": false
+          },
+          {
+            "fiber_count": 8,
+            "observation": [
+              "eqNE",
+              "eqNS",
+              "localEqS"
+            ],
+            "passed": true,
+            "policy": {
+              "[false,false,false]": "continue-keep",
+              "[false,false,true]": "continue-keep",
+              "[false,true,false]": "return-keep",
+              "[false,true,true]": "return-keep",
+              "[true,false,false]": "return-keep",
+              "[true,false,true]": "return-clear",
+              "[true,true,false]": "return-keep",
+              "[true,true,true]": "return-clear"
+            }
+          }
+        ]
+      },
+      "descriptor_sha256": "26ac0271fa74d0ed0b75b4f303d2e984daee08f80de9b7b58ac95d68cf4c5c5d",
+      "relation_sha256": "681ebf5abd4427981e11e513b8cd288362dcb76c23d504d621a211da2e517683",
+      "scope": "conditional frozen normal no-deferred continuation equality types; not production coverage",
+      "suffix_outcomes_checked": 160,
+      "typed_rows": 40
+    },
+    "storybook-return-derived": {
+      "allowed_histogram": {
+        "continue-keep": 16,
+        "return-keep": 24
+      },
+      "certificate": {
+        "all_cost_minimum_ties": [
+          [
+            "eitherIdentity"
+          ]
+        ],
+        "final_policy": {
+          "[false]": "continue-keep",
+          "[true]": "return-keep"
+        },
+        "full": {
+          "all_admitted_fibers": 40,
+          "all_admitted_field_cost": 8,
+          "all_admitted_field_count": 8,
+          "row_count": 40
+        },
+        "independent_subset_candidates": 256,
+        "minimum_cost": 1,
+        "minimum_fibers": 2,
+        "minimum_observation": [
+          "eitherIdentity"
+        ],
+        "necessary_constraints": [
+          [
+            "eitherIdentity",
+            "eqNS"
+          ]
+        ],
+        "status": "MINIMUM_CONDITIONAL_MODEL_PROJECTION",
+        "trace": [
+          {
+            "core": [
+              {
+                "allowed": [
+                  "continue-keep"
+                ],
+                "disallowed_action_witnesses": {
+                  "return-keep": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": false
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-006",
+                "values": {
+                  "clearGuard": false,
+                  "eitherIdentity": false,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": false
+                }
+              },
+              {
+                "allowed": [
+                  "return-keep"
+                ],
+                "disallowed_action_witnesses": {
+                  "continue-keep": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-014",
+                "values": {
+                  "clearGuard": false,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": true,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishing_fields": [
+              "eitherIdentity",
+              "eqNS"
+            ],
+            "fiber": [
+              false
+            ],
+            "necessity": "any adequate projection must include at least one of these fields",
+            "observation": [
+              "eqNE"
+            ],
+            "passed": false
+          },
+          {
+            "fiber_count": 2,
+            "observation": [
+              "eitherIdentity"
+            ],
+            "passed": true,
+            "policy": {
+              "[false]": "continue-keep",
+              "[true]": "return-keep"
+            }
+          }
+        ]
+      },
+      "descriptor_sha256": "2ce24e6204855f18e92ba2c6fc116785eb159cbe804416b690e41f60963d033c",
+      "relation_sha256": "81732264d17af3e9e9fcd9506d13cba456e3f44751f72c90e3ab7ae7f1139427",
+      "scope": "conditional frozen normal no-deferred continuation equality types; not production coverage",
+      "suffix_outcomes_checked": 80,
+      "typed_rows": 40
+    },
+    "storybook-return-raw": {
+      "allowed_histogram": {
+        "continue-keep": 16,
+        "return-keep": 24
+      },
+      "certificate": {
+        "all_cost_minimum_ties": [
+          [
+            "eqNE",
+            "eqNS"
+          ]
+        ],
+        "final_policy": {
+          "[false,false]": "continue-keep",
+          "[false,true]": "return-keep",
+          "[true,false]": "return-keep",
+          "[true,true]": "return-keep"
+        },
+        "full": {
+          "all_admitted_fibers": 40,
+          "all_admitted_field_cost": 6,
+          "all_admitted_field_count": 6,
+          "row_count": 40
+        },
+        "independent_subset_candidates": 64,
+        "minimum_cost": 2,
+        "minimum_fibers": 4,
+        "minimum_observation": [
+          "eqNE",
+          "eqNS"
+        ],
+        "necessary_constraints": [
+          [
+            "eqNS"
+          ],
+          [
+            "eqNE"
+          ]
+        ],
+        "status": "MINIMUM_CONDITIONAL_MODEL_PROJECTION",
+        "trace": [
+          {
+            "core": [
+              {
+                "allowed": [
+                  "continue-keep"
+                ],
+                "disallowed_action_witnesses": {
+                  "return-keep": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": false
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-006",
+                "values": {
+                  "clearGuard": false,
+                  "eitherIdentity": false,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": false
+                }
+              },
+              {
+                "allowed": [
+                  "return-keep"
+                ],
+                "disallowed_action_witnesses": {
+                  "continue-keep": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-014",
+                "values": {
+                  "clearGuard": false,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": true,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishing_fields": [
+              "eqNS"
+            ],
+            "fiber": [
+              false
+            ],
+            "necessity": "any adequate projection must include at least one of these fields",
+            "observation": [
+              "eqNE"
+            ],
+            "passed": false
+          },
+          {
+            "core": [
+              {
+                "allowed": [
+                  "continue-keep"
+                ],
+                "disallowed_action_witnesses": {
+                  "return-keep": {
+                    "outcome": {
+                      "clearedAssignment": false,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": true,
+                      "returned": false
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-006",
+                "values": {
+                  "clearGuard": false,
+                  "eitherIdentity": false,
+                  "eqES": false,
+                  "eqNE": false,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": false
+                }
+              },
+              {
+                "allowed": [
+                  "return-keep"
+                ],
+                "disallowed_action_witnesses": {
+                  "continue-keep": {
+                    "outcome": {
+                      "clearedAssignment": true,
+                      "events": [
+                        "write_request"
+                      ],
+                      "predictionClear": false,
+                      "predictionReturn": false,
+                      "returned": true
+                    },
+                    "satisfies_requirement": false
+                  }
+                },
+                "evidence": "obligation-closure/dynamicGuardOriginalFixture",
+                "id": "storybook-022",
+                "values": {
+                  "clearGuard": true,
+                  "eitherIdentity": true,
+                  "eqES": false,
+                  "eqNE": true,
+                  "eqNS": false,
+                  "initialKindRaw": true,
+                  "localEqS": true,
+                  "metadataBit": false,
+                  "postNativeEqS": true
+                }
+              }
+            ],
+            "distinguishing_fields": [
+              "eqNE"
+            ],
+            "fiber": [
+              false
+            ],
+            "necessity": "any adequate projection must include at least one of these fields",
+            "observation": [
+              "eqNS"
+            ],
+            "passed": false
+          },
+          {
+            "fiber_count": 4,
+            "observation": [
+              "eqNE",
+              "eqNS"
+            ],
+            "passed": true,
+            "policy": {
+              "[false,false]": "continue-keep",
+              "[false,true]": "return-keep",
+              "[true,false]": "return-keep",
+              "[true,true]": "return-keep"
+            }
+          }
+        ]
+      },
+      "descriptor_sha256": "1a22f3043966654a100af7714353fd4bf672556d32a50367111e59fdf4b75ad8",
+      "relation_sha256": "81732264d17af3e9e9fcd9506d13cba456e3f44751f72c90e3ab7ae7f1139427",
+      "scope": "conditional frozen normal no-deferred continuation equality types; not production coverage",
+      "suffix_outcomes_checked": 80,
+      "typed_rows": 40
+    }
+  }
+}

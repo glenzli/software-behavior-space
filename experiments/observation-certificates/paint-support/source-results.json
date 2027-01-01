@@ -1,0 +1,468 @@
+{
+  "revision": "6f740969ae0c6188e6845a9d62995f7890981669",
+  "file": "src/editor/geometry.ts",
+  "blob": "054f9a36d07e89897bee2b4f241df867505874a3",
+  "source_sha256": "52f0cb30a751dcbff05d702f8651060833f93302cd877d83f6c93c8eb43e4769",
+  "fixed_head_live_equal": true,
+  "compiler": {
+    "version": "6.0.3",
+    "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+  },
+  "ir": {
+    "schema": [
+      {
+        "name": "x",
+        "optional": false,
+        "type": "number",
+        "source": {
+          "bytes": [
+            236,
+            246
+          ],
+          "sha256": "90943d57e2a4ecb6da7e0dc4e27a6bc0dc0eec98ea3a7841caa32fa22baafa7b",
+          "ast": "PropertySignature"
+        }
+      },
+      {
+        "name": "y",
+        "optional": false,
+        "type": "number",
+        "source": {
+          "bytes": [
+            247,
+            256
+          ],
+          "sha256": "d80eb7526c5a011e37ddc0753a9dd14bf2deba8e29e6355b3cc9d196a54f1e07",
+          "ast": "PropertySignature"
+        }
+      },
+      {
+        "name": "turn",
+        "optional": false,
+        "type": "number",
+        "source": {
+          "bytes": [
+            607,
+            620
+          ],
+          "sha256": "5a9935e104aa5f93ae8cf55ec6d263f1b04e3181eaac09ac74966fc444835b5b",
+          "ast": "PropertySignature"
+        }
+      },
+      {
+        "name": "flipX",
+        "optional": false,
+        "type": "boolean",
+        "source": {
+          "bytes": [
+            623,
+            638
+          ],
+          "sha256": "8f5bf5a336a59884e9d13807c165e3d073a5e604670205b90bc66e3820b32040",
+          "ast": "PropertySignature"
+        }
+      },
+      {
+        "name": "flipY",
+        "optional": false,
+        "type": "boolean",
+        "source": {
+          "bytes": [
+            641,
+            656
+          ],
+          "sha256": "541e99e0582d40c6d2a93047814ffadf5d1891f77fb866adbec88982de2851e0",
+          "ast": "PropertySignature"
+        }
+      },
+      {
+        "name": "angle",
+        "optional": true,
+        "type": "number",
+        "source": {
+          "bytes": [
+            659,
+            674
+          ],
+          "sha256": "0d87c38055010035931e9ba914f53a2c2ccb758e01a31a98a27bd3ea8fba5572",
+          "ast": "PropertySignature"
+        }
+      },
+      {
+        "name": "scale",
+        "optional": true,
+        "type": "number",
+        "source": {
+          "bytes": [
+            677,
+            692
+          ],
+          "sha256": "b344f82d98aea22ebe3c522aae409856b99bf69946edb1a82c21643227797069",
+          "ast": "PropertySignature"
+        }
+      },
+      {
+        "name": "scaleY",
+        "optional": true,
+        "type": "number",
+        "source": {
+          "bytes": [
+            695,
+            711
+          ],
+          "sha256": "027ca72791601787b58eceeac3b85870a02973b728be793664f075e03c073d70",
+          "ast": "PropertySignature"
+        }
+      },
+      {
+        "name": "perspective",
+        "optional": true,
+        "type": "Quad",
+        "source": {
+          "bytes": [
+            714,
+            733
+          ],
+          "sha256": "98f88bc32a4ec456005197bbf0b6e2a549a49a879abc960dabcb88bb0ad8868c",
+          "ast": "PropertySignature"
+        }
+      },
+      {
+        "name": "mesh",
+        "optional": true,
+        "type": "Mesh",
+        "source": {
+          "bytes": [
+            736,
+            748
+          ],
+          "sha256": "a919562dac97d22c3516a9fc6ca9082e225fc9439b1effead4d092d84fdb9f12",
+          "ast": "PropertySignature"
+        }
+      },
+      {
+        "name": "puppet",
+        "optional": true,
+        "type": "PuppetWarp",
+        "source": {
+          "bytes": [
+            751,
+            771
+          ],
+          "sha256": "fa320719207fe5ba2f0b9d3236e6fbd67493310676cbf08567bfc2206c62248c",
+          "ast": "PropertySignature"
+        }
+      }
+    ],
+    "helpers": {
+      "placementScale": {
+        "source": {
+          "bytes": [
+            5259,
+            5275
+          ],
+          "sha256": "02e8f90033f364bde74cd743afd6b2ff658f5444c9f59d096aae85b5ecce961d",
+          "ast": "BinaryExpression"
+        },
+        "op": "coalesce",
+        "args": [
+          {
+            "source": {
+              "bytes": [
+                5259,
+                5270
+              ],
+              "sha256": "76a4c96cebfbb8e61f54d85ceaa5a9bfac68273a59937e7f3a8402658be44a59",
+              "ast": "PropertyAccessExpression"
+            },
+            "op": "field",
+            "name": "scale",
+            "type": "opt_num"
+          },
+          {
+            "source": {
+              "bytes": [
+                5274,
+                5275
+              ],
+              "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+              "ast": "FirstLiteralToken"
+            },
+            "op": "literal",
+            "value": 1,
+            "type": "num"
+          }
+        ],
+        "type": "num"
+      },
+      "placementScaleY": {
+        "source": {
+          "bytes": [
+            5341,
+            5378
+          ],
+          "sha256": "f57fde481482bc3c0ca744006a6d42cfaec6653f6b3ac6ba4040245d96998bc5",
+          "ast": "BinaryExpression"
+        },
+        "op": "coalesce",
+        "args": [
+          {
+            "source": {
+              "bytes": [
+                5341,
+                5353
+              ],
+              "sha256": "0bf2426e090374aafa98246c5aa438cb8b8cf7e41543cbcbca808e37d3343a4e",
+              "ast": "PropertyAccessExpression"
+            },
+            "op": "field",
+            "name": "scaleY",
+            "type": "opt_num"
+          },
+          {
+            "source": {
+              "bytes": [
+                5357,
+                5378
+              ],
+              "sha256": "5d3aa7bd56d9605aebb1969d37a9a19c5b0d78a830bcd584fabc516b748987f4",
+              "ast": "CallExpression"
+            },
+            "op": "helper",
+            "name": "placementScale",
+            "type": "num"
+          }
+        ],
+        "type": "num"
+      }
+    },
+    "transition": {
+      "frame": "plain-data-spread",
+      "spread": {
+        "bytes": [
+          5479,
+          5487
+        ],
+        "sha256": "bd5ef5dc240661c7935d691df9ecdb2239e688d2a1e271eba5195e9705bb1b25",
+        "ast": "SpreadAssignment"
+      },
+      "overrides": {
+        "scale": {
+          "value": {
+            "source": {
+              "bytes": [
+                5496,
+                5519
+              ],
+              "sha256": "b6bdfb562684300c5691072837cfe396e4b66fdd1a6912538ba594c75eb33dd3",
+              "ast": "ConditionalExpression"
+            },
+            "op": "ite",
+            "test": {
+              "source": {
+                "bytes": [
+                  5496,
+                  5503
+                ],
+                "sha256": "1a79f24bda1880b79e191468538c4ffe7d53a021be19a2d999a6f9ed69075e95",
+                "ast": "BinaryExpression"
+              },
+              "op": "eq",
+              "args": [
+                {
+                  "source": {
+                    "bytes": [
+                      5496,
+                      5497
+                    ],
+                    "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+                    "ast": "Identifier"
+                  },
+                  "op": "arg",
+                  "name": "sx",
+                  "type": "num"
+                },
+                {
+                  "source": {
+                    "bytes": [
+                      5502,
+                      5503
+                    ],
+                    "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+                    "ast": "FirstLiteralToken"
+                  },
+                  "op": "literal",
+                  "value": 1,
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            },
+            "then": {
+              "source": {
+                "bytes": [
+                  5506,
+                  5515
+                ],
+                "sha256": "eb045d78d273107348b0300c01d29b7552d622abbc6faf81b3ec55359aa9950c",
+                "ast": "Identifier"
+              },
+              "op": "literal",
+              "value": "UNDEF",
+              "type": "opt_num"
+            },
+            "else": {
+              "source": {
+                "bytes": [
+                  5518,
+                  5519
+                ],
+                "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+                "ast": "Identifier"
+              },
+              "op": "arg",
+              "name": "sx",
+              "type": "num"
+            },
+            "type": "opt_num"
+          },
+          "source": {
+            "bytes": [
+              5489,
+              5519
+            ],
+            "sha256": "1ec3296ad36ef2129bc16117b31f13feeee2118cacb5fb8024dcfdb48ac791dc",
+            "ast": "PropertyAssignment"
+          }
+        },
+        "scaleY": {
+          "value": {
+            "source": {
+              "bytes": [
+                5529,
+                5552
+              ],
+              "sha256": "c3b94c711a3b05de5235def645a1a9d47ad3764a494505c58b36005f3e756d41",
+              "ast": "ConditionalExpression"
+            },
+            "op": "ite",
+            "test": {
+              "source": {
+                "bytes": [
+                  5529,
+                  5536
+                ],
+                "sha256": "6f5569b64c333986799f3789deb172621351d81ef629629ae4e4c2adad6fa690",
+                "ast": "BinaryExpression"
+              },
+              "op": "eq",
+              "args": [
+                {
+                  "source": {
+                    "bytes": [
+                      5529,
+                      5530
+                    ],
+                    "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+                    "ast": "Identifier"
+                  },
+                  "op": "arg",
+                  "name": "sx",
+                  "type": "num"
+                },
+                {
+                  "source": {
+                    "bytes": [
+                      5535,
+                      5536
+                    ],
+                    "sha256": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa",
+                    "ast": "Identifier"
+                  },
+                  "op": "arg",
+                  "name": "sy",
+                  "type": "num"
+                }
+              ],
+              "type": "bool"
+            },
+            "then": {
+              "source": {
+                "bytes": [
+                  5539,
+                  5548
+                ],
+                "sha256": "eb045d78d273107348b0300c01d29b7552d622abbc6faf81b3ec55359aa9950c",
+                "ast": "Identifier"
+              },
+              "op": "literal",
+              "value": "UNDEF",
+              "type": "opt_num"
+            },
+            "else": {
+              "source": {
+                "bytes": [
+                  5551,
+                  5552
+                ],
+                "sha256": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa",
+                "ast": "Identifier"
+              },
+              "op": "arg",
+              "name": "sy",
+              "type": "num"
+            },
+            "type": "opt_num"
+          },
+          "source": {
+            "bytes": [
+              5521,
+              5552
+            ],
+            "sha256": "6550f22eb2f54ad72c21b430c2d435025024df37f931e5e2278f774225bccb76",
+            "ast": "PropertyAssignment"
+          }
+        }
+      },
+      "return_source": {
+        "bytes": [
+          5477,
+          5554
+        ],
+        "sha256": "07127642accd06cf3d7e000f8112bbe88ad4c1f03952d1f0bfe5884901af0308",
+        "ast": "ObjectLiteralExpression"
+      }
+    },
+    "target_spans": {
+      "placementScale": {
+        "bytes": [
+          5199,
+          5278
+        ],
+        "sha256": "c38cd72eee69887366700b45ba70f22c85bf9e9f4f0ca4c07ac589885d442a0a",
+        "ast": "FunctionDeclaration"
+      },
+      "placementScaleY": {
+        "bytes": [
+          5280,
+          5381
+        ],
+        "sha256": "b18094bb0a3bcbbc5bdd32fecc960c71329a751af3adc8d3d5851d4fed29cc60",
+        "ast": "FunctionDeclaration"
+      },
+      "withLayerScales": {
+        "bytes": [
+          5383,
+          5557
+        ],
+        "sha256": "008dc4fa08197e972e59eb394383f786992423f10701a01bb61c22a95b58d94b",
+        "ast": "FunctionDeclaration"
+      }
+    }
+  },
+  "forged_source_ir_rejected": 1,
+  "isolated_source_sha256": "6928ba63b1b63d194dafe669c71fd56c76b27fadea384b0ac979ac3fa7f7afe8",
+  "native_points": 20736,
+  "native_relation_sha256": "14ccf43dad6a806d92e2ee1a7e4a8ea41166b2eb634c27e89e9208180c332931",
+  "scope": "actual isolated source functions, synthetic finite plain record inputs only; no product runtime/geometry/Proxy or dynamic effect claim"
+}

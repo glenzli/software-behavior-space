@@ -1,0 +1,728 @@
+{
+  "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+  "sourceBinding": {
+    "app/src/project/nativeSync.ts": {
+      "sha256": "55ab7fa3a56e5190cad78df96620df8f09bf8e8acbe0f89cb59967fc54ab4b5d",
+      "liveSame": true
+    },
+    "app/src/ProjectContext.tsx": {
+      "sha256": "ce0c7a85b101595e16e3e0637555ba54bdd923e7d9cff647951ba0d2c394d6a5",
+      "liveSame": false
+    },
+    "app/src/project/history.ts": {
+      "sha256": "aafbf4a53cac688ce641afd496586c083b66680df117d29002250b2bcfcf3e98",
+      "liveSame": true
+    }
+  },
+  "tsSha": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+  "ast": {
+    "deferral": {
+      "helper": {
+        "sliceSha": "ce43051d1f6e7c235f46c66ba0dc2b4ce1aab80f2531c122b20939a7265972d9",
+        "lines": [
+          20,
+          22
+        ],
+        "reads": [
+          "incoming",
+          "current"
+        ],
+        "writes": [],
+        "requires": [
+          "C-plain-revision",
+          "C-Date-intrinsic"
+        ]
+      },
+      "sourceSliceSha": "a6bbd4cefc1bf54c87772e1cae2f0b1fc476c7c498818adefd33373243327e77",
+      "lines": [
+        32,
+        41
+      ],
+      "writes": [
+        "project.deferredNativeUpdate"
+      ],
+      "reads": [
+        "deferred.state",
+        "deferred.state.last_modified",
+        "project.deferredNativeUpdate",
+        "update.state",
+        "update.state.last_modified"
+      ],
+      "guard": "truthy(project.publishing)",
+      "returns": "null",
+      "preservesNativeRef": true,
+      "preservesGuard": true,
+      "closedFrame": true,
+      "protected": [
+        "project.publishing",
+        "project.nativeState"
+      ],
+      "requires": [
+        "C-data",
+        "C-plain-revision",
+        "C-Date-intrinsic"
+      ]
+    },
+    "providerPrefix": {
+      "lines": [
+        178,
+        180
+      ],
+      "sliceSha": "4cf964124b2d61d87e97d9856089ee0b23886c7a7c2f824e7372775715b0f2cd",
+      "callee": "reconcileNativeSnapshot(project,update)",
+      "onNull": "return before suffix",
+      "ownPrefixWrites": [],
+      "requires": [
+        "C-data",
+        "callee-null-frame"
+      ]
+    },
+    "directReturn": {
+      "sliceSha": "54ffce05081ce9610113e1a5abb132fa48034ba2ccd7e7738e2576a00c19ae31",
+      "lines": [
+        90,
+        119
+      ],
+      "dynamicPath": [
+        "await/verifyWorkspace completed normally",
+        "observe nativeState reference N before equality guard",
+        "finally local deferred is falsy"
+      ],
+      "exactImmediateReturnCondition": "N===expected || N===captured_state",
+      "exactNativeReferenceAfterGuard": "N===expected ? captured_state : N",
+      "effectsAfterGuard": [
+        "nativeState=state",
+        "needsMigration=false",
+        "conditional versionKind clear",
+        "publishing clear",
+        "deferred clear"
+      ],
+      "excludesCallsByShortCircuit": [
+        "isActive",
+        "receiveNativeUpdate"
+      ],
+      "conclusion": "directly returns captured state iff either identity comparison holds; otherwise continues this attempt loop",
+      "requires": [
+        "C-sync-data-semantics",
+        "C-no-interleave-between-sync-statements",
+        "D-path-observations"
+      ]
+    }
+  },
+  "contractLeaves": {
+    "C-data": {
+      "type": "capability-contract",
+      "subject": [
+        "project",
+        "update",
+        "deferred",
+        "active.current"
+      ],
+      "predicates": [
+        "ordinary_data_records_no_proxy_accessor_or_coercion_hook",
+        "read_paths_nonthrowing_when_reached",
+        "owned_direct_slot_writes_nonthrowing_no_hidden_effect"
+      ],
+      "coverage": "restricted path semantics; not universal app runtime claim"
+    },
+    "C-plain-revision": {
+      "type": "value-contract",
+      "subject": [
+        "update.state.last_modified",
+        "deferred.state.last_modified when read"
+      ],
+      "predicates": [
+        "primitive_string"
+      ]
+    },
+    "C-Date-intrinsic": {
+      "type": "callee-effect-contract",
+      "subject": "Date.parse",
+      "predicates": [
+        "original_intrinsic",
+        "primitive_string_argument"
+      ],
+      "writesToProtectedSlots": []
+    },
+    "C-sync-data-semantics": {
+      "type": "capability-contract",
+      "subject": [
+        "project",
+        "captured E",
+        "captured S",
+        "local deferred"
+      ],
+      "predicates": [
+        "ordinary_data_slots",
+        "no_hidden_callbacks_or_throw_on_access_and_direct_assign",
+        "strict_reference_comparison",
+        "undefined_binding_normal"
+      ]
+    },
+    "C-no-interleave-between-sync-statements": {
+      "type": "scheduler-contract",
+      "subject": "verified straight-line synchronous suffix",
+      "predicates": [
+        "no_suspension",
+        "no_unmodeled_reentry"
+      ]
+    },
+    "D-path-observations": {
+      "type": "guard-cut",
+      "subject": "same first attempt A",
+      "predicates": [
+        {
+          "op": "normal_completion",
+          "node": "await invoke and verifyWorkspace"
+        },
+        {
+          "op": "observe_reference_equalities",
+          "cut": "just before nativeState guard",
+          "values": [
+            "N===E",
+            "N===S"
+          ]
+        },
+        {
+          "op": "falsy",
+          "cut": "finally captured local deferred",
+          "path": "deferred"
+        }
+      ]
+    },
+    "D-initial-publishing-and-baseline": {
+      "type": "initial-domain",
+      "subject": "same protected project object",
+      "predicates": [
+        {
+          "op": "truthy",
+          "path": "project.publishing"
+        },
+        {
+          "op": "equal_reference",
+          "path": "project.nativeState",
+          "value": "E"
+        }
+      ]
+    },
+    "E-all-other-interferers-covered-and-frame-preserving": {
+      "type": "unclosed-environment-contract",
+      "subject": "all admissible transitions during the await interval",
+      "predicates": [
+        {
+          "op": "complete_family_coverage"
+        },
+        {
+          "op": "forall_transition_preserve",
+          "fields": [
+            "project.nativeState reference",
+            "truthiness(project.publishing)"
+          ]
+        }
+      ],
+      "status": "unknown; local callback path and syncTail alone insufficient"
+    }
+  },
+  "graph": {
+    "A-deferral": {
+      "kind": "AST",
+      "status": "closed",
+      "deps": []
+    },
+    "A-provider-prefix": {
+      "kind": "AST",
+      "status": "closed",
+      "deps": []
+    },
+    "A-sync-path": {
+      "kind": "AST",
+      "status": "closed",
+      "deps": []
+    },
+    "C-data": {
+      "kind": "contract",
+      "status": "conditional",
+      "deps": []
+    },
+    "C-plain-revision": {
+      "kind": "contract",
+      "status": "conditional",
+      "deps": []
+    },
+    "C-Date-intrinsic": {
+      "kind": "contract",
+      "status": "conditional",
+      "deps": []
+    },
+    "C-sync-data-semantics": {
+      "kind": "contract",
+      "status": "conditional",
+      "deps": []
+    },
+    "C-no-interleave-between-sync-statements": {
+      "kind": "contract",
+      "status": "conditional",
+      "deps": []
+    },
+    "D-path-observations": {
+      "kind": "dynamic-guard",
+      "status": "conditional",
+      "deps": []
+    },
+    "D-initial-publishing-and-baseline": {
+      "kind": "initial-domain",
+      "status": "conditional",
+      "deps": []
+    },
+    "E-all-other-interferers-covered-and-frame-preserving": {
+      "kind": "missing-global-ownership",
+      "status": "unknown",
+      "deps": []
+    },
+    "F-deferral-native-reference": {
+      "kind": "guarded-frame",
+      "status": "derived",
+      "deps": [
+        "A-deferral",
+        "C-data",
+        "C-plain-revision",
+        "C-Date-intrinsic"
+      ]
+    },
+    "F-deferral-native-and-guard": {
+      "kind": "guarded-frame",
+      "status": "derived",
+      "deps": [
+        "A-deferral",
+        "C-data",
+        "C-plain-revision",
+        "C-Date-intrinsic"
+      ]
+    },
+    "F-provider-native-and-guard": {
+      "kind": "composed-frame",
+      "status": "derived",
+      "deps": [
+        "A-provider-prefix",
+        "C-data",
+        "F-deferral-native-and-guard"
+      ]
+    },
+    "T-known-callback-prefix": {
+      "kind": "induction",
+      "status": "derived",
+      "deps": [
+        "D-initial-publishing-and-baseline",
+        "F-provider-native-and-guard"
+      ]
+    },
+    "T-all-await-interleavings": {
+      "kind": "closed-family-induction",
+      "status": "derived",
+      "deps": [
+        "T-known-callback-prefix",
+        "E-all-other-interferers-covered-and-frame-preserving"
+      ]
+    },
+    "T-guard-revalidated-return": {
+      "kind": "path-transition",
+      "status": "derived",
+      "deps": [
+        "A-sync-path",
+        "C-sync-data-semantics",
+        "C-no-interleave-between-sync-statements",
+        "D-path-observations"
+      ]
+    }
+  },
+  "graphResults": {
+    "F-deferral-native-reference": {
+      "status": "CONDITIONAL",
+      "dependencyClosure": [
+        "A-deferral",
+        "C-Date-intrinsic",
+        "C-data",
+        "C-plain-revision",
+        "F-deferral-native-reference"
+      ],
+      "conditions": [
+        "C-Date-intrinsic",
+        "C-data",
+        "C-plain-revision"
+      ],
+      "missing": []
+    },
+    "F-deferral-native-and-guard": {
+      "status": "CONDITIONAL",
+      "dependencyClosure": [
+        "A-deferral",
+        "C-Date-intrinsic",
+        "C-data",
+        "C-plain-revision",
+        "F-deferral-native-and-guard"
+      ],
+      "conditions": [
+        "C-Date-intrinsic",
+        "C-data",
+        "C-plain-revision"
+      ],
+      "missing": []
+    },
+    "F-provider-native-and-guard": {
+      "status": "CONDITIONAL",
+      "dependencyClosure": [
+        "A-deferral",
+        "A-provider-prefix",
+        "C-Date-intrinsic",
+        "C-data",
+        "C-plain-revision",
+        "F-deferral-native-and-guard",
+        "F-provider-native-and-guard"
+      ],
+      "conditions": [
+        "C-Date-intrinsic",
+        "C-data",
+        "C-plain-revision"
+      ],
+      "missing": []
+    },
+    "T-known-callback-prefix": {
+      "status": "CONDITIONAL",
+      "dependencyClosure": [
+        "A-deferral",
+        "A-provider-prefix",
+        "C-Date-intrinsic",
+        "C-data",
+        "C-plain-revision",
+        "D-initial-publishing-and-baseline",
+        "F-deferral-native-and-guard",
+        "F-provider-native-and-guard",
+        "T-known-callback-prefix"
+      ],
+      "conditions": [
+        "C-Date-intrinsic",
+        "C-data",
+        "C-plain-revision",
+        "D-initial-publishing-and-baseline"
+      ],
+      "missing": []
+    },
+    "T-all-await-interleavings": {
+      "status": "UNKNOWN",
+      "dependencyClosure": [
+        "A-deferral",
+        "A-provider-prefix",
+        "C-Date-intrinsic",
+        "C-data",
+        "C-plain-revision",
+        "D-initial-publishing-and-baseline",
+        "E-all-other-interferers-covered-and-frame-preserving",
+        "F-deferral-native-and-guard",
+        "F-provider-native-and-guard",
+        "T-all-await-interleavings",
+        "T-known-callback-prefix"
+      ],
+      "conditions": [
+        "C-Date-intrinsic",
+        "C-data",
+        "C-plain-revision",
+        "D-initial-publishing-and-baseline"
+      ],
+      "missing": [
+        "E-all-other-interferers-covered-and-frame-preserving"
+      ]
+    },
+    "T-guard-revalidated-return": {
+      "status": "CONDITIONAL",
+      "dependencyClosure": [
+        "A-sync-path",
+        "C-no-interleave-between-sync-statements",
+        "C-sync-data-semantics",
+        "D-path-observations",
+        "T-guard-revalidated-return"
+      ],
+      "conditions": [
+        "C-no-interleave-between-sync-statements",
+        "C-sync-data-semantics",
+        "D-path-observations"
+      ],
+      "missing": []
+    }
+  },
+  "virtualMutation": {
+    "sourceSha": "e7a944dbdd56f7c80aa1b44341d6261a9fb9484ef72c993523ef6fba6739af49",
+    "deferral": {
+      "helper": {
+        "sliceSha": "ce43051d1f6e7c235f46c66ba0dc2b4ce1aab80f2531c122b20939a7265972d9",
+        "lines": [
+          20,
+          22
+        ],
+        "reads": [
+          "incoming",
+          "current"
+        ],
+        "writes": [],
+        "requires": [
+          "C-plain-revision",
+          "C-Date-intrinsic"
+        ]
+      },
+      "sourceSliceSha": "73421945c9b3edea78ce1354d7aac9bb34f056f4b17e5567820899c5100c50a0",
+      "lines": [
+        32,
+        42
+      ],
+      "writes": [
+        "project.deferredNativeUpdate",
+        "project.publishing"
+      ],
+      "reads": [
+        "deferred.state",
+        "deferred.state.last_modified",
+        "project.deferredNativeUpdate",
+        "update.state",
+        "update.state.last_modified"
+      ],
+      "guard": "truthy(project.publishing)",
+      "returns": "null",
+      "preservesNativeRef": true,
+      "preservesGuard": false,
+      "closedFrame": false,
+      "protected": [
+        "project.publishing",
+        "project.nativeState"
+      ],
+      "requires": [
+        "C-data",
+        "C-plain-revision",
+        "C-Date-intrinsic"
+      ]
+    },
+    "directReturn": {
+      "sliceSha": "54ffce05081ce9610113e1a5abb132fa48034ba2ccd7e7738e2576a00c19ae31",
+      "lines": [
+        91,
+        120
+      ],
+      "dynamicPath": [
+        "await/verifyWorkspace completed normally",
+        "observe nativeState reference N before equality guard",
+        "finally local deferred is falsy"
+      ],
+      "exactImmediateReturnCondition": "N===expected || N===captured_state",
+      "exactNativeReferenceAfterGuard": "N===expected ? captured_state : N",
+      "effectsAfterGuard": [
+        "nativeState=state",
+        "needsMigration=false",
+        "conditional versionKind clear",
+        "publishing clear",
+        "deferred clear"
+      ],
+      "excludesCallsByShortCircuit": [
+        "isActive",
+        "receiveNativeUpdate"
+      ],
+      "conclusion": "directly returns captured state iff either identity comparison holds; otherwise continues this attempt loop",
+      "requires": [
+        "C-sync-data-semantics",
+        "C-no-interleave-between-sync-statements",
+        "D-path-observations"
+      ]
+    },
+    "mutationResults": {
+      "F-deferral-native-reference": {
+        "status": "CONDITIONAL",
+        "dependencyClosure": [
+          "A-deferral",
+          "C-Date-intrinsic",
+          "C-data",
+          "C-plain-revision",
+          "F-deferral-native-reference"
+        ],
+        "conditions": [
+          "C-Date-intrinsic",
+          "C-data",
+          "C-plain-revision"
+        ],
+        "missing": []
+      },
+      "F-deferral-native-and-guard": {
+        "status": "UNKNOWN",
+        "dependencyClosure": [
+          "A-deferral",
+          "C-Date-intrinsic",
+          "C-data",
+          "C-plain-revision",
+          "F-deferral-native-and-guard"
+        ],
+        "conditions": [
+          "C-Date-intrinsic",
+          "C-data",
+          "C-plain-revision"
+        ],
+        "missing": [
+          "F-deferral-native-and-guard"
+        ]
+      },
+      "F-provider-native-and-guard": {
+        "status": "UNKNOWN",
+        "dependencyClosure": [
+          "A-deferral",
+          "A-provider-prefix",
+          "C-Date-intrinsic",
+          "C-data",
+          "C-plain-revision",
+          "F-deferral-native-and-guard",
+          "F-provider-native-and-guard"
+        ],
+        "conditions": [
+          "C-Date-intrinsic",
+          "C-data",
+          "C-plain-revision"
+        ],
+        "missing": [
+          "F-deferral-native-and-guard"
+        ]
+      },
+      "T-known-callback-prefix": {
+        "status": "UNKNOWN",
+        "dependencyClosure": [
+          "A-deferral",
+          "A-provider-prefix",
+          "C-Date-intrinsic",
+          "C-data",
+          "C-plain-revision",
+          "D-initial-publishing-and-baseline",
+          "F-deferral-native-and-guard",
+          "F-provider-native-and-guard",
+          "T-known-callback-prefix"
+        ],
+        "conditions": [
+          "C-Date-intrinsic",
+          "C-data",
+          "C-plain-revision",
+          "D-initial-publishing-and-baseline"
+        ],
+        "missing": [
+          "F-deferral-native-and-guard"
+        ]
+      },
+      "T-all-await-interleavings": {
+        "status": "UNKNOWN",
+        "dependencyClosure": [
+          "A-deferral",
+          "A-provider-prefix",
+          "C-Date-intrinsic",
+          "C-data",
+          "C-plain-revision",
+          "D-initial-publishing-and-baseline",
+          "E-all-other-interferers-covered-and-frame-preserving",
+          "F-deferral-native-and-guard",
+          "F-provider-native-and-guard",
+          "T-all-await-interleavings",
+          "T-known-callback-prefix"
+        ],
+        "conditions": [
+          "C-Date-intrinsic",
+          "C-data",
+          "C-plain-revision",
+          "D-initial-publishing-and-baseline"
+        ],
+        "missing": [
+          "E-all-other-interferers-covered-and-frame-preserving",
+          "F-deferral-native-and-guard"
+        ]
+      },
+      "T-guard-revalidated-return": {
+        "status": "CONDITIONAL",
+        "dependencyClosure": [
+          "A-sync-path",
+          "C-no-interleave-between-sync-statements",
+          "C-sync-data-semantics",
+          "D-path-observations",
+          "T-guard-revalidated-return"
+        ],
+        "conditions": [
+          "C-no-interleave-between-sync-statements",
+          "C-sync-data-semantics",
+          "D-path-observations"
+        ],
+        "missing": []
+      }
+    },
+    "actualTwoDeliveryOriginal": [
+      {
+        "delivery": "d3",
+        "returnedNull": true,
+        "baseReferenceUnchanged": true,
+        "publishingTruthy": true,
+        "deferred": "d3"
+      },
+      {
+        "delivery": "d4",
+        "returnedNull": true,
+        "baseReferenceUnchanged": true,
+        "publishingTruthy": true,
+        "deferred": "d4"
+      }
+    ],
+    "actualTwoDeliveryVirtualMutant": [
+      {
+        "delivery": "d3",
+        "returnedNull": true,
+        "baseReferenceUnchanged": true,
+        "publishingTruthy": false,
+        "deferred": "d3"
+      },
+      {
+        "delivery": "d4",
+        "returnedNull": false,
+        "baseReferenceUnchanged": false,
+        "publishingTruthy": false,
+        "deferred": "d3"
+      }
+    ]
+  },
+  "dynamicGuardOriginalFixture": [
+    {
+      "choice": "expected",
+      "nEqE": true,
+      "nEqS": false,
+      "hadInterferingReferenceChange": true,
+      "exit": "return_submitted",
+      "versionKind": null,
+      "calls": [
+        "update_project_state"
+      ]
+    },
+    {
+      "choice": "submitted",
+      "nEqE": false,
+      "nEqS": true,
+      "hadInterferingReferenceChange": true,
+      "exit": "return_submitted",
+      "versionKind": "raw",
+      "calls": [
+        "update_project_state"
+      ]
+    },
+    {
+      "choice": "other",
+      "nEqE": false,
+      "nEqS": false,
+      "hadInterferingReferenceChange": true,
+      "exit": "continued_to_next_external_call",
+      "versionKind": "raw",
+      "calls": [
+        "update_project_state",
+        "update_project_state"
+      ]
+    }
+  ],
+  "negativeControls": {
+    "unknownCallRejected": true,
+    "cyclicJustificationRejected": true
+  },
+  "scope": "narrow frozen AST paths; plain data/intrinsic contracts conditional, no global writer closure; fixture mocks only, no React/native/app reachability"
+}

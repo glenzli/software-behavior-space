@@ -1,0 +1,119 @@
+{
+  "summary": {
+    "PROVED": 3,
+    "REFUTED": 2,
+    "UNKNOWN": 4
+  },
+  "queries": [
+    {
+      "id": "python-basic",
+      "verdict": "PROVED",
+      "method": "static-support",
+      "coverage": {
+        "full_points": 8,
+        "checked_representatives": 2,
+        "points_per_representative": 4
+      },
+      "source_sha": "aaa8b461538d99d7637e05f292800067cbd4f12ba2fa258585c6246a569323aa",
+      "requirement_sha": "04307eca1b01337a954cce10c42dac948350db1e06cade4d05b73bd382b5946a",
+      "cache": "new",
+      "reason": null
+    },
+    {
+      "id": "js-journal",
+      "verdict": "REFUTED",
+      "method": "static-support",
+      "coverage": {
+        "full_points": 8,
+        "checked_representatives": 4,
+        "points_per_representative": 2
+      },
+      "source_sha": "2b4d8069017629aed350c6a9833b1d087a1ebca014068d91d40a286a16f2a9e6",
+      "requirement_sha": "b5683a45835d1841773f988ef04e35e4108cd39f1911847b9af2a83afa603297",
+      "cache": "new",
+      "reason": null
+    },
+    {
+      "id": "c-parity",
+      "verdict": "PROVED",
+      "method": "finite-exact",
+      "coverage": {
+        "full_points": 8,
+        "checked_representatives": 8,
+        "exact_quotient_classes": 8
+      },
+      "source_sha": "48fd106802254db0658d202fb8169cb8e416a01856ee6c2060de209aa569b364",
+      "requirement_sha": "21b21f04d2bf07b399802e25ad34dd338faa38237f8e797000aa098da33d0185",
+      "cache": "new",
+      "reason": null
+    },
+    {
+      "id": "paint-scale",
+      "verdict": "PROVED",
+      "method": "paint-record-support",
+      "coverage": {
+        "full_points": 20736,
+        "checked_representatives": 9,
+        "points_per_representative": 2304
+      },
+      "source_sha": "52f0cb30a751dcbff05d702f8651060833f93302cd877d83f6c93c8eb43e4769",
+      "requirement_sha": "a8f478d62e9660ba4e9ae9ed95112438364ad7acad1896ca86524d6d21bdbc88",
+      "cache": "new",
+      "reason": null
+    },
+    {
+      "id": "paint-uniform",
+      "verdict": "REFUTED",
+      "method": "paint-record-support",
+      "coverage": {
+        "full_points": 20736,
+        "checked_representatives": 9,
+        "points_per_representative": 2304
+      },
+      "source_sha": "52f0cb30a751dcbff05d702f8651060833f93302cd877d83f6c93c8eb43e4769",
+      "requirement_sha": "ebf5ea2c13d81df3e76b00b86ffced0ab418f44e606576db64058fa7ad5913d8",
+      "cache": "new",
+      "reason": null
+    },
+    {
+      "id": "durable-query",
+      "verdict": "UNKNOWN",
+      "method": null,
+      "coverage": null,
+      "source_sha": "aaa8b461538d99d7637e05f292800067cbd4f12ba2fa258585c6246a569323aa",
+      "requirement_sha": "020ec1723217164ee3b0b33f7c472b4c6cace9c6107ec956f848ad02d838adda",
+      "cache": "new",
+      "reason": "unsupported requirement variable durable_receipt"
+    },
+    {
+      "id": "explicit-unavailable-smt",
+      "verdict": "UNKNOWN",
+      "method": null,
+      "coverage": null,
+      "source_sha": "aaa8b461538d99d7637e05f292800067cbd4f12ba2fa258585c6246a569323aa",
+      "requirement_sha": "04307eca1b01337a954cce10c42dac948350db1e06cade4d05b73bd382b5946a",
+      "cache": "new",
+      "reason": "competitive SMT/BV solver not registered in this driver; no substitution"
+    },
+    {
+      "id": "unregistered-source",
+      "verdict": "UNKNOWN",
+      "method": null,
+      "coverage": null,
+      "source_sha": null,
+      "requirement_sha": null,
+      "cache": "new",
+      "reason": "source adapter not registered: wave-guard"
+    },
+    {
+      "id": "paint-budget",
+      "verdict": "UNKNOWN",
+      "method": null,
+      "coverage": null,
+      "source_sha": "52f0cb30a751dcbff05d702f8651060833f93302cd877d83f6c93c8eb43e4769",
+      "requirement_sha": "b7a6a91967c416e4ca8dd04e2166e1f3dd662e049cbfccd990ce689804353087",
+      "cache": "new",
+      "reason": "Paint support representative budget exceeded; no certified fallback registered"
+    }
+  ]
+}

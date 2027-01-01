@@ -1,0 +1,279 @@
+{
+  "assumption_probe_results": {
+    "P1": "LOCAL CONDITIONAL: strict native next_revision given valid in-range canonical previous; global canonical unproved, actual mock alias and NaN disprove broader reduction",
+    "P2": "LOCAL CONDITIONAL: lock guards selected paths, all writers/no reset unproved",
+    "P3": "MISSING production identity; wire payload has no commit/generation token",
+    "P4": "LOCAL CONDITIONAL: selected Rust return chain + frontend await/verify; same attempt/commit not observed natively",
+    "P5": "CONTROLLED fixture only for mocks; all live merge/dispatch/reentry paths unproved",
+    "source_pins_and_recognized_anchors": "PASS frozen reviewed extraction, not semantic proof of all program owners",
+    "unique_effect_from_revision": "REFUTED conditional equal-revision guard model, no actual Rust execution"
+  },
+  "fixture_rows": 12,
+  "limits": "Conditionally proved upper exclusion and same-fixture lower witnesses only; no native trace, no production proof, no runtime claim, no arbitrary AST proof.",
+  "manifest_sha256": "6e88e5c6bf3847f68ea269a6289832735fab6d0091a2ce04d3f04599877d2cec",
+  "negative_controls": {
+    "alias_effect_ids": "distinct effect identities required",
+    "claim_symbolic_identity_observed": "unearned observed identity",
+    "collapse_order_to_one_case": "missing relative-order branch",
+    "different_generation": "owner/effect/attempt/role mismatch: deliver",
+    "forged_cycle": "non-derived inequality",
+    "incorrect_mid_endpoint": "wrong bad predicate",
+    "missing_emit_delivery_order": "chronology incomplete or narrowed beyond declared scope",
+    "replace_native_event_identity": "owner/effect/attempt/role mismatch: deliver",
+    "unjustified_extra_order": "chronology incomplete or narrowed beyond declared scope",
+    "wrong_ack_attempt": "owner/effect/attempt/role mismatch: ack"
+  },
+  "negative_cycle_weights": {
+    "cas<external": -1,
+    "external<cas": -1
+  },
+  "promotion_controls": {
+    "fixture_to_production": "UNKNOWN",
+    "missing_identity_premise": "REJECT",
+    "prefix_to_terminal": "UNKNOWN"
+  },
+  "small_integer_order_sanity_cases": 672,
+  "source_binding": {
+    "app/src-tauri/src/project_manager.rs": {
+      "anchors": 2,
+      "live_same": false,
+      "sha256": "0ac11d5e2e2123f7d588440bd01d5f29576385f1315b8de84254488ace03a3ec"
+    },
+    "app/src-tauri/src/project_operations.rs": {
+      "anchors": 11,
+      "live_same": false,
+      "sha256": "07a1b7dd9f9ba7514985c5a1a6917f85ae5d86467cc9ad5e576fe78c6445710f"
+    },
+    "app/src-tauri/src/project_storage.rs": {
+      "anchors": 4,
+      "live_same": false,
+      "sha256": "de9d9e4b3710ff77249eeb0301de26a9b3abd4fdba6422c257ed6a990867c7df"
+    },
+    "app/src/ProjectContext.tsx": {
+      "anchors": 5,
+      "live_same": false,
+      "sha256": "ce0c7a85b101595e16e3e0637555ba54bdd923e7d9cff647951ba0d2c394d6a5"
+    },
+    "app/src/project/externalUpdates.ts": {
+      "anchors": 4,
+      "live_same": true,
+      "sha256": "061b336ad56c25287f13ce955b4aad755634fd306004c9ed92decb2bf4263dab"
+    },
+    "app/src/project/nativeSync.ts": {
+      "anchors": 14,
+      "live_same": true,
+      "sha256": "55ab7fa3a56e5190cad78df96620df8f09bf8e8acbe0f89cb59967fc54ab4b5d"
+    }
+  },
+  "verdicts": {
+    "Q1": {
+      "assumptions": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "cycle_weights": {
+        "cas<external": -1,
+        "external<cas": -1
+      },
+      "polarity": "upper_excluded",
+      "scope": "assumed_native_environment",
+      "verdict": "PROVED_CONDITIONAL"
+    },
+    "Q2": {
+      "missing": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "reason": "local source anchors do not establish universal environment/instrumentation; no same-scope lower witness",
+      "scope": "native_production",
+      "verdict": "UNKNOWN"
+    },
+    "Q3": {
+      "evidence_selector": "actual_first_attempt_cases[outcome=success,band=mid]",
+      "evidence_sha256": "2c4eb6223a415eb0b1766ee5fef2935bd27b001c765354cf8accf67cb30be47e",
+      "native_effect_identity": null,
+      "observed": {
+        "band": "mid",
+        "baseIsSubmitted": true,
+        "calls": [
+          {
+            "cmd": "update_project_state",
+            "expectedLastModified": "2026-12-15T00:00:00.000Z"
+          }
+        ],
+        "deferred": "mid",
+        "exit": "return_submitted",
+        "outcome": "success",
+        "passesNecessaryNativeMonotonicity": false,
+        "received": [
+          {
+            "accepted": false,
+            "token": "mid"
+          }
+        ],
+        "versionKind": null
+      },
+      "polarity": "observed_lower",
+      "scope": "controlled_ts_fixture",
+      "verdict": "REFUTED_FIXTURE",
+      "witness_projection": {
+        "attempt": "fixture-success-mid-attempt",
+        "cut": "first_attempt",
+        "deferred_rank": 1,
+        "delivery": "mid",
+        "exit": "return_submitted",
+        "expected_rank": 0,
+        "identity_scope": "one controlled invocation, event token observed, no native receipt",
+        "native_effect_identity": null,
+        "owner": [
+          "W",
+          "fixture-active-object"
+        ],
+        "recovery_accepted": false,
+        "submitted_rank": 2,
+        "transport_result": "mock_resolved",
+        "written_branch": "success"
+      }
+    },
+    "Q4": {
+      "durable_effect": "UNKNOWN",
+      "evidence_selector": "switched_after_mock_transport_resolve",
+      "evidence_sha256": "196acea9da0b9424a37a3fb7428b8d7910e1a48503693f5a653acaaed3a368d5",
+      "observed": {
+        "baseIsSubmitted": false,
+        "calls": [
+          {
+            "cmd": "update_project_state",
+            "expectedLastModified": "2026-12-15T00:00:00.000Z"
+          }
+        ],
+        "deferred": "late",
+        "exit": "PROJECT_WORKSPACE_CHANGED",
+        "outcome": "success",
+        "received": [],
+        "versionKind": "raw"
+      },
+      "polarity": "observed_lower",
+      "prefix": [
+        "publishing_begin (asserted)",
+        "update_project_state invoke (recorded)",
+        "fixture late delivery (asserted)",
+        "isActive becomes false (controlled)",
+        "mock resolves (controlled)",
+        "finally clear (asserted)",
+        "PROJECT_WORKSPACE_CHANGED (recorded)"
+      ],
+      "scope": "controlled_ts_fixture",
+      "verdict": "REFUTED_FIXTURE",
+      "witness_projection": {
+        "attempt": "fixture-switched-attempt",
+        "cut": "actual_terminal_error",
+        "happens_before": [
+          [
+            "begin",
+            "req"
+          ],
+          [
+            "req",
+            "late"
+          ],
+          [
+            "late",
+            "switch"
+          ],
+          [
+            "switch",
+            "response"
+          ],
+          [
+            "response",
+            "clear"
+          ],
+          [
+            "clear",
+            "error"
+          ]
+        ],
+        "identity_scope": "one controlled invocation; no native receipt",
+        "native_effect_identity": null,
+        "occurrence_nodes": [
+          {
+            "actor": "frontend",
+            "evidence": "asserted harness",
+            "kind": "publishing_begin",
+            "node": "begin"
+          },
+          {
+            "actor": "frontend",
+            "evidence": "recorded call",
+            "kind": "invoke_request",
+            "node": "req"
+          },
+          {
+            "actor": "frontend",
+            "delivery": "late",
+            "evidence": "asserted harness",
+            "kind": "deferral_input",
+            "native_effect": null,
+            "node": "late"
+          },
+          {
+            "actor": "controlled_environment",
+            "evidence": "controlled",
+            "kind": "isActive_false",
+            "node": "switch"
+          },
+          {
+            "actor": "mock_transport",
+            "evidence": "controlled",
+            "kind": "mock_transport_resolve",
+            "native_effect": null,
+            "node": "response"
+          },
+          {
+            "actor": "frontend",
+            "evidence": "asserted harness",
+            "kind": "finally_clear",
+            "node": "clear"
+          },
+          {
+            "actor": "frontend",
+            "evidence": "recorded exit",
+            "kind": "terminal_error",
+            "node": "error",
+            "reason": "PROJECT_WORKSPACE_CHANGED"
+          }
+        ],
+        "owner": [
+          "W",
+          "fixture-old-active-object"
+        ]
+      }
+    },
+    "Q5": {
+      "candidate_upper_order": [
+        "request",
+        "native_commit?",
+        "response",
+        "verify_active_error",
+        "finally_clear",
+        "error"
+      ],
+      "observed_fixture_is_not_native_lower": true,
+      "reason": "open upper permits native commit followed by workspace change, but no genuine shared-effect receipt or production trace",
+      "scope": "native_production",
+      "verdict": "UNKNOWN"
+    },
+    "Q6": {
+      "reason": "harness STOP_AFTER_FIRST_ATTEMPT is intervention at next call, not nativeSync full-operation terminal semantics",
+      "scope": "controlled_ts_fixture",
+      "verdict": "UNKNOWN"
+    }
+  }
+}

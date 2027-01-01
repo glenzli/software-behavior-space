@@ -1,0 +1,46 @@
+{
+  "format":"finite-sbs-requirement-set/1",
+  "domain":{"draft":"bool","dirty":"bool","parity":"bool"},
+  "requirements":{
+    "R1-basic": {
+      "requires":["lit",true],
+      "ensures":[
+        {"id":"return-ok","expr":["eq",["var","result"],["lit","OK"]]},
+        {"id":"keep-draft","expr":["eq",["var","post.draft"],["var","pre.draft"]]},
+        {"id":"clear-dirty","expr":["eq",["var","post.dirty"],["lit",false]]}
+      ],
+      "observe":{"state":["draft"],"outputs":[["var","result"],["var","post.draft"]]}
+    },
+    "R2-journal": {
+      "requires":["lit",true],
+      "ensures":[
+        {"id":"return-ok","expr":["eq",["var","result"],["lit","OK"]]},
+        {"id":"keep-draft","expr":["eq",["var","post.draft"],["var","pre.draft"]]},
+        {"id":"clear-dirty","expr":["eq",["var","post.dirty"],["lit",false]]},
+        {"id":"exact-local-journal","expr":["eq",["var","returned_log"],["ite",["var","pre.dirty"],["list",["var","pre.draft"]],["list"]]]}
+      ],
+      "observe":{"state":["draft"],"outputs":[["var","result"],["var","post.draft"],["var","returned_log"]]}
+    },
+    "R3-parity": {
+      "requires":["lit",true],
+      "ensures":[
+        {"id":"return-ok","expr":["eq",["var","result"],["lit","OK"]]},
+        {"id":"keep-draft","expr":["eq",["var","post.draft"],["var","pre.draft"]]},
+        {"id":"clear-dirty","expr":["eq",["var","post.dirty"],["lit",false]]},
+        {"id":"exact-local-journal","expr":["eq",["var","returned_log"],["ite",["var","pre.dirty"],["list",["var","pre.draft"]],["list"]]]},
+        {"id":"toggle-parity","expr":["eq",["var","post.parity"],["not",["var","pre.parity"]]]}
+      ],
+      "observe":{"state":["draft"],"outputs":[["var","result"],["var","returned_log"],["var","post.parity"]]}
+    },
+    "U-durable": {
+      "requires":["lit",true],
+      "ensures":[{"id":"durable","expr":["eq",["var","durable_receipt"],["lit",true]]}],
+      "observe":{"state":["draft"],"outputs":[["var","result"]]}
+    },
+    "U-empty": {
+      "requires":["lit",false],
+      "ensures":[{"id":"return-ok","expr":["eq",["var","result"],["lit","OK"]]}],
+      "observe":{"state":["draft"],"outputs":[["var","result"]]}
+    }
+  }
+}

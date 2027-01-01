@@ -1,0 +1,379 @@
+{
+  "candidate": {
+    "attempt": "A",
+    "bad_edges": [
+      [
+        "d",
+        "e",
+        -1
+      ],
+      [
+        "s",
+        "d",
+        0
+      ]
+    ],
+    "branch_certificates": [
+      {
+        "derived_edges": [
+          [
+            "e",
+            "d",
+            0
+          ]
+        ],
+        "negative_cycle": [
+          [
+            "d",
+            "e",
+            -1
+          ],
+          [
+            "e",
+            "d",
+            0
+          ]
+        ],
+        "order": [
+          "external",
+          "cas"
+        ]
+      },
+      {
+        "derived_edges": [
+          [
+            "d",
+            "s",
+            -1
+          ]
+        ],
+        "negative_cycle": [
+          [
+            "s",
+            "d",
+            0
+          ],
+          [
+            "d",
+            "s",
+            -1
+          ]
+        ],
+        "order": [
+          "cas",
+          "external"
+        ]
+      }
+    ],
+    "cas_effect": "K",
+    "delivery": "J",
+    "external_effect": "D",
+    "happens_before": [
+      [
+        "req",
+        "cas"
+      ],
+      [
+        "cas",
+        "ack"
+      ],
+      [
+        "external",
+        "emit"
+      ],
+      [
+        "emit",
+        "deliver"
+      ],
+      [
+        "deliver",
+        "clear"
+      ],
+      [
+        "ack",
+        "clear"
+      ],
+      [
+        "begin",
+        "req"
+      ],
+      [
+        "begin",
+        "deliver"
+      ]
+    ],
+    "nodes": [
+      {
+        "actor": "frontend",
+        "attempt": "A",
+        "id": "begin",
+        "kind": "publishing_begin",
+        "owner": [
+          "W",
+          "generation-1"
+        ]
+      },
+      {
+        "actor": "frontend",
+        "attempt": "A",
+        "id": "req",
+        "kind": "invoke_request",
+        "owner": [
+          "W",
+          "generation-1"
+        ]
+      },
+      {
+        "actor": "native",
+        "after": "s",
+        "attempt": "A",
+        "before": "e",
+        "effect": "K",
+        "id": "cas",
+        "kind": "cas_commit",
+        "owner": [
+          "W",
+          "generation-1"
+        ]
+      },
+      {
+        "actor": "native",
+        "after": "d",
+        "effect": "D",
+        "id": "external",
+        "kind": "strict_external_commit",
+        "owner": [
+          "W",
+          "generation-1"
+        ]
+      },
+      {
+        "actor": "native",
+        "effect": "D",
+        "id": "emit",
+        "kind": "emit",
+        "owner": [
+          "W",
+          "generation-1"
+        ]
+      },
+      {
+        "actor": "frontend",
+        "delivery": "J",
+        "effect": "D",
+        "id": "deliver",
+        "kind": "defer_delivery",
+        "owner": [
+          "W",
+          "generation-1"
+        ],
+        "revision": "d"
+      },
+      {
+        "actor": "frontend",
+        "attempt": "A",
+        "effect": "K",
+        "id": "ack",
+        "kind": "written_success",
+        "owner": [
+          "W",
+          "generation-1"
+        ]
+      },
+      {
+        "actor": "frontend",
+        "attempt": "A",
+        "id": "clear",
+        "kind": "finally_clear",
+        "owner": [
+          "W",
+          "generation-1"
+        ]
+      }
+    ],
+    "owner": [
+      "W",
+      "generation-1"
+    ],
+    "provenance": "symbolic only; does not purport to record observed genuine native ids"
+  },
+  "fixture_archive_sha256": "63a061563e7af7ba73a1211d55dc977e4121bea4e666505c0473e946944e6d68",
+  "fixture_harness_sha256": "b0f7e2890abda2081a9762200bd9c51d7c73b648317ca2347d249c23e4c5719c",
+  "premises": {
+    "P1": "valid canonical integer-ms revisions, no overflow in strict next_revision",
+    "P2": "same native workspace and resource generation, operation_lock total order of all relevant commits, no reset/regression, including commits outside compared paths",
+    "P3": "winner event actually comes from strictly advancing native external commit; event occurrence carries identity of that exact commit, emit and delivery; not captured solely from payload fields",
+    "P4": "frontend acknowledged success of the same attempt binds its actual native successful commit, expected e and submitted s; not generic success of another attempt",
+    "P5": "first-attempt normal recovery, same active owner, immutable captured refs, publishing slot isolated, revision-preserving migration, no callback throw/reentry (only needed for acceptance/return behavior)"
+  },
+  "queries": [
+    {
+      "claim": "no_success_mid_winner",
+      "cut": "first_attempt",
+      "id": "Q1",
+      "premises": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "scope": "assumed_native_environment"
+    },
+    {
+      "claim": "no_success_mid_winner",
+      "cut": "first_attempt",
+      "id": "Q2",
+      "premises": [],
+      "scope": "native_production"
+    },
+    {
+      "claim": "no_success_mid_winner",
+      "cut": "first_attempt",
+      "id": "Q3",
+      "premises": [],
+      "scope": "controlled_ts_fixture"
+    },
+    {
+      "claim": "workspace_error_implies_no_request",
+      "cut": "actual_terminal_error",
+      "id": "Q4",
+      "premises": [],
+      "scope": "controlled_ts_fixture"
+    },
+    {
+      "claim": "workspace_error_implies_no_durable_commit",
+      "cut": "actual_terminal_error",
+      "id": "Q5",
+      "premises": [],
+      "scope": "native_production"
+    },
+    {
+      "claim": "sentinel_means_product_failure",
+      "cut": "full_operation_terminal",
+      "id": "Q6",
+      "premises": [],
+      "scope": "controlled_ts_fixture"
+    }
+  ],
+  "revision_domain": "integer canonical UTC milliseconds, valid and strictly advancing native next_revision within representable range",
+  "schema": "storybook-first-attempt-effect-certificate-v1",
+  "scope": "first write attempt from captured expected e<submitted s, canonical ms, active owner/no reentry for acceptance theorem; separate switch-workspace path; no full loop success claim",
+  "source_pins": {
+    "app/src-tauri/src/project_manager.rs": {
+      "sha256": "0ac11d5e2e2123f7d588440bd01d5f29576385f1315b8de84254488ace03a3ec",
+      "spans": [
+        {
+          "lines": [
+            249,
+            271
+          ],
+          "sha256": "f75bb1cc4badfd1e4d760ea61ba9e025726bcfeb66b879e96bd74fc700ba0f20"
+        }
+      ]
+    },
+    "app/src-tauri/src/project_operations.rs": {
+      "sha256": "07a1b7dd9f9ba7514985c5a1a6917f85ae5d86467cc9ad5e576fe78c6445710f",
+      "spans": [
+        {
+          "lines": [
+            80,
+            113
+          ],
+          "sha256": "5498162af724e7e35b24cdc767bbdab7a6c75ef9e6d2f78e660e72983e1659dc"
+        },
+        {
+          "lines": [
+            115,
+            123
+          ],
+          "sha256": "450129f739a9680f6965cf5cca55c81b091d03e237e638eb1f83cc623ea9ac94"
+        },
+        {
+          "lines": [
+            165,
+            193
+          ],
+          "sha256": "0b425c5e619f3ee50feca15e66e5bfc2abb47ee15de12772c8490d2e8901c3ec"
+        },
+        {
+          "lines": [
+            196,
+            211
+          ],
+          "sha256": "da5a6be5fec5f93f7b79bac5ca1b910afbd1cea69f13849f3f133e8a86406dc8"
+        }
+      ]
+    },
+    "app/src-tauri/src/project_storage.rs": {
+      "sha256": "de9d9e4b3710ff77249eeb0301de26a9b3abd4fdba6422c257ed6a990867c7df",
+      "spans": [
+        {
+          "lines": [
+            44,
+            69
+          ],
+          "sha256": "a64f5df3fe61eeb68d3d8708cd8bdb009822b63b6acd47df802a19349ba4d436"
+        }
+      ]
+    },
+    "app/src/ProjectContext.tsx": {
+      "sha256": "ce0c7a85b101595e16e3e0637555ba54bdd923e7d9cff647951ba0d2c394d6a5",
+      "spans": [
+        {
+          "lines": [
+            177,
+            201
+          ],
+          "sha256": "59d06486f457f876d5f723cc11875e0d071b2717f28af1b1b82c8d4b250f64b4"
+        },
+        {
+          "lines": [
+            275,
+            279
+          ],
+          "sha256": "59f5ffc557c0186d8158b0351dd60ab13209da2e3179924e9f8c52b7c1e0f727"
+        }
+      ]
+    },
+    "app/src/project/externalUpdates.ts": {
+      "sha256": "061b336ad56c25287f13ce955b4aad755634fd306004c9ed92decb2bf4263dab",
+      "spans": [
+        {
+          "lines": [
+            6,
+            12
+          ],
+          "sha256": "224676794015af36597a960b81ccd06eabb1ba82c0369168aa9e9f3d733145b0"
+        }
+      ]
+    },
+    "app/src/project/nativeSync.ts": {
+      "sha256": "55ab7fa3a56e5190cad78df96620df8f09bf8e8acbe0f89cb59967fc54ab4b5d",
+      "spans": [
+        {
+          "lines": [
+            31,
+            44
+          ],
+          "sha256": "16a7da74a15c39ff35ac1bdfd7a77fac5d48a5529e5331d13e56db79a19a5ac8"
+        },
+        {
+          "lines": [
+            90,
+            105
+          ],
+          "sha256": "95b357fe0c56b188472ea180f9be81e9d49124e7e12eb3ca92da713fbf522dee"
+        },
+        {
+          "lines": [
+            107,
+            124
+          ],
+          "sha256": "5da6979ce3a1601e350fa6cebe05d2e95217c5eeee39317ab9283ce71a2a2d74"
+        }
+      ]
+    }
+  },
+  "source_revision": "9e3353d39418f1577248dfe74d986099ebd4e16f"
+}

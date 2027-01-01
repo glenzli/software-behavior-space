@@ -1,0 +1,303 @@
+{
+  "revision": "6f740969ae0c6188e6845a9d62995f7890981669",
+  "sourceBindings": {
+    "src/editor/layer-reorder.ts": {
+      "sha256": "1038f2d4eee06287fe65708f7d67c9e45d643083c2ca7b7d97a3219d0d9193c4",
+      "liveSame": true
+    },
+    "src/editor/layers.ts": {
+      "sha256": "fac7fc6aef92dbdbac8e8f57c5ec7524f636bb5a18d91423afe42529483f57e8",
+      "liveSame": true
+    },
+    "src/editor/store.ts": {
+      "sha256": "00e96c599dcd84ba3ba0f34f85a516306db498e28513557b60ba09aaa1581622",
+      "liveSame": true
+    },
+    "src/ui/useLayerDrag.ts": {
+      "sha256": "a299cf9b38fdeb2094c0e3d49dd8a04dd257b53bffb6b2fc22978d8141e4ed4b",
+      "liveSame": true
+    },
+    "src/editor/document.ts": {
+      "sha256": "318638ae763424c9700b0b75c45a12dfb4b8572ab6707c312da2ccbb763c3b98",
+      "liveSame": false
+    }
+  },
+  "tsSha": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+  "ast": {
+    "sourceFunctions": {
+      "depthOf": {
+        "lines": [
+          14,
+          16
+        ],
+        "sha256": "228dd83f5a2c0227d36378f50b2c29ecf1234f748fa185e98c3618b4499efcdd"
+      },
+      "prepareLayerDrag": {
+        "lines": [
+          18,
+          29
+        ],
+        "sha256": "23891924be68bf9d566b509e9dbc45ba0abcaff04f6bdec59891caecc28b2605"
+      },
+      "layerDropDestination": {
+        "lines": [
+          31,
+          44
+        ],
+        "sha256": "fd782b93ec7d6cf113342243a063af2aa6ae9072c137bbcb01646e573dca1a46"
+      },
+      "reorderLayers": {
+        "lines": [
+          46,
+          67
+        ],
+        "sha256": "0669867c0c26eb6d00235f6f5df97f01c9a1b2e9e51dfd3b5d0273e879b1e828"
+      },
+      "selectedRoots": {
+        "lines": [
+          37,
+          53
+        ],
+        "sha256": "927ffcbb1d64b2728e60f0a54287b480f8ea31baa34f06d9b7cea37b29f6d6de"
+      },
+      "findLayer": {
+        "lines": [
+          14,
+          28
+        ],
+        "sha256": "08938f29e1ef20bb6a00fc9a0db1ffcf8ced99743b2a9229bcb951575944e201"
+      },
+      "checkLayerTree": {
+        "lines": [
+          122,
+          129
+        ],
+        "sha256": "89258c230c80bd09e9e729bdd5544fb476768a5558fbf659b5380dc127d9e9f3"
+      },
+      "finish": {
+        "lines": [
+          92,
+          114
+        ],
+        "sha256": "4c0fc0e1950ac595a105b111af34db85e43f52c7b1373d88c500bcef2d1ad0f5"
+      },
+      "edit": {
+        "lines": [
+          153,
+          164
+        ],
+        "sha256": "8cf1c7b8ce1fadb37bf1c9ae84ae76bbd3293a04405eea92e0e60c107f89d088"
+      },
+      "commitPreview": {
+        "lines": [
+          140,
+          145
+        ],
+        "sha256": "e7a09a56cfcb5e1c79d388728f178235b10f506cab136f155b6dd4ac74e7acd6"
+      },
+      "commit": {
+        "lines": [
+          124,
+          138
+        ],
+        "sha256": "3e442f9b00edd0c07486d477c29e5bd9949a1b78d69882c834988f56cddab96d"
+      },
+      "publish": {
+        "lines": [
+          53,
+          64
+        ],
+        "sha256": "5d3ea722c6c4301cfc016e93d8ef155534a4dddb503a9b7637fbf8efba618b5d"
+      }
+    },
+    "ownership": {
+      "prepare": {
+        "directMutations": {
+          "assignments": [],
+          "updates": [],
+          "methods": []
+        },
+        "reads": [
+          "selectedRoots",
+          "locked",
+          "parent locks",
+          "clip stack identity",
+          "group height"
+        ],
+        "writesInput": [],
+        "returns": [
+          "same root ref",
+          "selected antichain refs",
+          "exact root IDs",
+          "clip kind",
+          "max group height"
+        ]
+      },
+      "selectedRoots": {
+        "directMutations": {
+          "assignments": [],
+          "updates": [],
+          "methods": [
+            "result.push"
+          ]
+        },
+        "fresh": "result=[]",
+        "noRecursionUnderSelected": true
+      },
+      "rewrite": {
+        "directMutations": {
+          "assignments": [],
+          "updates": [],
+          "methods": [
+            "next.splice"
+          ]
+        },
+        "fresh": "next=standard filter.map result",
+        "writesInput": [],
+        "sharedRefs": [
+          "incoming selected roots",
+          "unmodified layers"
+        ]
+      },
+      "destination": {
+        "required": "same snapshot + authentic preparation; surviving owner, target guard, stack kind, depth residual",
+        "ordinaryDepthBound": "h+H_M<=MAX_LAYER_DEPTH",
+        "clipped": "same stack"
+      },
+      "downstream": {
+        "freshnessCheck": "root array reference only",
+        "validation": "depth and count only; no ID uniqueness/lock validation",
+        "prefix": "commitPreview before update/validation"
+      }
+    },
+    "domainContracts": [
+      "finite acyclic typed layer tree with unique nonempty IDs, proper ordinary/group-child and adjustment-only clip stacks",
+      "plain dense arrays and data records; built-in array/Set semantics, no accessor/proxy/monkey patch/reentry/throws in these primitive operations",
+      "same immutable logical capture and unmodified LayerDrag fields; only opaque nonstructural payload retained by reference",
+      "caller validates original depth/count; selected roots/ancestor locks as source policy, no inferred stronger descendant lock semantics",
+      "store fixture uses explicit standard data/pure updater/no reentry; no native rendering or durable storage"
+    ]
+  },
+  "finiteOracle": {
+    "fixtures": 5,
+    "tests": 4234,
+    "prepared": 2614,
+    "allowed": 775,
+    "rejectedPrepare": 1620,
+    "rejectedDrop": 1839,
+    "ordinary": 759,
+    "clipCases": 16,
+    "noChange": 140,
+    "depthBoundaryCases": 12,
+    "countBoundaryCase": 1,
+    "heightPairContexts": 78,
+    "staleGuardCertificateRejected": true
+  },
+  "boundaryWitnesses": {
+    "forgedHeight": {
+      "originalHeight": 12,
+      "preparedHeight": 1,
+      "forgedHeight": 0,
+      "resultHeight": 13,
+      "downstream": "checkLayerTree rejects"
+    },
+    "staleCapability": {
+      "sameRoot": true,
+      "selectedNowLocked": true,
+      "freshPrepareRejects": true,
+      "resultOrder": [
+        "b",
+        "a"
+      ],
+      "checkLayerTree": "accepts"
+    },
+    "duplicateOwner": {
+      "initialCount": 3,
+      "outputCount": 4,
+      "sameMovedRefInsertedTwice": true,
+      "treeValidator": "accepts both malformed input and output"
+    },
+    "failedEditPrefix": {
+      "noPreview": {
+        "before": {
+          "version": 1,
+          "previewing": false
+        },
+        "after": {
+          "version": 1,
+          "previewing": false,
+          "undoLabel": null,
+          "firstLayerName": "a"
+        },
+        "publishedDuringFailedEdit": []
+      },
+      "withPreview": {
+        "before": {
+          "version": 1,
+          "previewing": true
+        },
+        "after": {
+          "version": 2,
+          "previewing": false,
+          "undoLabel": "preview-edit",
+          "firstLayerName": "previewed"
+        },
+        "publishedDuringFailedEdit": [
+          {
+            "version": 2,
+            "previewing": false,
+            "undoLabel": "preview-edit",
+            "name": "previewed"
+          }
+        ]
+      }
+    },
+    "reentryAfterFreshnessCheck": {
+      "preRootReferencePassed": true,
+      "subscribedCallbackReentered": true,
+      "publishedStates": [
+        {
+          "version": 2,
+          "ids": [
+            "a",
+            "b"
+          ],
+          "previewing": false
+        },
+        {
+          "version": 3,
+          "ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "previewing": false
+        },
+        {
+          "version": 4,
+          "ids": [
+            "b",
+            "a"
+          ],
+          "previewing": false
+        }
+      ],
+      "interveningLayerCAbsentAfterCapturedMove": true
+    },
+    "listenerThrowsAfterCommit": {
+      "terminal": "FIXTURE_LISTENER_FAILURE",
+      "versionBefore": 1,
+      "versionAfter": 2,
+      "committedOrder": [
+        "b",
+        "a"
+      ]
+    },
+    "successfulStoreCommit": {
+      "newVersion": 2,
+      "published": 1,
+      "selectedId": "a"
+    }
+  },
+  "scope": "conditional real source structural identities and local execution on explicit data fixtures; no production root immutability/unique ID global proof, React or native persistence claim"
+}
