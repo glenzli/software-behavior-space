@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第三十六期 · 同一策略何时首次失去保障](experiments/horizon-rank/REPORT.md)** · [双时钟与最短秩](docs/horizon-rank.md) · [时域前沿入口](scripts/horizon_rank.py) · [归档证书](experiments/horizon-rank/receipts/proof.json)
 - **[第三十五期 · 新增答案，旧的下界还能用吗](experiments/readout-reuse/REPORT.md)** · [读数下界与紧边](docs/readout-reuse.md) · [旧证书复用入口](scripts/readout_reuse.py) · [归档证书](experiments/readout-reuse/receipts/proof.json)
 - **[第三十四期 · 六个端点可以核验多少能力包](experiments/capability-frontier/REPORT.md)** · [偏序和边界覆盖](docs/capability-frontier.md) · [反链验证入口](scripts/capability_frontier.py) · [归档证书](experiments/capability-frontier/receipts/proof.json)
 - **[第三十三期 · 跨调用身份与共同见证](experiments/call-link/REPORT.md)** · [共同中间状态](docs/call-link.md) · [路径组合入口](scripts/call_link.py) · [归档证书](experiments/call-link/receipts/proof.json)
@@ -49,6 +50,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 同一策略何时首次失去保障
+
+在固定旧 Storybook 驱动的九状态、六命令和十二个可限制观察动作槽中，区分执行两条命令和随后仍需许可非阻塞的两个查询。两者均能保留 36 个两步通过词；至少三条命令无同域固定安全策略。31 个参数化删除节点复核两种时域，原有全前缀证书保持不变。
+
+```sh
+python3 -I -S -B scripts/horizon_rank.py --check experiments/horizon-rank/receipts/proof.json
+```
+
+[第三十六期报告](experiments/horizon-rank/REPORT.md)分别核对最短已通过前缀、必需项、已知坏边与未知边。可选 `--reference` 独立枚举 4,096 张策略表，不是日常发证或复验所需。旧驱动与手动入口的计步和权限不可互换；真实运行仍是 UNKNOWN。
 
 ## 新增答案，旧的下界还能用吗
 

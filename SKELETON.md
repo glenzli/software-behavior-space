@@ -241,3 +241,9 @@
 
 - [CLI](scripts/readout_reuse.py)由[固定归档与源字节检查](src/readout_reuse/admission.py)和[源标签适配](src/readout_reuse/case.py)确定作用域，不把冻结证书变为实时运行承诺。复用现有 adaptive-observation 独立 checker 核验原来游戏的最优证明。
 - [紧边与联合叶核验](src/readout_reuse/reuse.py)逐行投影并验证实际给定替代树，不新建优化器；[独立产品合取捷径](src/readout_reuse/chain.py)仅支持完整正质量、纯嵌套布尔字面量。[证书](src/readout_reuse/certificate.py)结合这些限定见证，分开既有联合参考和实际源漂移。见[数学条件](docs/readout-reuse.md)、[报告](experiments/readout-reuse/REPORT.md)、[专项测试](test/readout_reuse/)。
+
+## 固定策略的时域秩
+
+- [CLI](scripts/horizon_rank.py)通过[归档准入与证书](src/horizon_rank/certificate.py)复核旧 Storybook 驱动的来源、必需项和计步，和手动入口能力域分开。
+- [固定策略秩](src/horizon_rank/rank.py)独立核对通过距离、局部失效、已知坏边和未知边，支持命令步与到达边界的统一 phase。原全前缀求解器及其证书不改。
+- [时域前沿](src/horizon_rank/frontier.py)复用原粗观察删除核与词计数器，核对必要子树和生效区间；[全掩码参考](src/horizon_rank/reference.py)为可选独立对照。见[数学条件](docs/horizon-rank.md)、[报告](experiments/horizon-rank/REPORT.md)及[专项测试](test/horizon_rank/)。
