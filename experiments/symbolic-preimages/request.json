@@ -1,0 +1,494 @@
+{
+  "cases": [
+    {
+      "basis": [
+        [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "kind"
+          ],
+          [
+            "lit",
+            {
+              "sort": "PROTOCOL_OR_PYTHON_EXACT_TEXT_ASCII",
+              "value": "RAISE"
+            }
+          ]
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "exception",
+            "message"
+          ],
+          [
+            "lit",
+            {
+              "sort": "PROTOCOL_OR_PYTHON_EXACT_TEXT_ASCII",
+              "value": "unsupported LibRaw orientation: 7"
+            }
+          ]
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "exception",
+            "message"
+          ],
+          [
+            "lit",
+            {
+              "sort": "PROTOCOL_OR_PYTHON_EXACT_TEXT_ASCII",
+              "value": "unsupported LibRaw orientation: 07"
+            }
+          ]
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "params",
+            "libraw_orientation"
+          ],
+          [
+            "lit",
+            {
+              "decimal": "5",
+              "sort": "EXACT_BUILTIN_PYTHON_INT_SAFE_DECIMAL"
+            }
+          ]
+        ],
+        [
+          "ne",
+          [
+            "read",
+            "params",
+            "libraw_orientation"
+          ],
+          [
+            "lit",
+            {
+              "decimal": "0",
+              "sort": "EXACT_BUILTIN_PYTHON_INT_SAFE_DECIMAL"
+            }
+          ]
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "value"
+          ],
+          [
+            "lit",
+            {
+              "decimal": "8",
+              "sort": "EXACT_BUILTIN_PYTHON_INT_SAFE_DECIMAL"
+            }
+          ]
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "params",
+            "libraw_orientation"
+          ],
+          [
+            "read",
+            "params",
+            "libraw_orientation"
+          ]
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "exception",
+            "message"
+          ],
+          [
+            "read",
+            "outcome",
+            "exception",
+            "message"
+          ]
+        ],
+        [
+          "eq",
+          [
+            "array",
+            [
+              "lit",
+              {
+                "decimal": "0",
+                "sort": "EXACT_BUILTIN_PYTHON_INT_SAFE_DECIMAL"
+              }
+            ],
+            [
+              "read",
+              "outcome",
+              "exception",
+              "message"
+            ]
+          ],
+          [
+            "array",
+            [
+              "lit",
+              {
+                "decimal": "1",
+                "sort": "EXACT_BUILTIN_PYTHON_INT_SAFE_DECIMAL"
+              }
+            ],
+            [
+              "lit",
+              {
+                "sort": "PROTOCOL_OR_PYTHON_EXACT_TEXT_ASCII",
+                "value": "unsupported LibRaw orientation: 7"
+              }
+            ]
+          ]
+        ],
+        [
+          "contains",
+          [
+            "array",
+            [
+              "lit",
+              {
+                "sort": "PROTOCOL_OR_PYTHON_EXACT_TEXT_ASCII",
+                "value": "unsupported LibRaw orientation: 7"
+              }
+            ],
+            [
+              "read",
+              "outcome",
+              "exception",
+              "message"
+            ]
+          ],
+          [
+            "lit",
+            {
+              "sort": "PROTOCOL_OR_PYTHON_EXACT_TEXT_ASCII",
+              "value": "unsupported LibRaw orientation: 7"
+            }
+          ]
+        ],
+        [
+          "lit",
+          {
+            "sort": "BOOL",
+            "value": false
+          }
+        ],
+        [
+          "lit",
+          {
+            "sort": "BOOL",
+            "value": true
+          }
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "exception",
+            "type"
+          ],
+          [
+            "lit",
+            {
+              "sort": "PROTOCOL_OR_PYTHON_EXACT_TEXT_ASCII",
+              "value": "builtins.ValueError"
+            }
+          ]
+        ]
+      ],
+      "language": "Python",
+      "oldScopeRef": "1720e464eebab5e6b0707507962bd268e8fe65cfa3b29a42ec64298f47915a05",
+      "scopeRef": "30d009e6df2aa8e786083421d3a27c5c8c2f7f79f05ab281337e2df06e082327",
+      "sourceRef": "d5811fb44f20a9a5d09b0740810b831932584e21cad8801946b03a978d04123d"
+    },
+    {
+      "basis": [
+        [
+          "eq",
+          [
+            "read",
+            "params",
+            "tool"
+          ],
+          [
+            "lit",
+            {
+              "sort": "EXACT_PRIMITIVE_STRING_CODE_UNITS",
+              "units": [
+                115,
+                101,
+                108,
+                101,
+                99,
+                116
+              ]
+            }
+          ]
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "params",
+            "tool"
+          ],
+          [
+            "lit",
+            {
+              "sort": "EXACT_PRIMITIVE_STRING_CODE_UNITS",
+              "units": [
+                109,
+                111,
+                118,
+                101
+              ]
+            }
+          ]
+        ],
+        [
+          "ne",
+          [
+            "read",
+            "params",
+            "tool"
+          ],
+          [
+            "lit",
+            {
+              "sort": "EXACT_PRIMITIVE_STRING_CODE_UNITS",
+              "units": [
+                114,
+                97,
+                110,
+                103,
+                101
+              ]
+            }
+          ]
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "value"
+          ],
+          [
+            "lit",
+            {
+              "sort": "BOOL",
+              "value": true
+            }
+          ]
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "value"
+          ],
+          [
+            "lit",
+            {
+              "sort": "BOOL",
+              "value": false
+            }
+          ]
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "kind"
+          ],
+          [
+            "lit",
+            {
+              "sort": "PROTOCOL_OR_PYTHON_EXACT_TEXT_ASCII",
+              "value": "RETURN"
+            }
+          ]
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "params",
+            "tool"
+          ],
+          [
+            "read",
+            "params",
+            "tool"
+          ]
+        ],
+        [
+          "eq",
+          [
+            "read",
+            "outcome",
+            "exception",
+            "message"
+          ],
+          [
+            "read",
+            "outcome",
+            "exception",
+            "message"
+          ]
+        ],
+        [
+          "eq",
+          [
+            "array",
+            [
+              "read",
+              "params",
+              "tool"
+            ],
+            [
+              "read",
+              "outcome",
+              "value"
+            ]
+          ],
+          [
+            "array",
+            [
+              "lit",
+              {
+                "sort": "EXACT_PRIMITIVE_STRING_CODE_UNITS",
+                "units": [
+                  109,
+                  111,
+                  118,
+                  101
+                ]
+              }
+            ],
+            [
+              "lit",
+              {
+                "sort": "BOOL",
+                "value": false
+              }
+            ]
+          ]
+        ],
+        [
+          "contains",
+          [
+            "array",
+            [
+              "lit",
+              {
+                "sort": "EXACT_PRIMITIVE_STRING_CODE_UNITS",
+                "units": [
+                  109,
+                  97,
+                  115,
+                  107
+                ]
+              }
+            ],
+            [
+              "read",
+              "params",
+              "tool"
+            ]
+          ],
+          [
+            "lit",
+            {
+              "sort": "EXACT_PRIMITIVE_STRING_CODE_UNITS",
+              "units": [
+                109,
+                111,
+                118,
+                101
+              ]
+            }
+          ]
+        ],
+        [
+          "lit",
+          {
+            "sort": "BOOL",
+            "value": false
+          }
+        ],
+        [
+          "lit",
+          {
+            "sort": "BOOL",
+            "value": true
+          }
+        ],
+        [
+          "eq",
+          [
+            "array",
+            [
+              "read",
+              "params",
+              "tool"
+            ],
+            [
+              "read",
+              "outcome",
+              "exception",
+              "message"
+            ]
+          ],
+          [
+            "array",
+            [
+              "lit",
+              {
+                "sort": "EXACT_PRIMITIVE_STRING_CODE_UNITS",
+                "units": [
+                  98,
+                  114,
+                  117,
+                  115,
+                  104
+                ]
+              }
+            ]
+          ]
+        ]
+      ],
+      "language": "TypeScript",
+      "oldScopeRef": "e11930565f537996e742849e1825da74d96df468a33048bde2583d08da8fbccb",
+      "scopeRef": "7f74d5ab12ada62d8d314fbd4d592b95a4ff9ef67e22277adc902863674c54ba",
+      "sourceRef": "ac44119b32a5fb37cd18a780669ffd1b78cd1da4234d4911126807014f040411"
+    }
+  ],
+  "clock": "SERIAL_FUNCTION_CALL_COMPLETION",
+  "format": "sbs.symbolic-preimage-archive-request/1",
+  "generation": "BASIS_AND_NOT_ORDERED_PAIRS_NESTED_V1",
+  "goal": "ALL_DECLARED_IDEAL_SINGLE_CALL_COMPLETIONS",
+  "monitorContract": "TYPED_FINITE_CO_FINITE_ORDERED_PARTIAL_PREDICATE_V1",
+  "observation": "MATHEMATICAL_QUALIFIED_PARAMS_AND_COMPLETE_EXIT"
+}

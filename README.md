@@ -8,6 +8,7 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 
 **[当前统一评估入口](scripts/sbs_current.py)**：provider 名册、原件资格、单项与同事务多需求评估、明确复验和只读影响计划；[使用规则](docs/assessment-current.md) · [多需求](docs/assessment-batch.md)。历史入口仍保留原证复验。
 
+- **[第六十九期 · 同一有限/余有限代数怎样核验不同语言的三值符号前像](experiments/symbolic-preimages/REPORT.md)** · [有序三值数学规则](docs/symbolic-preimages.md) · [独立谓词基](experiments/symbolic-preimages/request.json) · [归档证书](experiments/symbolic-preimages/receipts/proof.json)
 - **[第六十八期 · 一次静态来源重验，能复用多少独立需求判断](experiments/assessment-batch/REPORT.md)** · [同一事务多需求规则](docs/assessment-batch.md) · [当前 CLI](scripts/sbs_current.py) · [多需求请求](experiments/assessment-batch/requests/ts-two.json) · [批评估证书](experiments/assessment-batch/receipts/ts-two-proof.json)
 - **[第六十七期 · 注册扩展会让旧不相关证明失效吗](experiments/assessment-current/REPORT.md)** · [持久入口与证明所有权](docs/assessment-current.md) · [当前 CLI](scripts/sbs_current.py) · [独立 Python 请求](experiments/assessment-current/requests/assess-orientation-six.json) · [当前条件证书](experiments/assessment-current/receipts/proof-orientation-six.json)
 - **[第六十六期 · 不枚举有界整数域，怎样核验 Python 符号分支与异常前像](experiments/safe-int/REPORT.md)** · [抽象整数数学合同](docs/safe-int.md) · [符号核验入口](scripts/safe_int.mjs) · [独立请求](experiments/safe-int/request.json) · [归档证书](experiments/safe-int/receipts/proof.json)

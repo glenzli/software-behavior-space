@@ -415,3 +415,8 @@
 
 - [持久 CLI](scripts/sbs_current.py)新增明确 batch 请求路由；[独立批 owner](src/assessment/current_batch.py)固定同一当前来源和回执、caller/时钟/观察，复用既有 TS/Python 原核独立资格一次与 typed roster 一次，逐项原监视器；不修改原单项 owner，也无跨事务缓存。
 - 每项保留自己的条件判断、坏见证与 OPEN/观测缺口，源/回执/工具漂移拒绝；签发和复验一致的 canonical UTF-8 proof 预算。见[规则](docs/assessment-batch.md)、[报告](experiments/assessment-batch/REPORT.md)、[专项测试](test/assessment/test_current_batch.py)。当前实际运行 UNKNOWN。
+
+## 有类型的有限/余有限三值前像
+
+- [共同代数](src/symbolic_preimages/core.py)以有资格的数学 carrier、有限支持和有序 T/F/U 作独立符号细化，[固定归档 adapter](src/symbolic_preimages/archive.py)分别核对 TS code-unit 和 Python canonical decimal 的值、前像、完整退出观察与旧点投影；不统一语言 wire。
+- [归档证书 owner](src/symbolic_preimages/certificate.py)用独立谓词基复算，旧源码资格按精确 pin 复用，原监视仅在原8/19有限点作对照，不新增 CLI、native bridge 或历史实际行。完整逐次读缺口 ledger 尚未实现。见[数学规则](docs/symbolic-preimages.md)、[报告](experiments/symbolic-preimages/REPORT.md)、[专项测试](test/symbolic_preimages/test_certificate.py)。实际运行 UNKNOWN。
