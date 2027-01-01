@@ -38,6 +38,12 @@ def main():
         return result if x.proof else impact_catalog.summary(result)
     need(x.request!='-' or x.command!='verify' or x.proof!='-','CURRENT_AMBIGUOUS_INPUT')
     req=documents(x.request)
+    if type(req) is dict and req.get('format')=='sbs.assessment-current-batch/1':
+        need(bool(x.workspace) and bool(x.qualification) and x.qualification!='-','CURRENT_BATCH_INPUT_REQUIRED')
+        from src.assessment import current_batch
+        if x.command=='verify':return current_batch.check(x.workspace,req,x.qualification,documents(x.proof,current_batch.PROOF_DOCUMENT_LIMIT))
+        result=current_batch.issue(x.workspace,req,x.qualification)
+        return result if x.proof else current_batch.summary(result)
     if type(req) is dict and req.get('format')=='sbs.assessment-current-raw/1':
         need(bool(x.workspace) and bool(x.qualification) and x.qualification!='-','CURRENT_RAW_INPUT_REQUIRED')
         owner=registry.select(req.get('provider'))

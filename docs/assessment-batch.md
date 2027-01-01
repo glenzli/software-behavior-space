@@ -1,0 +1,28 @@
+# 同一事务的当前源资格，多项独立需求（阶段 68）
+
+仍使用持久 route-only scripts/sbs_current.py assess / verify；本次只是一个新请求类型 sbs.assessment-current-batch/1，不是另一个用户入口。旧 Stage65 和 Stage67 单项 raw owner、source qualifier、roster、监视器、descriptor、已发布证明保持原字节；仅路由新增明确请求格式分支。当前只接受原已有有限 TS/Python raw provider，不自动加入归档 command/method、符号域或跨调用。
+
+## 一次资格，独立判断
+
+独立原件/当前合格调用者/固定时钟/观察权限/来源/完整未过滤响应名册的输入记为 S，源资格回执为 Q。固定 provider 原核 V_p(S,Q) 独立验证给定回执后，得到一个确定的、不可由候选自行宣布的条件关系 R_p（可能含 OPEN）。原有 typed ingest 在该精确范围生成 roster T_p；在本次事务内，要求保持 T_p 的字节身份一致，且每个独立需求 φ_i 都使用原有 roster.assess(φ_i,T_p)。因此，在相同源、输入域、scope、回执、语义/观察资格和工具环境下，逐项结果应等于再次验同一 T_p 后的单独需求评估。节省的是重复的 source qualification/reconstruction，**不是**降低每个需求的覆盖或重新定义其真值。
+
+request 的独立需求列表非空且限制为 2–8 个不同 requirement identity，固定 SERIAL_FUNCTION_CALL_COMPLETION、QUALIFIED_PARAMS_AND_EXIT_ONLY、ALL_DECLARED_SINGLE_INVOCATION_COMPLETIONS；独立请求可以有不同谓词和结果，但不允许每项偷偷带另一份 source、caller、时钟、环境或关系。实际输入大小继续由既有有界 JSON/source 入口限制。声明域外、未支持原语、未完成方法和来源 OPEN 保持原边界。
+
+每项均独立给出原有 primaryStatus、classified、counts、qualified bad witnesses、frontier、nonempty/coverage、completion clock 与多次调用未获资格等信息。不会因为一项已知反例就停止下一项或筛掉其它点，不把不同 φ 的 verdict 当作另一个组合保证。已知反例和本项的其余未知可同时保留，以便诊断；不自动申请观察、更不执行探针。OPEN_SOURCE 没有完成步，KNOWN_COMPLETION 的 UNKNOWN_OBSERVATION 有条件完成一步，但没有足够观测，二者不能混同。
+
+## 证书和资格生命周期
+
+当前 source owner 保有其原 checker；batch owner 只接收自己调用原核得到的本地已验 handle，在同一事务中以原 ingest 消费一次。请求、独立需求的顺序和身份、完整原 source qualification、原核 check、共同 roster、原作用域 identity、实际源/回执、选中 descriptor/owner/工具 pin 和各项原 kernel 结果共同封印。当前持久路由、整个 registry 和无关 provider 不是语义证明依赖。与 Stage67 相同，路由 check 非证明权威；批评估 owner 的独立 check 重算完整原证据。
+
+签发的 canonical UTF-8 proof 加输出换行必须不超过同一明确 replay 的 4 MiB 文档限额，超限拒绝签发，避免产生不能由该入口完整复验的证书。每次 issue 或明确 verify 都完整独立校验给定 qualifier receipt 一次（不接受上次的 checked flag），之后原 ingest 一次，原监视器恰 k 次。完成消费后再核对未改变的 request、source bytes、receipt bytes、工具/选定 descriptor 与 roster；漂移拒绝旧证而不是产生虚假坏见证。不存在跨事务资格缓存、任一线程默认复用、实际应用执行或新的 source/clock/observation 权限。可重复显式 verify 才获得该次新核验。
+
+相同 k 项单独 verify 需独立 qualifier/ingest k 次；批量 verify 为一次，监视器仍 k 次。实验的计时分开 qualifier subprocess、ingest 和 monitor，测同一份 source T 及同一组完整独立需求的 explicit check，报告整个 proof replay wall elapsed；不是完整软件运行、一般渐近界或跨会话缓存的性能结论。源资格较重时有明确避免重复的工程收益，若监视器主导或 source scope 不同则不能由本试验推断倍率。
+
+## 入口
+
+当前 TS 或 Python raw qualification 仍由相同 qualify 命令签发。多需求请求将原 single request 的 qualificationRequest 和 provider 保持完全相同，独立 requirement 改为 requirements 列表，格式改为 sbs.assessment-current-batch/1。
+
+    python3 -B scripts/sbs_current.py assess --workspace /明确允许的/paint --qualification experiments/assessment-active/receipts/qualification-eight.json --request experiments/assessment-batch/requests/ts-two.json
+    python3 -B scripts/sbs_current.py verify --workspace /明确允许的/paint --qualification experiments/assessment-active/receipts/qualification-eight.json --request experiments/assessment-batch/requests/ts-two.json --proof experiments/assessment-batch/receipts/ts-two-proof.json
+
+加 --proof 取得完整 batch proof。当前报告按 requirements 列表给每个独立结果，没有汇总的独立 runtime truth；实际运行始终 UNKNOWN、no live promotion、no physical probe。旧单项 request、providers、qualify、impact 保持原形。详见 experiments/assessment-batch/REPORT.md。

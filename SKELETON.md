@@ -410,3 +410,8 @@
 
 - [当前 CLI](scripts/sbs_current.py)与[固定分派](src/assessment/current_registry.py)是 route-only，不拥有语义证书；每个 [provider descriptor](src/assessment/providers/)使用固定文件名和已审查 owner，目标复验与全目录身份审计分开。阶段65入口及原证保留原字节。
 - [当前 Python 原件 owner](src/assessment/raw_python.py)固定实际源路径、caller 合同及自身 descriptor/原核依赖，复用阶段51 raw checker、阶段52 名册消费和监视器；显式无点源分支保留完整名册，仅占据点组进入原消费核。独立原核不依赖不相交 provider 的登记，未合格来源与 OPEN 不获得完成时钟；实际运行 UNKNOWN。见[使用与数学条件](docs/assessment-current.md)、[报告](experiments/assessment-current/REPORT.md)、[专项测试](test/assessment/test_current_registry.py)。
+
+## 同一已验当前来源的独立需求批评估
+
+- [持久 CLI](scripts/sbs_current.py)新增明确 batch 请求路由；[独立批 owner](src/assessment/current_batch.py)固定同一当前来源和回执、caller/时钟/观察，复用既有 TS/Python 原核独立资格一次与 typed roster 一次，逐项原监视器；不修改原单项 owner，也无跨事务缓存。
+- 每项保留自己的条件判断、坏见证与 OPEN/观测缺口，源/回执/工具漂移拒绝；签发和复验一致的 canonical UTF-8 proof 预算。见[规则](docs/assessment-batch.md)、[报告](experiments/assessment-batch/REPORT.md)、[专项测试](test/assessment/test_current_batch.py)。当前实际运行 UNKNOWN。
