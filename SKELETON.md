@@ -279,3 +279,8 @@
 
 - [CLI](scripts/qualified_cut.mjs)由[归档准入](src/qualified_cut/admission.mjs)固定来源身份，并通过[窄前端](src/qualified_cut/frontends.mjs)重用 Wave C++ 已获证收集记录和 Shadow Rust CAS 源语义资格；方法和微步时钟、位置及调用者前驱互不替代。
 - [切面编译](src/qualified_cut/compile.mjs)复用原 BIL 类型及值求值器，检查精确格覆盖、前读、写入与有序效果；未按要求过滤的关系与下游策略分离，未获证上界保持 OPEN。[证书](src/qualified_cut/certificate.mjs)固定源跨度、作用域与控制身份，不赋予真实运行权限。见[数学条件](docs/qualified-cut.md)、[报告](experiments/qualified-cut/REPORT.md)、[专项测试](test/qualified-cut.test.mjs)。
+
+## 已资格化关系的长时域不同词阈值
+
+- [CLI](scripts/threshold_transfer.py)由[Storybook 归档适配](src/threshold_transfer/storybook.py)重用原生源产品与已校验保守策略，固定完整动作、时钟、载体身份及受控变化，实际运行仍 UNKNOWN。
+- [路径重数与阈值](src/threshold_transfer/count.py)按第四十一期的完整标签关系同步路径历史分组，独立核对相同时域的重数，并以精确足够宽的截断矩计算不同词阈值；不会将未决/阻塞作为确定成功或推出全分支保障。[截断幂](src/threshold_transfer/power.py)检查每层矩阵数值与支持，支持向下截断复用和受控变化的局部脏点积。[证书](src/threshold_transfer/certificate.py)区分来源资格、算术复验和合成对照。见[数学条件](docs/threshold-transfer.md)、[报告](experiments/threshold-transfer/REPORT.md)、[专项测试](test/threshold_transfer/)。

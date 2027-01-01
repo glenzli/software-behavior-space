@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第四十三期 · 长度一万亿的动作词数阈值，可以不生成那个巨大整数吗](experiments/threshold-transfer/REPORT.md)** · [截断半环与重数资格](docs/threshold-transfer.md) · [阈值核验入口](scripts/threshold_transfer.py) · [归档证书](experiments/threshold-transfer/receipts/proof.json)
 - **[第四十二期 · 同一行为切面怎样从两种语言进入中间层](experiments/qualified-cut/REPORT.md)** · [源码资格与有序效果](docs/qualified-cut.md) · [切面复验入口](scripts/qualified_cut.mjs) · [归档证书](experiments/qualified-cut/receipts/proof.json)
 - **[第四十一期 · 一个联合终点直方图可以回答多少问题](experiments/monitor-histogram/REPORT.md)** · [联合监视器与支持计数](docs/monitor-histogram.md) · [核验入口](scripts/monitor_histogram.py) · [归档证书](experiments/monitor-histogram/receipts/proof.json)
 - **[第四十期 · 换一组未来观察，原来的商还能用吗](experiments/observation-family/REPORT.md)** · [观察因子与共同最小商](docs/observation-family.md) · [观察资格入口](scripts/observation_family.mjs) · [独立请求](experiments/observation-family/request.json) · [归档证书](experiments/observation-family/receipts/proof.json)
@@ -56,6 +57,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 长度一万亿的动作词数阈值，可以不生成那个巨大整数吗
+
+固定已资格化的 Storybook driver，在一万亿个声明动作步下独立核验路径重数上界1，并通过截断数值幂证得至少100万个不同保留词。受控新边加入后，核对181个局部点积即可更新既有数值幂；其余相同的35层截断值沿用，旧完整证书及新重数资格另验。
+
+```sh
+python3 -I -S -B scripts/threshold_transfer.py --check experiments/threshold-transfer/receipts/proof.json
+```
+
+[第四十三期报告](experiments/threshold-transfer/REPORT.md)区分不同词、路径重数和已知/可能终点，检查独立截断多个矩会导致的近阈值假阳性。没有生成长词的实际精确数量，没有推出真实运行或控制能力；来源重绑、安全资格及计算成本分别记录。
 
 ## 同一行为切面怎样从两种语言进入中间层
 
