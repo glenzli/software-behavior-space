@@ -374,3 +374,9 @@
 
 - [CLI](scripts/symbolic_roster.mjs)经[固定准入](src/symbolic_roster/admission.mjs)分别复验 Stage51/54 原源资格；[参数化 tape](src/symbolic_roster/tape.mjs)从原 AST guard 常量构造有序事件结构，[名册](src/symbolic_roster/roster.mjs)重构每个原合格点的装饰行、关系身份和历史引用，并复用 scalar BIL 核验组内值，不扩大原输入域、不合并实际事件。
 - [独立字面前像与监视器](src/symbolic_roster/monitor.mjs)在不改变源 roster 的情况下细化需要的 cell，交给[原监视器桥接](src/symbolic_roster/monitor_runner.py)保留有序三值语义；[证书](src/symbolic_roster/certificate.mjs)复核组与逐点对照、OPEN 及条件下见证。见[数学条件](docs/symbolic-roster.md)、[报告](experiments/symbolic-roster/REPORT.md)、[专项测试](test/symbolic-roster.test.mjs)。计数不是端到端实际运行时间，真实运行 UNKNOWN。
+
+
+## 完整细边界、条件提升与局部关系连接
+
+- [CLI](scripts/partial_glue.py)及[固定连接证书](src/partial_glue/certificate.py)绑定阶段 38 的完整夹具图、隔离原件请求和旧回执。逐一核对 release→collect 的共同完整模型态与阶段 58 投影资格，保留同试次前缀、独立历史最后边界、frame、调用出现及钟的限定。
+- 投影配对不是共同见证，即使完整末态相同仍可能连接错误。环境间隔只有独立关系、身份、权限、frame 和钟获证后才可接入；不提升 Rust OPEN 或旧 CAS 的完整方法资格，不注册新的运行提供者。见[数学口径](docs/partial-glue.md)、[报告](experiments/partial-glue/REPORT.md)、[专项测试](test/partial_glue/test_certificate.py)。配对计数不是实际程序故障，实际运行 UNKNOWN。
