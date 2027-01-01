@@ -1,0 +1,42 @@
+{
+  "format": "sbs.evaluate/1",
+  "environment": "isolated-callback-cut/1",
+  "unit": "action",
+  "initial": [
+    "free",
+    "occupied"
+  ],
+  "actions": [
+    "observe"
+  ],
+  "H": 1,
+  "role": "A settled call that entered on a free key must leave it free",
+  "forbidden": [
+    "and",
+    [
+      "not",
+      [
+        "read",
+        "before",
+        "held"
+      ]
+    ],
+    [
+      "eq",
+      [
+        "read",
+        "afterPrefix",
+        "phase"
+      ],
+      [
+        "lit",
+        "settled"
+      ]
+    ],
+    [
+      "read",
+      "afterPrefix",
+      "held"
+    ]
+  ]
+}

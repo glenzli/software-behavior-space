@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第二十七期 · 源码还可能怎样结束](experiments/closure/REPORT.md)** · [响应覆盖与最弱入口条件](docs/closure.md) · [源码入口](scripts/closure.mjs) · [两版对照](experiments/closure/evidence.json)
 - **[第二十六期 · 哪些要求不能同时满足](experiments/compatibility/REPORT.md)** · [策略、冲突与状态下界](docs/compatibility.md) · [可核验的冲突证书](experiments/compatibility/conflict.json) · [两个工作区共用什么](experiments/compatibility/workspaces/REPORT.md)
 - **[第二十五期 · 同一个入口能验证两种语言吗](experiments/portable/REPORT.md)** · [行为关系接口](src/feedback/ports.py) · [状态消去、键同构与约束冲突](docs/portable.md) · [异步取消约束](experiments/portable/example-cancel-clears.json)
 - **[第二十四期 · 从未知操作到新证据](experiments/feedback/REPORT.md)** · [源码与需求入口](scripts/evaluate.py) · [可修改的约束](experiments/feedback/example-return-identity.json) · [保证步数与补证下界](docs/feedback.md)
@@ -40,6 +41,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 先检查响应是否列全
+
+在两版 Storybook 的异步回调中，哪些调用一定释放登记，哪些仍会挂起？如果不知道回调会做什么，还能核验哪部分？在 Node 24 和 CPython 3.14 下运行下面的离线复核。它以归档的行为 IR 为前提，检查分支覆盖、未知位置、版本差异与需求判定。
+
+```sh
+node experiments/closure/replay.mjs --check
+```
+
+有同机 Storybook 固定 Git 对象和指定 TypeScript 编译器时，追加 `--live` 可重新提取源码、执行受控切片。见[完整操作](experiments/closure/REPORT.md)。只有已封闭的区域才能交给下面的判定入口。
 
 ## 判断多条要求能否同时满足
 

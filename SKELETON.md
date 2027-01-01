@@ -191,3 +191,9 @@
 - [统一入口](scripts/evaluate.py)接收显式设计或原始源码。多份需求共享[监视器](src/feedback/monitor.py)。[设计校验](src/compatibility/schema.py)划定响应空间，[实现转换](src/compatibility/fixed.py)把完整 STEP 关系限制为每格一个固定响应。
 - [求解器](src/compatibility/solve.py)计算可保证步数、上界和冲突子集。[发证入口](src/compatibility/certificate.py)绑定工具与输入，[独立检查器](src/compatibility/check.py)另行解释需求并检查局部等式与见证。[投影检查](src/compatibility/projection.py)跟踪响应分组、策略闭包和状态区分下界。
 - [设计穷举对照](experiments/compatibility/replay.py)、[结构复核](experiments/compatibility/structure.py)、[源码重采](experiments/compatibility/sources.py)与[专项测试](test/compatibility/)分开运行。见[数学条件](docs/compatibility.md)和[第二十六期报告](experiments/compatibility/REPORT.md)。
+
+## 响应覆盖和缺失的调用契约
+
+- [源码入口](scripts/closure.mjs)从[固定版本](src/closure/source.mjs)或文件输入，交给[受限 AST 前端](src/closure/frontend.mjs)和[直接调用分析](src/closure/callers.mjs)。[边界约定](src/closure/domain.mjs)独立于源码提取。
+- [路径划分](src/closure/partition.mjs)按短路、调用和清理语义展开。[证书](src/closure/certificate.mjs)由[逐点解释器](src/closure/check.mjs)核验，[入口条件与投影](src/closure/project.mjs)只导出已封闭的响应集合。[版本对照](src/closure/compare.mjs)检查行为差异和必需输入。
+- [探针](experiments/closure/probe.mjs)只在[隔离切片](experiments/closure/native.mjs)中执行。[复验脚本](experiments/closure/replay.mjs)区分归档复核与原件重采。参见[数学条件](docs/closure.md)、[测试](test/closure/)与[第二十七期报告](experiments/closure/REPORT.md)。

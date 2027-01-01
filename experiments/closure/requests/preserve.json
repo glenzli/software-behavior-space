@@ -1,0 +1,30 @@
+{
+  "format": "sbs.evaluate/1",
+  "environment": "isolated-callback-cut/1",
+  "unit": "action",
+  "initial": [
+    "free",
+    "occupied"
+  ],
+  "actions": [
+    "observe"
+  ],
+  "H": 1,
+  "role": "Rejecting a busy call must preserve the earlier owner",
+  "forbidden": [
+    "and",
+    [
+      "read",
+      "before",
+      "held"
+    ],
+    [
+      "not",
+      [
+        "read",
+        "afterPrefix",
+        "held"
+      ]
+    ]
+  ]
+}
