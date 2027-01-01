@@ -1,0 +1,11 @@
+{
+  "format":"sbs.archived-python-retained-cut-goals/1",
+  "target":"EXACT_TWO_RETAINED_CANDIDATE_MANIFESTS_CUTS",
+  "clockKind":"AFTER_FIRST_AWAIT_CANDIDATE_MANIFESTS_CUT",
+  "goals":[
+    {"id":"entryFrame","forbidden":["ne",["read","afterPrefix","returned"],["read","before","offered"]]},
+    {"id":"requestImmutable","forbidden":["ne",["read","afterPrefix","requestAfter"],["read","before","offered"]]},
+    {"id":"liveOwnerFrame","forbidden":["ne",["read","afterPrefix","returned"],["read","afterPrefix","liveProjection"]]},
+    {"id":"jointEntryAndLive","forbidden":["not",["and",["eq",["read","afterPrefix","returned"],["read","before","offered"]],["eq",["read","afterPrefix","returned"],["read","afterPrefix","liveProjection"]]]]}
+  ]
+}
