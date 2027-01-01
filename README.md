@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第二十三期 · 哪些代码能套用同一条定理](experiments/recognition/REPORT.md)** · [从源码识别前提](scripts/recognize.mjs) · [身份、消去与序列同构](docs/recognition.md) · [验收约束](experiments/recognition/contract.json)
 - **[第二十二期 · 一次运行里还要看几次](experiments/diagnosis/REPORT.md)** · [交互查询](scripts/diagnose.mjs) · [最少步数与组合条件](docs/diagnosis.md) · [独立证书核验](src/diagnose/check.mjs)
 - **[第二十一期 · 新版原件运行前，哪些结论能带过去](experiments/qualification/REPORT.md)** · [预登记](experiments/qualification/PROTOCOL.md) · [隔离迁移和复核](scripts/qualify.mjs) · [子证书与取证下界](docs/qualification.md)
 - **[第二十期 · 版本变了，哪些保证还在](experiments/renew/report.md)** · [顺序维护](scripts/renew.mjs) · [可复放输入](experiments/renew/series.mjs) · [复用与撤回条件](docs/renew.md)
@@ -36,6 +37,21 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 一段代码能支持什么保证
+
+用 Node.js 24 查看 Storybook 三个版本、Rhythm 和 Shadow 的固定切片。第二条命令展示为什么同页同区域的两个请求在不同工作区仍可能同时进入。第三条查看 Shadow 任务槽的释放顺序和未核实的调用前提。
+
+```sh
+node scripts/recognize.mjs --list
+node scripts/recognize.mjs --site book2 918
+node scripts/recognize.mjs --site shadow
+node scripts/recognize.mjs --cross
+node scripts/recognize.mjs --issue | node scripts/recognize.mjs --check -
+node scripts/recognize.mjs --verify
+```
+
+这些命令使用仓库内的证据。可复制[约束文件](experiments/recognition/contract.json)，修改观察字段，在子命令前加 `--contract FILE` 重判。需要从本地 Git 对象重新提取和执行原件时，见[第二十三期的复验步骤](experiments/recognition/REPORT.md)。局部占用、失败后释放和外部效果分别判定。
 
 ## 这次执行还缺哪些信息
 

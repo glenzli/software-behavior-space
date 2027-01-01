@@ -1,0 +1,372 @@
+{
+  "format": "sbs.recognition.cross/1",
+  "scope": "探索性合成夹具。原箭头共用一个原生 Set，仅执行 source=null 分支。外部更新、通知、同步异常和重入均由夹具提供。",
+  "source": {
+    "id": "book2",
+    "repo": "storybook-co-editor",
+    "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+    "file": "app/src/components/studio/useIllustrationQueue.ts",
+    "blob": "9d3ec6cd19b918790cc14124407c6bd29838075d",
+    "sha256": "c9d93aa7c5fb32ca10fa59034d977f6964ad77ceee0ac772d58ddc5994fa1e50",
+    "slices": {
+      "promote": {
+        "line": 916,
+        "column": 31,
+        "endLine": 927,
+        "endColumn": 4,
+        "sha256": "9b604b4c6d99a0641ccf7b441531e2d8816e761a0dc74e1c6a73bdf11d13a878"
+      },
+      "setIllustrationBaseline": {
+        "line": 1414,
+        "column": 35,
+        "endLine": 1485,
+        "endColumn": 4,
+        "sha256": "9fbe8651f571553246e30383f95dd71fae49fc59f4c424b997d6561b9443ebb4"
+      },
+      "illustrationMutationKey": {
+        "line": 271,
+        "column": 1,
+        "endLine": 273,
+        "endColumn": 2,
+        "sha256": "a0eac6300457f1a7ba4716ec083a8dec344125418fa53c7962951f2895aaf33c"
+      },
+      "baselineBasis": {
+        "line": 275,
+        "column": 1,
+        "endLine": 277,
+        "endColumn": 2,
+        "sha256": "82f7d93dc1235ec32566cb40ffaafc2c870698bf5c0aa557a10961b4c0801bc0"
+      },
+      "sameTarget": {
+        "line": 267,
+        "column": 1,
+        "endLine": 269,
+        "endColumn": 2,
+        "sha256": "f6d8e99ea1eae6e24e819952dd35f05cae98b5fd6569bd9f621e3ea66099ea9d"
+      }
+    },
+    "anchors": {
+      "guard": {
+        "line": 1424,
+        "sha256": "08908d2a2fc1e1f021c3c11d203d232cb2afcfb7d6131489ece670af7bf2dfd9"
+      },
+      "readPrior": {
+        "line": 1425,
+        "sha256": "e97663caa6f095047b508ce191b19f74e8e61e42e79d0cb4cc56c5ee1bbc64d5"
+      },
+      "register": {
+        "line": 1456,
+        "sha256": "1070b7b69883f115556049250e76d2ce68615f65a164186166cb54e686087114"
+      },
+      "pending": {
+        "line": 1457,
+        "sha256": "52ff86443ec45cb0c70a7c166d4057f0f98e74bfdb01186780851b6814d328b4"
+      },
+      "enterTry": {
+        "line": 1458,
+        "sha256": "5d642f28a5cdc0e7ff346c14538f7665b17969dd19cc7e33169cf5666669d740"
+      },
+      "apply": {
+        "line": 1469,
+        "sha256": "fdda9f4b9fe3db71234b28692d9a9d3cb3fdada914fdfc16254b68ef1afa6611"
+      },
+      "cleanup": {
+        "line": 1482,
+        "sha256": "11088ea7526922baaebc4633b5c4ebfe2a08f8f6004b60d161d7e8b6d4fe4347"
+      }
+    }
+  },
+  "compiler": {
+    "version": "6.0.3",
+    "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+  },
+  "program": {
+    "index.mjs": "15f7a1f5f15e936a38c0707501bf7587161f89a35de81e441626b7744ef5ca2a",
+    "harness.mjs": "5bba5067bc9ad1e52c6dfe26831aaf19727fa2999a413dd6c7e0cbf2dd466fb5",
+    "../judge/fixtures.mjs": "3678d0fc1b4e0630e8f22004bf0246a02f62847729baf66d23f748f4ae982afa",
+    "../../../src/transfer/challenge.mjs": "106f3ec7da43b766a65e3ff928ec9668c5abbb781c5648454cc2914920229719"
+  },
+  "fixture": {
+    "workspaceId": "w0",
+    "pageId": "p0",
+    "regionId": "r0",
+    "language": "fixture",
+    "lastModified": 1
+  },
+  "probes": {
+    "heldThenNormal": {
+      "held": {
+        "keys": [
+          "[\"w0\",\"p0\",\"r0\"]"
+        ],
+        "pending": [],
+        "inFlight": 1,
+        "calls": {
+          "baseline": 0,
+          "promote": 1,
+          "stub": 1,
+          "pending": 0,
+          "apply": 0,
+          "baselineReader": 0
+        },
+        "notices": []
+      },
+      "blocked": {
+        "kind": "returned",
+        "value": false
+      },
+      "afterBlocked": {
+        "keys": [
+          "[\"w0\",\"p0\",\"r0\"]"
+        ],
+        "pending": [],
+        "inFlight": 1,
+        "calls": {
+          "baseline": 1,
+          "promote": 1,
+          "stub": 1,
+          "pending": 0,
+          "apply": 0,
+          "baselineReader": 0
+        },
+        "notices": []
+      },
+      "promotion": {
+        "kind": "returned",
+        "value": null
+      },
+      "normal": {
+        "kind": "returned",
+        "value": true
+      },
+      "end": {
+        "keys": [],
+        "pending": [],
+        "inFlight": 0,
+        "calls": {
+          "baseline": 2,
+          "promote": 1,
+          "stub": 1,
+          "pending": 2,
+          "apply": 1,
+          "baselineReader": 2
+        },
+        "notices": [
+          ""
+        ]
+      }
+    },
+    "beforeTry": {
+      "baseline": {
+        "kind": "threw",
+        "message": "fixture pending setter threw"
+      },
+      "afterBaseline": {
+        "keys": [
+          "[\"w0\",\"p0\",\"r0\"]"
+        ],
+        "pending": [],
+        "inFlight": 0,
+        "calls": {
+          "baseline": 1,
+          "promote": 0,
+          "stub": 0,
+          "pending": 1,
+          "apply": 0,
+          "baselineReader": 1
+        },
+        "notices": []
+      },
+      "entered": {
+        "keys": [
+          "[\"w0\",\"p0\",\"r0\"]"
+        ],
+        "pending": [],
+        "inFlight": 0,
+        "calls": {
+          "baseline": 1,
+          "promote": 1,
+          "stub": 0,
+          "pending": 1,
+          "apply": 0,
+          "baselineReader": 1
+        },
+        "notices": []
+      },
+      "promotion": {
+        "kind": "threw",
+        "message": "studio.alreadyQueued"
+      },
+      "end": {
+        "keys": [
+          "[\"w0\",\"p0\",\"r0\"]"
+        ],
+        "pending": [],
+        "inFlight": 0,
+        "calls": {
+          "baseline": 1,
+          "promote": 1,
+          "stub": 0,
+          "pending": 1,
+          "apply": 0,
+          "baselineReader": 1
+        },
+        "notices": []
+      }
+    },
+    "insideTry": {
+      "baseline": {
+        "kind": "returned",
+        "value": false
+      },
+      "afterBaseline": {
+        "keys": [],
+        "pending": [],
+        "inFlight": 0,
+        "calls": {
+          "baseline": 1,
+          "promote": 0,
+          "stub": 0,
+          "pending": 2,
+          "apply": 1,
+          "baselineReader": 2
+        },
+        "notices": [
+          "fixture apply threw"
+        ]
+      },
+      "entered": {
+        "keys": [
+          "[\"w0\",\"p0\",\"r0\"]"
+        ],
+        "pending": [],
+        "inFlight": 1,
+        "calls": {
+          "baseline": 1,
+          "promote": 1,
+          "stub": 1,
+          "pending": 2,
+          "apply": 1,
+          "baselineReader": 2
+        },
+        "notices": [
+          "fixture apply threw"
+        ]
+      },
+      "promotion": {
+        "kind": "returned",
+        "value": null
+      },
+      "end": {
+        "keys": [],
+        "pending": [],
+        "inFlight": 0,
+        "calls": {
+          "baseline": 1,
+          "promote": 1,
+          "stub": 1,
+          "pending": 2,
+          "apply": 1,
+          "baselineReader": 2
+        },
+        "notices": [
+          "fixture apply threw"
+        ]
+      }
+    },
+    "getterReentry": {
+      "baseline": {
+        "kind": "returned",
+        "value": true
+      },
+      "afterBaseline": {
+        "keys": [],
+        "pending": [],
+        "inFlight": 1,
+        "calls": {
+          "baseline": 1,
+          "promote": 1,
+          "stub": 1,
+          "pending": 2,
+          "apply": 1,
+          "baselineReader": 2
+        },
+        "notices": [
+          ""
+        ]
+      },
+      "entered": {
+        "keys": [
+          "[\"w0\",\"p0\",\"r0\"]"
+        ],
+        "pending": [],
+        "inFlight": 2,
+        "calls": {
+          "baseline": 1,
+          "promote": 2,
+          "stub": 2,
+          "pending": 2,
+          "apply": 1,
+          "baselineReader": 2
+        },
+        "notices": [
+          ""
+        ]
+      },
+      "reentered": {
+        "kind": "returned",
+        "value": null
+      },
+      "afterReentered": {
+        "keys": [],
+        "pending": [],
+        "inFlight": 1,
+        "calls": {
+          "baseline": 1,
+          "promote": 2,
+          "stub": 2,
+          "pending": 2,
+          "apply": 1,
+          "baselineReader": 2
+        },
+        "notices": [
+          ""
+        ]
+      },
+      "promotion": {
+        "kind": "returned",
+        "value": null
+      },
+      "end": {
+        "keys": [],
+        "pending": [],
+        "inFlight": 0,
+        "calls": {
+          "baseline": 1,
+          "promote": 2,
+          "stub": 2,
+          "pending": 2,
+          "apply": 1,
+          "baselineReader": 2
+        },
+        "notices": [
+          ""
+        ]
+      }
+    }
+  },
+  "timing": {
+    "git": 14.912,
+    "compilerHash": 5.924,
+    "compilerLoad": 109.108,
+    "locate": 40.638,
+    "prepare": 29.832,
+    "execute": {
+      "heldThenNormal": 0.634,
+      "beforeTry": 0.226,
+      "insideTry": 0.139,
+      "getterReentry": 0.165
+    }
+  },
+  "seal": "1162b0eb3dfcba51c2421ac0b0eaa7e9428eaacdc4c34616c9cc908ffb501cdc"
+}

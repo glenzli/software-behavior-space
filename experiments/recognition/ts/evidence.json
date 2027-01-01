@@ -1,0 +1,2971 @@
+{
+  "format": "sbs.recognition-ts/1",
+  "compiler": {
+    "version": "6.0.3",
+    "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+  },
+  "assumptions": [
+    "固定代码在可信环境中使用未改写的原生 Set、Map、JSON 与 Promise。",
+    "数据是普通的不可变值，相关属性无 getter、代理和可重入的读取；明确标记未知调用、写入与挂起。",
+    "同一登记使用同一稳定存储；React useRef.current 仅在此切片内仍指向原生初始集合时符合。",
+    "词法键路径只标出构造读数；JSON 元组按元素顺序编码，区分域另行给出。",
+    "finally 只覆盖进入该 try 后离开的路径；Promise 清理要求链已建立并最终完成。",
+    "外部写入、动态别名、其他模块及未承认的控制流均未核验。"
+  ],
+  "records": [
+    {
+      "id": "book0",
+      "repo": "storybook-co-editor",
+      "revision": "4e02c4ba73f99f635909b29bf05b0863659f4d12",
+      "file": "app/src/components/studio/useIllustrationQueue.ts",
+      "blob": "4bfd1a6b4f1413883f4f74695fd0099df407b7be",
+      "sha256": "29b75c634eeea5f604973b5ca2522fd9cb03b15dda09c1d7d7a3bba2c6ab9dbe",
+      "bytes": 28427,
+      "lines": 584,
+      "sites": [
+        {
+          "line": 247,
+          "column": 35,
+          "owner": "replaceJobs",
+          "ownerAt": {
+            "line": 244,
+            "column": 9
+          },
+          "test": {
+            "store": "retained",
+            "key": "job.id"
+          },
+          "fields": null,
+          "encoding": null,
+          "keyParts": null,
+          "keyDependencies": [],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 245,
+              "column": 22
+            },
+            "binding": {
+              "line": 245,
+              "column": 11
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "absent",
+          "write": {
+            "line": 248,
+            "column": 9,
+            "store": "jobOutcomes.current",
+            "key": "job.originRequestId",
+            "op": "set"
+          },
+          "writeStorage": {
+            "family": "map",
+            "mode": "react-ref",
+            "origin": {
+              "line": 235,
+              "column": 30
+            },
+            "binding": {
+              "line": 235,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "writeKey": {
+            "fields": null,
+            "encoding": null,
+            "keyParts": null,
+            "keyDependencies": []
+          },
+          "receiver": "different",
+          "operand": "unknown",
+          "gap": "opaque",
+          "blockers": [
+            {
+              "line": 248,
+              "column": 98,
+              "kind": "call"
+            },
+            {
+              "line": 248,
+              "column": 98,
+              "kind": "call"
+            }
+          ],
+          "release": "none",
+          "releaseAt": null,
+          "reason": "different-native-stores"
+        },
+        {
+          "line": 296,
+          "column": 11,
+          "owner": "enqueue",
+          "ownerAt": {
+            "line": 273,
+            "column": 9
+          },
+          "test": {
+            "store": "activePages",
+            "key": "job.page.id"
+          },
+          "fields": [
+            "job.page.id"
+          ],
+          "encoding": "direct",
+          "keyParts": [
+            {
+              "path": "job.page.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "field-root",
+              "line": 295,
+              "column": 35
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 294,
+              "column": 25
+            },
+            "binding": {
+              "line": 294,
+              "column": 11
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "absent",
+          "write": {
+            "line": 297,
+            "column": 7,
+            "store": "activePages",
+            "key": "job.page.id",
+            "op": "add"
+          },
+          "writeStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 294,
+              "column": 25
+            },
+            "binding": {
+              "line": 294,
+              "column": 11
+            },
+            "import": null,
+            "outer": null
+          },
+          "writeKey": {
+            "fields": [
+              "job.page.id"
+            ],
+            "encoding": "direct",
+            "keyParts": [
+              {
+                "path": "job.page.id"
+              }
+            ],
+            "keyDependencies": [
+              {
+                "role": "field-root",
+                "line": 295,
+                "column": 35
+              }
+            ]
+          },
+          "receiver": "same",
+          "operand": "same",
+          "gap": "clear",
+          "blockers": [],
+          "release": "none",
+          "releaseAt": null,
+          "reason": null
+        },
+        {
+          "line": 427,
+          "column": 9,
+          "owner": "promote",
+          "ownerAt": {
+            "line": 425,
+            "column": 9
+          },
+          "test": {
+            "store": "promoting.current",
+            "key": "pageId"
+          },
+          "fields": [
+            "job.page.id"
+          ],
+          "encoding": "direct",
+          "keyParts": [
+            {
+              "path": "job.page.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "const-snapshot",
+              "line": 426,
+              "column": 11
+            },
+            {
+              "role": "field-root",
+              "line": 425,
+              "column": 38
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 240,
+              "column": 28
+            },
+            "binding": {
+              "line": 240,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "absent",
+          "write": {
+            "line": 428,
+            "column": 5,
+            "store": "promoting.current",
+            "key": "pageId",
+            "op": "add"
+          },
+          "writeStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 240,
+              "column": 28
+            },
+            "binding": {
+              "line": 240,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "writeKey": {
+            "fields": [
+              "job.page.id"
+            ],
+            "encoding": "direct",
+            "keyParts": [
+              {
+                "path": "job.page.id"
+              }
+            ],
+            "keyDependencies": [
+              {
+                "role": "const-snapshot",
+                "line": 426,
+                "column": 11
+              },
+              {
+                "role": "field-root",
+                "line": 425,
+                "column": 38
+              }
+            ]
+          },
+          "receiver": "same",
+          "operand": "same",
+          "gap": "clear",
+          "blockers": [],
+          "release": "finally",
+          "releaseAt": {
+            "line": 433,
+            "column": 7
+          },
+          "releaseChain": {
+            "line": 432,
+            "column": 15
+          },
+          "protection": {
+            "writeAt": {
+              "line": 428,
+              "column": 5
+            },
+            "tryAt": {
+              "line": 429,
+              "column": 5
+            },
+            "statements": [],
+            "gap": "clear",
+            "blockers": [],
+            "finallyFirstDelete": {
+              "at": {
+                "line": 433,
+                "column": 7
+              },
+              "receiver": "same",
+              "operand": "same",
+              "candidate": true
+            }
+          },
+          "reason": null
+        },
+        {
+          "line": 456,
+          "column": 11,
+          "owner": "useIllustrationQueue",
+          "ownerAt": {
+            "line": 229,
+            "column": 17
+          },
+          "test": {
+            "store": "promoting.current",
+            "key": "item.page.id"
+          },
+          "fields": [
+            "item.page.id"
+          ],
+          "encoding": "direct",
+          "keyParts": [
+            {
+              "path": "item.page.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "field-root",
+              "line": 455,
+              "column": 30
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 240,
+              "column": 28
+            },
+            "binding": {
+              "line": 240,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-supported-if-guard"
+        },
+        {
+          "line": 498,
+          "column": 15,
+          "owner": "useIllustrationQueue",
+          "ownerAt": {
+            "line": 229,
+            "column": 17
+          },
+          "test": {
+            "store": "SERVICE_ERRORS",
+            "key": "code"
+          },
+          "fields": null,
+          "encoding": null,
+          "keyParts": null,
+          "keyDependencies": [],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 16,
+              "column": 24
+            },
+            "binding": {
+              "line": 16,
+              "column": 7
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-unique-local-write-on-a-known-branch"
+        },
+        {
+          "line": 554,
+          "column": 68,
+          "owner": "accept",
+          "ownerAt": {
+            "line": 552,
+            "column": 9
+          },
+          "test": {
+            "store": "promoting.current",
+            "key": "job.page.id"
+          },
+          "fields": [
+            "job.page.id"
+          ],
+          "encoding": "direct",
+          "keyParts": [
+            {
+              "path": "job.page.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "field-root",
+              "line": 553,
+              "column": 11
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 240,
+              "column": 28
+            },
+            "binding": {
+              "line": 240,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-unique-local-write-on-a-known-branch"
+        }
+      ]
+    },
+    {
+      "id": "book1",
+      "repo": "storybook-co-editor",
+      "revision": "20acd8960ae4be26166aeda07c6f507dee2dc8bd",
+      "file": "app/src/components/studio/useIllustrationQueue.ts",
+      "blob": "c005b076c6e1a9ef022a931ddbf4c5df8c5b4ff4",
+      "sha256": "c927dcbea3af0fbe242312c239e7a3377be30ce37212cee1592588b68550638c",
+      "bytes": 41305,
+      "lines": 772,
+      "sites": [
+        {
+          "line": 351,
+          "column": 35,
+          "owner": "replaceJobs",
+          "ownerAt": {
+            "line": 341,
+            "column": 9
+          },
+          "test": {
+            "store": "retained",
+            "key": "job.id"
+          },
+          "fields": null,
+          "encoding": null,
+          "keyParts": null,
+          "keyDependencies": [],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 349,
+              "column": 22
+            },
+            "binding": {
+              "line": 349,
+              "column": 11
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-unique-local-write-on-a-known-branch"
+        },
+        {
+          "line": 397,
+          "column": 11,
+          "owner": "enqueue",
+          "ownerAt": {
+            "line": 375,
+            "column": 9
+          },
+          "test": {
+            "store": "activePages",
+            "key": "key"
+          },
+          "fields": [
+            "job.page.id",
+            "job.region?.id"
+          ],
+          "encoding": "json-tuple",
+          "keyParts": [
+            {
+              "path": "job.page.id"
+            },
+            {
+              "path": "job.region?.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "const-snapshot",
+              "line": 396,
+              "column": 13
+            },
+            {
+              "role": "tuple-helper",
+              "line": 108,
+              "column": 1
+            },
+            {
+              "role": "field-root",
+              "line": 395,
+              "column": 35
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 394,
+              "column": 25
+            },
+            "binding": {
+              "line": 394,
+              "column": 11
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "absent",
+          "write": {
+            "line": 398,
+            "column": 7,
+            "store": "activePages",
+            "key": "key",
+            "op": "add"
+          },
+          "writeStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 394,
+              "column": 25
+            },
+            "binding": {
+              "line": 394,
+              "column": 11
+            },
+            "import": null,
+            "outer": null
+          },
+          "writeKey": {
+            "fields": [
+              "job.page.id",
+              "job.region?.id"
+            ],
+            "encoding": "json-tuple",
+            "keyParts": [
+              {
+                "path": "job.page.id"
+              },
+              {
+                "path": "job.region?.id"
+              }
+            ],
+            "keyDependencies": [
+              {
+                "role": "const-snapshot",
+                "line": 396,
+                "column": 13
+              },
+              {
+                "role": "tuple-helper",
+                "line": 108,
+                "column": 1
+              },
+              {
+                "role": "field-root",
+                "line": 395,
+                "column": 35
+              }
+            ]
+          },
+          "receiver": "same",
+          "operand": "same",
+          "gap": "clear",
+          "blockers": [],
+          "release": "none",
+          "releaseAt": null,
+          "reason": null
+        },
+        {
+          "line": 583,
+          "column": 9,
+          "owner": "promote",
+          "ownerAt": {
+            "line": 581,
+            "column": 9
+          },
+          "test": {
+            "store": "promoting.current",
+            "key": "key"
+          },
+          "fields": [
+            "job.page.id",
+            "job.region?.id"
+          ],
+          "encoding": "json-tuple",
+          "keyParts": [
+            {
+              "path": "job.page.id"
+            },
+            {
+              "path": "job.region?.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "const-snapshot",
+              "line": 582,
+              "column": 11
+            },
+            {
+              "role": "tuple-helper",
+              "line": 108,
+              "column": 1
+            },
+            {
+              "role": "field-root",
+              "line": 581,
+              "column": 38
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 329,
+              "column": 28
+            },
+            "binding": {
+              "line": 329,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "absent",
+          "write": {
+            "line": 584,
+            "column": 5,
+            "store": "promoting.current",
+            "key": "key",
+            "op": "add"
+          },
+          "writeStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 329,
+              "column": 28
+            },
+            "binding": {
+              "line": 329,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "writeKey": {
+            "fields": [
+              "job.page.id",
+              "job.region?.id"
+            ],
+            "encoding": "json-tuple",
+            "keyParts": [
+              {
+                "path": "job.page.id"
+              },
+              {
+                "path": "job.region?.id"
+              }
+            ],
+            "keyDependencies": [
+              {
+                "role": "const-snapshot",
+                "line": 582,
+                "column": 11
+              },
+              {
+                "role": "tuple-helper",
+                "line": 108,
+                "column": 1
+              },
+              {
+                "role": "field-root",
+                "line": 581,
+                "column": 38
+              }
+            ]
+          },
+          "receiver": "same",
+          "operand": "same",
+          "gap": "clear",
+          "blockers": [],
+          "release": "finally",
+          "releaseAt": {
+            "line": 589,
+            "column": 7
+          },
+          "releaseChain": {
+            "line": 588,
+            "column": 15
+          },
+          "protection": {
+            "writeAt": {
+              "line": 584,
+              "column": 5
+            },
+            "tryAt": {
+              "line": 585,
+              "column": 5
+            },
+            "statements": [],
+            "gap": "clear",
+            "blockers": [],
+            "finallyFirstDelete": {
+              "at": {
+                "line": 589,
+                "column": 7
+              },
+              "receiver": "same",
+              "operand": "same",
+              "candidate": true
+            }
+          },
+          "reason": null
+        },
+        {
+          "line": 617,
+          "column": 40,
+          "owner": "useIllustrationQueue",
+          "ownerAt": {
+            "line": 318,
+            "column": 17
+          },
+          "test": {
+            "store": "invalid",
+            "key": "item.id"
+          },
+          "fields": [
+            "item.id"
+          ],
+          "encoding": "direct",
+          "keyParts": [
+            {
+              "path": "item.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "field-root",
+              "line": 617,
+              "column": 32
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 616,
+              "column": 23
+            },
+            "binding": {
+              "line": 616,
+              "column": 13
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-supported-if-guard"
+        },
+        {
+          "line": 623,
+          "column": 11,
+          "owner": "useIllustrationQueue",
+          "ownerAt": {
+            "line": 318,
+            "column": 17
+          },
+          "test": {
+            "store": "promoting.current",
+            "key": "targetKey(item)"
+          },
+          "fields": [
+            "item.page.id",
+            "item.region?.id"
+          ],
+          "encoding": "json-tuple",
+          "keyParts": [
+            {
+              "path": "item.page.id"
+            },
+            {
+              "path": "item.region?.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "tuple-helper",
+              "line": 108,
+              "column": 1
+            },
+            {
+              "role": "field-root",
+              "line": 622,
+              "column": 34
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 329,
+              "column": 28
+            },
+            "binding": {
+              "line": 329,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-supported-if-guard"
+        },
+        {
+          "line": 655,
+          "column": 15,
+          "owner": "useIllustrationQueue",
+          "ownerAt": {
+            "line": 318,
+            "column": 17
+          },
+          "test": {
+            "store": "SERVICE_ERRORS",
+            "key": "code"
+          },
+          "fields": null,
+          "encoding": null,
+          "keyParts": null,
+          "keyDependencies": [],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 17,
+              "column": 24
+            },
+            "binding": {
+              "line": 17,
+              "column": 7
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-unique-local-write-on-a-known-branch"
+        },
+        {
+          "line": 737,
+          "column": 68,
+          "owner": "accept",
+          "ownerAt": {
+            "line": 735,
+            "column": 9
+          },
+          "test": {
+            "store": "promoting.current",
+            "key": "targetKey(job)"
+          },
+          "fields": null,
+          "encoding": null,
+          "keyParts": null,
+          "keyDependencies": [],
+          "testStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 329,
+              "column": 28
+            },
+            "binding": {
+              "line": 329,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-unique-local-write-on-a-known-branch"
+        }
+      ]
+    },
+    {
+      "id": "book2",
+      "repo": "storybook-co-editor",
+      "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+      "file": "app/src/components/studio/useIllustrationQueue.ts",
+      "blob": "9d3ec6cd19b918790cc14124407c6bd29838075d",
+      "sha256": "c9d93aa7c5fb32ca10fa59034d977f6964ad77ceee0ac772d58ddc5994fa1e50",
+      "bytes": 91505,
+      "lines": 1533,
+      "sites": [
+        {
+          "line": 568,
+          "column": 9,
+          "owner": "promoteStudioIllustration",
+          "ownerAt": {
+            "line": 553,
+            "column": 23
+          },
+          "test": {
+            "store": "PROMOTION_ASSET_ERRORS",
+            "key": "message.split('|', 1)[0]"
+          },
+          "fields": null,
+          "encoding": null,
+          "keyParts": null,
+          "keyDependencies": [],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 36,
+              "column": 32
+            },
+            "binding": {
+              "line": 36,
+              "column": 7
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-unique-local-write-on-a-known-branch"
+        },
+        {
+          "line": 615,
+          "column": 7,
+          "owner": "captureForTarget",
+          "ownerAt": {
+            "line": 613,
+            "column": 9
+          },
+          "test": {
+            "store": "liveProtectedTargets.current",
+            "key": "illustrationMutationKey(context.workspaceId, request.pageId, request.regionId)"
+          },
+          "fields": [
+            "context.workspaceId",
+            "request.pageId",
+            "request.regionId"
+          ],
+          "encoding": "json-tuple",
+          "keyParts": [
+            {
+              "path": "context.workspaceId"
+            },
+            {
+              "path": "request.pageId"
+            },
+            {
+              "path": "request.regionId"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "tuple-helper",
+              "line": 271,
+              "column": 1
+            },
+            {
+              "role": "field-root",
+              "line": 613,
+              "column": 64
+            },
+            {
+              "role": "field-root",
+              "line": 613,
+              "column": 88
+            }
+          ],
+          "testStorage": null,
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-supported-if-guard"
+        },
+        {
+          "line": 638,
+          "column": 35,
+          "owner": "replaceJobs",
+          "ownerAt": {
+            "line": 625,
+            "column": 9
+          },
+          "test": {
+            "store": "retained",
+            "key": "job.id"
+          },
+          "fields": null,
+          "encoding": null,
+          "keyParts": null,
+          "keyDependencies": [],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 636,
+              "column": 22
+            },
+            "binding": {
+              "line": 636,
+              "column": 11
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-unique-local-write-on-a-known-branch"
+        },
+        {
+          "line": 692,
+          "column": 11,
+          "owner": "enqueue",
+          "ownerAt": {
+            "line": 662,
+            "column": 9
+          },
+          "test": {
+            "store": "activePages",
+            "key": "key"
+          },
+          "fields": [
+            "job.page.id",
+            "job.region?.id"
+          ],
+          "encoding": "json-tuple",
+          "keyParts": [
+            {
+              "path": "job.page.id"
+            },
+            {
+              "path": "job.region?.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "const-snapshot",
+              "line": 691,
+              "column": 13
+            },
+            {
+              "role": "tuple-helper",
+              "line": 263,
+              "column": 1
+            },
+            {
+              "role": "field-root",
+              "line": 690,
+              "column": 35
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 686,
+              "column": 25
+            },
+            "binding": {
+              "line": 686,
+              "column": 11
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "absent",
+          "write": {
+            "line": 693,
+            "column": 7,
+            "store": "activePages",
+            "key": "key",
+            "op": "add"
+          },
+          "writeStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 686,
+              "column": 25
+            },
+            "binding": {
+              "line": 686,
+              "column": 11
+            },
+            "import": null,
+            "outer": null
+          },
+          "writeKey": {
+            "fields": [
+              "job.page.id",
+              "job.region?.id"
+            ],
+            "encoding": "json-tuple",
+            "keyParts": [
+              {
+                "path": "job.page.id"
+              },
+              {
+                "path": "job.region?.id"
+              }
+            ],
+            "keyDependencies": [
+              {
+                "role": "const-snapshot",
+                "line": 691,
+                "column": 13
+              },
+              {
+                "role": "tuple-helper",
+                "line": 263,
+                "column": 1
+              },
+              {
+                "role": "field-root",
+                "line": 690,
+                "column": 35
+              }
+            ]
+          },
+          "receiver": "same",
+          "operand": "same",
+          "gap": "clear",
+          "blockers": [],
+          "release": "none",
+          "releaseAt": null,
+          "reason": null
+        },
+        {
+          "line": 913,
+          "column": 45,
+          "owner": "useIllustrationQueue",
+          "ownerAt": {
+            "line": 593,
+            "column": 17
+          },
+          "test": {
+            "store": "affectedIds",
+            "key": "job.id"
+          },
+          "fields": [
+            "job.id"
+          ],
+          "encoding": "direct",
+          "keyParts": [
+            {
+              "path": "job.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "field-root",
+              "line": 913,
+              "column": 38
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 912,
+              "column": 25
+            },
+            "binding": {
+              "line": 912,
+              "column": 11
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-supported-if-guard"
+        },
+        {
+          "line": 918,
+          "column": 9,
+          "owner": "promote",
+          "ownerAt": {
+            "line": 916,
+            "column": 9
+          },
+          "test": {
+            "store": "promoting.current",
+            "key": "key"
+          },
+          "fields": [
+            "job.workspaceId",
+            "job.page.id",
+            "job.region?.id"
+          ],
+          "encoding": "json-tuple",
+          "keyParts": [
+            {
+              "path": "job.workspaceId"
+            },
+            {
+              "path": "job.page.id"
+            },
+            {
+              "path": "job.region?.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "const-snapshot",
+              "line": 917,
+              "column": 11
+            },
+            {
+              "role": "tuple-helper",
+              "line": 271,
+              "column": 1
+            },
+            {
+              "role": "field-root",
+              "line": 916,
+              "column": 38
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 607,
+              "column": 28
+            },
+            "binding": {
+              "line": 607,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "absent",
+          "write": {
+            "line": 919,
+            "column": 5,
+            "store": "promoting.current",
+            "key": "key",
+            "op": "add"
+          },
+          "writeStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 607,
+              "column": 28
+            },
+            "binding": {
+              "line": 607,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "writeKey": {
+            "fields": [
+              "job.workspaceId",
+              "job.page.id",
+              "job.region?.id"
+            ],
+            "encoding": "json-tuple",
+            "keyParts": [
+              {
+                "path": "job.workspaceId"
+              },
+              {
+                "path": "job.page.id"
+              },
+              {
+                "path": "job.region?.id"
+              }
+            ],
+            "keyDependencies": [
+              {
+                "role": "const-snapshot",
+                "line": 917,
+                "column": 11
+              },
+              {
+                "role": "tuple-helper",
+                "line": 271,
+                "column": 1
+              },
+              {
+                "role": "field-root",
+                "line": 916,
+                "column": 38
+              }
+            ]
+          },
+          "receiver": "same",
+          "operand": "same",
+          "gap": "clear",
+          "blockers": [],
+          "release": "finally",
+          "releaseAt": {
+            "line": 925,
+            "column": 7
+          },
+          "releaseChain": {
+            "line": 924,
+            "column": 15
+          },
+          "protection": {
+            "writeAt": {
+              "line": 919,
+              "column": 5
+            },
+            "tryAt": {
+              "line": 920,
+              "column": 5
+            },
+            "statements": [],
+            "gap": "clear",
+            "blockers": [],
+            "finallyFirstDelete": {
+              "at": {
+                "line": 925,
+                "column": 7
+              },
+              "receiver": "same",
+              "operand": "same",
+              "candidate": true
+            }
+          },
+          "reason": null
+        },
+        {
+          "line": 933,
+          "column": 33,
+          "owner": "finishApplying",
+          "ownerAt": {
+            "line": 929,
+            "column": 9
+          },
+          "test": {
+            "store": "inflight.current",
+            "key": "item.id"
+          },
+          "fields": null,
+          "encoding": null,
+          "keyParts": null,
+          "keyDependencies": [],
+          "testStorage": {
+            "family": "map",
+            "mode": "react-ref",
+            "origin": {
+              "line": 606,
+              "column": 27
+            },
+            "binding": {
+              "line": 606,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-unique-local-write-on-a-known-branch"
+        },
+        {
+          "line": 958,
+          "column": 9,
+          "owner": "notifyCompletion",
+          "ownerAt": {
+            "line": 957,
+            "column": 9
+          },
+          "test": {
+            "store": "notificationResults.current",
+            "key": "id"
+          },
+          "fields": [
+            "id"
+          ],
+          "encoding": "direct",
+          "keyParts": [
+            {
+              "path": "id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "field-root",
+              "line": 957,
+              "column": 41
+            }
+          ],
+          "testStorage": {
+            "family": "map",
+            "mode": "react-ref",
+            "origin": {
+              "line": 609,
+              "column": 38
+            },
+            "binding": {
+              "line": 609,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "absent",
+          "write": {
+            "line": 969,
+            "column": 5,
+            "store": "notificationResults.current",
+            "key": "id",
+            "op": "set"
+          },
+          "writeStorage": {
+            "family": "map",
+            "mode": "react-ref",
+            "origin": {
+              "line": 609,
+              "column": 38
+            },
+            "binding": {
+              "line": 609,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "writeKey": {
+            "fields": [
+              "id"
+            ],
+            "encoding": "direct",
+            "keyParts": [
+              {
+                "path": "id"
+              }
+            ],
+            "keyDependencies": [
+              {
+                "role": "field-root",
+                "line": 957,
+                "column": 41
+              }
+            ]
+          },
+          "receiver": "same",
+          "operand": "same",
+          "gap": "opaque",
+          "blockers": [
+            {
+              "line": 959,
+              "column": 17,
+              "kind": "call"
+            },
+            {
+              "line": 960,
+              "column": 18,
+              "kind": "call"
+            },
+            {
+              "line": 961,
+              "column": 21,
+              "kind": "call"
+            },
+            {
+              "line": 961,
+              "column": 46,
+              "kind": "call"
+            },
+            {
+              "line": 963,
+              "column": 20,
+              "kind": "call"
+            },
+            {
+              "line": 966,
+              "column": 45,
+              "kind": "call"
+            }
+          ],
+          "release": "none",
+          "releaseAt": null,
+          "reason": "intervening-evaluation"
+        },
+        {
+          "line": 1006,
+          "column": 40,
+          "owner": "useIllustrationQueue",
+          "ownerAt": {
+            "line": 593,
+            "column": 17
+          },
+          "test": {
+            "store": "invalid",
+            "key": "item.id"
+          },
+          "fields": [
+            "item.id"
+          ],
+          "encoding": "direct",
+          "keyParts": [
+            {
+              "path": "item.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "field-root",
+              "line": 1006,
+              "column": 32
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 1005,
+              "column": 23
+            },
+            "binding": {
+              "line": 1005,
+              "column": 13
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-supported-if-guard"
+        },
+        {
+          "line": 1014,
+          "column": 11,
+          "owner": "useIllustrationQueue",
+          "ownerAt": {
+            "line": 593,
+            "column": 17
+          },
+          "test": {
+            "store": "promoting.current",
+            "key": "illustrationMutationKey(item.workspaceId, item.page.id, item.region?.id)"
+          },
+          "fields": [
+            "item.workspaceId",
+            "item.page.id",
+            "item.region?.id"
+          ],
+          "encoding": "json-tuple",
+          "keyParts": [
+            {
+              "path": "item.workspaceId"
+            },
+            {
+              "path": "item.page.id"
+            },
+            {
+              "path": "item.region?.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "tuple-helper",
+              "line": 271,
+              "column": 1
+            },
+            {
+              "role": "field-root",
+              "line": 1013,
+              "column": 34
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 607,
+              "column": 28
+            },
+            "binding": {
+              "line": 607,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-supported-if-guard"
+        },
+        {
+          "line": 1059,
+          "column": 13,
+          "owner": "pauseForService",
+          "ownerAt": {
+            "line": 1056,
+            "column": 13
+          },
+          "test": {
+            "store": "SERVICE_ERRORS",
+            "key": "code"
+          },
+          "fields": null,
+          "encoding": null,
+          "keyParts": null,
+          "keyDependencies": [],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 32,
+              "column": 24
+            },
+            "binding": {
+              "line": 32,
+              "column": 7
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-unique-local-write-on-a-known-branch"
+        },
+        {
+          "line": 1228,
+          "column": 10,
+          "owner": "retry",
+          "ownerAt": {
+            "line": 1221,
+            "column": 9
+          },
+          "test": {
+            "store": "promoting.current",
+            "key": "illustrationMutationKey(job.workspaceId, job.page.id, job.region?.id)"
+          },
+          "fields": [
+            "job.workspaceId",
+            "job.page.id",
+            "job.region?.id"
+          ],
+          "encoding": "json-tuple",
+          "keyParts": [
+            {
+              "path": "job.workspaceId"
+            },
+            {
+              "path": "job.page.id"
+            },
+            {
+              "path": "job.region?.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "tuple-helper",
+              "line": 271,
+              "column": 1
+            },
+            {
+              "role": "field-root",
+              "line": 1223,
+              "column": 11
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 607,
+              "column": 28
+            },
+            "binding": {
+              "line": 607,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-unique-local-write-on-a-known-branch"
+        },
+        {
+          "line": 1323,
+          "column": 10,
+          "owner": "accept",
+          "ownerAt": {
+            "line": 1319,
+            "column": 9
+          },
+          "test": {
+            "store": "promoting.current",
+            "key": "illustrationMutationKey(job.workspaceId, job.page.id, job.region?.id)"
+          },
+          "fields": [
+            "job.workspaceId",
+            "job.page.id",
+            "job.region?.id"
+          ],
+          "encoding": "json-tuple",
+          "keyParts": [
+            {
+              "path": "job.workspaceId"
+            },
+            {
+              "path": "job.page.id"
+            },
+            {
+              "path": "job.region?.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "tuple-helper",
+              "line": 271,
+              "column": 1
+            },
+            {
+              "role": "field-root",
+              "line": 1320,
+              "column": 11
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 607,
+              "column": 28
+            },
+            "binding": {
+              "line": 607,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-unique-local-write-on-a-known-branch"
+        },
+        {
+          "line": 1356,
+          "column": 12,
+          "owner": "acceptRenderedAttempt",
+          "ownerAt": {
+            "line": 1347,
+            "column": 9
+          },
+          "test": {
+            "store": "promoting.current",
+            "key": "illustrationMutationKey(job.workspaceId, job.page.id, job.region?.id)"
+          },
+          "fields": [
+            "job.workspaceId",
+            "job.page.id",
+            "job.region?.id"
+          ],
+          "encoding": "json-tuple",
+          "keyParts": [
+            {
+              "path": "job.workspaceId"
+            },
+            {
+              "path": "job.page.id"
+            },
+            {
+              "path": "job.region?.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "tuple-helper",
+              "line": 271,
+              "column": 1
+            },
+            {
+              "role": "field-root",
+              "line": 1350,
+              "column": 11
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 607,
+              "column": 28
+            },
+            "binding": {
+              "line": 607,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-unique-local-write-on-a-known-branch"
+        },
+        {
+          "line": 1385,
+          "column": 9,
+          "owner": "stopJob",
+          "ownerAt": {
+            "line": 1384,
+            "column": 9
+          },
+          "test": {
+            "store": "inflight.current",
+            "key": "id"
+          },
+          "fields": [
+            "id"
+          ],
+          "encoding": "direct",
+          "keyParts": [
+            {
+              "path": "id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "field-root",
+              "line": 1384,
+              "column": 20
+            }
+          ],
+          "testStorage": {
+            "family": "map",
+            "mode": "react-ref",
+            "origin": {
+              "line": 606,
+              "column": 27
+            },
+            "binding": {
+              "line": 606,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-unique-local-write-on-a-known-branch"
+        },
+        {
+          "line": 1424,
+          "column": 9,
+          "owner": "setIllustrationBaseline",
+          "ownerAt": {
+            "line": 1414,
+            "column": 9
+          },
+          "test": {
+            "store": "promoting.current",
+            "key": "key"
+          },
+          "fields": [
+            "displayed.workspaceId",
+            "pageId",
+            "regionId"
+          ],
+          "encoding": "json-tuple",
+          "keyParts": [
+            {
+              "path": "displayed.workspaceId"
+            },
+            {
+              "path": "pageId"
+            },
+            {
+              "path": "regionId"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "const-snapshot",
+              "line": 1423,
+              "column": 11
+            },
+            {
+              "role": "tuple-helper",
+              "line": 271,
+              "column": 1
+            },
+            {
+              "role": "field-root",
+              "line": 1416,
+              "column": 11
+            },
+            {
+              "role": "field-root",
+              "line": 1414,
+              "column": 42
+            },
+            {
+              "role": "field-root",
+              "line": 1414,
+              "column": 58
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 607,
+              "column": 28
+            },
+            "binding": {
+              "line": 607,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "absent",
+          "write": {
+            "line": 1456,
+            "column": 5,
+            "store": "promoting.current",
+            "key": "key",
+            "op": "add"
+          },
+          "writeStorage": {
+            "family": "set",
+            "mode": "react-ref",
+            "origin": {
+              "line": 607,
+              "column": 28
+            },
+            "binding": {
+              "line": 607,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "writeKey": {
+            "fields": [
+              "displayed.workspaceId",
+              "pageId",
+              "regionId"
+            ],
+            "encoding": "json-tuple",
+            "keyParts": [
+              {
+                "path": "displayed.workspaceId"
+              },
+              {
+                "path": "pageId"
+              },
+              {
+                "path": "regionId"
+              }
+            ],
+            "keyDependencies": [
+              {
+                "role": "const-snapshot",
+                "line": 1423,
+                "column": 11
+              },
+              {
+                "role": "tuple-helper",
+                "line": 271,
+                "column": 1
+              },
+              {
+                "role": "field-root",
+                "line": 1416,
+                "column": 11
+              },
+              {
+                "role": "field-root",
+                "line": 1414,
+                "column": 42
+              },
+              {
+                "role": "field-root",
+                "line": 1414,
+                "column": 58
+              }
+            ]
+          },
+          "receiver": "same",
+          "operand": "same",
+          "gap": "opaque",
+          "blockers": [
+            {
+              "line": 1425,
+              "column": 19,
+              "kind": "call"
+            },
+            {
+              "line": 1425,
+              "column": 43,
+              "kind": "call"
+            }
+          ],
+          "release": "unknown",
+          "releaseAt": null,
+          "protection": {
+            "writeAt": {
+              "line": 1456,
+              "column": 5
+            },
+            "tryAt": {
+              "line": 1458,
+              "column": 5
+            },
+            "statements": [
+              {
+                "line": 1457,
+                "column": 5
+              }
+            ],
+            "gap": "opaque",
+            "blockers": [
+              {
+                "line": 1457,
+                "column": 5,
+                "kind": "call"
+              }
+            ],
+            "finallyFirstDelete": {
+              "at": {
+                "line": 1482,
+                "column": 7
+              },
+              "receiver": "same",
+              "operand": "same",
+              "candidate": true
+            }
+          },
+          "reason": "intervening-evaluation"
+        },
+        {
+          "line": 1473,
+          "column": 30,
+          "owner": "setIllustrationBaseline",
+          "ownerAt": {
+            "line": 1414,
+            "column": 9
+          },
+          "test": {
+            "store": "inflight.current",
+            "key": "job.id"
+          },
+          "fields": null,
+          "encoding": null,
+          "keyParts": null,
+          "keyDependencies": [],
+          "testStorage": {
+            "family": "map",
+            "mode": "react-ref",
+            "origin": {
+              "line": 606,
+              "column": 27
+            },
+            "binding": {
+              "line": 606,
+              "column": 9
+            },
+            "import": {
+              "line": 2,
+              "column": 34
+            },
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-unique-local-write-on-a-known-branch"
+        },
+        {
+          "line": 1504,
+          "column": 68,
+          "owner": "useIllustrationQueue",
+          "ownerAt": {
+            "line": 593,
+            "column": 17
+          },
+          "test": {
+            "store": "protectedTargets",
+            "key": "illustrationMutationKey(snapshot.context.workspaceId, pageId, regionId)"
+          },
+          "fields": [
+            "snapshot.context.workspaceId",
+            "pageId",
+            "regionId"
+          ],
+          "encoding": "json-tuple",
+          "keyParts": [
+            {
+              "path": "snapshot.context.workspaceId"
+            },
+            {
+              "path": "pageId"
+            },
+            {
+              "path": "regionId"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "tuple-helper",
+              "line": 271,
+              "column": 1
+            },
+            {
+              "role": "field-root",
+              "line": 594,
+              "column": 89
+            },
+            {
+              "role": "field-root",
+              "line": 1504,
+              "column": 30
+            },
+            {
+              "role": "field-root",
+              "line": 1504,
+              "column": 46
+            }
+          ],
+          "testStorage": null,
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-supported-if-guard"
+        }
+      ]
+    },
+    {
+      "id": "midi",
+      "repo": "rhythm",
+      "revision": "9483e6be8068c418273ae5a27abfb9c343f49894",
+      "file": "src/music/midiImport.ts",
+      "blob": "39069422c4bf93cf898ab7fa5a73b96b93e41e55",
+      "sha256": "51c2373c704ec850afb8723708f4d31cbeeb099fbaaa22b108980624b002b63f",
+      "bytes": 20278,
+      "lines": 435,
+      "sites": [
+        {
+          "line": 112,
+          "column": 12,
+          "owner": "readTrack",
+          "ownerAt": {
+            "line": 64,
+            "column": 10
+          },
+          "test": {
+            "store": "heard",
+            "key": "channel"
+          },
+          "fields": null,
+          "encoding": null,
+          "keyParts": null,
+          "keyDependencies": [],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 68,
+              "column": 17
+            },
+            "binding": {
+              "line": 68,
+              "column": 9
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "absent",
+          "write": {
+            "line": 112,
+            "column": 32,
+            "store": "track.mixes",
+            "key": "channel",
+            "op": "set"
+          },
+          "writeStorage": {
+            "family": "map",
+            "mode": "fresh-object-member",
+            "origin": {
+              "line": 66,
+              "column": 87
+            },
+            "binding": {
+              "line": 66,
+              "column": 9
+            },
+            "import": null,
+            "outer": null
+          },
+          "writeKey": {
+            "fields": null,
+            "encoding": null,
+            "keyParts": null,
+            "keyDependencies": []
+          },
+          "receiver": "different",
+          "operand": "same",
+          "gap": "clear",
+          "blockers": [],
+          "release": "none",
+          "releaseAt": null,
+          "reason": "different-native-stores"
+        },
+        {
+          "line": 212,
+          "column": 12,
+          "owner": "groupChords",
+          "ownerAt": {
+            "line": 204,
+            "column": 10
+          },
+          "test": {
+            "store": "pitches",
+            "key": "note.pitch"
+          },
+          "fields": [
+            "note.pitch"
+          ],
+          "encoding": "direct",
+          "keyParts": [
+            {
+              "path": "note.pitch"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "field-root",
+              "line": 210,
+              "column": 13
+            }
+          ],
+          "testStorage": {
+            "family": "map",
+            "mode": "local-map-get-or-fresh",
+            "origin": {
+              "line": 211,
+              "column": 49
+            },
+            "binding": {
+              "line": 211,
+              "column": 13
+            },
+            "import": null,
+            "outer": {
+              "line": 208,
+              "column": 11
+            }
+          },
+          "guard": "absent",
+          "write": {
+            "line": 212,
+            "column": 37,
+            "store": "pitches",
+            "key": "note.pitch",
+            "op": "set"
+          },
+          "writeStorage": {
+            "family": "map",
+            "mode": "local-map-get-or-fresh",
+            "origin": {
+              "line": 211,
+              "column": 49
+            },
+            "binding": {
+              "line": 211,
+              "column": 13
+            },
+            "import": null,
+            "outer": {
+              "line": 208,
+              "column": 11
+            }
+          },
+          "writeKey": {
+            "fields": [
+              "note.pitch"
+            ],
+            "encoding": "direct",
+            "keyParts": [
+              {
+                "path": "note.pitch"
+              }
+            ],
+            "keyDependencies": [
+              {
+                "role": "field-root",
+                "line": 210,
+                "column": 13
+              }
+            ]
+          },
+          "receiver": "same",
+          "operand": "same",
+          "gap": "clear",
+          "blockers": [],
+          "release": "none",
+          "releaseAt": null,
+          "reason": null
+        },
+        {
+          "line": 252,
+          "column": 14,
+          "owner": "simplifyOverlaps",
+          "ownerAt": {
+            "line": 243,
+            "column": 10
+          },
+          "test": {
+            "store": "pitches",
+            "key": "pitch"
+          },
+          "fields": [
+            "pitch"
+          ],
+          "encoding": "direct",
+          "keyParts": [
+            {
+              "path": "pitch"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "field-root",
+              "line": 251,
+              "column": 32
+            }
+          ],
+          "testStorage": {
+            "family": "map",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 247,
+              "column": 21
+            },
+            "binding": {
+              "line": 247,
+              "column": 11
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "absent",
+          "write": {
+            "line": 252,
+            "column": 34,
+            "store": "pitches",
+            "key": "pitch",
+            "op": "set"
+          },
+          "writeStorage": {
+            "family": "map",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 247,
+              "column": 21
+            },
+            "binding": {
+              "line": 247,
+              "column": 11
+            },
+            "import": null,
+            "outer": null
+          },
+          "writeKey": {
+            "fields": [
+              "pitch"
+            ],
+            "encoding": "direct",
+            "keyParts": [
+              {
+                "path": "pitch"
+              }
+            ],
+            "keyDependencies": [
+              {
+                "role": "field-root",
+                "line": 251,
+                "column": 32
+              }
+            ]
+          },
+          "receiver": "same",
+          "operand": "same",
+          "gap": "clear",
+          "blockers": [],
+          "release": "none",
+          "releaseAt": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "repo": "rhythm",
+      "revision": "9483e6be8068c418273ae5a27abfb9c343f49894",
+      "file": "src/music/playback.ts",
+      "blob": "13d4b43201348cc9f0b50b7f2830a8407b58e0e8",
+      "sha256": "945ecc2eab650afc188fd3c0a19865f18e7880e7d846e7b81be9e4b5c6031c45",
+      "bytes": 34554,
+      "lines": 818,
+      "sites": [
+        {
+          "line": 55,
+          "column": 43,
+          "owner": "scoreSounds",
+          "ownerAt": {
+            "line": 52,
+            "column": 17
+          },
+          "test": {
+            "store": "audible",
+            "key": "track.id"
+          },
+          "fields": [
+            "track.id"
+          ],
+          "encoding": "direct",
+          "keyParts": [
+            {
+              "path": "track.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "field-root",
+              "line": 55,
+              "column": 34
+            }
+          ],
+          "testStorage": null,
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-supported-if-guard"
+        },
+        {
+          "line": 267,
+          "column": 12,
+          "owner": "release",
+          "ownerAt": {
+            "line": 262,
+            "column": 12
+          },
+          "test": {
+            "store": "sounding",
+            "key": "layer"
+          },
+          "fields": null,
+          "encoding": null,
+          "keyParts": null,
+          "keyDependencies": [],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 253,
+              "column": 20
+            },
+            "binding": {
+              "line": 253,
+              "column": 9
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-unique-local-write-on-a-known-branch"
+        },
+        {
+          "line": 285,
+          "column": 31,
+          "owner": "layerFor",
+          "ownerAt": {
+            "line": 276,
+            "column": 12
+          },
+          "test": {
+            "store": "decoding",
+            "key": "sample.file"
+          },
+          "fields": [
+            "sample.file"
+          ],
+          "encoding": "direct",
+          "keyParts": [
+            {
+              "path": "sample.file"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "field-root",
+              "line": 276,
+              "column": 21
+            }
+          ],
+          "testStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 251,
+              "column": 20
+            },
+            "binding": {
+              "line": 251,
+              "column": 9
+            },
+            "import": null,
+            "outer": null
+          },
+          "guard": "absent",
+          "write": {
+            "line": 286,
+            "column": 7,
+            "store": "decoding",
+            "key": "sample.file",
+            "op": "add"
+          },
+          "writeStorage": {
+            "family": "set",
+            "mode": "native-constructor",
+            "origin": {
+              "line": 251,
+              "column": 20
+            },
+            "binding": {
+              "line": 251,
+              "column": 9
+            },
+            "import": null,
+            "outer": null
+          },
+          "writeKey": {
+            "fields": [
+              "sample.file"
+            ],
+            "encoding": "direct",
+            "keyParts": [
+              {
+                "path": "sample.file"
+              }
+            ],
+            "keyDependencies": [
+              {
+                "role": "field-root",
+                "line": 276,
+                "column": 21
+              }
+            ]
+          },
+          "receiver": "same",
+          "operand": "same",
+          "gap": "clear",
+          "blockers": [],
+          "release": "promise-finally",
+          "releaseAt": {
+            "line": 293,
+            "column": 24
+          },
+          "releaseChain": {
+            "line": 287,
+            "column": 12
+          },
+          "reason": null
+        },
+        {
+          "line": 444,
+          "column": 47,
+          "owner": "renderScoreAudioBlocks",
+          "ownerAt": {
+            "line": 436,
+            "column": 24
+          },
+          "test": {
+            "store": "audible",
+            "key": "track.id"
+          },
+          "fields": [
+            "track.id"
+          ],
+          "encoding": "direct",
+          "keyParts": [
+            {
+              "path": "track.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "field-root",
+              "line": 444,
+              "column": 38
+            }
+          ],
+          "testStorage": null,
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-supported-if-guard"
+        },
+        {
+          "line": 591,
+          "column": 43,
+          "owner": "setMix",
+          "ownerAt": {
+            "line": 580,
+            "column": 14
+          },
+          "test": {
+            "store": "audible",
+            "key": "track.id"
+          },
+          "fields": null,
+          "encoding": null,
+          "keyParts": null,
+          "keyDependencies": [],
+          "testStorage": null,
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-supported-if-guard"
+        },
+        {
+          "line": 709,
+          "column": 34,
+          "owner": "start",
+          "ownerAt": {
+            "line": 693,
+            "column": 20
+          },
+          "test": {
+            "store": "audible",
+            "key": "track.id"
+          },
+          "fields": [
+            "track.id"
+          ],
+          "encoding": "direct",
+          "keyParts": [
+            {
+              "path": "track.id"
+            }
+          ],
+          "keyDependencies": [
+            {
+              "role": "field-root",
+              "line": 707,
+              "column": 40
+            }
+          ],
+          "testStorage": null,
+          "guard": "unknown",
+          "write": null,
+          "receiver": "unknown",
+          "operand": "unknown",
+          "gap": "opaque",
+          "release": "unknown",
+          "releaseAt": null,
+          "blockers": [],
+          "reason": "no-supported-if-guard"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "compilerMs": 111.69437500000001,
+    "compilerBytes": 9144216,
+    "records": [
+      {
+        "id": "book0",
+        "sourceMs": 28.152749999999997,
+        "astAndBindingsMs": 39.49208300000001,
+        "loweringMs": 14.47833399999999
+      },
+      {
+        "id": "book1",
+        "sourceMs": 26.56729100000001,
+        "astAndBindingsMs": 16.608292000000006,
+        "loweringMs": 6.958541999999966
+      },
+      {
+        "id": "book2",
+        "sourceMs": 28.378416999999956,
+        "astAndBindingsMs": 28.315583000000004,
+        "loweringMs": 29.66533400000003
+      },
+      {
+        "id": "midi",
+        "sourceMs": 26.019708999999978,
+        "astAndBindingsMs": 10.636000000000024,
+        "loweringMs": 68.20879099999996
+      },
+      {
+        "id": "play",
+        "sourceMs": 26.215958,
+        "astAndBindingsMs": 15.455667000000005,
+        "loweringMs": 4.751958000000002
+      }
+    ],
+    "totalMs": 481.714625
+  },
+  "seal": "35dbf3541a36bdb8c543d138bfc889395028a9cf13a123e1a018f713ce3d74ad"
+}

@@ -1,0 +1,2684 @@
+{
+  "format": "sbs.recognition.judge/1",
+  "boundaries": {
+    "enqueue": "只执行 additions.filter 的原箭头，从空集开始。前序过滤和实际队列不在范围内。",
+    "promote": "只执行 useCallback 的原异步箭头。内部调用由合成 Promise 桩控制，真实推广过程与回调调度不在范围内。",
+    "rhythm": "只执行两个原函数的合成单音高刻度记录及独立写入片段。无 MIDI 文件、音频或真实导入。",
+    "splitStore": "guard 置位由夹具提供，对照是 heard 与 mixes 的局部源片段。没有执行整段轨道解析。"
+  },
+  "compiler": {
+    "version": "6.0.3",
+    "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+  },
+  "program": {
+    "index.mjs": "c4a8931122d66f35b5f753472398bc948cb70bfb33c756381c2601067dd4778d",
+    "fixtures.mjs": "3678d0fc1b4e0630e8f22004bf0246a02f62847729baf66d23f748f4ae982afa",
+    "slices.mjs": "0fcda6cb1dc59deff77852d1097b8d1a3d3eeba1a32a5e46dda2eb5e67f6eb16",
+    "vm.mjs": "f692b36fa68e4b6d494592ef2c3ce24a12e985fff02f88a120fbb0c656fac04d",
+    "verify.mjs": "c31ceece81572411e0de26094d332a497d114e58ce012096d7e9148449fd2fea",
+    "../../../src/transfer/challenge.mjs": "106f3ec7da43b766a65e3ff928ec9668c5abbb781c5648454cc2914920229719"
+  },
+  "fixtures": {
+    "pairs": [
+      {
+        "id": "same-page-same-region",
+        "first": {
+          "id": "a",
+          "page": {
+            "id": "p0"
+          },
+          "workspaceId": "w0",
+          "region": {
+            "id": "r0"
+          }
+        },
+        "second": {
+          "id": "b",
+          "page": {
+            "id": "p0"
+          },
+          "workspaceId": "w0",
+          "region": {
+            "id": "r0"
+          }
+        }
+      },
+      {
+        "id": "same-page-different-region",
+        "first": {
+          "id": "a",
+          "page": {
+            "id": "p0"
+          },
+          "workspaceId": "w0",
+          "region": {
+            "id": "r0"
+          }
+        },
+        "second": {
+          "id": "b",
+          "page": {
+            "id": "p0"
+          },
+          "workspaceId": "w0",
+          "region": {
+            "id": "r1"
+          }
+        }
+      },
+      {
+        "id": "different-page-same-region",
+        "first": {
+          "id": "a",
+          "page": {
+            "id": "p0"
+          },
+          "workspaceId": "w0",
+          "region": {
+            "id": "r0"
+          }
+        },
+        "second": {
+          "id": "b",
+          "page": {
+            "id": "p1"
+          },
+          "workspaceId": "w0",
+          "region": {
+            "id": "r0"
+          }
+        }
+      },
+      {
+        "id": "same-page-same-region-cross-workspace",
+        "first": {
+          "id": "a",
+          "page": {
+            "id": "p0"
+          },
+          "workspaceId": "w0",
+          "region": {
+            "id": "r0"
+          }
+        },
+        "second": {
+          "id": "b",
+          "page": {
+            "id": "p0"
+          },
+          "workspaceId": "w1",
+          "region": {
+            "id": "r0"
+          }
+        }
+      },
+      {
+        "id": "neither-has-region",
+        "first": {
+          "id": "a",
+          "page": {
+            "id": "p0"
+          },
+          "workspaceId": "w0"
+        },
+        "second": {
+          "id": "b",
+          "page": {
+            "id": "p0"
+          },
+          "workspaceId": "w0"
+        }
+      },
+      {
+        "id": "missing-versus-empty-region",
+        "first": {
+          "id": "a",
+          "page": {
+            "id": "p0"
+          },
+          "workspaceId": "w0"
+        },
+        "second": {
+          "id": "b",
+          "page": {
+            "id": "p0"
+          },
+          "workspaceId": "w0",
+          "region": {
+            "id": ""
+          }
+        }
+      },
+      {
+        "id": "separator-strings",
+        "first": {
+          "id": "a",
+          "page": {
+            "id": "p|x"
+          },
+          "workspaceId": "w0",
+          "region": {
+            "id": "r\"\\"
+          }
+        },
+        "second": {
+          "id": "b",
+          "page": {
+            "id": "p"
+          },
+          "workspaceId": "w0",
+          "region": {
+            "id": "x|r\"\\"
+          }
+        }
+      }
+    ],
+    "rhythm": [
+      {
+        "id": "same-key",
+        "notes": [
+          {
+            "start": 0,
+            "end": 4,
+            "pitch": 48,
+            "velocity": 27
+          },
+          {
+            "start": 0,
+            "end": 4,
+            "pitch": 48,
+            "velocity": 89
+          }
+        ]
+      },
+      {
+        "id": "same-pitch-different-tail",
+        "notes": [
+          {
+            "start": 0,
+            "end": 4,
+            "pitch": 48,
+            "velocity": 27
+          },
+          {
+            "start": 0,
+            "end": 3,
+            "pitch": 48,
+            "velocity": 89
+          }
+        ]
+      },
+      {
+        "id": "same-pitch-different-start",
+        "notes": [
+          {
+            "start": 0,
+            "end": 4,
+            "pitch": 48,
+            "velocity": 27
+          },
+          {
+            "start": 2,
+            "end": 6,
+            "pitch": 48,
+            "velocity": 89
+          }
+        ]
+      }
+    ],
+    "splitStore": {
+      "channel": 2,
+      "value": 7,
+      "settings": [
+        35,
+        70
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "book0",
+      "repo": "storybook-co-editor",
+      "revision": "4e02c4ba73f99f635909b29bf05b0863659f4d12",
+      "file": "app/src/components/studio/useIllustrationQueue.ts",
+      "blob": "4bfd1a6b4f1413883f4f74695fd0099df407b7be",
+      "sha256": "29b75c634eeea5f604973b5ca2522fd9cb03b15dda09c1d7d7a3bba2c6ab9dbe",
+      "slices": {
+        "enqueue": {
+          "line": 295,
+          "column": 35,
+          "endLine": 299,
+          "endColumn": 6,
+          "sha256": "2918c55aa0d0073c1470230f28a35d29752b5833841c01db98223cb5cdbcd3ed"
+        },
+        "promote": {
+          "line": 425,
+          "column": 31,
+          "endLine": 435,
+          "endColumn": 4,
+          "sha256": "7347eb358f7c67c98159dc84821d7833f45b7fd3da574881fe12013b946ed828"
+        }
+      }
+    },
+    {
+      "id": "book1",
+      "repo": "storybook-co-editor",
+      "revision": "20acd8960ae4be26166aeda07c6f507dee2dc8bd",
+      "file": "app/src/components/studio/useIllustrationQueue.ts",
+      "blob": "c005b076c6e1a9ef022a931ddbf4c5df8c5b4ff4",
+      "sha256": "c927dcbea3af0fbe242312c239e7a3377be30ce37212cee1592588b68550638c",
+      "slices": {
+        "enqueue": {
+          "line": 395,
+          "column": 35,
+          "endLine": 400,
+          "endColumn": 6,
+          "sha256": "ffb05e9f894cee73866ad9bd498c0ea8ffb5ba41f9db6ec11df2542c6199aad3"
+        },
+        "promote": {
+          "line": 581,
+          "column": 31,
+          "endLine": 591,
+          "endColumn": 4,
+          "sha256": "5e10af36c0c2e8b4cee6caf16816fc13e47194a3a00bb03d0c97e3bf6dadad34"
+        },
+        "targetKey": {
+          "line": 108,
+          "column": 1,
+          "endLine": 110,
+          "endColumn": 2,
+          "sha256": "96743475cce7b44212e24e14f17bf785f2e26193f48537289bcf1678788585af"
+        }
+      }
+    },
+    {
+      "id": "book2",
+      "repo": "storybook-co-editor",
+      "revision": "9e3353d39418f1577248dfe74d986099ebd4e16f",
+      "file": "app/src/components/studio/useIllustrationQueue.ts",
+      "blob": "9d3ec6cd19b918790cc14124407c6bd29838075d",
+      "sha256": "c9d93aa7c5fb32ca10fa59034d977f6964ad77ceee0ac772d58ddc5994fa1e50",
+      "slices": {
+        "enqueue": {
+          "line": 690,
+          "column": 35,
+          "endLine": 695,
+          "endColumn": 6,
+          "sha256": "ffb05e9f894cee73866ad9bd498c0ea8ffb5ba41f9db6ec11df2542c6199aad3"
+        },
+        "promote": {
+          "line": 916,
+          "column": 31,
+          "endLine": 927,
+          "endColumn": 4,
+          "sha256": "9b604b4c6d99a0641ccf7b441531e2d8816e761a0dc74e1c6a73bdf11d13a878"
+        },
+        "targetKey": {
+          "line": 263,
+          "column": 1,
+          "endLine": 265,
+          "endColumn": 2,
+          "sha256": "96743475cce7b44212e24e14f17bf785f2e26193f48537289bcf1678788585af"
+        },
+        "illustrationMutationKey": {
+          "line": 271,
+          "column": 1,
+          "endLine": 273,
+          "endColumn": 2,
+          "sha256": "a0eac6300457f1a7ba4716ec083a8dec344125418fa53c7962951f2895aaf33c"
+        }
+      }
+    },
+    {
+      "id": "midi",
+      "repo": "rhythm",
+      "revision": "9483e6be8068c418273ae5a27abfb9c343f49894",
+      "file": "src/music/midiImport.ts",
+      "blob": "39069422c4bf93cf898ab7fa5a73b96b93e41e55",
+      "sha256": "51c2373c704ec850afb8723708f4d31cbeeb099fbaaa22b108980624b002b63f",
+      "slices": {
+        "groupChords": {
+          "line": 204,
+          "column": 1,
+          "endLine": 224,
+          "endColumn": 2,
+          "sha256": "754134de66b7c772c8d3eb8113e6bab41a6d04ed5037c3684a09a5c4686db890"
+        },
+        "simplifyOverlaps": {
+          "line": 243,
+          "column": 1,
+          "endLine": 261,
+          "endColumn": 2,
+          "sha256": "612e3ae607837a9bf1aca348b6eb7d8f5e4d70744a7b4bb6c1b91b302151985f"
+        },
+        "splitGuard": {
+          "line": 112,
+          "column": 7,
+          "endLine": 113,
+          "endColumn": 104,
+          "sha256": "931e8c7fb599441a4508d38d2a31894bf017f76e60a972088e6dc0e9222fb0ac"
+        },
+        "splitStore": {
+          "line": 108,
+          "column": 7,
+          "endLine": 113,
+          "endColumn": 104,
+          "sha256": "2d3b417dc3b381207aa9053736f998ef1b0294d37bd623f5d96db751eb99c481"
+        }
+      }
+    }
+  ],
+  "storybook": {
+    "book0": {
+      "enqueue": [
+        {
+          "id": "same-page-same-region",
+          "accepted": [
+            true,
+            false
+          ],
+          "keys": [
+            "p0"
+          ]
+        },
+        {
+          "id": "same-page-different-region",
+          "accepted": [
+            true,
+            false
+          ],
+          "keys": [
+            "p0"
+          ]
+        },
+        {
+          "id": "different-page-same-region",
+          "accepted": [
+            true,
+            true
+          ],
+          "keys": [
+            "p0",
+            "p1"
+          ]
+        },
+        {
+          "id": "same-page-same-region-cross-workspace",
+          "accepted": [
+            true,
+            false
+          ],
+          "keys": [
+            "p0"
+          ]
+        },
+        {
+          "id": "neither-has-region",
+          "accepted": [
+            true,
+            false
+          ],
+          "keys": [
+            "p0"
+          ]
+        },
+        {
+          "id": "missing-versus-empty-region",
+          "accepted": [
+            true,
+            false
+          ],
+          "keys": [
+            "p0"
+          ]
+        },
+        {
+          "id": "separator-strings",
+          "accepted": [
+            true,
+            true
+          ],
+          "keys": [
+            "p|x",
+            "p"
+          ]
+        }
+      ],
+      "promote": [
+        {
+          "id": "same-page-same-region",
+          "secondEntered": false,
+          "keysWhileFirstPending": [
+            "p0"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [],
+            "secondOutcome": {
+              "status": "rejected",
+              "message": "studio.alreadyQueued"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "same-page-different-region",
+          "secondEntered": false,
+          "keysWhileFirstPending": [
+            "p0"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [],
+            "secondOutcome": {
+              "status": "rejected",
+              "message": "studio.alreadyQueued"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "different-page-same-region",
+          "secondEntered": true,
+          "keysWhileFirstPending": [
+            "p0",
+            "p1"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [
+              "p1"
+            ],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [
+              "p1"
+            ],
+            "secondOutcome": {
+              "status": "fulfilled"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "b",
+              "lane": "failure",
+              "keys": [
+                "p0",
+                "p1"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "p1",
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "same-page-same-region-cross-workspace",
+          "secondEntered": false,
+          "keysWhileFirstPending": [
+            "p0"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [],
+            "secondOutcome": {
+              "status": "rejected",
+              "message": "studio.alreadyQueued"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "neither-has-region",
+          "secondEntered": false,
+          "keysWhileFirstPending": [
+            "p0"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [],
+            "secondOutcome": {
+              "status": "rejected",
+              "message": "studio.alreadyQueued"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "missing-versus-empty-region",
+          "secondEntered": false,
+          "keysWhileFirstPending": [
+            "p0"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [],
+            "secondOutcome": {
+              "status": "rejected",
+              "message": "studio.alreadyQueued"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "p0"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "separator-strings",
+          "secondEntered": true,
+          "keysWhileFirstPending": [
+            "p|x",
+            "p"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [
+              "p"
+            ],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [
+              "p"
+            ],
+            "secondOutcome": {
+              "status": "fulfilled"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "p|x"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "b",
+              "lane": "failure",
+              "keys": [
+                "p|x",
+                "p"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "p",
+                "p|x"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "p|x"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "p|x"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        }
+      ]
+    },
+    "book1": {
+      "enqueue": [
+        {
+          "id": "same-page-same-region",
+          "accepted": [
+            true,
+            false
+          ],
+          "keys": [
+            "[\"p0\",\"r0\"]"
+          ]
+        },
+        {
+          "id": "same-page-different-region",
+          "accepted": [
+            true,
+            true
+          ],
+          "keys": [
+            "[\"p0\",\"r0\"]",
+            "[\"p0\",\"r1\"]"
+          ]
+        },
+        {
+          "id": "different-page-same-region",
+          "accepted": [
+            true,
+            true
+          ],
+          "keys": [
+            "[\"p0\",\"r0\"]",
+            "[\"p1\",\"r0\"]"
+          ]
+        },
+        {
+          "id": "same-page-same-region-cross-workspace",
+          "accepted": [
+            true,
+            false
+          ],
+          "keys": [
+            "[\"p0\",\"r0\"]"
+          ]
+        },
+        {
+          "id": "neither-has-region",
+          "accepted": [
+            true,
+            false
+          ],
+          "keys": [
+            "[\"p0\",null]"
+          ]
+        },
+        {
+          "id": "missing-versus-empty-region",
+          "accepted": [
+            true,
+            true
+          ],
+          "keys": [
+            "[\"p0\",null]",
+            "[\"p0\",\"\"]"
+          ]
+        },
+        {
+          "id": "separator-strings",
+          "accepted": [
+            true,
+            true
+          ],
+          "keys": [
+            "[\"p|x\",\"r\\\"\\\\\"]",
+            "[\"p\",\"x|r\\\"\\\\\"]"
+          ]
+        }
+      ],
+      "promote": [
+        {
+          "id": "same-page-same-region",
+          "secondEntered": false,
+          "keysWhileFirstPending": [
+            "[\"p0\",\"r0\"]"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [],
+            "secondOutcome": {
+              "status": "rejected",
+              "message": "studio.alreadyQueued"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "same-page-different-region",
+          "secondEntered": true,
+          "keysWhileFirstPending": [
+            "[\"p0\",\"r0\"]",
+            "[\"p0\",\"r1\"]"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [
+              "[\"p0\",\"r1\"]"
+            ],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [
+              "[\"p0\",\"r1\"]"
+            ],
+            "secondOutcome": {
+              "status": "fulfilled"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "b",
+              "lane": "failure",
+              "keys": [
+                "[\"p0\",\"r0\"]",
+                "[\"p0\",\"r1\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"p0\",\"r1\"]",
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "different-page-same-region",
+          "secondEntered": true,
+          "keysWhileFirstPending": [
+            "[\"p0\",\"r0\"]",
+            "[\"p1\",\"r0\"]"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [
+              "[\"p1\",\"r0\"]"
+            ],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [
+              "[\"p1\",\"r0\"]"
+            ],
+            "secondOutcome": {
+              "status": "fulfilled"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "b",
+              "lane": "failure",
+              "keys": [
+                "[\"p0\",\"r0\"]",
+                "[\"p1\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"p1\",\"r0\"]",
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "same-page-same-region-cross-workspace",
+          "secondEntered": false,
+          "keysWhileFirstPending": [
+            "[\"p0\",\"r0\"]"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [],
+            "secondOutcome": {
+              "status": "rejected",
+              "message": "studio.alreadyQueued"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "neither-has-region",
+          "secondEntered": false,
+          "keysWhileFirstPending": [
+            "[\"p0\",null]"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [],
+            "secondOutcome": {
+              "status": "rejected",
+              "message": "studio.alreadyQueued"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "missing-versus-empty-region",
+          "secondEntered": true,
+          "keysWhileFirstPending": [
+            "[\"p0\",null]",
+            "[\"p0\",\"\"]"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [
+              "[\"p0\",\"\"]"
+            ],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [
+              "[\"p0\",\"\"]"
+            ],
+            "secondOutcome": {
+              "status": "fulfilled"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "b",
+              "lane": "failure",
+              "keys": [
+                "[\"p0\",null]",
+                "[\"p0\",\"\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"p0\",\"\"]",
+                "[\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "separator-strings",
+          "secondEntered": true,
+          "keysWhileFirstPending": [
+            "[\"p|x\",\"r\\\"\\\\\"]",
+            "[\"p\",\"x|r\\\"\\\\\"]"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [
+              "[\"p\",\"x|r\\\"\\\\\"]"
+            ],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [
+              "[\"p\",\"x|r\\\"\\\\\"]"
+            ],
+            "secondOutcome": {
+              "status": "fulfilled"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"p|x\",\"r\\\"\\\\\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "b",
+              "lane": "failure",
+              "keys": [
+                "[\"p|x\",\"r\\\"\\\\\"]",
+                "[\"p\",\"x|r\\\"\\\\\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"p\",\"x|r\\\"\\\\\"]",
+                "[\"p|x\",\"r\\\"\\\\\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"p|x\",\"r\\\"\\\\\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"p|x\",\"r\\\"\\\\\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        }
+      ]
+    },
+    "book2": {
+      "enqueue": [
+        {
+          "id": "same-page-same-region",
+          "accepted": [
+            true,
+            false
+          ],
+          "keys": [
+            "[\"p0\",\"r0\"]"
+          ]
+        },
+        {
+          "id": "same-page-different-region",
+          "accepted": [
+            true,
+            true
+          ],
+          "keys": [
+            "[\"p0\",\"r0\"]",
+            "[\"p0\",\"r1\"]"
+          ]
+        },
+        {
+          "id": "different-page-same-region",
+          "accepted": [
+            true,
+            true
+          ],
+          "keys": [
+            "[\"p0\",\"r0\"]",
+            "[\"p1\",\"r0\"]"
+          ]
+        },
+        {
+          "id": "same-page-same-region-cross-workspace",
+          "accepted": [
+            true,
+            false
+          ],
+          "keys": [
+            "[\"p0\",\"r0\"]"
+          ]
+        },
+        {
+          "id": "neither-has-region",
+          "accepted": [
+            true,
+            false
+          ],
+          "keys": [
+            "[\"p0\",null]"
+          ]
+        },
+        {
+          "id": "missing-versus-empty-region",
+          "accepted": [
+            true,
+            true
+          ],
+          "keys": [
+            "[\"p0\",null]",
+            "[\"p0\",\"\"]"
+          ]
+        },
+        {
+          "id": "separator-strings",
+          "accepted": [
+            true,
+            true
+          ],
+          "keys": [
+            "[\"p|x\",\"r\\\"\\\\\"]",
+            "[\"p\",\"x|r\\\"\\\\\"]"
+          ]
+        }
+      ],
+      "promote": [
+        {
+          "id": "same-page-same-region",
+          "secondEntered": false,
+          "keysWhileFirstPending": [
+            "[\"w0\",\"p0\",\"r0\"]"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [],
+            "secondOutcome": {
+              "status": "rejected",
+              "message": "studio.alreadyQueued"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "same-page-different-region",
+          "secondEntered": true,
+          "keysWhileFirstPending": [
+            "[\"w0\",\"p0\",\"r0\"]",
+            "[\"w0\",\"p0\",\"r1\"]"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [
+              "[\"w0\",\"p0\",\"r1\"]"
+            ],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [
+              "[\"w0\",\"p0\",\"r1\"]"
+            ],
+            "secondOutcome": {
+              "status": "fulfilled"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "b",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]",
+                "[\"w0\",\"p0\",\"r1\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p0\",\"r1\"]",
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "different-page-same-region",
+          "secondEntered": true,
+          "keysWhileFirstPending": [
+            "[\"w0\",\"p0\",\"r0\"]",
+            "[\"w0\",\"p1\",\"r0\"]"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [
+              "[\"w0\",\"p1\",\"r0\"]"
+            ],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [
+              "[\"w0\",\"p1\",\"r0\"]"
+            ],
+            "secondOutcome": {
+              "status": "fulfilled"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "b",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]",
+                "[\"w0\",\"p1\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p1\",\"r0\"]",
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "same-page-same-region-cross-workspace",
+          "secondEntered": true,
+          "keysWhileFirstPending": [
+            "[\"w0\",\"p0\",\"r0\"]",
+            "[\"w1\",\"p0\",\"r0\"]"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [
+              "[\"w1\",\"p0\",\"r0\"]"
+            ],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [
+              "[\"w1\",\"p0\",\"r0\"]"
+            ],
+            "secondOutcome": {
+              "status": "fulfilled"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "b",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]",
+                "[\"w1\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"w1\",\"p0\",\"r0\"]",
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"w0\",\"p0\",\"r0\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "neither-has-region",
+          "secondEntered": false,
+          "keysWhileFirstPending": [
+            "[\"w0\",\"p0\",null]"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [],
+            "secondOutcome": {
+              "status": "rejected",
+              "message": "studio.alreadyQueued"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"w0\",\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"w0\",\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "missing-versus-empty-region",
+          "secondEntered": true,
+          "keysWhileFirstPending": [
+            "[\"w0\",\"p0\",null]",
+            "[\"w0\",\"p0\",\"\"]"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [
+              "[\"w0\",\"p0\",\"\"]"
+            ],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [
+              "[\"w0\",\"p0\",\"\"]"
+            ],
+            "secondOutcome": {
+              "status": "fulfilled"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "b",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p0\",null]",
+                "[\"w0\",\"p0\",\"\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p0\",\"\"]",
+                "[\"w0\",\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"w0\",\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"w0\",\"p0\",null]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        },
+        {
+          "id": "separator-strings",
+          "secondEntered": true,
+          "keysWhileFirstPending": [
+            "[\"w0\",\"p|x\",\"r\\\"\\\\\"]",
+            "[\"w0\",\"p\",\"x|r\\\"\\\\\"]"
+          ],
+          "afterFailure": {
+            "outcome": {
+              "status": "rejected",
+              "message": "fixture: promotion rejected"
+            },
+            "keys": [
+              "[\"w0\",\"p\",\"x|r\\\"\\\\\"]"
+            ],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": [
+              "[\"w0\",\"p\",\"x|r\\\"\\\\\"]"
+            ],
+            "secondOutcome": {
+              "status": "fulfilled"
+            },
+            "afterAll": []
+          },
+          "afterSuccess": {
+            "outcome": {
+              "status": "fulfilled"
+            },
+            "keys": [],
+            "repeatEntered": true,
+            "repeatOutcome": {
+              "status": "fulfilled"
+            },
+            "afterRepeat": []
+          },
+          "stubCalls": [
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p|x\",\"r\\\"\\\\\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "b",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p|x\",\"r\\\"\\\\\"]",
+                "[\"w0\",\"p\",\"x|r\\\"\\\\\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "failure",
+              "keys": [
+                "[\"w0\",\"p\",\"x|r\\\"\\\\\"]",
+                "[\"w0\",\"p|x\",\"r\\\"\\\\\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"w0\",\"p|x\",\"r\\\"\\\\\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            },
+            {
+              "job": "a",
+              "lane": "success",
+              "keys": [
+                "[\"w0\",\"p|x\",\"r\\\"\\\\\"]"
+              ],
+              "available": true,
+              "stale": "studio.staleImage"
+            }
+          ],
+          "attempts": 5
+        }
+      ]
+    }
+  },
+  "rhythm": {
+    "groupChords": [
+      {
+        "id": "same-key",
+        "input": [
+          {
+            "start": 0,
+            "end": 4,
+            "pitch": 48,
+            "velocity": 27
+          },
+          {
+            "start": 0,
+            "end": 4,
+            "pitch": 48,
+            "velocity": 89
+          }
+        ],
+        "output": [
+          {
+            "start": 0,
+            "end": 4,
+            "pitches": [
+              48
+            ],
+            "velocities": [
+              27
+            ]
+          }
+        ]
+      },
+      {
+        "id": "same-pitch-different-tail",
+        "input": [
+          {
+            "start": 0,
+            "end": 4,
+            "pitch": 48,
+            "velocity": 27
+          },
+          {
+            "start": 0,
+            "end": 3,
+            "pitch": 48,
+            "velocity": 89
+          }
+        ],
+        "output": [
+          {
+            "start": 0,
+            "end": 4,
+            "pitches": [
+              48
+            ],
+            "velocities": [
+              27
+            ]
+          },
+          {
+            "start": 0,
+            "end": 3,
+            "pitches": [
+              48
+            ],
+            "velocities": [
+              89
+            ]
+          }
+        ]
+      },
+      {
+        "id": "same-pitch-different-start",
+        "input": [
+          {
+            "start": 0,
+            "end": 4,
+            "pitch": 48,
+            "velocity": 27
+          },
+          {
+            "start": 2,
+            "end": 6,
+            "pitch": 48,
+            "velocity": 89
+          }
+        ],
+        "output": [
+          {
+            "start": 0,
+            "end": 4,
+            "pitches": [
+              48
+            ],
+            "velocities": [
+              27
+            ]
+          },
+          {
+            "start": 2,
+            "end": 6,
+            "pitches": [
+              48
+            ],
+            "velocities": [
+              89
+            ]
+          }
+        ]
+      }
+    ],
+    "simplifyOverlaps": [
+      {
+        "id": "same-key",
+        "input": [
+          {
+            "start": 0,
+            "end": 4,
+            "pitches": [
+              48
+            ],
+            "velocities": [
+              27
+            ]
+          },
+          {
+            "start": 0,
+            "end": 4,
+            "pitches": [
+              48
+            ],
+            "velocities": [
+              89
+            ]
+          }
+        ],
+        "output": [
+          {
+            "start": 0,
+            "end": 4,
+            "pitches": [
+              48
+            ],
+            "velocities": [
+              27
+            ],
+            "voice": 1
+          }
+        ]
+      },
+      {
+        "id": "same-pitch-different-tail",
+        "input": [
+          {
+            "start": 0,
+            "end": 4,
+            "pitches": [
+              48
+            ],
+            "velocities": [
+              27
+            ]
+          },
+          {
+            "start": 0,
+            "end": 3,
+            "pitches": [
+              48
+            ],
+            "velocities": [
+              89
+            ]
+          }
+        ],
+        "output": [
+          {
+            "start": 0,
+            "end": 3,
+            "pitches": [
+              48
+            ],
+            "velocities": [
+              27
+            ],
+            "voice": 1
+          }
+        ]
+      },
+      {
+        "id": "same-pitch-different-start",
+        "input": [
+          {
+            "start": 0,
+            "end": 4,
+            "pitches": [
+              48
+            ],
+            "velocities": [
+              27
+            ]
+          },
+          {
+            "start": 2,
+            "end": 6,
+            "pitches": [
+              48
+            ],
+            "velocities": [
+              89
+            ]
+          }
+        ],
+        "output": [
+          {
+            "start": 0,
+            "end": 2,
+            "pitches": [
+              48
+            ],
+            "velocities": [
+              27
+            ],
+            "voice": 1
+          },
+          {
+            "start": 2,
+            "end": 6,
+            "pitches": [
+              48
+            ],
+            "velocities": [
+              89
+            ],
+            "voice": 1
+          }
+        ]
+      }
+    ],
+    "splitStore": {
+      "double": {
+        "writes": [
+          {
+            "key": 2,
+            "setting": {
+              "volume": 35
+            }
+          },
+          {
+            "key": 2,
+            "setting": {
+              "volume": 70
+            }
+          }
+        ],
+        "mix": {
+          "volume": 70
+        },
+        "heard": [],
+        "warningCount": 0
+      },
+      "afterHeard": {
+        "writes": [
+          {
+            "key": 2,
+            "setting": {
+              "volume": 35
+            }
+          },
+          {
+            "key": 2,
+            "setting": {
+              "volume": 70
+            }
+          }
+        ],
+        "mix": {
+          "volume": 70
+        },
+        "heard": [
+          2
+        ],
+        "warningCount": 1
+      },
+      "attempts": 3
+    }
+  },
+  "ms": {
+    "compiler": {
+      "hash": 5.316,
+      "load": 118.888
+    },
+    "files": {
+      "book0": {
+        "git": 46.88,
+        "locate": 52.579,
+        "prepare": 33.87,
+        "execute": {
+          "enqueue": 0.178,
+          "promote": 0.551
+        }
+      },
+      "book1": {
+        "git": 12.989,
+        "locate": 11.64,
+        "prepare": 3.749,
+        "execute": {
+          "enqueue": 0.17,
+          "promote": 0.543
+        }
+      },
+      "book2": {
+        "git": 13.286,
+        "locate": 17.578,
+        "prepare": 4.011,
+        "execute": {
+          "enqueue": 0.157,
+          "promote": 0.874
+        }
+      },
+      "midi": {
+        "git": 12.897,
+        "locate": 6.656,
+        "prepare": 5.909,
+        "execute": {
+          "groupChords": 0.218,
+          "simplifyOverlaps": 0.173,
+          "splitStore": 0.172
+        }
+      }
+    }
+  },
+  "calls": {
+    "git": 4,
+    "book0": {
+      "enqueue": 14,
+      "promote": 35,
+      "promoteStub": 30
+    },
+    "book1": {
+      "enqueue": 14,
+      "promote": 35,
+      "promoteStub": 32
+    },
+    "book2": {
+      "enqueue": 14,
+      "promote": 35,
+      "promoteStub": 33
+    },
+    "midi": {
+      "groupChords": 3,
+      "simplifyOverlaps": 3,
+      "splitStore": 3
+    }
+  },
+  "seal": "5c74f36dfa06b1979466cc6f332839f66d781fd84122ea4a42a8a15463961ce2"
+}

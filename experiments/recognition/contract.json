@@ -1,0 +1,46 @@
+{
+  "format": "sbs.claim-scope/1",
+  "environment": {
+    "episode": "single-store",
+    "inputs": "immutable-data",
+    "keys": "exact",
+    "isolation": "no-outside-writers"
+  },
+  "domain": [
+    {
+      "path": "job.workspaceId",
+      "type": "string"
+    },
+    {
+      "path": "job.page.id",
+      "type": "string"
+    },
+    {
+      "path": "job.region?.id",
+      "type": "optional-string"
+    }
+  ],
+  "views": [
+    {
+      "id": "page",
+      "fields": [
+        "job.page.id"
+      ]
+    },
+    {
+      "id": "target",
+      "fields": [
+        "job.page.id",
+        "job.region?.id"
+      ]
+    },
+    {
+      "id": "workspace-target",
+      "fields": [
+        "job.workspaceId",
+        "job.page.id",
+        "job.region?.id"
+      ]
+    }
+  ]
+}

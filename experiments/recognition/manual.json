@@ -1,0 +1,115 @@
+{
+  "format": "sbs.recognition-manual/1",
+  "inventory": {
+    "book0": 6,
+    "book1": 7,
+    "book2": 18,
+    "midi": 3,
+    "play": 6
+  },
+  "selected": [
+    {
+      "record": "book0",
+      "line": 296,
+      "role": "enqueue",
+      "fields": [
+        "job.page.id"
+      ],
+      "release": "none"
+    },
+    {
+      "record": "book0",
+      "line": 427,
+      "role": "promote",
+      "fields": [
+        "job.page.id"
+      ],
+      "release": "finally"
+    },
+    {
+      "record": "book1",
+      "line": 397,
+      "role": "enqueue",
+      "fields": [
+        "job.page.id",
+        "job.region?.id"
+      ],
+      "release": "none"
+    },
+    {
+      "record": "book1",
+      "line": 583,
+      "role": "promote",
+      "fields": [
+        "job.page.id",
+        "job.region?.id"
+      ],
+      "release": "finally"
+    },
+    {
+      "record": "book2",
+      "line": 692,
+      "role": "enqueue",
+      "fields": [
+        "job.page.id",
+        "job.region?.id"
+      ],
+      "release": "none"
+    },
+    {
+      "record": "book2",
+      "line": 918,
+      "role": "promote",
+      "fields": [
+        "job.workspaceId",
+        "job.page.id",
+        "job.region?.id"
+      ],
+      "release": "finally"
+    },
+    {
+      "record": "midi",
+      "line": 212,
+      "role": "groupChords",
+      "fields": [
+        "note.pitch"
+      ],
+      "release": "none"
+    },
+    {
+      "record": "midi",
+      "line": 252,
+      "role": "simplifyOverlaps",
+      "fields": [
+        "pitch"
+      ],
+      "release": "none"
+    },
+    {
+      "record": "play",
+      "line": 285,
+      "role": "decode",
+      "fields": [
+        "sample.file"
+      ],
+      "release": "promise-finally"
+    }
+  ],
+  "stops": [
+    {
+      "record": "midi",
+      "line": 112,
+      "reason": "different-store"
+    },
+    {
+      "record": "book2",
+      "line": 958,
+      "reason": "opaque"
+    },
+    {
+      "record": "book2",
+      "line": 1424,
+      "reason": "opaque"
+    }
+  ]
+}

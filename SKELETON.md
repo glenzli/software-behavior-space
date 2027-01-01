@@ -167,3 +167,9 @@
 
 - [第二十二期命令](scripts/diagnose.mjs)从[两次推入](experiments/diagnosis/history/index.mjs)、[双通知反例](experiments/diagnosis/double/index.mjs)和[Shadow 调度档案](experiments/diagnosis/shadow/index.mjs)恢复证据。[要求与观测协议](experiments/diagnosis/questions.mjs)分别给出所问标签和可用动作。
 - [状态与读数后继](src/diagnose/arena.mjs)、[最坏步数](src/diagnose/solve.mjs)、[独立校验](src/diagnose/check.mjs)只接收有限关系。[局部查询](experiments/diagnosis/workflow.mjs)保留已采取的次优动作，[计量](experiments/diagnosis/measure.mjs)分离构图、求解、证书和执行。见[推导](docs/diagnosis.md)与[实验结果](experiments/diagnosis/REPORT.md)。
+
+## 从程序结构到定理前提
+
+- [第二十三期入口](scripts/recognize.mjs)通过[证书与版本对照](experiments/recognition/pipeline.mjs)连接 [TS 绑定](experiments/recognition/ts/bindings.mjs)、[集合操作识别](experiments/recognition/ts/scan.mjs)及 [Clang 单槽提取](experiments/recognition/shadow/scan.mjs)。[判定内核](src/recognize/index.mjs)只接收源事实和[声明的适用域](experiments/recognition/contract.json)。
+- [投影复核](experiments/recognition/challenge.mjs)用单坐标扰动检查字段差和见证。[整批研究](experiments/recognition/study.mjs)先生成条件结论，再用[独立回调夹具](experiments/recognition/judge/index.mjs)和[人工表](experiments/recognition/manual.json)进行[对照](experiments/recognition/compare.mjs)。见[条件定理](docs/recognition.md)和[实验报告](experiments/recognition/REPORT.md)。
+- [同源存储访问](src/recognize/neighbors.mjs)只枚举候选关联。[条件探针](src/recognize/probes.mjs)计算重入或异常下的在途数、占用和下次准入，由[跨入口对照](experiments/recognition/confront.mjs)匹配[受控原件](experiments/recognition/cross/index.mjs)。真实可达性另证。
