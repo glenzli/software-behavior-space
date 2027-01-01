@@ -391,6 +391,11 @@
 - [CLI](scripts/erased_string.mjs)通过[固定准入](src/erased_string/admission.mjs)复验 Stage54 原有限资格及 Stage60 tape 证据；[窄类型擦除源检查](src/erased_string/erasure.mjs)以可信原字节 AST 独立核对实际闭合源体和静态绑定，建立不同的理想 primitive code-unit 语义合同，不假设返回本身、不运行应用或转译。
 - [符号分区及 rank 路径](src/erased_string/partition.mjs)证明有限字面单点与抽象补集的结构覆盖，保留有序 typed ARG 装饰；[字面监视器](src/erased_string/monitor.mjs)独立细化精确前像，[证书](src/erased_string/certificate.mjs)仅在原 Tool19 输入做旧投影对照，不迁移历史实际证据、不注册旧 JSON 监视器桥。见[数学合同](docs/erased-string.md)、[报告](experiments/erased-string/REPORT.md)、[专项测试](test/erased-string.test.mjs)。物理 carrier OPEN、实际运行 UNKNOWN。
 
+## 固定串行夹具的多步监视与需求相关保留信息
+
+- [CLI](scripts/fixture_assessment.py)经[固定准入](src/fixture_assessment/admission.py)复验阶段61完整旧模型连接、58/59单次方法条件证据；[监视产品](src/fixture_assessment/monitor.py)复用独立三值监视与时域秩，区分完整方法时钟、事件重复出现及未完成 OPEN。
+- [信息覆盖](src/fixture_assessment/information.py)仅在独立声明的阶段38旧模型人工连接范围，以包含极小合格集、包含极大反例和单调覆盖核验候选事实单位代价，不是实际观察权限或全局成本。[证书](src/fixture_assessment/certificate.py)和[数学条件](docs/fixture-assessment.md)、[报告](experiments/fixture-assessment/REPORT.md)、[专项测试](test/fixture_assessment/test_certificate.py)保留旧单次方法未获组成资格、不新增实际行、实际运行 UNKNOWN。
+
 ## 当前原始源码进入同一独立需求入口
 
 - [CLI](scripts/sbs_assessment.py)是当前入口，接续既有四个归档 provider 与 Stage62 只读影响目录；[当前 TS 原件桥](src/assessment/raw_ts.py)只在明确允许的 workspace 内固定源路径、入口和独立 caller 合同下复用已有 raw qualification single/checkSingle。每次评估独立核验给定回执一次，当前事务的已验句柄进入现有 TS roster 与三值监视器，不执行应用。
