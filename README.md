@@ -8,6 +8,7 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 
 **[当前统一评估入口](scripts/sbs_current.py)**：provider 名册、原件资格、单项与同事务多需求评估、明确复验、只读影响计划及当前证据维护；[使用规则](docs/assessment-current.md) · [多需求](docs/assessment-batch.md) · [证据维护](docs/assessment-maintenance.md)。历史入口仍保留原证复验。
 
+- **[第七十二期 · RAII slot reset 怎样在同一 owner 上接到 collect 完成关系](experiments/raii-release/REPORT.md)** · [完整投影 frame 与显式连接](docs/raii-release.md) · [固定源码资格入口](scripts/raii_release.mjs) · [源码证书](experiments/raii-release/receipts/proof.json) · [可选旧历史](experiments/raii-release/receipts/historical-calibration.json)
 - **[第七十一期 · 软件变化后，原来那份要求还在检查吗](experiments/assessment-maintenance/REPORT.md)** · [当前证据维护](docs/assessment-maintenance.md) · [当前 CLI](scripts/sbs_current.py) · [原版本记录](experiments/assessment-maintenance/receipts/paint-original-record.json) · [原域与新域比较](experiments/assessment-maintenance/receipts/paint-carrier-comparison.json)
 - **[第七十期 · 已核验需求怎样决定下一项补证而不盲目采样](experiments/assessment-actionable/REPORT.md)** · [定向补证视图](docs/assessment-actionable.md) · [当前 CLI](scripts/sbs_current.py) · [派生视图](experiments/assessment-actionable/receipts/views.json)
 - **[第六十九期 · 同一有限/余有限代数怎样核验不同语言的三值符号前像](experiments/symbolic-preimages/REPORT.md)** · [有序三值数学规则](docs/symbolic-preimages.md) · [独立谓词基](experiments/symbolic-preimages/request.json) · [归档证书](experiments/symbolic-preimages/receipts/proof.json)
