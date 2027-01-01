@@ -273,3 +273,9 @@
 
 - [CLI](scripts/monitor_histogram.py)通过[证书](src/monitor_histogram/certificate.py)及[Storybook 适配](src/monitor_histogram/storybook.py)重绑既有源产品、策略与时钟，核对已给定标号商的观察、允许动作和后继类一致；不寻找新商，也不增加运行时观察资格。
 - [支持计数](src/monitor_histogram/support.py)核验逐层状态集合与不同词的计数，分开路径重数、空支持、显式阻塞和未知；同一终点分布通过 zeta/Möbius 变换支持任意声明谓词。[独立对照](src/monitor_histogram/controls.py)检查边际不足、路径重复与非空全称，终点分布不是跨片段可复合关系。见[数学条件](docs/monitor-histogram.md)、[报告](experiments/monitor-histogram/REPORT.md)、[专项测试](test/monitor_histogram/)。
+
+
+## 源资格化的行为切面
+
+- [CLI](scripts/qualified_cut.mjs)由[归档准入](src/qualified_cut/admission.mjs)固定来源身份，并通过[窄前端](src/qualified_cut/frontends.mjs)重用 Wave C++ 已获证收集记录和 Shadow Rust CAS 源语义资格；方法和微步时钟、位置及调用者前驱互不替代。
+- [切面编译](src/qualified_cut/compile.mjs)复用原 BIL 类型及值求值器，检查精确格覆盖、前读、写入与有序效果；未按要求过滤的关系与下游策略分离，未获证上界保持 OPEN。[证书](src/qualified_cut/certificate.mjs)固定源跨度、作用域与控制身份，不赋予真实运行权限。见[数学条件](docs/qualified-cut.md)、[报告](experiments/qualified-cut/REPORT.md)、[专项测试](test/qualified-cut.test.mjs)。

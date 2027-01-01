@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第四十二期 · 同一行为切面怎样从两种语言进入中间层](experiments/qualified-cut/REPORT.md)** · [源码资格与有序效果](docs/qualified-cut.md) · [切面复验入口](scripts/qualified_cut.mjs) · [归档证书](experiments/qualified-cut/receipts/proof.json)
 - **[第四十一期 · 一个联合终点直方图可以回答多少问题](experiments/monitor-histogram/REPORT.md)** · [联合监视器与支持计数](docs/monitor-histogram.md) · [核验入口](scripts/monitor_histogram.py) · [归档证书](experiments/monitor-histogram/receipts/proof.json)
 - **[第四十期 · 换一组未来观察，原来的商还能用吗](experiments/observation-family/REPORT.md)** · [观察因子与共同最小商](docs/observation-family.md) · [观察资格入口](scripts/observation_family.mjs) · [独立请求](experiments/observation-family/request.json) · [归档证书](experiments/observation-family/receipts/proof.json)
 - **[第三十九期 · 一个已核验的新边，究竟增加了多少操作词](experiments/word-delta/REPORT.md)** · [局部变化与词数差](docs/word-delta.md) · [增量词数核验入口](scripts/word_delta.py) · [归档证书](experiments/word-delta/receipts/proof.json)
@@ -55,6 +56,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 同一行为切面怎样从两种语言进入中间层
+
+同一中间层核验 Wave C++ 的收集方法与 Shadow Rust 的三处 CAS 微边界，分别保留类型、位置身份、前后态、结果、控制前驱与有序效果。六个 Wave 投影格与归档 252 条原件记录一致，八个 Shadow CAS 作用域格通过源资格复核；不按需求安全性提前过滤。未获证的发布、查找和中途退出后的后续仍保留开放上界，不将未知后态填入有限载体。
+
+```sh
+node --max-old-space-size=192 scripts/qualified_cut.mjs --check experiments/qualified-cut/receipts/proof.json
+```
+
+[第四十二期报告](experiments/qualified-cut/REPORT.md)复用已有 BIL 类型与求值器，区分方法完成、原子微步、前缀与调用者权限。文中另盘点 TS/JS、Python、Rust、C/C++ 的既有前端；本期不是完整语言翻译或真实运行资格，真实运行仍是 UNKNOWN。
 
 ## 一个联合终点直方图可以回答多少问题
 
