@@ -36,6 +36,7 @@ def main():
         if operation=='compare':
             for name in ('workspace','request','qualification','proof'):u.add_argument('--old-'+name,required=True)
         if operation!='inspect':u.add_argument('--check')
+    scan=m.add_parser('scan',allow_abbrev=False);scan.add_argument('--manifest',required=True)
     u=m.add_parser('reissue',allow_abbrev=False)
     u.add_argument('--record',required=True);u.add_argument('--workspace',required=True)
     for name in ('workspace','request','qualification','proof'):u.add_argument('--old-'+name,required=True)
@@ -45,6 +46,9 @@ def main():
     x=p.parse_args()
     if x.command=='maintain':
         from src.assessment import current_maintenance as cm
+        if x.operation=='scan':
+            from src.assessment import current_impact_scan as ci
+            return ci.scan(x.manifest)
         if x.operation=='reissue':
             from src.assessment import current_reissue as cr
             need(x.approved_plan is None or x.execute,'REISSUE_MODE')

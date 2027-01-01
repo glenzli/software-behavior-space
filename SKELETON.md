@@ -451,3 +451,8 @@
 
 - [typed 维护 owner](src/assessment/wave_pair_maintenance.py)在[持久 CLI](scripts/sbs_current.py) maintain intake/inspect 路由独立复验原 Wave owner，保持完整源文件向量、外部必要资格回执、原完整 before+slot 名册、同 owner seam/clock 与原独立要求。不改 stateless owner 或原 proof。
 - 只读 inspect 明确源/诊断 test 或证据漂移撤回对应原资格，不将自封印或字节相同当当前证明。Wave 变更源码的 compare/reissue 尚无资格，明确拒绝；可选 providers --actions 仅显示当前路由支持的动作。见[规则](docs/assessment-wave-maintenance.md)、[报告](experiments/assessment-wave-maintenance/REPORT.md)、[专项测试](test/assessment/test_wave_pair_maintenance.py)。实际运行 UNKNOWN。
+
+## 多记录当前影响的只读目录
+
+- [目录 owner](src/assessment/current_impact_scan.py)由[持久 CLI](scripts/sbs_current.py) maintain scan 接收明确记录/工作区/证据清单，逐条分派现有 TS/Python 与 Wave typed inspect。要求完整元数据匹配、原 typed replay-only 计划及已观察 root/source/scope 一致性，撤回漂移或不可用项的当前证据资格。
+- 来源身份组仅用于规划，不共用 source snapshot、缓存证明、自动重发或合并独立需求。自封印/旧记录或字节相同均不授予当前证明权限。见[规则](docs/assessment-current-impact.md)、[报告](experiments/assessment-current-impact/REPORT.md)、[专项测试](test/assessment/test_current_impact_scan.py)。实际运行 UNKNOWN。
