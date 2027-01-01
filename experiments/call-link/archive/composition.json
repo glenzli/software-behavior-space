@@ -1,0 +1,4642 @@
+{
+  "format": "sbs.paint-wire-certificate/1",
+  "authority": "ISOLATED_CUT_AND_CONDITIONAL_LINK",
+  "liveRuntime": "UNKNOWN",
+  "pinnedQualification": "907e9bb68cc9bad33838cff760c4bfb3ec5fefc1788a11e31ced4ea911995a1b",
+  "pinnedNative": "b672b756fefa6cb484887885a4876cb01aa2d02a6f396b29cd94e10d25615dd9",
+  "counts": {
+    "dimensionNativePairs": 210,
+    "nativeComparisons": 420,
+    "rawPacketTrials": 16,
+    "cEntrySourceReplays": 8,
+    "rawPositivePairs": 67108864,
+    "mathematicallyAdmittedPositivePairs": 67035376
+  },
+  "staleReceiptControl": "STALE_DESIGN_RECEIPT",
+  "cases": {
+    "exact": {
+      "design": {
+        "format": "sbs.design/1",
+        "environment": "paint/wire-box/exact",
+        "unit": "action",
+        "initial": [
+          "intended-png-1x1",
+          "intended-tiff-2x3",
+          "intended-cmyk-3x2",
+          "intended-png-9x5"
+        ],
+        "states": [
+          {
+            "id": "intended-png-1x1",
+            "values": {
+              "fixture": "png-1x1",
+              "phase": "intended",
+              "width": 1,
+              "height": 1,
+              "output": 0,
+              "intent": 0,
+              "expectedPayload": 8,
+              "expectedDecode": true,
+              "wireWidth": 1,
+              "wireHeight": 1,
+              "wirePayload": 8
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-png-1x1",
+            "values": {
+              "fixture": "png-1x1",
+              "phase": "decoded",
+              "payload": 8
+            },
+            "enabled": [
+              "c_entry"
+            ]
+          },
+          {
+            "id": "final-png-1x1",
+            "values": {
+              "fixture": "png-1x1",
+              "phase": "cexit"
+            },
+            "enabled": []
+          },
+          {
+            "id": "intended-tiff-2x3",
+            "values": {
+              "fixture": "tiff-2x3",
+              "phase": "intended",
+              "width": 2,
+              "height": 3,
+              "output": 1,
+              "intent": 1,
+              "expectedPayload": 48,
+              "expectedDecode": true,
+              "wireWidth": 2,
+              "wireHeight": 3,
+              "wirePayload": 48
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-tiff-2x3",
+            "values": {
+              "fixture": "tiff-2x3",
+              "phase": "decoded",
+              "payload": 48
+            },
+            "enabled": [
+              "c_entry"
+            ]
+          },
+          {
+            "id": "final-tiff-2x3",
+            "values": {
+              "fixture": "tiff-2x3",
+              "phase": "cexit"
+            },
+            "enabled": []
+          },
+          {
+            "id": "intended-cmyk-3x2",
+            "values": {
+              "fixture": "cmyk-3x2",
+              "phase": "intended",
+              "width": 3,
+              "height": 2,
+              "output": 2,
+              "intent": 1,
+              "expectedPayload": 48,
+              "expectedDecode": true,
+              "wireWidth": 3,
+              "wireHeight": 2,
+              "wirePayload": 48
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-cmyk-3x2",
+            "values": {
+              "fixture": "cmyk-3x2",
+              "phase": "decoded",
+              "payload": 48
+            },
+            "enabled": [
+              "c_entry"
+            ]
+          },
+          {
+            "id": "final-cmyk-3x2",
+            "values": {
+              "fixture": "cmyk-3x2",
+              "phase": "cexit"
+            },
+            "enabled": []
+          },
+          {
+            "id": "intended-png-9x5",
+            "values": {
+              "fixture": "png-9x5",
+              "phase": "intended",
+              "width": 9,
+              "height": 5,
+              "output": 0,
+              "intent": 0,
+              "expectedPayload": 360,
+              "expectedDecode": true,
+              "wireWidth": 9,
+              "wireHeight": 5,
+              "wirePayload": 360
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-png-9x5",
+            "values": {
+              "fixture": "png-9x5",
+              "phase": "decoded",
+              "payload": 360
+            },
+            "enabled": [
+              "c_entry"
+            ]
+          },
+          {
+            "id": "final-png-9x5",
+            "values": {
+              "fixture": "png-9x5",
+              "phase": "cexit"
+            },
+            "enabled": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "receive",
+            "params": {},
+            "choices": {}
+          },
+          {
+            "id": "c_entry",
+            "params": {},
+            "choices": {}
+          }
+        ],
+        "rows": [
+          {
+            "stateId": "intended-png-1x1",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-png-1x1",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": true,
+                      "width": 1,
+                      "height": 1,
+                      "output": 0,
+                      "intent": 0,
+                      "payload": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "decoded-png-1x1",
+            "actionId": "c_entry",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "final-png-1x1",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "cexit",
+                      "accepted": true,
+                      "size": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "intended-tiff-2x3",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-tiff-2x3",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": true,
+                      "width": 2,
+                      "height": 3,
+                      "output": 1,
+                      "intent": 1,
+                      "payload": 48
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "decoded-tiff-2x3",
+            "actionId": "c_entry",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "final-tiff-2x3",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "cexit",
+                      "accepted": true,
+                      "size": 48
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "intended-cmyk-3x2",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-cmyk-3x2",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": true,
+                      "width": 3,
+                      "height": 2,
+                      "output": 2,
+                      "intent": 1,
+                      "payload": 48
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "decoded-cmyk-3x2",
+            "actionId": "c_entry",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "final-cmyk-3x2",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "cexit",
+                      "accepted": true,
+                      "size": 48
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "intended-png-9x5",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-png-9x5",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": true,
+                      "width": 9,
+                      "height": 5,
+                      "output": 0,
+                      "intent": 0,
+                      "payload": 360
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "decoded-png-9x5",
+            "actionId": "c_entry",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "final-png-9x5",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "cexit",
+                      "accepted": true,
+                      "size": 360
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/exact",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "Rust validates decoded bytes within the fixed profiles and dimensions",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "received"
+              ]
+            ],
+            [
+              "ne",
+              [
+                "read",
+                "outcome",
+                "accepted"
+              ],
+              [
+                "read",
+                "before",
+                "expectedDecode"
+              ]
+            ]
+          ]
+        },
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/exact",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "C entry preserves admitted Rust byte count",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "cexit"
+              ]
+            ],
+            [
+              "not",
+              [
+                "and",
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "accepted"
+                  ],
+                  [
+                    "lit",
+                    true
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "size"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "payload"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/exact",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "Well-formed trial must reach Rust admission",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "received"
+              ]
+            ],
+            [
+              "not",
+              [
+                "eq",
+                [
+                  "read",
+                  "outcome",
+                  "accepted"
+                ],
+                [
+                  "lit",
+                  true
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/exact",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "Cross-port original tuple identity",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "received"
+              ]
+            ],
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "accepted"
+              ],
+              [
+                "lit",
+                true
+              ]
+            ],
+            [
+              "not",
+              [
+                "and",
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "width"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "width"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "height"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "height"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "output"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "output"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "intent"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "intent"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "payload"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "expectedPayload"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "local": {
+        "format": "sbs.compatibility-certificate/1",
+        "authority": "DECLARED_DESIGN",
+        "liveRuntime": "UNKNOWN",
+        "scope": {
+          "environment": "paint/wire-box/exact",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "H": 2,
+          "states": 12,
+          "rows": 8,
+          "responses": 8,
+          "branches": 8,
+          "terminalStates": [
+            "final-png-1x1",
+            "final-tiff-2x3",
+            "final-cmyk-3x2",
+            "final-png-9x5"
+          ]
+        },
+        "designRef": "cb361ce27de03d5a0b78b63032912db8526a1b78e8524d7afdb29cdc03bcbdd7",
+        "requirementRefs": [
+          "f188a7f10b9abfc46c24f668598d6df0fce264823f939e4e497d5aba61901b2e",
+          "ff34b37d81594935117a69d0c894475fbc5a31d1841c2423d886ee7d4c176287"
+        ],
+        "tools": {
+          "scripts/evaluate.py": "aae729bb933b4723fb1a361092d8c99d68798624869c17a640fe7d630cbd0727",
+          "src/feedback/__init__.py": "059215aa1c61d232425e9ccd4b34b5640a523320d45d04cccf49a6d67b1db5f1",
+          "src/feedback/monitor.py": "ac763722f4f174e20f053c9e573d0e6dbc7b97c082aef0e62c1df82bfabc1ff4",
+          "src/compatibility/__init__.py": "49aa6695374e8b21df2b959c584b7be6c31ada6c5bc73283b3bfddd2d5aad347",
+          "src/compatibility/schema.py": "5d5058cdef68ac6777b753639ce6fa2a5b941d3b9ea40292ed0ddceff5b0d685",
+          "src/compatibility/solve.py": "29889a98894d319dfa43b26deb0b6761b9576e7445d589cef585c6cdcaabd49e",
+          "src/compatibility/check.py": "53c210eae322f0cac5b7afe9ca1dfdbcd4ea28813a93c748e2445ef17b21591c",
+          "src/compatibility/certificate.py": "9bedd4ff8a6e03c4d38f34aaff2e1b9f89e0ec48c31fcfa21b7cb99793511a19"
+        },
+        "status": "SAT",
+        "proof": {
+          "status": "SAT",
+          "guaranteed": 2,
+          "possible": 2,
+          "lower": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "final-png-1x1": 2,
+            "intended-tiff-2x3": 2,
+            "decoded-tiff-2x3": 2,
+            "final-tiff-2x3": 2,
+            "intended-cmyk-3x2": 2,
+            "decoded-cmyk-3x2": 2,
+            "final-cmyk-3x2": 2,
+            "intended-png-9x5": 2,
+            "decoded-png-9x5": 2,
+            "final-png-9x5": 2
+          },
+          "upper": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "final-png-1x1": 2,
+            "intended-tiff-2x3": 2,
+            "decoded-tiff-2x3": 2,
+            "final-tiff-2x3": 2,
+            "intended-cmyk-3x2": 2,
+            "decoded-cmyk-3x2": 2,
+            "final-cmyk-3x2": 2,
+            "intended-png-9x5": 2,
+            "decoded-png-9x5": 2,
+            "final-png-9x5": 2
+          },
+          "policy": [
+            {
+              "stateId": "intended-png-1x1",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-png-1x1",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-tiff-2x3",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-tiff-2x3",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-cmyk-3x2",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-cmyk-3x2",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-png-9x5",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-png-9x5",
+              "actionId": "c_entry",
+              "option": "fixed"
+            }
+          ],
+          "obstruction": []
+        },
+        "gaps": [],
+        "core": null,
+        "seal": "f0700932e90c9c948f1667afbf4a3c02f556bef26a2fb7f8a8b461d7d1132a9d"
+      },
+      "joint": {
+        "format": "sbs.compatibility-certificate/1",
+        "authority": "DECLARED_DESIGN",
+        "liveRuntime": "UNKNOWN",
+        "scope": {
+          "environment": "paint/wire-box/exact",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "H": 2,
+          "states": 12,
+          "rows": 8,
+          "responses": 8,
+          "branches": 8,
+          "terminalStates": [
+            "final-png-1x1",
+            "final-tiff-2x3",
+            "final-cmyk-3x2",
+            "final-png-9x5"
+          ]
+        },
+        "designRef": "cb361ce27de03d5a0b78b63032912db8526a1b78e8524d7afdb29cdc03bcbdd7",
+        "requirementRefs": [
+          "f188a7f10b9abfc46c24f668598d6df0fce264823f939e4e497d5aba61901b2e",
+          "ff34b37d81594935117a69d0c894475fbc5a31d1841c2423d886ee7d4c176287",
+          "7adec3afe453ad3680da45c90e7bb4beab883b5527b6a639d204851e6f06f5b1",
+          "4abc80e00c37acb26a08422599def2e95564e78c766e0015edc1f552b0bd66b4"
+        ],
+        "tools": {
+          "scripts/evaluate.py": "aae729bb933b4723fb1a361092d8c99d68798624869c17a640fe7d630cbd0727",
+          "src/feedback/__init__.py": "059215aa1c61d232425e9ccd4b34b5640a523320d45d04cccf49a6d67b1db5f1",
+          "src/feedback/monitor.py": "ac763722f4f174e20f053c9e573d0e6dbc7b97c082aef0e62c1df82bfabc1ff4",
+          "src/compatibility/__init__.py": "49aa6695374e8b21df2b959c584b7be6c31ada6c5bc73283b3bfddd2d5aad347",
+          "src/compatibility/schema.py": "5d5058cdef68ac6777b753639ce6fa2a5b941d3b9ea40292ed0ddceff5b0d685",
+          "src/compatibility/solve.py": "29889a98894d319dfa43b26deb0b6761b9576e7445d589cef585c6cdcaabd49e",
+          "src/compatibility/check.py": "53c210eae322f0cac5b7afe9ca1dfdbcd4ea28813a93c748e2445ef17b21591c",
+          "src/compatibility/certificate.py": "9bedd4ff8a6e03c4d38f34aaff2e1b9f89e0ec48c31fcfa21b7cb99793511a19"
+        },
+        "status": "SAT",
+        "proof": {
+          "status": "SAT",
+          "guaranteed": 2,
+          "possible": 2,
+          "lower": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "final-png-1x1": 2,
+            "intended-tiff-2x3": 2,
+            "decoded-tiff-2x3": 2,
+            "final-tiff-2x3": 2,
+            "intended-cmyk-3x2": 2,
+            "decoded-cmyk-3x2": 2,
+            "final-cmyk-3x2": 2,
+            "intended-png-9x5": 2,
+            "decoded-png-9x5": 2,
+            "final-png-9x5": 2
+          },
+          "upper": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "final-png-1x1": 2,
+            "intended-tiff-2x3": 2,
+            "decoded-tiff-2x3": 2,
+            "final-tiff-2x3": 2,
+            "intended-cmyk-3x2": 2,
+            "decoded-cmyk-3x2": 2,
+            "final-cmyk-3x2": 2,
+            "intended-png-9x5": 2,
+            "decoded-png-9x5": 2,
+            "final-png-9x5": 2
+          },
+          "policy": [
+            {
+              "stateId": "intended-png-1x1",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-png-1x1",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-tiff-2x3",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-tiff-2x3",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-cmyk-3x2",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-cmyk-3x2",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-png-9x5",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-png-9x5",
+              "actionId": "c_entry",
+              "option": "fixed"
+            }
+          ],
+          "obstruction": []
+        },
+        "gaps": [],
+        "core": null,
+        "seal": "752bb8b7d9424d31f5894e68652cd65ea7478132249c52d9c984d36d9d3f369b"
+      }
+    },
+    "wrong_endian": {
+      "design": {
+        "format": "sbs.design/1",
+        "environment": "paint/wire-box/wrong_endian",
+        "unit": "action",
+        "initial": [
+          "intended-png-1x1",
+          "intended-tiff-2x3",
+          "intended-cmyk-3x2",
+          "intended-png-9x5"
+        ],
+        "states": [
+          {
+            "id": "intended-png-1x1",
+            "values": {
+              "fixture": "png-1x1",
+              "phase": "intended",
+              "width": 1,
+              "height": 1,
+              "output": 0,
+              "intent": 0,
+              "expectedPayload": 8,
+              "expectedDecode": false,
+              "wireWidth": 16777216,
+              "wireHeight": 1,
+              "wirePayload": 8
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-png-1x1",
+            "values": {
+              "fixture": "png-1x1",
+              "phase": "decoded",
+              "payload": 8
+            },
+            "enabled": []
+          },
+          {
+            "id": "intended-tiff-2x3",
+            "values": {
+              "fixture": "tiff-2x3",
+              "phase": "intended",
+              "width": 2,
+              "height": 3,
+              "output": 1,
+              "intent": 1,
+              "expectedPayload": 48,
+              "expectedDecode": false,
+              "wireWidth": 33554432,
+              "wireHeight": 3,
+              "wirePayload": 48
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-tiff-2x3",
+            "values": {
+              "fixture": "tiff-2x3",
+              "phase": "decoded",
+              "payload": 48
+            },
+            "enabled": []
+          },
+          {
+            "id": "intended-cmyk-3x2",
+            "values": {
+              "fixture": "cmyk-3x2",
+              "phase": "intended",
+              "width": 3,
+              "height": 2,
+              "output": 2,
+              "intent": 1,
+              "expectedPayload": 48,
+              "expectedDecode": false,
+              "wireWidth": 50331648,
+              "wireHeight": 2,
+              "wirePayload": 48
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-cmyk-3x2",
+            "values": {
+              "fixture": "cmyk-3x2",
+              "phase": "decoded",
+              "payload": 48
+            },
+            "enabled": []
+          },
+          {
+            "id": "intended-png-9x5",
+            "values": {
+              "fixture": "png-9x5",
+              "phase": "intended",
+              "width": 9,
+              "height": 5,
+              "output": 0,
+              "intent": 0,
+              "expectedPayload": 360,
+              "expectedDecode": false,
+              "wireWidth": 150994944,
+              "wireHeight": 5,
+              "wirePayload": 360
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-png-9x5",
+            "values": {
+              "fixture": "png-9x5",
+              "phase": "decoded",
+              "payload": 360
+            },
+            "enabled": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "receive",
+            "params": {},
+            "choices": {}
+          },
+          {
+            "id": "c_entry",
+            "params": {},
+            "choices": {}
+          }
+        ],
+        "rows": [
+          {
+            "stateId": "intended-png-1x1",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-png-1x1",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": false
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "intended-tiff-2x3",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-tiff-2x3",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": false
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "intended-cmyk-3x2",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-cmyk-3x2",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": false
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "intended-png-9x5",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-png-9x5",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": false
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/wrong_endian",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "Rust validates decoded bytes within the fixed profiles and dimensions",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "received"
+              ]
+            ],
+            [
+              "ne",
+              [
+                "read",
+                "outcome",
+                "accepted"
+              ],
+              [
+                "read",
+                "before",
+                "expectedDecode"
+              ]
+            ]
+          ]
+        },
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/wrong_endian",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "C entry preserves admitted Rust byte count",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "cexit"
+              ]
+            ],
+            [
+              "not",
+              [
+                "and",
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "accepted"
+                  ],
+                  [
+                    "lit",
+                    true
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "size"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "payload"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/wrong_endian",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "Well-formed trial must reach Rust admission",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "received"
+              ]
+            ],
+            [
+              "not",
+              [
+                "eq",
+                [
+                  "read",
+                  "outcome",
+                  "accepted"
+                ],
+                [
+                  "lit",
+                  true
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/wrong_endian",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "Cross-port original tuple identity",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "received"
+              ]
+            ],
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "accepted"
+              ],
+              [
+                "lit",
+                true
+              ]
+            ],
+            [
+              "not",
+              [
+                "and",
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "width"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "width"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "height"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "height"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "output"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "output"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "intent"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "intent"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "payload"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "expectedPayload"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "local": {
+        "format": "sbs.compatibility-certificate/1",
+        "authority": "DECLARED_DESIGN",
+        "liveRuntime": "UNKNOWN",
+        "scope": {
+          "environment": "paint/wire-box/wrong_endian",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "H": 2,
+          "states": 8,
+          "rows": 4,
+          "responses": 4,
+          "branches": 4,
+          "terminalStates": [
+            "decoded-png-1x1",
+            "decoded-tiff-2x3",
+            "decoded-cmyk-3x2",
+            "decoded-png-9x5"
+          ]
+        },
+        "designRef": "b8913f0cfa857c6867180a3aa5fa8f20fe81f152ad47235be2beb86bc5bdcf2c",
+        "requirementRefs": [
+          "3220b54dfed5a725eb4cbb68af512670ccb11c60289741b280af645fc427ae56",
+          "1df5be06817afa6d1430b136b876d7e04019750ed896d9316cff9357e0cac99c"
+        ],
+        "tools": {
+          "scripts/evaluate.py": "aae729bb933b4723fb1a361092d8c99d68798624869c17a640fe7d630cbd0727",
+          "src/feedback/__init__.py": "059215aa1c61d232425e9ccd4b34b5640a523320d45d04cccf49a6d67b1db5f1",
+          "src/feedback/monitor.py": "ac763722f4f174e20f053c9e573d0e6dbc7b97c082aef0e62c1df82bfabc1ff4",
+          "src/compatibility/__init__.py": "49aa6695374e8b21df2b959c584b7be6c31ada6c5bc73283b3bfddd2d5aad347",
+          "src/compatibility/schema.py": "5d5058cdef68ac6777b753639ce6fa2a5b941d3b9ea40292ed0ddceff5b0d685",
+          "src/compatibility/solve.py": "29889a98894d319dfa43b26deb0b6761b9576e7445d589cef585c6cdcaabd49e",
+          "src/compatibility/check.py": "53c210eae322f0cac5b7afe9ca1dfdbcd4ea28813a93c748e2445ef17b21591c",
+          "src/compatibility/certificate.py": "9bedd4ff8a6e03c4d38f34aaff2e1b9f89e0ec48c31fcfa21b7cb99793511a19"
+        },
+        "status": "SAT",
+        "proof": {
+          "status": "SAT",
+          "guaranteed": 2,
+          "possible": 2,
+          "lower": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "intended-tiff-2x3": 2,
+            "decoded-tiff-2x3": 2,
+            "intended-cmyk-3x2": 2,
+            "decoded-cmyk-3x2": 2,
+            "intended-png-9x5": 2,
+            "decoded-png-9x5": 2
+          },
+          "upper": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "intended-tiff-2x3": 2,
+            "decoded-tiff-2x3": 2,
+            "intended-cmyk-3x2": 2,
+            "decoded-cmyk-3x2": 2,
+            "intended-png-9x5": 2,
+            "decoded-png-9x5": 2
+          },
+          "policy": [
+            {
+              "stateId": "intended-png-1x1",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-tiff-2x3",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-cmyk-3x2",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-png-9x5",
+              "actionId": "receive",
+              "option": "fixed"
+            }
+          ],
+          "obstruction": []
+        },
+        "gaps": [],
+        "core": null,
+        "seal": "9b8ad6f53e8fff935a987f142b1f5af233a4579a13251eb735e5637604cc7466"
+      },
+      "joint": {
+        "format": "sbs.compatibility-certificate/1",
+        "authority": "DECLARED_DESIGN",
+        "liveRuntime": "UNKNOWN",
+        "scope": {
+          "environment": "paint/wire-box/wrong_endian",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "H": 2,
+          "states": 8,
+          "rows": 4,
+          "responses": 4,
+          "branches": 4,
+          "terminalStates": [
+            "decoded-png-1x1",
+            "decoded-tiff-2x3",
+            "decoded-cmyk-3x2",
+            "decoded-png-9x5"
+          ]
+        },
+        "designRef": "b8913f0cfa857c6867180a3aa5fa8f20fe81f152ad47235be2beb86bc5bdcf2c",
+        "requirementRefs": [
+          "3220b54dfed5a725eb4cbb68af512670ccb11c60289741b280af645fc427ae56",
+          "1df5be06817afa6d1430b136b876d7e04019750ed896d9316cff9357e0cac99c",
+          "ed197984e5e2bf032d94701366ff0361079435ea4376d0a3d1a802f2b3cd63c6",
+          "35462b1bbbec2de55a8a2fb55b202120914196d5adbe15695cc0a772bbc86286"
+        ],
+        "tools": {
+          "scripts/evaluate.py": "aae729bb933b4723fb1a361092d8c99d68798624869c17a640fe7d630cbd0727",
+          "src/feedback/__init__.py": "059215aa1c61d232425e9ccd4b34b5640a523320d45d04cccf49a6d67b1db5f1",
+          "src/feedback/monitor.py": "ac763722f4f174e20f053c9e573d0e6dbc7b97c082aef0e62c1df82bfabc1ff4",
+          "src/compatibility/__init__.py": "49aa6695374e8b21df2b959c584b7be6c31ada6c5bc73283b3bfddd2d5aad347",
+          "src/compatibility/schema.py": "5d5058cdef68ac6777b753639ce6fa2a5b941d3b9ea40292ed0ddceff5b0d685",
+          "src/compatibility/solve.py": "29889a98894d319dfa43b26deb0b6761b9576e7445d589cef585c6cdcaabd49e",
+          "src/compatibility/check.py": "53c210eae322f0cac5b7afe9ca1dfdbcd4ea28813a93c748e2445ef17b21591c",
+          "src/compatibility/certificate.py": "9bedd4ff8a6e03c4d38f34aaff2e1b9f89e0ec48c31fcfa21b7cb99793511a19"
+        },
+        "status": "UNSAT",
+        "proof": {
+          "status": "UNSAT",
+          "guaranteed": 0,
+          "possible": 0,
+          "lower": {
+            "intended-png-1x1": 0,
+            "decoded-png-1x1": 2,
+            "intended-tiff-2x3": 0,
+            "decoded-tiff-2x3": 2,
+            "intended-cmyk-3x2": 0,
+            "decoded-cmyk-3x2": 2,
+            "intended-png-9x5": 0,
+            "decoded-png-9x5": 2
+          },
+          "upper": {
+            "intended-png-1x1": 0,
+            "decoded-png-1x1": 2,
+            "intended-tiff-2x3": 0,
+            "decoded-tiff-2x3": 2,
+            "intended-cmyk-3x2": 0,
+            "decoded-cmyk-3x2": 2,
+            "intended-png-9x5": 0,
+            "decoded-png-9x5": 2
+          },
+          "policy": [],
+          "obstruction": [
+            {
+              "stateId": "intended-png-1x1",
+              "actionId": "receive",
+              "replies": [
+                {
+                  "option": "fixed",
+                  "branch": 0,
+                  "violations": [
+                    2
+                  ],
+                  "unresolved": []
+                }
+              ]
+            },
+            {
+              "stateId": "intended-tiff-2x3",
+              "actionId": "receive",
+              "replies": [
+                {
+                  "option": "fixed",
+                  "branch": 0,
+                  "violations": [
+                    2
+                  ],
+                  "unresolved": []
+                }
+              ]
+            },
+            {
+              "stateId": "intended-cmyk-3x2",
+              "actionId": "receive",
+              "replies": [
+                {
+                  "option": "fixed",
+                  "branch": 0,
+                  "violations": [
+                    2
+                  ],
+                  "unresolved": []
+                }
+              ]
+            },
+            {
+              "stateId": "intended-png-9x5",
+              "actionId": "receive",
+              "replies": [
+                {
+                  "option": "fixed",
+                  "branch": 0,
+                  "violations": [
+                    2
+                  ],
+                  "unresolved": []
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [],
+        "core": {
+          "indices": [
+            2
+          ],
+          "proof": {
+            "status": "UNSAT",
+            "guaranteed": 0,
+            "possible": 0,
+            "lower": {
+              "intended-png-1x1": 0,
+              "decoded-png-1x1": 2,
+              "intended-tiff-2x3": 0,
+              "decoded-tiff-2x3": 2,
+              "intended-cmyk-3x2": 0,
+              "decoded-cmyk-3x2": 2,
+              "intended-png-9x5": 0,
+              "decoded-png-9x5": 2
+            },
+            "upper": {
+              "intended-png-1x1": 0,
+              "decoded-png-1x1": 2,
+              "intended-tiff-2x3": 0,
+              "decoded-tiff-2x3": 2,
+              "intended-cmyk-3x2": 0,
+              "decoded-cmyk-3x2": 2,
+              "intended-png-9x5": 0,
+              "decoded-png-9x5": 2
+            },
+            "policy": [],
+            "obstruction": [
+              {
+                "stateId": "intended-png-1x1",
+                "actionId": "receive",
+                "replies": [
+                  {
+                    "option": "fixed",
+                    "branch": 0,
+                    "violations": [
+                      0
+                    ],
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "stateId": "intended-tiff-2x3",
+                "actionId": "receive",
+                "replies": [
+                  {
+                    "option": "fixed",
+                    "branch": 0,
+                    "violations": [
+                      0
+                    ],
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "stateId": "intended-cmyk-3x2",
+                "actionId": "receive",
+                "replies": [
+                  {
+                    "option": "fixed",
+                    "branch": 0,
+                    "violations": [
+                      0
+                    ],
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "stateId": "intended-png-9x5",
+                "actionId": "receive",
+                "replies": [
+                  {
+                    "option": "fixed",
+                    "branch": 0,
+                    "violations": [
+                      0
+                    ],
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          "relaxations": [
+            {
+              "drop": 2,
+              "proof": {
+                "status": "SAT",
+                "guaranteed": 2,
+                "possible": 2,
+                "lower": {
+                  "intended-png-1x1": 2,
+                  "decoded-png-1x1": 2,
+                  "intended-tiff-2x3": 2,
+                  "decoded-tiff-2x3": 2,
+                  "intended-cmyk-3x2": 2,
+                  "decoded-cmyk-3x2": 2,
+                  "intended-png-9x5": 2,
+                  "decoded-png-9x5": 2
+                },
+                "upper": {
+                  "intended-png-1x1": 2,
+                  "decoded-png-1x1": 2,
+                  "intended-tiff-2x3": 2,
+                  "decoded-tiff-2x3": 2,
+                  "intended-cmyk-3x2": 2,
+                  "decoded-cmyk-3x2": 2,
+                  "intended-png-9x5": 2,
+                  "decoded-png-9x5": 2
+                },
+                "policy": [
+                  {
+                    "stateId": "intended-png-1x1",
+                    "actionId": "receive",
+                    "option": "fixed"
+                  },
+                  {
+                    "stateId": "intended-tiff-2x3",
+                    "actionId": "receive",
+                    "option": "fixed"
+                  },
+                  {
+                    "stateId": "intended-cmyk-3x2",
+                    "actionId": "receive",
+                    "option": "fixed"
+                  },
+                  {
+                    "stateId": "intended-png-9x5",
+                    "actionId": "receive",
+                    "option": "fixed"
+                  }
+                ],
+                "obstruction": []
+              }
+            }
+          ],
+          "minimality": "INCLUSION_MINIMAL"
+        },
+        "seal": "6cc84d80b8dfb895a8c31d3c6252dfd31e1e15bbd14d98247ead0ee2769f45a9"
+      }
+    },
+    "swapped_dims": {
+      "design": {
+        "format": "sbs.design/1",
+        "environment": "paint/wire-box/swapped_dims",
+        "unit": "action",
+        "initial": [
+          "intended-png-1x1",
+          "intended-tiff-2x3",
+          "intended-cmyk-3x2",
+          "intended-png-9x5"
+        ],
+        "states": [
+          {
+            "id": "intended-png-1x1",
+            "values": {
+              "fixture": "png-1x1",
+              "phase": "intended",
+              "width": 1,
+              "height": 1,
+              "output": 0,
+              "intent": 0,
+              "expectedPayload": 8,
+              "expectedDecode": true,
+              "wireWidth": 1,
+              "wireHeight": 1,
+              "wirePayload": 8
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-png-1x1",
+            "values": {
+              "fixture": "png-1x1",
+              "phase": "decoded",
+              "payload": 8
+            },
+            "enabled": [
+              "c_entry"
+            ]
+          },
+          {
+            "id": "final-png-1x1",
+            "values": {
+              "fixture": "png-1x1",
+              "phase": "cexit"
+            },
+            "enabled": []
+          },
+          {
+            "id": "intended-tiff-2x3",
+            "values": {
+              "fixture": "tiff-2x3",
+              "phase": "intended",
+              "width": 2,
+              "height": 3,
+              "output": 1,
+              "intent": 1,
+              "expectedPayload": 48,
+              "expectedDecode": true,
+              "wireWidth": 3,
+              "wireHeight": 2,
+              "wirePayload": 48
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-tiff-2x3",
+            "values": {
+              "fixture": "tiff-2x3",
+              "phase": "decoded",
+              "payload": 48
+            },
+            "enabled": [
+              "c_entry"
+            ]
+          },
+          {
+            "id": "final-tiff-2x3",
+            "values": {
+              "fixture": "tiff-2x3",
+              "phase": "cexit"
+            },
+            "enabled": []
+          },
+          {
+            "id": "intended-cmyk-3x2",
+            "values": {
+              "fixture": "cmyk-3x2",
+              "phase": "intended",
+              "width": 3,
+              "height": 2,
+              "output": 2,
+              "intent": 1,
+              "expectedPayload": 48,
+              "expectedDecode": true,
+              "wireWidth": 2,
+              "wireHeight": 3,
+              "wirePayload": 48
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-cmyk-3x2",
+            "values": {
+              "fixture": "cmyk-3x2",
+              "phase": "decoded",
+              "payload": 48
+            },
+            "enabled": [
+              "c_entry"
+            ]
+          },
+          {
+            "id": "final-cmyk-3x2",
+            "values": {
+              "fixture": "cmyk-3x2",
+              "phase": "cexit"
+            },
+            "enabled": []
+          },
+          {
+            "id": "intended-png-9x5",
+            "values": {
+              "fixture": "png-9x5",
+              "phase": "intended",
+              "width": 9,
+              "height": 5,
+              "output": 0,
+              "intent": 0,
+              "expectedPayload": 360,
+              "expectedDecode": true,
+              "wireWidth": 5,
+              "wireHeight": 9,
+              "wirePayload": 360
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-png-9x5",
+            "values": {
+              "fixture": "png-9x5",
+              "phase": "decoded",
+              "payload": 360
+            },
+            "enabled": [
+              "c_entry"
+            ]
+          },
+          {
+            "id": "final-png-9x5",
+            "values": {
+              "fixture": "png-9x5",
+              "phase": "cexit"
+            },
+            "enabled": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "receive",
+            "params": {},
+            "choices": {}
+          },
+          {
+            "id": "c_entry",
+            "params": {},
+            "choices": {}
+          }
+        ],
+        "rows": [
+          {
+            "stateId": "intended-png-1x1",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-png-1x1",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": true,
+                      "width": 1,
+                      "height": 1,
+                      "output": 0,
+                      "intent": 0,
+                      "payload": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "decoded-png-1x1",
+            "actionId": "c_entry",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "final-png-1x1",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "cexit",
+                      "accepted": true,
+                      "size": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "intended-tiff-2x3",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-tiff-2x3",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": true,
+                      "width": 3,
+                      "height": 2,
+                      "output": 1,
+                      "intent": 1,
+                      "payload": 48
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "decoded-tiff-2x3",
+            "actionId": "c_entry",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "final-tiff-2x3",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "cexit",
+                      "accepted": true,
+                      "size": 48
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "intended-cmyk-3x2",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-cmyk-3x2",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": true,
+                      "width": 2,
+                      "height": 3,
+                      "output": 2,
+                      "intent": 1,
+                      "payload": 48
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "decoded-cmyk-3x2",
+            "actionId": "c_entry",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "final-cmyk-3x2",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "cexit",
+                      "accepted": true,
+                      "size": 48
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "intended-png-9x5",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-png-9x5",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": true,
+                      "width": 5,
+                      "height": 9,
+                      "output": 0,
+                      "intent": 0,
+                      "payload": 360
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "decoded-png-9x5",
+            "actionId": "c_entry",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "final-png-9x5",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "cexit",
+                      "accepted": true,
+                      "size": 360
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/swapped_dims",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "Rust validates decoded bytes within the fixed profiles and dimensions",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "received"
+              ]
+            ],
+            [
+              "ne",
+              [
+                "read",
+                "outcome",
+                "accepted"
+              ],
+              [
+                "read",
+                "before",
+                "expectedDecode"
+              ]
+            ]
+          ]
+        },
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/swapped_dims",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "C entry preserves admitted Rust byte count",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "cexit"
+              ]
+            ],
+            [
+              "not",
+              [
+                "and",
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "accepted"
+                  ],
+                  [
+                    "lit",
+                    true
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "size"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "payload"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/swapped_dims",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "Well-formed trial must reach Rust admission",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "received"
+              ]
+            ],
+            [
+              "not",
+              [
+                "eq",
+                [
+                  "read",
+                  "outcome",
+                  "accepted"
+                ],
+                [
+                  "lit",
+                  true
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/swapped_dims",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "Cross-port original tuple identity",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "received"
+              ]
+            ],
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "accepted"
+              ],
+              [
+                "lit",
+                true
+              ]
+            ],
+            [
+              "not",
+              [
+                "and",
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "width"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "width"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "height"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "height"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "output"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "output"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "intent"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "intent"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "payload"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "expectedPayload"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "local": {
+        "format": "sbs.compatibility-certificate/1",
+        "authority": "DECLARED_DESIGN",
+        "liveRuntime": "UNKNOWN",
+        "scope": {
+          "environment": "paint/wire-box/swapped_dims",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "H": 2,
+          "states": 12,
+          "rows": 8,
+          "responses": 8,
+          "branches": 8,
+          "terminalStates": [
+            "final-png-1x1",
+            "final-tiff-2x3",
+            "final-cmyk-3x2",
+            "final-png-9x5"
+          ]
+        },
+        "designRef": "208cd9dc0f5fdd5a611745c1e805c4f7837e61e481242c432f0bd4f5254043b1",
+        "requirementRefs": [
+          "6d8f0fe90b728f8dde19246f57888d863334db95987adc2faec50a39ebd607c0",
+          "3e8504cdfe9adf36fa26f63d65eb1803ff6da99f1de4ed4ce24f674de4178588"
+        ],
+        "tools": {
+          "scripts/evaluate.py": "aae729bb933b4723fb1a361092d8c99d68798624869c17a640fe7d630cbd0727",
+          "src/feedback/__init__.py": "059215aa1c61d232425e9ccd4b34b5640a523320d45d04cccf49a6d67b1db5f1",
+          "src/feedback/monitor.py": "ac763722f4f174e20f053c9e573d0e6dbc7b97c082aef0e62c1df82bfabc1ff4",
+          "src/compatibility/__init__.py": "49aa6695374e8b21df2b959c584b7be6c31ada6c5bc73283b3bfddd2d5aad347",
+          "src/compatibility/schema.py": "5d5058cdef68ac6777b753639ce6fa2a5b941d3b9ea40292ed0ddceff5b0d685",
+          "src/compatibility/solve.py": "29889a98894d319dfa43b26deb0b6761b9576e7445d589cef585c6cdcaabd49e",
+          "src/compatibility/check.py": "53c210eae322f0cac5b7afe9ca1dfdbcd4ea28813a93c748e2445ef17b21591c",
+          "src/compatibility/certificate.py": "9bedd4ff8a6e03c4d38f34aaff2e1b9f89e0ec48c31fcfa21b7cb99793511a19"
+        },
+        "status": "SAT",
+        "proof": {
+          "status": "SAT",
+          "guaranteed": 2,
+          "possible": 2,
+          "lower": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "final-png-1x1": 2,
+            "intended-tiff-2x3": 2,
+            "decoded-tiff-2x3": 2,
+            "final-tiff-2x3": 2,
+            "intended-cmyk-3x2": 2,
+            "decoded-cmyk-3x2": 2,
+            "final-cmyk-3x2": 2,
+            "intended-png-9x5": 2,
+            "decoded-png-9x5": 2,
+            "final-png-9x5": 2
+          },
+          "upper": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "final-png-1x1": 2,
+            "intended-tiff-2x3": 2,
+            "decoded-tiff-2x3": 2,
+            "final-tiff-2x3": 2,
+            "intended-cmyk-3x2": 2,
+            "decoded-cmyk-3x2": 2,
+            "final-cmyk-3x2": 2,
+            "intended-png-9x5": 2,
+            "decoded-png-9x5": 2,
+            "final-png-9x5": 2
+          },
+          "policy": [
+            {
+              "stateId": "intended-png-1x1",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-png-1x1",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-tiff-2x3",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-tiff-2x3",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-cmyk-3x2",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-cmyk-3x2",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-png-9x5",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-png-9x5",
+              "actionId": "c_entry",
+              "option": "fixed"
+            }
+          ],
+          "obstruction": []
+        },
+        "gaps": [],
+        "core": null,
+        "seal": "4a97f0a5c7bce8b300cc58663723a0ffb8a65642bb3bcb8fecde5c8a8ea32b8e"
+      },
+      "joint": {
+        "format": "sbs.compatibility-certificate/1",
+        "authority": "DECLARED_DESIGN",
+        "liveRuntime": "UNKNOWN",
+        "scope": {
+          "environment": "paint/wire-box/swapped_dims",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "H": 2,
+          "states": 12,
+          "rows": 8,
+          "responses": 8,
+          "branches": 8,
+          "terminalStates": [
+            "final-png-1x1",
+            "final-tiff-2x3",
+            "final-cmyk-3x2",
+            "final-png-9x5"
+          ]
+        },
+        "designRef": "208cd9dc0f5fdd5a611745c1e805c4f7837e61e481242c432f0bd4f5254043b1",
+        "requirementRefs": [
+          "6d8f0fe90b728f8dde19246f57888d863334db95987adc2faec50a39ebd607c0",
+          "3e8504cdfe9adf36fa26f63d65eb1803ff6da99f1de4ed4ce24f674de4178588",
+          "a12cdcd90fc9f3f57f833536e7a5f6c3df0b276064dcd9605dd576ee069a4393",
+          "4f9a5815d72d583160438497780bdc393c328737ee696c30cd1810db3c2e585a"
+        ],
+        "tools": {
+          "scripts/evaluate.py": "aae729bb933b4723fb1a361092d8c99d68798624869c17a640fe7d630cbd0727",
+          "src/feedback/__init__.py": "059215aa1c61d232425e9ccd4b34b5640a523320d45d04cccf49a6d67b1db5f1",
+          "src/feedback/monitor.py": "ac763722f4f174e20f053c9e573d0e6dbc7b97c082aef0e62c1df82bfabc1ff4",
+          "src/compatibility/__init__.py": "49aa6695374e8b21df2b959c584b7be6c31ada6c5bc73283b3bfddd2d5aad347",
+          "src/compatibility/schema.py": "5d5058cdef68ac6777b753639ce6fa2a5b941d3b9ea40292ed0ddceff5b0d685",
+          "src/compatibility/solve.py": "29889a98894d319dfa43b26deb0b6761b9576e7445d589cef585c6cdcaabd49e",
+          "src/compatibility/check.py": "53c210eae322f0cac5b7afe9ca1dfdbcd4ea28813a93c748e2445ef17b21591c",
+          "src/compatibility/certificate.py": "9bedd4ff8a6e03c4d38f34aaff2e1b9f89e0ec48c31fcfa21b7cb99793511a19"
+        },
+        "status": "UNSAT",
+        "proof": {
+          "status": "UNSAT",
+          "guaranteed": 0,
+          "possible": 0,
+          "lower": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "final-png-1x1": 2,
+            "intended-tiff-2x3": 0,
+            "decoded-tiff-2x3": 2,
+            "final-tiff-2x3": 2,
+            "intended-cmyk-3x2": 0,
+            "decoded-cmyk-3x2": 2,
+            "final-cmyk-3x2": 2,
+            "intended-png-9x5": 0,
+            "decoded-png-9x5": 2,
+            "final-png-9x5": 2
+          },
+          "upper": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "final-png-1x1": 2,
+            "intended-tiff-2x3": 0,
+            "decoded-tiff-2x3": 2,
+            "final-tiff-2x3": 2,
+            "intended-cmyk-3x2": 0,
+            "decoded-cmyk-3x2": 2,
+            "final-cmyk-3x2": 2,
+            "intended-png-9x5": 0,
+            "decoded-png-9x5": 2,
+            "final-png-9x5": 2
+          },
+          "policy": [
+            {
+              "stateId": "intended-png-1x1",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-png-1x1",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-tiff-2x3",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-cmyk-3x2",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-png-9x5",
+              "actionId": "c_entry",
+              "option": "fixed"
+            }
+          ],
+          "obstruction": [
+            {
+              "stateId": "intended-tiff-2x3",
+              "actionId": "receive",
+              "replies": [
+                {
+                  "option": "fixed",
+                  "branch": 0,
+                  "violations": [
+                    3
+                  ],
+                  "unresolved": []
+                }
+              ]
+            },
+            {
+              "stateId": "intended-cmyk-3x2",
+              "actionId": "receive",
+              "replies": [
+                {
+                  "option": "fixed",
+                  "branch": 0,
+                  "violations": [
+                    3
+                  ],
+                  "unresolved": []
+                }
+              ]
+            },
+            {
+              "stateId": "intended-png-9x5",
+              "actionId": "receive",
+              "replies": [
+                {
+                  "option": "fixed",
+                  "branch": 0,
+                  "violations": [
+                    3
+                  ],
+                  "unresolved": []
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [],
+        "core": {
+          "indices": [
+            3
+          ],
+          "proof": {
+            "status": "UNSAT",
+            "guaranteed": 0,
+            "possible": 0,
+            "lower": {
+              "intended-png-1x1": 2,
+              "decoded-png-1x1": 2,
+              "final-png-1x1": 2,
+              "intended-tiff-2x3": 0,
+              "decoded-tiff-2x3": 2,
+              "final-tiff-2x3": 2,
+              "intended-cmyk-3x2": 0,
+              "decoded-cmyk-3x2": 2,
+              "final-cmyk-3x2": 2,
+              "intended-png-9x5": 0,
+              "decoded-png-9x5": 2,
+              "final-png-9x5": 2
+            },
+            "upper": {
+              "intended-png-1x1": 2,
+              "decoded-png-1x1": 2,
+              "final-png-1x1": 2,
+              "intended-tiff-2x3": 0,
+              "decoded-tiff-2x3": 2,
+              "final-tiff-2x3": 2,
+              "intended-cmyk-3x2": 0,
+              "decoded-cmyk-3x2": 2,
+              "final-cmyk-3x2": 2,
+              "intended-png-9x5": 0,
+              "decoded-png-9x5": 2,
+              "final-png-9x5": 2
+            },
+            "policy": [
+              {
+                "stateId": "intended-png-1x1",
+                "actionId": "receive",
+                "option": "fixed"
+              },
+              {
+                "stateId": "decoded-png-1x1",
+                "actionId": "c_entry",
+                "option": "fixed"
+              },
+              {
+                "stateId": "decoded-tiff-2x3",
+                "actionId": "c_entry",
+                "option": "fixed"
+              },
+              {
+                "stateId": "decoded-cmyk-3x2",
+                "actionId": "c_entry",
+                "option": "fixed"
+              },
+              {
+                "stateId": "decoded-png-9x5",
+                "actionId": "c_entry",
+                "option": "fixed"
+              }
+            ],
+            "obstruction": [
+              {
+                "stateId": "intended-tiff-2x3",
+                "actionId": "receive",
+                "replies": [
+                  {
+                    "option": "fixed",
+                    "branch": 0,
+                    "violations": [
+                      0
+                    ],
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "stateId": "intended-cmyk-3x2",
+                "actionId": "receive",
+                "replies": [
+                  {
+                    "option": "fixed",
+                    "branch": 0,
+                    "violations": [
+                      0
+                    ],
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "stateId": "intended-png-9x5",
+                "actionId": "receive",
+                "replies": [
+                  {
+                    "option": "fixed",
+                    "branch": 0,
+                    "violations": [
+                      0
+                    ],
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          "relaxations": [
+            {
+              "drop": 3,
+              "proof": {
+                "status": "SAT",
+                "guaranteed": 2,
+                "possible": 2,
+                "lower": {
+                  "intended-png-1x1": 2,
+                  "decoded-png-1x1": 2,
+                  "final-png-1x1": 2,
+                  "intended-tiff-2x3": 2,
+                  "decoded-tiff-2x3": 2,
+                  "final-tiff-2x3": 2,
+                  "intended-cmyk-3x2": 2,
+                  "decoded-cmyk-3x2": 2,
+                  "final-cmyk-3x2": 2,
+                  "intended-png-9x5": 2,
+                  "decoded-png-9x5": 2,
+                  "final-png-9x5": 2
+                },
+                "upper": {
+                  "intended-png-1x1": 2,
+                  "decoded-png-1x1": 2,
+                  "final-png-1x1": 2,
+                  "intended-tiff-2x3": 2,
+                  "decoded-tiff-2x3": 2,
+                  "final-tiff-2x3": 2,
+                  "intended-cmyk-3x2": 2,
+                  "decoded-cmyk-3x2": 2,
+                  "final-cmyk-3x2": 2,
+                  "intended-png-9x5": 2,
+                  "decoded-png-9x5": 2,
+                  "final-png-9x5": 2
+                },
+                "policy": [
+                  {
+                    "stateId": "intended-png-1x1",
+                    "actionId": "receive",
+                    "option": "fixed"
+                  },
+                  {
+                    "stateId": "decoded-png-1x1",
+                    "actionId": "c_entry",
+                    "option": "fixed"
+                  },
+                  {
+                    "stateId": "intended-tiff-2x3",
+                    "actionId": "receive",
+                    "option": "fixed"
+                  },
+                  {
+                    "stateId": "decoded-tiff-2x3",
+                    "actionId": "c_entry",
+                    "option": "fixed"
+                  },
+                  {
+                    "stateId": "intended-cmyk-3x2",
+                    "actionId": "receive",
+                    "option": "fixed"
+                  },
+                  {
+                    "stateId": "decoded-cmyk-3x2",
+                    "actionId": "c_entry",
+                    "option": "fixed"
+                  },
+                  {
+                    "stateId": "intended-png-9x5",
+                    "actionId": "receive",
+                    "option": "fixed"
+                  },
+                  {
+                    "stateId": "decoded-png-9x5",
+                    "actionId": "c_entry",
+                    "option": "fixed"
+                  }
+                ],
+                "obstruction": []
+              }
+            }
+          ],
+          "minimality": "INCLUSION_MINIMAL"
+        },
+        "seal": "d503c68a2d524a5a2cd5e53514b6d7c0f84bf85cb7c9f76cf1e22b4113ed2d8d"
+      }
+    },
+    "short_payload": {
+      "design": {
+        "format": "sbs.design/1",
+        "environment": "paint/wire-box/short_payload",
+        "unit": "action",
+        "initial": [
+          "intended-png-1x1",
+          "intended-tiff-2x3",
+          "intended-cmyk-3x2",
+          "intended-png-9x5"
+        ],
+        "states": [
+          {
+            "id": "intended-png-1x1",
+            "values": {
+              "fixture": "png-1x1",
+              "phase": "intended",
+              "width": 1,
+              "height": 1,
+              "output": 0,
+              "intent": 0,
+              "expectedPayload": 8,
+              "expectedDecode": false,
+              "wireWidth": 1,
+              "wireHeight": 1,
+              "wirePayload": 0
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-png-1x1",
+            "values": {
+              "fixture": "png-1x1",
+              "phase": "decoded",
+              "payload": 0
+            },
+            "enabled": []
+          },
+          {
+            "id": "intended-tiff-2x3",
+            "values": {
+              "fixture": "tiff-2x3",
+              "phase": "intended",
+              "width": 2,
+              "height": 3,
+              "output": 1,
+              "intent": 1,
+              "expectedPayload": 48,
+              "expectedDecode": false,
+              "wireWidth": 2,
+              "wireHeight": 3,
+              "wirePayload": 40
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-tiff-2x3",
+            "values": {
+              "fixture": "tiff-2x3",
+              "phase": "decoded",
+              "payload": 40
+            },
+            "enabled": []
+          },
+          {
+            "id": "intended-cmyk-3x2",
+            "values": {
+              "fixture": "cmyk-3x2",
+              "phase": "intended",
+              "width": 3,
+              "height": 2,
+              "output": 2,
+              "intent": 1,
+              "expectedPayload": 48,
+              "expectedDecode": false,
+              "wireWidth": 3,
+              "wireHeight": 2,
+              "wirePayload": 40
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-cmyk-3x2",
+            "values": {
+              "fixture": "cmyk-3x2",
+              "phase": "decoded",
+              "payload": 40
+            },
+            "enabled": []
+          },
+          {
+            "id": "intended-png-9x5",
+            "values": {
+              "fixture": "png-9x5",
+              "phase": "intended",
+              "width": 9,
+              "height": 5,
+              "output": 0,
+              "intent": 0,
+              "expectedPayload": 360,
+              "expectedDecode": false,
+              "wireWidth": 9,
+              "wireHeight": 5,
+              "wirePayload": 352
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-png-9x5",
+            "values": {
+              "fixture": "png-9x5",
+              "phase": "decoded",
+              "payload": 352
+            },
+            "enabled": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "receive",
+            "params": {},
+            "choices": {}
+          },
+          {
+            "id": "c_entry",
+            "params": {},
+            "choices": {}
+          }
+        ],
+        "rows": [
+          {
+            "stateId": "intended-png-1x1",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-png-1x1",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": false
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "intended-tiff-2x3",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-tiff-2x3",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": false
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "intended-cmyk-3x2",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-cmyk-3x2",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": false
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "intended-png-9x5",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-png-9x5",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": false
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/short_payload",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "Rust validates decoded bytes within the fixed profiles and dimensions",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "received"
+              ]
+            ],
+            [
+              "ne",
+              [
+                "read",
+                "outcome",
+                "accepted"
+              ],
+              [
+                "read",
+                "before",
+                "expectedDecode"
+              ]
+            ]
+          ]
+        },
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/short_payload",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "C entry preserves admitted Rust byte count",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "cexit"
+              ]
+            ],
+            [
+              "not",
+              [
+                "and",
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "accepted"
+                  ],
+                  [
+                    "lit",
+                    true
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "size"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "payload"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/short_payload",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "Well-formed trial must reach Rust admission",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "received"
+              ]
+            ],
+            [
+              "not",
+              [
+                "eq",
+                [
+                  "read",
+                  "outcome",
+                  "accepted"
+                ],
+                [
+                  "lit",
+                  true
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/short_payload",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "Cross-port original tuple identity",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "received"
+              ]
+            ],
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "accepted"
+              ],
+              [
+                "lit",
+                true
+              ]
+            ],
+            [
+              "not",
+              [
+                "and",
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "width"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "width"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "height"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "height"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "output"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "output"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "intent"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "intent"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "payload"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "expectedPayload"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "local": {
+        "format": "sbs.compatibility-certificate/1",
+        "authority": "DECLARED_DESIGN",
+        "liveRuntime": "UNKNOWN",
+        "scope": {
+          "environment": "paint/wire-box/short_payload",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "H": 2,
+          "states": 8,
+          "rows": 4,
+          "responses": 4,
+          "branches": 4,
+          "terminalStates": [
+            "decoded-png-1x1",
+            "decoded-tiff-2x3",
+            "decoded-cmyk-3x2",
+            "decoded-png-9x5"
+          ]
+        },
+        "designRef": "ffbde2098fb3f68d25cfc6397d42fc3d9d760cdf70ecf97cbfc96a03f89ef43b",
+        "requirementRefs": [
+          "1968f11f282dfb23fb622bc3e6ee5315956bdf9ebb627c40b1c346bdd80bba54",
+          "898611e9548d42eabbccddfae50c71b5cf02f9a847f20d0ba9fe8e53ceaaeda9"
+        ],
+        "tools": {
+          "scripts/evaluate.py": "aae729bb933b4723fb1a361092d8c99d68798624869c17a640fe7d630cbd0727",
+          "src/feedback/__init__.py": "059215aa1c61d232425e9ccd4b34b5640a523320d45d04cccf49a6d67b1db5f1",
+          "src/feedback/monitor.py": "ac763722f4f174e20f053c9e573d0e6dbc7b97c082aef0e62c1df82bfabc1ff4",
+          "src/compatibility/__init__.py": "49aa6695374e8b21df2b959c584b7be6c31ada6c5bc73283b3bfddd2d5aad347",
+          "src/compatibility/schema.py": "5d5058cdef68ac6777b753639ce6fa2a5b941d3b9ea40292ed0ddceff5b0d685",
+          "src/compatibility/solve.py": "29889a98894d319dfa43b26deb0b6761b9576e7445d589cef585c6cdcaabd49e",
+          "src/compatibility/check.py": "53c210eae322f0cac5b7afe9ca1dfdbcd4ea28813a93c748e2445ef17b21591c",
+          "src/compatibility/certificate.py": "9bedd4ff8a6e03c4d38f34aaff2e1b9f89e0ec48c31fcfa21b7cb99793511a19"
+        },
+        "status": "SAT",
+        "proof": {
+          "status": "SAT",
+          "guaranteed": 2,
+          "possible": 2,
+          "lower": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "intended-tiff-2x3": 2,
+            "decoded-tiff-2x3": 2,
+            "intended-cmyk-3x2": 2,
+            "decoded-cmyk-3x2": 2,
+            "intended-png-9x5": 2,
+            "decoded-png-9x5": 2
+          },
+          "upper": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "intended-tiff-2x3": 2,
+            "decoded-tiff-2x3": 2,
+            "intended-cmyk-3x2": 2,
+            "decoded-cmyk-3x2": 2,
+            "intended-png-9x5": 2,
+            "decoded-png-9x5": 2
+          },
+          "policy": [
+            {
+              "stateId": "intended-png-1x1",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-tiff-2x3",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-cmyk-3x2",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-png-9x5",
+              "actionId": "receive",
+              "option": "fixed"
+            }
+          ],
+          "obstruction": []
+        },
+        "gaps": [],
+        "core": null,
+        "seal": "c148a50e4b545c2f1b9c6ba641886038d7157be0270ff91a32579210c5be964f"
+      },
+      "joint": {
+        "format": "sbs.compatibility-certificate/1",
+        "authority": "DECLARED_DESIGN",
+        "liveRuntime": "UNKNOWN",
+        "scope": {
+          "environment": "paint/wire-box/short_payload",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "H": 2,
+          "states": 8,
+          "rows": 4,
+          "responses": 4,
+          "branches": 4,
+          "terminalStates": [
+            "decoded-png-1x1",
+            "decoded-tiff-2x3",
+            "decoded-cmyk-3x2",
+            "decoded-png-9x5"
+          ]
+        },
+        "designRef": "ffbde2098fb3f68d25cfc6397d42fc3d9d760cdf70ecf97cbfc96a03f89ef43b",
+        "requirementRefs": [
+          "1968f11f282dfb23fb622bc3e6ee5315956bdf9ebb627c40b1c346bdd80bba54",
+          "898611e9548d42eabbccddfae50c71b5cf02f9a847f20d0ba9fe8e53ceaaeda9",
+          "634207a3df67e34c34bb1fd89c4d215134ed4ef108d8af3ae97c1762d94c9dd8",
+          "dd697c068e016ea7a0393067e6e8956b4a14ea1b4d9062b1908bc1ec8d70150e"
+        ],
+        "tools": {
+          "scripts/evaluate.py": "aae729bb933b4723fb1a361092d8c99d68798624869c17a640fe7d630cbd0727",
+          "src/feedback/__init__.py": "059215aa1c61d232425e9ccd4b34b5640a523320d45d04cccf49a6d67b1db5f1",
+          "src/feedback/monitor.py": "ac763722f4f174e20f053c9e573d0e6dbc7b97c082aef0e62c1df82bfabc1ff4",
+          "src/compatibility/__init__.py": "49aa6695374e8b21df2b959c584b7be6c31ada6c5bc73283b3bfddd2d5aad347",
+          "src/compatibility/schema.py": "5d5058cdef68ac6777b753639ce6fa2a5b941d3b9ea40292ed0ddceff5b0d685",
+          "src/compatibility/solve.py": "29889a98894d319dfa43b26deb0b6761b9576e7445d589cef585c6cdcaabd49e",
+          "src/compatibility/check.py": "53c210eae322f0cac5b7afe9ca1dfdbcd4ea28813a93c748e2445ef17b21591c",
+          "src/compatibility/certificate.py": "9bedd4ff8a6e03c4d38f34aaff2e1b9f89e0ec48c31fcfa21b7cb99793511a19"
+        },
+        "status": "UNSAT",
+        "proof": {
+          "status": "UNSAT",
+          "guaranteed": 0,
+          "possible": 0,
+          "lower": {
+            "intended-png-1x1": 0,
+            "decoded-png-1x1": 2,
+            "intended-tiff-2x3": 0,
+            "decoded-tiff-2x3": 2,
+            "intended-cmyk-3x2": 0,
+            "decoded-cmyk-3x2": 2,
+            "intended-png-9x5": 0,
+            "decoded-png-9x5": 2
+          },
+          "upper": {
+            "intended-png-1x1": 0,
+            "decoded-png-1x1": 2,
+            "intended-tiff-2x3": 0,
+            "decoded-tiff-2x3": 2,
+            "intended-cmyk-3x2": 0,
+            "decoded-cmyk-3x2": 2,
+            "intended-png-9x5": 0,
+            "decoded-png-9x5": 2
+          },
+          "policy": [],
+          "obstruction": [
+            {
+              "stateId": "intended-png-1x1",
+              "actionId": "receive",
+              "replies": [
+                {
+                  "option": "fixed",
+                  "branch": 0,
+                  "violations": [
+                    2
+                  ],
+                  "unresolved": []
+                }
+              ]
+            },
+            {
+              "stateId": "intended-tiff-2x3",
+              "actionId": "receive",
+              "replies": [
+                {
+                  "option": "fixed",
+                  "branch": 0,
+                  "violations": [
+                    2
+                  ],
+                  "unresolved": []
+                }
+              ]
+            },
+            {
+              "stateId": "intended-cmyk-3x2",
+              "actionId": "receive",
+              "replies": [
+                {
+                  "option": "fixed",
+                  "branch": 0,
+                  "violations": [
+                    2
+                  ],
+                  "unresolved": []
+                }
+              ]
+            },
+            {
+              "stateId": "intended-png-9x5",
+              "actionId": "receive",
+              "replies": [
+                {
+                  "option": "fixed",
+                  "branch": 0,
+                  "violations": [
+                    2
+                  ],
+                  "unresolved": []
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [],
+        "core": {
+          "indices": [
+            2
+          ],
+          "proof": {
+            "status": "UNSAT",
+            "guaranteed": 0,
+            "possible": 0,
+            "lower": {
+              "intended-png-1x1": 0,
+              "decoded-png-1x1": 2,
+              "intended-tiff-2x3": 0,
+              "decoded-tiff-2x3": 2,
+              "intended-cmyk-3x2": 0,
+              "decoded-cmyk-3x2": 2,
+              "intended-png-9x5": 0,
+              "decoded-png-9x5": 2
+            },
+            "upper": {
+              "intended-png-1x1": 0,
+              "decoded-png-1x1": 2,
+              "intended-tiff-2x3": 0,
+              "decoded-tiff-2x3": 2,
+              "intended-cmyk-3x2": 0,
+              "decoded-cmyk-3x2": 2,
+              "intended-png-9x5": 0,
+              "decoded-png-9x5": 2
+            },
+            "policy": [],
+            "obstruction": [
+              {
+                "stateId": "intended-png-1x1",
+                "actionId": "receive",
+                "replies": [
+                  {
+                    "option": "fixed",
+                    "branch": 0,
+                    "violations": [
+                      0
+                    ],
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "stateId": "intended-tiff-2x3",
+                "actionId": "receive",
+                "replies": [
+                  {
+                    "option": "fixed",
+                    "branch": 0,
+                    "violations": [
+                      0
+                    ],
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "stateId": "intended-cmyk-3x2",
+                "actionId": "receive",
+                "replies": [
+                  {
+                    "option": "fixed",
+                    "branch": 0,
+                    "violations": [
+                      0
+                    ],
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "stateId": "intended-png-9x5",
+                "actionId": "receive",
+                "replies": [
+                  {
+                    "option": "fixed",
+                    "branch": 0,
+                    "violations": [
+                      0
+                    ],
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          "relaxations": [
+            {
+              "drop": 2,
+              "proof": {
+                "status": "SAT",
+                "guaranteed": 2,
+                "possible": 2,
+                "lower": {
+                  "intended-png-1x1": 2,
+                  "decoded-png-1x1": 2,
+                  "intended-tiff-2x3": 2,
+                  "decoded-tiff-2x3": 2,
+                  "intended-cmyk-3x2": 2,
+                  "decoded-cmyk-3x2": 2,
+                  "intended-png-9x5": 2,
+                  "decoded-png-9x5": 2
+                },
+                "upper": {
+                  "intended-png-1x1": 2,
+                  "decoded-png-1x1": 2,
+                  "intended-tiff-2x3": 2,
+                  "decoded-tiff-2x3": 2,
+                  "intended-cmyk-3x2": 2,
+                  "decoded-cmyk-3x2": 2,
+                  "intended-png-9x5": 2,
+                  "decoded-png-9x5": 2
+                },
+                "policy": [
+                  {
+                    "stateId": "intended-png-1x1",
+                    "actionId": "receive",
+                    "option": "fixed"
+                  },
+                  {
+                    "stateId": "intended-tiff-2x3",
+                    "actionId": "receive",
+                    "option": "fixed"
+                  },
+                  {
+                    "stateId": "intended-cmyk-3x2",
+                    "actionId": "receive",
+                    "option": "fixed"
+                  },
+                  {
+                    "stateId": "intended-png-9x5",
+                    "actionId": "receive",
+                    "option": "fixed"
+                  }
+                ],
+                "obstruction": []
+              }
+            }
+          ],
+          "minimality": "INCLUSION_MINIMAL"
+        },
+        "seal": "b6afcbf2926ee60d002a2b9aa8c92259ed7fd283be19898899b58e8ca9eb551c"
+      }
+    },
+    "hidden_origin": {
+      "design": {
+        "format": "sbs.design/1",
+        "environment": "paint/wire-box/hidden_origin",
+        "unit": "action",
+        "initial": [
+          "intended-png-1x1",
+          "intended-tiff-2x3",
+          "intended-cmyk-3x2",
+          "intended-png-9x5"
+        ],
+        "states": [
+          {
+            "id": "intended-png-1x1",
+            "values": {
+              "fixture": "png-1x1",
+              "phase": "intended",
+              "width": 1,
+              "height": 1,
+              "output": 0,
+              "intent": 0,
+              "expectedPayload": 8,
+              "expectedDecode": true,
+              "wireWidth": 1,
+              "wireHeight": 1,
+              "wirePayload": 8
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-png-1x1",
+            "values": {
+              "fixture": "png-1x1",
+              "phase": "decoded",
+              "payload": 8
+            },
+            "enabled": [
+              "c_entry"
+            ]
+          },
+          {
+            "id": "final-png-1x1",
+            "values": {
+              "fixture": "png-1x1",
+              "phase": "cexit"
+            },
+            "enabled": []
+          },
+          {
+            "id": "intended-tiff-2x3",
+            "values": {
+              "fixture": "tiff-2x3",
+              "phase": "intended",
+              "width": 2,
+              "output": 1,
+              "intent": 1,
+              "expectedPayload": 48,
+              "expectedDecode": true,
+              "wireWidth": 2,
+              "wireHeight": 3,
+              "wirePayload": 48
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-tiff-2x3",
+            "values": {
+              "fixture": "tiff-2x3",
+              "phase": "decoded",
+              "payload": 48
+            },
+            "enabled": [
+              "c_entry"
+            ]
+          },
+          {
+            "id": "final-tiff-2x3",
+            "values": {
+              "fixture": "tiff-2x3",
+              "phase": "cexit"
+            },
+            "enabled": []
+          },
+          {
+            "id": "intended-cmyk-3x2",
+            "values": {
+              "fixture": "cmyk-3x2",
+              "phase": "intended",
+              "width": 3,
+              "height": 2,
+              "output": 2,
+              "intent": 1,
+              "expectedPayload": 48,
+              "expectedDecode": true,
+              "wireWidth": 3,
+              "wireHeight": 2,
+              "wirePayload": 48
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-cmyk-3x2",
+            "values": {
+              "fixture": "cmyk-3x2",
+              "phase": "decoded",
+              "payload": 48
+            },
+            "enabled": [
+              "c_entry"
+            ]
+          },
+          {
+            "id": "final-cmyk-3x2",
+            "values": {
+              "fixture": "cmyk-3x2",
+              "phase": "cexit"
+            },
+            "enabled": []
+          },
+          {
+            "id": "intended-png-9x5",
+            "values": {
+              "fixture": "png-9x5",
+              "phase": "intended",
+              "width": 9,
+              "height": 5,
+              "output": 0,
+              "intent": 0,
+              "expectedPayload": 360,
+              "expectedDecode": true,
+              "wireWidth": 9,
+              "wireHeight": 5,
+              "wirePayload": 360
+            },
+            "enabled": [
+              "receive"
+            ]
+          },
+          {
+            "id": "decoded-png-9x5",
+            "values": {
+              "fixture": "png-9x5",
+              "phase": "decoded",
+              "payload": 360
+            },
+            "enabled": [
+              "c_entry"
+            ]
+          },
+          {
+            "id": "final-png-9x5",
+            "values": {
+              "fixture": "png-9x5",
+              "phase": "cexit"
+            },
+            "enabled": []
+          }
+        ],
+        "actions": [
+          {
+            "id": "receive",
+            "params": {},
+            "choices": {}
+          },
+          {
+            "id": "c_entry",
+            "params": {},
+            "choices": {}
+          }
+        ],
+        "rows": [
+          {
+            "stateId": "intended-png-1x1",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-png-1x1",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": true,
+                      "width": 1,
+                      "height": 1,
+                      "output": 0,
+                      "intent": 0,
+                      "payload": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "decoded-png-1x1",
+            "actionId": "c_entry",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "final-png-1x1",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "cexit",
+                      "accepted": true,
+                      "size": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "intended-tiff-2x3",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-tiff-2x3",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": true,
+                      "width": 2,
+                      "height": 3,
+                      "output": 1,
+                      "intent": 1,
+                      "payload": 48
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "decoded-tiff-2x3",
+            "actionId": "c_entry",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "final-tiff-2x3",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "cexit",
+                      "accepted": true,
+                      "size": 48
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "intended-cmyk-3x2",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-cmyk-3x2",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": true,
+                      "width": 3,
+                      "height": 2,
+                      "output": 2,
+                      "intent": 1,
+                      "payload": 48
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "decoded-cmyk-3x2",
+            "actionId": "c_entry",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "final-cmyk-3x2",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "cexit",
+                      "accepted": true,
+                      "size": 48
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "intended-png-9x5",
+            "actionId": "receive",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "decoded-png-9x5",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "received",
+                      "accepted": true,
+                      "width": 9,
+                      "height": 5,
+                      "output": 0,
+                      "intent": 0,
+                      "payload": 360
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "stateId": "decoded-png-9x5",
+            "actionId": "c_entry",
+            "open": false,
+            "options": [
+              {
+                "id": "fixed",
+                "branches": [
+                  {
+                    "to": "final-png-9x5",
+                    "outcome": {
+                      "kind": "return",
+                      "phase": "cexit",
+                      "accepted": true,
+                      "size": 360
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/hidden_origin",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "Rust validates decoded bytes within the fixed profiles and dimensions",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "received"
+              ]
+            ],
+            [
+              "ne",
+              [
+                "read",
+                "outcome",
+                "accepted"
+              ],
+              [
+                "read",
+                "before",
+                "expectedDecode"
+              ]
+            ]
+          ]
+        },
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/hidden_origin",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "C entry preserves admitted Rust byte count",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "cexit"
+              ]
+            ],
+            [
+              "not",
+              [
+                "and",
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "accepted"
+                  ],
+                  [
+                    "lit",
+                    true
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "size"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "payload"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/hidden_origin",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "Well-formed trial must reach Rust admission",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "received"
+              ]
+            ],
+            [
+              "not",
+              [
+                "eq",
+                [
+                  "read",
+                  "outcome",
+                  "accepted"
+                ],
+                [
+                  "lit",
+                  true
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "format": "sbs.evaluate/1",
+          "environment": "paint/wire-box/hidden_origin",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "H": 2,
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "role": "Cross-port original tuple identity",
+          "forbidden": [
+            "and",
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "phase"
+              ],
+              [
+                "lit",
+                "received"
+              ]
+            ],
+            [
+              "eq",
+              [
+                "read",
+                "outcome",
+                "accepted"
+              ],
+              [
+                "lit",
+                true
+              ]
+            ],
+            [
+              "not",
+              [
+                "and",
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "width"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "width"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "height"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "height"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "output"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "output"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "intent"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "intent"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "read",
+                    "outcome",
+                    "payload"
+                  ],
+                  [
+                    "read",
+                    "before",
+                    "expectedPayload"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "local": {
+        "format": "sbs.compatibility-certificate/1",
+        "authority": "DECLARED_DESIGN",
+        "liveRuntime": "UNKNOWN",
+        "scope": {
+          "environment": "paint/wire-box/hidden_origin",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "H": 2,
+          "states": 12,
+          "rows": 8,
+          "responses": 8,
+          "branches": 8,
+          "terminalStates": [
+            "final-png-1x1",
+            "final-tiff-2x3",
+            "final-cmyk-3x2",
+            "final-png-9x5"
+          ]
+        },
+        "designRef": "ed27039e7e523dac5c3ea73f327cb52ca534513cbc4b573596949a6a82cdf770",
+        "requirementRefs": [
+          "3dd1572dcf3f71b178f7ae5725134e226da3e179cb1f6b28998a14cb291b9580",
+          "f7f5b3ee026abd1080b7947a3ba35c4b2b49e732682cae0306b1ea130155f7e8"
+        ],
+        "tools": {
+          "scripts/evaluate.py": "aae729bb933b4723fb1a361092d8c99d68798624869c17a640fe7d630cbd0727",
+          "src/feedback/__init__.py": "059215aa1c61d232425e9ccd4b34b5640a523320d45d04cccf49a6d67b1db5f1",
+          "src/feedback/monitor.py": "ac763722f4f174e20f053c9e573d0e6dbc7b97c082aef0e62c1df82bfabc1ff4",
+          "src/compatibility/__init__.py": "49aa6695374e8b21df2b959c584b7be6c31ada6c5bc73283b3bfddd2d5aad347",
+          "src/compatibility/schema.py": "5d5058cdef68ac6777b753639ce6fa2a5b941d3b9ea40292ed0ddceff5b0d685",
+          "src/compatibility/solve.py": "29889a98894d319dfa43b26deb0b6761b9576e7445d589cef585c6cdcaabd49e",
+          "src/compatibility/check.py": "53c210eae322f0cac5b7afe9ca1dfdbcd4ea28813a93c748e2445ef17b21591c",
+          "src/compatibility/certificate.py": "9bedd4ff8a6e03c4d38f34aaff2e1b9f89e0ec48c31fcfa21b7cb99793511a19"
+        },
+        "status": "SAT",
+        "proof": {
+          "status": "SAT",
+          "guaranteed": 2,
+          "possible": 2,
+          "lower": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "final-png-1x1": 2,
+            "intended-tiff-2x3": 2,
+            "decoded-tiff-2x3": 2,
+            "final-tiff-2x3": 2,
+            "intended-cmyk-3x2": 2,
+            "decoded-cmyk-3x2": 2,
+            "final-cmyk-3x2": 2,
+            "intended-png-9x5": 2,
+            "decoded-png-9x5": 2,
+            "final-png-9x5": 2
+          },
+          "upper": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "final-png-1x1": 2,
+            "intended-tiff-2x3": 2,
+            "decoded-tiff-2x3": 2,
+            "final-tiff-2x3": 2,
+            "intended-cmyk-3x2": 2,
+            "decoded-cmyk-3x2": 2,
+            "final-cmyk-3x2": 2,
+            "intended-png-9x5": 2,
+            "decoded-png-9x5": 2,
+            "final-png-9x5": 2
+          },
+          "policy": [
+            {
+              "stateId": "intended-png-1x1",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-png-1x1",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-tiff-2x3",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-tiff-2x3",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-cmyk-3x2",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-cmyk-3x2",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-png-9x5",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-png-9x5",
+              "actionId": "c_entry",
+              "option": "fixed"
+            }
+          ],
+          "obstruction": []
+        },
+        "gaps": [],
+        "core": null,
+        "seal": "a761231b7d1aefcfd6f30c16e098253cfc5ed480c4c15e3d073ca72831052b87"
+      },
+      "joint": {
+        "format": "sbs.compatibility-certificate/1",
+        "authority": "DECLARED_DESIGN",
+        "liveRuntime": "UNKNOWN",
+        "scope": {
+          "environment": "paint/wire-box/hidden_origin",
+          "unit": "action",
+          "initial": [
+            "intended-png-1x1",
+            "intended-tiff-2x3",
+            "intended-cmyk-3x2",
+            "intended-png-9x5"
+          ],
+          "actions": [
+            "receive",
+            "c_entry"
+          ],
+          "H": 2,
+          "states": 12,
+          "rows": 8,
+          "responses": 8,
+          "branches": 8,
+          "terminalStates": [
+            "final-png-1x1",
+            "final-tiff-2x3",
+            "final-cmyk-3x2",
+            "final-png-9x5"
+          ]
+        },
+        "designRef": "ed27039e7e523dac5c3ea73f327cb52ca534513cbc4b573596949a6a82cdf770",
+        "requirementRefs": [
+          "3dd1572dcf3f71b178f7ae5725134e226da3e179cb1f6b28998a14cb291b9580",
+          "f7f5b3ee026abd1080b7947a3ba35c4b2b49e732682cae0306b1ea130155f7e8",
+          "a36fc97a6f516858103b35f9b399a6f6738c67fe9ef3fce4cf871f8193c95c47",
+          "634646440f69b67b08a8ba6aa348926eb1487464762323f389299fe65193ea44"
+        ],
+        "tools": {
+          "scripts/evaluate.py": "aae729bb933b4723fb1a361092d8c99d68798624869c17a640fe7d630cbd0727",
+          "src/feedback/__init__.py": "059215aa1c61d232425e9ccd4b34b5640a523320d45d04cccf49a6d67b1db5f1",
+          "src/feedback/monitor.py": "ac763722f4f174e20f053c9e573d0e6dbc7b97c082aef0e62c1df82bfabc1ff4",
+          "src/compatibility/__init__.py": "49aa6695374e8b21df2b959c584b7be6c31ada6c5bc73283b3bfddd2d5aad347",
+          "src/compatibility/schema.py": "5d5058cdef68ac6777b753639ce6fa2a5b941d3b9ea40292ed0ddceff5b0d685",
+          "src/compatibility/solve.py": "29889a98894d319dfa43b26deb0b6761b9576e7445d589cef585c6cdcaabd49e",
+          "src/compatibility/check.py": "53c210eae322f0cac5b7afe9ca1dfdbcd4ea28813a93c748e2445ef17b21591c",
+          "src/compatibility/certificate.py": "9bedd4ff8a6e03c4d38f34aaff2e1b9f89e0ec48c31fcfa21b7cb99793511a19"
+        },
+        "status": "UNKNOWN",
+        "proof": {
+          "status": "UNKNOWN",
+          "guaranteed": 0,
+          "possible": 2,
+          "lower": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "final-png-1x1": 2,
+            "intended-tiff-2x3": 0,
+            "decoded-tiff-2x3": 2,
+            "final-tiff-2x3": 2,
+            "intended-cmyk-3x2": 2,
+            "decoded-cmyk-3x2": 2,
+            "final-cmyk-3x2": 2,
+            "intended-png-9x5": 2,
+            "decoded-png-9x5": 2,
+            "final-png-9x5": 2
+          },
+          "upper": {
+            "intended-png-1x1": 2,
+            "decoded-png-1x1": 2,
+            "final-png-1x1": 2,
+            "intended-tiff-2x3": 2,
+            "decoded-tiff-2x3": 2,
+            "final-tiff-2x3": 2,
+            "intended-cmyk-3x2": 2,
+            "decoded-cmyk-3x2": 2,
+            "final-cmyk-3x2": 2,
+            "intended-png-9x5": 2,
+            "decoded-png-9x5": 2,
+            "final-png-9x5": 2
+          },
+          "policy": [
+            {
+              "stateId": "intended-png-1x1",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-png-1x1",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-tiff-2x3",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-cmyk-3x2",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-cmyk-3x2",
+              "actionId": "c_entry",
+              "option": "fixed"
+            },
+            {
+              "stateId": "intended-png-9x5",
+              "actionId": "receive",
+              "option": "fixed"
+            },
+            {
+              "stateId": "decoded-png-9x5",
+              "actionId": "c_entry",
+              "option": "fixed"
+            }
+          ],
+          "obstruction": []
+        },
+        "gaps": [
+          {
+            "stateId": "intended-tiff-2x3",
+            "actionId": "receive",
+            "kind": "MONITOR_GAP",
+            "option": "fixed",
+            "branch": 0,
+            "unresolved": [
+              3
+            ]
+          }
+        ],
+        "core": null,
+        "seal": "9e3a85cec34c65fb027d131d71e6bb1000ce4e1b4e8a361f275d8a18d283879c"
+      }
+    }
+  }
+}

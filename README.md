@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第三十三期 · 跨调用身份与共同见证](experiments/call-link/REPORT.md)** · [共同中间状态](docs/call-link.md) · [路径组合入口](scripts/call_link.py) · [归档证书](experiments/call-link/receipts/proof.json)
 - **[第三十二期 · 要保留多少操作，就要知道多少](experiments/capabilities/REPORT.md)** · [观察、补证与权限](docs/capabilities.md) · [需求反推入口](scripts/capabilities.py) · [基本证书](experiments/capabilities/receipts/requirements-proof.json)
 - **[第三十一期 · 算出来的规则，调用者真能做到吗](experiments/enforcement/REPORT.md)** · [控制权和观察判据](docs/enforcement.md) · [入口守卫](scripts/enforcement.py) · [原件回放](experiments/enforcement/receipts/guarded.json)
 - **[第三十期 · 同一条期限，看得少要放弃多少动作](experiments/environment/REPORT.md)** · [最弱环境约束](docs/environment.md) · [调度求解入口](scripts/environment.py) · [区分路径](experiments/environment/receipts/words.json)
@@ -46,6 +47,16 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 跨调用身份与共同见证
+
+在明确封闭的两步固定路径，Rust/C 接受相同尺寸约束不代表宽高传递一致；Vox 忽略错线返回不代表原代次义务已清偿。分别核验局部安全、共同中间见证和联合保证。开放或多回应的关系拒绝本期证书，生产运行仍是 UNKNOWN。
+
+```sh
+python3 -I -S -B scripts/call_link.py --check experiments/call-link/receipts/proof.json
+```
+
+[第三十三期报告](experiments/call-link/REPORT.md)列出跨语言字节位置、同代次义务、时钟和缺证反例。可选的 `--paint-source` 仅重新核对实际源字节与锚点，不声称执行了完整应用。
 
 ## 需求至少要保留多少操作
 

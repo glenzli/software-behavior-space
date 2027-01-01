@@ -226,3 +226,8 @@
 - [CLI](scripts/capabilities.py)接收[词数门槛和价格](experiments/capabilities/requirements.json)，由[证书编排](src/capabilities/certificate.py)先重发行为空间和入口权限的归档证书，再为同一作用域的能力选择发证。
 - [Storybook 接口](src/capabilities/storybook.py)不给不同计步口径共用权限。[观察和容量](src/capabilities/sensors.py)复用粗观察求解与核验，区分精确分离和单个安全规则的保留量。[通知](src/capabilities/history.py)与[有限记忆](src/capabilities/memory.py)只读取声明可交付的历史。
 - [方向判定](src/capabilities/decision.py)、[补证账本](src/capabilities/evidence.py)、[假设权限成本](src/capabilities/authority.py)和[跨调用对照](src/capabilities/boundary.py)在已有关系与证书上操作，不新增求解内核。见[数学条件](docs/capabilities.md)、[专项测试](test/capabilities/)和[第三十二期报告](experiments/capabilities/REPORT.md)。
+
+## 跨调用身份与共同见证
+
+- [CLI](scripts/call_link.py)从候选证书之外的[受阅归档](src/call_link/admission.py)加载固定来源；[封闭路径核对](src/call_link/paths.py)仅接收单响应、单分支并完整覆盖的声明关系。
+- [Paint](src/call_link/paint.py)负责带类型的字节位置及原样接线；[Vox](src/call_link/vox.py)负责线标识、代次和声明期限。[证书](src/call_link/certificate.py)重新核验外部固定证据、原有 compatibility、obligation 及 environment 内证，不另建求解器。见[数学条件](docs/call-link.md)、[报告](experiments/call-link/REPORT.md)、[专项测试](test/call_link/)。
