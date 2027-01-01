@@ -197,3 +197,8 @@
 - [源码入口](scripts/closure.mjs)从[固定版本](src/closure/source.mjs)或文件输入，交给[受限 AST 前端](src/closure/frontend.mjs)和[直接调用分析](src/closure/callers.mjs)。[边界约定](src/closure/domain.mjs)独立于源码提取。
 - [路径划分](src/closure/partition.mjs)按短路、调用和清理语义展开。[证书](src/closure/certificate.mjs)由[逐点解释器](src/closure/check.mjs)核验，[入口条件与投影](src/closure/project.mjs)只导出已封闭的响应集合。[版本对照](src/closure/compare.mjs)检查行为差异和必需输入。
 - [探针](experiments/closure/probe.mjs)只在[隔离切片](experiments/closure/native.mjs)中执行。[复验脚本](experiments/closure/replay.mjs)区分归档复核与原件重采。参见[数学条件](docs/closure.md)、[测试](test/closure/)与[第二十七期报告](experiments/closure/REPORT.md)。
+
+## 外部效果与重试
+
+- [命令行](scripts/commitment.mjs)串起[源码提取](src/commitment/frontend.mjs)、[固定边界](experiments/commitment/boundary.mjs)和[受控重采](experiments/commitment/capture.mjs)。[原件异步切片](experiments/commitment/native.mjs)与[本地状态继续执行](experiments/commitment/local.mjs)分别核对[故障模型](experiments/commitment/protocol.mjs)和后续义务。
+- [效果计数与动作条件](src/commitment/obligations.mjs)及[观测投影](src/commitment/observation.mjs)编译为有限表。[策略生成器](src/commitment/decision.mjs)枚举观测子集，[独立核验器](src/commitment/check.mjs)复核共同选择和极小性，[证书](src/commitment/certificate.mjs)关联请求、来源、动作和作用域。见[数学条件](docs/commitment.md)、[测试](test/commitment/)和[第二十八期报告](experiments/commitment/REPORT.md)。

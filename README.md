@@ -4,6 +4,7 @@
 
 SBS 把设计意图、操作、状态、可观察结果与版本证据联系起来。对一项用户承诺，分别记录设计允许什么、实现做了什么、哪些情况已经验证。Paint 实验从保存、撤销和草稿恢复开始，逐步扩展到图层、蒙版与像素，测量哪些历史可以合并、哪些设计变化会打破合并，以及旧证据还能用多少。
 
+- **[第二十八期 · 登记已经释放，还能再试一次吗](experiments/commitment/REPORT.md)** · [效果与恢复条件](docs/commitment.md) · [重试判定入口](scripts/commitment.mjs) · [新版证书](experiments/commitment/receipts/book2-proof.json)
 - **[第二十七期 · 源码还可能怎样结束](experiments/closure/REPORT.md)** · [响应覆盖与最弱入口条件](docs/closure.md) · [源码入口](scripts/closure.mjs) · [两版对照](experiments/closure/evidence.json)
 - **[第二十六期 · 哪些要求不能同时满足](experiments/compatibility/REPORT.md)** · [策略、冲突与状态下界](docs/compatibility.md) · [可核验的冲突证书](experiments/compatibility/conflict.json) · [两个工作区共用什么](experiments/compatibility/workspaces/REPORT.md)
 - **[第二十五期 · 同一个入口能验证两种语言吗](experiments/portable/REPORT.md)** · [行为关系接口](src/feedback/ports.py) · [状态消去、键同构与约束冲突](docs/portable.md) · [异步取消约束](experiments/portable/example-cancel-clears.json)
@@ -41,6 +42,17 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 - [代码导航](SKELETON.md)
 
 **工作约定**　所有实验、适配器和报告留在本目录。只读加载同机个人项目的源码或固定 Git 对象。样本使用空白文档、合成数据和独立临时数据库，禁止连接用户的工作文件、真实草稿目录或在线服务。
+
+## 哪些失败可以直接重试
+
+用 Node 24 离线核对两份不同问题。第一条复核外部安装、本地应用及迟到效果需要的最小观测。第二条只允许看到调用端记录，返回无法区分的失败历史。
+
+```sh
+node scripts/commitment.mjs --case book2 --check experiments/commitment/receipts/book2-proof.json
+node scripts/commitment.mjs --case book2 --request experiments/commitment/client.json
+```
+
+两份历史都可能显示失败并释放登记，其中一份仍可在重试结束后写入。见[隔离执行与定向复验](experiments/commitment/REPORT.md)。真实 IPC 与磁盘写入均未执行。
 
 ## 先检查响应是否列全
 
