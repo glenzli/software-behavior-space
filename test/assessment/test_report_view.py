@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from src.assessment.report_view import render_python_batch
+from src.assessment.report_view import render_current_batch, render_python_batch
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -122,6 +122,84 @@ class ReportViewTest(unittest.TestCase):
         self.assertIn('"qualifiedClockConsumed":null', text)
         self.assertEqual((self.report, self.request, self.proof), before)
         self.assertIn('本次未重验', text)
+
+
+class TypeScriptReportViewTest(unittest.TestCase):
+    def setUp(self):
+        self.report = read('receipts/ts-two-report.json')
+        self.request = read('requests/ts-two.json')
+        self.proof = read('receipts/ts-two-proof.json')
+
+    def render(self, **kw):
+        return render_current_batch(self.report, self.request, self.proof, **kw)
+
+    def test_published_ts_report_is_read_only_and_preserves_its_scope(self):
+        before = deepcopy((self.report, self.request, self.proof))
+        text = self.render()
+        self.assertEqual((self.report, self.request, self.proof), before)
+        self.assertIn('归档输入的只读展示，本次未重验', text)
+        self.assertNotIn('本次原 owner verify 已完成', text)
+        self.assertNotIn('EXACT_BUILTIN_PYTHON_INT', text)
+        self.assertNotIn('FINITE_SINGLE_PYTHON_CALL_COMPLETION', text)
+        self.assertIn('EXACT_PRIMITIVE_JS_STRING_OR_NULL', text)
+        self.assertIn('FINITE_SINGLE_TS_CALL_COMPLETION', text)
+        self.assertIn('ISOLATED_ES2022_EXACT_PRIMITIVE_STRING_OR_NULL_CALL_V1', text)
+
+        def encoded(value):
+            return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+        q = self.request['qualificationRequest']
+        source_scope = self.proof['sourceQualification']['relation']['scope']
+        for value in (q['caller'], q['source']['file'], q['entry'], source_scope['clock'],
+                      source_scope['paramIdentity'], source_scope['persistentStateQualification']):
+            self.assertIn(encoded(value), text)
+        for item in source_scope['assumptions'] + source_scope['exclusions']:
+            self.assertIn(encoded(item), text)
+        for ref in ('seal', 'requestRef', 'qualifiedRosterRef', 'assessmentProofRef',
+                    'qualificationReceiptRef', 'dependencyRef'):
+            self.assertIn(self.report[ref], text)
+        for index, entry in enumerate(self.report['requirements'], 1):
+            result = entry['result']
+            self.assertIn(f'需求 {index}: ` "{result["primaryStatus"]}" `', text)
+            section = text.split(f'### 需求 {index}\n', 1)[1].split('\n### 需求 ', 1)[0]
+            self.assertIn(self.request['requirements'][index-1]['role'], section)
+            self.assertIn(entry['requirementRef'], section)
+            self.assertIn(encoded(result['counts']), section)
+            for row in result['classified']:
+                for key in ('params', 'classification', 'outcome', 'completedClock', 'reason'):
+                    self.assertIn(f'` {encoded(row[key])} `', section)
+                for key in ('pointRef', 'rowRef', 'journalRef'):
+                    self.assertIn(row[key], section)
+            for key in ('qualifiedBadWitnesses', 'frontier'):
+                for item in result[key]:
+                    self.assertIn(encoded(item), section)
+        self.assertEqual(text.count('；结论 '), 16)
+        self.assertIn('需求 1: ` "SAT" `；原计数 ` {"PASS":8} `', text)
+        self.assertIn('需求 2: ` "UNSAT" `；原计数 ` {"BAD":1,"PASS":7} `', text)
+        self.assertIn('actualRuntime: ` "UNKNOWN" `', text)
+        self.assertIn('actualProbeExecuted: ` false `', text)
+
+    def test_profile_cannot_substitute_python_scope_or_contract(self):
+        # These are synthetic rendering negatives, not newly qualified data.
+        self.report['typedScope']['scopeKind'] = 'FINITE_SINGLE_PYTHON_CALL_COMPLETION'
+        self.proof['typedScope'] = deepcopy(self.report['typedScope'])
+        with self.assertRaisesRegex(ValueError, 'REPORT_VIEW_INPUT'):
+            self.render()
+        self.report = read('receipts/ts-two-report.json')
+        self.proof = read('receipts/ts-two-proof.json')
+        q = self.request['qualificationRequest']
+        q['source']['language'] = 'Python'
+        self.proof['request'] = deepcopy(self.request)
+        self.proof['sourceQualification']['relation']['request'] = deepcopy(q)
+        with self.assertRaisesRegex(ValueError, 'REPORT_VIEW_INPUT'):
+            self.render()
+
+    def test_unbound_ts_data_and_python_only_compatibility_entry_refuse(self):
+        with self.assertRaisesRegex(ValueError, 'REPORT_VIEW_INPUT'):
+            render_python_batch(self.report, self.request, self.proof)
+        self.proof['sourceQualification']['relation']['scope']['paramIdentity']['values'] = ['unrelated']
+        with self.assertRaisesRegex(ValueError, 'REPORT_VIEW_INPUT'):
+            self.render()
 
 
 if __name__ == '__main__':

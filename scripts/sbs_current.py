@@ -147,7 +147,7 @@ def main():
     if markdown:
         need(not x.actionable and type(req) is dict
              and req.get('format')=='sbs.assessment-current-batch/1'
-             and req.get('provider')=='PYTHON_CURRENT_RAW_CALL','CURRENT_REPORT_VIEW_SCOPE')
+             and req.get('provider') in ('PYTHON_CURRENT_RAW_CALL','TYPESCRIPT_CURRENT_RAW_CALL'),'CURRENT_REPORT_VIEW_SCOPE')
     if x.actionable:
         from src.assessment import actionable
         need(actionable.supported(req),'CURRENT_ACTIONABLE_SCOPE')
@@ -167,8 +167,8 @@ def main():
             report=current_batch.check(x.workspace,req,x.qualification,proof)
             if markdown:
                 try:
-                    from src.assessment.report_view import render_python_batch
-                    return _MarkdownOutput(render_python_batch(report,req,proof,verified_in_this_call=True))
+                    from src.assessment.report_view import render_current_batch
+                    return _MarkdownOutput(render_current_batch(report,req,proof,verified_in_this_call=True))
                 except Exception:
                     # A display problem must not change the owner's check result.
                     print('Markdown view unavailable; returning original verified JSON.',file=sys.stderr)

@@ -27,10 +27,11 @@ request 的独立需求列表非空且限制为 2–8 个不同 requirement iden
 
 加 --proof 取得完整 batch proof。当前报告按 requirements 列表给每个独立结果，没有汇总的独立 runtime truth；实际运行始终 UNKNOWN、no live promotion、no physical probe。旧单项 request、providers、qualify、impact 保持原形。详见 experiments/assessment-batch/REPORT.md。
 
-## 可选 Markdown 阅读视图（普通 Python 批量 verify）
+## 可选 Markdown 阅读视图（普通 Python / TypeScript 批量 verify）
 
-现有 `verify` 默认输出仍为原 canonical JSON，原 proof、资格器、owner check、结果/错误与退出行为不变。普通 `PYTHON_CURRENT_RAW_CALL` 批量评估可显式添加 `--format markdown`，仅在同一次原 owner 独立 check 成功后，把给定原 request、proof 和返回 report 重排为 Markdown；不进行第二次资格、检查或监视器计算，也不改写原文件。
+现有 `verify` 默认输出仍为原 canonical JSON，原 proof、资格器、owner check、结果/错误与退出行为不变。现有普通 `PYTHON_CURRENT_RAW_CALL` 或 `TYPESCRIPT_CURRENT_RAW_CALL` 批量评估可显式添加 `--format markdown`，仅在同一次原 owner 独立 check 成功后，把给定原 request、proof 和返回 report 重排为 Markdown；不进行第二次资格、检查或监视器计算，也不改写原文件。
 
     python3 -B scripts/sbs_current.py verify --workspace /明确允许的/shadow --qualification experiments/assessment-current/receipts/qualification-orientation-six.json --request experiments/assessment-batch/requests/python-three.json --proof experiments/assessment-batch/receipts/python-three-proof.json --format markdown
+    python3 -B scripts/sbs_current.py verify --workspace /明确允许的/paint --qualification experiments/assessment-active/receipts/qualification-eight.json --request experiments/assessment-batch/requests/ts-two.json --proof experiments/assessment-batch/receipts/ts-two-proof.json --format markdown
 
-视图先展示原声明的来源/输入/作用域、前提与排除项，再按独立需求原顺序展示各结论、原计数、逐点分类、已获资格坏见证和缺口，并保留原证书与来源的回查标识。观察缺口仍为 UNKNOWN；不合并为综合评分，不获取实际探针或应用运行资格。此例只是现有命令用法说明；加入展示层本身不构成一次新复验。未请求 Markdown 时，不修改 JSON 工作流。当前此选项仅支持上述 Python batch，不能与 `--actionable` 合用；未支持的 opt-in 请求被拒绝。若原检查成功但展示不可用，将保留成功的原 JSON 输出并在 stderr 明示回退，原 owner 失败仍按其原方式报告；不会用一份已读归档 JSON 宣称本次实际复验。
+视图先展示原声明的来源/输入/作用域、前提与排除项，再按独立需求原顺序展示各结论、原计数、逐点分类、已获资格坏见证和缺口，并保留原证书与来源的回查标识。观察缺口仍为 UNKNOWN；不合并为综合评分，不获取实际探针或应用运行资格。此例只是现有命令用法说明；加入展示层本身不构成一次新复验。未请求 Markdown 时，不修改 JSON 工作流。当前此选项只支持上述两个已登记普通有限 batch，不新增 source provider。Python 的精确 builtin int、TypeScript 的精确 primitive string/null 及各自原前提、排除项、时钟和实际输入列表分别由原资格/报告提供；不把一种语言的条件套到另一种，声明域外仍不获证。此选项不能与 `--actionable` 合用；未支持的 opt-in 请求被拒绝。若原检查成功但展示不可用，将保留成功的原 JSON 输出并在 stderr 明示回退，原 owner 失败仍按其原方式报告；不会用一份已读归档 JSON 宣称本次实际复验。

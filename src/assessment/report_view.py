@@ -1,4 +1,4 @@
-"""Presentation only for the existing finite Python current-batch verify result.
+"""Presentation only for existing finite Python/TypeScript current-batch verify results.
 
 No provider, source reader, solver, monitor, or proof verification is imported.
 The current CLI passes the exact request/proof/report only after its owner check.
@@ -9,6 +9,29 @@ import re
 
 
 MAX_VIEW_BYTES = 4_194_304
+
+# Known report display profiles only. These are not provider registration or
+# source qualification; the existing owner must already have verified the data.
+_PROFILES = {
+    'PYTHON_CURRENT_RAW_CALL': {
+        'scopeKind': 'FINITE_SINGLE_PYTHON_CALL_COMPLETION',
+        'language': 'Python',
+        'requestFormat': 'sbs.python-raw-qualification-request/1',
+        'qualificationFormat': 'sbs.python-raw-qualification/1',
+        'relationFormat': 'sbs.python-qualified-call-relation/1',
+        'callerContract': 'ISOLATED_STANDARD_PYTHON_3_14_EXACT_INT_CALL_V1',
+        'parameterType': 'EXACT_BUILTIN_PYTHON_INT',
+    },
+    'TYPESCRIPT_CURRENT_RAW_CALL': {
+        'scopeKind': 'FINITE_SINGLE_TS_CALL_COMPLETION',
+        'language': 'TypeScript',
+        'requestFormat': 'sbs.typescript-raw-qualification-request/1',
+        'qualificationFormat': 'sbs.typescript-raw-qualification/1',
+        'relationFormat': 'sbs.typescript-qualified-call-relation/1',
+        'callerContract': 'ISOLATED_ES2022_EXACT_PRIMITIVE_STRING_OR_NULL_CALL_V1',
+        'parameterType': 'EXACT_PRIMITIVE_JS_STRING_OR_NULL',
+    },
+}
 
 
 def _json(value):
@@ -62,7 +85,7 @@ def _present_items(lines, items):
 def _render(report, request, proof, verified_in_this_call):
     _need(type(verified_in_this_call) is bool)
     _need(request['format'] == 'sbs.assessment-current-batch/1'
-          and request['provider'] == 'PYTHON_CURRENT_RAW_CALL'
+          and request['provider'] in _PROFILES
           and proof['format'] == 'sbs.assessment-current-batch-proof/1'
           and report['format'] == 'sbs.assessment-current-batch-report/1'
           and report['checked'] is True)
@@ -70,11 +93,22 @@ def _render(report, request, proof, verified_in_this_call):
         _need(_same(report[key], proof[key]))
     _need(_same(request, proof['request']))
     scope = report['typedScope']
+    profile = _PROFILES[request['provider']]
     _need(scope['provider'] == request['provider']
-          and scope['scopeKind'] == 'FINITE_SINGLE_PYTHON_CALL_COMPLETION')
+          and all(scope[key] == profile[key] for key in ('scopeKind', 'callerContract', 'parameterType')))
     q = request['qualificationRequest']
     qualification = proof['sourceQualification']
     relation = qualification['relation']
+    source_scope = relation['scope']
+    param = source_scope['paramIdentity']
+    _need(q['format'] == profile['requestFormat']
+          and qualification['format'] == profile['qualificationFormat']
+          and relation['format'] == profile['relationFormat']
+          and q['source']['language'] == profile['language']
+          and q['caller']['contract'] == source_scope['contract'] == profile['callerContract']
+          and param['kind'] == profile['parameterType']
+          and param['name'] == q['caller']['parameter']
+          and _same(param['values'], q['caller']['values']))
     _need(_same(q, relation['request'])
           and scope['sourceFile'] == q['source']['file']
           and scope['sourceSHA'] == q['source']['sha256']
@@ -91,6 +125,9 @@ def _render(report, request, proof, verified_in_this_call):
     _fields(lines, scope, ('provider', 'scopeKind', 'authorityScope', 'callerContract',
                            'parameterType', 'goal', 'clock', 'observation'))
     _fields(lines, relation, ('status', 'counts', 'authority', 'composition', 'policyFiltered'))
+    lines.extend(['', '原来源作用域字段：'])
+    _fields(lines, source_scope, ('actorKind', 'entryKind', 'clock', 'paramIdentity',
+                                  'persistentStateProjection', 'persistentStateQualification'))
     lines.append('')
     lines.append('原作用域前提：')
     _present_items(lines, relation['scope']['assumptions'])
@@ -140,9 +177,18 @@ def _render(report, request, proof, verified_in_this_call):
     return rendered
 
 
-def render_python_batch(report, request, proof, *, verified_in_this_call=False):
+def render_current_batch(report, request, proof, *, verified_in_this_call=False):
     """Rearrange the supplied report; only the verified route may assert freshness."""
     try:
         return _render(report, request, proof, verified_in_this_call)
     except (KeyError, TypeError, IndexError) as exc:
         raise ValueError('REPORT_VIEW_INPUT') from exc
+
+
+def render_python_batch(report, request, proof, *, verified_in_this_call=False):
+    """Preserve the existing Python-only presentation function."""
+    try:
+        _need(request['provider'] == 'PYTHON_CURRENT_RAW_CALL')
+    except (KeyError, TypeError) as exc:
+        raise ValueError('REPORT_VIEW_INPUT') from exc
+    return render_current_batch(report, request, proof, verified_in_this_call=verified_in_this_call)
