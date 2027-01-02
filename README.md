@@ -1,6 +1,6 @@
 # 软件行为空间 · Software Behavior Space（SBS）
 
-**[体系结构与工具导航](docs/architecture-index.md)**：按核心数学对象、模块职责、现有工具入口和已验收证据阅读；下方保留各期历史记录。
+**[体系结构与工具导航](docs/architecture-index.md)**：由核心数学、语言适配与历史研究证据三个层次，按 Behavior、Requirement、Qualification、Assessment、Evidence、Maintenance 六项职责阅读；下方保留各期历史记录。
 
 当软件可以被整块重写，哪些用户承诺还成立，哪些需要重新验收？
 
