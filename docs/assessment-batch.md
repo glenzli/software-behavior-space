@@ -35,3 +35,17 @@ request 的独立需求列表非空且限制为 2–8 个不同 requirement iden
     python3 -B scripts/sbs_current.py verify --workspace /明确允许的/paint --qualification experiments/assessment-active/receipts/qualification-eight.json --request experiments/assessment-batch/requests/ts-two.json --proof experiments/assessment-batch/receipts/ts-two-proof.json --format markdown
 
 视图先展示原声明的来源/输入/作用域、前提与排除项，再按独立需求原顺序展示各结论、原计数、逐点分类、已获资格坏见证和缺口，并保留原证书与来源的回查标识。观察缺口仍为 UNKNOWN；不合并为综合评分，不获取实际探针或应用运行资格。此例只是现有命令用法说明；加入展示层本身不构成一次新复验。未请求 Markdown 时，不修改 JSON 工作流。当前此选项只支持上述两个已登记普通有限 batch，不新增 source provider。Python 的精确 builtin int、TypeScript 的精确 primitive string/null 及各自原前提、排除项、时钟和实际输入列表分别由原资格/报告提供；不把一种语言的条件套到另一种，声明域外仍不获证。此选项不能与 `--actionable` 合用；未支持的 opt-in 请求被拒绝。若原检查成功但展示不可用，将保留成功的原 JSON 输出并在 stderr 明示回退，原 owner 失败仍按其原方式报告；不会用一份已读归档 JSON 宣称本次实际复验。
+
+## 普通报告的字段归属与复用边界
+
+已发布的 [Python 三需求报告](../experiments/assessment-batch/receipts/python-three-report.json) 和 [TypeScript 两需求报告](../experiments/assessment-batch/receipts/ts-two-report.json) 采用同一个 `sbs.assessment-current-batch-report/1`：17 个顶层字段、22 个 `typedScope` 字段和每项需求 10 个 `result` 字段。共同形状不意味着两种来源、参数或行为可以互换；这些声明点与结果数不是实际执行次数或全软件覆盖率。这是已有接口，不是新的报告或证明格式。
+
+|已有字段|所属模块与使用边界|
+|---|---|
+|`format`、`checked`、`seal`、各 `*Ref`、`typedScope`、有序 `requirements`、本事务资格/ingest/monitor 计数及运行边界|[批评估 owner](../src/assessment/current_batch.py) 的 issue/summary/check；绑定原请求、资格、名册、工具、provider 和独立结果。`qualificationReceiptSHA` 是原输入文件字节哈希，`qualificationReceiptRef` 是嵌入资格对象的身份，不可混用。|
+|各独立 `result` 的 `primaryStatus`、`counts`、`classified`、覆盖声明、`qualifiedBadWitnesses`、`frontier`|[普通有限名册消费者](../src/assessment/roster.py)；原监视器消费同一个已获资格 roster。计数保留原稀疏字段，不由展示层重新判定或合并为总分。|
+|源码入口、精确声明输入、来源条件/排除项、有序响应名册和源锚；独立 `role`、`forbidden`|各固定源 provider 的原资格/ingest 及原独立 request。完整来源上下文在原 `proof.sourceQualification`、`proof.qualifiedRoster` 和 `request`，不是 report 中逐点结果可以反推出的字段。|
+
+逐点 `classified` 有两种原形状：`OPEN_SOURCE` 只有原未获证点的信息，`outcome`、`completedClock` 为 `null`，不提供 `rowRef`、`branch`、`journalRef`；已获资格的条件完成（PASS、BAD 或 UNKNOWN_OBSERVATION）才有 typed RETURN/RAISE、完成钟 1 和对应证据引用。缺少观察字段的 UNKNOWN_OBSERVATION 并非来源未完成。`frontier.kind` 进一步区分 `OPEN_SOURCE`、`MONITOR_READ_GAP`（保留已获资格的 `knownCompletion` 和钟 1）及 `SEMANTIC_ROSTER_OPEN`（来源覆盖缺口，不一定有 pointRef/params）。后者是现有 owner 的字段分支，不由上述两个完整来源报告额外证明。已获资格坏见证与各缺口均按原记录呈现，不推断现场事实或探针权限。
+
+复用已有 [只读展示接口](../src/assessment/report_view.py) `render_current_batch(report, request, proof, *, verified_in_this_call=False)` 即可。只提供归档 report 的 `checked=true` 不代表此次独立核验；批 owner 的 issue summary 也带该字段，只有现有 verify 路径实际成功 check 后才设置当次展示标志。直接读取归档数据仍标为未重验。完整报告和原证明保持默认 JSON，不再建立另一套证明/展示数据模型，不自动支持其它 provider 或新的 scope。
