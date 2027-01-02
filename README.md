@@ -10,6 +10,8 @@ SBS 把设计意图、操作、状态、可观察结果与版本证据联系起�
 
 **[当前统一评估入口](scripts/sbs_current.py)**：provider 名册、原件资格、单项与同事务多需求评估、明确复验、只读影响计划及当前证据维护、原域明确重发；[使用规则](docs/assessment-current.md) · [多需求](docs/assessment-batch.md) · [证据维护](docs/assessment-maintenance.md) · [原域重发](docs/assessment-reissue.md) · [固定两步证据维护](docs/assessment-wave-maintenance.md) · [多记录只读影响](docs/assessment-current-impact.md) · [归档同轮追加条件](docs/assessment-wave-repeat.md)。各 provider 支持动作见 providers --actions；历史入口保留原证复验。 固定 Wave 两步关系另有[显式需求投影工具](docs/assessment-wave-projection.md)，不改变默认评估。 [固定联合观察](docs/assessment-wave-joint.md)为独立窄版本。
 
+**[第一次使用：从固定 Python 源入口到评估报告](docs/python-orientation-entry.md#方向映射的日常复验入口)**：查看既有原件资格、独立需求、逐点结果与公开批证明；限定声明输入与一次隔离调用，不是任意项目的全量扫描。
+
 - **[第八十期 · 从 typed AST 事件机械得到有序符号关系](experiments/wave-primitive-effect/REPORT.md)** · [有序 primitive 派生规则](docs/wave-primitive-effect.md) · [离线派生/复验](scripts/wave_primitive_effect.mjs) · [数学派生证书](experiments/wave-primitive-effect/receipts/proof.json)
 - **[第七十九期 · 同一联合关系上的观察，而非前后边际的乘积](experiments/assessment-wave-joint/REPORT.md)** · [固定联合观察规则](docs/assessment-wave-joint.md) · [版本化联合 owner](src/assessment/wave_goal_projection/joint.py) · [完整证据](experiments/assessment-wave-joint/receipts/full-proof.json) · [带权证据](experiments/assessment-wave-joint/receipts/weighted-proof.json)
 - **[第七十八期 · 同一轮追加方法，不能从同一末态直接推导已运行](experiments/assessment-wave-repeat/REPORT.md)** · [归档同轮追加条件](docs/assessment-wave-repeat.md) · [当前 CLI](scripts/sbs_current.py) · [独立 method 需求](experiments/assessment-wave-repeat/requests/g3-final-method.json) · [已复验条件证明](experiments/assessment-wave-repeat/receipts/g3-final-method-proof.json)

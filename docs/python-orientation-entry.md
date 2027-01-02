@@ -48,4 +48,19 @@ S 是逐点已证 good，V 是同一合格条件范围的 lower bad，J 是未�
    python3 -B scripts/sbs_current.py verify --workspace W --request R.json --qualification QUAL.json --proof PROOF.json
    ```
 
+### 怎样读这些文件
+
+先看同一原版六输入上的既有公开成品：[源码资格 QUAL](../experiments/assessment-current/receipts/qualification-orientation-six.json) · [三项独立需求 R](../experiments/assessment-batch/requests/python-three.json) · [批证明 PROOF](../experiments/assessment-batch/receipts/python-three-proof.json) · [已复验报告](../experiments/assessment-batch/receipts/python-three-report.json)。它们是已发布三需求原证的例子，不是上文 Stage96 四需求实验收据，也不代表新的源码根已获得资格。
+
+|步骤|产物与阅读位置|
+|---|---|
+|源码与范围|W 中的源字节和 Q 的 source/entry/caller 明确本次源版本、入口、独立调用者及输入域。|
+|抽象行为|QUAL 的 relation.scope、controlCoverage、rows 描述已获资格的行为关系：前提与分支覆盖、逐点 params/branch/outcome/exit/journal 以及 Rminus/Rplus 对应的证据范围。它不是运行原函数得到的调用日志，也不是整个应用的行为模型。|
+|独立约束|R 的 requirements 中各自的 goal/clock/observation/forbidden 表达要检查的需求；要求独立给定，不以源码当前结果定义“应该怎样”。|
+|评估与复验|PROOF 保留 sourceQualification、qualifiedRoster、工具与各需求结果；verify 的 JSON 报告按 requirements 中每项的 requirementRef 对应原要求，在 result 中查看 primaryStatus、counts、classified、qualifiedBadWitnesses 和 frontier。checked 表示该 proof 已独立重验，不表示每项需求都满足。|
+
+既有三需求报告依次为 SAT（6 PASS）、UNSAT（3 PASS、3 BAD）、UNKNOWN（3 PASS、3 UNKNOWN_OBSERVATION）。SAT 仅表示所声明的完整合格输入范围内本需求成立；UNSAT 有同条件下的合格坏见证；UNKNOWN 保留未获证的范围或观察缺口。OPEN_SOURCE 不具有合格完成时钟，UNKNOWN_OBSERVATION 则可能已有条件完成但缺所需字段。本例状态仍为 actualRuntime UNKNOWN。
+
+上述已核对的公共入口提供这种有来源的有限行为关系与结构化 JSON 报告，而非任意项目的自动全量状态/动作扫描、任意语言源码的统一自动行为转换、自动推断独立需求或完整软件/连续调用保证；本路径亦未包含已验收的统一自然语言或图形报告入口。更广的抽象、多步关系与观察精度研究应查看其各自[已验收范围](source-qualification-coverage.md)，不能用历史实验替代当前入口的来源资格。
+
 公共批评估报告提供各项原需求的状态、逐点分类和证据引用；它不包含本实验的入口纤维报告。若需重现固定的四菜单/纤维结果，仍用上文已有 `check.py` 实验入口。旧实验的临时根已销毁，其收据（`publicBatchProofIssued=false`）不得当作公共批证明或新根的已验证资格。每份新评估以本次确切源码、请求、资格回执、原 owner 和工具为边界；相同数值结果不代表旧收据身份相同。不运行原函数或应用，不扩大到域外输入，不据此取得真实运行或门控授权。
