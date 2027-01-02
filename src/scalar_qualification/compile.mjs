@@ -177,6 +177,8 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  try{
   const buf=Buffer.alloc(131073);let n=0;while(n<buf.length){const z=readSync(0,buf,n,buf.length-n,null);if(!z)break;n+=z;}need(n>0&&n<=131072,'SCALAR_INTERNAL_INPUT_LIMIT');const r=JSON.parse(buf.subarray(0,n).toString('utf8'));
   need(keys(r,['request','source','compilerPath']),'SCALAR_INTERNAL_REQUEST');
-  const raw=Buffer.from(r.source,'utf8');const p=issue(r.request,raw,r.compilerPath);const out=canonical(p)+'\n';need(Buffer.byteLength(out)<=2_097_152,'SCALAR_QUALIFICATION_LIMIT');process.stdout.write(out);
+  const raw=Buffer.from(r.source,'utf8'),lang=r.request?.source?.language;
+  const p=lang==='C++'?await issueCpp(r.request,raw,r.compilerPath):lang==='Rust'?await issueRust(r.request,raw,r.compilerPath):issue(r.request,raw,r.compilerPath);
+  const out=canonical(p)+'\n';need(Buffer.byteLength(out)<=2_097_152,'SCALAR_QUALIFICATION_LIMIT');process.stdout.write(out);
  }catch(e){process.stderr.write(String(e.message??e)+'\n');process.exitCode=2;}
 }

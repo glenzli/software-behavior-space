@@ -23,7 +23,7 @@ def main():
     provider_options=s.add_parser('providers',allow_abbrev=False);provider_options.add_argument('--actions',action='store_true')
     sc=s.add_parser('scalar',allow_abbrev=False);sm=sc.add_subparsers(dest='scalar_operation',required=True)
     for op in ('qualify','assess','verify'):
-        u=sm.add_parser(op,allow_abbrev=False);u.add_argument('--workspace',required=True);u.add_argument('--typescript-parser')
+        u=sm.add_parser(op,allow_abbrev=False);u.add_argument('--workspace',required=True);u.add_argument('--typescript-parser');u.add_argument('--source-compiler')
         if op=='qualify':u.add_argument('--source-request',required=True)
         else:
             u.add_argument('--request',required=True);u.add_argument('--qualification',required=True)

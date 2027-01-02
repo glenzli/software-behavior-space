@@ -18,8 +18,29 @@ REQUEST = 'sbs.scalar-assessment-request/1'
 PROOF = 'sbs.scalar-assessment-proof/1'
 REPORT = 'sbs.scalar-assessment-report/1'
 PROVIDER = 'ORDINARY_SCALAR_AST_CALL'
-CONTRACTS = {'Python': 'ISOLATED_PYTHON_EXACT_BUILTIN_SAFE_SCALARS_V1',
-             'TypeScript': 'ISOLATED_ES2022_PRIMITIVE_SAFE_SCALARS_V1'}
+# Fixed local dispatch only; not a provider/registry extension. Old contracts
+# retain their original formats, tool vectors and report scope.
+QUALIFIERS = {
+    'Python': {'contract': 'ISOLATED_PYTHON_EXACT_BUILTIN_SAFE_SCALARS_V1',
+               'suffix': '.py', 'format': QUAL, 'extraTools': ()},
+    'TypeScript': {'contract': 'ISOLATED_ES2022_PRIMITIVE_SAFE_SCALARS_V1',
+                   'suffix': '.ts', 'format': QUAL, 'extraTools': ()},
+    'C++': {'contract': 'ISOLATED_CPP20_CANONICAL_I32_BOOL_V1',
+            'suffix': '.cpp', 'format': 'sbs.cpp-scalar-qualification/1',
+            'extraTools': ('src/scalar_qualification/cpp_frontend.mjs',
+                           'src/scalar_qualification/reached_i32.mjs'),
+            'callerAuthority': 'CONDITIONAL_EXACT_CANONICAL_CXX_TYPES_ONLY',
+            'sourceEvidenceRequired': 'PINNED_CLANG_TYPED_SOURCE_AST'},
+    'Rust': {'contract': 'ISOLATED_RUST2024_CLOSED_I32_BOOL_V1',
+             'suffix': '.rs', 'format': 'sbs.rust-scalar-qualification/1',
+             'extraTools': ('src/scalar_qualification/rust_frontend.mjs',
+                            'src/scalar_qualification/rust_toolchain_pin.json',
+                            'src/scalar_qualification/reached_i32.mjs'),
+             'callerAuthority': 'CONDITIONAL_EXACT_RUST_I32_BOOL_CLOSED_GRAMMAR_AND_COMPILER_ACCEPTANCE',
+             'sourceEvidenceRequired': 'CLOSED_RUST_PRIMITIVE_GRAMMAR_AND_REAL_STABLE_RUSTC_ACCEPTANCE'},
+}
+CONTRACTS = {lang: spec['contract'] for lang, spec in QUALIFIERS.items()}
+WIDTH_RULE = 'ALL_REACHED_SOURCE_EXPRESSION_INTEGERS_I32_V1'
 LIMIT = 2_097_152
 PROOF_LIMIT = 4_194_304
 SAFE = 9007199254740991
@@ -46,9 +67,17 @@ NATIVE_TOOLS = (NATIVE, 'src/scalar_qualification/python_frontend.py',
                 'src/compile/ir.mjs', 'src/transfer/challenge.mjs')
 
 
-def tools():
+def qualifier(q):
+    return QUALIFIERS[q['source']['language']]
+
+
+def native_tools(q=None):
+    return NATIVE_TOOLS + (qualifier(q)['extraTools'] if q is not None else ())
+
+
+def tools(q=None):
     need(files(*CORE) == CORE, 'SCALAR_CORE_DRIFT')
-    return {**CORE, **files(*NATIVE_TOOLS, 'src/assessment/scalar_calls.py')}
+    return {**CORE, **files(*native_tools(q), 'src/assessment/scalar_calls.py')}
 
 
 def exact_keys(value, keys):
@@ -98,7 +127,7 @@ def request_shape(q):
          and type(s['sha256']) is str and re.fullmatch('[a-f0-9]{64}', s['sha256']) is not None
          and type(s['file']) is str and len(s['file']) <= 200 and re.fullmatch(r'[A-Za-z0-9_.@/-]+', s['file']) is not None
          and all(t and t not in ('.', '..') for t in s['file'].split('/'))
-         and s['file'].endswith('.py' if s['language'] == 'Python' else '.ts'), 'SCALAR_SOURCE_ID')
+         and s['file'].endswith(QUALIFIERS[s['language']]['suffix']), 'SCALAR_SOURCE_ID')
     need(exact_keys(c, ('id', 'contract', 'params', 'returnType', 'points')) and type(c['id']) is str
          and re.fullmatch(r'[A-Za-z0-9_.:-]{1,96}', c['id']) is not None and c['contract'] == CONTRACTS[s['language']]
          and c['returnType'] in ('int', 'bool') and type(c['params']) is list and 1 <= len(c['params']) <= 4, 'SCALAR_CALLER')
@@ -136,6 +165,23 @@ def compiler_argument(q, path):
     return path
 
 
+def cli_compiler(q, args):
+    ts, source = args.typescript_parser, getattr(args, 'source_compiler', None)
+    # Select the route argument only. The original request/proof readers still
+    # own their validation and reject invalid requests before any native call.
+    s = q.get('source') if type(q) is dict else None
+    language = s.get('language') if type(s) is dict else None
+    # Preserve the existing TypeScript-specific flag; never reinterpret it as
+    # a different compiler. Path selection is not authority; native pins are.
+    if language in ('Python', 'TypeScript'):
+        need(source is None, 'SCALAR_PARSER_ARGUMENT')
+        return ts  # Python's existing compiler_argument check still owns its rejection.
+    if language in ('C++', 'Rust'):
+        need(ts is None, 'SCALAR_PARSER_ARGUMENT')
+        return source
+    return ts if source is None else source  # malformed request is rejected by its owner
+
+
 def native(q, raw, compiler_path, pins):
     try:
         text = raw.decode('utf-8')
@@ -147,19 +193,25 @@ def native(q, raw, compiler_path, pins):
     need(r.returncode == 0 and 0 < len(r.stdout) <= LIMIT, 'SCALAR_NATIVE_QUALIFICATION_FAILED')
     result = decode(r.stdout)
     need(type(result) is dict and canonical(result).encode('utf-8') + b'\n' == r.stdout, 'SCALAR_NATIVE_QUALIFICATION_FORMAT')
-    need(result['format'] == QUAL and canonical(result['request']) == canonical(q) and result['requestRef'] == digest(q)
-         and result['tools'] == {f: pins[f] for f in NATIVE_TOOLS}
+    spec = qualifier(q)
+    need(result['format'] == spec['format'] and canonical(result['request']) == canonical(q) and result['requestRef'] == digest(q)
+         and result['tools'] == {f: pins[f] for f in native_tools(q)}
          and result['actualRuntime'] == 'UNKNOWN' and result['mayPromoteLive'] is False and result['actualProbeExecuted'] is False
          and result['seal'] == digest({k: v for k, v in result.items() if k != 'seal'}), 'SCALAR_NATIVE_QUALIFICATION_BINDING')
+    if 'callerAuthority' in spec:
+        ss = result['scope']
+        need(ss['contract'] == spec['contract'] and ss['integerDomain'] == [-2147483648, 2147483647]
+             and ss['widthRule'] == WIDTH_RULE and ss['callerAuthority'] == spec['callerAuthority'],
+             'SCALAR_NATIVE_WIDTH_SCOPE')
     return result
 
 
 def qualify(workspace, q, compiler_path=None):
     request_shape(q)
-    root = root_binding(workspace); pins = tools(); raw = snapshot(root, q)
+    root = root_binding(workspace); pins = tools(q); raw = snapshot(root, q)
     parser = compiler_argument(q, compiler_path)
     result = native(q, raw, parser, pins)
-    need(root_binding(workspace) == root and snapshot(root, q) == raw and tools() == pins, 'SCALAR_SOURCE_OR_TOOL_DRIFT')
+    need(root_binding(workspace) == root and snapshot(root, q) == raw and tools(q) == pins, 'SCALAR_SOURCE_OR_TOOL_DRIFT')
     return result
 
 
@@ -176,10 +228,10 @@ def assessment_request(request):
 
 def issue(workspace, request, qualification_path, compiler_path=None):
     q, reqs = assessment_request(request)
-    request_ref = digest(request); root = root_binding(workspace); pins = tools(); raw = snapshot(root, q)
+    request_ref = digest(request); root = root_binding(workspace); pins = tools(q); raw = snapshot(root, q)
     parser = compiler_argument(q, compiler_path)
     receipt_raw, supplied = load(qualification_path, LIMIT)
-    need(type(supplied) is dict and supplied.get('format') == QUAL and supplied.get('requestRef') == digest(q)
+    need(type(supplied) is dict and supplied.get('format') == qualifier(q)['format'] and supplied.get('requestRef') == digest(q)
          and supplied.get('seal') == digest({k: v for k, v in supplied.items() if k != 'seal'}), 'SCALAR_RECEIPT_SCOPE')
     checked = native(q, raw, parser, pins)
     # Exact independent reconstruction against current bytes. Self-sealing is
@@ -203,7 +255,16 @@ def issue(workspace, request, qualification_path, compiler_path=None):
              'callerContract': q['caller']['contract'], 'parameterType': 'DECLARED_EXACT_INT_BOOL_VECTOR',
              'goal': roster.GOAL, 'clock': roster.CLOCK, 'observation': roster.OBS,
              'authorityScope': 'CONDITIONAL_ISOLATED_SOURCE_ONLY', 'actualRuntime': 'UNKNOWN', 'mayPromoteLive': False}
-    need(root_binding(workspace) == root and snapshot(root, q) == raw and tools() == pins
+    # Explicit new bounded-integer contract; a required evidence kind is not
+    # a claim that an OPEN point, or even the source, was qualified.
+    spec = qualifier(q)
+    if 'callerAuthority' in spec:
+        scope.update({'sourceLanguage': q['source']['language'], 'sourceQualificationFormat': spec['format'],
+                      'sourceEvidenceRequired': spec['sourceEvidenceRequired'],
+                      'callerAuthority': checked['scope']['callerAuthority'],
+                      'integerDomain': checked['scope']['integerDomain'], 'widthRule': checked['scope']['widthRule'],
+                      'sourceSyntaxQualified': checked['frontendStatus'] == 'QUALIFIED_NARROW_SYNTAX'})
+    need(root_binding(workspace) == root and snapshot(root, q) == raw and tools(q) == pins
          and read_bytes(qualification_path, LIMIT) == receipt_raw and digest(request) == request_ref, 'SCALAR_SOURCE_OR_TOOL_DRIFT')
     body = {'format': PROOF, 'request': request, 'requestRef': request_ref,
             'typedScope': scope, 'tools': pins, 'sourceQualification': checked,
@@ -232,10 +293,12 @@ def check(workspace, request, qualification_path, proof, compiler_path=None):
 def dispatch(args):
     if args.scalar_operation == 'qualify':
         _, q = load(args.source_request, 32768)
-        return qualify(args.workspace, q, args.typescript_parser)
+        return qualify(args.workspace, q, cli_compiler(q, args))
     _, request = load(args.request, 32768)
+    q = request.get('qualificationRequest') if type(request) is dict else None
+    parser = cli_compiler(q, args)
     if args.scalar_operation == 'assess':
-        proof = issue(args.workspace, request, args.qualification, args.typescript_parser)
+        proof = issue(args.workspace, request, args.qualification, parser)
         return proof if args.proof else summary(proof)
     _, proof = load(args.proof, PROOF_LIMIT)
-    return check(args.workspace, request, args.qualification, proof, args.typescript_parser)
+    return check(args.workspace, request, args.qualification, proof, parser)
