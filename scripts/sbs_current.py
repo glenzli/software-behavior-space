@@ -12,6 +12,10 @@ def need(ok,reason):
     if not ok:raise ValueError(reason)
 
 
+class _MarkdownOutput:
+    def __init__(self,text):self.text=text
+
+
 def main():
     if not __debug__ or sys.flags.optimize:raise ValueError('OPTIMIZED_RUNTIME')
     p=Parser(description=__doc__,allow_abbrev=False)
@@ -25,6 +29,7 @@ def main():
     v=s.add_parser('verify',allow_abbrev=False);v.add_argument('--request',required=True);v.add_argument('--proof',required=True)
     v.add_argument('--workspace');v.add_argument('--qualification')
     v.add_argument('--actionable',action='store_true')
+    v.add_argument('--format',choices=('json','markdown'),default='json',dest='output_format')
     i=s.add_parser('impact',allow_abbrev=False);g=i.add_mutually_exclusive_group(required=True)
     g.add_argument('--scan',action='store_true');g.add_argument('--scenario');m=i.add_mutually_exclusive_group()
     m.add_argument('--proof',action='store_true');m.add_argument('--check')
@@ -138,6 +143,11 @@ def main():
         return result if x.proof else impact_catalog.summary(result)
     need(x.request!='-' or x.command!='verify' or x.proof!='-','CURRENT_AMBIGUOUS_INPUT')
     req=documents(x.request)
+    markdown=getattr(x,'output_format','json')=='markdown'
+    if markdown:
+        need(not x.actionable and type(req) is dict
+             and req.get('format')=='sbs.assessment-current-batch/1'
+             and req.get('provider')=='PYTHON_CURRENT_RAW_CALL','CURRENT_REPORT_VIEW_SCOPE')
     if x.actionable:
         from src.assessment import actionable
         need(actionable.supported(req),'CURRENT_ACTIONABLE_SCOPE')
@@ -152,7 +162,17 @@ def main():
     if type(req) is dict and req.get('format')=='sbs.assessment-current-batch/1':
         need(bool(x.workspace) and bool(x.qualification) and x.qualification!='-','CURRENT_BATCH_INPUT_REQUIRED')
         from src.assessment import current_batch
-        if x.command=='verify':return current_batch.check(x.workspace,req,x.qualification,documents(x.proof,current_batch.PROOF_DOCUMENT_LIMIT))
+        if x.command=='verify':
+            proof=documents(x.proof,current_batch.PROOF_DOCUMENT_LIMIT)
+            report=current_batch.check(x.workspace,req,x.qualification,proof)
+            if markdown:
+                try:
+                    from src.assessment.report_view import render_python_batch
+                    return _MarkdownOutput(render_python_batch(report,req,proof,verified_in_this_call=True))
+                except Exception:
+                    # A display problem must not change the owner's check result.
+                    print('Markdown view unavailable; returning original verified JSON.',file=sys.stderr)
+            return report
         result=current_batch.issue(x.workspace,req,x.qualification)
         return result if x.proof else current_batch.summary(result)
     if type(req) is dict and req.get('format')=='sbs.assessment-current-raw/1':
@@ -174,7 +194,9 @@ def main():
 
 
 if __name__=='__main__':
-    try:print(canonical(main()))
+    try:
+        output=main()
+        print(output.text if type(output) is _MarkdownOutput else canonical(output))
     except Exception as e:
         reason=str(e) if type(e) is ValueError else ''
         if not re.fullmatch(r'[A-Z][A-Z_0-9]{1,96}',reason):reason='UNQUALIFIED_'+type(e).__name__.upper()
