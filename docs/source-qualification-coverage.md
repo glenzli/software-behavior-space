@@ -11,6 +11,20 @@
 
 以下各实验的真实生产运行或整个应用范围仍未获证；数量只描述**各自固定作用域**，不是语言覆盖百分比、真实行为概率或软件可靠率。
 
+## 从现有入口到评估报告
+
+[四个核心对象](sbs-core-spec.md)的定义不绑定单一语言，[架构职责](architecture-index.md)则依现有 owner 映射；下表只列实际已验收的有限来源、独立需求与评估原件。先按 [当前统一入口](assessment-current.md)确定已登记的 provider，不以历史实验代替本次源码资格。
+
+|语言与范围|源码对应及抽象行为|独立约束/有限评估证据|报告与当前入口边界|
+|---|---|---|---|
+|TypeScript（当前固定 Paint 入口）|精确 primitive string/null 合同；[原八字符串资格](../experiments/assessment-active/receipts/qualification-eight.json)均为合格单次 RETURN，有序短路效果。|[原两需求批报告](../experiments/assessment-batch/receipts/ts-two-report.json)：SAT（8 PASS）、UNSAT（7 PASS、1 BAD）。|当前 raw 单次/同事务批评估 JSON；共用 [Markdown 批报告视图](assessment-batch.md)。不据此确认任意 TS/独立 JS 原始前端。|
+|Python（当前固定 Shadow 整数表）|精确 builtin int、固定方向映射；[原六点资格](../experiments/assessment-current/receipts/qualification-orientation-six.json)为 3 RETURN、3 RAISE、0 源 OPEN。|[原三需求批报告](../experiments/assessment-batch/receipts/python-three-report.json)：SAT（6 PASS）、UNSAT（3 PASS、3 BAD）、UNKNOWN（3 PASS、3 观察缺口）。|同一当前 raw/batch JSON 与可选 Markdown；[两固定版本的四需求及入口纤维](python-orientation-entry.md)另属归档实验，不是公共报告的同一证明。|
+|Rust（固定归档）|[局部来源资格](qualified-cut.md)的八个 CAS 微步格，不是整函数；lookup 仍有独立 OPEN 义务。|[归档条件调度证书](../experiments/shadow-cas-joint/archive/PROOF.json)在固定六条声明词上判定七项独立需求；4 SAT、3 UNSAT；坏成员是条件模型反例，不是实际反例或新增运行记录。|只读原证与各自归档范围；本页未确认当前任意 Rust 原件入口或普通 Markdown 视图。|
+|C（固定归档的跨语言入口）|固定 Rust/C typed tuple、payload 位置和共同中间态，并非一般 C 源码转换。|[原跨语言报告](../experiments/call-link/REPORT.md)的 210 组受控对照（420 个旧结果）及[兼容性证书](../experiments/call-link/receipts/proof.json)，实际 FFI 传输未获证。|读取原归档资料；未确认独立当前 C raw 评估/Markdown 入口。|
+|C++（当前有限 Wave 成对入口）|固定 retained-owner/epoch/frame 与正常响应合同：504 声明点，352 条有条件完整 reset→collect，152 条未 offer 且底层尝试仍 OPEN。|[原 admitted-pair 证书中的报告](../experiments/assessment-wave-pair/receipts/g1-admitted-proof.json)：144 选中、360 未选；72 PASS、72 OUTSIDE_ENTERED_DOMAIN，SAT 仅该非空 admitted 目标。|[当前有限成对 CLI](assessment-wave-pair.md)的 JSON，不是普通单次 batch 的 Markdown。任意源码、生产调用者与额外接续仍未获证。|
+
+当前 TS/Python 共用普通 batch 的 [同一报告形态和可选阅读层](assessment-batch.md)：默认 canonical JSON 不改；Markdown 仅在本次原 owner 独立 verify 成功后重排已验收字段，不扩大语义、资格或任何语言范围。该纯展示层不是又一次源码验证。上述各结论不合并为一个软件质量分数或跨语言覆盖率；观察 UNKNOWN 不等于源 OPEN，未 offer 不等于实际完成。所有实例的实际运行仍未知。
+
 ## TypeScript / JavaScript
 
 **已核验语法。** Paint 的原始 TypeScript 字符串分类入口支持一个原始字符串参数、严格相等、左至右短路 OR、同源直接纯 helper、固定语法类型域。独立生成短路路径 roster 和有序 journal；合格外层边界为 typed RETURN。[原始源码资格](typescript-qualification.md)；[归档回执](../experiments/typescript-qualification/receipts/proof.json)。Paint 旧历史提供 19 个隔离外层布尔结果，不是内层 journal 的实际时序观察。[同一调用内 helper 切点](assessment-current-continuation.md)仅核验到原外层 RETURN，不能转用为第二次调用的资格。
