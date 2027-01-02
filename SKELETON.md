@@ -4,6 +4,8 @@
 
 先读 [README](README.md)、[系统设计](docs/system.md) 和 [核心数学规范](docs/sbs-core-spec.md)。归属按判断与证据的来源划分。
 
+**当前普通四语有限标量主线：** [标量合同](docs/assessment-scalar.md) → [语言资格与共同关系](src/scalar_qualification/compile.mjs)（各语言原始来源独立） → [共同标量 IR](src/compile/ir.mjs)及[C++/Rust i32 义务](src/scalar_qualification/reached_i32.mjs) → [独立名册评估](src/assessment/roster.py) / [监视器](src/feedback/monitor.py) → [评估与复验 owner](src/assessment/scalar_calls.py)。[同一 CLI](scripts/sbs_current.py)明确分派普通 scalar 与原固定 provider；有限条件静态证书不代表真实应用运行或一般语言资格。下方历史工具归属不改变。
+
 | 责任 | 入口 | 约束 |
 |---|---|---|
 | 有限系统 | [graph.mjs](src/graph.mjs) | 确定性纯规则，合法动作集总是重算。模型状态与动作输出使用稳定的 JSON 值 |

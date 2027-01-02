@@ -27,8 +27,8 @@ SBS 的目标是判断软件在什么条件、操作范围和观察精度下满�
 |---|---|
 |Behavior（行为）|[标量 IR](../src/compile/ir.mjs)及规范中的带类型原始关系，有序效果/退出与前后状态依其资格表示，不含需求筛选。|
 |Requirement（需求）|[独立谓词监视器](../src/feedback/monitor.py)与[需求入口](assessment-current.md)，说明要判定什么、观察什么及采用什么完成时钟。|
-|Qualification（资格）|[Python 静态前端](../src/python_qualification/frontend.py)及[各语言覆盖](source-qualification-coverage.md)，核对源码、条件、响应和来源覆盖，明确 OPEN。|
-|Assessment（评估）|[单调用名册消费者](../src/assessment/roster.py)与[批评估](assessment-batch.md)，在当前有资格的行为域上按独立需求判定；取商及其他判定核只在其各自合格范围内使用。|
+|Qualification（资格）|[普通四语标量资格 owner](../src/scalar_qualification/compile.mjs)、[原 Python 静态前端](../src/python_qualification/frontend.py)及[各语言覆盖](source-qualification-coverage.md)，核对源码、条件、响应和来源覆盖，明确 OPEN。|
+|Assessment（评估）|[单调用名册消费者](../src/assessment/roster.py)、[普通标量评估 owner](../src/assessment/scalar_calls.py)和[原固定批评估](assessment-batch.md)，在当前有资格的行为域上按独立需求判定；取商及其他判定核只在其各自合格范围内使用。|
 |Evidence（证据）|[证书端口](../src/certificate_dag/ports.py)及[原当前 owner 的签发/复验](assessment-current.md)，绑定来源、作用域、工具、覆盖与见证，保留未知。|
 |Maintenance（维护）|[现有证据维护规则](assessment-maintenance.md)，明确保持同一原需求及其来源身份，变化时重验、撤回或保留未获证范围。|
 
@@ -58,7 +58,7 @@ SBS 的目标是判断软件在什么条件、操作范围和观察精度下满�
 |标量值、约束及同步更新|[compile/ir.mjs](../src/compile/ir.mjs)、[约束编译](compilation.md)|支持已声明类型及有限结构；空持久状态投影不代表应用无副作用。|
 |有序状态变化、回调与异常|[retry/ir.mjs](../src/retry/ir.mjs)、[恢复约束](retry.md)|复用既有值类型，保留失败前的写入、外部响应及退出；OPEN 不产生完整后态。|
 |带来源的局部关系|[qualified_cut/compile.mjs](../src/qualified_cut/compile.mjs)、[资格化切面](qualified-cut.md)|独立核对局部 guard、读写、响应与源锚；局部行不证明整个调用或后续。|
-|语言特定资格|[Python](python-qualification.md)、[TypeScript](typescript-qualification.md)、[C++](cpp-qualification.md)、[Rust 查找义务](rust-lookup-obligations.md)|前端的语法范围、外部契约、所有权与来源证据由各自 owner 持有；语法候选不等于完整关系。|
+|语言特定资格|[普通四语标量合同](assessment-scalar.md)、[Python](python-qualification.md)、[TypeScript](typescript-qualification.md)、[C++](cpp-qualification.md)、[Rust 查找义务](rust-lookup-obligations.md)|前端的语法范围、外部契约、所有权与来源证据由各自 owner 持有；语法候选不等于完整关系。|
 
 四组语言的真实源码实例、支持语法、历史受控观察及未获证范围见[源码资格覆盖](source-qualification-coverage.md)。例如 Storybook 的精确归档类片段已经复绑既有有状态 BIL，并核验固定前态与声明的连续调用接缝；它不是任意新源码的自动 lowering。[实例及限定范围](storybook-stateful-seam.md)。Wave 的同一 owner 两步关系也只在独立的完整 frame 与正常外部响应合同下成立。[串行接缝](raii-release.md)。这些业务实例及夹具取值留在各自 provider 和档案中，不定义新的核心对象。
 
@@ -73,15 +73,17 @@ SBS 的目标是判断软件在什么条件、操作范围和观察精度下满�
 
 这些实现只在各自已验收的有限条件内复用，不承诺自动发现所有依赖、任意版本间语义对应或自动取得真实观测权限。
 
-对应到现有普通单次评估，输入源和调用合同先由原 provider 签发 QUAL，其中 relation 提供合格的有限原始行为及未获证缺口，而不是应用运行轨迹；R 的每项独立 requirements 给出 Q。现有普通 batch 在合格且未过滤的 declared roster 上直接判定，无需先构造商；PROOF 绑定每项判定、来源、覆盖及见证，verify 由原 owner 独立重验。已发布的 [TypeScript 八点两需求](../experiments/assessment-batch/receipts/ts-two-report.json) 与 [Python 六点三需求](../experiments/assessment-batch/receipts/python-three-report.json) 共用该有限单次报告形态；[可选 Markdown](assessment-batch.md)只重排成功核验后的原结果，不改变四对象或资格。
+当前[四语普通标量评估](assessment-scalar.md)在共同 IR 和有限未过滤名册上使用同一独立需求、证据及精确复验 owner，不要求先做商。语言资格保持独立：TS/Python 各用固定解析器及安全整数域，C++/Rust 各有固定编译器与到达 i32 子表达式义务，C++ 使用 typed AST，Rust 以完整闭合语法及局部类型与绑定为依据，MIR 仅作同源编译接受旁证。证据保留原来源及宽度义务，OPEN 不成为完成。普通标量路径当前只提供有限单调用的条件静态 JSON 结果。
+
+对应到原固定 TS/Python 单次评估，输入源和调用合同先由原 provider 签发 QUAL，其中 relation 提供合格的有限原始行为及未获证缺口，而不是应用运行轨迹；R 的每项独立 requirements 给出 Q。现有普通 batch 在合格且未过滤的 declared roster 上直接判定，无需先构造商；PROOF 绑定每项判定、来源、覆盖及见证，verify 由原 owner 独立重验。已发布的 [TypeScript 八点两需求](../experiments/assessment-batch/receipts/ts-two-report.json) 与 [Python 六点三需求](../experiments/assessment-batch/receipts/python-three-report.json) 共用该有限单次报告形态；[可选 Markdown](assessment-batch.md)只重排成功核验后的原结果，不改变四对象或资格。
 
 另一个例子是 [Python 方向映射](python-orientation-entry.md) 的历史两版本、六个入口输入、四项独立需求实验：修改一个表项，精确映射的条件判断发生变化，而另一个需求可保持原结论；缺字段的观察仍是 UNKNOWN。它是原始关系、独立监视及证书身份相分离的条件证据，不是通用状态抽取、取商或跨版本证明迁移已经完成。各原件的语言覆盖见[当前入口与历史证据矩阵](source-qualification-coverage.md)。
 
 ## 4. 工程入口和历史证据
 
-- [当前统一入口](assessment-current.md)以 scripts/sbs_current.py 及固定 provider 名册分派，原 source owner 仍独立负责资格和复验。入口本身不是来源证明；支持哪些语言、请求和时钟由登记范围决定。
+- [统一 CLI](../scripts/sbs_current.py)按[普通四语标量](assessment-scalar.md)或[原固定 provider](assessment-current.md)的明确合同分派，原 source owner 仍独立负责资格和复验。入口本身不是来源证明；支持语言、请求和时钟由各自合同决定，普通标量不自动继承固定 batch 的 Markdown 或证据维护。
 - [独立需求批评估](assessment-batch.md)复用同事务内的合格来源和名册，逐项调用原监视器；[当前证据维护](assessment-maintenance.md)绑定原需求、源与工具，变化触发核验或撤回。这些接口不授予跨事务缓存或实际运行权限。
-- [代码导航](../SKELETON.md)保留具体文件归属与各历史实验入口。[实验入口和报告](../README.md)连接封存的源码范围、模型、独立验收条件、受控观察、checker、反例与 receipt。这些档案保留已核验的条件数学/静态证书和历史受控观察；后者用于校准，不替代实际应用全覆盖。
+- [代码导航](../SKELETON.md)保留具体文件归属与各历史实验入口。[README 的研究与历史索引](../README.md)保留原冻结 README 入口，连接封存的源码范围、模型、独立验收条件、受控观察、checker、反例与 receipt。这些档案保留已核验的条件数学/静态证书和历史受控观察；后者用于校准，不替代实际应用全覆盖。
 
 **工具依赖与历史证据。** [标量求值核](../src/compile/ir.mjs)和[三值谓词核](../src/feedback/monitor.py)不依赖应用或夹具。现有 Python [源码资格器](../src/python_qualification/frontend.py)实际加载 experiments 内固定的[旧静态 AST 模板](../experiments/compile/python/frontend.py)；[公共证据工具模块](../src/feedback/runtime.py)导入时核验旧 [theory 档案](../experiments/observation-certificates/python-vertical-slice/theory/)的 SHA256SUMS、pins.py、registry.py，并导入其中 Registry。这些是已验收 Python 方向映射固定六点单次调用所需的工具依赖（不是执行应用源码或使用历史答案），受既有证书的字节 pin 约束，不能当成可清理的实验结果。历史受控观察、独立预期和实验回执则按各自来源与范围提供证据。
 

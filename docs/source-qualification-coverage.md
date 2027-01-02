@@ -1,6 +1,6 @@
 # 四组语言的源码资格覆盖
 
-本页以已验收并归档的实验为依据，区分源码处理能力、数学关系及实际观察。不同语言的语法与作用边界不同；共用的是有类型的状态、动作、响应、效果、控制边界与证据接口，而不是一个通用的语言解析器。
+本页以已验收的现行入口及归档实验为依据，区分源码处理能力、数学关系及实际观察。不同语言的语法与作用边界不同；共用的是有类型的状态、动作、响应、效果、控制边界与证据接口，而不是一个通用的语言解析器。
 
 | 证据 | 含义 |
 |---|---|
@@ -13,17 +13,31 @@
 
 ## 从现有入口到评估报告
 
-[四个核心对象](sbs-core-spec.md)的定义不绑定单一语言，[架构职责](architecture-index.md)则依现有 owner 映射；下表只列实际已验收的有限来源、独立需求与评估原件。先按 [当前统一入口](assessment-current.md)确定已登记的 provider，不以历史实验代替本次源码资格。
+### 当前四语普通标量入口
+
+[普通有限标量合同](assessment-scalar.md)通过同一 `scripts/sbs_current.py scalar qualify / assess / verify` 路径，使 TypeScript、Python、C++、Rust 共享有限标量 IR、独立需求判定和证书复验。共同范围为一个孤立的普通函数、1–4 个带名字的精确整数/布尔参数、1–64 个不同的有限声明输入点、受支持的加减、比较、布尔短路、条件及不可变局部绑定和明确退出。源码及工具资格仍分别取得：
+
+|来源|独立资格边界|
+|---|---|
+|TypeScript / Python|普通 `.ts` / `.py`，分别为精确 primitive Number/boolean 与 builtin int/bool，整数限共同安全域；使用各自固定解析器。|
+|[C++](assessment-cpp-scalar.md)|普通 `.cpp`，固定 C++20 目标及 typed Clang AST；canonical 32 位有符号 int/bool。|
+|[Rust](assessment-rust-scalar.md)|普通 `.rs`，闭合 Rust 2024 i32/bool 源语法与局部类型绑定、固定 stable rustc 同源编译接受；MIR 是旁证，不是逐源码节点 typed AST。|
+
+C++、Rust 额外核到达的整数子表达式是否在 i32 范围，证据保留在原资格与证明中，不把越界变成回绕、异常或实际拒绝。评估只能消费当前独立重建并核对的资格；声明点、来源、观察或工具的缺口按原规则保留 OPEN / UNKNOWN，实际运行始终 UNKNOWN。新标量报告为 JSON，不自动继承下节原固定入口的 Markdown 或证据维护。尚不支持独立普通 `.js` / C 源码入口，也不提供任意语言、整个应用或跨调用的资格。
+
+### 原固定 provider 与历史证据
+
+[四个核心对象](sbs-core-spec.md)的定义不绑定单一语言，[架构职责](architecture-index.md)则依现有 owner 映射；下表只列实际已验收的有限来源、独立需求与评估原件。原固定 provider 按 [当前统一入口](assessment-current.md)选择，不以历史实验代替本次源码资格，也不与上节普通标量合同混用。
 
 |语言与范围|源码对应及抽象行为|独立约束/有限评估证据|报告与当前入口边界|
 |---|---|---|---|
 |TypeScript（当前固定 Paint 入口）|精确 primitive string/null 合同；[原八字符串资格](../experiments/assessment-active/receipts/qualification-eight.json)均为合格单次 RETURN，有序短路效果。|[原两需求批报告](../experiments/assessment-batch/receipts/ts-two-report.json)：SAT（8 PASS）、UNSAT（7 PASS、1 BAD）。|当前 raw 单次/同事务批评估 JSON；共用 [Markdown 批报告视图](assessment-batch.md)。不据此确认任意 TS/独立 JS 原始前端。|
 |Python（当前固定 Shadow 整数表）|精确 builtin int、固定方向映射；[原六点资格](../experiments/assessment-current/receipts/qualification-orientation-six.json)为 3 RETURN、3 RAISE、0 源 OPEN。|[原三需求批报告](../experiments/assessment-batch/receipts/python-three-report.json)：SAT（6 PASS）、UNSAT（3 PASS、3 BAD）、UNKNOWN（3 PASS、3 观察缺口）。|同一当前 raw/batch JSON 与可选 Markdown；[两固定版本的四需求及入口纤维](python-orientation-entry.md)另属归档实验，不是公共报告的同一证明。|
-|Rust（固定归档）|[局部来源资格](qualified-cut.md)的八个 CAS 微步格，不是整函数；lookup 仍有独立 OPEN 义务。|[归档条件调度证书](../experiments/shadow-cas-joint/archive/PROOF.json)在固定六条声明词上判定七项独立需求；4 SAT、3 UNSAT；坏成员是条件模型反例，不是实际反例或新增运行记录。|只读原证与各自归档范围；本页未确认当前任意 Rust 原件入口或普通 Markdown 视图。|
+|Rust（固定归档）|[局部来源资格](qualified-cut.md)的八个 CAS 微步格，不是整函数；lookup 仍有独立 OPEN 义务。|[归档条件调度证书](../experiments/shadow-cas-joint/archive/PROOF.json)在固定六条声明词上判定七项独立需求；4 SAT、3 UNSAT；坏成员是条件模型反例，不是实际反例或新增运行记录。|只读原证与各自归档范围；该证据不是任意 Rust 原件入口，现行普通有限标量合同见上节；尚无该合同的 Markdown 视图。|
 |C（固定归档的跨语言入口）|固定 Rust/C typed tuple、payload 位置和共同中间态，并非一般 C 源码转换。|[原跨语言报告](../experiments/call-link/REPORT.md)的 210 组受控对照（420 个旧结果）及[兼容性证书](../experiments/call-link/receipts/proof.json)，实际 FFI 传输未获证。|读取原归档资料；未确认独立当前 C raw 评估/Markdown 入口。|
 |C++（当前有限 Wave 成对入口）|固定 retained-owner/epoch/frame 与正常响应合同：504 声明点，352 条有条件完整 reset→collect，152 条未 offer 且底层尝试仍 OPEN。|[原 admitted-pair 证书中的报告](../experiments/assessment-wave-pair/receipts/g1-admitted-proof.json)：144 选中、360 未选；72 PASS、72 OUTSIDE_ENTERED_DOMAIN，SAT 仅该非空 admitted 目标。|[当前有限成对 CLI](assessment-wave-pair.md)的 JSON，不是普通单次 batch 的 Markdown。任意源码、生产调用者与额外接续仍未获证。|
 
-当前 TS/Python 共用普通 batch 的 [同一报告形态和可选阅读层](assessment-batch.md)：默认 canonical JSON 不改；Markdown 仅在本次原 owner 独立 verify 成功后重排已验收字段，不扩大语义、资格或任何语言范围。该纯展示层不是又一次源码验证。上述各结论不合并为一个软件质量分数或跨语言覆盖率；观察 UNKNOWN 不等于源 OPEN，未 offer 不等于实际完成。所有实例的实际运行仍未知。
+原固定 TS/Python provider 共用 batch 的 [同一报告形态和可选阅读层](assessment-batch.md)：默认 canonical JSON 不改；Markdown 仅在本次原 owner 独立 verify 成功后重排已验收字段，不扩大语义、资格或任何语言范围。该纯展示层不是又一次源码验证。上述各结论不合并为一个软件质量分数或跨语言覆盖率；观察 UNKNOWN 不等于源 OPEN，未 offer 不等于实际完成。所有实例的实际运行仍未知。
 
 ## TypeScript / JavaScript
 
